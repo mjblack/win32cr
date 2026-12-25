@@ -1495,9 +1495,10 @@ module Win32cr::System::Threading
     {% end %}
   end
 
+  # Forwards to `LibC.ReleaseSemaphore`, which Crystal's standard library declares in `c/synchapi`.
   def releaseSemaphore(hSemaphore : Win32cr::Foundation::HANDLE, lReleaseCount : Int32, lpPreviousCount : Int32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ReleaseSemaphore(hSemaphore, lReleaseCount, lpPreviousCount)
+    Win32cr::LibCBridge.ret(::LibC.ReleaseSemaphore(Win32cr::LibCBridge.arg(hSemaphore, ::LibC::HANDLE), Win32cr::LibCBridge.arg(lReleaseCount, ::LibC::LONG), Win32cr::LibCBridge.arg(lpPreviousCount, Pointer(::LibC::LONG))), Win32cr::Foundation::BOOL)
     {% end %}
   end
 
@@ -3160,9 +3161,10 @@ module Win32cr::System::Threading
     {% end %}
   end
 
+  # Forwards to `LibC.CreateSemaphoreA`, which Crystal's standard library declares in `c/synchapi`.
   def createSemaphoreA(lpSemaphoreAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lInitialCount : Int32, lMaximumCount : Int32, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
-    C.CreateSemaphoreA(lpSemaphoreAttributes, lInitialCount, lMaximumCount, lpName)
+    Win32cr::LibCBridge.ret(::LibC.CreateSemaphoreA(Win32cr::LibCBridge.arg(lpSemaphoreAttributes, Pointer(::LibC::SECURITY_ATTRIBUTES)), Win32cr::LibCBridge.arg(lInitialCount, ::LibC::LONG), Win32cr::LibCBridge.arg(lMaximumCount, ::LibC::LONG), Win32cr::LibCBridge.arg(lpName, ::LibC::LPSTR)), Win32cr::Foundation::HANDLE)
     {% end %}
   end
 
@@ -3454,8 +3456,9 @@ module Win32cr::System::Threading
     # :nodoc:
     fun ResetEvent(hEvent : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
 
+    # Commented out due to being part of LibC (declared in c/synchapi)
     # :nodoc:
-    fun ReleaseSemaphore(hSemaphore : Win32cr::Foundation::HANDLE, lReleaseCount : Int32, lpPreviousCount : Int32*) : Win32cr::Foundation::BOOL
+    #fun ReleaseSemaphore(hSemaphore : Win32cr::Foundation::HANDLE, lReleaseCount : Int32, lpPreviousCount : Int32*) : Win32cr::Foundation::BOOL
 
     # :nodoc:
     fun ReleaseMutex(hMutex : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
@@ -4300,8 +4303,9 @@ module Win32cr::System::Threading
     # :nodoc:
     fun SignalObjectAndWait(hObjectToSignal : Win32cr::Foundation::HANDLE, hObjectToWaitOn : Win32cr::Foundation::HANDLE, dwMilliseconds : UInt32, bAlertable : Win32cr::Foundation::BOOL) : Win32cr::Foundation::WAIT_EVENT
 
+    # Commented out due to being part of LibC (declared in c/synchapi)
     # :nodoc:
-    fun CreateSemaphoreA(lpSemaphoreAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lInitialCount : Int32, lMaximumCount : Int32, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
+    #fun CreateSemaphoreA(lpSemaphoreAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, lInitialCount : Int32, lMaximumCount : Int32, lpName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE
 
     # :nodoc:
     fun CreateWaitableTimerA(lpTimerAttributes : Win32cr::Security::SECURITY_ATTRIBUTES*, bManualReset : Win32cr::Foundation::BOOL, lpTimerName : Win32cr::Foundation::PSTR) : Win32cr::Foundation::HANDLE

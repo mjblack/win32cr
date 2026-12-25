@@ -22,7 +22,7 @@ jobs:
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.0
+          crystal: 1.22.3
 
       - name: Install dependencies
         run: shards install --skip-postinstall
