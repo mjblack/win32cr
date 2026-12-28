@@ -79,7 +79,7 @@ jobs:
         shell: pwsh
         run: |
           $failed = 0
-          foreach ($file in @("examples/com/file_open_dialog.cr", "examples/com/malloc.cr", "examples/messagebox/messagebox.cr", "examples/pipes.cr")) {
+          foreach ($file in @("examples/com/file_open_dialog.cr", "examples/com/malloc.cr", "examples/messagebox/messagebox.cr", "examples/pipes.cr", "examples/textbox.cr")) {
             Write-Host "== $file"
             crystal build --no-codegen $file
             if ($LASTEXITCODE -ne 0) { $failed++ }

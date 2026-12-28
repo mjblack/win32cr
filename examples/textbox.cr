@@ -148,7 +148,7 @@ def winproc(hwnd : Fd::HWND, uMsg : UInt32, wParam : Fd::WPARAM, lParam : Fd::LP
     # )
     hdc = GDI.beginPaint(hwnd, pointerof(ps))
     psrcPaint = ps.rcPaint
-    GDI.fillRect(hdc, pointerof(psrcPaint), (WM::SYS_COLOR_INDEX::COLOR_WINDOW + 1).unsafe_as(GDI::HBRUSH))
+    GDI.fillRect(hdc, pointerof(psrcPaint), GDI.getSysColorBrush(:color_window))
     ps.rcPaint = psrcPaint
     GDI.endPaint(hwnd, pointerof(ps))
   else
@@ -159,8 +159,8 @@ end
 
 
 
-icon = 0_i64
-cursor = 0_i64
+icon = NULL
+cursor = NULL
 
 funptr =->winproc(Fd::HWND, UInt32, Fd::WPARAM, Fd::LPARAM)
 wc = WM::WNDCLASSEXW.new(
@@ -173,7 +173,7 @@ wc = WM::WNDCLASSEXW.new(
   hInstance: hInstance,
   hIcon: icon,
   hCursor: cursor,
-  hbrBackground: (WM::SYS_COLOR_INDEX::COLOR_WINDOW.value + 1),
+  hbrBackground: GDI.getSysColorBrush(:color_window),
   lpszMenuName: MENU_NAME,
   hIconSm: icon
 )
