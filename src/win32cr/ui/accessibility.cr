@@ -13090,7 +13090,7 @@ module Win32cr::UI::Accessibility
     {% end %}
   end
 
-  def uiaRegisterProviderCallback(pCallback : Win32cr::UI::Accessibility::UiaProviderCallback*) : Void
+  def uiaRegisterProviderCallback(pCallback : Win32cr::UI::Accessibility::UiaProviderCallback) : Void
     {% if !flag?(:docs) %}
     C.UiaRegisterProviderCallback(pCallback)
     {% end %}
@@ -13168,7 +13168,7 @@ module Win32cr::UI::Accessibility
     {% end %}
   end
 
-  def uiaAddEvent(hnode : Win32cr::UI::Accessibility::HUIANODE, eventId : Int32, pCallback : Win32cr::UI::Accessibility::UiaEventCallback*, scope : Win32cr::UI::Accessibility::TreeScope, pProperties : Int32*, cProperties : Int32, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, phEvent : Win32cr::UI::Accessibility::HUIAEVENT*) : Win32cr::Foundation::HRESULT
+  def uiaAddEvent(hnode : Win32cr::UI::Accessibility::HUIANODE, eventId : Int32, pCallback : Win32cr::UI::Accessibility::UiaEventCallback, scope : Win32cr::UI::Accessibility::TreeScope, pProperties : Int32*, cProperties : Int32, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, phEvent : Win32cr::UI::Accessibility::HUIAEVENT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.UiaAddEvent(hnode, eventId, pCallback, scope, pProperties, cProperties, pRequest, phEvent)
     {% end %}
@@ -13732,7 +13732,7 @@ module Win32cr::UI::Accessibility
     fun UiaGetRootNode(phnode : Win32cr::UI::Accessibility::HUIANODE*) : Win32cr::Foundation::HRESULT
 
     # :nodoc:
-    fun UiaRegisterProviderCallback(pCallback : Win32cr::UI::Accessibility::UiaProviderCallback*) : Void
+    fun UiaRegisterProviderCallback(pCallback : Win32cr::UI::Accessibility::UiaProviderCallback) : Void
 
     # :nodoc:
     fun UiaLookupId(type__ : Win32cr::UI::Accessibility::AutomationIdentifierType, pGuid : LibC::GUID*) : Int32
@@ -13771,7 +13771,7 @@ module Win32cr::UI::Accessibility
     fun UiaRaiseActiveTextPositionChangedEvent(provider : Void*, textRange : Void*) : Win32cr::Foundation::HRESULT
 
     # :nodoc:
-    fun UiaAddEvent(hnode : Win32cr::UI::Accessibility::HUIANODE, eventId : Int32, pCallback : Win32cr::UI::Accessibility::UiaEventCallback*, scope : Win32cr::UI::Accessibility::TreeScope, pProperties : Int32*, cProperties : Int32, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, phEvent : Win32cr::UI::Accessibility::HUIAEVENT*) : Win32cr::Foundation::HRESULT
+    fun UiaAddEvent(hnode : Win32cr::UI::Accessibility::HUIANODE, eventId : Int32, pCallback : Win32cr::UI::Accessibility::UiaEventCallback, scope : Win32cr::UI::Accessibility::TreeScope, pProperties : Int32*, cProperties : Int32, pRequest : Win32cr::UI::Accessibility::UiaCacheRequest*, phEvent : Win32cr::UI::Accessibility::HUIAEVENT*) : Win32cr::Foundation::HRESULT
 
     # :nodoc:
     fun UiaRemoveEvent(hEvent : Win32cr::UI::Accessibility::HUIAEVENT) : Win32cr::Foundation::HRESULT

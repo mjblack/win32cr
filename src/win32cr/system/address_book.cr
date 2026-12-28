@@ -2287,7 +2287,7 @@ module Win32cr::System::AddressBook
     query_interface : Proc(ITableData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
     add_ref : Proc(ITableData*, UInt32),
     release : Proc(ITableData*, UInt32),
-    hr_get_view : Proc(ITableData*, Win32cr::System::AddressBook::SSortOrderSet*, Win32cr::System::AddressBook::CALLERRELEASE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
+    hr_get_view : Proc(ITableData*, Win32cr::System::AddressBook::SSortOrderSet*, Win32cr::System::AddressBook::CALLERRELEASE, UInt32, Void**, Win32cr::Foundation::HRESULT),
     hr_modify_row : Proc(ITableData*, Win32cr::System::AddressBook::SRow*, Win32cr::Foundation::HRESULT),
     hr_delete_row : Proc(ITableData*, Win32cr::System::AddressBook::SPropValue*, Win32cr::Foundation::HRESULT),
     hr_query_row : Proc(ITableData*, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SRow**, UInt32*, Win32cr::Foundation::HRESULT),
@@ -2310,7 +2310,7 @@ module Win32cr::System::AddressBook
     def release(this : ITableData*) : UInt32
       @lpVtbl.try &.value.release.call(this)
     end
-    def hr_get_view(this : ITableData*, lpSSortOrderSet : Win32cr::System::AddressBook::SSortOrderSet*, lpfCallerRelease : Win32cr::System::AddressBook::CALLERRELEASE*, ulCallerData : UInt32, lppMAPITable : Void**) : Win32cr::Foundation::HRESULT
+    def hr_get_view(this : ITableData*, lpSSortOrderSet : Win32cr::System::AddressBook::SSortOrderSet*, lpfCallerRelease : Win32cr::System::AddressBook::CALLERRELEASE, ulCallerData : UInt32, lppMAPITable : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.hr_get_view.call(this, lpSSortOrderSet, lpfCallerRelease, ulCallerData, lppMAPITable)
     end
     def hr_modify_row(this : ITableData*, param0 : Win32cr::System::AddressBook::SRow*) : Win32cr::Foundation::HRESULT

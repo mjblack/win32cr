@@ -7642,7 +7642,7 @@ module Win32cr::Globalization
     {% end %}
   end
 
-  def ucpmapGetRange(map : Win32cr::Globalization::UCPMap*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter*, context : Void*, pValue : UInt32*) : Int32
+  def ucpmapGetRange(map : Win32cr::Globalization::UCPMap*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
     C.ucpmap_getRange(map, start, option, surrogateValue, filter, context, pValue)
     {% end %}
@@ -7678,7 +7678,7 @@ module Win32cr::Globalization
     {% end %}
   end
 
-  def ucptrieGetRange(trie : Win32cr::Globalization::UCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter*, context : Void*, pValue : UInt32*) : Int32
+  def ucptrieGetRange(trie : Win32cr::Globalization::UCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
     C.ucptrie_getRange(trie, start, option, surrogateValue, filter, context, pValue)
     {% end %}
@@ -7744,7 +7744,7 @@ module Win32cr::Globalization
     {% end %}
   end
 
-  def umutablecptrieGetRange(trie : Win32cr::Globalization::UMutableCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter*, context : Void*, pValue : UInt32*) : Int32
+  def umutablecptrieGetRange(trie : Win32cr::Globalization::UMutableCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
     {% if !flag?(:docs) %}
     C.umutablecptrie_getRange(trie, start, option, surrogateValue, filter, context, pValue)
     {% end %}
@@ -8218,7 +8218,7 @@ module Win32cr::Globalization
     {% end %}
   end
 
-  def uSetMemoryFunctions(context : Void*, a : Win32cr::Globalization::UMemAllocFn*, r : Win32cr::Globalization::UMemReallocFn*, f : Win32cr::Globalization::UMemFreeFn*, status : Win32cr::Globalization::UErrorCode*) : Void
+  def uSetMemoryFunctions(context : Void*, a : Win32cr::Globalization::UMemAllocFn, r : Win32cr::Globalization::UMemReallocFn, f : Win32cr::Globalization::UMemFreeFn, status : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
     C.u_setMemoryFunctions(context, a, r, f, status)
     {% end %}
@@ -8452,7 +8452,7 @@ module Win32cr::Globalization
     {% end %}
   end
 
-  def uEnumCharTypes(enumRange : Win32cr::Globalization::UCharEnumTypeRange*, context : Void*) : Void
+  def uEnumCharTypes(enumRange : Win32cr::Globalization::UCharEnumTypeRange, context : Void*) : Void
     {% if !flag?(:docs) %}
     C.u_enumCharTypes(enumRange, context)
     {% end %}
@@ -8488,7 +8488,7 @@ module Win32cr::Globalization
     {% end %}
   end
 
-  def uEnumCharNames(start : Int32, limit : Int32, fn : Win32cr::Globalization::UEnumCharNamesFn*, context : Void*, nameChoice : Win32cr::Globalization::UCharNameChoice, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
+  def uEnumCharNames(start : Int32, limit : Int32, fn : Win32cr::Globalization::UEnumCharNamesFn, context : Void*, nameChoice : Win32cr::Globalization::UCharNameChoice, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
     {% if !flag?(:docs) %}
     C.u_enumCharNames(start, limit, fn, context, nameChoice, pErrorCode)
     {% end %}
@@ -14207,7 +14207,7 @@ module Win32cr::Globalization
     fun ucpmap_get(map : Win32cr::Globalization::UCPMap*, c : Int32) : UInt32
 
     # :nodoc:
-    fun ucpmap_getRange(map : Win32cr::Globalization::UCPMap*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter*, context : Void*, pValue : UInt32*) : Int32
+    fun ucpmap_getRange(map : Win32cr::Globalization::UCPMap*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
 
     # :nodoc:
     fun ucptrie_openFromBinary(type__ : Win32cr::Globalization::UCPTrieType, valueWidth : Win32cr::Globalization::UCPTrieValueWidth, data : Void*, length : Int32, pActualLength : Int32*, pErrorCode : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UCPTrie*
@@ -14225,7 +14225,7 @@ module Win32cr::Globalization
     fun ucptrie_get(trie : Win32cr::Globalization::UCPTrie*, c : Int32) : UInt32
 
     # :nodoc:
-    fun ucptrie_getRange(trie : Win32cr::Globalization::UCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter*, context : Void*, pValue : UInt32*) : Int32
+    fun ucptrie_getRange(trie : Win32cr::Globalization::UCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
 
     # :nodoc:
     fun ucptrie_toBinary(trie : Win32cr::Globalization::UCPTrie*, data : Void*, capacity : Int32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
@@ -14258,7 +14258,7 @@ module Win32cr::Globalization
     fun umutablecptrie_get(trie : Win32cr::Globalization::UMutableCPTrie*, c : Int32) : UInt32
 
     # :nodoc:
-    fun umutablecptrie_getRange(trie : Win32cr::Globalization::UMutableCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter*, context : Void*, pValue : UInt32*) : Int32
+    fun umutablecptrie_getRange(trie : Win32cr::Globalization::UMutableCPTrie*, start : Int32, option : Win32cr::Globalization::UCPMapRangeOption, surrogateValue : UInt32, filter : Win32cr::Globalization::UCPMapValueFilter, context : Void*, pValue : UInt32*) : Int32
 
     # :nodoc:
     fun umutablecptrie_set(trie : Win32cr::Globalization::UMutableCPTrie*, c : Int32, value : UInt32, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
@@ -14495,7 +14495,7 @@ module Win32cr::Globalization
     fun u_cleanup : Void
 
     # :nodoc:
-    fun u_setMemoryFunctions(context : Void*, a : Win32cr::Globalization::UMemAllocFn*, r : Win32cr::Globalization::UMemReallocFn*, f : Win32cr::Globalization::UMemFreeFn*, status : Win32cr::Globalization::UErrorCode*) : Void
+    fun u_setMemoryFunctions(context : Void*, a : Win32cr::Globalization::UMemAllocFn, r : Win32cr::Globalization::UMemReallocFn, f : Win32cr::Globalization::UMemFreeFn, status : Win32cr::Globalization::UErrorCode*) : Void
 
     # :nodoc:
     fun u_catopen(name : Win32cr::Foundation::PSTR, locale : Win32cr::Foundation::PSTR, ec : Win32cr::Globalization::UErrorCode*) : Win32cr::Globalization::UResourceBundle*
@@ -14612,7 +14612,7 @@ module Win32cr::Globalization
     fun u_charType(c : Int32) : Int8
 
     # :nodoc:
-    fun u_enumCharTypes(enumRange : Win32cr::Globalization::UCharEnumTypeRange*, context : Void*) : Void
+    fun u_enumCharTypes(enumRange : Win32cr::Globalization::UCharEnumTypeRange, context : Void*) : Void
 
     # :nodoc:
     fun u_getCombiningClass(c : Int32) : UInt8
@@ -14630,7 +14630,7 @@ module Win32cr::Globalization
     fun u_charFromName(nameChoice : Win32cr::Globalization::UCharNameChoice, name : Win32cr::Foundation::PSTR, pErrorCode : Win32cr::Globalization::UErrorCode*) : Int32
 
     # :nodoc:
-    fun u_enumCharNames(start : Int32, limit : Int32, fn : Win32cr::Globalization::UEnumCharNamesFn*, context : Void*, nameChoice : Win32cr::Globalization::UCharNameChoice, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
+    fun u_enumCharNames(start : Int32, limit : Int32, fn : Win32cr::Globalization::UEnumCharNamesFn, context : Void*, nameChoice : Win32cr::Globalization::UCharNameChoice, pErrorCode : Win32cr::Globalization::UErrorCode*) : Void
 
     # :nodoc:
     fun u_getPropertyName(property : Win32cr::Globalization::UProperty, nameChoice : Win32cr::Globalization::UPropertyNameChoice) : Win32cr::Foundation::PSTR

@@ -29,7 +29,7 @@ module Win32cr::Media::Audio
 
   alias ACMDRIVERENUMCB = Proc(Win32cr::Media::Audio::HACMDRIVERID, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL)
 
-  alias LPACMDRIVERPROC = Proc(LibC::UIntPtrT, Win32cr::Media::Audio::HACMDRIVERID, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT)
+  alias ACMDRIVERPROC = Proc(LibC::UIntPtrT, Win32cr::Media::Audio::HACMDRIVERID, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT)
 
   alias ACMFORMATTAGENUMCBA = Proc(Win32cr::Media::Audio::HACMDRIVERID, Win32cr::Media::Audio::ACMFORMATTAGDETAILSA*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::BOOL)
 

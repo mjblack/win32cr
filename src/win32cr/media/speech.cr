@@ -2075,7 +2075,7 @@ module Win32cr::Media::Speech
     release : Proc(ISpNotifySource*, UInt32),
     set_notify_sink : Proc(ISpNotifySource*, Void*, Win32cr::Foundation::HRESULT),
     set_notify_window_message : Proc(ISpNotifySource*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpNotifySource*, Win32cr::Media::Speech::SPNOTIFYCALLBACK*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
+    set_notify_callback_function : Proc(ISpNotifySource*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_callback_interface : Proc(ISpNotifySource*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_win32_event : Proc(ISpNotifySource*, Win32cr::Foundation::HRESULT),
     wait_for_notify_event : Proc(ISpNotifySource*, UInt32, Win32cr::Foundation::HRESULT),
@@ -2100,7 +2100,7 @@ module Win32cr::Media::Speech
     def set_notify_window_message(this : ISpNotifySource*, hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_window_message.call(this, hWnd, msg, wParam, lParam)
     end
-    def set_notify_callback_function(this : ISpNotifySource*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
+    def set_notify_callback_function(this : ISpNotifySource*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_callback_function.call(this, pfnCallback, wParam, lParam)
     end
     def set_notify_callback_interface(this : ISpNotifySource*, pSpCallback : Void*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
@@ -2153,7 +2153,7 @@ module Win32cr::Media::Speech
     release : Proc(ISpNotifyTranslator*, UInt32),
     notify : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HRESULT),
     init_window_message : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    init_callback : Proc(ISpNotifyTranslator*, Win32cr::Media::Speech::SPNOTIFYCALLBACK*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
+    init_callback : Proc(ISpNotifyTranslator*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     init_sp_notify_callback : Proc(ISpNotifyTranslator*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     init_win32_event : Proc(ISpNotifyTranslator*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
     wait : Proc(ISpNotifyTranslator*, UInt32, Win32cr::Foundation::HRESULT),
@@ -2178,7 +2178,7 @@ module Win32cr::Media::Speech
     def init_window_message(this : ISpNotifyTranslator*, hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.init_window_message.call(this, hWnd, msg, wParam, lParam)
     end
-    def init_callback(this : ISpNotifyTranslator*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
+    def init_callback(this : ISpNotifyTranslator*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.init_callback.call(this, pfnCallback, wParam, lParam)
     end
     def init_sp_notify_callback(this : ISpNotifyTranslator*, pSpCallback : Void*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
@@ -2784,7 +2784,7 @@ module Win32cr::Media::Speech
     release : Proc(ISpEventSource*, UInt32),
     set_notify_sink : Proc(ISpEventSource*, Void*, Win32cr::Foundation::HRESULT),
     set_notify_window_message : Proc(ISpEventSource*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpEventSource*, Win32cr::Media::Speech::SPNOTIFYCALLBACK*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
+    set_notify_callback_function : Proc(ISpEventSource*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_callback_interface : Proc(ISpEventSource*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_win32_event : Proc(ISpEventSource*, Win32cr::Foundation::HRESULT),
     wait_for_notify_event : Proc(ISpEventSource*, UInt32, Win32cr::Foundation::HRESULT),
@@ -2812,7 +2812,7 @@ module Win32cr::Media::Speech
     def set_notify_window_message(this : ISpEventSource*, hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_window_message.call(this, hWnd, msg, wParam, lParam)
     end
-    def set_notify_callback_function(this : ISpEventSource*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
+    def set_notify_callback_function(this : ISpEventSource*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_callback_function.call(this, pfnCallback, wParam, lParam)
     end
     def set_notify_callback_interface(this : ISpEventSource*, pSpCallback : Void*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
@@ -2847,7 +2847,7 @@ module Win32cr::Media::Speech
     release : Proc(ISpEventSource2*, UInt32),
     set_notify_sink : Proc(ISpEventSource2*, Void*, Win32cr::Foundation::HRESULT),
     set_notify_window_message : Proc(ISpEventSource2*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpEventSource2*, Win32cr::Media::Speech::SPNOTIFYCALLBACK*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
+    set_notify_callback_function : Proc(ISpEventSource2*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_callback_interface : Proc(ISpEventSource2*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_win32_event : Proc(ISpEventSource2*, Win32cr::Foundation::HRESULT),
     wait_for_notify_event : Proc(ISpEventSource2*, UInt32, Win32cr::Foundation::HRESULT),
@@ -2876,7 +2876,7 @@ module Win32cr::Media::Speech
     def set_notify_window_message(this : ISpEventSource2*, hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_window_message.call(this, hWnd, msg, wParam, lParam)
     end
-    def set_notify_callback_function(this : ISpEventSource2*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
+    def set_notify_callback_function(this : ISpEventSource2*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_callback_function.call(this, pfnCallback, wParam, lParam)
     end
     def set_notify_callback_interface(this : ISpEventSource2*, pSpCallback : Void*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
@@ -3745,7 +3745,7 @@ module Win32cr::Media::Speech
     release : Proc(ISpVoice*, UInt32),
     set_notify_sink : Proc(ISpVoice*, Void*, Win32cr::Foundation::HRESULT),
     set_notify_window_message : Proc(ISpVoice*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpVoice*, Win32cr::Media::Speech::SPNOTIFYCALLBACK*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
+    set_notify_callback_function : Proc(ISpVoice*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_callback_interface : Proc(ISpVoice*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_win32_event : Proc(ISpVoice*, Win32cr::Foundation::HRESULT),
     wait_for_notify_event : Proc(ISpVoice*, UInt32, Win32cr::Foundation::HRESULT),
@@ -3798,7 +3798,7 @@ module Win32cr::Media::Speech
     def set_notify_window_message(this : ISpVoice*, hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_window_message.call(this, hWnd, msg, wParam, lParam)
     end
-    def set_notify_callback_function(this : ISpVoice*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
+    def set_notify_callback_function(this : ISpVoice*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_callback_function.call(this, pfnCallback, wParam, lParam)
     end
     def set_notify_callback_interface(this : ISpVoice*, pSpCallback : Void*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
@@ -4585,7 +4585,7 @@ module Win32cr::Media::Speech
     release : Proc(ISpRecoContext*, UInt32),
     set_notify_sink : Proc(ISpRecoContext*, Void*, Win32cr::Foundation::HRESULT),
     set_notify_window_message : Proc(ISpRecoContext*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_notify_callback_function : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPNOTIFYCALLBACK*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
+    set_notify_callback_function : Proc(ISpRecoContext*, Win32cr::Media::Speech::SPNOTIFYCALLBACK, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_callback_interface : Proc(ISpRecoContext*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
     set_notify_win32_event : Proc(ISpRecoContext*, Win32cr::Foundation::HRESULT),
     wait_for_notify_event : Proc(ISpRecoContext*, UInt32, Win32cr::Foundation::HRESULT),
@@ -4631,7 +4631,7 @@ module Win32cr::Media::Speech
     def set_notify_window_message(this : ISpRecoContext*, hWnd : Win32cr::Foundation::HWND, msg : UInt32, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_window_message.call(this, hWnd, msg, wParam, lParam)
     end
-    def set_notify_callback_function(this : ISpRecoContext*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
+    def set_notify_callback_function(this : ISpRecoContext*, pfnCallback : Win32cr::Media::Speech::SPNOTIFYCALLBACK, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_notify_callback_function.call(this, pfnCallback, wParam, lParam)
     end
     def set_notify_callback_interface(this : ISpRecoContext*, pSpCallback : Void*, wParam : Win32cr::Foundation::WPARAM, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT

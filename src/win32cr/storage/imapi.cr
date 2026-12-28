@@ -5576,7 +5576,7 @@ module Win32cr::Storage::Imapi
     {% end %}
   end
 
-  def openIMsgOnIStg(lpMsgSess : Win32cr::Storage::Imapi::LPMSGSESS, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpAllocateMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpMalloc : Void*, lpMapiSup : Void*, lpStg : Void*, lpfMsgCallRelease : Win32cr::Storage::Imapi::MSGCALLRELEASE*, ulCallerData : UInt32, ulFlags : UInt32, lppMsg : Void**) : Int32
+  def openIMsgOnIStg(lpMsgSess : Win32cr::Storage::Imapi::LPMSGSESS, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpAllocateMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpMalloc : Void*, lpMapiSup : Void*, lpStg : Void*, lpfMsgCallRelease : Win32cr::Storage::Imapi::MSGCALLRELEASE, ulCallerData : UInt32, ulFlags : UInt32, lppMsg : Void**) : Int32
     {% if !flag?(:docs) %}
     C.OpenIMsgOnIStg(lpMsgSess, lpAllocateBuffer, lpAllocateMore, lpFreeBuffer, lpMalloc, lpMapiSup, lpStg, lpfMsgCallRelease, ulCallerData, ulFlags, lppMsg)
     {% end %}
@@ -5610,7 +5610,7 @@ module Win32cr::Storage::Imapi
     fun CloseIMsgSession(lpMsgSess : Win32cr::Storage::Imapi::LPMSGSESS) : Void
 
     # :nodoc:
-    fun OpenIMsgOnIStg(lpMsgSess : Win32cr::Storage::Imapi::LPMSGSESS, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpAllocateMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpMalloc : Void*, lpMapiSup : Void*, lpStg : Void*, lpfMsgCallRelease : Win32cr::Storage::Imapi::MSGCALLRELEASE*, ulCallerData : UInt32, ulFlags : UInt32, lppMsg : Void**) : Int32
+    fun OpenIMsgOnIStg(lpMsgSess : Win32cr::Storage::Imapi::LPMSGSESS, lpAllocateBuffer : Win32cr::System::AddressBook::LPALLOCATEBUFFER, lpAllocateMore : Win32cr::System::AddressBook::LPALLOCATEMORE, lpFreeBuffer : Win32cr::System::AddressBook::LPFREEBUFFER, lpMalloc : Void*, lpMapiSup : Void*, lpStg : Void*, lpfMsgCallRelease : Win32cr::Storage::Imapi::MSGCALLRELEASE, ulCallerData : UInt32, ulFlags : UInt32, lppMsg : Void**) : Int32
 
     # :nodoc:
     fun GetAttribIMsgOnIStg(lpObject : Void*, lpPropTagArray : Win32cr::System::AddressBook::SPropTagArray*, lppPropAttrArray : Win32cr::Storage::Imapi::SPropAttrArray**) : Win32cr::Foundation::HRESULT

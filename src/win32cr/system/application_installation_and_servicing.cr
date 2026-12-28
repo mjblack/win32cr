@@ -15,7 +15,7 @@ module Win32cr::System::ApplicationInstallationAndServicing
 
   alias INSTALLUI_HANDLERW = Proc(Void*, UInt32, Win32cr::Foundation::PWSTR, Int32)
 
-  alias PINSTALLUI_HANDLER_RECORD = Proc(Void*, UInt32, Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, Int32)
+  alias INSTALLUI_HANDLER_RECORD = Proc(Void*, UInt32, Win32cr::System::ApplicationInstallationAndServicing::MSIHANDLE, Int32)
 
   alias PPATCH_PROGRESS_CALLBACK = Proc(Void*, UInt32, UInt32, Win32cr::Foundation::BOOL)
 
@@ -4250,7 +4250,7 @@ module Win32cr::System::ApplicationInstallationAndServicing
     {% end %}
   end
 
-  def msiSetExternalUIRecord(puiHandler : Win32cr::System::ApplicationInstallationAndServicing::PINSTALLUI_HANDLER_RECORD, dwMessageFilter : UInt32, pvContext : Void*, ppuiPrevHandler : Win32cr::System::ApplicationInstallationAndServicing::PINSTALLUI_HANDLER_RECORD) : UInt32
+  def msiSetExternalUIRecord(puiHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLER_RECORD, dwMessageFilter : UInt32, pvContext : Void*, ppuiPrevHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLER_RECORD*) : UInt32
     {% if !flag?(:docs) %}
     C.MsiSetExternalUIRecord(puiHandler, dwMessageFilter, pvContext, ppuiPrevHandler)
     {% end %}
@@ -6176,7 +6176,7 @@ module Win32cr::System::ApplicationInstallationAndServicing
     fun MsiSetExternalUIW(puiHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLERW, dwMessageFilter : UInt32, pvContext : Void*) : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLERW
 
     # :nodoc:
-    fun MsiSetExternalUIRecord(puiHandler : Win32cr::System::ApplicationInstallationAndServicing::PINSTALLUI_HANDLER_RECORD, dwMessageFilter : UInt32, pvContext : Void*, ppuiPrevHandler : Win32cr::System::ApplicationInstallationAndServicing::PINSTALLUI_HANDLER_RECORD) : UInt32
+    fun MsiSetExternalUIRecord(puiHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLER_RECORD, dwMessageFilter : UInt32, pvContext : Void*, ppuiPrevHandler : Win32cr::System::ApplicationInstallationAndServicing::INSTALLUI_HANDLER_RECORD*) : UInt32
 
     # :nodoc:
     fun MsiEnableLogA(dwLogMode : Win32cr::System::ApplicationInstallationAndServicing::INSTALLLOGMODE, szLogFile : Win32cr::Foundation::PSTR, dwLogAttributes : UInt32) : UInt32

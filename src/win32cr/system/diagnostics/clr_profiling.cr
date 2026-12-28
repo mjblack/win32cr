@@ -4435,8 +4435,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -4510,10 +4510,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -4590,8 +4590,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -4609,8 +4609,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo2*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo2*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo2*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo2*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -4686,10 +4686,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo2*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo2*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo2*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo2*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo2*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo2*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -4743,10 +4743,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo2*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo2*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo2*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo2*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo2*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo2*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -4829,8 +4829,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -4848,8 +4848,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo3*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo3*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -4871,10 +4871,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo3*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo3*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo3*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo3*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -4939,10 +4939,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo3*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo3*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo3*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo3*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo3*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo3*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -4996,10 +4996,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo3*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo3*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo3*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo3*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo3*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo3*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -5065,16 +5065,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo3*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo3*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo3*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo3*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo3*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo3*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo3*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo3*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo3*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -5315,8 +5315,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -5334,8 +5334,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo4*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo4*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -5357,10 +5357,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo4*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo4*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo4*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo4*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo4*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -5435,10 +5435,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo4*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo4*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo4*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo4*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo4*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo4*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -5492,10 +5492,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo4*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo4*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo4*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo4*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo4*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo4*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -5561,16 +5561,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo4*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo4*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo4*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo4*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo4*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo4*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo4*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo4*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo4*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -5650,8 +5650,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -5669,8 +5669,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo5*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo5*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -5692,10 +5692,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo5*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo5*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo5*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo5*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo5*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -5772,10 +5772,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo5*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo5*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo5*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo5*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo5*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo5*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -5829,10 +5829,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo5*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo5*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo5*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo5*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo5*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo5*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -5898,16 +5898,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo5*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo5*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo5*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo5*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo5*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo5*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo5*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo5*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo5*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -5993,8 +5993,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -6012,8 +6012,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo6*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo6*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -6035,10 +6035,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo6*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo6*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo6*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo6*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo6*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -6116,10 +6116,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo6*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo6*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo6*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo6*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo6*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo6*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -6173,10 +6173,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo6*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo6*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo6*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo6*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo6*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo6*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -6242,16 +6242,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo6*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo6*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo6*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo6*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo6*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo6*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo6*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo6*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo6*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -6340,8 +6340,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -6359,8 +6359,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo7*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo7*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -6382,10 +6382,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo7*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo7*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo7*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo7*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo7*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -6466,10 +6466,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo7*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo7*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo7*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo7*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo7*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo7*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -6523,10 +6523,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo7*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo7*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo7*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo7*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo7*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo7*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -6592,16 +6592,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo7*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo7*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo7*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo7*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo7*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo7*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo7*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo7*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo7*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -6699,8 +6699,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -6718,8 +6718,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo8*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo8*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -6741,10 +6741,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo8*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo8*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo8*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -6828,10 +6828,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo8*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo8*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo8*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo8*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo8*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo8*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -6885,10 +6885,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo8*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo8*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo8*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo8*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo8*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo8*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -6954,16 +6954,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo8*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo8*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo8*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo8*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo8*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo8*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo8*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo8*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo8*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -7070,8 +7070,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -7089,8 +7089,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo9*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo9*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -7112,10 +7112,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo9*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo9*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo9*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo9*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo9*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -7202,10 +7202,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo9*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo9*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo9*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo9*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo9*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo9*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -7259,10 +7259,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo9*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo9*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo9*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo9*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo9*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo9*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -7328,16 +7328,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo9*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo9*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo9*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo9*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo9*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo9*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo9*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo9*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo9*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -7453,8 +7453,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -7472,8 +7472,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo10*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo10*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -7495,10 +7495,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo10*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo10*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo10*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo10*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo10*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -7591,10 +7591,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo10*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo10*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo10*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo10*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo10*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo10*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -7648,10 +7648,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo10*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo10*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo10*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo10*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo10*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo10*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -7717,16 +7717,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo10*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo10*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo10*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo10*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo10*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo10*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo10*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo10*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo10*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -7860,8 +7860,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -7879,8 +7879,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo11*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo11*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -7902,10 +7902,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo11*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo11*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo11*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo11*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo11*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -8000,10 +8000,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo11*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo11*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo11*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo11*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo11*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo11*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -8057,10 +8057,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo11*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo11*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo11*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo11*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo11*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo11*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -8126,16 +8126,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo11*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo11*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo11*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo11*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo11*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo11*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo11*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo11*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo11*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -8275,8 +8275,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -8294,8 +8294,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo12*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo12*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -8317,10 +8317,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo12*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo12*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo12*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo12*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo12*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -8422,10 +8422,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo12*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo12*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo12*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo12*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo12*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo12*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -8479,10 +8479,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo12*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo12*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo12*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo12*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo12*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo12*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -8548,16 +8548,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo12*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo12*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo12*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo12*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo12*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo12*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo12*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo12*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo12*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -8718,8 +8718,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -8737,8 +8737,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo13*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo13*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -8760,10 +8760,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo13*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo13*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo13*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo13*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo13*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -8868,10 +8868,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo13*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo13*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo13*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo13*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo13*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo13*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -8925,10 +8925,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo13*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo13*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo13*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo13*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo13*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo13*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -8994,16 +8994,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo13*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo13*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo13*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo13*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo13*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo13*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo13*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo13*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo13*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -9173,8 +9173,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_class_id_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     get_function_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, Win32cr::Foundation::HRESULT),
     set_event_mask : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper, Win32cr::Foundation::HRESULT),
     get_token_and_meta_data_from_function : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
     get_module_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt8**, UInt32, UInt32*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_module_meta_data : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
@@ -9192,8 +9192,8 @@ module Win32cr::System::Diagnostics::ClrProfiling
     begin_inproc_debugging : Proc(ICorProfilerInfo14*, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Foundation::HRESULT),
     end_inproc_debugging : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT),
     get_il_to_native_mapping : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*, Win32cr::Foundation::HRESULT),
-    do_stack_snapshot : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*, Win32cr::Foundation::HRESULT),
+    do_stack_snapshot : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, UInt32, Void*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks2 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2, Win32cr::Foundation::HRESULT),
     get_function_info2 : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, LibC::UIntPtrT*, UInt32*, UInt32, UInt32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     get_string_layout : Proc(ICorProfilerInfo14*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
     get_class_layout : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
@@ -9215,10 +9215,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_notified_exception_clause_info : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_EX_CLAUSE_INFO*, Win32cr::Foundation::HRESULT),
     enum_ji_ted_functions : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
     request_profiler_detach : Proc(ICorProfilerInfo14*, UInt32, Win32cr::Foundation::HRESULT),
-    set_function_id_mapper2 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, Void*, Win32cr::Foundation::HRESULT),
+    set_function_id_mapper2 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, Void*, Win32cr::Foundation::HRESULT),
     get_string_layout2 : Proc(ICorProfilerInfo14*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*, Win32cr::Foundation::HRESULT),
-    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3 : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3, Win32cr::Foundation::HRESULT),
+    set_enter_leave_function_hooks3_with_info : Proc(ICorProfilerInfo14*, Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo, Win32cr::Foundation::HRESULT),
     get_function_enter3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*, Win32cr::Foundation::HRESULT),
     get_function_leave3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_RANGE*, Win32cr::Foundation::HRESULT),
     get_function_tailcall3_info : Proc(ICorProfilerInfo14*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
@@ -9269,7 +9269,7 @@ module Win32cr::System::Diagnostics::ClrProfiling
     get_object_id_from_handle : Proc(ICorProfilerInfo14*, Void**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
     enumerate_non_gc_objects : Proc(ICorProfilerInfo14*, Void**, Win32cr::Foundation::HRESULT),
     get_non_gc_heap_bounds : Proc(ICorProfilerInfo14*, UInt32, UInt32*, Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_NONGC_HEAP_RANGE*, Win32cr::Foundation::HRESULT),
-    event_pipe_create_provider2 : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::ClrProfiling::EventPipeProviderCallback*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    event_pipe_create_provider2 : Proc(ICorProfilerInfo14*, Win32cr::Foundation::PWSTR, Win32cr::System::Diagnostics::ClrProfiling::EventPipeProviderCallback, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
 
 
   @[Extern]
@@ -9326,10 +9326,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def set_event_mask(this : ICorProfilerInfo14*, dwEvents : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_event_mask.call(this, dwEvents)
     end
-    def set_enter_leave_function_hooks(this : ICorProfilerInfo14*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks(this : ICorProfilerInfo14*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
-    def set_function_id_mapper(this : ICorProfilerInfo14*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper(this : ICorProfilerInfo14*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper.call(this, pFunc)
     end
     def get_token_and_meta_data_from_function(this : ICorProfilerInfo14*, functionId : LibC::UIntPtrT, riid : LibC::GUID*, ppImport : Void**, pToken : UInt32*) : Win32cr::Foundation::HRESULT
@@ -9383,10 +9383,10 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_il_to_native_mapping(this : ICorProfilerInfo14*, functionId : LibC::UIntPtrT, cMap : UInt32, pcMap : UInt32*, map : Win32cr::System::Diagnostics::ClrProfiling::COR_DEBUG_IL_TO_NATIVE_MAP*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_il_to_native_mapping.call(this, functionId, cMap, pcMap, map)
     end
-    def do_stack_snapshot(this : ICorProfilerInfo14*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback*, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
+    def do_stack_snapshot(this : ICorProfilerInfo14*, thread : LibC::UIntPtrT, callback : Win32cr::System::Diagnostics::ClrProfiling::StackSnapshotCallback, infoFlags : UInt32, clientData : Void*, context : UInt8*, contextSize : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.do_stack_snapshot.call(this, thread, callback, infoFlags, clientData, context, contextSize)
     end
-    def set_enter_leave_function_hooks2(this : ICorProfilerInfo14*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2*, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2*, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks2(this : ICorProfilerInfo14*, pFuncEnter : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter2, pFuncLeave : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave2, pFuncTailcall : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall2) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks2.call(this, pFuncEnter, pFuncLeave, pFuncTailcall)
     end
     def get_function_info2(this : ICorProfilerInfo14*, funcId : LibC::UIntPtrT, frameInfo : LibC::UIntPtrT, pClassId : LibC::UIntPtrT*, pModuleId : LibC::UIntPtrT*, pToken : UInt32*, cTypeArgs : UInt32, pcTypeArgs : UInt32*, typeArgs : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
@@ -9452,16 +9452,16 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def request_profiler_detach(this : ICorProfilerInfo14*, dwExpectedCompletionMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.request_profiler_detach.call(this, dwExpectedCompletionMilliseconds)
     end
-    def set_function_id_mapper2(this : ICorProfilerInfo14*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2*, clientData : Void*) : Win32cr::Foundation::HRESULT
+    def set_function_id_mapper2(this : ICorProfilerInfo14*, pFunc : Win32cr::System::Diagnostics::ClrProfiling::FunctionIDMapper2, clientData : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_function_id_mapper2.call(this, pFunc, clientData)
     end
     def get_string_layout2(this : ICorProfilerInfo14*, pStringLengthOffset : UInt32*, pBufferOffset : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_string_layout2.call(this, pStringLengthOffset, pBufferOffset)
     end
-    def set_enter_leave_function_hooks3(this : ICorProfilerInfo14*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3*, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3*, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3(this : ICorProfilerInfo14*, pFuncEnter3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3, pFuncLeave3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3, pFuncTailcall3 : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3.call(this, pFuncEnter3, pFuncLeave3, pFuncTailcall3)
     end
-    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo14*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo*, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo*, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo*) : Win32cr::Foundation::HRESULT
+    def set_enter_leave_function_hooks3_with_info(this : ICorProfilerInfo14*, pFuncEnter3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionEnter3WithInfo, pFuncLeave3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionLeave3WithInfo, pFuncTailcall3WithInfo : Win32cr::System::Diagnostics::ClrProfiling::FunctionTailcall3WithInfo) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_enter_leave_function_hooks3_with_info.call(this, pFuncEnter3WithInfo, pFuncLeave3WithInfo, pFuncTailcall3WithInfo)
     end
     def get_function_enter3_info(this : ICorProfilerInfo14*, functionId : LibC::UIntPtrT, eltInfo : LibC::UIntPtrT, pFrameInfo : LibC::UIntPtrT*, pcbArgumentInfo : UInt32*, pArgumentInfo : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_FUNCTION_ARGUMENT_INFO*) : Win32cr::Foundation::HRESULT
@@ -9614,7 +9614,7 @@ module Win32cr::System::Diagnostics::ClrProfiling
     def get_non_gc_heap_bounds(this : ICorProfilerInfo14*, cObjectRanges : UInt32, pcObjectRanges : UInt32*, ranges : Win32cr::System::Diagnostics::ClrProfiling::COR_PRF_NONGC_HEAP_RANGE*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_non_gc_heap_bounds.call(this, cObjectRanges, pcObjectRanges, ranges)
     end
-    def event_pipe_create_provider2(this : ICorProfilerInfo14*, providerName : Win32cr::Foundation::PWSTR, pCallback : Win32cr::System::Diagnostics::ClrProfiling::EventPipeProviderCallback*, pProvider : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
+    def event_pipe_create_provider2(this : ICorProfilerInfo14*, providerName : Win32cr::Foundation::PWSTR, pCallback : Win32cr::System::Diagnostics::ClrProfiling::EventPipeProviderCallback, pProvider : LibC::UIntPtrT*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.event_pipe_create_provider2.call(this, providerName, pCallback, pProvider)
     end
 

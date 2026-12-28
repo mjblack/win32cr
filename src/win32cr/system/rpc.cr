@@ -1191,9 +1191,9 @@ module Win32cr::System::Rpc
   @[Extern]
   struct RPC_DISPATCH_TABLE
     property dispatch_table_count : UInt32
-    property dispatch_table : Win32cr::System::Rpc::RPC_DISPATCH_FUNCTION
+    property dispatch_table : Win32cr::System::Rpc::RPC_DISPATCH_FUNCTION*
     property reserved : LibC::IntPtrT
-    def initialize(@dispatch_table_count : UInt32, @dispatch_table : Win32cr::System::Rpc::RPC_DISPATCH_FUNCTION, @reserved : LibC::IntPtrT)
+    def initialize(@dispatch_table_count : UInt32, @dispatch_table : Win32cr::System::Rpc::RPC_DISPATCH_FUNCTION*, @reserved : LibC::IntPtrT)
     end
   end
 
@@ -3700,19 +3700,19 @@ module Win32cr::System::Rpc
     {% end %}
   end
 
-  def iRpcServerRegisterForwardFunction(pForwardFunction : Win32cr::System::Rpc::RPC_FORWARD_FUNCTION*) : Win32cr::System::Rpc::RPC_STATUS
+  def iRpcServerRegisterForwardFunction(pForwardFunction : Win32cr::System::Rpc::RPC_FORWARD_FUNCTION) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
     C.I_RpcServerRegisterForwardFunction(pForwardFunction)
     {% end %}
   end
 
-  def iRpcServerInqAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN*
+  def iRpcServerInqAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN
     {% if !flag?(:docs) %}
     C.I_RpcServerInqAddressChangeFn
     {% end %}
   end
 
-  def iRpcServerSetAddressChangeFn(pAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN*) : Win32cr::System::Rpc::RPC_STATUS
+  def iRpcServerSetAddressChangeFn(pAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN) : Win32cr::System::Rpc::RPC_STATUS
     {% if !flag?(:docs) %}
     C.I_RpcServerSetAddressChangeFn(pAddressChangeFn)
     {% end %}
@@ -6195,13 +6195,13 @@ module Win32cr::System::Rpc
     fun I_RpcSsDontSerializeContext : Void
 
     # :nodoc:
-    fun I_RpcServerRegisterForwardFunction(pForwardFunction : Win32cr::System::Rpc::RPC_FORWARD_FUNCTION*) : Win32cr::System::Rpc::RPC_STATUS
+    fun I_RpcServerRegisterForwardFunction(pForwardFunction : Win32cr::System::Rpc::RPC_FORWARD_FUNCTION) : Win32cr::System::Rpc::RPC_STATUS
 
     # :nodoc:
-    fun I_RpcServerInqAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN*
+    fun I_RpcServerInqAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN
 
     # :nodoc:
-    fun I_RpcServerSetAddressChangeFn(pAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN*) : Win32cr::System::Rpc::RPC_STATUS
+    fun I_RpcServerSetAddressChangeFn(pAddressChangeFn : Win32cr::System::Rpc::RPC_ADDRESS_CHANGE_FN) : Win32cr::System::Rpc::RPC_STATUS
 
     # :nodoc:
     fun I_RpcServerInqLocalConnAddress(binding : Void*, buffer : Void*, buffer_size : UInt32*, address_format : UInt32*) : Win32cr::System::Rpc::RPC_STATUS
