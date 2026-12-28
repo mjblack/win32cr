@@ -3,6 +3,7 @@ require "./../ui/controls.cr"
 require "./../system/variant.cr"
 require "./../system/com.cr"
 require "./../system/search.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Data::HtmlHelp
   extend self
@@ -946,26 +947,25 @@ module Win32cr::Data::HtmlHelp
 
   end
 
+  # Loaded from `hhctrl.ocx` at runtime: there is no import library for it.
   def htmlHelpA(hwndCaller : Win32cr::Foundation::HWND, pszFile : Win32cr::Foundation::PSTR, uCommand : Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, dwData : LibC::UIntPtrT) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.HtmlHelpA(hwndCaller, pszFile, uCommand, dwData)
+    Win32cr::LibCBridge.proc("hhctrl.ocx", "HtmlHelpA", Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PSTR, Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, LibC::UIntPtrT, Win32cr::Foundation::HWND)).call(hwndCaller, pszFile, uCommand, dwData)
     {% end %}
   end
 
+  # Loaded from `hhctrl.ocx` at runtime: there is no import library for it.
   def htmlHelpW(hwndCaller : Win32cr::Foundation::HWND, pszFile : Win32cr::Foundation::PWSTR, uCommand : Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, dwData : LibC::UIntPtrT) : Win32cr::Foundation::HWND
     {% if !flag?(:docs) %}
-    C.HtmlHelpW(hwndCaller, pszFile, uCommand, dwData)
+    Win32cr::LibCBridge.proc("hhctrl.ocx", "HtmlHelpW", Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, LibC::UIntPtrT, Win32cr::Foundation::HWND)).call(hwndCaller, pszFile, uCommand, dwData)
     {% end %}
   end
 
-  @[Link("hhctrl.ocx")]
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun HtmlHelpA(hwndCaller : Win32cr::Foundation::HWND, pszFile : Win32cr::Foundation::PSTR, uCommand : Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, dwData : LibC::UIntPtrT) : Win32cr::Foundation::HWND
+    # HtmlHelpA is loaded from hhctrl.ocx at runtime; there is no import library.
 
-    # :nodoc:
-    fun HtmlHelpW(hwndCaller : Win32cr::Foundation::HWND, pszFile : Win32cr::Foundation::PWSTR, uCommand : Win32cr::Data::HtmlHelp::HTML_HELP_COMMAND, dwData : LibC::UIntPtrT) : Win32cr::Foundation::HWND
+    # HtmlHelpW is loaded from hhctrl.ocx at runtime; there is no import library.
 
   end
   {% end %}

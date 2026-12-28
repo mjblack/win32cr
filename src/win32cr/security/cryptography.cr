@@ -10403,15 +10403,17 @@ module Win32cr::Security::Cryptography
 
   end
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def systemPrng(pbRandomData : UInt8*, cbRandomData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.SystemPrng(pbRandomData, cbRandomData)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "SystemPrng", Proc(UInt8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL)).call(pbRandomData, cbRandomData)
     {% end %}
   end
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def processPrng(pbData : UInt8*, cbData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ProcessPrng(pbData, cbData)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "ProcessPrng", Proc(UInt8*, LibC::UIntPtrT, Win32cr::Foundation::BOOL)).call(pbData, cbData)
     {% end %}
   end
 
@@ -12609,63 +12611,73 @@ module Win32cr::Security::Cryptography
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signError : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignError
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignError", Proc(Win32cr::Foundation::HRESULT)).call()
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerFreeSignerContext(pSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerFreeSignerContext(pSignerContext)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerFreeSignerContext", Proc(Win32cr::Security::Cryptography::SIGNER_CONTEXT*, Win32cr::Foundation::HRESULT)).call(pSignerContext)
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerSign(pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pSignerCert : Win32cr::Security::Cryptography::SIGNER_CERT*, pSignatureInfo : Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, pProviderInfo : Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerSign(pSubjectInfo, pSignerCert, pSignatureInfo, pProviderInfo, pwszHttpTimeStamp, psRequest, pSipData)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerSign", Proc(Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, Win32cr::Security::Cryptography::SIGNER_CERT*, Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, Void*, Win32cr::Foundation::HRESULT)).call(pSubjectInfo, pSignerCert, pSignatureInfo, pProviderInfo, pwszHttpTimeStamp, psRequest, pSipData)
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerSignEx(dwFlags : Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pSignerCert : Win32cr::Security::Cryptography::SIGNER_CERT*, pSignatureInfo : Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, pProviderInfo : Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerSignEx(dwFlags, pSubjectInfo, pSignerCert, pSignatureInfo, pProviderInfo, pwszHttpTimeStamp, psRequest, pSipData, ppSignerContext)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerSignEx", Proc(Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, Win32cr::Security::Cryptography::SIGNER_CERT*, Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, Void*, Win32cr::Security::Cryptography::SIGNER_CONTEXT**, Win32cr::Foundation::HRESULT)).call(dwFlags, pSubjectInfo, pSignerCert, pSignatureInfo, pProviderInfo, pwszHttpTimeStamp, psRequest, pSipData, ppSignerContext)
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerSignEx2(dwFlags : Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pSignerCert : Win32cr::Security::Cryptography::SIGNER_CERT*, pSignatureInfo : Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, pProviderInfo : Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, dwTimestampFlags : Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, pszTimestampAlgorithmOid : Win32cr::Foundation::PSTR, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**, pCryptoPolicy : Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, pReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerSignEx2(dwFlags, pSubjectInfo, pSignerCert, pSignatureInfo, pProviderInfo, dwTimestampFlags, pszTimestampAlgorithmOid, pwszHttpTimeStamp, psRequest, pSipData, ppSignerContext, pCryptoPolicy, pReserved)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerSignEx2", Proc(Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, Win32cr::Security::Cryptography::SIGNER_CERT*, Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, Win32cr::Foundation::PSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, Void*, Win32cr::Security::Cryptography::SIGNER_CONTEXT**, Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, Void*, Win32cr::Foundation::HRESULT)).call(dwFlags, pSubjectInfo, pSignerCert, pSignatureInfo, pProviderInfo, dwTimestampFlags, pszTimestampAlgorithmOid, pwszHttpTimeStamp, psRequest, pSipData, ppSignerContext, pCryptoPolicy, pReserved)
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerSignEx3(dwFlags : Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pSignerCert : Win32cr::Security::Cryptography::SIGNER_CERT*, pSignatureInfo : Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, pProviderInfo : Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, dwTimestampFlags : Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, pszTimestampAlgorithmOid : Win32cr::Foundation::PSTR, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**, pCryptoPolicy : Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, pDigestSignInfo : Win32cr::Security::Cryptography::SIGNER_DIGEST_SIGN_INFO*, pReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerSignEx3(dwFlags, pSubjectInfo, pSignerCert, pSignatureInfo, pProviderInfo, dwTimestampFlags, pszTimestampAlgorithmOid, pwszHttpTimeStamp, psRequest, pSipData, ppSignerContext, pCryptoPolicy, pDigestSignInfo, pReserved)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerSignEx3", Proc(Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, Win32cr::Security::Cryptography::SIGNER_CERT*, Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, Win32cr::Foundation::PSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, Void*, Win32cr::Security::Cryptography::SIGNER_CONTEXT**, Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, Win32cr::Security::Cryptography::SIGNER_DIGEST_SIGN_INFO*, Void*, Win32cr::Foundation::HRESULT)).call(dwFlags, pSubjectInfo, pSignerCert, pSignatureInfo, pProviderInfo, dwTimestampFlags, pszTimestampAlgorithmOid, pwszHttpTimeStamp, psRequest, pSipData, ppSignerContext, pCryptoPolicy, pDigestSignInfo, pReserved)
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerTimeStamp(pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerTimeStamp(pSubjectInfo, pwszHttpTimeStamp, psRequest, pSipData)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerTimeStamp", Proc(Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, Void*, Win32cr::Foundation::HRESULT)).call(pSubjectInfo, pwszHttpTimeStamp, psRequest, pSipData)
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerTimeStampEx(dwFlags : UInt32, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerTimeStampEx(dwFlags, pSubjectInfo, pwszHttpTimeStamp, psRequest, pSipData, ppSignerContext)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerTimeStampEx", Proc(UInt32, Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, Void*, Win32cr::Security::Cryptography::SIGNER_CONTEXT**, Win32cr::Foundation::HRESULT)).call(dwFlags, pSubjectInfo, pwszHttpTimeStamp, psRequest, pSipData, ppSignerContext)
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerTimeStampEx2(dwFlags : Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, dwAlgId : Win32cr::Security::Cryptography::ALG_ID, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerTimeStampEx2(dwFlags, pSubjectInfo, pwszHttpTimeStamp, dwAlgId, psRequest, pSipData, ppSignerContext)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerTimeStampEx2", Proc(Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::ALG_ID, Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, Void*, Win32cr::Security::Cryptography::SIGNER_CONTEXT**, Win32cr::Foundation::HRESULT)).call(dwFlags, pSubjectInfo, pwszHttpTimeStamp, dwAlgId, psRequest, pSipData, ppSignerContext)
     {% end %}
   end
 
+  # Loaded from `mssign32.dll` at runtime: there is no import library for it.
   def signerTimeStampEx3(dwFlags : Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, dwIndex : UInt32, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, pszAlgorithmOid : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**, pCryptoPolicy : Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, pReserved : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.SignerTimeStampEx3(dwFlags, dwIndex, pSubjectInfo, pwszHttpTimeStamp, pszAlgorithmOid, psRequest, pSipData, ppSignerContext, pCryptoPolicy, pReserved)
+    Win32cr::LibCBridge.proc("mssign32.dll", "SignerTimeStampEx3", Proc(Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, UInt32, Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, Void*, Win32cr::Security::Cryptography::SIGNER_CONTEXT**, Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, Void*, Win32cr::Foundation::HRESULT)).call(dwFlags, dwIndex, pSubjectInfo, pwszHttpTimeStamp, pszAlgorithmOid, psRequest, pSipData, ppSignerContext, pCryptoPolicy, pReserved)
     {% end %}
   end
 
@@ -12783,147 +12795,188 @@ module Win32cr::Security::Cryptography
     {% end %}
   end
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def getToken(cPolicyChain : UInt32, pPolicyChain : Win32cr::Security::Cryptography::POLICY_ELEMENT*, securityToken : Win32cr::Security::Cryptography::GENERIC_XML_TOKEN**, phProofTokenCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetToken(cPolicyChain, pPolicyChain, securityToken, phProofTokenCrypto)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def manageCardSpace : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ManageCardSpace
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def importInformationCard(fileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ImportInformationCard(fileName)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def encrypt(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, fOAEP : Win32cr::Foundation::BOOL, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.Encrypt(hCrypto, fOAEP, cbInData, pInData, pcbOutData, ppOutData)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def decrypt(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, fOAEP : Win32cr::Foundation::BOOL, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.Decrypt(hCrypto, fOAEP, cbInData, pInData, pcbOutData, ppOutData)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def signHash(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbHash : UInt32, pHash : UInt8*, hashAlgOid : Win32cr::Foundation::PWSTR, pcbSig : UInt32*, ppSig : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.SignHash(hCrypto, cbHash, pHash, hashAlgOid, pcbSig, ppSig)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def verifyHash(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbHash : UInt32, pHash : UInt8*, hashAlgOid : Win32cr::Foundation::PWSTR, cbSig : UInt32, pSig : UInt8*, pfVerified : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.VerifyHash(hCrypto, cbHash, pHash, hashAlgOid, cbSig, pSig, pfVerified)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def getCryptoTransform(hSymmetricCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, mode : UInt32, padding : Win32cr::Security::Cryptography::PaddingMode, feedbackSize : UInt32, direction : Win32cr::Security::Cryptography::Direction, cbIV : UInt32, pIV : UInt8*, pphTransform : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetCryptoTransform(hSymmetricCrypto, mode, padding, feedbackSize, direction, cbIV, pIV, pphTransform)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def getKeyedHash(hSymmetricCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, pphHash : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetKeyedHash(hSymmetricCrypto, pphHash)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def transformBlock(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.TransformBlock(hCrypto, cbInData, pInData, pcbOutData, ppOutData)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def transformFinalBlock(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.TransformFinalBlock(hCrypto, cbInData, pInData, pcbOutData, ppOutData)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def hashCore(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbInData : UInt32, pInData : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.HashCore(hCrypto, cbInData, pInData)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def hashFinal(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.HashFinal(hCrypto, cbInData, pInData, pcbOutData, ppOutData)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def freeToken(pAllocMemory : Win32cr::Security::Cryptography::GENERIC_XML_TOKEN*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FreeToken(pAllocMemory)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def closeCryptoHandle(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.CloseCryptoHandle(hCrypto)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def generateDerivedKey(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbLabel : UInt32, pLabel : UInt8*, cbNonce : UInt32, pNonce : UInt8*, derivedKeyLength : UInt32, offset : UInt32, algId : Win32cr::Foundation::PWSTR, pcbKey : UInt32*, ppKey : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GenerateDerivedKey(hCrypto, cbLabel, pLabel, cbNonce, pNonce, derivedKeyLength, offset, algId, pcbKey, ppKey)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def getBrowserToken(dwParamType : UInt32, pParam : Void*, pcbToken : UInt32*, ppToken : UInt8**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetBrowserToken(dwParamType, pParam, pcbToken, ppToken)
     {% end %}
   end
+{% end %}
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def getCipherInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_CIPHER_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.GetCipherInterface(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "GetCipherInterface", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::BCRYPT_CIPHER_FUNCTION_TABLE**, UInt32, Win32cr::Foundation::NTSTATUS)).call(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
     {% end %}
   end
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def getHashInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_HASH_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.GetHashInterface(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "GetHashInterface", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::BCRYPT_HASH_FUNCTION_TABLE**, UInt32, Win32cr::Foundation::NTSTATUS)).call(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
     {% end %}
   end
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def getAsymmetricEncryptionInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_ASYMMETRIC_ENCRYPTION_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.GetAsymmetricEncryptionInterface(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "GetAsymmetricEncryptionInterface", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::BCRYPT_ASYMMETRIC_ENCRYPTION_FUNCTION_TABLE**, UInt32, Win32cr::Foundation::NTSTATUS)).call(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
     {% end %}
   end
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def getSecretAgreementInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_SECRET_AGREEMENT_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.GetSecretAgreementInterface(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "GetSecretAgreementInterface", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::BCRYPT_SECRET_AGREEMENT_FUNCTION_TABLE**, UInt32, Win32cr::Foundation::NTSTATUS)).call(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
     {% end %}
   end
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def getSignatureInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_SIGNATURE_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.GetSignatureInterface(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "GetSignatureInterface", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::BCRYPT_SIGNATURE_FUNCTION_TABLE**, UInt32, Win32cr::Foundation::NTSTATUS)).call(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
     {% end %}
   end
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def getRngInterface(pszProviderName : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_RNG_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.GetRngInterface(pszProviderName, ppFunctionTable, dwFlags)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "GetRngInterface", Proc(Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::BCRYPT_RNG_FUNCTION_TABLE**, UInt32, Win32cr::Foundation::NTSTATUS)).call(pszProviderName, ppFunctionTable, dwFlags)
     {% end %}
   end
 
+  # Loaded from `bcryptprimitives.dll` at runtime: there is no import library for it.
   def getKeyDerivationInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_KEY_DERIVATION_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
     {% if !flag?(:docs) %}
-    C.GetKeyDerivationInterface(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
+    Win32cr::LibCBridge.proc("bcryptprimitives.dll", "GetKeyDerivationInterface", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Security::Cryptography::BCRYPT_KEY_DERIVATION_FUNCTION_TABLE**, UInt32, Win32cr::Foundation::NTSTATUS)).call(pszProviderName, pszAlgId, ppFunctionTable, dwFlags)
     {% end %}
   end
 
@@ -13233,23 +13286,21 @@ module Win32cr::Security::Cryptography
     {% end %}
   end
 
-  @[Link("bcryptprimitives")]
   @[Link("advapi32")]
   @[Link("bcrypt")]
   @[Link("ncrypt")]
   @[Link("crypt32")]
   @[Link("wintrust")]
   @[Link("cryptnet")]
-  @[Link("mssign32")]
   @[Link("cryptxml")]
+  {% if flag?(:i386) || flag?(:x86_64) %}
   @[Link("infocardapi")]
+  {% end %}
   {% if !flag?(:docs) %}
   lib C
-    # :nodoc:
-    fun SystemPrng(pbRandomData : UInt8*, cbRandomData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
+    # SystemPrng is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun ProcessPrng(pbData : UInt8*, cbData : LibC::UIntPtrT) : Win32cr::Foundation::BOOL
+    # ProcessPrng is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
     # :nodoc:
     fun CryptAcquireContextA(phProv : LibC::UIntPtrT*, szContainer : Win32cr::Foundation::PSTR, szProvider : Win32cr::Foundation::PSTR, dwProvType : UInt32, dwFlags : UInt32) : Win32cr::Foundation::BOOL
@@ -14350,35 +14401,25 @@ module Win32cr::Security::Cryptography
     # :nodoc:
     fun NCryptStreamClose(hStream : Win32cr::Security::NCRYPT_STREAM_HANDLE) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun SignError : Win32cr::Foundation::HRESULT
+    # SignError is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerFreeSignerContext(pSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT*) : Win32cr::Foundation::HRESULT
+    # SignerFreeSignerContext is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerSign(pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pSignerCert : Win32cr::Security::Cryptography::SIGNER_CERT*, pSignatureInfo : Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, pProviderInfo : Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*) : Win32cr::Foundation::HRESULT
+    # SignerSign is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerSignEx(dwFlags : Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pSignerCert : Win32cr::Security::Cryptography::SIGNER_CERT*, pSignatureInfo : Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, pProviderInfo : Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**) : Win32cr::Foundation::HRESULT
+    # SignerSignEx is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerSignEx2(dwFlags : Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pSignerCert : Win32cr::Security::Cryptography::SIGNER_CERT*, pSignatureInfo : Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, pProviderInfo : Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, dwTimestampFlags : Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, pszTimestampAlgorithmOid : Win32cr::Foundation::PSTR, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**, pCryptoPolicy : Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, pReserved : Void*) : Win32cr::Foundation::HRESULT
+    # SignerSignEx2 is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerSignEx3(dwFlags : Win32cr::Security::Cryptography::SIGNER_SIGN_FLAGS, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pSignerCert : Win32cr::Security::Cryptography::SIGNER_CERT*, pSignatureInfo : Win32cr::Security::Cryptography::SIGNER_SIGNATURE_INFO*, pProviderInfo : Win32cr::Security::Cryptography::SIGNER_PROVIDER_INFO*, dwTimestampFlags : Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, pszTimestampAlgorithmOid : Win32cr::Foundation::PSTR, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**, pCryptoPolicy : Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, pDigestSignInfo : Win32cr::Security::Cryptography::SIGNER_DIGEST_SIGN_INFO*, pReserved : Void*) : Win32cr::Foundation::HRESULT
+    # SignerSignEx3 is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerTimeStamp(pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*) : Win32cr::Foundation::HRESULT
+    # SignerTimeStamp is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerTimeStampEx(dwFlags : UInt32, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**) : Win32cr::Foundation::HRESULT
+    # SignerTimeStampEx is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerTimeStampEx2(dwFlags : Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, dwAlgId : Win32cr::Security::Cryptography::ALG_ID, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**) : Win32cr::Foundation::HRESULT
+    # SignerTimeStampEx2 is loaded from mssign32.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun SignerTimeStampEx3(dwFlags : Win32cr::Security::Cryptography::SIGNER_TIMESTAMP_FLAGS, dwIndex : UInt32, pSubjectInfo : Win32cr::Security::Cryptography::SIGNER_SUBJECT_INFO*, pwszHttpTimeStamp : Win32cr::Foundation::PWSTR, pszAlgorithmOid : Win32cr::Foundation::PWSTR, psRequest : Win32cr::Security::Cryptography::CRYPT_ATTRIBUTES*, pSipData : Void*, ppSignerContext : Win32cr::Security::Cryptography::SIGNER_CONTEXT**, pCryptoPolicy : Win32cr::Security::Cryptography::CERT_STRONG_SIGN_PARA*, pReserved : Void*) : Win32cr::Foundation::HRESULT
+    # SignerTimeStampEx3 is loaded from mssign32.dll at runtime; there is no import library.
 
     # :nodoc:
     fun CryptXmlClose(hCryptXml : Void*) : Win32cr::Foundation::HRESULT
@@ -14437,77 +14478,104 @@ module Win32cr::Security::Cryptography
     # :nodoc:
     fun CryptXmlEnumAlgorithmInfo(dwGroupId : UInt32, dwFlags : UInt32, pvArg : Void*, pfnEnumAlgInfo : Win32cr::Security::Cryptography::PFN_CRYPT_XML_ENUM_ALG_INFO) : Win32cr::Foundation::HRESULT
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun GetToken(cPolicyChain : UInt32, pPolicyChain : Win32cr::Security::Cryptography::POLICY_ELEMENT*, securityToken : Win32cr::Security::Cryptography::GENERIC_XML_TOKEN**, phProofTokenCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun ManageCardSpace : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun ImportInformationCard(fileName : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun Encrypt(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, fOAEP : Win32cr::Foundation::BOOL, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun Decrypt(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, fOAEP : Win32cr::Foundation::BOOL, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun SignHash(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbHash : UInt32, pHash : UInt8*, hashAlgOid : Win32cr::Foundation::PWSTR, pcbSig : UInt32*, ppSig : UInt8**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun VerifyHash(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbHash : UInt32, pHash : UInt8*, hashAlgOid : Win32cr::Foundation::PWSTR, cbSig : UInt32, pSig : UInt8*, pfVerified : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun GetCryptoTransform(hSymmetricCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, mode : UInt32, padding : Win32cr::Security::Cryptography::PaddingMode, feedbackSize : UInt32, direction : Win32cr::Security::Cryptography::Direction, cbIV : UInt32, pIV : UInt8*, pphTransform : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun GetKeyedHash(hSymmetricCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, pphHash : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun TransformBlock(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun TransformFinalBlock(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun HashCore(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbInData : UInt32, pInData : UInt8*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun HashFinal(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbInData : UInt32, pInData : UInt8*, pcbOutData : UInt32*, ppOutData : UInt8**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FreeToken(pAllocMemory : Win32cr::Security::Cryptography::GENERIC_XML_TOKEN*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun CloseCryptoHandle(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun GenerateDerivedKey(hCrypto : Win32cr::Security::Cryptography::INFORMATIONCARD_CRYPTO_HANDLE*, cbLabel : UInt32, pLabel : UInt8*, cbNonce : UInt32, pNonce : UInt8*, derivedKeyLength : UInt32, offset : UInt32, algId : Win32cr::Foundation::PWSTR, pcbKey : UInt32*, ppKey : UInt8**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun GetBrowserToken(dwParamType : UInt32, pParam : Void*, pcbToken : UInt32*, ppToken : UInt8**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
-    # :nodoc:
-    fun GetCipherInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_CIPHER_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
+    # GetCipherInterface is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun GetHashInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_HASH_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
+    # GetHashInterface is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun GetAsymmetricEncryptionInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_ASYMMETRIC_ENCRYPTION_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
+    # GetAsymmetricEncryptionInterface is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun GetSecretAgreementInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_SECRET_AGREEMENT_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
+    # GetSecretAgreementInterface is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun GetSignatureInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_SIGNATURE_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
+    # GetSignatureInterface is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun GetRngInterface(pszProviderName : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_RNG_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
+    # GetRngInterface is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun GetKeyDerivationInterface(pszProviderName : Win32cr::Foundation::PWSTR, pszAlgId : Win32cr::Foundation::PWSTR, ppFunctionTable : Win32cr::Security::Cryptography::BCRYPT_KEY_DERIVATION_FUNCTION_TABLE**, dwFlags : UInt32) : Win32cr::Foundation::NTSTATUS
+    # GetKeyDerivationInterface is loaded from bcryptprimitives.dll at runtime; there is no import library.
 
     # :nodoc:
     fun BCryptRegisterProvider(pszProvider : Win32cr::Foundation::PWSTR, dwFlags : UInt32, pReg : Win32cr::Security::Cryptography::CRYPT_PROVIDER_REG*) : Win32cr::Foundation::NTSTATUS

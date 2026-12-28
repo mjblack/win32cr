@@ -1089,7 +1089,7 @@ module Win32cr::Devices::Sensors
     {% end %}
   end
 
-  @[Link("sensorsutilsv2")]
+  @[Link("sensorsutils")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:

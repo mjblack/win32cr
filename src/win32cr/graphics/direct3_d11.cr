@@ -14661,63 +14661,83 @@ module Win32cr::Graphics::Direct3D11
     {% end %}
   end
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateScan(pDeviceContext : Void*, max_element_scan_size : UInt32, max_scan_count : UInt32, ppScan : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateScan(pDeviceContext, max_element_scan_size, max_scan_count, ppScan)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateSegmentedScan(pDeviceContext : Void*, max_element_scan_size : UInt32, ppScan : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateSegmentedScan(pDeviceContext, max_element_scan_size, ppScan)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT(pDeviceContext : Void*, pDesc : Win32cr::Graphics::Direct3D11::D3DX11_FFT_DESC*, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateFFT(pDeviceContext, pDesc, flags, pBufferInfo, ppFFT)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT1DReal(pDeviceContext : Void*, x : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateFFT1DReal(pDeviceContext, x, flags, pBufferInfo, ppFFT)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT1DComplex(pDeviceContext : Void*, x : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateFFT1DComplex(pDeviceContext, x, flags, pBufferInfo, ppFFT)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT2DReal(pDeviceContext : Void*, x : UInt32, y : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateFFT2DReal(pDeviceContext, x, y, flags, pBufferInfo, ppFFT)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT2DComplex(pDeviceContext : Void*, x : UInt32, y : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateFFT2DComplex(pDeviceContext, x, y, flags, pBufferInfo, ppFFT)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT3DReal(pDeviceContext : Void*, x : UInt32, y : UInt32, z : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateFFT3DReal(pDeviceContext, x, y, z, flags, pBufferInfo, ppFFT)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def d3DX11CreateFFT3DComplex(pDeviceContext : Void*, x : UInt32, y : UInt32, z : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.D3DX11CreateFFT3DComplex(pDeviceContext, x, y, z, flags, pBufferInfo, ppFFT)
     {% end %}
   end
+{% end %}
 
   @[Link("d3d11")]
-  @[Link("d3dcompiler_47")]
+  @[Link("d3dcompiler")]
+  {% if flag?(:i386) || flag?(:x86_64) %}
   @[Link("d3dcsx")]
+  {% end %}
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:
@@ -14729,32 +14749,50 @@ module Win32cr::Graphics::Direct3D11
     # :nodoc:
     fun D3DDisassemble11Trace(pSrcData : Void*, src_data_size : LibC::UIntPtrT, pTrace : Void*, start_step : UInt32, num_steps : UInt32, flags : UInt32, ppDisassembly : Void**) : Win32cr::Foundation::HRESULT
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateScan(pDeviceContext : Void*, max_element_scan_size : UInt32, max_scan_count : UInt32, ppScan : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateSegmentedScan(pDeviceContext : Void*, max_element_scan_size : UInt32, ppScan : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateFFT(pDeviceContext : Void*, pDesc : Win32cr::Graphics::Direct3D11::D3DX11_FFT_DESC*, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateFFT1DReal(pDeviceContext : Void*, x : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateFFT1DComplex(pDeviceContext : Void*, x : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateFFT2DReal(pDeviceContext : Void*, x : UInt32, y : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateFFT2DComplex(pDeviceContext : Void*, x : UInt32, y : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateFFT3DReal(pDeviceContext : Void*, x : UInt32, y : UInt32, z : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun D3DX11CreateFFT3DComplex(pDeviceContext : Void*, x : UInt32, y : UInt32, z : UInt32, flags : UInt32, pBufferInfo : Win32cr::Graphics::Direct3D11::D3DX11_FFT_BUFFER_INFO*, ppFFT : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
   end
   {% end %}

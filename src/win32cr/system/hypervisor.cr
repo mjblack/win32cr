@@ -2736,7 +2736,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:aarch64) %}
+  {% if flag?(:x86_64) %}
   @[Extern]
   struct WHV_PROCESSOR_FEATURES_BANKS
     property banks_count : UInt32
@@ -2755,6 +2755,37 @@ module Win32cr::System::Hypervisor
     property bank0 : Win32cr::System::Hypervisor::WHV_X64_PROCESSOR_FEATURES
     property bank1 : Win32cr::System::Hypervisor::WHV_X64_PROCESSOR_FEATURES1
     def initialize(@bank0 : Win32cr::System::Hypervisor::WHV_X64_PROCESSOR_FEATURES, @bank1 : Win32cr::System::Hypervisor::WHV_X64_PROCESSOR_FEATURES1)
+    end
+      end
+
+    def initialize(@anonymous : Anonymous_e__Struct_, @as_uint64 : UInt64[2])
+    end
+    end
+
+    def initialize(@banks_count : UInt32, @reserved0 : UInt32, @anonymous : Anonymous_e__Union_)
+    end
+  end
+  {% end %}
+
+  {% if flag?(:aarch64) %}
+  @[Extern]
+  struct WHV_PROCESSOR_FEATURES_BANKS
+    property banks_count : UInt32
+    property reserved0 : UInt32
+    property anonymous : Anonymous_e__Union_
+
+    # Nested Type Anonymous_e__Union_
+    @[Extern(union: true)]
+    struct Anonymous_e__Union_
+    property anonymous : Anonymous_e__Struct_
+    property as_uint64 : UInt64[2]
+
+      # Nested Type Anonymous_e__Struct_
+      @[Extern]
+      struct Anonymous_e__Struct_
+    property bank0 : Win32cr::System::Hypervisor::WHV_ARM64_PROCESSOR_FEATURES
+    property bank1 : Win32cr::System::Hypervisor::WHV_ARM64_PROCESSOR_FEATURES1
+    def initialize(@bank0 : Win32cr::System::Hypervisor::WHV_ARM64_PROCESSOR_FEATURES, @bank1 : Win32cr::System::Hypervisor::WHV_ARM64_PROCESSOR_FEATURES1)
     end
       end
 
@@ -3976,7 +4007,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:aarch64) %}
+  {% if flag?(:x86_64) %}
   @[Extern]
   struct WHV_TRIGGER_PARAMETERS
     property trigger_type : Win32cr::System::Hypervisor::WHV_TRIGGER_TYPE
@@ -4002,6 +4033,39 @@ module Win32cr::System::Hypervisor
       end
 
     def initialize(@interrupt : Win32cr::System::Hypervisor::WHV_INTERRUPT_CONTROL, @synic_event : Win32cr::System::Hypervisor::WHV_SYNIC_EVENT_PARAMETERS, @device_interrupt : DeviceInterrupt_e__Struct_)
+    end
+    end
+
+    def initialize(@trigger_type : Win32cr::System::Hypervisor::WHV_TRIGGER_TYPE, @reserved : UInt32, @anonymous : Anonymous_e__Union_)
+    end
+  end
+  {% end %}
+
+  {% if flag?(:aarch64) %}
+  @[Extern]
+  struct WHV_TRIGGER_PARAMETERS
+    property trigger_type : Win32cr::System::Hypervisor::WHV_TRIGGER_TYPE
+    property reserved : UInt32
+    property anonymous : Anonymous_e__Union_
+
+    # Nested Type Anonymous_e__Union_
+    @[Extern(union: true)]
+    struct Anonymous_e__Union_
+    property synic_event : Win32cr::System::Hypervisor::WHV_SYNIC_EVENT_PARAMETERS
+    property device_interrupt : DeviceInterrupt_e__Struct_
+
+      # Nested Type DeviceInterrupt_e__Struct_
+      @[Extern]
+      struct DeviceInterrupt_e__Struct_
+    property logical_device_id : UInt64
+    property msi_address : UInt64
+    property msi_data : UInt32
+    property reserved : UInt32
+    def initialize(@logical_device_id : UInt64, @msi_address : UInt64, @msi_data : UInt32, @reserved : UInt32)
+    end
+      end
+
+    def initialize(@synic_event : Win32cr::System::Hypervisor::WHV_SYNIC_EVENT_PARAMETERS, @device_interrupt : DeviceInterrupt_e__Struct_)
     end
     end
 
@@ -5011,268 +5075,358 @@ module Win32cr::System::Hypervisor
     {% end %}
   end
 
+{% if flag?(:x86_64) %}
   def locateSavedStateFiles(vmName : Win32cr::Foundation::PWSTR, snapshotName : Win32cr::Foundation::PWSTR, binPath : Win32cr::Foundation::PWSTR*, vsvPath : Win32cr::Foundation::PWSTR*, vmrsPath : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.LocateSavedStateFiles(vmName, snapshotName, binPath, vsvPath, vmrsPath)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def loadSavedStateFile(vmrsFile : Win32cr::Foundation::PWSTR, vmSavedStateDumpHandle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.LoadSavedStateFile(vmrsFile, vmSavedStateDumpHandle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def applyPendingSavedStateFileReplayLog(vmrsFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ApplyPendingSavedStateFileReplayLog(vmrsFile)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def loadSavedStateFiles(binFile : Win32cr::Foundation::PWSTR, vsvFile : Win32cr::Foundation::PWSTR, vmSavedStateDumpHandle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.LoadSavedStateFiles(binFile, vsvFile, vmSavedStateDumpHandle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def releaseSavedStateFiles(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ReleaseSavedStateFiles(vmSavedStateDumpHandle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getGuestEnabledVirtualTrustLevels(vmSavedStateDumpHandle : Void*, virtualTrustLevels : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetGuestEnabledVirtualTrustLevels(vmSavedStateDumpHandle, virtualTrustLevels)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getGuestOsInfo(vmSavedStateDumpHandle : Void*, virtualTrustLevel : UInt8, guestOsInfo : Win32cr::System::Hypervisor::GUEST_OS_INFO*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetGuestOsInfo(vmSavedStateDumpHandle, virtualTrustLevel, guestOsInfo)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getVpCount(vmSavedStateDumpHandle : Void*, vpCount : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetVpCount(vmSavedStateDumpHandle, vpCount)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getArchitecture(vmSavedStateDumpHandle : Void*, vpId : UInt32, architecture : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_ARCH*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetArchitecture(vmSavedStateDumpHandle, vpId, architecture)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def forceArchitecture(vmSavedStateDumpHandle : Void*, vpId : UInt32, architecture : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_ARCH) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ForceArchitecture(vmSavedStateDumpHandle, vpId, architecture)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getActiveVirtualTrustLevel(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevel : UInt8*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetActiveVirtualTrustLevel(vmSavedStateDumpHandle, vpId, virtualTrustLevel)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getEnabledVirtualTrustLevels(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevels : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetEnabledVirtualTrustLevels(vmSavedStateDumpHandle, vpId, virtualTrustLevels)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def forceActiveVirtualTrustLevel(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevel : UInt8) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ForceActiveVirtualTrustLevel(vmSavedStateDumpHandle, vpId, virtualTrustLevel)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def isActiveVirtualTrustLevelEnabled(vmSavedStateDumpHandle : Void*, vpId : UInt32, activeVirtualTrustLevelEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.IsActiveVirtualTrustLevelEnabled(vmSavedStateDumpHandle, vpId, activeVirtualTrustLevelEnabled)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def isNestedVirtualizationEnabled(vmSavedStateDumpHandle : Void*, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.IsNestedVirtualizationEnabled(vmSavedStateDumpHandle, enabled)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getNestedVirtualizationMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetNestedVirtualizationMode(vmSavedStateDumpHandle, vpId, enabled)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def forceNestedHostMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, hostMode : Win32cr::Foundation::BOOL, oldMode : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ForceNestedHostMode(vmSavedStateDumpHandle, vpId, hostMode, oldMode)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def inKernelSpace(vmSavedStateDumpHandle : Void*, vpId : UInt32, inKernelSpace : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.InKernelSpace(vmSavedStateDumpHandle, vpId, inKernelSpace)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getRegisterValue(vmSavedStateDumpHandle : Void*, vpId : UInt32, registerId : UInt32, registerValue : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_REGISTER*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetRegisterValue(vmSavedStateDumpHandle, vpId, registerId, registerValue)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getPagingMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, pagingMode : Win32cr::System::Hypervisor::PAGING_MODE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetPagingMode(vmSavedStateDumpHandle, vpId, pagingMode)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def forcePagingMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, pagingMode : Win32cr::System::Hypervisor::PAGING_MODE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ForcePagingMode(vmSavedStateDumpHandle, vpId, pagingMode)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def readGuestPhysicalAddress(vmSavedStateDumpHandle : Void*, physicalAddress : UInt64, buffer : Void*, bufferSize : UInt32, bytesRead : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ReadGuestPhysicalAddress(vmSavedStateDumpHandle, physicalAddress, buffer, bufferSize, bytesRead)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def guestVirtualAddressToPhysicalAddress(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualAddress : UInt64, physicalAddress : UInt64*, unmappedRegionSize : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GuestVirtualAddressToPhysicalAddress(vmSavedStateDumpHandle, vpId, virtualAddress, physicalAddress, unmappedRegionSize)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getGuestPhysicalMemoryChunks(vmSavedStateDumpHandle : Void*, memoryChunkPageSize : UInt64*, memoryChunks : Win32cr::System::Hypervisor::GPA_MEMORY_CHUNK*, memoryChunkCount : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetGuestPhysicalMemoryChunks(vmSavedStateDumpHandle, memoryChunkPageSize, memoryChunks, memoryChunkCount)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def guestPhysicalAddressToRawSavedMemoryOffset(vmSavedStateDumpHandle : Void*, physicalAddress : UInt64, rawSavedMemoryOffset : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GuestPhysicalAddressToRawSavedMemoryOffset(vmSavedStateDumpHandle, physicalAddress, rawSavedMemoryOffset)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def readGuestRawSavedMemory(vmSavedStateDumpHandle : Void*, rawSavedMemoryOffset : UInt64, buffer : Void*, bufferSize : UInt32, bytesRead : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ReadGuestRawSavedMemory(vmSavedStateDumpHandle, rawSavedMemoryOffset, buffer, bufferSize, bytesRead)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getGuestRawSavedMemorySize(vmSavedStateDumpHandle : Void*, guestRawSavedMemorySize : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetGuestRawSavedMemorySize(vmSavedStateDumpHandle, guestRawSavedMemorySize)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def setMemoryBlockCacheLimit(vmSavedStateDumpHandle : Void*, memoryBlockCacheLimit : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.SetMemoryBlockCacheLimit(vmSavedStateDumpHandle, memoryBlockCacheLimit)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getMemoryBlockCacheLimit(vmSavedStateDumpHandle : Void*, memoryBlockCacheLimit : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetMemoryBlockCacheLimit(vmSavedStateDumpHandle, memoryBlockCacheLimit)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def applyGuestMemoryFix(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualAddress : UInt64, fixBuffer : Void*, fixBufferSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ApplyGuestMemoryFix(vmSavedStateDumpHandle, vpId, virtualAddress, fixBuffer, fixBufferSize)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def loadSavedStateSymbolProvider(vmSavedStateDumpHandle : Void*, userSymbols : Win32cr::Foundation::PWSTR, force : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.LoadSavedStateSymbolProvider(vmSavedStateDumpHandle, userSymbols, force)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def releaseSavedStateSymbolProvider(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ReleaseSavedStateSymbolProvider(vmSavedStateDumpHandle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getSavedStateSymbolProviderHandle(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
     C.GetSavedStateSymbolProviderHandle(vmSavedStateDumpHandle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def setSavedStateSymbolProviderDebugInfoCallback(vmSavedStateDumpHandle : Void*, callback : Win32cr::System::Hypervisor::GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.SetSavedStateSymbolProviderDebugInfoCallback(vmSavedStateDumpHandle, callback)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def loadSavedStateModuleSymbols(vmSavedStateDumpHandle : Void*, imageName : Win32cr::Foundation::PSTR, moduleName : Win32cr::Foundation::PSTR, baseAddress : UInt64, sizeOfBase : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.LoadSavedStateModuleSymbols(vmSavedStateDumpHandle, imageName, moduleName, baseAddress, sizeOfBase)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def loadSavedStateModuleSymbolsEx(vmSavedStateDumpHandle : Void*, imageName : Win32cr::Foundation::PSTR, imageTimestamp : UInt32, moduleName : Win32cr::Foundation::PSTR, baseAddress : UInt64, sizeOfBase : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.LoadSavedStateModuleSymbolsEx(vmSavedStateDumpHandle, imageName, imageTimestamp, moduleName, baseAddress, sizeOfBase)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def resolveSavedStateGlobalVariableAddress(vmSavedStateDumpHandle : Void*, vpId : UInt32, globalName : Win32cr::Foundation::PSTR, virtualAddress : UInt64*, size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ResolveSavedStateGlobalVariableAddress(vmSavedStateDumpHandle, vpId, globalName, virtualAddress, size)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def readSavedStateGlobalVariable(vmSavedStateDumpHandle : Void*, vpId : UInt32, globalName : Win32cr::Foundation::PSTR, buffer : Void*, bufferSize : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ReadSavedStateGlobalVariable(vmSavedStateDumpHandle, vpId, globalName, buffer, bufferSize)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getSavedStateSymbolTypeSize(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, size : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetSavedStateSymbolTypeSize(vmSavedStateDumpHandle, vpId, typeName, size)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def findSavedStateSymbolFieldInType(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, fieldName : Win32cr::Foundation::PWSTR, offset : UInt32*, found : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.FindSavedStateSymbolFieldInType(vmSavedStateDumpHandle, vpId, typeName, fieldName, offset, found)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def getSavedStateSymbolFieldInfo(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, typeFieldInfoMap : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.GetSavedStateSymbolFieldInfo(vmSavedStateDumpHandle, vpId, typeName, typeFieldInfoMap)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def scanMemoryForDosImages(vmSavedStateDumpHandle : Void*, vpId : UInt32, startAddress : UInt64, endAddress : UInt64, callbackContext : Void*, foundImageCallback : Win32cr::System::Hypervisor::FOUND_IMAGE_CALLBACK, standaloneAddress : UInt64*, standaloneAddressCount : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.ScanMemoryForDosImages(vmSavedStateDumpHandle, vpId, startAddress, endAddress, callbackContext, foundImageCallback, standaloneAddress, standaloneAddressCount)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def callStackUnwind(vmSavedStateDumpHandle : Void*, vpId : UInt32, imageInfo : Win32cr::System::Hypervisor::MODULE_INFO*, imageInfoCount : UInt32, frameCount : UInt32, callStack : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.CallStackUnwind(vmSavedStateDumpHandle, vpId, imageInfo, imageInfoCount, frameCount, callStack)
     {% end %}
   end
+{% end %}
 
   @[Link("winhvplatform")]
+  {% if flag?(:x86_64) %}
   @[Link("winhvemulation")]
+  {% end %}
   @[Link("vmdevicehost")]
+  {% if flag?(:x86_64) %}
   @[Link("vmsavedstatedumpprovider")]
+  {% end %}
   {% if !flag?(:docs) %}
   lib C
     {% if flag?(:x86_64) || flag?(:aarch64) %}
@@ -5664,134 +5818,220 @@ module Win32cr::System::Hypervisor
     # :nodoc:
     fun HdvDestroySectionBackedMmioRange(requestor : Void*, barIndex : Win32cr::System::Hypervisor::HDV_PCI_BAR_SELECTOR, offsetInPages : UInt64) : Win32cr::Foundation::HRESULT
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun LocateSavedStateFiles(vmName : Win32cr::Foundation::PWSTR, snapshotName : Win32cr::Foundation::PWSTR, binPath : Win32cr::Foundation::PWSTR*, vsvPath : Win32cr::Foundation::PWSTR*, vmrsPath : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun LoadSavedStateFile(vmrsFile : Win32cr::Foundation::PWSTR, vmSavedStateDumpHandle : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ApplyPendingSavedStateFileReplayLog(vmrsFile : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun LoadSavedStateFiles(binFile : Win32cr::Foundation::PWSTR, vsvFile : Win32cr::Foundation::PWSTR, vmSavedStateDumpHandle : Void**) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ReleaseSavedStateFiles(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetGuestEnabledVirtualTrustLevels(vmSavedStateDumpHandle : Void*, virtualTrustLevels : UInt32*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetGuestOsInfo(vmSavedStateDumpHandle : Void*, virtualTrustLevel : UInt8, guestOsInfo : Win32cr::System::Hypervisor::GUEST_OS_INFO*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetVpCount(vmSavedStateDumpHandle : Void*, vpCount : UInt32*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetArchitecture(vmSavedStateDumpHandle : Void*, vpId : UInt32, architecture : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_ARCH*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ForceArchitecture(vmSavedStateDumpHandle : Void*, vpId : UInt32, architecture : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_ARCH) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetActiveVirtualTrustLevel(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevel : UInt8*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetEnabledVirtualTrustLevels(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevels : UInt32*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ForceActiveVirtualTrustLevel(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualTrustLevel : UInt8) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun IsActiveVirtualTrustLevelEnabled(vmSavedStateDumpHandle : Void*, vpId : UInt32, activeVirtualTrustLevelEnabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun IsNestedVirtualizationEnabled(vmSavedStateDumpHandle : Void*, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetNestedVirtualizationMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, enabled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ForceNestedHostMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, hostMode : Win32cr::Foundation::BOOL, oldMode : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun InKernelSpace(vmSavedStateDumpHandle : Void*, vpId : UInt32, inKernelSpace : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetRegisterValue(vmSavedStateDumpHandle : Void*, vpId : UInt32, registerId : UInt32, registerValue : Win32cr::System::Hypervisor::VIRTUAL_PROCESSOR_REGISTER*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetPagingMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, pagingMode : Win32cr::System::Hypervisor::PAGING_MODE*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ForcePagingMode(vmSavedStateDumpHandle : Void*, vpId : UInt32, pagingMode : Win32cr::System::Hypervisor::PAGING_MODE) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ReadGuestPhysicalAddress(vmSavedStateDumpHandle : Void*, physicalAddress : UInt64, buffer : Void*, bufferSize : UInt32, bytesRead : UInt32*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GuestVirtualAddressToPhysicalAddress(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualAddress : UInt64, physicalAddress : UInt64*, unmappedRegionSize : UInt64*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetGuestPhysicalMemoryChunks(vmSavedStateDumpHandle : Void*, memoryChunkPageSize : UInt64*, memoryChunks : Win32cr::System::Hypervisor::GPA_MEMORY_CHUNK*, memoryChunkCount : UInt64*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GuestPhysicalAddressToRawSavedMemoryOffset(vmSavedStateDumpHandle : Void*, physicalAddress : UInt64, rawSavedMemoryOffset : UInt64*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ReadGuestRawSavedMemory(vmSavedStateDumpHandle : Void*, rawSavedMemoryOffset : UInt64, buffer : Void*, bufferSize : UInt32, bytesRead : UInt32*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetGuestRawSavedMemorySize(vmSavedStateDumpHandle : Void*, guestRawSavedMemorySize : UInt64*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun SetMemoryBlockCacheLimit(vmSavedStateDumpHandle : Void*, memoryBlockCacheLimit : UInt64) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetMemoryBlockCacheLimit(vmSavedStateDumpHandle : Void*, memoryBlockCacheLimit : UInt64*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ApplyGuestMemoryFix(vmSavedStateDumpHandle : Void*, vpId : UInt32, virtualAddress : UInt64, fixBuffer : Void*, fixBufferSize : UInt32) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun LoadSavedStateSymbolProvider(vmSavedStateDumpHandle : Void*, userSymbols : Win32cr::Foundation::PWSTR, force : Win32cr::Foundation::BOOL) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ReleaseSavedStateSymbolProvider(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetSavedStateSymbolProviderHandle(vmSavedStateDumpHandle : Void*) : Win32cr::Foundation::HANDLE
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun SetSavedStateSymbolProviderDebugInfoCallback(vmSavedStateDumpHandle : Void*, callback : Win32cr::System::Hypervisor::GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun LoadSavedStateModuleSymbols(vmSavedStateDumpHandle : Void*, imageName : Win32cr::Foundation::PSTR, moduleName : Win32cr::Foundation::PSTR, baseAddress : UInt64, sizeOfBase : UInt32) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun LoadSavedStateModuleSymbolsEx(vmSavedStateDumpHandle : Void*, imageName : Win32cr::Foundation::PSTR, imageTimestamp : UInt32, moduleName : Win32cr::Foundation::PSTR, baseAddress : UInt64, sizeOfBase : UInt32) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ResolveSavedStateGlobalVariableAddress(vmSavedStateDumpHandle : Void*, vpId : UInt32, globalName : Win32cr::Foundation::PSTR, virtualAddress : UInt64*, size : UInt32*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ReadSavedStateGlobalVariable(vmSavedStateDumpHandle : Void*, vpId : UInt32, globalName : Win32cr::Foundation::PSTR, buffer : Void*, bufferSize : UInt32) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetSavedStateSymbolTypeSize(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, size : UInt32*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun FindSavedStateSymbolFieldInType(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, fieldName : Win32cr::Foundation::PWSTR, offset : UInt32*, found : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun GetSavedStateSymbolFieldInfo(vmSavedStateDumpHandle : Void*, vpId : UInt32, typeName : Win32cr::Foundation::PSTR, typeFieldInfoMap : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun ScanMemoryForDosImages(vmSavedStateDumpHandle : Void*, vpId : UInt32, startAddress : UInt64, endAddress : UInt64, callbackContext : Void*, foundImageCallback : Win32cr::System::Hypervisor::FOUND_IMAGE_CALLBACK, standaloneAddress : UInt64*, standaloneAddressCount : UInt32) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun CallStackUnwind(vmSavedStateDumpHandle : Void*, vpId : UInt32, imageInfo : Win32cr::System::Hypervisor::MODULE_INFO*, imageInfoCount : UInt32, frameCount : UInt32, callStack : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
   end
   {% end %}

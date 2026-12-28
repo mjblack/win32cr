@@ -59,9 +59,14 @@ CI fails if the committed bindings differ from a fresh regeneration for the
 pinned version, so `src/win32cr` should only change through that workflow (or
 by running `build.ps1` locally and committing the result).
 
-CI also compiles the bindings and runs the specs on ARM64. Every namespace
-compiles there except `system/hypervisor`, because the metadata marks some
-types it needs as x64-only.
+CI also compiles the bindings and runs the specs on ARM64. Where the metadata
+does not say that something only exists on x64, or looks different on ARM64,
+`dll_architectures.json` and `overrides.json` do.
+
+The Windows SDK has no import library for some DLLs, or names it differently.
+`dll_libraries.json` lists them. Functions without an import library are loaded
+the first time they are called, and raise a `RuntimeError` if Windows does not
+have them.
 
 ## Contributing
 

@@ -7108,353 +7108,469 @@ module Win32cr::Devices::Fax
 
   end
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxConnectFaxServerA(machine_name : Win32cr::Foundation::PSTR, fax_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxConnectFaxServerA(machine_name, fax_handle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxConnectFaxServerW(machine_name : Win32cr::Foundation::PWSTR, fax_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxConnectFaxServerW(machine_name, fax_handle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxClose(fax_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxClose(fax_handle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxOpenPort(fax_handle : Win32cr::Foundation::HANDLE, device_id : UInt32, flags : UInt32, fax_port_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxOpenPort(fax_handle, device_id, flags, fax_port_handle)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxCompleteJobParamsA(job_params : Win32cr::Devices::Fax::FAX_JOB_PARAMA**, coverpage_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOA**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxCompleteJobParamsA(job_params, coverpage_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxCompleteJobParamsW(job_params : Win32cr::Devices::Fax::FAX_JOB_PARAMW**, coverpage_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOW**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxCompleteJobParamsW(job_params, coverpage_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSendDocumentA(fax_handle : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PSTR, job_params : Win32cr::Devices::Fax::FAX_JOB_PARAMA*, coverpage_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOA*, fax_job_id : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSendDocumentA(fax_handle, file_name, job_params, coverpage_info, fax_job_id)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSendDocumentW(fax_handle : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PWSTR, job_params : Win32cr::Devices::Fax::FAX_JOB_PARAMW*, coverpage_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOW*, fax_job_id : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSendDocumentW(fax_handle, file_name, job_params, coverpage_info, fax_job_id)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSendDocumentForBroadcastA(fax_handle : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PSTR, fax_job_id : UInt32*, fax_recipient_callback : Win32cr::Devices::Fax::PFAX_RECIPIENT_CALLBACKA, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSendDocumentForBroadcastA(fax_handle, file_name, fax_job_id, fax_recipient_callback, context)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSendDocumentForBroadcastW(fax_handle : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PWSTR, fax_job_id : UInt32*, fax_recipient_callback : Win32cr::Devices::Fax::PFAX_RECIPIENT_CALLBACKW, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSendDocumentForBroadcastW(fax_handle, file_name, fax_job_id, fax_recipient_callback, context)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnumJobsA(fax_handle : Win32cr::Foundation::HANDLE, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYA**, jobs_returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnumJobsA(fax_handle, job_entry, jobs_returned)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnumJobsW(fax_handle : Win32cr::Foundation::HANDLE, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYW**, jobs_returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnumJobsW(fax_handle, job_entry, jobs_returned)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetJobA(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYA**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetJobA(fax_handle, job_id, job_entry)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetJobW(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYW**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetJobW(fax_handle, job_id, job_entry)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetJobA(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, command : UInt32, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetJobA(fax_handle, job_id, command, job_entry)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetJobW(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, command : UInt32, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetJobW(fax_handle, job_id, command, job_entry)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetPageData(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, buffer : UInt8**, buffer_size : UInt32*, image_width : UInt32*, image_height : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetPageData(fax_handle, job_id, buffer, buffer_size, image_width, image_height)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetDeviceStatusA(fax_port_handle : Win32cr::Foundation::HANDLE, device_status : Win32cr::Devices::Fax::FAX_DEVICE_STATUSA**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetDeviceStatusA(fax_port_handle, device_status)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetDeviceStatusW(fax_port_handle : Win32cr::Foundation::HANDLE, device_status : Win32cr::Devices::Fax::FAX_DEVICE_STATUSW**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetDeviceStatusW(fax_port_handle, device_status)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxAbort(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxAbort(fax_handle, job_id)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetConfigurationA(fax_handle : Win32cr::Foundation::HANDLE, fax_config : Win32cr::Devices::Fax::FAX_CONFIGURATIONA**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetConfigurationA(fax_handle, fax_config)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetConfigurationW(fax_handle : Win32cr::Foundation::HANDLE, fax_config : Win32cr::Devices::Fax::FAX_CONFIGURATIONW**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetConfigurationW(fax_handle, fax_config)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetConfigurationA(fax_handle : Win32cr::Foundation::HANDLE, fax_config : Win32cr::Devices::Fax::FAX_CONFIGURATIONA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetConfigurationA(fax_handle, fax_config)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetConfigurationW(fax_handle : Win32cr::Foundation::HANDLE, fax_config : Win32cr::Devices::Fax::FAX_CONFIGURATIONW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetConfigurationW(fax_handle, fax_config)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetLoggingCategoriesA(fax_handle : Win32cr::Foundation::HANDLE, categories : Win32cr::Devices::Fax::FAX_LOG_CATEGORYA**, number_categories : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetLoggingCategoriesA(fax_handle, categories, number_categories)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetLoggingCategoriesW(fax_handle : Win32cr::Foundation::HANDLE, categories : Win32cr::Devices::Fax::FAX_LOG_CATEGORYW**, number_categories : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetLoggingCategoriesW(fax_handle, categories, number_categories)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetLoggingCategoriesA(fax_handle : Win32cr::Foundation::HANDLE, categories : Win32cr::Devices::Fax::FAX_LOG_CATEGORYA*, number_categories : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetLoggingCategoriesA(fax_handle, categories, number_categories)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetLoggingCategoriesW(fax_handle : Win32cr::Foundation::HANDLE, categories : Win32cr::Devices::Fax::FAX_LOG_CATEGORYW*, number_categories : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetLoggingCategoriesW(fax_handle, categories, number_categories)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnumPortsA(fax_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOA**, ports_returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnumPortsA(fax_handle, port_info, ports_returned)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnumPortsW(fax_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOW**, ports_returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnumPortsW(fax_handle, port_info, ports_returned)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetPortA(fax_port_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOA**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetPortA(fax_port_handle, port_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetPortW(fax_port_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOW**) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetPortW(fax_port_handle, port_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetPortA(fax_port_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetPortA(fax_port_handle, port_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetPortW(fax_port_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetPortW(fax_port_handle, port_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnumRoutingMethodsA(fax_port_handle : Win32cr::Foundation::HANDLE, routing_method : Win32cr::Devices::Fax::FAX_ROUTING_METHODA**, methods_returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnumRoutingMethodsA(fax_port_handle, routing_method, methods_returned)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnumRoutingMethodsW(fax_port_handle : Win32cr::Foundation::HANDLE, routing_method : Win32cr::Devices::Fax::FAX_ROUTING_METHODW**, methods_returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnumRoutingMethodsW(fax_port_handle, routing_method, methods_returned)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnableRoutingMethodA(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PSTR, enabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnableRoutingMethodA(fax_port_handle, routing_guid, enabled)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnableRoutingMethodW(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PWSTR, enabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnableRoutingMethodW(fax_port_handle, routing_guid, enabled)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnumGlobalRoutingInfoA(fax_handle : Win32cr::Foundation::HANDLE, routing_info : Win32cr::Devices::Fax::FAX_GLOBAL_ROUTING_INFOA**, methods_returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnumGlobalRoutingInfoA(fax_handle, routing_info, methods_returned)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxEnumGlobalRoutingInfoW(fax_handle : Win32cr::Foundation::HANDLE, routing_info : Win32cr::Devices::Fax::FAX_GLOBAL_ROUTING_INFOW**, methods_returned : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxEnumGlobalRoutingInfoW(fax_handle, routing_info, methods_returned)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetGlobalRoutingInfoA(fax_handle : Win32cr::Foundation::HANDLE, routing_info : Win32cr::Devices::Fax::FAX_GLOBAL_ROUTING_INFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetGlobalRoutingInfoA(fax_handle, routing_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetGlobalRoutingInfoW(fax_handle : Win32cr::Foundation::HANDLE, routing_info : Win32cr::Devices::Fax::FAX_GLOBAL_ROUTING_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetGlobalRoutingInfoW(fax_handle, routing_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetRoutingInfoA(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PSTR, routing_info_buffer : UInt8**, routing_info_buffer_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetRoutingInfoA(fax_port_handle, routing_guid, routing_info_buffer, routing_info_buffer_size)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxGetRoutingInfoW(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PWSTR, routing_info_buffer : UInt8**, routing_info_buffer_size : UInt32*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxGetRoutingInfoW(fax_port_handle, routing_guid, routing_info_buffer, routing_info_buffer_size)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetRoutingInfoA(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PSTR, routing_info_buffer : UInt8*, routing_info_buffer_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetRoutingInfoA(fax_port_handle, routing_guid, routing_info_buffer, routing_info_buffer_size)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxSetRoutingInfoW(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PWSTR, routing_info_buffer : UInt8*, routing_info_buffer_size : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxSetRoutingInfoW(fax_port_handle, routing_guid, routing_info_buffer, routing_info_buffer_size)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxInitializeEventQueue(fax_handle : Win32cr::Foundation::HANDLE, completion_port : Win32cr::Foundation::HANDLE, completion_key : LibC::UIntPtrT, hWnd : Win32cr::Foundation::HWND, message_start : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxInitializeEventQueue(fax_handle, completion_port, completion_key, hWnd, message_start)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxFreeBuffer(buffer : Void*) : Void
     {% if !flag?(:docs) %}
     C.FaxFreeBuffer(buffer)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxStartPrintJobA(printer_name : Win32cr::Foundation::PSTR, print_info : Win32cr::Devices::Fax::FAX_PRINT_INFOA*, fax_job_id : UInt32*, fax_context_info : Win32cr::Devices::Fax::FAX_CONTEXT_INFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxStartPrintJobA(printer_name, print_info, fax_job_id, fax_context_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxStartPrintJobW(printer_name : Win32cr::Foundation::PWSTR, print_info : Win32cr::Devices::Fax::FAX_PRINT_INFOW*, fax_job_id : UInt32*, fax_context_info : Win32cr::Devices::Fax::FAX_CONTEXT_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxStartPrintJobW(printer_name, print_info, fax_job_id, fax_context_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxPrintCoverPageA(fax_context_info : Win32cr::Devices::Fax::FAX_CONTEXT_INFOA*, cover_page_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOA*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxPrintCoverPageA(fax_context_info, cover_page_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxPrintCoverPageW(fax_context_info : Win32cr::Devices::Fax::FAX_CONTEXT_INFOW*, cover_page_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOW*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxPrintCoverPageW(fax_context_info, cover_page_info)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxRegisterServiceProviderW(device_provider : Win32cr::Foundation::PWSTR, friendly_name : Win32cr::Foundation::PWSTR, image_name : Win32cr::Foundation::PWSTR, tsp_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxRegisterServiceProviderW(device_provider, friendly_name, image_name, tsp_name)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxUnregisterServiceProviderW(device_provider : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxUnregisterServiceProviderW(device_provider)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxRegisterRoutingExtensionW(fax_handle : Win32cr::Foundation::HANDLE, extension_name : Win32cr::Foundation::PWSTR, friendly_name : Win32cr::Foundation::PWSTR, image_name : Win32cr::Foundation::PWSTR, call_back : Win32cr::Devices::Fax::PFAX_ROUTING_INSTALLATION_CALLBACKW, context : Void*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxRegisterRoutingExtensionW(fax_handle, extension_name, friendly_name, image_name, call_back, context)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def faxAccessCheck(fax_handle : Win32cr::Foundation::HANDLE, access_mask : UInt32) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.FaxAccessCheck(fax_handle, access_mask)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def canSendToFaxRecipient : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.CanSendToFaxRecipient
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def sendToFaxRecipient(sndMode : Win32cr::Devices::Fax::SendToMode, lpFileName : Win32cr::Foundation::PWSTR) : UInt32
     {% if !flag?(:docs) %}
     C.SendToFaxRecipient(sndMode, lpFileName)
     {% end %}
   end
+{% end %}
 
   def stiCreateInstanceW(hinst : Win32cr::Foundation::HINSTANCE, dwVer : UInt32, ppSti : Void**, punkOuter : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
@@ -7462,184 +7578,304 @@ module Win32cr::Devices::Fax
     {% end %}
   end
 
+  {% if flag?(:i386) || flag?(:x86_64) %}
   @[Link("winfax")]
+  {% end %}
+  {% if flag?(:i386) || flag?(:x86_64) %}
   @[Link("fxsutility")]
+  {% end %}
   @[Link("sti")]
   {% if !flag?(:docs) %}
   lib C
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxConnectFaxServerA(machine_name : Win32cr::Foundation::PSTR, fax_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxConnectFaxServerW(machine_name : Win32cr::Foundation::PWSTR, fax_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxClose(fax_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxOpenPort(fax_handle : Win32cr::Foundation::HANDLE, device_id : UInt32, flags : UInt32, fax_port_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxCompleteJobParamsA(job_params : Win32cr::Devices::Fax::FAX_JOB_PARAMA**, coverpage_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOA**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxCompleteJobParamsW(job_params : Win32cr::Devices::Fax::FAX_JOB_PARAMW**, coverpage_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOW**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSendDocumentA(fax_handle : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PSTR, job_params : Win32cr::Devices::Fax::FAX_JOB_PARAMA*, coverpage_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOA*, fax_job_id : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSendDocumentW(fax_handle : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PWSTR, job_params : Win32cr::Devices::Fax::FAX_JOB_PARAMW*, coverpage_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOW*, fax_job_id : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSendDocumentForBroadcastA(fax_handle : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PSTR, fax_job_id : UInt32*, fax_recipient_callback : Win32cr::Devices::Fax::PFAX_RECIPIENT_CALLBACKA, context : Void*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSendDocumentForBroadcastW(fax_handle : Win32cr::Foundation::HANDLE, file_name : Win32cr::Foundation::PWSTR, fax_job_id : UInt32*, fax_recipient_callback : Win32cr::Devices::Fax::PFAX_RECIPIENT_CALLBACKW, context : Void*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnumJobsA(fax_handle : Win32cr::Foundation::HANDLE, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYA**, jobs_returned : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnumJobsW(fax_handle : Win32cr::Foundation::HANDLE, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYW**, jobs_returned : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetJobA(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYA**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetJobW(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYW**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetJobA(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, command : UInt32, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYA*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetJobW(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, command : UInt32, job_entry : Win32cr::Devices::Fax::FAX_JOB_ENTRYW*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetPageData(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32, buffer : UInt8**, buffer_size : UInt32*, image_width : UInt32*, image_height : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetDeviceStatusA(fax_port_handle : Win32cr::Foundation::HANDLE, device_status : Win32cr::Devices::Fax::FAX_DEVICE_STATUSA**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetDeviceStatusW(fax_port_handle : Win32cr::Foundation::HANDLE, device_status : Win32cr::Devices::Fax::FAX_DEVICE_STATUSW**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxAbort(fax_handle : Win32cr::Foundation::HANDLE, job_id : UInt32) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetConfigurationA(fax_handle : Win32cr::Foundation::HANDLE, fax_config : Win32cr::Devices::Fax::FAX_CONFIGURATIONA**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetConfigurationW(fax_handle : Win32cr::Foundation::HANDLE, fax_config : Win32cr::Devices::Fax::FAX_CONFIGURATIONW**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetConfigurationA(fax_handle : Win32cr::Foundation::HANDLE, fax_config : Win32cr::Devices::Fax::FAX_CONFIGURATIONA*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetConfigurationW(fax_handle : Win32cr::Foundation::HANDLE, fax_config : Win32cr::Devices::Fax::FAX_CONFIGURATIONW*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetLoggingCategoriesA(fax_handle : Win32cr::Foundation::HANDLE, categories : Win32cr::Devices::Fax::FAX_LOG_CATEGORYA**, number_categories : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetLoggingCategoriesW(fax_handle : Win32cr::Foundation::HANDLE, categories : Win32cr::Devices::Fax::FAX_LOG_CATEGORYW**, number_categories : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetLoggingCategoriesA(fax_handle : Win32cr::Foundation::HANDLE, categories : Win32cr::Devices::Fax::FAX_LOG_CATEGORYA*, number_categories : UInt32) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetLoggingCategoriesW(fax_handle : Win32cr::Foundation::HANDLE, categories : Win32cr::Devices::Fax::FAX_LOG_CATEGORYW*, number_categories : UInt32) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnumPortsA(fax_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOA**, ports_returned : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnumPortsW(fax_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOW**, ports_returned : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetPortA(fax_port_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOA**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetPortW(fax_port_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOW**) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetPortA(fax_port_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOA*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetPortW(fax_port_handle : Win32cr::Foundation::HANDLE, port_info : Win32cr::Devices::Fax::FAX_PORT_INFOW*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnumRoutingMethodsA(fax_port_handle : Win32cr::Foundation::HANDLE, routing_method : Win32cr::Devices::Fax::FAX_ROUTING_METHODA**, methods_returned : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnumRoutingMethodsW(fax_port_handle : Win32cr::Foundation::HANDLE, routing_method : Win32cr::Devices::Fax::FAX_ROUTING_METHODW**, methods_returned : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnableRoutingMethodA(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PSTR, enabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnableRoutingMethodW(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PWSTR, enabled : Win32cr::Foundation::BOOL) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnumGlobalRoutingInfoA(fax_handle : Win32cr::Foundation::HANDLE, routing_info : Win32cr::Devices::Fax::FAX_GLOBAL_ROUTING_INFOA**, methods_returned : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxEnumGlobalRoutingInfoW(fax_handle : Win32cr::Foundation::HANDLE, routing_info : Win32cr::Devices::Fax::FAX_GLOBAL_ROUTING_INFOW**, methods_returned : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetGlobalRoutingInfoA(fax_handle : Win32cr::Foundation::HANDLE, routing_info : Win32cr::Devices::Fax::FAX_GLOBAL_ROUTING_INFOA*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetGlobalRoutingInfoW(fax_handle : Win32cr::Foundation::HANDLE, routing_info : Win32cr::Devices::Fax::FAX_GLOBAL_ROUTING_INFOW*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetRoutingInfoA(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PSTR, routing_info_buffer : UInt8**, routing_info_buffer_size : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxGetRoutingInfoW(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PWSTR, routing_info_buffer : UInt8**, routing_info_buffer_size : UInt32*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetRoutingInfoA(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PSTR, routing_info_buffer : UInt8*, routing_info_buffer_size : UInt32) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxSetRoutingInfoW(fax_port_handle : Win32cr::Foundation::HANDLE, routing_guid : Win32cr::Foundation::PWSTR, routing_info_buffer : UInt8*, routing_info_buffer_size : UInt32) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxInitializeEventQueue(fax_handle : Win32cr::Foundation::HANDLE, completion_port : Win32cr::Foundation::HANDLE, completion_key : LibC::UIntPtrT, hWnd : Win32cr::Foundation::HWND, message_start : UInt32) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxFreeBuffer(buffer : Void*) : Void
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxStartPrintJobA(printer_name : Win32cr::Foundation::PSTR, print_info : Win32cr::Devices::Fax::FAX_PRINT_INFOA*, fax_job_id : UInt32*, fax_context_info : Win32cr::Devices::Fax::FAX_CONTEXT_INFOA*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxStartPrintJobW(printer_name : Win32cr::Foundation::PWSTR, print_info : Win32cr::Devices::Fax::FAX_PRINT_INFOW*, fax_job_id : UInt32*, fax_context_info : Win32cr::Devices::Fax::FAX_CONTEXT_INFOW*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxPrintCoverPageA(fax_context_info : Win32cr::Devices::Fax::FAX_CONTEXT_INFOA*, cover_page_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOA*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxPrintCoverPageW(fax_context_info : Win32cr::Devices::Fax::FAX_CONTEXT_INFOW*, cover_page_info : Win32cr::Devices::Fax::FAX_COVERPAGE_INFOW*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxRegisterServiceProviderW(device_provider : Win32cr::Foundation::PWSTR, friendly_name : Win32cr::Foundation::PWSTR, image_name : Win32cr::Foundation::PWSTR, tsp_name : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxUnregisterServiceProviderW(device_provider : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxRegisterRoutingExtensionW(fax_handle : Win32cr::Foundation::HANDLE, extension_name : Win32cr::Foundation::PWSTR, friendly_name : Win32cr::Foundation::PWSTR, image_name : Win32cr::Foundation::PWSTR, call_back : Win32cr::Devices::Fax::PFAX_ROUTING_INSTALLATION_CALLBACKW, context : Void*) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun FaxAccessCheck(fax_handle : Win32cr::Foundation::HANDLE, access_mask : UInt32) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun CanSendToFaxRecipient : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun SendToFaxRecipient(sndMode : Win32cr::Devices::Fax::SendToMode, lpFileName : Win32cr::Foundation::PWSTR) : UInt32
+    {% end %}
 
     # :nodoc:
     fun StiCreateInstanceW(hinst : Win32cr::Foundation::HINSTANCE, dwVer : UInt32, ppSti : Void**, punkOuter : Void*) : Win32cr::Foundation::HRESULT

@@ -4,6 +4,7 @@ require "./com.cr"
 require "./ole.cr"
 require "./../graphics/gdi.cr"
 require "./registry.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::WindowsProgramming
   extend self
@@ -2740,125 +2741,165 @@ module Win32cr::System::WindowsProgramming
     {% end %}
   end
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCIOpenProvider : Win32cr::Graphics::Gdi::HDC
     {% if !flag?(:docs) %}
     C.DCIOpenProvider
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCICloseProvider(hdc : Win32cr::Graphics::Gdi::HDC) : Void
     {% if !flag?(:docs) %}
     C.DCICloseProvider(hdc)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCICreatePrimary(hdc : Win32cr::Graphics::Gdi::HDC, lplpSurface : Win32cr::System::WindowsProgramming::DCISURFACEINFO**) : Int32
     {% if !flag?(:docs) %}
     C.DCICreatePrimary(hdc, lplpSurface)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCICreateOffscreen(hdc : Win32cr::Graphics::Gdi::HDC, dwCompression : UInt32, dwRedMask : UInt32, dwGreenMask : UInt32, dwBlueMask : UInt32, dwWidth : UInt32, dwHeight : UInt32, dwDCICaps : UInt32, dwBitCount : UInt32, lplpSurface : Win32cr::System::WindowsProgramming::DCIOFFSCREEN**) : Int32
     {% if !flag?(:docs) %}
     C.DCICreateOffscreen(hdc, dwCompression, dwRedMask, dwGreenMask, dwBlueMask, dwWidth, dwHeight, dwDCICaps, dwBitCount, lplpSurface)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCICreateOverlay(hdc : Win32cr::Graphics::Gdi::HDC, lpOffscreenSurf : Void*, lplpSurface : Win32cr::System::WindowsProgramming::DCIOVERLAY**) : Int32
     {% if !flag?(:docs) %}
     C.DCICreateOverlay(hdc, lpOffscreenSurf, lplpSurface)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCIEnum(hdc : Win32cr::Graphics::Gdi::HDC, lprDst : Win32cr::Foundation::RECT*, lprSrc : Win32cr::Foundation::RECT*, lpFnCallback : Void*, lpContext : Void*) : Int32
     {% if !flag?(:docs) %}
     C.DCIEnum(hdc, lprDst, lprSrc, lpFnCallback, lpContext)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCISetSrcDestClip(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, srcrc : Win32cr::Foundation::RECT*, destrc : Win32cr::Foundation::RECT*, prd : Win32cr::Graphics::Gdi::RGNDATA*) : Int32
     {% if !flag?(:docs) %}
     C.DCISetSrcDestClip(pdci, srcrc, destrc, prd)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchOpen(hwnd : Win32cr::Foundation::HWND) : Win32cr::System::WindowsProgramming::HWINWATCH
     {% if !flag?(:docs) %}
     C.WinWatchOpen(hwnd)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchClose(hWW : Win32cr::System::WindowsProgramming::HWINWATCH) : Void
     {% if !flag?(:docs) %}
     C.WinWatchClose(hWW)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchGetClipList(hWW : Win32cr::System::WindowsProgramming::HWINWATCH, prc : Win32cr::Foundation::RECT*, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
     {% if !flag?(:docs) %}
     C.WinWatchGetClipList(hWW, prc, size, prd)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchDidStatusChange(hWW : Win32cr::System::WindowsProgramming::HWINWATCH) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.WinWatchDidStatusChange(hWW)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def getWindowRegionData(hwnd : Win32cr::Foundation::HWND, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
     {% if !flag?(:docs) %}
     C.GetWindowRegionData(hwnd, size, prd)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def getDCRegionData(hdc : Win32cr::Graphics::Gdi::HDC, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
     {% if !flag?(:docs) %}
     C.GetDCRegionData(hdc, size, prd)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def winWatchNotify(hWW : Win32cr::System::WindowsProgramming::HWINWATCH, notify_callback : Win32cr::System::WindowsProgramming::WINWATCHNOTIFYPROC, notify_param : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.WinWatchNotify(hWW, notify_callback, notify_param)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCIEndAccess(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*) : Void
     {% if !flag?(:docs) %}
     C.DCIEndAccess(pdci)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCIBeginAccess(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*, x : Int32, y : Int32, dx : Int32, dy : Int32) : Int32
     {% if !flag?(:docs) %}
     C.DCIBeginAccess(pdci, x, y, dx, dy)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCIDestroy(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*) : Void
     {% if !flag?(:docs) %}
     C.DCIDestroy(pdci)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCIDraw(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*) : Int32
     {% if !flag?(:docs) %}
     C.DCIDraw(pdci)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCISetClipList(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, prd : Win32cr::Graphics::Gdi::RGNDATA*) : Int32
     {% if !flag?(:docs) %}
     C.DCISetClipList(pdci, prd)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:i386) || flag?(:x86_64) %}
   def dCISetDestination(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, dst : Win32cr::Foundation::RECT*, src : Win32cr::Foundation::RECT*) : Int32
     {% if !flag?(:docs) %}
     C.DCISetDestination(pdci, dst, src)
     {% end %}
   end
+{% end %}
 
   def gdiEntry13 : UInt32
     {% if !flag?(:docs) %}
@@ -3232,9 +3273,10 @@ module Win32cr::System::WindowsProgramming
     {% end %}
   end
 
+  # Loaded from `apphelp.dll` at runtime: there is no import library for it.
   def apphelpCheckShellObject(object_clsid : LibC::GUID*, bShimIfNecessary : Win32cr::Foundation::BOOL, pullFlags : UInt64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
-    C.ApphelpCheckShellObject(object_clsid, bShimIfNecessary, pullFlags)
+    Win32cr::LibCBridge.proc("apphelp.dll", "ApphelpCheckShellObject", Proc(LibC::GUID*, Win32cr::Foundation::BOOL, UInt64*, Win32cr::Foundation::BOOL)).call(object_clsid, bShimIfNecessary, pullFlags)
     {% end %}
   end
 
@@ -3385,10 +3427,11 @@ module Win32cr::System::WindowsProgramming
   @[Link("kernel32")]
   @[Link("ntdll")]
   @[Link("advapi32")]
+  {% if flag?(:i386) || flag?(:x86_64) %}
   @[Link("dciman32")]
+  {% end %}
   @[Link("advpack")]
   @[Link("user32")]
-  @[Link("apphelp")]
   @[Link("wldp")]
   {% if !flag?(:docs) %}
   lib C
@@ -3774,65 +3817,105 @@ module Win32cr::System::WindowsProgramming
     # :nodoc:
     fun GetFeatureVariant(featureId : UInt32, changeTime : Win32cr::System::WindowsProgramming::FEATURE_CHANGE_TIME, payloadId : UInt32*, hasNotification : Win32cr::Foundation::BOOL*) : UInt32
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCIOpenProvider : Win32cr::Graphics::Gdi::HDC
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCICloseProvider(hdc : Win32cr::Graphics::Gdi::HDC) : Void
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCICreatePrimary(hdc : Win32cr::Graphics::Gdi::HDC, lplpSurface : Win32cr::System::WindowsProgramming::DCISURFACEINFO**) : Int32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCICreateOffscreen(hdc : Win32cr::Graphics::Gdi::HDC, dwCompression : UInt32, dwRedMask : UInt32, dwGreenMask : UInt32, dwBlueMask : UInt32, dwWidth : UInt32, dwHeight : UInt32, dwDCICaps : UInt32, dwBitCount : UInt32, lplpSurface : Win32cr::System::WindowsProgramming::DCIOFFSCREEN**) : Int32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCICreateOverlay(hdc : Win32cr::Graphics::Gdi::HDC, lpOffscreenSurf : Void*, lplpSurface : Win32cr::System::WindowsProgramming::DCIOVERLAY**) : Int32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCIEnum(hdc : Win32cr::Graphics::Gdi::HDC, lprDst : Win32cr::Foundation::RECT*, lprSrc : Win32cr::Foundation::RECT*, lpFnCallback : Void*, lpContext : Void*) : Int32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCISetSrcDestClip(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, srcrc : Win32cr::Foundation::RECT*, destrc : Win32cr::Foundation::RECT*, prd : Win32cr::Graphics::Gdi::RGNDATA*) : Int32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun WinWatchOpen(hwnd : Win32cr::Foundation::HWND) : Win32cr::System::WindowsProgramming::HWINWATCH
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun WinWatchClose(hWW : Win32cr::System::WindowsProgramming::HWINWATCH) : Void
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun WinWatchGetClipList(hWW : Win32cr::System::WindowsProgramming::HWINWATCH, prc : Win32cr::Foundation::RECT*, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun WinWatchDidStatusChange(hWW : Win32cr::System::WindowsProgramming::HWINWATCH) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun GetWindowRegionData(hwnd : Win32cr::Foundation::HWND, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun GetDCRegionData(hdc : Win32cr::Graphics::Gdi::HDC, size : UInt32, prd : Win32cr::Graphics::Gdi::RGNDATA*) : UInt32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun WinWatchNotify(hWW : Win32cr::System::WindowsProgramming::HWINWATCH, notify_callback : Win32cr::System::WindowsProgramming::WINWATCHNOTIFYPROC, notify_param : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::BOOL
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCIEndAccess(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*) : Void
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCIBeginAccess(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*, x : Int32, y : Int32, dx : Int32, dy : Int32) : Int32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCIDestroy(pdci : Win32cr::System::WindowsProgramming::DCISURFACEINFO*) : Void
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCIDraw(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*) : Int32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCISetClipList(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, prd : Win32cr::Graphics::Gdi::RGNDATA*) : Int32
+    {% end %}
 
+    {% if flag?(:i386) || flag?(:x86_64) %}
     # :nodoc:
     fun DCISetDestination(pdci : Win32cr::System::WindowsProgramming::DCIOFFSCREEN*, dst : Win32cr::Foundation::RECT*, src : Win32cr::Foundation::RECT*) : Int32
+    {% end %}
 
     # :nodoc:
     fun GdiEntry13 : UInt32
@@ -4020,8 +4103,7 @@ module Win32cr::System::WindowsProgramming
     # :nodoc:
     fun WINNLSGetEnableStatus(param0 : Win32cr::Foundation::HWND) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun ApphelpCheckShellObject(object_clsid : LibC::GUID*, bShimIfNecessary : Win32cr::Foundation::BOOL, pullFlags : UInt64*) : Win32cr::Foundation::BOOL
+    # ApphelpCheckShellObject is loaded from apphelp.dll at runtime; there is no import library.
 
     # :nodoc:
     fun WldpGetLockdownPolicy(hostInformation : Win32cr::System::WindowsProgramming::WLDP_HOST_INFORMATION*, lockdownState : UInt32*, lockdownFlags : UInt32) : Win32cr::Foundation::HRESULT

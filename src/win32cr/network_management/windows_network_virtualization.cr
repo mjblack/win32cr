@@ -126,26 +126,36 @@ module Win32cr::NetworkManagement::WindowsNetworkVirtualization
     end
   end
 
+{% if flag?(:x86_64) %}
   def wnvOpen : Win32cr::Foundation::HANDLE
     {% if !flag?(:docs) %}
     C.WnvOpen
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def wnvRequestNotification(wnv_handle : Win32cr::Foundation::HANDLE, notification_param : Win32cr::NetworkManagement::WindowsNetworkVirtualization::WNV_NOTIFICATION_PARAM*, overlapped : Win32cr::System::IO::OVERLAPPED*, bytes_transferred : UInt32*) : UInt32
     {% if !flag?(:docs) %}
     C.WnvRequestNotification(wnv_handle, notification_param, overlapped, bytes_transferred)
     {% end %}
   end
+{% end %}
 
+  {% if flag?(:x86_64) %}
   @[Link("wnvapi")]
+  {% end %}
   {% if !flag?(:docs) %}
   lib C
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun WnvOpen : Win32cr::Foundation::HANDLE
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun WnvRequestNotification(wnv_handle : Win32cr::Foundation::HANDLE, notification_param : Win32cr::NetworkManagement::WindowsNetworkVirtualization::WNV_NOTIFICATION_PARAM*, overlapped : Win32cr::System::IO::OVERLAPPED*, bytes_transferred : UInt32*) : UInt32
+    {% end %}
 
   end
   {% end %}

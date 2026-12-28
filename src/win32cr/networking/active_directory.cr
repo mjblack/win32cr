@@ -10465,7 +10465,6 @@ module Win32cr::Networking::ActiveDirectory
   @[Link("activeds")]
   @[Link("dsuiext")]
   @[Link("dsprop")]
-  @[Link("dsparse")]
   @[Link("ntdsapi")]
   @[Link("netapi32")]
   {% if !flag?(:docs) %}

@@ -2,6 +2,7 @@ require "./../../foundation.cr"
 require "./../../system/com.cr"
 require "./../../data/xml/ms_xml.cr"
 require "./../../security.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::Storage::Packaging::Appx
   extend self
@@ -4288,9 +4289,10 @@ module Win32cr::Storage::Packaging::Appx
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def tryCreatePackageDependency(user : Win32cr::Security::PSID, packageFamilyName : Win32cr::Foundation::PWSTR, minVersion : Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION, packageDependencyProcessorArchitectures : Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures, lifetimeKind : Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind, lifetimeArtifact : Win32cr::Foundation::PWSTR, options : Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.TryCreatePackageDependency(user, packageFamilyName, minVersion, packageDependencyProcessorArchitectures, lifetimeKind, lifetimeArtifact, options, packageDependencyId)
+    Win32cr::LibCBridge.proc("kernelbase.dll", "TryCreatePackageDependency", Proc(Win32cr::Security::PSID, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION, Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures, Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(user, packageFamilyName, minVersion, packageDependencyProcessorArchitectures, lifetimeKind, lifetimeArtifact, options, packageDependencyId)
     {% end %}
   end
 
@@ -4300,15 +4302,17 @@ module Win32cr::Storage::Packaging::Appx
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def deletePackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.DeletePackageDependency(packageDependencyId)
+    Win32cr::LibCBridge.proc("kernelbase.dll", "DeletePackageDependency", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)).call(packageDependencyId)
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def addPackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR, rank : Int32, options : Win32cr::Storage::Packaging::Appx::AddPackageDependencyOptions, packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT*, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.AddPackageDependency(packageDependencyId, rank, options, packageDependencyContext, packageFullName)
+    Win32cr::LibCBridge.proc("kernelbase.dll", "AddPackageDependency", Proc(Win32cr::Foundation::PWSTR, Int32, Win32cr::Storage::Packaging::Appx::AddPackageDependencyOptions, Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(packageDependencyId, rank, options, packageDependencyContext, packageFullName)
     {% end %}
   end
 
@@ -4318,15 +4322,17 @@ module Win32cr::Storage::Packaging::Appx
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def removePackageDependency(packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.RemovePackageDependency(packageDependencyContext)
+    Win32cr::LibCBridge.proc("kernelbase.dll", "RemovePackageDependency", Proc(Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT, Win32cr::Foundation::HRESULT)).call(packageDependencyContext)
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def getResolvedPackageFullNameForPackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetResolvedPackageFullNameForPackageDependency(packageDependencyId, packageFullName)
+    Win32cr::LibCBridge.proc("kernelbase.dll", "GetResolvedPackageFullNameForPackageDependency", Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(packageDependencyId, packageFullName)
     {% end %}
   end
 
@@ -4336,9 +4342,10 @@ module Win32cr::Storage::Packaging::Appx
     {% end %}
   end
 
+  # Loaded from `kernelbase.dll` at runtime: there is no import library for it.
   def getIdForPackageDependencyContext(packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetIdForPackageDependencyContext(packageDependencyContext, packageDependencyId)
+    Win32cr::LibCBridge.proc("kernelbase.dll", "GetIdForPackageDependencyContext", Proc(Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)).call(packageDependencyContext, packageDependencyId)
     {% end %}
   end
 
@@ -4463,7 +4470,6 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Link("kernel32")]
-  @[Link("kernelbase")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:
@@ -4598,32 +4604,26 @@ module Win32cr::Storage::Packaging::Appx
     # :nodoc:
     fun CheckIsMSIXPackage(packageFullName : Win32cr::Foundation::PWSTR, isMSIXPackage : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun TryCreatePackageDependency(user : Win32cr::Security::PSID, packageFamilyName : Win32cr::Foundation::PWSTR, minVersion : Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION, packageDependencyProcessorArchitectures : Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures, lifetimeKind : Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind, lifetimeArtifact : Win32cr::Foundation::PWSTR, options : Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # TryCreatePackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
 
     # :nodoc:
     fun TryCreatePackageDependency2(user : Win32cr::Security::PSID, packageFamilyName : Win32cr::Foundation::PWSTR, minVersion : Win32cr::Storage::Packaging::Appx::PACKAGE_VERSION, packageDependencyProcessorArchitectures : Win32cr::Storage::Packaging::Appx::PackageDependencyProcessorArchitectures, lifetimeKind : Win32cr::Storage::Packaging::Appx::PackageDependencyLifetimeKind, lifetimeArtifact : Win32cr::Foundation::PWSTR, options : Win32cr::Storage::Packaging::Appx::CreatePackageDependencyOptions, lifetimeExpiration : Win32cr::Foundation::FILETIME*, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun DeletePackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
+    # DeletePackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun AddPackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR, rank : Int32, options : Win32cr::Storage::Packaging::Appx::AddPackageDependencyOptions, packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT*, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # AddPackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
 
     # :nodoc:
     fun AddPackageDependency2(packageDependencyId : Win32cr::Foundation::PWSTR, rank : Int32, options : Win32cr::Storage::Packaging::Appx::AddPackageDependencyOptions2, packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT*, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun RemovePackageDependency(packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT) : Win32cr::Foundation::HRESULT
+    # RemovePackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun GetResolvedPackageFullNameForPackageDependency(packageDependencyId : Win32cr::Foundation::PWSTR, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # GetResolvedPackageFullNameForPackageDependency is loaded from kernelbase.dll at runtime; there is no import library.
 
     # :nodoc:
     fun GetResolvedPackageFullNameForPackageDependency2(packageDependencyId : Win32cr::Foundation::PWSTR, packageFullName : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
 
-    # :nodoc:
-    fun GetIdForPackageDependencyContext(packageDependencyContext : Win32cr::Storage::Packaging::Appx::PACKAGEDEPENDENCY_CONTEXT, packageDependencyId : Win32cr::Foundation::PWSTR*) : Win32cr::Foundation::HRESULT
+    # GetIdForPackageDependencyContext is loaded from kernelbase.dll at runtime; there is no import library.
 
     # :nodoc:
     fun GetPackageGraphRevisionId : UInt32

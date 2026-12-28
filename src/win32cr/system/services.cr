@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./../security.cr"
 require "./registry.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::Services
   extend self
@@ -950,15 +951,17 @@ module Win32cr::System::Services
     {% end %}
   end
 
+  # Loaded from `sechost.dll` at runtime: there is no import library for it.
   def subscribeServiceChangeNotifications(hService : Win32cr::System::Services::SC_HANDLE, eEventType : Win32cr::System::Services::SC_EVENT_TYPE, pCallback : Win32cr::System::Services::PSC_NOTIFICATION_CALLBACK, pCallbackContext : Void*, pSubscription : Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION*) : UInt32
     {% if !flag?(:docs) %}
-    C.SubscribeServiceChangeNotifications(hService, eEventType, pCallback, pCallbackContext, pSubscription)
+    Win32cr::LibCBridge.proc("sechost.dll", "SubscribeServiceChangeNotifications", Proc(Win32cr::System::Services::SC_HANDLE, Win32cr::System::Services::SC_EVENT_TYPE, Void*, Void*, Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION*, UInt32)).call(hService, eEventType, Win32cr::LibCBridge.arg(pCallback, Pointer(Void)), pCallbackContext, pSubscription)
     {% end %}
   end
 
+  # Loaded from `sechost.dll` at runtime: there is no import library for it.
   def unsubscribeServiceChangeNotifications(pSubscription : Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION) : Void
     {% if !flag?(:docs) %}
-    C.UnsubscribeServiceChangeNotifications(pSubscription)
+    Win32cr::LibCBridge.proc("sechost.dll", "UnsubscribeServiceChangeNotifications", Proc(Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION, Nil)).call(pSubscription)
     {% end %}
   end
 
@@ -993,7 +996,6 @@ module Win32cr::System::Services
   end
 
   @[Link("advapi32")]
-  @[Link("sechost")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:
@@ -1149,11 +1151,9 @@ module Win32cr::System::Services
     # :nodoc:
     fun QueryServiceDynamicInformation(hServiceStatus : Win32cr::System::Services::SERVICE_STATUS_HANDLE, dwInfoLevel : UInt32, ppDynamicInfo : Void**) : Win32cr::Foundation::BOOL
 
-    # :nodoc:
-    fun SubscribeServiceChangeNotifications(hService : Win32cr::System::Services::SC_HANDLE, eEventType : Win32cr::System::Services::SC_EVENT_TYPE, pCallback : Win32cr::System::Services::PSC_NOTIFICATION_CALLBACK, pCallbackContext : Void*, pSubscription : Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION*) : UInt32
+    # SubscribeServiceChangeNotifications is loaded from sechost.dll at runtime; there is no import library.
 
-    # :nodoc:
-    fun UnsubscribeServiceChangeNotifications(pSubscription : Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION) : Void
+    # UnsubscribeServiceChangeNotifications is loaded from sechost.dll at runtime; there is no import library.
 
     # :nodoc:
     fun WaitServiceState(hService : Win32cr::System::Services::SC_HANDLE, dwNotify : UInt32, dwTimeout : UInt32, hCancelEvent : Win32cr::Foundation::HANDLE) : UInt32

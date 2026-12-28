@@ -7874,7 +7874,7 @@ module Win32cr::Media::Multimedia
   @[Link("winmm")]
   @[Link("msvfw32")]
   @[Link("avifil32")]
-  @[Link("avicap32")]
+  @[Link("vfw32")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:

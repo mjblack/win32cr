@@ -33304,23 +33304,29 @@ module Win32cr::Media::MediaFoundation
     {% end %}
   end
 
+{% if flag?(:x86_64) %}
   def oPMXboxEnableHDCP(hdcp_type : Win32cr::Media::MediaFoundation::OPM_HDCP_TYPE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.OPMXboxEnableHDCP(hdcp_type)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def oPMXboxGetHDCPStatus(pHDCPStatus : Win32cr::Media::MediaFoundation::OPM_HDCP_STATUS*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.OPMXboxGetHDCPStatus(pHDCPStatus)
     {% end %}
   end
+{% end %}
 
+{% if flag?(:x86_64) %}
   def oPMXboxGetHDCPStatusAndType(pHDCPStatus : Win32cr::Media::MediaFoundation::OPM_HDCP_STATUS*, pHDCPType : Win32cr::Media::MediaFoundation::OPM_HDCP_TYPE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.OPMXboxGetHDCPStatusAndType(pHDCPStatus, pHDCPType)
     {% end %}
   end
+{% end %}
 
   @[Link("dxva2")]
   @[Link("mfplat")]
@@ -33331,7 +33337,9 @@ module Win32cr::Media::MediaFoundation
   @[Link("evr")]
   @[Link("mfreadwrite")]
   @[Link("mfplay")]
+  {% if flag?(:x86_64) %}
   @[Link("opmxbox")]
+  {% end %}
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:
@@ -34060,14 +34068,20 @@ module Win32cr::Media::MediaFoundation
     # :nodoc:
     fun MFIsVirtualCameraTypeSupported(type__ : Win32cr::Media::MediaFoundation::MFVirtualCameraType, supported : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun OPMXboxEnableHDCP(hdcp_type : Win32cr::Media::MediaFoundation::OPM_HDCP_TYPE) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun OPMXboxGetHDCPStatus(pHDCPStatus : Win32cr::Media::MediaFoundation::OPM_HDCP_STATUS*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
+    {% if flag?(:x86_64) %}
     # :nodoc:
     fun OPMXboxGetHDCPStatusAndType(pHDCPStatus : Win32cr::Media::MediaFoundation::OPM_HDCP_STATUS*, pHDCPType : Win32cr::Media::MediaFoundation::OPM_HDCP_TYPE*) : Win32cr::Foundation::HRESULT
+    {% end %}
 
   end
   {% end %}

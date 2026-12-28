@@ -609,7 +609,7 @@ module Win32cr::System::Js
     {% end %}
   end
 
-  @[Link("chakra")]
+  @[Link("chakrart")]
   {% if !flag?(:docs) %}
   lib C
     {% if flag?(:x86_64) || flag?(:aarch64) %}

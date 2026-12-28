@@ -5645,7 +5645,7 @@ module Win32cr::Storage::Xps
     {% end %}
   end
 
-  @[Link("winspool.drv")]
+  @[Link("winspool")]
   @[Link("gdi32")]
   @[Link("user32")]
   {% if !flag?(:docs) %}

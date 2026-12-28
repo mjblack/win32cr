@@ -243,7 +243,7 @@ module Win32cr::Graphics::Direct3D::Fxc
     {% end %}
   end
 
-  @[Link("d3dcompiler_47")]
+  @[Link("d3dcompiler")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:

@@ -6913,7 +6913,7 @@ module Win32cr::Storage::FileSystem
   @[Link("txfw32")]
   @[Link("ktmw32")]
   @[Link("netapi32")]
-  @[Link("bindfltapi")]
+  @[Link("bindlink")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:

@@ -8127,7 +8127,7 @@ module Win32cr::Media::KernelStreaming
   end
 
   @[Link("ksuser")]
-  @[Link("ksproxy.ax")]
+  @[Link("ksproxy")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:
