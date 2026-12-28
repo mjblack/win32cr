@@ -22,6 +22,11 @@ module Win32cr::LibCBridge
         value.as(T)
       {% elsif V < Int %}
         T.new(value.to_u64!)
+      {% elsif V < Proc %}
+        # LibC declares some callbacks as `Void*` or as a pointer to the
+        # Proc type; C expects the function's address either way.
+        raise ArgumentError.new("passing a closure to C is not allowed") if value.closure?
+        value.pointer.as(T)
       {% else %}
         value
       {% end %}
@@ -62,6 +67,14 @@ module Win32cr::LibCBridge
     {% end %}
   end
 
+  # Retypes a LibC function so that calling it returns a `T`. LibC declares a
+  # few functions (`LocalFree`, `WSAConnect`) without their return value, and
+  # they cannot be declared again with it.
+  @[AlwaysInline]
+  def returning(function : Proc(*A, R), type : T.class) forall A, R, T
+    Proc(*A, T).new(function.pointer, Pointer(Void).null)
+  end
+
   # Converts LibC's return value to the wrapper's declared type.
   @[AlwaysInline]
   def ret(value : V, type : T.class) : T forall V, T
@@ -80,6 +93,8 @@ module Win32cr::LibCBridge
         T.new!(value)
       {% elsif V < Pointer %}
         T.new!(value.address)
+      {% elsif V == Bool %}
+        T.new!(value ? 1 : 0)
       {% else %}
         value
       {% end %}

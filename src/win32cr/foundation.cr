@@ -10955,7 +10955,7 @@ module Win32cr::Foundation
   # Forwards to `LibC.LocalFree`, which Crystal's standard library declares in `c/winbase`.
   def localFree(hMem : Win32cr::Foundation::HLOCAL) : Win32cr::Foundation::HLOCAL
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.ret(::LibC.LocalFree(Win32cr::LibCBridge.arg(hMem, ::LibC::HLOCAL)), Win32cr::Foundation::HLOCAL)
+    Win32cr::LibCBridge.returning(->::LibC.LocalFree(::LibC::HLOCAL), Win32cr::Foundation::HLOCAL).call(Win32cr::LibCBridge.arg(hMem, ::LibC::HLOCAL))
     {% end %}
   end
 

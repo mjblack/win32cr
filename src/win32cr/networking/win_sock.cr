@@ -6044,7 +6044,7 @@ module Win32cr::Networking::WinSock
   # Forwards to `LibC.WSAConnect`, which Crystal's standard library declares in `c/winsock2`.
   def wSAConnect(s : Win32cr::Networking::WinSock::SOCKET, name : Win32cr::Networking::WinSock::SOCKADDR*, namelen : Int32, lpCallerData : Win32cr::Networking::WinSock::WSABUF*, lpCalleeData : Win32cr::Networking::WinSock::WSABUF*, lpSQOS : Win32cr::Networking::WinSock::QOS*, lpGQOS : Win32cr::Networking::WinSock::QOS*) : Int32
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.ret(::LibC.WSAConnect(Win32cr::LibCBridge.arg(s, ::LibC::SOCKET), Win32cr::LibCBridge.arg(name, Pointer(::LibC::Sockaddr)), Win32cr::LibCBridge.arg(namelen, ::LibC::Int), Win32cr::LibCBridge.arg(lpCallerData, Pointer(::LibC::WSABUF)), Win32cr::LibCBridge.arg(lpCalleeData, Pointer(::LibC::WSABUF)), Win32cr::LibCBridge.arg(lpSQOS, ::LibC::LPQOS), Win32cr::LibCBridge.arg(lpGQOS, ::LibC::LPQOS)), Int32)
+    Win32cr::LibCBridge.returning(->::LibC.WSAConnect(::LibC::SOCKET, Pointer(::LibC::Sockaddr), ::LibC::Int, Pointer(::LibC::WSABUF), Pointer(::LibC::WSABUF), ::LibC::LPQOS, ::LibC::LPQOS), Int32).call(Win32cr::LibCBridge.arg(s, ::LibC::SOCKET), Win32cr::LibCBridge.arg(name, Pointer(::LibC::Sockaddr)), Win32cr::LibCBridge.arg(namelen, ::LibC::Int), Win32cr::LibCBridge.arg(lpCallerData, Pointer(::LibC::WSABUF)), Win32cr::LibCBridge.arg(lpCalleeData, Pointer(::LibC::WSABUF)), Win32cr::LibCBridge.arg(lpSQOS, ::LibC::LPQOS), Win32cr::LibCBridge.arg(lpGQOS, ::LibC::LPQOS))
     {% end %}
   end
 
