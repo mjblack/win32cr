@@ -5,7 +5,7 @@ module Win32cr::Devices::Usb
   extend self
   alias WINUSB_INTERFACE_HANDLE = Void*
   alias USB_CHANGE_REGISTRATION_HANDLE = Void*
-  alias USB_IDLE_CALLBACK = Proc(Void*, Void)
+  alias USB_IDLE_CALLBACK = Proc(Void*, Nil)
 
   DEVICE_SPEED = 1_u32
   LowSpeed = 1_u32

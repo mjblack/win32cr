@@ -8,7 +8,7 @@ require "./distributed_transaction_coordinator.cr"
 
 module Win32cr::System::MessageQueuing
   extend self
-  alias PMQRECEIVECALLBACK = Proc(Win32cr::Foundation::HRESULT, LibC::IntPtrT, UInt32, UInt32, Win32cr::System::MessageQueuing::MQMSGPROPS*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HANDLE, Void)
+  alias PMQRECEIVECALLBACK = Proc(Win32cr::Foundation::HRESULT, LibC::IntPtrT, UInt32, UInt32, Win32cr::System::MessageQueuing::MQMSGPROPS*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::HANDLE, Nil)
 
   PRLT = 0_u32
   PRLE = 1_u32
@@ -739,21 +739,25 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueryVtable,
-    query_interface : Proc(IMSMQQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQuery*, UInt32),
-    release : Proc(IMSMQQuery*, UInt32),
-    get_type_info_count : Proc(IMSMQQuery*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQuery*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQuery*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQuery*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    lookup_queue : Proc(IMSMQQuery*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueryVtable
+    getter query_interface : Proc(IMSMQQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQuery*, UInt32)
+    getter release : Proc(IMSMQQuery*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQuery*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQuery*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQuery*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQuery*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lookup_queue : Proc(IMSMQQuery*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @lookup_queue)
+    end
+  end
 
   @[Extern]
-  record IMSMQQuery, lpVtbl : IMSMQQueryVtable* do
+  struct IMSMQQuery
     GUID = LibC::GUID.new(0xd7d6e072_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -782,50 +786,54 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueInfoVtable,
-    query_interface : Proc(IMSMQQueueInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueInfo*, UInt32),
-    release : Proc(IMSMQQueueInfo*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_QueueGuid : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServiceTypeGuid : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceTypeGuid : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Label : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PathName : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PathName : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FormatName : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FormatName : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsTransactional : Proc(IMSMQQueueInfo*, Int16*, Win32cr::Foundation::HRESULT),
-    get_PrivLevel : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivLevel : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT),
-    get_Journal : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Journal : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT),
-    get_Quota : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Quota : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT),
-    get_BasePriority : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BasePriority : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT),
-    get_CreateTime : Proc(IMSMQQueueInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ModifyTime : Proc(IMSMQQueueInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Authenticate : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Authenticate : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT),
-    get_JournalQuota : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_JournalQuota : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsWorldReadable : Proc(IMSMQQueueInfo*, Int16*, Win32cr::Foundation::HRESULT),
-    create : Proc(IMSMQQueueInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMSMQQueueInfo*, Win32cr::Foundation::HRESULT),
-    open : Proc(IMSMQQueueInfo*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IMSMQQueueInfo*, Win32cr::Foundation::HRESULT),
-    update : Proc(IMSMQQueueInfo*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueInfoVtable
+    getter query_interface : Proc(IMSMQQueueInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueInfo*, UInt32)
+    getter release : Proc(IMSMQQueueInfo*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueGuid : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceTypeGuid : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceTypeGuid : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Label : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PathName : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PathName : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FormatName : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FormatName : Proc(IMSMQQueueInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsTransactional : Proc(IMSMQQueueInfo*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_PrivLevel : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivLevel : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Journal : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Journal : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Quota : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Quota : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BasePriority : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BasePriority : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CreateTime : Proc(IMSMQQueueInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ModifyTime : Proc(IMSMQQueueInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Authenticate : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Authenticate : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_JournalQuota : Proc(IMSMQQueueInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_JournalQuota : Proc(IMSMQQueueInfo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsWorldReadable : Proc(IMSMQQueueInfo*, Int16*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IMSMQQueueInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMSMQQueueInfo*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IMSMQQueueInfo*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IMSMQQueueInfo*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IMSMQQueueInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_QueueGuid, @get_ServiceTypeGuid, @put_ServiceTypeGuid, @get_Label, @put_Label, @get_PathName, @put_PathName, @get_FormatName, @put_FormatName, @get_IsTransactional, @get_PrivLevel, @put_PrivLevel, @get_Journal, @put_Journal, @get_Quota, @put_Quota, @get_BasePriority, @put_BasePriority, @get_CreateTime, @get_ModifyTime, @get_Authenticate, @put_Authenticate, @get_JournalQuota, @put_JournalQuota, @get_IsWorldReadable, @create, @delete, @open, @refresh, @update)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueInfo, lpVtbl : IMSMQQueueInfoVtable* do
+  struct IMSMQQueueInfo
     GUID = LibC::GUID.new(0xd7d6e07b_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQQueueInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -941,54 +949,58 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueInfo2Vtable,
-    query_interface : Proc(IMSMQQueueInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueInfo2*, UInt32),
-    release : Proc(IMSMQQueueInfo2*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueInfo2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueInfo2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueInfo2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_QueueGuid : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServiceTypeGuid : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceTypeGuid : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Label : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PathName : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PathName : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FormatName : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FormatName : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsTransactional : Proc(IMSMQQueueInfo2*, Int16*, Win32cr::Foundation::HRESULT),
-    get_PrivLevel : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivLevel : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Journal : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Journal : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Quota : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Quota : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_BasePriority : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BasePriority : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_CreateTime : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ModifyTime : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Authenticate : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Authenticate : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_JournalQuota : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_JournalQuota : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsWorldReadable : Proc(IMSMQQueueInfo2*, Int16*, Win32cr::Foundation::HRESULT),
-    create : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::HRESULT),
-    open : Proc(IMSMQQueueInfo2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::HRESULT),
-    update : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::HRESULT),
-    get_PathNameDNS : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueueInfo2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Security : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueInfo2Vtable
+    getter query_interface : Proc(IMSMQQueueInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueInfo2*, UInt32)
+    getter release : Proc(IMSMQQueueInfo2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueInfo2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueInfo2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueInfo2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueGuid : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceTypeGuid : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceTypeGuid : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Label : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PathName : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PathName : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FormatName : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FormatName : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsTransactional : Proc(IMSMQQueueInfo2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_PrivLevel : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivLevel : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Journal : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Journal : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Quota : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Quota : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BasePriority : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BasePriority : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CreateTime : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ModifyTime : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Authenticate : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Authenticate : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_JournalQuota : Proc(IMSMQQueueInfo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_JournalQuota : Proc(IMSMQQueueInfo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsWorldReadable : Proc(IMSMQQueueInfo2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IMSMQQueueInfo2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::HRESULT)
+    getter get_PathNameDNS : Proc(IMSMQQueueInfo2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueueInfo2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Security : Proc(IMSMQQueueInfo2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_QueueGuid, @get_ServiceTypeGuid, @put_ServiceTypeGuid, @get_Label, @put_Label, @get_PathName, @put_PathName, @get_FormatName, @put_FormatName, @get_IsTransactional, @get_PrivLevel, @put_PrivLevel, @get_Journal, @put_Journal, @get_Quota, @put_Quota, @get_BasePriority, @put_BasePriority, @get_CreateTime, @get_ModifyTime, @get_Authenticate, @put_Authenticate, @get_JournalQuota, @put_JournalQuota, @get_IsWorldReadable, @create, @delete, @open, @refresh, @update, @get_PathNameDNS, @get_Properties, @get_Security, @put_Security)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueInfo2, lpVtbl : IMSMQQueueInfo2Vtable* do
+  struct IMSMQQueueInfo2
     GUID = LibC::GUID.new(0xfd174a80_u32, 0x89cf_u16, 0x11d2_u16, StaticArray[0xb0_u8, 0xf2_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueueInfo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueInfo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1116,59 +1128,63 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueInfo3Vtable,
-    query_interface : Proc(IMSMQQueueInfo3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueInfo3*, UInt32),
-    release : Proc(IMSMQQueueInfo3*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueInfo3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueInfo3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueInfo3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueInfo3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_QueueGuid : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServiceTypeGuid : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceTypeGuid : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Label : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PathName : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PathName : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FormatName : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FormatName : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsTransactional : Proc(IMSMQQueueInfo3*, Int16*, Win32cr::Foundation::HRESULT),
-    get_PrivLevel : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivLevel : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT),
-    get_Journal : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Journal : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT),
-    get_Quota : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Quota : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT),
-    get_BasePriority : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BasePriority : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT),
-    get_CreateTime : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ModifyTime : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Authenticate : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Authenticate : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT),
-    get_JournalQuota : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_JournalQuota : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsWorldReadable : Proc(IMSMQQueueInfo3*, Int16*, Win32cr::Foundation::HRESULT),
-    create : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::HRESULT),
-    open : Proc(IMSMQQueueInfo3*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::HRESULT),
-    update : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::HRESULT),
-    get_PathNameDNS : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueueInfo3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Security : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_IsTransactional2 : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsWorldReadable2 : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MulticastAddress : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MulticastAddress : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueInfo3Vtable
+    getter query_interface : Proc(IMSMQQueueInfo3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueInfo3*, UInt32)
+    getter release : Proc(IMSMQQueueInfo3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueInfo3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueInfo3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueInfo3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueInfo3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueGuid : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceTypeGuid : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceTypeGuid : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Label : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PathName : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PathName : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FormatName : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FormatName : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsTransactional : Proc(IMSMQQueueInfo3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_PrivLevel : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivLevel : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Journal : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Journal : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Quota : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Quota : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BasePriority : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BasePriority : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CreateTime : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ModifyTime : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Authenticate : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Authenticate : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_JournalQuota : Proc(IMSMQQueueInfo3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_JournalQuota : Proc(IMSMQQueueInfo3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsWorldReadable : Proc(IMSMQQueueInfo3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IMSMQQueueInfo3*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::HRESULT)
+    getter get_PathNameDNS : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueueInfo3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Security : Proc(IMSMQQueueInfo3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_IsTransactional2 : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsWorldReadable2 : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MulticastAddress : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MulticastAddress : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IMSMQQueueInfo3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_QueueGuid, @get_ServiceTypeGuid, @put_ServiceTypeGuid, @get_Label, @put_Label, @get_PathName, @put_PathName, @get_FormatName, @put_FormatName, @get_IsTransactional, @get_PrivLevel, @put_PrivLevel, @get_Journal, @put_Journal, @get_Quota, @put_Quota, @get_BasePriority, @put_BasePriority, @get_CreateTime, @get_ModifyTime, @get_Authenticate, @put_Authenticate, @get_JournalQuota, @put_JournalQuota, @get_IsWorldReadable, @create, @delete, @open, @refresh, @update, @get_PathNameDNS, @get_Properties, @get_Security, @put_Security, @get_IsTransactional2, @get_IsWorldReadable2, @get_MulticastAddress, @put_MulticastAddress, @get_ADsPath)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueInfo3, lpVtbl : IMSMQQueueInfo3Vtable* do
+  struct IMSMQQueueInfo3
     GUID = LibC::GUID.new(0xeba96b1d_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueueInfo3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueInfo3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1311,59 +1327,63 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueInfo4Vtable,
-    query_interface : Proc(IMSMQQueueInfo4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueInfo4*, UInt32),
-    release : Proc(IMSMQQueueInfo4*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueInfo4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueInfo4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueInfo4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueInfo4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_QueueGuid : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServiceTypeGuid : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceTypeGuid : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Label : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PathName : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PathName : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FormatName : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FormatName : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsTransactional : Proc(IMSMQQueueInfo4*, Int16*, Win32cr::Foundation::HRESULT),
-    get_PrivLevel : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivLevel : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT),
-    get_Journal : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Journal : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT),
-    get_Quota : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Quota : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT),
-    get_BasePriority : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BasePriority : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT),
-    get_CreateTime : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ModifyTime : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Authenticate : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Authenticate : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT),
-    get_JournalQuota : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_JournalQuota : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsWorldReadable : Proc(IMSMQQueueInfo4*, Int16*, Win32cr::Foundation::HRESULT),
-    create : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::HRESULT),
-    open : Proc(IMSMQQueueInfo4*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::HRESULT),
-    update : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::HRESULT),
-    get_PathNameDNS : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueueInfo4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Security : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_IsTransactional2 : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsWorldReadable2 : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MulticastAddress : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MulticastAddress : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueInfo4Vtable
+    getter query_interface : Proc(IMSMQQueueInfo4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueInfo4*, UInt32)
+    getter release : Proc(IMSMQQueueInfo4*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueInfo4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueInfo4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueInfo4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueInfo4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueGuid : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceTypeGuid : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceTypeGuid : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Label : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PathName : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PathName : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FormatName : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FormatName : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsTransactional : Proc(IMSMQQueueInfo4*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_PrivLevel : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivLevel : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Journal : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Journal : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Quota : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Quota : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BasePriority : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BasePriority : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CreateTime : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ModifyTime : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Authenticate : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Authenticate : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_JournalQuota : Proc(IMSMQQueueInfo4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_JournalQuota : Proc(IMSMQQueueInfo4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsWorldReadable : Proc(IMSMQQueueInfo4*, Int16*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IMSMQQueueInfo4*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::HRESULT)
+    getter get_PathNameDNS : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueueInfo4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Security : Proc(IMSMQQueueInfo4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_IsTransactional2 : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsWorldReadable2 : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MulticastAddress : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MulticastAddress : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IMSMQQueueInfo4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_QueueGuid, @get_ServiceTypeGuid, @put_ServiceTypeGuid, @get_Label, @put_Label, @get_PathName, @put_PathName, @get_FormatName, @put_FormatName, @get_IsTransactional, @get_PrivLevel, @put_PrivLevel, @get_Journal, @put_Journal, @get_Quota, @put_Quota, @get_BasePriority, @put_BasePriority, @get_CreateTime, @get_ModifyTime, @get_Authenticate, @put_Authenticate, @get_JournalQuota, @put_JournalQuota, @get_IsWorldReadable, @create, @delete, @open, @refresh, @update, @get_PathNameDNS, @get_Properties, @get_Security, @put_Security, @get_IsTransactional2, @get_IsWorldReadable2, @get_MulticastAddress, @put_MulticastAddress, @get_ADsPath)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueInfo4, lpVtbl : IMSMQQueueInfo4Vtable* do
+  struct IMSMQQueueInfo4
     GUID = LibC::GUID.new(0xeba96b21_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueueInfo4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueInfo4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1506,33 +1526,37 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueVtable,
-    query_interface : Proc(IMSMQQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueue*, UInt32),
-    release : Proc(IMSMQQueue*, UInt32),
-    get_type_info_count : Proc(IMSMQQueue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Access : Proc(IMSMQQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ShareMode : Proc(IMSMQQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_QueueInfo : Proc(IMSMQQueue*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(IMSMQQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsOpen : Proc(IMSMQQueue*, Int16*, Win32cr::Foundation::HRESULT),
-    close : Proc(IMSMQQueue*, Win32cr::Foundation::HRESULT),
-    receive : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    enable_notification : Proc(IMSMQQueue*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMSMQQueue*, Win32cr::Foundation::HRESULT),
-    receive_current : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_current : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueVtable
+    getter query_interface : Proc(IMSMQQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueue*, UInt32)
+    getter release : Proc(IMSMQQueue*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Access : Proc(IMSMQQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ShareMode : Proc(IMSMQQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueInfo : Proc(IMSMQQueue*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(IMSMQQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsOpen : Proc(IMSMQQueue*, Int16*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IMSMQQueue*, Win32cr::Foundation::HRESULT)
+    getter receive : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_notification : Proc(IMSMQQueue*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMSMQQueue*, Win32cr::Foundation::HRESULT)
+    getter receive_current : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_current : Proc(IMSMQQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Access, @get_ShareMode, @get_QueueInfo, @get_Handle, @get_IsOpen, @close, @receive, @peek, @enable_notification, @reset, @receive_current, @peek_next, @peek_current)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueue, lpVtbl : IMSMQQueueVtable* do
+  struct IMSMQQueue
     GUID = LibC::GUID.new(0xd7d6e076_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1597,39 +1621,43 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueue2Vtable,
-    query_interface : Proc(IMSMQQueue2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueue2*, UInt32),
-    release : Proc(IMSMQQueue2*, UInt32),
-    get_type_info_count : Proc(IMSMQQueue2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueue2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueue2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueue2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Access : Proc(IMSMQQueue2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ShareMode : Proc(IMSMQQueue2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_QueueInfo : Proc(IMSMQQueue2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(IMSMQQueue2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsOpen : Proc(IMSMQQueue2*, Int16*, Win32cr::Foundation::HRESULT),
-    close : Proc(IMSMQQueue2*, Win32cr::Foundation::HRESULT),
-    receive_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    enable_notification : Proc(IMSMQQueue2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMSMQQueue2*, Win32cr::Foundation::HRESULT),
-    receive_current_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_current_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_current : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_current : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueue2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueue2Vtable
+    getter query_interface : Proc(IMSMQQueue2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueue2*, UInt32)
+    getter release : Proc(IMSMQQueue2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueue2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueue2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueue2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueue2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Access : Proc(IMSMQQueue2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ShareMode : Proc(IMSMQQueue2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueInfo : Proc(IMSMQQueue2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(IMSMQQueue2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsOpen : Proc(IMSMQQueue2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IMSMQQueue2*, Win32cr::Foundation::HRESULT)
+    getter receive_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_notification : Proc(IMSMQQueue2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMSMQQueue2*, Win32cr::Foundation::HRESULT)
+    getter receive_current_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_current_v1 : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_current : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_current : Proc(IMSMQQueue2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueue2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Access, @get_ShareMode, @get_QueueInfo, @get_Handle, @get_IsOpen, @close, @receive_v1, @peek_v1, @enable_notification, @reset, @receive_current_v1, @peek_next_v1, @peek_current_v1, @receive, @peek, @receive_current, @peek_next, @peek_current, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueue2, lpVtbl : IMSMQQueue2Vtable* do
+  struct IMSMQQueue2
     GUID = LibC::GUID.new(0xef0574e0_u32, 0x6d8_u16, 0x11d3_u16, StaticArray[0xb1_u8, 0x0_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueue2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueue2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1712,52 +1740,56 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueue3Vtable,
-    query_interface : Proc(IMSMQQueue3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueue3*, UInt32),
-    release : Proc(IMSMQQueue3*, UInt32),
-    get_type_info_count : Proc(IMSMQQueue3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueue3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueue3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueue3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Access : Proc(IMSMQQueue3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ShareMode : Proc(IMSMQQueue3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_QueueInfo : Proc(IMSMQQueue3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(IMSMQQueue3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsOpen : Proc(IMSMQQueue3*, Int16*, Win32cr::Foundation::HRESULT),
-    close : Proc(IMSMQQueue3*, Win32cr::Foundation::HRESULT),
-    receive_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    enable_notification : Proc(IMSMQQueue3*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMSMQQueue3*, Win32cr::Foundation::HRESULT),
-    receive_current_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_current_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_current : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_current : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueue3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle2 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    receive_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_next_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_previous_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_first_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_last_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_previous_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_first_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_last_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    purge : Proc(IMSMQQueue3*, Win32cr::Foundation::HRESULT),
-    get_IsOpen2 : Proc(IMSMQQueue3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueue3Vtable
+    getter query_interface : Proc(IMSMQQueue3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueue3*, UInt32)
+    getter release : Proc(IMSMQQueue3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueue3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueue3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueue3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueue3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Access : Proc(IMSMQQueue3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ShareMode : Proc(IMSMQQueue3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueInfo : Proc(IMSMQQueue3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(IMSMQQueue3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsOpen : Proc(IMSMQQueue3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IMSMQQueue3*, Win32cr::Foundation::HRESULT)
+    getter receive_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_notification : Proc(IMSMQQueue3*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMSMQQueue3*, Win32cr::Foundation::HRESULT)
+    getter receive_current_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_current_v1 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_current : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_current : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueue3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle2 : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter receive_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_next_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_previous_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_first_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_last_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_previous_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_first_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_last_by_lookup_id : Proc(IMSMQQueue3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter purge : Proc(IMSMQQueue3*, Win32cr::Foundation::HRESULT)
+    getter get_IsOpen2 : Proc(IMSMQQueue3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Access, @get_ShareMode, @get_QueueInfo, @get_Handle, @get_IsOpen, @close, @receive_v1, @peek_v1, @enable_notification, @reset, @receive_current_v1, @peek_next_v1, @peek_current_v1, @receive, @peek, @receive_current, @peek_next, @peek_current, @get_Properties, @get_Handle2, @receive_by_lookup_id, @receive_next_by_lookup_id, @receive_previous_by_lookup_id, @receive_first_by_lookup_id, @receive_last_by_lookup_id, @peek_by_lookup_id, @peek_next_by_lookup_id, @peek_previous_by_lookup_id, @peek_first_by_lookup_id, @peek_last_by_lookup_id, @purge, @get_IsOpen2)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueue3, lpVtbl : IMSMQQueue3Vtable* do
+  struct IMSMQQueue3
     GUID = LibC::GUID.new(0xeba96b1b_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueue3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueue3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1879,53 +1911,57 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueue4Vtable,
-    query_interface : Proc(IMSMQQueue4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueue4*, UInt32),
-    release : Proc(IMSMQQueue4*, UInt32),
-    get_type_info_count : Proc(IMSMQQueue4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueue4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueue4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueue4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Access : Proc(IMSMQQueue4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ShareMode : Proc(IMSMQQueue4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_QueueInfo : Proc(IMSMQQueue4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(IMSMQQueue4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsOpen : Proc(IMSMQQueue4*, Int16*, Win32cr::Foundation::HRESULT),
-    close : Proc(IMSMQQueue4*, Win32cr::Foundation::HRESULT),
-    receive_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    enable_notification : Proc(IMSMQQueue4*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMSMQQueue4*, Win32cr::Foundation::HRESULT),
-    receive_current_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_current_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_current : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_current : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueue4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Handle2 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    receive_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_next_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_previous_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_first_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    receive_last_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_next_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_previous_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_first_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    peek_last_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    purge : Proc(IMSMQQueue4*, Win32cr::Foundation::HRESULT),
-    get_IsOpen2 : Proc(IMSMQQueue4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    receive_by_lookup_id_allow_peek : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueue4Vtable
+    getter query_interface : Proc(IMSMQQueue4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueue4*, UInt32)
+    getter release : Proc(IMSMQQueue4*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueue4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueue4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueue4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueue4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Access : Proc(IMSMQQueue4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ShareMode : Proc(IMSMQQueue4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueInfo : Proc(IMSMQQueue4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(IMSMQQueue4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsOpen : Proc(IMSMQQueue4*, Int16*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IMSMQQueue4*, Win32cr::Foundation::HRESULT)
+    getter receive_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_notification : Proc(IMSMQQueue4*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMSMQQueue4*, Win32cr::Foundation::HRESULT)
+    getter receive_current_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_current_v1 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_current : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_current : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueue4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Handle2 : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter receive_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_next_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_previous_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_first_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter receive_last_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_next_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_previous_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_first_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter peek_last_by_lookup_id : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter purge : Proc(IMSMQQueue4*, Win32cr::Foundation::HRESULT)
+    getter get_IsOpen2 : Proc(IMSMQQueue4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter receive_by_lookup_id_allow_peek : Proc(IMSMQQueue4*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Access, @get_ShareMode, @get_QueueInfo, @get_Handle, @get_IsOpen, @close, @receive_v1, @peek_v1, @enable_notification, @reset, @receive_current_v1, @peek_next_v1, @peek_current_v1, @receive, @peek, @receive_current, @peek_next, @peek_current, @get_Properties, @get_Handle2, @receive_by_lookup_id, @receive_next_by_lookup_id, @receive_previous_by_lookup_id, @receive_first_by_lookup_id, @receive_last_by_lookup_id, @peek_by_lookup_id, @peek_next_by_lookup_id, @peek_previous_by_lookup_id, @peek_first_by_lookup_id, @peek_last_by_lookup_id, @purge, @get_IsOpen2, @receive_by_lookup_id_allow_peek)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueue4, lpVtbl : IMSMQQueue4Vtable* do
+  struct IMSMQQueue4
     GUID = LibC::GUID.new(0xeba96b20_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueue4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueue4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2050,69 +2086,73 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQMessageVtable,
-    query_interface : Proc(IMSMQMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQMessage*, UInt32),
-    release : Proc(IMSMQMessage*, UInt32),
-    get_type_info_count : Proc(IMSMQMessage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQMessage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQMessage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQMessage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PrivLevel : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivLevel : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_AuthLevel : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AuthLevel : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsAuthenticated : Proc(IMSMQMessage*, Int16*, Win32cr::Foundation::HRESULT),
-    get_Delivery : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Delivery : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_Trace : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Trace : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_Journal : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Journal : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo : Proc(IMSMQMessage*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo : Proc(IMSMQMessage*, Void*, Win32cr::Foundation::HRESULT),
-    get_AppSpecific : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AppSpecific : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceMachineGuid : Proc(IMSMQMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BodyLength : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Body : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Body : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo : Proc(IMSMQMessage*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo : Proc(IMSMQMessage*, Void*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CorrelationId : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_CorrelationId : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Ack : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Ack : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(IMSMQMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Label : Proc(IMSMQMessage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MaxTimeToReachQueue : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxTimeToReachQueue : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxTimeToReceive : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxTimeToReceive : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_HashAlgorithm : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HashAlgorithm : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_EncryptAlgorithm : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EncryptAlgorithm : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    get_SentTime : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ArrivedTime : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DestinationQueueInfo : Proc(IMSMQMessage*, Void**, Win32cr::Foundation::HRESULT),
-    get_SenderCertificate : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SenderCertificate : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SenderId : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SenderIdType : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SenderIdType : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT),
-    send : Proc(IMSMQMessage*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    attach_current_security_context : Proc(IMSMQMessage*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQMessageVtable
+    getter query_interface : Proc(IMSMQMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQMessage*, UInt32)
+    getter release : Proc(IMSMQMessage*, UInt32)
+    getter get_type_info_count : Proc(IMSMQMessage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQMessage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQMessage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQMessage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PrivLevel : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivLevel : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AuthLevel : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AuthLevel : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsAuthenticated : Proc(IMSMQMessage*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_Delivery : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Delivery : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Trace : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Trace : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Journal : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Journal : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo : Proc(IMSMQMessage*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo : Proc(IMSMQMessage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AppSpecific : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AppSpecific : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceMachineGuid : Proc(IMSMQMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BodyLength : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Body : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Body : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo : Proc(IMSMQMessage*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo : Proc(IMSMQMessage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CorrelationId : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_CorrelationId : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Ack : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Ack : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(IMSMQMessage*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Label : Proc(IMSMQMessage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MaxTimeToReachQueue : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxTimeToReachQueue : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxTimeToReceive : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxTimeToReceive : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HashAlgorithm : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HashAlgorithm : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EncryptAlgorithm : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EncryptAlgorithm : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SentTime : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ArrivedTime : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationQueueInfo : Proc(IMSMQMessage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SenderCertificate : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SenderCertificate : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SenderId : Proc(IMSMQMessage*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SenderIdType : Proc(IMSMQMessage*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SenderIdType : Proc(IMSMQMessage*, Int32, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IMSMQMessage*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter attach_current_security_context : Proc(IMSMQMessage*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Class, @get_PrivLevel, @put_PrivLevel, @get_AuthLevel, @put_AuthLevel, @get_IsAuthenticated, @get_Delivery, @put_Delivery, @get_Trace, @put_Trace, @get_Priority, @put_Priority, @get_Journal, @put_Journal, @get_ResponseQueueInfo, @putref_ResponseQueueInfo, @get_AppSpecific, @put_AppSpecific, @get_SourceMachineGuid, @get_BodyLength, @get_Body, @put_Body, @get_AdminQueueInfo, @putref_AdminQueueInfo, @get_Id, @get_CorrelationId, @put_CorrelationId, @get_Ack, @put_Ack, @get_Label, @put_Label, @get_MaxTimeToReachQueue, @put_MaxTimeToReachQueue, @get_MaxTimeToReceive, @put_MaxTimeToReceive, @get_HashAlgorithm, @put_HashAlgorithm, @get_EncryptAlgorithm, @put_EncryptAlgorithm, @get_SentTime, @get_ArrivedTime, @get_DestinationQueueInfo, @get_SenderCertificate, @put_SenderCertificate, @get_SenderId, @get_SenderIdType, @put_SenderIdType, @send, @attach_current_security_context)
+    end
+  end
 
   @[Extern]
-  record IMSMQMessage, lpVtbl : IMSMQMessageVtable* do
+  struct IMSMQMessage
     GUID = LibC::GUID.new(0xd7d6e074_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQMessageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQMessage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2285,22 +2325,26 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueInfosVtable,
-    query_interface : Proc(IMSMQQueueInfos*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueInfos*, UInt32),
-    release : Proc(IMSMQQueueInfos*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueInfos*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueInfos*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueInfos*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueInfos*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMSMQQueueInfos*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IMSMQQueueInfos*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueInfosVtable
+    getter query_interface : Proc(IMSMQQueueInfos*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueInfos*, UInt32)
+    getter release : Proc(IMSMQQueueInfos*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueInfos*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueInfos*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueInfos*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueInfos*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMSMQQueueInfos*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IMSMQQueueInfos*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @reset, @next__)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueInfos, lpVtbl : IMSMQQueueInfosVtable* do
+  struct IMSMQQueueInfos
     GUID = LibC::GUID.new(0xd7d6e07d_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQQueueInfosVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueInfos*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2332,23 +2376,27 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueInfos2Vtable,
-    query_interface : Proc(IMSMQQueueInfos2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueInfos2*, UInt32),
-    release : Proc(IMSMQQueueInfos2*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueInfos2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueInfos2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueInfos2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueInfos2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMSMQQueueInfos2*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IMSMQQueueInfos2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueueInfos2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueInfos2Vtable
+    getter query_interface : Proc(IMSMQQueueInfos2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueInfos2*, UInt32)
+    getter release : Proc(IMSMQQueueInfos2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueInfos2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueInfos2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueInfos2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueInfos2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMSMQQueueInfos2*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IMSMQQueueInfos2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueueInfos2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @reset, @next__, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueInfos2, lpVtbl : IMSMQQueueInfos2Vtable* do
+  struct IMSMQQueueInfos2
     GUID = LibC::GUID.new(0xeba96b0f_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueueInfos2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueInfos2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2383,23 +2431,27 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueInfos3Vtable,
-    query_interface : Proc(IMSMQQueueInfos3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueInfos3*, UInt32),
-    release : Proc(IMSMQQueueInfos3*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueInfos3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueInfos3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueInfos3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueInfos3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMSMQQueueInfos3*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IMSMQQueueInfos3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueueInfos3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueInfos3Vtable
+    getter query_interface : Proc(IMSMQQueueInfos3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueInfos3*, UInt32)
+    getter release : Proc(IMSMQQueueInfos3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueInfos3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueInfos3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueInfos3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueInfos3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMSMQQueueInfos3*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IMSMQQueueInfos3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueueInfos3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @reset, @next__, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueInfos3, lpVtbl : IMSMQQueueInfos3Vtable* do
+  struct IMSMQQueueInfos3
     GUID = LibC::GUID.new(0xeba96b1e_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueueInfos3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueInfos3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2434,23 +2486,27 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueInfos4Vtable,
-    query_interface : Proc(IMSMQQueueInfos4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueInfos4*, UInt32),
-    release : Proc(IMSMQQueueInfos4*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueInfos4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueInfos4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueInfos4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueInfos4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IMSMQQueueInfos4*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IMSMQQueueInfos4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQueueInfos4*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueInfos4Vtable
+    getter query_interface : Proc(IMSMQQueueInfos4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueInfos4*, UInt32)
+    getter release : Proc(IMSMQQueueInfos4*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueInfos4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueInfos4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueInfos4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueInfos4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IMSMQQueueInfos4*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IMSMQQueueInfos4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQueueInfos4*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @reset, @next__, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueInfos4, lpVtbl : IMSMQQueueInfos4Vtable* do
+  struct IMSMQQueueInfos4
     GUID = LibC::GUID.new(0xeba96b22_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQueueInfos4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueInfos4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2485,20 +2541,24 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQEventVtable,
-    query_interface : Proc(IMSMQEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQEvent*, UInt32),
-    release : Proc(IMSMQEvent*, UInt32),
-    get_type_info_count : Proc(IMSMQEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQEventVtable
+    getter query_interface : Proc(IMSMQEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQEvent*, UInt32)
+    getter release : Proc(IMSMQEvent*, UInt32)
+    getter get_type_info_count : Proc(IMSMQEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IMSMQEvent, lpVtbl : IMSMQEventVtable* do
+  struct IMSMQEvent
     GUID = LibC::GUID.new(0xd7d6e077_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2524,21 +2584,25 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQEvent2Vtable,
-    query_interface : Proc(IMSMQEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQEvent2*, UInt32),
-    release : Proc(IMSMQEvent2*, UInt32),
-    get_type_info_count : Proc(IMSMQEvent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQEvent2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQEvent2Vtable
+    getter query_interface : Proc(IMSMQEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQEvent2*, UInt32)
+    getter release : Proc(IMSMQEvent2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQEvent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQEvent2, lpVtbl : IMSMQEvent2Vtable* do
+  struct IMSMQEvent2
     GUID = LibC::GUID.new(0xeba96b12_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQEvent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQEvent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2567,21 +2631,25 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQEvent3Vtable,
-    query_interface : Proc(IMSMQEvent3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQEvent3*, UInt32),
-    release : Proc(IMSMQEvent3*, UInt32),
-    get_type_info_count : Proc(IMSMQEvent3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQEvent3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQEvent3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQEvent3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQEvent3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQEvent3Vtable
+    getter query_interface : Proc(IMSMQEvent3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQEvent3*, UInt32)
+    getter release : Proc(IMSMQEvent3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQEvent3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQEvent3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQEvent3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQEvent3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQEvent3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQEvent3, lpVtbl : IMSMQEvent3Vtable* do
+  struct IMSMQEvent3
     GUID = LibC::GUID.new(0xeba96b1c_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQEvent3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQEvent3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2610,23 +2678,27 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQTransactionVtable,
-    query_interface : Proc(IMSMQTransaction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQTransaction*, UInt32),
-    release : Proc(IMSMQTransaction*, UInt32),
-    get_type_info_count : Proc(IMSMQTransaction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQTransaction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQTransaction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQTransaction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Transaction : Proc(IMSMQTransaction*, Int32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IMSMQTransaction*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IMSMQTransaction*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQTransactionVtable
+    getter query_interface : Proc(IMSMQTransaction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQTransaction*, UInt32)
+    getter release : Proc(IMSMQTransaction*, UInt32)
+    getter get_type_info_count : Proc(IMSMQTransaction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQTransaction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQTransaction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQTransaction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Transaction : Proc(IMSMQTransaction*, Int32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IMSMQTransaction*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IMSMQTransaction*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Transaction, @commit, @abort)
+    end
+  end
 
   @[Extern]
-  record IMSMQTransaction, lpVtbl : IMSMQTransactionVtable* do
+  struct IMSMQTransaction
     GUID = LibC::GUID.new(0xd7d6e07f_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQTransactionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQTransaction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2661,21 +2733,25 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQCoordinatedTransactionDispenserVtable,
-    query_interface : Proc(IMSMQCoordinatedTransactionDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQCoordinatedTransactionDispenser*, UInt32),
-    release : Proc(IMSMQCoordinatedTransactionDispenser*, UInt32),
-    get_type_info_count : Proc(IMSMQCoordinatedTransactionDispenser*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQCoordinatedTransactionDispenser*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQCoordinatedTransactionDispenser*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQCoordinatedTransactionDispenser*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_transaction : Proc(IMSMQCoordinatedTransactionDispenser*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQCoordinatedTransactionDispenserVtable
+    getter query_interface : Proc(IMSMQCoordinatedTransactionDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQCoordinatedTransactionDispenser*, UInt32)
+    getter release : Proc(IMSMQCoordinatedTransactionDispenser*, UInt32)
+    getter get_type_info_count : Proc(IMSMQCoordinatedTransactionDispenser*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQCoordinatedTransactionDispenser*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQCoordinatedTransactionDispenser*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQCoordinatedTransactionDispenser*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_transaction : Proc(IMSMQCoordinatedTransactionDispenser*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @begin_transaction)
+    end
+  end
 
   @[Extern]
-  record IMSMQCoordinatedTransactionDispenser, lpVtbl : IMSMQCoordinatedTransactionDispenserVtable* do
+  struct IMSMQCoordinatedTransactionDispenser
     GUID = LibC::GUID.new(0xd7d6e081_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQCoordinatedTransactionDispenserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQCoordinatedTransactionDispenser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2704,21 +2780,25 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQTransactionDispenserVtable,
-    query_interface : Proc(IMSMQTransactionDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQTransactionDispenser*, UInt32),
-    release : Proc(IMSMQTransactionDispenser*, UInt32),
-    get_type_info_count : Proc(IMSMQTransactionDispenser*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQTransactionDispenser*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQTransactionDispenser*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQTransactionDispenser*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_transaction : Proc(IMSMQTransactionDispenser*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQTransactionDispenserVtable
+    getter query_interface : Proc(IMSMQTransactionDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQTransactionDispenser*, UInt32)
+    getter release : Proc(IMSMQTransactionDispenser*, UInt32)
+    getter get_type_info_count : Proc(IMSMQTransactionDispenser*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQTransactionDispenser*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQTransactionDispenser*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQTransactionDispenser*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_transaction : Proc(IMSMQTransactionDispenser*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @begin_transaction)
+    end
+  end
 
   @[Extern]
-  record IMSMQTransactionDispenser, lpVtbl : IMSMQTransactionDispenserVtable* do
+  struct IMSMQTransactionDispenser
     GUID = LibC::GUID.new(0xd7d6e083_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQTransactionDispenserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQTransactionDispenser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2747,22 +2827,26 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQuery2Vtable,
-    query_interface : Proc(IMSMQQuery2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQuery2*, UInt32),
-    release : Proc(IMSMQQuery2*, UInt32),
-    get_type_info_count : Proc(IMSMQQuery2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQuery2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQuery2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQuery2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    lookup_queue : Proc(IMSMQQuery2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQuery2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQuery2Vtable
+    getter query_interface : Proc(IMSMQQuery2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQuery2*, UInt32)
+    getter release : Proc(IMSMQQuery2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQuery2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQuery2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQuery2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQuery2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lookup_queue : Proc(IMSMQQuery2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQuery2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @lookup_queue, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQQuery2, lpVtbl : IMSMQQuery2Vtable* do
+  struct IMSMQQuery2
     GUID = LibC::GUID.new(0xeba96b0e_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQuery2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQuery2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2794,23 +2878,27 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQuery3Vtable,
-    query_interface : Proc(IMSMQQuery3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQuery3*, UInt32),
-    release : Proc(IMSMQQuery3*, UInt32),
-    get_type_info_count : Proc(IMSMQQuery3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQuery3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQuery3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQuery3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    lookup_queue_v2 : Proc(IMSMQQuery3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQuery3*, Void**, Win32cr::Foundation::HRESULT),
-    lookup_queue : Proc(IMSMQQuery3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQuery3Vtable
+    getter query_interface : Proc(IMSMQQuery3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQuery3*, UInt32)
+    getter release : Proc(IMSMQQuery3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQuery3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQuery3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQuery3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQuery3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lookup_queue_v2 : Proc(IMSMQQuery3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQuery3*, Void**, Win32cr::Foundation::HRESULT)
+    getter lookup_queue : Proc(IMSMQQuery3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @lookup_queue_v2, @get_Properties, @lookup_queue)
+    end
+  end
 
   @[Extern]
-  record IMSMQQuery3, lpVtbl : IMSMQQuery3Vtable* do
+  struct IMSMQQuery3
     GUID = LibC::GUID.new(0xeba96b19_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQuery3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQuery3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2845,23 +2933,27 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQuery4Vtable,
-    query_interface : Proc(IMSMQQuery4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQuery4*, UInt32),
-    release : Proc(IMSMQQuery4*, UInt32),
-    get_type_info_count : Proc(IMSMQQuery4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQuery4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQuery4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQuery4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    lookup_queue_v2 : Proc(IMSMQQuery4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQQuery4*, Void**, Win32cr::Foundation::HRESULT),
-    lookup_queue : Proc(IMSMQQuery4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQuery4Vtable
+    getter query_interface : Proc(IMSMQQuery4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQuery4*, UInt32)
+    getter release : Proc(IMSMQQuery4*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQuery4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQuery4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQuery4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQuery4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lookup_queue_v2 : Proc(IMSMQQuery4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQQuery4*, Void**, Win32cr::Foundation::HRESULT)
+    getter lookup_queue : Proc(IMSMQQuery4*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @lookup_queue_v2, @get_Properties, @lookup_queue)
+    end
+  end
 
   @[Extern]
-  record IMSMQQuery4, lpVtbl : IMSMQQuery4Vtable* do
+  struct IMSMQQuery4
     GUID = LibC::GUID.new(0xeba96b24_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQQuery4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQuery4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2896,95 +2988,99 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQMessage2Vtable,
-    query_interface : Proc(IMSMQMessage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQMessage2*, UInt32),
-    release : Proc(IMSMQMessage2*, UInt32),
-    get_type_info_count : Proc(IMSMQMessage2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQMessage2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQMessage2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQMessage2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PrivLevel : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivLevel : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_AuthLevel : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AuthLevel : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsAuthenticated : Proc(IMSMQMessage2*, Int16*, Win32cr::Foundation::HRESULT),
-    get_Delivery : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Delivery : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Trace : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Trace : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Journal : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Journal : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo_v1 : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo_v1 : Proc(IMSMQMessage2*, Void*, Win32cr::Foundation::HRESULT),
-    get_AppSpecific : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AppSpecific : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceMachineGuid : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BodyLength : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Body : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Body : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo_v1 : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo_v1 : Proc(IMSMQMessage2*, Void*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CorrelationId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_CorrelationId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Ack : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Ack : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Label : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MaxTimeToReachQueue : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxTimeToReachQueue : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxTimeToReceive : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxTimeToReceive : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_HashAlgorithm : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HashAlgorithm : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_EncryptAlgorithm : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EncryptAlgorithm : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_SentTime : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ArrivedTime : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DestinationQueueInfo : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SenderCertificate : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SenderCertificate : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SenderId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SenderIdType : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SenderIdType : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    send : Proc(IMSMQMessage2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    attach_current_security_context : Proc(IMSMQMessage2*, Win32cr::Foundation::HRESULT),
-    get_SenderVersion : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Extension : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Extension : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ConnectorTypeGuid : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ConnectorTypeGuid : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TransactionStatusQueueInfo : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    get_DestinationSymmetricKey : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_DestinationSymmetricKey : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Signature : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Signature : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AuthenticationProviderType : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AuthenticationProviderType : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_AuthenticationProviderName : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_AuthenticationProviderName : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_SenderId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MsgClass : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MsgClass : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    get_TransactionId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_IsFirstInTransaction : Proc(IMSMQMessage2*, Int16*, Win32cr::Foundation::HRESULT),
-    get_IsLastInTransaction : Proc(IMSMQMessage2*, Int16*, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo : Proc(IMSMQMessage2*, Void*, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo : Proc(IMSMQMessage2*, Void*, Win32cr::Foundation::HRESULT),
-    get_ReceivedAuthenticationLevel : Proc(IMSMQMessage2*, Int16*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQMessage2Vtable
+    getter query_interface : Proc(IMSMQMessage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQMessage2*, UInt32)
+    getter release : Proc(IMSMQMessage2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQMessage2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQMessage2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQMessage2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQMessage2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PrivLevel : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivLevel : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AuthLevel : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AuthLevel : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsAuthenticated : Proc(IMSMQMessage2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_Delivery : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Delivery : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Trace : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Trace : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Journal : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Journal : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo_v1 : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo_v1 : Proc(IMSMQMessage2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AppSpecific : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AppSpecific : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceMachineGuid : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BodyLength : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Body : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Body : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo_v1 : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo_v1 : Proc(IMSMQMessage2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CorrelationId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_CorrelationId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Ack : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Ack : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Label : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MaxTimeToReachQueue : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxTimeToReachQueue : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxTimeToReceive : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxTimeToReceive : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HashAlgorithm : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HashAlgorithm : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EncryptAlgorithm : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EncryptAlgorithm : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SentTime : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ArrivedTime : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationQueueInfo : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SenderCertificate : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SenderCertificate : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SenderId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SenderIdType : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SenderIdType : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IMSMQMessage2*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter attach_current_security_context : Proc(IMSMQMessage2*, Win32cr::Foundation::HRESULT)
+    getter get_SenderVersion : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Extension : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Extension : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ConnectorTypeGuid : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectorTypeGuid : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TransactionStatusQueueInfo : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DestinationSymmetricKey : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationSymmetricKey : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Signature : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Signature : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AuthenticationProviderType : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AuthenticationProviderType : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AuthenticationProviderName : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AuthenticationProviderName : Proc(IMSMQMessage2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_SenderId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MsgClass : Proc(IMSMQMessage2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MsgClass : Proc(IMSMQMessage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TransactionId : Proc(IMSMQMessage2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_IsFirstInTransaction : Proc(IMSMQMessage2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_IsLastInTransaction : Proc(IMSMQMessage2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo : Proc(IMSMQMessage2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo : Proc(IMSMQMessage2*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo : Proc(IMSMQMessage2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ReceivedAuthenticationLevel : Proc(IMSMQMessage2*, Int16*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Class, @get_PrivLevel, @put_PrivLevel, @get_AuthLevel, @put_AuthLevel, @get_IsAuthenticated, @get_Delivery, @put_Delivery, @get_Trace, @put_Trace, @get_Priority, @put_Priority, @get_Journal, @put_Journal, @get_ResponseQueueInfo_v1, @putref_ResponseQueueInfo_v1, @get_AppSpecific, @put_AppSpecific, @get_SourceMachineGuid, @get_BodyLength, @get_Body, @put_Body, @get_AdminQueueInfo_v1, @putref_AdminQueueInfo_v1, @get_Id, @get_CorrelationId, @put_CorrelationId, @get_Ack, @put_Ack, @get_Label, @put_Label, @get_MaxTimeToReachQueue, @put_MaxTimeToReachQueue, @get_MaxTimeToReceive, @put_MaxTimeToReceive, @get_HashAlgorithm, @put_HashAlgorithm, @get_EncryptAlgorithm, @put_EncryptAlgorithm, @get_SentTime, @get_ArrivedTime, @get_DestinationQueueInfo, @get_SenderCertificate, @put_SenderCertificate, @get_SenderId, @get_SenderIdType, @put_SenderIdType, @send, @attach_current_security_context, @get_SenderVersion, @get_Extension, @put_Extension, @get_ConnectorTypeGuid, @put_ConnectorTypeGuid, @get_TransactionStatusQueueInfo, @get_DestinationSymmetricKey, @put_DestinationSymmetricKey, @get_Signature, @put_Signature, @get_AuthenticationProviderType, @put_AuthenticationProviderType, @get_AuthenticationProviderName, @put_AuthenticationProviderName, @put_SenderId, @get_MsgClass, @put_MsgClass, @get_Properties, @get_TransactionId, @get_IsFirstInTransaction, @get_IsLastInTransaction, @get_ResponseQueueInfo, @putref_ResponseQueueInfo, @get_AdminQueueInfo, @putref_AdminQueueInfo, @get_ReceivedAuthenticationLevel)
+    end
+  end
 
   @[Extern]
-  record IMSMQMessage2, lpVtbl : IMSMQMessage2Vtable* do
+  struct IMSMQMessage2
     GUID = LibC::GUID.new(0xd9933be0_u32, 0xa567_u16, 0x11d2_u16, StaticArray[0xb0_u8, 0xf3_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQMessage2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQMessage2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3235,111 +3331,115 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQMessage3Vtable,
-    query_interface : Proc(IMSMQMessage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQMessage3*, UInt32),
-    release : Proc(IMSMQMessage3*, UInt32),
-    get_type_info_count : Proc(IMSMQMessage3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQMessage3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQMessage3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQMessage3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PrivLevel : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivLevel : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_AuthLevel : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AuthLevel : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsAuthenticated : Proc(IMSMQMessage3*, Int16*, Win32cr::Foundation::HRESULT),
-    get_Delivery : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Delivery : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_Trace : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Trace : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_Journal : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Journal : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo_v1 : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo_v1 : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_AppSpecific : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AppSpecific : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceMachineGuid : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BodyLength : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Body : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Body : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo_v1 : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo_v1 : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CorrelationId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_CorrelationId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Ack : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Ack : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Label : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MaxTimeToReachQueue : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxTimeToReachQueue : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxTimeToReceive : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxTimeToReceive : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_HashAlgorithm : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HashAlgorithm : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_EncryptAlgorithm : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EncryptAlgorithm : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_SentTime : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ArrivedTime : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DestinationQueueInfo : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    get_SenderCertificate : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SenderCertificate : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SenderId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SenderIdType : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SenderIdType : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    send : Proc(IMSMQMessage3*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    attach_current_security_context : Proc(IMSMQMessage3*, Win32cr::Foundation::HRESULT),
-    get_SenderVersion : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Extension : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Extension : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ConnectorTypeGuid : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ConnectorTypeGuid : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TransactionStatusQueueInfo : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    get_DestinationSymmetricKey : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_DestinationSymmetricKey : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Signature : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Signature : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AuthenticationProviderType : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AuthenticationProviderType : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_AuthenticationProviderName : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_AuthenticationProviderName : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_SenderId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MsgClass : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MsgClass : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    get_TransactionId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_IsFirstInTransaction : Proc(IMSMQMessage3*, Int16*, Win32cr::Foundation::HRESULT),
-    get_IsLastInTransaction : Proc(IMSMQMessage3*, Int16*, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo_v2 : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo_v2 : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo_v2 : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo_v2 : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_ReceivedAuthenticationLevel : Proc(IMSMQMessage3*, Int16*, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_ResponseDestination : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseDestination : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT),
-    get_Destination : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT),
-    get_LookupId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_IsAuthenticated2 : Proc(IMSMQMessage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsFirstInTransaction2 : Proc(IMSMQMessage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsLastInTransaction2 : Proc(IMSMQMessage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    attach_current_security_context2 : Proc(IMSMQMessage3*, Win32cr::Foundation::HRESULT),
-    get_SoapEnvelope : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CompoundMessage : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SoapHeader : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_SoapBody : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQMessage3Vtable
+    getter query_interface : Proc(IMSMQMessage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQMessage3*, UInt32)
+    getter release : Proc(IMSMQMessage3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQMessage3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQMessage3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQMessage3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQMessage3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PrivLevel : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivLevel : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AuthLevel : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AuthLevel : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsAuthenticated : Proc(IMSMQMessage3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_Delivery : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Delivery : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Trace : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Trace : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Journal : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Journal : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo_v1 : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo_v1 : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AppSpecific : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AppSpecific : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceMachineGuid : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BodyLength : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Body : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Body : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo_v1 : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo_v1 : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CorrelationId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_CorrelationId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Ack : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Ack : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Label : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MaxTimeToReachQueue : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxTimeToReachQueue : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxTimeToReceive : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxTimeToReceive : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HashAlgorithm : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HashAlgorithm : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EncryptAlgorithm : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EncryptAlgorithm : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SentTime : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ArrivedTime : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationQueueInfo : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SenderCertificate : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SenderCertificate : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SenderId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SenderIdType : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SenderIdType : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IMSMQMessage3*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter attach_current_security_context : Proc(IMSMQMessage3*, Win32cr::Foundation::HRESULT)
+    getter get_SenderVersion : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Extension : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Extension : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ConnectorTypeGuid : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectorTypeGuid : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TransactionStatusQueueInfo : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DestinationSymmetricKey : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationSymmetricKey : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Signature : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Signature : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AuthenticationProviderType : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AuthenticationProviderType : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AuthenticationProviderName : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AuthenticationProviderName : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_SenderId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MsgClass : Proc(IMSMQMessage3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MsgClass : Proc(IMSMQMessage3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TransactionId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_IsFirstInTransaction : Proc(IMSMQMessage3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_IsLastInTransaction : Proc(IMSMQMessage3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo_v2 : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo_v2 : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo_v2 : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo_v2 : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ReceivedAuthenticationLevel : Proc(IMSMQMessage3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseDestination : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseDestination : Proc(IMSMQMessage3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Destination : Proc(IMSMQMessage3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LookupId : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_IsAuthenticated2 : Proc(IMSMQMessage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsFirstInTransaction2 : Proc(IMSMQMessage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsLastInTransaction2 : Proc(IMSMQMessage3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter attach_current_security_context2 : Proc(IMSMQMessage3*, Win32cr::Foundation::HRESULT)
+    getter get_SoapEnvelope : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CompoundMessage : Proc(IMSMQMessage3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SoapHeader : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_SoapBody : Proc(IMSMQMessage3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Class, @get_PrivLevel, @put_PrivLevel, @get_AuthLevel, @put_AuthLevel, @get_IsAuthenticated, @get_Delivery, @put_Delivery, @get_Trace, @put_Trace, @get_Priority, @put_Priority, @get_Journal, @put_Journal, @get_ResponseQueueInfo_v1, @putref_ResponseQueueInfo_v1, @get_AppSpecific, @put_AppSpecific, @get_SourceMachineGuid, @get_BodyLength, @get_Body, @put_Body, @get_AdminQueueInfo_v1, @putref_AdminQueueInfo_v1, @get_Id, @get_CorrelationId, @put_CorrelationId, @get_Ack, @put_Ack, @get_Label, @put_Label, @get_MaxTimeToReachQueue, @put_MaxTimeToReachQueue, @get_MaxTimeToReceive, @put_MaxTimeToReceive, @get_HashAlgorithm, @put_HashAlgorithm, @get_EncryptAlgorithm, @put_EncryptAlgorithm, @get_SentTime, @get_ArrivedTime, @get_DestinationQueueInfo, @get_SenderCertificate, @put_SenderCertificate, @get_SenderId, @get_SenderIdType, @put_SenderIdType, @send, @attach_current_security_context, @get_SenderVersion, @get_Extension, @put_Extension, @get_ConnectorTypeGuid, @put_ConnectorTypeGuid, @get_TransactionStatusQueueInfo, @get_DestinationSymmetricKey, @put_DestinationSymmetricKey, @get_Signature, @put_Signature, @get_AuthenticationProviderType, @put_AuthenticationProviderType, @get_AuthenticationProviderName, @put_AuthenticationProviderName, @put_SenderId, @get_MsgClass, @put_MsgClass, @get_Properties, @get_TransactionId, @get_IsFirstInTransaction, @get_IsLastInTransaction, @get_ResponseQueueInfo_v2, @putref_ResponseQueueInfo_v2, @get_AdminQueueInfo_v2, @putref_AdminQueueInfo_v2, @get_ReceivedAuthenticationLevel, @get_ResponseQueueInfo, @putref_ResponseQueueInfo, @get_AdminQueueInfo, @putref_AdminQueueInfo, @get_ResponseDestination, @putref_ResponseDestination, @get_Destination, @get_LookupId, @get_IsAuthenticated2, @get_IsFirstInTransaction2, @get_IsLastInTransaction2, @attach_current_security_context2, @get_SoapEnvelope, @get_CompoundMessage, @put_SoapHeader, @put_SoapBody)
+    end
+  end
 
   @[Extern]
-  record IMSMQMessage3, lpVtbl : IMSMQMessage3Vtable* do
+  struct IMSMQMessage3
     GUID = LibC::GUID.new(0xeba96b1a_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQMessage3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQMessage3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3638,111 +3738,115 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQMessage4Vtable,
-    query_interface : Proc(IMSMQMessage4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQMessage4*, UInt32),
-    release : Proc(IMSMQMessage4*, UInt32),
-    get_type_info_count : Proc(IMSMQMessage4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQMessage4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQMessage4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQMessage4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PrivLevel : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivLevel : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_AuthLevel : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AuthLevel : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsAuthenticated : Proc(IMSMQMessage4*, Int16*, Win32cr::Foundation::HRESULT),
-    get_Delivery : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Delivery : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_Trace : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Trace : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_Journal : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Journal : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo_v1 : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo_v1 : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT),
-    get_AppSpecific : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AppSpecific : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceMachineGuid : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BodyLength : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Body : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Body : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo_v1 : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo_v1 : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CorrelationId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_CorrelationId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Ack : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Ack : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_Label : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Label : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MaxTimeToReachQueue : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxTimeToReachQueue : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxTimeToReceive : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxTimeToReceive : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_HashAlgorithm : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HashAlgorithm : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_EncryptAlgorithm : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EncryptAlgorithm : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_SentTime : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ArrivedTime : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DestinationQueueInfo : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    get_SenderCertificate : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SenderCertificate : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SenderId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SenderIdType : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SenderIdType : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    send : Proc(IMSMQMessage4*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    attach_current_security_context : Proc(IMSMQMessage4*, Win32cr::Foundation::HRESULT),
-    get_SenderVersion : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Extension : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Extension : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ConnectorTypeGuid : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ConnectorTypeGuid : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TransactionStatusQueueInfo : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    get_DestinationSymmetricKey : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_DestinationSymmetricKey : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Signature : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Signature : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AuthenticationProviderType : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AuthenticationProviderType : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_AuthenticationProviderName : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_AuthenticationProviderName : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_SenderId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MsgClass : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MsgClass : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    get_TransactionId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_IsFirstInTransaction : Proc(IMSMQMessage4*, Int16*, Win32cr::Foundation::HRESULT),
-    get_IsLastInTransaction : Proc(IMSMQMessage4*, Int16*, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo_v2 : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo_v2 : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo_v2 : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo_v2 : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT),
-    get_ReceivedAuthenticationLevel : Proc(IMSMQMessage4*, Int16*, Win32cr::Foundation::HRESULT),
-    get_ResponseQueueInfo : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseQueueInfo : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT),
-    get_AdminQueueInfo : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    putref_AdminQueueInfo : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT),
-    get_ResponseDestination : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    putref_ResponseDestination : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT),
-    get_Destination : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT),
-    get_LookupId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_IsAuthenticated2 : Proc(IMSMQMessage4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsFirstInTransaction2 : Proc(IMSMQMessage4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsLastInTransaction2 : Proc(IMSMQMessage4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    attach_current_security_context2 : Proc(IMSMQMessage4*, Win32cr::Foundation::HRESULT),
-    get_SoapEnvelope : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CompoundMessage : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SoapHeader : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_SoapBody : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQMessage4Vtable
+    getter query_interface : Proc(IMSMQMessage4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQMessage4*, UInt32)
+    getter release : Proc(IMSMQMessage4*, UInt32)
+    getter get_type_info_count : Proc(IMSMQMessage4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQMessage4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQMessage4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQMessage4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PrivLevel : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivLevel : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AuthLevel : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AuthLevel : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsAuthenticated : Proc(IMSMQMessage4*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_Delivery : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Delivery : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Trace : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Trace : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Journal : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Journal : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo_v1 : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo_v1 : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AppSpecific : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AppSpecific : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceMachineGuid : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BodyLength : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Body : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Body : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo_v1 : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo_v1 : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CorrelationId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_CorrelationId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Ack : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Ack : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Label : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Label : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MaxTimeToReachQueue : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxTimeToReachQueue : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxTimeToReceive : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxTimeToReceive : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HashAlgorithm : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HashAlgorithm : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EncryptAlgorithm : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EncryptAlgorithm : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SentTime : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ArrivedTime : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DestinationQueueInfo : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SenderCertificate : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SenderCertificate : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SenderId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SenderIdType : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SenderIdType : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter send : Proc(IMSMQMessage4*, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter attach_current_security_context : Proc(IMSMQMessage4*, Win32cr::Foundation::HRESULT)
+    getter get_SenderVersion : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Extension : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Extension : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ConnectorTypeGuid : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectorTypeGuid : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TransactionStatusQueueInfo : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DestinationSymmetricKey : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationSymmetricKey : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Signature : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Signature : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AuthenticationProviderType : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AuthenticationProviderType : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AuthenticationProviderName : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AuthenticationProviderName : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_SenderId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MsgClass : Proc(IMSMQMessage4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MsgClass : Proc(IMSMQMessage4*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TransactionId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_IsFirstInTransaction : Proc(IMSMQMessage4*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_IsLastInTransaction : Proc(IMSMQMessage4*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo_v2 : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo_v2 : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo_v2 : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo_v2 : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ReceivedAuthenticationLevel : Proc(IMSMQMessage4*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseQueueInfo : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseQueueInfo : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AdminQueueInfo : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_AdminQueueInfo : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ResponseDestination : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_ResponseDestination : Proc(IMSMQMessage4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Destination : Proc(IMSMQMessage4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LookupId : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_IsAuthenticated2 : Proc(IMSMQMessage4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsFirstInTransaction2 : Proc(IMSMQMessage4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsLastInTransaction2 : Proc(IMSMQMessage4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter attach_current_security_context2 : Proc(IMSMQMessage4*, Win32cr::Foundation::HRESULT)
+    getter get_SoapEnvelope : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CompoundMessage : Proc(IMSMQMessage4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SoapHeader : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_SoapBody : Proc(IMSMQMessage4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Class, @get_PrivLevel, @put_PrivLevel, @get_AuthLevel, @put_AuthLevel, @get_IsAuthenticated, @get_Delivery, @put_Delivery, @get_Trace, @put_Trace, @get_Priority, @put_Priority, @get_Journal, @put_Journal, @get_ResponseQueueInfo_v1, @putref_ResponseQueueInfo_v1, @get_AppSpecific, @put_AppSpecific, @get_SourceMachineGuid, @get_BodyLength, @get_Body, @put_Body, @get_AdminQueueInfo_v1, @putref_AdminQueueInfo_v1, @get_Id, @get_CorrelationId, @put_CorrelationId, @get_Ack, @put_Ack, @get_Label, @put_Label, @get_MaxTimeToReachQueue, @put_MaxTimeToReachQueue, @get_MaxTimeToReceive, @put_MaxTimeToReceive, @get_HashAlgorithm, @put_HashAlgorithm, @get_EncryptAlgorithm, @put_EncryptAlgorithm, @get_SentTime, @get_ArrivedTime, @get_DestinationQueueInfo, @get_SenderCertificate, @put_SenderCertificate, @get_SenderId, @get_SenderIdType, @put_SenderIdType, @send, @attach_current_security_context, @get_SenderVersion, @get_Extension, @put_Extension, @get_ConnectorTypeGuid, @put_ConnectorTypeGuid, @get_TransactionStatusQueueInfo, @get_DestinationSymmetricKey, @put_DestinationSymmetricKey, @get_Signature, @put_Signature, @get_AuthenticationProviderType, @put_AuthenticationProviderType, @get_AuthenticationProviderName, @put_AuthenticationProviderName, @put_SenderId, @get_MsgClass, @put_MsgClass, @get_Properties, @get_TransactionId, @get_IsFirstInTransaction, @get_IsLastInTransaction, @get_ResponseQueueInfo_v2, @putref_ResponseQueueInfo_v2, @get_AdminQueueInfo_v2, @putref_AdminQueueInfo_v2, @get_ReceivedAuthenticationLevel, @get_ResponseQueueInfo, @putref_ResponseQueueInfo, @get_AdminQueueInfo, @putref_AdminQueueInfo, @get_ResponseDestination, @putref_ResponseDestination, @get_Destination, @get_LookupId, @get_IsAuthenticated2, @get_IsFirstInTransaction2, @get_IsLastInTransaction2, @attach_current_security_context2, @get_SoapEnvelope, @get_CompoundMessage, @put_SoapHeader, @put_SoapBody)
+    end
+  end
 
   @[Extern]
-  record IMSMQMessage4, lpVtbl : IMSMQMessage4Vtable* do
+  struct IMSMQMessage4
     GUID = LibC::GUID.new(0xeba96b23_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQMessage4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQMessage4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4041,23 +4145,27 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQPrivateEventVtable,
-    query_interface : Proc(IMSMQPrivateEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQPrivateEvent*, UInt32),
-    release : Proc(IMSMQPrivateEvent*, UInt32),
-    get_type_info_count : Proc(IMSMQPrivateEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQPrivateEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQPrivateEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQPrivateEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Hwnd : Proc(IMSMQPrivateEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    fire_arrived_event : Proc(IMSMQPrivateEvent*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    fire_arrived_error_event : Proc(IMSMQPrivateEvent*, Void*, Win32cr::Foundation::HRESULT, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQPrivateEventVtable
+    getter query_interface : Proc(IMSMQPrivateEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQPrivateEvent*, UInt32)
+    getter release : Proc(IMSMQPrivateEvent*, UInt32)
+    getter get_type_info_count : Proc(IMSMQPrivateEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQPrivateEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQPrivateEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQPrivateEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Hwnd : Proc(IMSMQPrivateEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter fire_arrived_event : Proc(IMSMQPrivateEvent*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter fire_arrived_error_event : Proc(IMSMQPrivateEvent*, Void*, Win32cr::Foundation::HRESULT, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Hwnd, @fire_arrived_event, @fire_arrived_error_event)
+    end
+  end
 
   @[Extern]
-  record IMSMQPrivateEvent, lpVtbl : IMSMQPrivateEventVtable* do
+  struct IMSMQPrivateEvent
     GUID = LibC::GUID.new(0xd7ab3341_u32, 0xc9d3_u16, 0x11d1_u16, StaticArray[0xbb_u8, 0x47_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0xc5_u8, 0xa2_u8, 0xc0_u8])
+    getter lpVtbl : IMSMQPrivateEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQPrivateEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4092,20 +4200,24 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record DMSMQEventEvents_Vtable,
-    query_interface : Proc(DMSMQEventEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DMSMQEventEvents_*, UInt32),
-    release : Proc(DMSMQEventEvents_*, UInt32),
-    get_type_info_count : Proc(DMSMQEventEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DMSMQEventEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DMSMQEventEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DMSMQEventEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct DMSMQEventEvents_Vtable
+    getter query_interface : Proc(DMSMQEventEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DMSMQEventEvents_*, UInt32)
+    getter release : Proc(DMSMQEventEvents_*, UInt32)
+    getter get_type_info_count : Proc(DMSMQEventEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DMSMQEventEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DMSMQEventEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DMSMQEventEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record DMSMQEventEvents_, lpVtbl : DMSMQEventEvents_Vtable* do
+  struct DMSMQEventEvents_
     GUID = LibC::GUID.new(0xd7d6e078_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : DMSMQEventEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DMSMQEventEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4131,25 +4243,29 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQTransaction2Vtable,
-    query_interface : Proc(IMSMQTransaction2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQTransaction2*, UInt32),
-    release : Proc(IMSMQTransaction2*, UInt32),
-    get_type_info_count : Proc(IMSMQTransaction2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQTransaction2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQTransaction2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQTransaction2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Transaction : Proc(IMSMQTransaction2*, Int32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IMSMQTransaction2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IMSMQTransaction2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    init_new : Proc(IMSMQTransaction2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQTransaction2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQTransaction2Vtable
+    getter query_interface : Proc(IMSMQTransaction2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQTransaction2*, UInt32)
+    getter release : Proc(IMSMQTransaction2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQTransaction2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQTransaction2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQTransaction2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQTransaction2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Transaction : Proc(IMSMQTransaction2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IMSMQTransaction2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IMSMQTransaction2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter init_new : Proc(IMSMQTransaction2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQTransaction2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Transaction, @commit, @abort, @init_new, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQTransaction2, lpVtbl : IMSMQTransaction2Vtable* do
+  struct IMSMQTransaction2
     GUID = LibC::GUID.new(0x2ce0c5b0_u32, 0x6e67_u16, 0x11d2_u16, StaticArray[0xb0_u8, 0xe6_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQTransaction2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQTransaction2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4190,26 +4306,30 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQTransaction3Vtable,
-    query_interface : Proc(IMSMQTransaction3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQTransaction3*, UInt32),
-    release : Proc(IMSMQTransaction3*, UInt32),
-    get_type_info_count : Proc(IMSMQTransaction3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQTransaction3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQTransaction3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQTransaction3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Transaction : Proc(IMSMQTransaction3*, Int32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IMSMQTransaction3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IMSMQTransaction3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    init_new : Proc(IMSMQTransaction3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQTransaction3*, Void**, Win32cr::Foundation::HRESULT),
-    get_ITransaction : Proc(IMSMQTransaction3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQTransaction3Vtable
+    getter query_interface : Proc(IMSMQTransaction3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQTransaction3*, UInt32)
+    getter release : Proc(IMSMQTransaction3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQTransaction3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQTransaction3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQTransaction3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQTransaction3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Transaction : Proc(IMSMQTransaction3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IMSMQTransaction3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IMSMQTransaction3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter init_new : Proc(IMSMQTransaction3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQTransaction3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ITransaction : Proc(IMSMQTransaction3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Transaction, @commit, @abort, @init_new, @get_Properties, @get_ITransaction)
+    end
+  end
 
   @[Extern]
-  record IMSMQTransaction3, lpVtbl : IMSMQTransaction3Vtable* do
+  struct IMSMQTransaction3
     GUID = LibC::GUID.new(0xeba96b13_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQTransaction3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQTransaction3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4253,22 +4373,26 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQCoordinatedTransactionDispenser2Vtable,
-    query_interface : Proc(IMSMQCoordinatedTransactionDispenser2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQCoordinatedTransactionDispenser2*, UInt32),
-    release : Proc(IMSMQCoordinatedTransactionDispenser2*, UInt32),
-    get_type_info_count : Proc(IMSMQCoordinatedTransactionDispenser2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQCoordinatedTransactionDispenser2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQCoordinatedTransactionDispenser2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQCoordinatedTransactionDispenser2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_transaction : Proc(IMSMQCoordinatedTransactionDispenser2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQCoordinatedTransactionDispenser2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQCoordinatedTransactionDispenser2Vtable
+    getter query_interface : Proc(IMSMQCoordinatedTransactionDispenser2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQCoordinatedTransactionDispenser2*, UInt32)
+    getter release : Proc(IMSMQCoordinatedTransactionDispenser2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQCoordinatedTransactionDispenser2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQCoordinatedTransactionDispenser2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQCoordinatedTransactionDispenser2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQCoordinatedTransactionDispenser2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_transaction : Proc(IMSMQCoordinatedTransactionDispenser2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQCoordinatedTransactionDispenser2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @begin_transaction, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQCoordinatedTransactionDispenser2, lpVtbl : IMSMQCoordinatedTransactionDispenser2Vtable* do
+  struct IMSMQCoordinatedTransactionDispenser2
     GUID = LibC::GUID.new(0xeba96b10_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQCoordinatedTransactionDispenser2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQCoordinatedTransactionDispenser2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4300,22 +4424,26 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQCoordinatedTransactionDispenser3Vtable,
-    query_interface : Proc(IMSMQCoordinatedTransactionDispenser3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQCoordinatedTransactionDispenser3*, UInt32),
-    release : Proc(IMSMQCoordinatedTransactionDispenser3*, UInt32),
-    get_type_info_count : Proc(IMSMQCoordinatedTransactionDispenser3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQCoordinatedTransactionDispenser3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQCoordinatedTransactionDispenser3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQCoordinatedTransactionDispenser3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_transaction : Proc(IMSMQCoordinatedTransactionDispenser3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQCoordinatedTransactionDispenser3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQCoordinatedTransactionDispenser3Vtable
+    getter query_interface : Proc(IMSMQCoordinatedTransactionDispenser3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQCoordinatedTransactionDispenser3*, UInt32)
+    getter release : Proc(IMSMQCoordinatedTransactionDispenser3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQCoordinatedTransactionDispenser3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQCoordinatedTransactionDispenser3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQCoordinatedTransactionDispenser3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQCoordinatedTransactionDispenser3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_transaction : Proc(IMSMQCoordinatedTransactionDispenser3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQCoordinatedTransactionDispenser3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @begin_transaction, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQCoordinatedTransactionDispenser3, lpVtbl : IMSMQCoordinatedTransactionDispenser3Vtable* do
+  struct IMSMQCoordinatedTransactionDispenser3
     GUID = LibC::GUID.new(0xeba96b14_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQCoordinatedTransactionDispenser3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQCoordinatedTransactionDispenser3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4347,22 +4475,26 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQTransactionDispenser2Vtable,
-    query_interface : Proc(IMSMQTransactionDispenser2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQTransactionDispenser2*, UInt32),
-    release : Proc(IMSMQTransactionDispenser2*, UInt32),
-    get_type_info_count : Proc(IMSMQTransactionDispenser2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQTransactionDispenser2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQTransactionDispenser2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQTransactionDispenser2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_transaction : Proc(IMSMQTransactionDispenser2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQTransactionDispenser2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQTransactionDispenser2Vtable
+    getter query_interface : Proc(IMSMQTransactionDispenser2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQTransactionDispenser2*, UInt32)
+    getter release : Proc(IMSMQTransactionDispenser2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQTransactionDispenser2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQTransactionDispenser2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQTransactionDispenser2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQTransactionDispenser2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_transaction : Proc(IMSMQTransactionDispenser2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQTransactionDispenser2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @begin_transaction, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQTransactionDispenser2, lpVtbl : IMSMQTransactionDispenser2Vtable* do
+  struct IMSMQTransactionDispenser2
     GUID = LibC::GUID.new(0xeba96b11_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQTransactionDispenser2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQTransactionDispenser2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4394,22 +4526,26 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQTransactionDispenser3Vtable,
-    query_interface : Proc(IMSMQTransactionDispenser3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQTransactionDispenser3*, UInt32),
-    release : Proc(IMSMQTransactionDispenser3*, UInt32),
-    get_type_info_count : Proc(IMSMQTransactionDispenser3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQTransactionDispenser3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQTransactionDispenser3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQTransactionDispenser3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_transaction : Proc(IMSMQTransactionDispenser3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQTransactionDispenser3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQTransactionDispenser3Vtable
+    getter query_interface : Proc(IMSMQTransactionDispenser3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQTransactionDispenser3*, UInt32)
+    getter release : Proc(IMSMQTransactionDispenser3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQTransactionDispenser3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQTransactionDispenser3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQTransactionDispenser3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQTransactionDispenser3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_transaction : Proc(IMSMQTransactionDispenser3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQTransactionDispenser3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @begin_transaction, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQTransactionDispenser3, lpVtbl : IMSMQTransactionDispenser3Vtable* do
+  struct IMSMQTransactionDispenser3
     GUID = LibC::GUID.new(0xeba96b15_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQTransactionDispenser3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQTransactionDispenser3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4441,21 +4577,25 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQApplicationVtable,
-    query_interface : Proc(IMSMQApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQApplication*, UInt32),
-    release : Proc(IMSMQApplication*, UInt32),
-    get_type_info_count : Proc(IMSMQApplication*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    machine_id_of_machine_name : Proc(IMSMQApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQApplicationVtable
+    getter query_interface : Proc(IMSMQApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQApplication*, UInt32)
+    getter release : Proc(IMSMQApplication*, UInt32)
+    getter get_type_info_count : Proc(IMSMQApplication*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter machine_id_of_machine_name : Proc(IMSMQApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @machine_id_of_machine_name)
+    end
+  end
 
   @[Extern]
-  record IMSMQApplication, lpVtbl : IMSMQApplicationVtable* do
+  struct IMSMQApplication
     GUID = LibC::GUID.new(0xd7d6e085_u32, 0xdccd_u16, 0x11d0_u16, StaticArray[0xaa_u8, 0x4b_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xd_u8, 0xeb_u8, 0xae_u8])
+    getter lpVtbl : IMSMQApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4484,28 +4624,32 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQApplication2Vtable,
-    query_interface : Proc(IMSMQApplication2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQApplication2*, UInt32),
-    release : Proc(IMSMQApplication2*, UInt32),
-    get_type_info_count : Proc(IMSMQApplication2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQApplication2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQApplication2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQApplication2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    machine_id_of_machine_name : Proc(IMSMQApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    register_certificate : Proc(IMSMQApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    machine_name_of_machine_id : Proc(IMSMQApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MSMQVersionMajor : Proc(IMSMQApplication2*, Int16*, Win32cr::Foundation::HRESULT),
-    get_MSMQVersionMinor : Proc(IMSMQApplication2*, Int16*, Win32cr::Foundation::HRESULT),
-    get_MSMQVersionBuild : Proc(IMSMQApplication2*, Int16*, Win32cr::Foundation::HRESULT),
-    get_IsDsEnabled : Proc(IMSMQApplication2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQApplication2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQApplication2Vtable
+    getter query_interface : Proc(IMSMQApplication2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQApplication2*, UInt32)
+    getter release : Proc(IMSMQApplication2*, UInt32)
+    getter get_type_info_count : Proc(IMSMQApplication2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQApplication2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQApplication2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQApplication2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter machine_id_of_machine_name : Proc(IMSMQApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter register_certificate : Proc(IMSMQApplication2*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter machine_name_of_machine_id : Proc(IMSMQApplication2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MSMQVersionMajor : Proc(IMSMQApplication2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_MSMQVersionMinor : Proc(IMSMQApplication2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_MSMQVersionBuild : Proc(IMSMQApplication2*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_IsDsEnabled : Proc(IMSMQApplication2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQApplication2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @machine_id_of_machine_name, @register_certificate, @machine_name_of_machine_id, @get_MSMQVersionMajor, @get_MSMQVersionMinor, @get_MSMQVersionBuild, @get_IsDsEnabled, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQApplication2, lpVtbl : IMSMQApplication2Vtable* do
+  struct IMSMQApplication2
     GUID = LibC::GUID.new(0x12a30900_u32, 0x7300_u16, 0x11d2_u16, StaticArray[0xb0_u8, 0xe6_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQApplication2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQApplication2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4555,38 +4699,42 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQApplication3Vtable,
-    query_interface : Proc(IMSMQApplication3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQApplication3*, UInt32),
-    release : Proc(IMSMQApplication3*, UInt32),
-    get_type_info_count : Proc(IMSMQApplication3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQApplication3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQApplication3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQApplication3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    machine_id_of_machine_name : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    register_certificate : Proc(IMSMQApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    machine_name_of_machine_id : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MSMQVersionMajor : Proc(IMSMQApplication3*, Int16*, Win32cr::Foundation::HRESULT),
-    get_MSMQVersionMinor : Proc(IMSMQApplication3*, Int16*, Win32cr::Foundation::HRESULT),
-    get_MSMQVersionBuild : Proc(IMSMQApplication3*, Int16*, Win32cr::Foundation::HRESULT),
-    get_IsDsEnabled : Proc(IMSMQApplication3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQApplication3*, Void**, Win32cr::Foundation::HRESULT),
-    get_ActiveQueues : Proc(IMSMQApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_PrivateQueues : Proc(IMSMQApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DirectoryServiceServer : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsConnected : Proc(IMSMQApplication3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BytesInAllQueues : Proc(IMSMQApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Machine : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Machine : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IMSMQApplication3*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IMSMQApplication3*, Win32cr::Foundation::HRESULT),
-    tidy : Proc(IMSMQApplication3*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQApplication3Vtable
+    getter query_interface : Proc(IMSMQApplication3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQApplication3*, UInt32)
+    getter release : Proc(IMSMQApplication3*, UInt32)
+    getter get_type_info_count : Proc(IMSMQApplication3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQApplication3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQApplication3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQApplication3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter machine_id_of_machine_name : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter register_certificate : Proc(IMSMQApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter machine_name_of_machine_id : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MSMQVersionMajor : Proc(IMSMQApplication3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_MSMQVersionMinor : Proc(IMSMQApplication3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_MSMQVersionBuild : Proc(IMSMQApplication3*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_IsDsEnabled : Proc(IMSMQApplication3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQApplication3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ActiveQueues : Proc(IMSMQApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_PrivateQueues : Proc(IMSMQApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DirectoryServiceServer : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsConnected : Proc(IMSMQApplication3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BytesInAllQueues : Proc(IMSMQApplication3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Machine : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Machine : Proc(IMSMQApplication3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IMSMQApplication3*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IMSMQApplication3*, Win32cr::Foundation::HRESULT)
+    getter tidy : Proc(IMSMQApplication3*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @machine_id_of_machine_name, @register_certificate, @machine_name_of_machine_id, @get_MSMQVersionMajor, @get_MSMQVersionMinor, @get_MSMQVersionBuild, @get_IsDsEnabled, @get_Properties, @get_ActiveQueues, @get_PrivateQueues, @get_DirectoryServiceServer, @get_IsConnected, @get_BytesInAllQueues, @put_Machine, @get_Machine, @connect, @disconnect, @tidy)
+    end
+  end
 
   @[Extern]
-  record IMSMQApplication3, lpVtbl : IMSMQApplication3Vtable* do
+  struct IMSMQApplication3
     GUID = LibC::GUID.new(0xeba96b1f_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQApplication3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQApplication3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4666,34 +4814,38 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQDestinationVtable,
-    query_interface : Proc(IMSMQDestination*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQDestination*, UInt32),
-    release : Proc(IMSMQDestination*, UInt32),
-    get_type_info_count : Proc(IMSMQDestination*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQDestination*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQDestination*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQDestination*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open : Proc(IMSMQDestination*, Win32cr::Foundation::HRESULT),
-    close : Proc(IMSMQDestination*, Win32cr::Foundation::HRESULT),
-    get_IsOpen : Proc(IMSMQDestination*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IADs : Proc(IMSMQDestination*, Void**, Win32cr::Foundation::HRESULT),
-    putref_IADs : Proc(IMSMQDestination*, Void*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ADsPath : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PathName : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PathName : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FormatName : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FormatName : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Destinations : Proc(IMSMQDestination*, Void**, Win32cr::Foundation::HRESULT),
-    putref_Destinations : Proc(IMSMQDestination*, Void*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IMSMQDestination*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQDestinationVtable
+    getter query_interface : Proc(IMSMQDestination*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQDestination*, UInt32)
+    getter release : Proc(IMSMQDestination*, UInt32)
+    getter get_type_info_count : Proc(IMSMQDestination*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQDestination*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQDestination*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQDestination*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IMSMQDestination*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IMSMQDestination*, Win32cr::Foundation::HRESULT)
+    getter get_IsOpen : Proc(IMSMQDestination*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IADs : Proc(IMSMQDestination*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_IADs : Proc(IMSMQDestination*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ADsPath : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PathName : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PathName : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FormatName : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FormatName : Proc(IMSMQDestination*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Destinations : Proc(IMSMQDestination*, Void**, Win32cr::Foundation::HRESULT)
+    getter putref_Destinations : Proc(IMSMQDestination*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IMSMQDestination*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open, @close, @get_IsOpen, @get_IADs, @putref_IADs, @get_ADsPath, @put_ADsPath, @get_PathName, @put_PathName, @get_FormatName, @put_FormatName, @get_Destinations, @putref_Destinations, @get_Properties)
+    end
+  end
 
   @[Extern]
-  record IMSMQDestination, lpVtbl : IMSMQDestinationVtable* do
+  struct IMSMQDestination
     GUID = LibC::GUID.new(0xeba96b16_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQDestinationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQDestination*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4761,22 +4913,26 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQPrivateDestinationVtable,
-    query_interface : Proc(IMSMQPrivateDestination*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQPrivateDestination*, UInt32),
-    release : Proc(IMSMQPrivateDestination*, UInt32),
-    get_type_info_count : Proc(IMSMQPrivateDestination*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQPrivateDestination*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQPrivateDestination*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQPrivateDestination*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Handle : Proc(IMSMQPrivateDestination*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Handle : Proc(IMSMQPrivateDestination*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQPrivateDestinationVtable
+    getter query_interface : Proc(IMSMQPrivateDestination*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQPrivateDestination*, UInt32)
+    getter release : Proc(IMSMQPrivateDestination*, UInt32)
+    getter get_type_info_count : Proc(IMSMQPrivateDestination*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQPrivateDestination*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQPrivateDestination*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQPrivateDestination*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Handle : Proc(IMSMQPrivateDestination*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Handle : Proc(IMSMQPrivateDestination*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Handle, @put_Handle)
+    end
+  end
 
   @[Extern]
-  record IMSMQPrivateDestination, lpVtbl : IMSMQPrivateDestinationVtable* do
+  struct IMSMQPrivateDestination
     GUID = LibC::GUID.new(0xeba96b17_u32, 0x2168_u16, 0x11d3_u16, StaticArray[0x89_u8, 0x8c_u8, 0x0_u8, 0xe0_u8, 0x2c_u8, 0x7_u8, 0x4f_u8, 0x6b_u8])
+    getter lpVtbl : IMSMQPrivateDestinationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQPrivateDestination*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4808,23 +4964,27 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQCollectionVtable,
-    query_interface : Proc(IMSMQCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQCollection*, UInt32),
-    release : Proc(IMSMQCollection*, UInt32),
-    get_type_info_count : Proc(IMSMQCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IMSMQCollection*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IMSMQCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    _new_enum : Proc(IMSMQCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQCollectionVtable
+    getter query_interface : Proc(IMSMQCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQCollection*, UInt32)
+    getter release : Proc(IMSMQCollection*, UInt32)
+    getter get_type_info_count : Proc(IMSMQCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IMSMQCollection*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IMSMQCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter _new_enum : Proc(IMSMQCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @item, @get_Count, @_new_enum)
+    end
+  end
 
   @[Extern]
-  record IMSMQCollection, lpVtbl : IMSMQCollectionVtable* do
+  struct IMSMQCollection
     GUID = LibC::GUID.new(0x188ac2f_u32, 0xecb3_u16, 0x4173_u16, StaticArray[0x97_u8, 0x79_u8, 0x63_u8, 0x5c_u8, 0xa2_u8, 0x3_u8, 0x9c_u8, 0x72_u8])
+    getter lpVtbl : IMSMQCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4859,29 +5019,33 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQManagementVtable,
-    query_interface : Proc(IMSMQManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQManagement*, UInt32),
-    release : Proc(IMSMQManagement*, UInt32),
-    get_type_info_count : Proc(IMSMQManagement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQManagement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQManagement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQManagement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    init : Proc(IMSMQManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_FormatName : Proc(IMSMQManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Machine : Proc(IMSMQManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MessageCount : Proc(IMSMQManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ForeignStatus : Proc(IMSMQManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_QueueType : Proc(IMSMQManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsLocal : Proc(IMSMQManagement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TransactionalStatus : Proc(IMSMQManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BytesInQueue : Proc(IMSMQManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQManagementVtable
+    getter query_interface : Proc(IMSMQManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQManagement*, UInt32)
+    getter release : Proc(IMSMQManagement*, UInt32)
+    getter get_type_info_count : Proc(IMSMQManagement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQManagement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQManagement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQManagement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter init : Proc(IMSMQManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_FormatName : Proc(IMSMQManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Machine : Proc(IMSMQManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MessageCount : Proc(IMSMQManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ForeignStatus : Proc(IMSMQManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueType : Proc(IMSMQManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsLocal : Proc(IMSMQManagement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TransactionalStatus : Proc(IMSMQManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BytesInQueue : Proc(IMSMQManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @init, @get_FormatName, @get_Machine, @get_MessageCount, @get_ForeignStatus, @get_QueueType, @get_IsLocal, @get_TransactionalStatus, @get_BytesInQueue)
+    end
+  end
 
   @[Extern]
-  record IMSMQManagement, lpVtbl : IMSMQManagementVtable* do
+  struct IMSMQManagement
     GUID = LibC::GUID.new(0xbe5f0241_u32, 0xe489_u16, 0x4957_u16, StaticArray[0x8c_u8, 0xc4_u8, 0xa4_u8, 0x52_u8, 0xfc_u8, 0xf3_u8, 0xe2_u8, 0x3e_u8])
+    getter lpVtbl : IMSMQManagementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQManagement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4934,35 +5098,39 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQOutgoingQueueManagementVtable,
-    query_interface : Proc(IMSMQOutgoingQueueManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQOutgoingQueueManagement*, UInt32),
-    release : Proc(IMSMQOutgoingQueueManagement*, UInt32),
-    get_type_info_count : Proc(IMSMQOutgoingQueueManagement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQOutgoingQueueManagement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQOutgoingQueueManagement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQOutgoingQueueManagement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    init : Proc(IMSMQOutgoingQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_FormatName : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Machine : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MessageCount : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ForeignStatus : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_QueueType : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsLocal : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TransactionalStatus : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BytesInQueue : Proc(IMSMQOutgoingQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NextHops : Proc(IMSMQOutgoingQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    eod_get_send_info : Proc(IMSMQOutgoingQueueManagement*, Void**, Win32cr::Foundation::HRESULT),
-    resume : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::HRESULT),
-    eod_resend : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQOutgoingQueueManagementVtable
+    getter query_interface : Proc(IMSMQOutgoingQueueManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQOutgoingQueueManagement*, UInt32)
+    getter release : Proc(IMSMQOutgoingQueueManagement*, UInt32)
+    getter get_type_info_count : Proc(IMSMQOutgoingQueueManagement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQOutgoingQueueManagement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQOutgoingQueueManagement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQOutgoingQueueManagement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter init : Proc(IMSMQOutgoingQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_FormatName : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Machine : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MessageCount : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ForeignStatus : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueType : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsLocal : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TransactionalStatus : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BytesInQueue : Proc(IMSMQOutgoingQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IMSMQOutgoingQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NextHops : Proc(IMSMQOutgoingQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter eod_get_send_info : Proc(IMSMQOutgoingQueueManagement*, Void**, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::HRESULT)
+    getter eod_resend : Proc(IMSMQOutgoingQueueManagement*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @init, @get_FormatName, @get_Machine, @get_MessageCount, @get_ForeignStatus, @get_QueueType, @get_IsLocal, @get_TransactionalStatus, @get_BytesInQueue, @get_State, @get_NextHops, @eod_get_send_info, @resume, @pause, @eod_resend)
+    end
+  end
 
   @[Extern]
-  record IMSMQOutgoingQueueManagement, lpVtbl : IMSMQOutgoingQueueManagementVtable* do
+  struct IMSMQOutgoingQueueManagement
     GUID = LibC::GUID.new(0x64c478fb_u32, 0xf9b0_u16, 0x4695_u16, StaticArray[0x8a_u8, 0x7f_u8, 0x43_u8, 0x9a_u8, 0xc9_u8, 0x43_u8, 0x26_u8, 0xd3_u8])
+    getter lpVtbl : IMSMQOutgoingQueueManagementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQOutgoingQueueManagement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5033,32 +5201,36 @@ module Win32cr::System::MessageQueuing
   end
 
   @[Extern]
-
-  record IMSMQQueueManagementVtable,
-    query_interface : Proc(IMSMQQueueManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSMQQueueManagement*, UInt32),
-    release : Proc(IMSMQQueueManagement*, UInt32),
-    get_type_info_count : Proc(IMSMQQueueManagement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSMQQueueManagement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSMQQueueManagement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSMQQueueManagement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    init : Proc(IMSMQQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_FormatName : Proc(IMSMQQueueManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Machine : Proc(IMSMQQueueManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MessageCount : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ForeignStatus : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_QueueType : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsLocal : Proc(IMSMQQueueManagement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TransactionalStatus : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BytesInQueue : Proc(IMSMQQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_JournalMessageCount : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BytesInJournal : Proc(IMSMQQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    eod_get_receive_info : Proc(IMSMQQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IMSMQQueueManagementVtable
+    getter query_interface : Proc(IMSMQQueueManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSMQQueueManagement*, UInt32)
+    getter release : Proc(IMSMQQueueManagement*, UInt32)
+    getter get_type_info_count : Proc(IMSMQQueueManagement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSMQQueueManagement*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSMQQueueManagement*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSMQQueueManagement*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter init : Proc(IMSMQQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_FormatName : Proc(IMSMQQueueManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Machine : Proc(IMSMQQueueManagement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MessageCount : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ForeignStatus : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_QueueType : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsLocal : Proc(IMSMQQueueManagement*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TransactionalStatus : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BytesInQueue : Proc(IMSMQQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_JournalMessageCount : Proc(IMSMQQueueManagement*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BytesInJournal : Proc(IMSMQQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter eod_get_receive_info : Proc(IMSMQQueueManagement*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @init, @get_FormatName, @get_Machine, @get_MessageCount, @get_ForeignStatus, @get_QueueType, @get_IsLocal, @get_TransactionalStatus, @get_BytesInQueue, @get_JournalMessageCount, @get_BytesInJournal, @eod_get_receive_info)
+    end
+  end
 
   @[Extern]
-  record IMSMQQueueManagement, lpVtbl : IMSMQQueueManagementVtable* do
+  struct IMSMQQueueManagement
     GUID = LibC::GUID.new(0x7fbe7759_u32, 0x5760_u16, 0x444d_u16, StaticArray[0xb8_u8, 0xa5_u8, 0x5e_u8, 0x7a_u8, 0xb9_u8, 0xa8_u8, 0x4c_u8, 0xce_u8])
+    getter lpVtbl : IMSMQQueueManagementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSMQQueueManagement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

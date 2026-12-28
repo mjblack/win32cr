@@ -4,21 +4,21 @@ require "./com.cr"
 
 module Win32cr::System::DeploymentServices
   extend self
-  alias PFN_WdsCliTraceFunction = Proc(Win32cr::Foundation::PWSTR, Int8*, Void)
+  alias PFN_WdsCliTraceFunction = Proc(Win32cr::Foundation::PWSTR, Int8*, Nil)
 
-  alias PFN_WdsCliCallback = Proc(Win32cr::System::DeploymentServices::PFN_WDS_CLI_CALLBACK_MESSAGE_ID, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Void*, Void)
+  alias PFN_WdsCliCallback = Proc(Win32cr::System::DeploymentServices::PFN_WDS_CLI_CALLBACK_MESSAGE_ID, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Void*, Nil)
 
-  alias PFN_WdsTransportClientSessionStart = Proc(Win32cr::Foundation::HANDLE, Void*, UInt64*, Void)
+  alias PFN_WdsTransportClientSessionStart = Proc(Win32cr::Foundation::HANDLE, Void*, UInt64*, Nil)
 
-  alias PFN_WdsTransportClientSessionStartEx = Proc(Win32cr::Foundation::HANDLE, Void*, Win32cr::System::DeploymentServices::TRANSPORTCLIENT_SESSION_INFO*, Void)
+  alias PFN_WdsTransportClientSessionStartEx = Proc(Win32cr::Foundation::HANDLE, Void*, Win32cr::System::DeploymentServices::TRANSPORTCLIENT_SESSION_INFO*, Nil)
 
-  alias PFN_WdsTransportClientReceiveMetadata = Proc(Win32cr::Foundation::HANDLE, Void*, Void*, UInt32, Void)
+  alias PFN_WdsTransportClientReceiveMetadata = Proc(Win32cr::Foundation::HANDLE, Void*, Void*, UInt32, Nil)
 
-  alias PFN_WdsTransportClientReceiveContents = Proc(Win32cr::Foundation::HANDLE, Void*, Void*, UInt32, UInt64*, Void)
+  alias PFN_WdsTransportClientReceiveContents = Proc(Win32cr::Foundation::HANDLE, Void*, Void*, UInt32, UInt64*, Nil)
 
-  alias PFN_WdsTransportClientSessionComplete = Proc(Win32cr::Foundation::HANDLE, Void*, UInt32, Void)
+  alias PFN_WdsTransportClientSessionComplete = Proc(Win32cr::Foundation::HANDLE, Void*, UInt32, Nil)
 
-  alias PFN_WdsTransportClientSessionNegotiate = Proc(Win32cr::Foundation::HANDLE, Void*, Win32cr::System::DeploymentServices::TRANSPORTCLIENT_SESSION_INFO*, Win32cr::Foundation::HANDLE, Void)
+  alias PFN_WdsTransportClientSessionNegotiate = Proc(Win32cr::Foundation::HANDLE, Void*, Win32cr::System::DeploymentServices::TRANSPORTCLIENT_SESSION_INFO*, Win32cr::Foundation::HANDLE, Nil)
 
   WDS_CLI_TRANSFER_ASYNCHRONOUS = 1_u32
   WDS_CLI_NO_SPARSE_FILE = 2_u32
@@ -563,24 +563,28 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportCacheableVtable,
-    query_interface : Proc(IWdsTransportCacheable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportCacheable*, UInt32),
-    release : Proc(IWdsTransportCacheable*, UInt32),
-    get_type_info_count : Proc(IWdsTransportCacheable*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportCacheable*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportCacheable*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportCacheable*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Dirty : Proc(IWdsTransportCacheable*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    discard : Proc(IWdsTransportCacheable*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportCacheable*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWdsTransportCacheable*, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportCacheableVtable
+    getter query_interface : Proc(IWdsTransportCacheable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportCacheable*, UInt32)
+    getter release : Proc(IWdsTransportCacheable*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportCacheable*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportCacheable*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportCacheable*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportCacheable*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Dirty : Proc(IWdsTransportCacheable*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(IWdsTransportCacheable*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportCacheable*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWdsTransportCacheable*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Dirty, @discard, @refresh, @commit)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportCacheable, lpVtbl : IWdsTransportCacheableVtable* do
+  struct IWdsTransportCacheable
     GUID = LibC::GUID.new(0x46ad894b_u32, 0xbab_u16, 0x47dc_u16, StaticArray[0x84_u8, 0xb2_u8, 0x7b_u8, 0x55_u8, 0x3f_u8, 0x1d_u8, 0x8f_u8, 0x80_u8])
+    getter lpVtbl : IWdsTransportCacheableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportCacheable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -618,23 +622,27 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportCollectionVtable,
-    query_interface : Proc(IWdsTransportCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportCollection*, UInt32),
-    release : Proc(IWdsTransportCollection*, UInt32),
-    get_type_info_count : Proc(IWdsTransportCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IWdsTransportCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IWdsTransportCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IWdsTransportCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportCollectionVtable
+    getter query_interface : Proc(IWdsTransportCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportCollection*, UInt32)
+    getter release : Proc(IWdsTransportCollection*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IWdsTransportCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IWdsTransportCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IWdsTransportCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportCollection, lpVtbl : IWdsTransportCollectionVtable* do
+  struct IWdsTransportCollection
     GUID = LibC::GUID.new(0xb8ba4b1a_u32, 0x2ff4_u16, 0x43ab_u16, StaticArray[0x99_u8, 0x6c_u8, 0xb2_u8, 0xb1_u8, 0xa_u8, 0x91_u8, 0xa6_u8, 0xeb_u8])
+    getter lpVtbl : IWdsTransportCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -669,21 +677,25 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportManagerVtable,
-    query_interface : Proc(IWdsTransportManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportManager*, UInt32),
-    release : Proc(IWdsTransportManager*, UInt32),
-    get_type_info_count : Proc(IWdsTransportManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_wds_transport_server : Proc(IWdsTransportManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportManagerVtable
+    getter query_interface : Proc(IWdsTransportManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportManager*, UInt32)
+    getter release : Proc(IWdsTransportManager*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_wds_transport_server : Proc(IWdsTransportManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_wds_transport_server)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportManager, lpVtbl : IWdsTransportManagerVtable* do
+  struct IWdsTransportManager
     GUID = LibC::GUID.new(0x5b0d35f5_u32, 0x1b13_u16, 0x4afd_u16, StaticArray[0xb8_u8, 0x78_u8, 0x65_u8, 0x26_u8, 0xdc_u8, 0x34_u8, 0xb_u8, 0x5d_u8])
+    getter lpVtbl : IWdsTransportManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -712,25 +724,29 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportServerVtable,
-    query_interface : Proc(IWdsTransportServer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportServer*, UInt32),
-    release : Proc(IWdsTransportServer*, UInt32),
-    get_type_info_count : Proc(IWdsTransportServer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportServer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportServer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportServer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportServer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SetupManager : Proc(IWdsTransportServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_ConfigurationManager : Proc(IWdsTransportServer*, Void**, Win32cr::Foundation::HRESULT),
-    get_NamespaceManager : Proc(IWdsTransportServer*, Void**, Win32cr::Foundation::HRESULT),
-    disconnect_client : Proc(IWdsTransportServer*, UInt32, Win32cr::System::DeploymentServices::WDSTRANSPORT_DISCONNECT_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportServerVtable
+    getter query_interface : Proc(IWdsTransportServer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportServer*, UInt32)
+    getter release : Proc(IWdsTransportServer*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportServer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportServer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportServer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportServer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportServer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SetupManager : Proc(IWdsTransportServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ConfigurationManager : Proc(IWdsTransportServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_NamespaceManager : Proc(IWdsTransportServer*, Void**, Win32cr::Foundation::HRESULT)
+    getter disconnect_client : Proc(IWdsTransportServer*, UInt32, Win32cr::System::DeploymentServices::WDSTRANSPORT_DISCONNECT_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_SetupManager, @get_ConfigurationManager, @get_NamespaceManager, @disconnect_client)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportServer, lpVtbl : IWdsTransportServerVtable* do
+  struct IWdsTransportServer
     GUID = LibC::GUID.new(0x9ccd093_u32, 0x830d_u16, 0x4344_u16, StaticArray[0xa3_u8, 0xa_u8, 0x73_u8, 0xae_u8, 0x8e_u8, 0x8f_u8, 0xca_u8, 0x90_u8])
+    getter lpVtbl : IWdsTransportServerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportServer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -771,26 +787,30 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportServer2Vtable,
-    query_interface : Proc(IWdsTransportServer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportServer2*, UInt32),
-    release : Proc(IWdsTransportServer2*, UInt32),
-    get_type_info_count : Proc(IWdsTransportServer2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportServer2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportServer2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportServer2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportServer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SetupManager : Proc(IWdsTransportServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ConfigurationManager : Proc(IWdsTransportServer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_NamespaceManager : Proc(IWdsTransportServer2*, Void**, Win32cr::Foundation::HRESULT),
-    disconnect_client : Proc(IWdsTransportServer2*, UInt32, Win32cr::System::DeploymentServices::WDSTRANSPORT_DISCONNECT_TYPE, Win32cr::Foundation::HRESULT),
-    get_TftpManager : Proc(IWdsTransportServer2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportServer2Vtable
+    getter query_interface : Proc(IWdsTransportServer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportServer2*, UInt32)
+    getter release : Proc(IWdsTransportServer2*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportServer2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportServer2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportServer2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportServer2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportServer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SetupManager : Proc(IWdsTransportServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ConfigurationManager : Proc(IWdsTransportServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_NamespaceManager : Proc(IWdsTransportServer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter disconnect_client : Proc(IWdsTransportServer2*, UInt32, Win32cr::System::DeploymentServices::WDSTRANSPORT_DISCONNECT_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_TftpManager : Proc(IWdsTransportServer2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_SetupManager, @get_ConfigurationManager, @get_NamespaceManager, @disconnect_client, @get_TftpManager)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportServer2, lpVtbl : IWdsTransportServer2Vtable* do
+  struct IWdsTransportServer2
     GUID = LibC::GUID.new(0x256e999f_u32, 0x6df4_u16, 0x4538_u16, StaticArray[0x81_u8, 0xb9_u8, 0x85_u8, 0x7b_u8, 0x9a_u8, 0xb8_u8, 0xfb_u8, 0x47_u8])
+    getter lpVtbl : IWdsTransportServer2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportServer2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -834,25 +854,29 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportSetupManagerVtable,
-    query_interface : Proc(IWdsTransportSetupManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportSetupManager*, UInt32),
-    release : Proc(IWdsTransportSetupManager*, UInt32),
-    get_type_info_count : Proc(IWdsTransportSetupManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportSetupManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportSetupManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportSetupManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IWdsTransportSetupManager*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_InstalledFeatures : Proc(IWdsTransportSetupManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Protocols : Proc(IWdsTransportSetupManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    register_content_provider : Proc(IWdsTransportSetupManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    deregister_content_provider : Proc(IWdsTransportSetupManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportSetupManagerVtable
+    getter query_interface : Proc(IWdsTransportSetupManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportSetupManager*, UInt32)
+    getter release : Proc(IWdsTransportSetupManager*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportSetupManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportSetupManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportSetupManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportSetupManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IWdsTransportSetupManager*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_InstalledFeatures : Proc(IWdsTransportSetupManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Protocols : Proc(IWdsTransportSetupManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_content_provider : Proc(IWdsTransportSetupManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter deregister_content_provider : Proc(IWdsTransportSetupManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Version, @get_InstalledFeatures, @get_Protocols, @register_content_provider, @deregister_content_provider)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportSetupManager, lpVtbl : IWdsTransportSetupManagerVtable* do
+  struct IWdsTransportSetupManager
     GUID = LibC::GUID.new(0xf7238425_u32, 0xefa8_u16, 0x40a4_u16, StaticArray[0xae_u8, 0xf9_u8, 0xc9_u8, 0x8d_u8, 0x96_u8, 0x9c_u8, 0xb_u8, 0x75_u8])
+    getter lpVtbl : IWdsTransportSetupManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportSetupManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -893,27 +917,31 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportSetupManager2Vtable,
-    query_interface : Proc(IWdsTransportSetupManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportSetupManager2*, UInt32),
-    release : Proc(IWdsTransportSetupManager2*, UInt32),
-    get_type_info_count : Proc(IWdsTransportSetupManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportSetupManager2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportSetupManager2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportSetupManager2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IWdsTransportSetupManager2*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_InstalledFeatures : Proc(IWdsTransportSetupManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Protocols : Proc(IWdsTransportSetupManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    register_content_provider : Proc(IWdsTransportSetupManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    deregister_content_provider : Proc(IWdsTransportSetupManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TftpCapabilities : Proc(IWdsTransportSetupManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ContentProviders : Proc(IWdsTransportSetupManager2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportSetupManager2Vtable
+    getter query_interface : Proc(IWdsTransportSetupManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportSetupManager2*, UInt32)
+    getter release : Proc(IWdsTransportSetupManager2*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportSetupManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportSetupManager2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportSetupManager2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportSetupManager2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IWdsTransportSetupManager2*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_InstalledFeatures : Proc(IWdsTransportSetupManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Protocols : Proc(IWdsTransportSetupManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_content_provider : Proc(IWdsTransportSetupManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter deregister_content_provider : Proc(IWdsTransportSetupManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TftpCapabilities : Proc(IWdsTransportSetupManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ContentProviders : Proc(IWdsTransportSetupManager2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Version, @get_InstalledFeatures, @get_Protocols, @register_content_provider, @deregister_content_provider, @get_TftpCapabilities, @get_ContentProviders)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportSetupManager2, lpVtbl : IWdsTransportSetupManager2Vtable* do
+  struct IWdsTransportSetupManager2
     GUID = LibC::GUID.new(0x2be79da_u32, 0x7e9e_u16, 0x4366_u16, StaticArray[0x8b_u8, 0x6e_u8, 0x2a_u8, 0xa9_u8, 0xa9_u8, 0x1b_u8, 0xe4_u8, 0x7f_u8])
+    getter lpVtbl : IWdsTransportSetupManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportSetupManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -960,29 +988,33 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportConfigurationManagerVtable,
-    query_interface : Proc(IWdsTransportConfigurationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportConfigurationManager*, UInt32),
-    release : Proc(IWdsTransportConfigurationManager*, UInt32),
-    get_type_info_count : Proc(IWdsTransportConfigurationManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportConfigurationManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportConfigurationManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportConfigurationManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ServicePolicy : Proc(IWdsTransportConfigurationManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_DiagnosticsPolicy : Proc(IWdsTransportConfigurationManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_WdsTransportServicesRunning : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    enable_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT),
-    disable_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT),
-    start_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT),
-    stop_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT),
-    restart_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT),
-    notify_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::System::DeploymentServices::WDSTRANSPORT_SERVICE_NOTIFICATION, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportConfigurationManagerVtable
+    getter query_interface : Proc(IWdsTransportConfigurationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportConfigurationManager*, UInt32)
+    getter release : Proc(IWdsTransportConfigurationManager*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportConfigurationManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportConfigurationManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportConfigurationManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportConfigurationManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ServicePolicy : Proc(IWdsTransportConfigurationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DiagnosticsPolicy : Proc(IWdsTransportConfigurationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_WdsTransportServicesRunning : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter enable_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT)
+    getter disable_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT)
+    getter start_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT)
+    getter stop_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT)
+    getter restart_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::Foundation::HRESULT)
+    getter notify_wds_transport_services : Proc(IWdsTransportConfigurationManager*, Win32cr::System::DeploymentServices::WDSTRANSPORT_SERVICE_NOTIFICATION, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ServicePolicy, @get_DiagnosticsPolicy, @get_WdsTransportServicesRunning, @enable_wds_transport_services, @disable_wds_transport_services, @start_wds_transport_services, @stop_wds_transport_services, @restart_wds_transport_services, @notify_wds_transport_services)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportConfigurationManager, lpVtbl : IWdsTransportConfigurationManagerVtable* do
+  struct IWdsTransportConfigurationManager
     GUID = LibC::GUID.new(0x84cc4779_u32, 0x42dd_u16, 0x4792_u16, StaticArray[0x89_u8, 0x1e_u8, 0x13_u8, 0x21_u8, 0xd6_u8, 0xd7_u8, 0x4b_u8, 0x44_u8])
+    getter lpVtbl : IWdsTransportConfigurationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportConfigurationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1035,30 +1067,34 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportConfigurationManager2Vtable,
-    query_interface : Proc(IWdsTransportConfigurationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportConfigurationManager2*, UInt32),
-    release : Proc(IWdsTransportConfigurationManager2*, UInt32),
-    get_type_info_count : Proc(IWdsTransportConfigurationManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportConfigurationManager2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportConfigurationManager2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportConfigurationManager2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ServicePolicy : Proc(IWdsTransportConfigurationManager2*, Void**, Win32cr::Foundation::HRESULT),
-    get_DiagnosticsPolicy : Proc(IWdsTransportConfigurationManager2*, Void**, Win32cr::Foundation::HRESULT),
-    get_WdsTransportServicesRunning : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    enable_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT),
-    disable_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT),
-    start_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT),
-    stop_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT),
-    restart_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT),
-    notify_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_SERVICE_NOTIFICATION, Win32cr::Foundation::HRESULT),
-    get_MulticastSessionPolicy : Proc(IWdsTransportConfigurationManager2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportConfigurationManager2Vtable
+    getter query_interface : Proc(IWdsTransportConfigurationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportConfigurationManager2*, UInt32)
+    getter release : Proc(IWdsTransportConfigurationManager2*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportConfigurationManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportConfigurationManager2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportConfigurationManager2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportConfigurationManager2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ServicePolicy : Proc(IWdsTransportConfigurationManager2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DiagnosticsPolicy : Proc(IWdsTransportConfigurationManager2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_WdsTransportServicesRunning : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter enable_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT)
+    getter disable_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT)
+    getter start_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT)
+    getter stop_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT)
+    getter restart_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::Foundation::HRESULT)
+    getter notify_wds_transport_services : Proc(IWdsTransportConfigurationManager2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_SERVICE_NOTIFICATION, Win32cr::Foundation::HRESULT)
+    getter get_MulticastSessionPolicy : Proc(IWdsTransportConfigurationManager2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ServicePolicy, @get_DiagnosticsPolicy, @get_WdsTransportServicesRunning, @enable_wds_transport_services, @disable_wds_transport_services, @start_wds_transport_services, @stop_wds_transport_services, @restart_wds_transport_services, @notify_wds_transport_services, @get_MulticastSessionPolicy)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportConfigurationManager2, lpVtbl : IWdsTransportConfigurationManager2Vtable* do
+  struct IWdsTransportConfigurationManager2
     GUID = LibC::GUID.new(0xd0d85caf_u32, 0xa153_u16, 0x4f1d_u16, StaticArray[0xa9_u8, 0xdd_u8, 0x96_u8, 0xf4_u8, 0x31_u8, 0xc5_u8, 0x7_u8, 0x17_u8])
+    getter lpVtbl : IWdsTransportConfigurationManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportConfigurationManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1114,23 +1150,27 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportNamespaceManagerVtable,
-    query_interface : Proc(IWdsTransportNamespaceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportNamespaceManager*, UInt32),
-    release : Proc(IWdsTransportNamespaceManager*, UInt32),
-    get_type_info_count : Proc(IWdsTransportNamespaceManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportNamespaceManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportNamespaceManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportNamespaceManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_namespace : Proc(IWdsTransportNamespaceManager*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    retrieve_namespace : Proc(IWdsTransportNamespaceManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    retrieve_namespaces : Proc(IWdsTransportNamespaceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportNamespaceManagerVtable
+    getter query_interface : Proc(IWdsTransportNamespaceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportNamespaceManager*, UInt32)
+    getter release : Proc(IWdsTransportNamespaceManager*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportNamespaceManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportNamespaceManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportNamespaceManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportNamespaceManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_namespace : Proc(IWdsTransportNamespaceManager*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter retrieve_namespace : Proc(IWdsTransportNamespaceManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter retrieve_namespaces : Proc(IWdsTransportNamespaceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_namespace, @retrieve_namespace, @retrieve_namespaces)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportNamespaceManager, lpVtbl : IWdsTransportNamespaceManagerVtable* do
+  struct IWdsTransportNamespaceManager
     GUID = LibC::GUID.new(0x3e22d9f6_u32, 0x3777_u16, 0x4d98_u16, StaticArray[0x83_u8, 0xe1_u8, 0xf9_u8, 0x86_u8, 0x96_u8, 0x71_u8, 0x7b_u8, 0xa3_u8])
+    getter lpVtbl : IWdsTransportNamespaceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportNamespaceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1165,21 +1205,25 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportTftpManagerVtable,
-    query_interface : Proc(IWdsTransportTftpManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportTftpManager*, UInt32),
-    release : Proc(IWdsTransportTftpManager*, UInt32),
-    get_type_info_count : Proc(IWdsTransportTftpManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportTftpManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportTftpManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportTftpManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    retrieve_tftp_clients : Proc(IWdsTransportTftpManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportTftpManagerVtable
+    getter query_interface : Proc(IWdsTransportTftpManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportTftpManager*, UInt32)
+    getter release : Proc(IWdsTransportTftpManager*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportTftpManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportTftpManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportTftpManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportTftpManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter retrieve_tftp_clients : Proc(IWdsTransportTftpManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @retrieve_tftp_clients)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportTftpManager, lpVtbl : IWdsTransportTftpManagerVtable* do
+  struct IWdsTransportTftpManager
     GUID = LibC::GUID.new(0x1327a7c8_u32, 0xae8a_u16, 0x4fb3_u16, StaticArray[0x81_u8, 0x50_u8, 0x13_u8, 0x62_u8, 0x27_u8, 0xc3_u8, 0x7e_u8, 0x9a_u8])
+    getter lpVtbl : IWdsTransportTftpManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportTftpManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1208,36 +1252,40 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportServicePolicyVtable,
-    query_interface : Proc(IWdsTransportServicePolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportServicePolicy*, UInt32),
-    release : Proc(IWdsTransportServicePolicy*, UInt32),
-    get_type_info_count : Proc(IWdsTransportServicePolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportServicePolicy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportServicePolicy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportServicePolicy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Dirty : Proc(IWdsTransportServicePolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    discard : Proc(IWdsTransportServicePolicy*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportServicePolicy*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWdsTransportServicePolicy*, Win32cr::Foundation::HRESULT),
-    get_IpAddressSource : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT),
-    put_IpAddressSource : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE, Win32cr::Foundation::HRESULT),
-    get_StartIpAddress : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartIpAddress : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndIpAddress : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndIpAddress : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartPort : Proc(IWdsTransportServicePolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_StartPort : Proc(IWdsTransportServicePolicy*, UInt32, Win32cr::Foundation::HRESULT),
-    get_EndPort : Proc(IWdsTransportServicePolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_EndPort : Proc(IWdsTransportServicePolicy*, UInt32, Win32cr::Foundation::HRESULT),
-    get_NetworkProfile : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NETWORK_PROFILE_TYPE*, Win32cr::Foundation::HRESULT),
-    put_NetworkProfile : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NETWORK_PROFILE_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportServicePolicyVtable
+    getter query_interface : Proc(IWdsTransportServicePolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportServicePolicy*, UInt32)
+    getter release : Proc(IWdsTransportServicePolicy*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportServicePolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportServicePolicy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportServicePolicy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportServicePolicy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Dirty : Proc(IWdsTransportServicePolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(IWdsTransportServicePolicy*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportServicePolicy*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWdsTransportServicePolicy*, Win32cr::Foundation::HRESULT)
+    getter get_IpAddressSource : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_IpAddressSource : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_StartIpAddress : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartIpAddress : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndIpAddress : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndIpAddress : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartPort : Proc(IWdsTransportServicePolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_StartPort : Proc(IWdsTransportServicePolicy*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_EndPort : Proc(IWdsTransportServicePolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_EndPort : Proc(IWdsTransportServicePolicy*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_NetworkProfile : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NETWORK_PROFILE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_NetworkProfile : Proc(IWdsTransportServicePolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NETWORK_PROFILE_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Dirty, @discard, @refresh, @commit, @get_IpAddressSource, @put_IpAddressSource, @get_StartIpAddress, @put_StartIpAddress, @get_EndIpAddress, @put_EndIpAddress, @get_StartPort, @put_StartPort, @get_EndPort, @put_EndPort, @get_NetworkProfile, @put_NetworkProfile)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportServicePolicy, lpVtbl : IWdsTransportServicePolicyVtable* do
+  struct IWdsTransportServicePolicy
     GUID = LibC::GUID.new(0xb9468578_u32, 0x9f2b_u16, 0x48cc_u16, StaticArray[0xb2_u8, 0x7a_u8, 0xa6_u8, 0x7_u8, 0x99_u8, 0xc2_u8, 0x75_u8, 0xc_u8])
+    getter lpVtbl : IWdsTransportServicePolicyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportServicePolicy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1311,42 +1359,46 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportServicePolicy2Vtable,
-    query_interface : Proc(IWdsTransportServicePolicy2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportServicePolicy2*, UInt32),
-    release : Proc(IWdsTransportServicePolicy2*, UInt32),
-    get_type_info_count : Proc(IWdsTransportServicePolicy2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportServicePolicy2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportServicePolicy2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportServicePolicy2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Dirty : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    discard : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::HRESULT),
-    get_IpAddressSource : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT),
-    put_IpAddressSource : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE, Win32cr::Foundation::HRESULT),
-    get_StartIpAddress : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartIpAddress : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EndIpAddress : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EndIpAddress : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartPort : Proc(IWdsTransportServicePolicy2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_StartPort : Proc(IWdsTransportServicePolicy2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_EndPort : Proc(IWdsTransportServicePolicy2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_EndPort : Proc(IWdsTransportServicePolicy2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_NetworkProfile : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NETWORK_PROFILE_TYPE*, Win32cr::Foundation::HRESULT),
-    put_NetworkProfile : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NETWORK_PROFILE_TYPE, Win32cr::Foundation::HRESULT),
-    get_UdpPortPolicy : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_UDP_PORT_POLICY*, Win32cr::Foundation::HRESULT),
-    put_UdpPortPolicy : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_UDP_PORT_POLICY, Win32cr::Foundation::HRESULT),
-    get_TftpMaximumBlockSize : Proc(IWdsTransportServicePolicy2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_TftpMaximumBlockSize : Proc(IWdsTransportServicePolicy2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_EnableTftpVariableWindowExtension : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableTftpVariableWindowExtension : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportServicePolicy2Vtable
+    getter query_interface : Proc(IWdsTransportServicePolicy2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportServicePolicy2*, UInt32)
+    getter release : Proc(IWdsTransportServicePolicy2*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportServicePolicy2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportServicePolicy2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportServicePolicy2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportServicePolicy2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Dirty : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::HRESULT)
+    getter get_IpAddressSource : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_IpAddressSource : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_SOURCE_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_StartIpAddress : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartIpAddress : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EndIpAddress : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EndIpAddress : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_IP_ADDRESS_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartPort : Proc(IWdsTransportServicePolicy2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_StartPort : Proc(IWdsTransportServicePolicy2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_EndPort : Proc(IWdsTransportServicePolicy2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_EndPort : Proc(IWdsTransportServicePolicy2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_NetworkProfile : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NETWORK_PROFILE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_NetworkProfile : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NETWORK_PROFILE_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_UdpPortPolicy : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_UDP_PORT_POLICY*, Win32cr::Foundation::HRESULT)
+    getter put_UdpPortPolicy : Proc(IWdsTransportServicePolicy2*, Win32cr::System::DeploymentServices::WDSTRANSPORT_UDP_PORT_POLICY, Win32cr::Foundation::HRESULT)
+    getter get_TftpMaximumBlockSize : Proc(IWdsTransportServicePolicy2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_TftpMaximumBlockSize : Proc(IWdsTransportServicePolicy2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_EnableTftpVariableWindowExtension : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableTftpVariableWindowExtension : Proc(IWdsTransportServicePolicy2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Dirty, @discard, @refresh, @commit, @get_IpAddressSource, @put_IpAddressSource, @get_StartIpAddress, @put_StartIpAddress, @get_EndIpAddress, @put_EndIpAddress, @get_StartPort, @put_StartPort, @get_EndPort, @put_EndPort, @get_NetworkProfile, @put_NetworkProfile, @get_UdpPortPolicy, @put_UdpPortPolicy, @get_TftpMaximumBlockSize, @put_TftpMaximumBlockSize, @get_EnableTftpVariableWindowExtension, @put_EnableTftpVariableWindowExtension)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportServicePolicy2, lpVtbl : IWdsTransportServicePolicy2Vtable* do
+  struct IWdsTransportServicePolicy2
     GUID = LibC::GUID.new(0x65c19e5c_u32, 0xaa7e_u16, 0x4b91_u16, StaticArray[0x89_u8, 0x44_u8, 0x91_u8, 0xe0_u8, 0xe5_u8, 0x57_u8, 0x27_u8, 0x97_u8])
+    getter lpVtbl : IWdsTransportServicePolicy2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportServicePolicy2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1438,28 +1490,32 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportDiagnosticsPolicyVtable,
-    query_interface : Proc(IWdsTransportDiagnosticsPolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportDiagnosticsPolicy*, UInt32),
-    release : Proc(IWdsTransportDiagnosticsPolicy*, UInt32),
-    get_type_info_count : Proc(IWdsTransportDiagnosticsPolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportDiagnosticsPolicy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportDiagnosticsPolicy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportDiagnosticsPolicy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Dirty : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    discard : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Components : Proc(IWdsTransportDiagnosticsPolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Components : Proc(IWdsTransportDiagnosticsPolicy*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportDiagnosticsPolicyVtable
+    getter query_interface : Proc(IWdsTransportDiagnosticsPolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportDiagnosticsPolicy*, UInt32)
+    getter release : Proc(IWdsTransportDiagnosticsPolicy*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportDiagnosticsPolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportDiagnosticsPolicy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportDiagnosticsPolicy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportDiagnosticsPolicy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Dirty : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IWdsTransportDiagnosticsPolicy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Components : Proc(IWdsTransportDiagnosticsPolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Components : Proc(IWdsTransportDiagnosticsPolicy*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Dirty, @discard, @refresh, @commit, @get_Enabled, @put_Enabled, @get_Components, @put_Components)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportDiagnosticsPolicy, lpVtbl : IWdsTransportDiagnosticsPolicyVtable* do
+  struct IWdsTransportDiagnosticsPolicy
     GUID = LibC::GUID.new(0x13b33efc_u32, 0x7856_u16, 0x4f61_u16, StaticArray[0x9a_u8, 0x59_u8, 0x8d_u8, 0xe6_u8, 0x7b_u8, 0x6b_u8, 0x87_u8, 0xb6_u8])
+    getter lpVtbl : IWdsTransportDiagnosticsPolicyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportDiagnosticsPolicy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1509,32 +1565,36 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportMulticastSessionPolicyVtable,
-    query_interface : Proc(IWdsTransportMulticastSessionPolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportMulticastSessionPolicy*, UInt32),
-    release : Proc(IWdsTransportMulticastSessionPolicy*, UInt32),
-    get_type_info_count : Proc(IWdsTransportMulticastSessionPolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportMulticastSessionPolicy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportMulticastSessionPolicy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportMulticastSessionPolicy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Dirty : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    discard : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::HRESULT),
-    get_SlowClientHandling : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_SLOW_CLIENT_HANDLING_TYPE*, Win32cr::Foundation::HRESULT),
-    put_SlowClientHandling : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_SLOW_CLIENT_HANDLING_TYPE, Win32cr::Foundation::HRESULT),
-    get_AutoDisconnectThreshold : Proc(IWdsTransportMulticastSessionPolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_AutoDisconnectThreshold : Proc(IWdsTransportMulticastSessionPolicy*, UInt32, Win32cr::Foundation::HRESULT),
-    get_MultistreamStreamCount : Proc(IWdsTransportMulticastSessionPolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_MultistreamStreamCount : Proc(IWdsTransportMulticastSessionPolicy*, UInt32, Win32cr::Foundation::HRESULT),
-    get_SlowClientFallback : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SlowClientFallback : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportMulticastSessionPolicyVtable
+    getter query_interface : Proc(IWdsTransportMulticastSessionPolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportMulticastSessionPolicy*, UInt32)
+    getter release : Proc(IWdsTransportMulticastSessionPolicy*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportMulticastSessionPolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportMulticastSessionPolicy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportMulticastSessionPolicy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportMulticastSessionPolicy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Dirty : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter discard : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::HRESULT)
+    getter get_SlowClientHandling : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_SLOW_CLIENT_HANDLING_TYPE*, Win32cr::Foundation::HRESULT)
+    getter put_SlowClientHandling : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::System::DeploymentServices::WDSTRANSPORT_SLOW_CLIENT_HANDLING_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_AutoDisconnectThreshold : Proc(IWdsTransportMulticastSessionPolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_AutoDisconnectThreshold : Proc(IWdsTransportMulticastSessionPolicy*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_MultistreamStreamCount : Proc(IWdsTransportMulticastSessionPolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_MultistreamStreamCount : Proc(IWdsTransportMulticastSessionPolicy*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_SlowClientFallback : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SlowClientFallback : Proc(IWdsTransportMulticastSessionPolicy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Dirty, @discard, @refresh, @commit, @get_SlowClientHandling, @put_SlowClientHandling, @get_AutoDisconnectThreshold, @put_AutoDisconnectThreshold, @get_MultistreamStreamCount, @put_MultistreamStreamCount, @get_SlowClientFallback, @put_SlowClientFallback)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportMulticastSessionPolicy, lpVtbl : IWdsTransportMulticastSessionPolicyVtable* do
+  struct IWdsTransportMulticastSessionPolicy
     GUID = LibC::GUID.new(0x4e5753cf_u32, 0x68ec_u16, 0x4504_u16, StaticArray[0xa9_u8, 0x51_u8, 0x4a_u8, 0x0_u8, 0x32_u8, 0x66_u8, 0x60_u8, 0x6b_u8])
+    getter lpVtbl : IWdsTransportMulticastSessionPolicyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportMulticastSessionPolicy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1596,41 +1656,45 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportNamespaceVtable,
-    query_interface : Proc(IWdsTransportNamespace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportNamespace*, UInt32),
-    release : Proc(IWdsTransportNamespace*, UInt32),
-    get_type_info_count : Proc(IWdsTransportNamespace*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportNamespace*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportNamespace*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportNamespace*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWdsTransportNamespace*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWdsTransportNamespace*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FriendlyName : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FriendlyName : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ContentProvider : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ContentProvider : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Configuration : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Configuration : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Registered : Proc(IWdsTransportNamespace*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Tombstoned : Proc(IWdsTransportNamespace*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TombstoneTime : Proc(IWdsTransportNamespace*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStarted : Proc(IWdsTransportNamespace*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    register : Proc(IWdsTransportNamespace*, Win32cr::Foundation::HRESULT),
-    deregister : Proc(IWdsTransportNamespace*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWdsTransportNamespace*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportNamespace*, Win32cr::Foundation::HRESULT),
-    retrieve_contents : Proc(IWdsTransportNamespace*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportNamespaceVtable
+    getter query_interface : Proc(IWdsTransportNamespace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportNamespace*, UInt32)
+    getter release : Proc(IWdsTransportNamespace*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportNamespace*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportNamespace*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportNamespace*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportNamespace*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWdsTransportNamespace*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWdsTransportNamespace*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FriendlyName : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FriendlyName : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ContentProvider : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ContentProvider : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Configuration : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Configuration : Proc(IWdsTransportNamespace*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Registered : Proc(IWdsTransportNamespace*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Tombstoned : Proc(IWdsTransportNamespace*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TombstoneTime : Proc(IWdsTransportNamespace*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStarted : Proc(IWdsTransportNamespace*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter register : Proc(IWdsTransportNamespace*, Win32cr::Foundation::HRESULT)
+    getter deregister : Proc(IWdsTransportNamespace*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWdsTransportNamespace*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportNamespace*, Win32cr::Foundation::HRESULT)
+    getter retrieve_contents : Proc(IWdsTransportNamespace*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @get_Name, @put_Name, @get_FriendlyName, @put_FriendlyName, @get_Description, @put_Description, @get_ContentProvider, @put_ContentProvider, @get_Configuration, @put_Configuration, @get_Registered, @get_Tombstoned, @get_TombstoneTime, @get_TransmissionStarted, @register, @deregister, @clone, @refresh, @retrieve_contents)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportNamespace, lpVtbl : IWdsTransportNamespaceVtable* do
+  struct IWdsTransportNamespace
     GUID = LibC::GUID.new(0xfa561f57_u32, 0xfbef_u16, 0x4ed3_u16, StaticArray[0xb0_u8, 0x56_u8, 0x12_u8, 0x7c_u8, 0xb1_u8, 0xb3_u8, 0x3b_u8, 0x84_u8])
+    getter lpVtbl : IWdsTransportNamespaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportNamespace*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1719,41 +1783,45 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportNamespaceAutoCastVtable,
-    query_interface : Proc(IWdsTransportNamespaceAutoCast*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportNamespaceAutoCast*, UInt32),
-    release : Proc(IWdsTransportNamespaceAutoCast*, UInt32),
-    get_type_info_count : Proc(IWdsTransportNamespaceAutoCast*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportNamespaceAutoCast*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportNamespaceAutoCast*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportNamespaceAutoCast*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWdsTransportNamespaceAutoCast*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FriendlyName : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FriendlyName : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ContentProvider : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ContentProvider : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Configuration : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Configuration : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Registered : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Tombstoned : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TombstoneTime : Proc(IWdsTransportNamespaceAutoCast*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStarted : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    register : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::HRESULT),
-    deregister : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWdsTransportNamespaceAutoCast*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::HRESULT),
-    retrieve_contents : Proc(IWdsTransportNamespaceAutoCast*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportNamespaceAutoCastVtable
+    getter query_interface : Proc(IWdsTransportNamespaceAutoCast*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportNamespaceAutoCast*, UInt32)
+    getter release : Proc(IWdsTransportNamespaceAutoCast*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportNamespaceAutoCast*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportNamespaceAutoCast*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportNamespaceAutoCast*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportNamespaceAutoCast*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWdsTransportNamespaceAutoCast*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FriendlyName : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FriendlyName : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ContentProvider : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ContentProvider : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Configuration : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Configuration : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Registered : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Tombstoned : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TombstoneTime : Proc(IWdsTransportNamespaceAutoCast*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStarted : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter register : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::HRESULT)
+    getter deregister : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWdsTransportNamespaceAutoCast*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportNamespaceAutoCast*, Win32cr::Foundation::HRESULT)
+    getter retrieve_contents : Proc(IWdsTransportNamespaceAutoCast*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @get_Name, @put_Name, @get_FriendlyName, @put_FriendlyName, @get_Description, @put_Description, @get_ContentProvider, @put_ContentProvider, @get_Configuration, @put_Configuration, @get_Registered, @get_Tombstoned, @get_TombstoneTime, @get_TransmissionStarted, @register, @deregister, @clone, @refresh, @retrieve_contents)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportNamespaceAutoCast, lpVtbl : IWdsTransportNamespaceAutoCastVtable* do
+  struct IWdsTransportNamespaceAutoCast
     GUID = LibC::GUID.new(0xad931a72_u32, 0xc4bd_u16, 0x4c41_u16, StaticArray[0x8f_u8, 0xbc_u8, 0x59_u8, 0xc9_u8, 0xc7_u8, 0x48_u8, 0xdf_u8, 0x9e_u8])
+    getter lpVtbl : IWdsTransportNamespaceAutoCastVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportNamespaceAutoCast*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1842,42 +1910,46 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportNamespaceScheduledCastVtable,
-    query_interface : Proc(IWdsTransportNamespaceScheduledCast*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportNamespaceScheduledCast*, UInt32),
-    release : Proc(IWdsTransportNamespaceScheduledCast*, UInt32),
-    get_type_info_count : Proc(IWdsTransportNamespaceScheduledCast*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportNamespaceScheduledCast*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportNamespaceScheduledCast*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportNamespaceScheduledCast*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWdsTransportNamespaceScheduledCast*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FriendlyName : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FriendlyName : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ContentProvider : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ContentProvider : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Configuration : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Configuration : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Registered : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Tombstoned : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TombstoneTime : Proc(IWdsTransportNamespaceScheduledCast*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStarted : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    register : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::HRESULT),
-    deregister : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWdsTransportNamespaceScheduledCast*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::HRESULT),
-    retrieve_contents : Proc(IWdsTransportNamespaceScheduledCast*, Void**, Win32cr::Foundation::HRESULT),
-    start_transmission : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportNamespaceScheduledCastVtable
+    getter query_interface : Proc(IWdsTransportNamespaceScheduledCast*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportNamespaceScheduledCast*, UInt32)
+    getter release : Proc(IWdsTransportNamespaceScheduledCast*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportNamespaceScheduledCast*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportNamespaceScheduledCast*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportNamespaceScheduledCast*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportNamespaceScheduledCast*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWdsTransportNamespaceScheduledCast*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FriendlyName : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FriendlyName : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ContentProvider : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ContentProvider : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Configuration : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Configuration : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Registered : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Tombstoned : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TombstoneTime : Proc(IWdsTransportNamespaceScheduledCast*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStarted : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter register : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::HRESULT)
+    getter deregister : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWdsTransportNamespaceScheduledCast*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::HRESULT)
+    getter retrieve_contents : Proc(IWdsTransportNamespaceScheduledCast*, Void**, Win32cr::Foundation::HRESULT)
+    getter start_transmission : Proc(IWdsTransportNamespaceScheduledCast*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @get_Name, @put_Name, @get_FriendlyName, @put_FriendlyName, @get_Description, @put_Description, @get_ContentProvider, @put_ContentProvider, @get_Configuration, @put_Configuration, @get_Registered, @get_Tombstoned, @get_TombstoneTime, @get_TransmissionStarted, @register, @deregister, @clone, @refresh, @retrieve_contents, @start_transmission)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportNamespaceScheduledCast, lpVtbl : IWdsTransportNamespaceScheduledCastVtable* do
+  struct IWdsTransportNamespaceScheduledCast
     GUID = LibC::GUID.new(0x3840cecf_u32, 0xd76c_u16, 0x416e_u16, StaticArray[0xa4_u8, 0xcc_u8, 0x31_u8, 0xc7_u8, 0x41_u8, 0xd2_u8, 0x87_u8, 0x4b_u8])
+    getter lpVtbl : IWdsTransportNamespaceScheduledCastVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportNamespaceScheduledCast*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1969,42 +2041,46 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportNamespaceScheduledCastManualStartVtable,
-    query_interface : Proc(IWdsTransportNamespaceScheduledCastManualStart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32),
-    release : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32),
-    get_type_info_count : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportNamespaceScheduledCastManualStart*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FriendlyName : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FriendlyName : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ContentProvider : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ContentProvider : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Configuration : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Configuration : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Registered : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Tombstoned : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TombstoneTime : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStarted : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    register : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::HRESULT),
-    deregister : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::HRESULT),
-    retrieve_contents : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Void**, Win32cr::Foundation::HRESULT),
-    start_transmission : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportNamespaceScheduledCastManualStartVtable
+    getter query_interface : Proc(IWdsTransportNamespaceScheduledCastManualStart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32)
+    getter release : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportNamespaceScheduledCastManualStart*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWdsTransportNamespaceScheduledCastManualStart*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FriendlyName : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FriendlyName : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ContentProvider : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ContentProvider : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Configuration : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Configuration : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Registered : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Tombstoned : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TombstoneTime : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStarted : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter register : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::HRESULT)
+    getter deregister : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::HRESULT)
+    getter retrieve_contents : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Void**, Win32cr::Foundation::HRESULT)
+    getter start_transmission : Proc(IWdsTransportNamespaceScheduledCastManualStart*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @get_Name, @put_Name, @get_FriendlyName, @put_FriendlyName, @get_Description, @put_Description, @get_ContentProvider, @put_ContentProvider, @get_Configuration, @put_Configuration, @get_Registered, @get_Tombstoned, @get_TombstoneTime, @get_TransmissionStarted, @register, @deregister, @clone, @refresh, @retrieve_contents, @start_transmission)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportNamespaceScheduledCastManualStart, lpVtbl : IWdsTransportNamespaceScheduledCastManualStartVtable* do
+  struct IWdsTransportNamespaceScheduledCastManualStart
     GUID = LibC::GUID.new(0x13e6e4c_u32, 0xe6a7_u16, 0x4fb5_u16, StaticArray[0xb7_u8, 0xff_u8, 0xd9_u8, 0xf5_u8, 0xda_u8, 0x80_u8, 0x5c_u8, 0x31_u8])
+    getter lpVtbl : IWdsTransportNamespaceScheduledCastManualStartVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportNamespaceScheduledCastManualStart*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2096,46 +2172,50 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportNamespaceScheduledCastAutoStartVtable,
-    query_interface : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32),
-    release : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32),
-    get_type_info_count : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FriendlyName : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FriendlyName : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ContentProvider : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ContentProvider : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Configuration : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Configuration : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Registered : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Tombstoned : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TombstoneTime : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TransmissionStarted : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    register : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::HRESULT),
-    deregister : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::HRESULT),
-    retrieve_contents : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Void**, Win32cr::Foundation::HRESULT),
-    start_transmission : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::HRESULT),
-    get_MinimumClients : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_MinimumClients : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32, Win32cr::Foundation::HRESULT),
-    get_StartTime : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Float64*, Win32cr::Foundation::HRESULT),
-    put_StartTime : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Float64, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportNamespaceScheduledCastAutoStartVtable
+    getter query_interface : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32)
+    getter release : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::System::DeploymentServices::WDSTRANSPORT_NAMESPACE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FriendlyName : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FriendlyName : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ContentProvider : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ContentProvider : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Configuration : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Configuration : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Registered : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Tombstoned : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TombstoneTime : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionStarted : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter register : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::HRESULT)
+    getter deregister : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::HRESULT)
+    getter retrieve_contents : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Void**, Win32cr::Foundation::HRESULT)
+    getter start_transmission : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Win32cr::Foundation::HRESULT)
+    getter get_MinimumClients : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_MinimumClients : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_StartTime : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_StartTime : Proc(IWdsTransportNamespaceScheduledCastAutoStart*, Float64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Id, @get_Name, @put_Name, @get_FriendlyName, @put_FriendlyName, @get_Description, @put_Description, @get_ContentProvider, @put_ContentProvider, @get_Configuration, @put_Configuration, @get_Registered, @get_Tombstoned, @get_TombstoneTime, @get_TransmissionStarted, @register, @deregister, @clone, @refresh, @retrieve_contents, @start_transmission, @get_MinimumClients, @put_MinimumClients, @get_StartTime, @put_StartTime)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportNamespaceScheduledCastAutoStart, lpVtbl : IWdsTransportNamespaceScheduledCastAutoStartVtable* do
+  struct IWdsTransportNamespaceScheduledCastAutoStart
     GUID = LibC::GUID.new(0xd606af3d_u32, 0xea9c_u16, 0x4219_u16, StaticArray[0x96_u8, 0x1e_u8, 0x74_u8, 0x91_u8, 0xd6_u8, 0x18_u8, 0xd9_u8, 0xb9_u8])
+    getter lpVtbl : IWdsTransportNamespaceScheduledCastAutoStartVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportNamespaceScheduledCastAutoStart*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2239,25 +2319,29 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportContentVtable,
-    query_interface : Proc(IWdsTransportContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportContent*, UInt32),
-    release : Proc(IWdsTransportContent*, UInt32),
-    get_type_info_count : Proc(IWdsTransportContent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportContent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportContent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportContent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Namespace : Proc(IWdsTransportContent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWdsTransportContent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    retrieve_sessions : Proc(IWdsTransportContent*, Void**, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IWdsTransportContent*, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportContentVtable
+    getter query_interface : Proc(IWdsTransportContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportContent*, UInt32)
+    getter release : Proc(IWdsTransportContent*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportContent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportContent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportContent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportContent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Namespace : Proc(IWdsTransportContent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWdsTransportContent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter retrieve_sessions : Proc(IWdsTransportContent*, Void**, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IWdsTransportContent*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Namespace, @get_Id, @get_Name, @retrieve_sessions, @terminate)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportContent, lpVtbl : IWdsTransportContentVtable* do
+  struct IWdsTransportContent
     GUID = LibC::GUID.new(0xd405d711_u32, 0x296_u16, 0x4ab4_u16, StaticArray[0xa8_u8, 0x60_u8, 0xac_u8, 0x7d_u8, 0x32_u8, 0xe6_u8, 0x57_u8, 0x98_u8])
+    getter lpVtbl : IWdsTransportContentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportContent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2298,28 +2382,32 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportSessionVtable,
-    query_interface : Proc(IWdsTransportSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportSession*, UInt32),
-    release : Proc(IWdsTransportSession*, UInt32),
-    get_type_info_count : Proc(IWdsTransportSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Content : Proc(IWdsTransportSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWdsTransportSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NetworkInterfaceName : Proc(IWdsTransportSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_NetworkInterfaceAddress : Proc(IWdsTransportSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TransferRate : Proc(IWdsTransportSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MasterClientId : Proc(IWdsTransportSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    retrieve_clients : Proc(IWdsTransportSession*, Void**, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IWdsTransportSession*, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportSessionVtable
+    getter query_interface : Proc(IWdsTransportSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportSession*, UInt32)
+    getter release : Proc(IWdsTransportSession*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Content : Proc(IWdsTransportSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWdsTransportSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NetworkInterfaceName : Proc(IWdsTransportSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_NetworkInterfaceAddress : Proc(IWdsTransportSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TransferRate : Proc(IWdsTransportSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MasterClientId : Proc(IWdsTransportSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter retrieve_clients : Proc(IWdsTransportSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IWdsTransportSession*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Content, @get_Id, @get_NetworkInterfaceName, @get_NetworkInterfaceAddress, @get_TransferRate, @get_MasterClientId, @retrieve_clients, @terminate)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportSession, lpVtbl : IWdsTransportSessionVtable* do
+  struct IWdsTransportSession
     GUID = LibC::GUID.new(0xf4efea88_u32, 0x65b1_u16, 0x4f30_u16, StaticArray[0xa4_u8, 0xb9_u8, 0x27_u8, 0x93_u8, 0x98_u8, 0x77_u8, 0x96_u8, 0xfb_u8])
+    getter lpVtbl : IWdsTransportSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2369,32 +2457,36 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportClientVtable,
-    query_interface : Proc(IWdsTransportClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportClient*, UInt32),
-    release : Proc(IWdsTransportClient*, UInt32),
-    get_type_info_count : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportClient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportClient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportClient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IWdsTransportClient*, Void**, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MacAddress : Proc(IWdsTransportClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IpAddress : Proc(IWdsTransportClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PercentCompletion : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_JoinDuration : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CpuUtilization : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MemoryUtilization : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NetworkUtilization : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UserIdentity : Proc(IWdsTransportClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IWdsTransportClient*, Win32cr::System::DeploymentServices::WDSTRANSPORT_DISCONNECT_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportClientVtable
+    getter query_interface : Proc(IWdsTransportClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportClient*, UInt32)
+    getter release : Proc(IWdsTransportClient*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportClient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportClient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportClient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IWdsTransportClient*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MacAddress : Proc(IWdsTransportClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IpAddress : Proc(IWdsTransportClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PercentCompletion : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_JoinDuration : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CpuUtilization : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MemoryUtilization : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NetworkUtilization : Proc(IWdsTransportClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UserIdentity : Proc(IWdsTransportClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IWdsTransportClient*, Win32cr::System::DeploymentServices::WDSTRANSPORT_DISCONNECT_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_Id, @get_Name, @get_MacAddress, @get_IpAddress, @get_PercentCompletion, @get_JoinDuration, @get_CpuUtilization, @get_MemoryUtilization, @get_NetworkUtilization, @get_UserIdentity, @disconnect)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportClient, lpVtbl : IWdsTransportClientVtable* do
+  struct IWdsTransportClient
     GUID = LibC::GUID.new(0xb5dbc93a_u32, 0xcabe_u16, 0x46ca_u16, StaticArray[0x83_u8, 0x7f_u8, 0x3e_u8, 0x44_u8, 0xe9_u8, 0x3c_u8, 0x65_u8, 0x45_u8])
+    getter lpVtbl : IWdsTransportClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2456,27 +2548,31 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportTftpClientVtable,
-    query_interface : Proc(IWdsTransportTftpClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportTftpClient*, UInt32),
-    release : Proc(IWdsTransportTftpClient*, UInt32),
-    get_type_info_count : Proc(IWdsTransportTftpClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportTftpClient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportTftpClient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportTftpClient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_FileName : Proc(IWdsTransportTftpClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IpAddress : Proc(IWdsTransportTftpClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Timeout : Proc(IWdsTransportTftpClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CurrentFileOffset : Proc(IWdsTransportTftpClient*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_FileSize : Proc(IWdsTransportTftpClient*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_BlockSize : Proc(IWdsTransportTftpClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_WindowSize : Proc(IWdsTransportTftpClient*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportTftpClientVtable
+    getter query_interface : Proc(IWdsTransportTftpClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportTftpClient*, UInt32)
+    getter release : Proc(IWdsTransportTftpClient*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportTftpClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportTftpClient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportTftpClient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportTftpClient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_FileName : Proc(IWdsTransportTftpClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IpAddress : Proc(IWdsTransportTftpClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Timeout : Proc(IWdsTransportTftpClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentFileOffset : Proc(IWdsTransportTftpClient*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_FileSize : Proc(IWdsTransportTftpClient*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_BlockSize : Proc(IWdsTransportTftpClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_WindowSize : Proc(IWdsTransportTftpClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_FileName, @get_IpAddress, @get_Timeout, @get_CurrentFileOffset, @get_FileSize, @get_BlockSize, @get_WindowSize)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportTftpClient, lpVtbl : IWdsTransportTftpClientVtable* do
+  struct IWdsTransportTftpClient
     GUID = LibC::GUID.new(0xb022d3ae_u32, 0x884d_u16, 0x4d85_u16, StaticArray[0xb1_u8, 0x46_u8, 0x53_u8, 0x32_u8, 0xe_u8, 0x76_u8, 0xef_u8, 0x62_u8])
+    getter lpVtbl : IWdsTransportTftpClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportTftpClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2523,24 +2619,28 @@ module Win32cr::System::DeploymentServices
   end
 
   @[Extern]
-
-  record IWdsTransportContentProviderVtable,
-    query_interface : Proc(IWdsTransportContentProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWdsTransportContentProvider*, UInt32),
-    release : Proc(IWdsTransportContentProvider*, UInt32),
-    get_type_info_count : Proc(IWdsTransportContentProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWdsTransportContentProvider*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWdsTransportContentProvider*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWdsTransportContentProvider*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IWdsTransportContentProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWdsTransportContentProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FilePath : Proc(IWdsTransportContentProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InitializationRoutine : Proc(IWdsTransportContentProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWdsTransportContentProviderVtable
+    getter query_interface : Proc(IWdsTransportContentProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWdsTransportContentProvider*, UInt32)
+    getter release : Proc(IWdsTransportContentProvider*, UInt32)
+    getter get_type_info_count : Proc(IWdsTransportContentProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWdsTransportContentProvider*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWdsTransportContentProvider*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWdsTransportContentProvider*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IWdsTransportContentProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWdsTransportContentProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FilePath : Proc(IWdsTransportContentProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InitializationRoutine : Proc(IWdsTransportContentProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Description, @get_FilePath, @get_InitializationRoutine)
+    end
+  end
 
   @[Extern]
-  record IWdsTransportContentProvider, lpVtbl : IWdsTransportContentProviderVtable* do
+  struct IWdsTransportContentProvider
     GUID = LibC::GUID.new(0xb9489f24_u32, 0xf219_u16, 0x4acf_u16, StaticArray[0xaa_u8, 0xd7_u8, 0x26_u8, 0x5c_u8, 0x7c_u8, 0x8_u8, 0xa6_u8, 0xae_u8])
+    getter lpVtbl : IWdsTransportContentProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWdsTransportContentProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

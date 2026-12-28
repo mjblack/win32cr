@@ -555,58 +555,62 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCClientVtable,
-    query_interface : Proc(IRTCClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCClient*, UInt32),
-    release : Proc(IRTCClient*, UInt32),
-    initialize__ : Proc(IRTCClient*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IRTCClient*, Win32cr::Foundation::HRESULT),
-    prepare_for_shutdown : Proc(IRTCClient*, Win32cr::Foundation::HRESULT),
-    put_EventFilter : Proc(IRTCClient*, Int32, Win32cr::Foundation::HRESULT),
-    get_EventFilter : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT),
-    set_preferred_media_types : Proc(IRTCClient*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_PreferredMediaTypes : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MediaCapabilities : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT),
-    create_session : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::Foundation::BSTR, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    put_ListenForIncomingSessions : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE, Win32cr::Foundation::HRESULT),
-    get_ListenForIncomingSessions : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE*, Win32cr::Foundation::HRESULT),
-    get_NetworkAddresses : Proc(IRTCClient*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Volume : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32, Win32cr::Foundation::HRESULT),
-    get_Volume : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32*, Win32cr::Foundation::HRESULT),
-    put_AudioMuted : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AudioMuted : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IVideoWindow : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_VIDEO_DEVICE, Void**, Win32cr::Foundation::HRESULT),
-    put_PreferredAudioDevice : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PreferredAudioDevice : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PreferredVolume : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32, Win32cr::Foundation::HRESULT),
-    get_PreferredVolume : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32*, Win32cr::Foundation::HRESULT),
-    put_PreferredAEC : Proc(IRTCClient*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_PreferredAEC : Proc(IRTCClient*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PreferredVideoDevice : Proc(IRTCClient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PreferredVideoDevice : Proc(IRTCClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ActiveMedia : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxBitrate : Proc(IRTCClient*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxBitrate : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TemporalSpatialTradeOff : Proc(IRTCClient*, Int32, Win32cr::Foundation::HRESULT),
-    get_TemporalSpatialTradeOff : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NetworkQuality : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT),
-    start_t120_applet : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_T120_APPLET, Win32cr::Foundation::HRESULT),
-    stop_t120_applets : Proc(IRTCClient*, Win32cr::Foundation::HRESULT),
-    get_IsT120AppletRunning : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_T120_APPLET, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_LocalUserURI : Proc(IRTCClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalUserURI : Proc(IRTCClient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalUserName : Proc(IRTCClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalUserName : Proc(IRTCClient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    play_ring : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_RING_TYPE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    send_dtmf : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_DTMF, Win32cr::Foundation::HRESULT),
-    invoke_tuning_wizard : Proc(IRTCClient*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_IsTuned : Proc(IRTCClient*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCClientVtable
+    getter query_interface : Proc(IRTCClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCClient*, UInt32)
+    getter release : Proc(IRTCClient*, UInt32)
+    getter initialize__ : Proc(IRTCClient*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IRTCClient*, Win32cr::Foundation::HRESULT)
+    getter prepare_for_shutdown : Proc(IRTCClient*, Win32cr::Foundation::HRESULT)
+    getter put_EventFilter : Proc(IRTCClient*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EventFilter : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_preferred_media_types : Proc(IRTCClient*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PreferredMediaTypes : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MediaCapabilities : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_session : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::Foundation::BSTR, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter put_ListenForIncomingSessions : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE, Win32cr::Foundation::HRESULT)
+    getter get_ListenForIncomingSessions : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_NetworkAddresses : Proc(IRTCClient*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Volume : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Volume : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AudioMuted : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AudioMuted : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IVideoWindow : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_VIDEO_DEVICE, Void**, Win32cr::Foundation::HRESULT)
+    getter put_PreferredAudioDevice : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PreferredAudioDevice : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PreferredVolume : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PreferredVolume : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PreferredAEC : Proc(IRTCClient*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PreferredAEC : Proc(IRTCClient*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PreferredVideoDevice : Proc(IRTCClient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PreferredVideoDevice : Proc(IRTCClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ActiveMedia : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxBitrate : Proc(IRTCClient*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxBitrate : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TemporalSpatialTradeOff : Proc(IRTCClient*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TemporalSpatialTradeOff : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NetworkQuality : Proc(IRTCClient*, Int32*, Win32cr::Foundation::HRESULT)
+    getter start_t120_applet : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_T120_APPLET, Win32cr::Foundation::HRESULT)
+    getter stop_t120_applets : Proc(IRTCClient*, Win32cr::Foundation::HRESULT)
+    getter get_IsT120AppletRunning : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_T120_APPLET, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_LocalUserURI : Proc(IRTCClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalUserURI : Proc(IRTCClient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalUserName : Proc(IRTCClient*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalUserName : Proc(IRTCClient*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter play_ring : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_RING_TYPE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter send_dtmf : Proc(IRTCClient*, Win32cr::System::RealTimeCommunications::RTC_DTMF, Win32cr::Foundation::HRESULT)
+    getter invoke_tuning_wizard : Proc(IRTCClient*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_IsTuned : Proc(IRTCClient*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @prepare_for_shutdown, @put_EventFilter, @get_EventFilter, @set_preferred_media_types, @get_PreferredMediaTypes, @get_MediaCapabilities, @create_session, @put_ListenForIncomingSessions, @get_ListenForIncomingSessions, @get_NetworkAddresses, @put_Volume, @get_Volume, @put_AudioMuted, @get_AudioMuted, @get_IVideoWindow, @put_PreferredAudioDevice, @get_PreferredAudioDevice, @put_PreferredVolume, @get_PreferredVolume, @put_PreferredAEC, @get_PreferredAEC, @put_PreferredVideoDevice, @get_PreferredVideoDevice, @get_ActiveMedia, @put_MaxBitrate, @get_MaxBitrate, @put_TemporalSpatialTradeOff, @get_TemporalSpatialTradeOff, @get_NetworkQuality, @start_t120_applet, @stop_t120_applets, @get_IsT120AppletRunning, @get_LocalUserURI, @put_LocalUserURI, @get_LocalUserName, @put_LocalUserName, @play_ring, @send_dtmf, @invoke_tuning_wizard, @get_IsTuned)
+    end
+  end
 
   @[Extern]
-  record IRTCClient, lpVtbl : IRTCClientVtable* do
+  struct IRTCClient
     GUID = LibC::GUID.new(0x7829e45_u32, 0x9a34_u16, 0x408e_u16, StaticArray[0xa0_u8, 0x11_u8, 0xbd_u8, 0xdf_u8, 0x13_u8, 0x48_u8, 0x7c_u8, 0xd1_u8])
+    getter lpVtbl : IRTCClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -746,71 +750,75 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCClient2Vtable,
-    query_interface : Proc(IRTCClient2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCClient2*, UInt32),
-    release : Proc(IRTCClient2*, UInt32),
-    initialize__ : Proc(IRTCClient2*, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IRTCClient2*, Win32cr::Foundation::HRESULT),
-    prepare_for_shutdown : Proc(IRTCClient2*, Win32cr::Foundation::HRESULT),
-    put_EventFilter : Proc(IRTCClient2*, Int32, Win32cr::Foundation::HRESULT),
-    get_EventFilter : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_preferred_media_types : Proc(IRTCClient2*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_PreferredMediaTypes : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MediaCapabilities : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT),
-    create_session : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::Foundation::BSTR, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    put_ListenForIncomingSessions : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE, Win32cr::Foundation::HRESULT),
-    get_ListenForIncomingSessions : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE*, Win32cr::Foundation::HRESULT),
-    get_NetworkAddresses : Proc(IRTCClient2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Volume : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32, Win32cr::Foundation::HRESULT),
-    get_Volume : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32*, Win32cr::Foundation::HRESULT),
-    put_AudioMuted : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AudioMuted : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IVideoWindow : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_VIDEO_DEVICE, Void**, Win32cr::Foundation::HRESULT),
-    put_PreferredAudioDevice : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PreferredAudioDevice : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PreferredVolume : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32, Win32cr::Foundation::HRESULT),
-    get_PreferredVolume : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32*, Win32cr::Foundation::HRESULT),
-    put_PreferredAEC : Proc(IRTCClient2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_PreferredAEC : Proc(IRTCClient2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PreferredVideoDevice : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PreferredVideoDevice : Proc(IRTCClient2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ActiveMedia : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxBitrate : Proc(IRTCClient2*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxBitrate : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TemporalSpatialTradeOff : Proc(IRTCClient2*, Int32, Win32cr::Foundation::HRESULT),
-    get_TemporalSpatialTradeOff : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NetworkQuality : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT),
-    start_t120_applet : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_T120_APPLET, Win32cr::Foundation::HRESULT),
-    stop_t120_applets : Proc(IRTCClient2*, Win32cr::Foundation::HRESULT),
-    get_IsT120AppletRunning : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_T120_APPLET, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_LocalUserURI : Proc(IRTCClient2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalUserURI : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalUserName : Proc(IRTCClient2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalUserName : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    play_ring : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_RING_TYPE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    send_dtmf : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_DTMF, Win32cr::Foundation::HRESULT),
-    invoke_tuning_wizard : Proc(IRTCClient2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_IsTuned : Proc(IRTCClient2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AnswerMode : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::System::RealTimeCommunications::RTC_ANSWER_MODE, Win32cr::Foundation::HRESULT),
-    get_AnswerMode : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::System::RealTimeCommunications::RTC_ANSWER_MODE*, Win32cr::Foundation::HRESULT),
-    invoke_tuning_wizard_ex : Proc(IRTCClient2*, LibC::IntPtrT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ClientName : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_ClientCurVer : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    initialize_ex : Proc(IRTCClient2*, Int32, Win32cr::Foundation::HRESULT),
-    create_session_with_description : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    set_session_description_manager : Proc(IRTCClient2*, Void*, Win32cr::Foundation::HRESULT),
-    put_PreferredSecurityLevel : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL, Win32cr::Foundation::HRESULT),
-    get_PreferredSecurityLevel : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL*, Win32cr::Foundation::HRESULT),
-    put_AllowedPorts : Proc(IRTCClient2*, Int32, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE, Win32cr::Foundation::HRESULT),
-    get_AllowedPorts : Proc(IRTCClient2*, Int32, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCClient2Vtable
+    getter query_interface : Proc(IRTCClient2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCClient2*, UInt32)
+    getter release : Proc(IRTCClient2*, UInt32)
+    getter initialize__ : Proc(IRTCClient2*, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IRTCClient2*, Win32cr::Foundation::HRESULT)
+    getter prepare_for_shutdown : Proc(IRTCClient2*, Win32cr::Foundation::HRESULT)
+    getter put_EventFilter : Proc(IRTCClient2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EventFilter : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_preferred_media_types : Proc(IRTCClient2*, Int32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PreferredMediaTypes : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MediaCapabilities : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_session : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::Foundation::BSTR, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter put_ListenForIncomingSessions : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE, Win32cr::Foundation::HRESULT)
+    getter get_ListenForIncomingSessions : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_NetworkAddresses : Proc(IRTCClient2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Volume : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Volume : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AudioMuted : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AudioMuted : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IVideoWindow : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_VIDEO_DEVICE, Void**, Win32cr::Foundation::HRESULT)
+    getter put_PreferredAudioDevice : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PreferredAudioDevice : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PreferredVolume : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PreferredVolume : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PreferredAEC : Proc(IRTCClient2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PreferredAEC : Proc(IRTCClient2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PreferredVideoDevice : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PreferredVideoDevice : Proc(IRTCClient2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ActiveMedia : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxBitrate : Proc(IRTCClient2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxBitrate : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TemporalSpatialTradeOff : Proc(IRTCClient2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TemporalSpatialTradeOff : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NetworkQuality : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter start_t120_applet : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_T120_APPLET, Win32cr::Foundation::HRESULT)
+    getter stop_t120_applets : Proc(IRTCClient2*, Win32cr::Foundation::HRESULT)
+    getter get_IsT120AppletRunning : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_T120_APPLET, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_LocalUserURI : Proc(IRTCClient2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalUserURI : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalUserName : Proc(IRTCClient2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalUserName : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter play_ring : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_RING_TYPE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter send_dtmf : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_DTMF, Win32cr::Foundation::HRESULT)
+    getter invoke_tuning_wizard : Proc(IRTCClient2*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_IsTuned : Proc(IRTCClient2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AnswerMode : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::System::RealTimeCommunications::RTC_ANSWER_MODE, Win32cr::Foundation::HRESULT)
+    getter get_AnswerMode : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::System::RealTimeCommunications::RTC_ANSWER_MODE*, Win32cr::Foundation::HRESULT)
+    getter invoke_tuning_wizard_ex : Proc(IRTCClient2*, LibC::IntPtrT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IRTCClient2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ClientName : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_ClientCurVer : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter initialize_ex : Proc(IRTCClient2*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_session_with_description : Proc(IRTCClient2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_session_description_manager : Proc(IRTCClient2*, Void*, Win32cr::Foundation::HRESULT)
+    getter put_PreferredSecurityLevel : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL, Win32cr::Foundation::HRESULT)
+    getter get_PreferredSecurityLevel : Proc(IRTCClient2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowedPorts : Proc(IRTCClient2*, Int32, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE, Win32cr::Foundation::HRESULT)
+    getter get_AllowedPorts : Proc(IRTCClient2*, Int32, Win32cr::System::RealTimeCommunications::RTC_LISTEN_MODE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @shutdown, @prepare_for_shutdown, @put_EventFilter, @get_EventFilter, @set_preferred_media_types, @get_PreferredMediaTypes, @get_MediaCapabilities, @create_session, @put_ListenForIncomingSessions, @get_ListenForIncomingSessions, @get_NetworkAddresses, @put_Volume, @get_Volume, @put_AudioMuted, @get_AudioMuted, @get_IVideoWindow, @put_PreferredAudioDevice, @get_PreferredAudioDevice, @put_PreferredVolume, @get_PreferredVolume, @put_PreferredAEC, @get_PreferredAEC, @put_PreferredVideoDevice, @get_PreferredVideoDevice, @get_ActiveMedia, @put_MaxBitrate, @get_MaxBitrate, @put_TemporalSpatialTradeOff, @get_TemporalSpatialTradeOff, @get_NetworkQuality, @start_t120_applet, @stop_t120_applets, @get_IsT120AppletRunning, @get_LocalUserURI, @put_LocalUserURI, @get_LocalUserName, @put_LocalUserName, @play_ring, @send_dtmf, @invoke_tuning_wizard, @get_IsTuned, @put_AnswerMode, @get_AnswerMode, @invoke_tuning_wizard_ex, @get_Version, @put_ClientName, @put_ClientCurVer, @initialize_ex, @create_session_with_description, @set_session_description_manager, @put_PreferredSecurityLevel, @get_PreferredSecurityLevel, @put_AllowedPorts, @get_AllowedPorts)
+    end
+  end
 
   @[Extern]
-  record IRTCClient2, lpVtbl : IRTCClient2Vtable* do
+  struct IRTCClient2
     GUID = LibC::GUID.new(0xc91d71d_u32, 0x1064_u16, 0x42da_u16, StaticArray[0xbf_u8, 0xa5_u8, 0x57_u8, 0x2b_u8, 0xeb_u8, 0x8e_u8, 0xea_u8, 0x84_u8])
+    getter lpVtbl : IRTCClient2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCClient2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -989,34 +997,38 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCClientPresenceVtable,
-    query_interface : Proc(IRTCClientPresence*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCClientPresence*, UInt32),
-    release : Proc(IRTCClientPresence*, UInt32),
-    enable_presence : Proc(IRTCClientPresence*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    export : Proc(IRTCClientPresence*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    import : Proc(IRTCClientPresence*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    enumerate_buddies : Proc(IRTCClientPresence*, Void**, Win32cr::Foundation::HRESULT),
-    get_Buddies : Proc(IRTCClientPresence*, Void**, Win32cr::Foundation::HRESULT),
-    get_Buddy : Proc(IRTCClientPresence*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    add_buddy : Proc(IRTCClientPresence*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    remove_buddy : Proc(IRTCClientPresence*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_watchers : Proc(IRTCClientPresence*, Void**, Win32cr::Foundation::HRESULT),
-    get_Watchers : Proc(IRTCClientPresence*, Void**, Win32cr::Foundation::HRESULT),
-    get_Watcher : Proc(IRTCClientPresence*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    add_watcher : Proc(IRTCClientPresence*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    remove_watcher : Proc(IRTCClientPresence*, Void*, Win32cr::Foundation::HRESULT),
-    set_local_presence_info : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OfferWatcherMode : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_OFFER_WATCHER_MODE*, Win32cr::Foundation::HRESULT),
-    put_OfferWatcherMode : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_OFFER_WATCHER_MODE, Win32cr::Foundation::HRESULT),
-    get_PrivacyMode : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_PRIVACY_MODE*, Win32cr::Foundation::HRESULT),
-    put_PrivacyMode : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_PRIVACY_MODE, Win32cr::Foundation::HRESULT)
-
+  struct IRTCClientPresenceVtable
+    getter query_interface : Proc(IRTCClientPresence*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCClientPresence*, UInt32)
+    getter release : Proc(IRTCClientPresence*, UInt32)
+    getter enable_presence : Proc(IRTCClientPresence*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter export : Proc(IRTCClientPresence*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IRTCClientPresence*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter enumerate_buddies : Proc(IRTCClientPresence*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Buddies : Proc(IRTCClientPresence*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Buddy : Proc(IRTCClientPresence*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add_buddy : Proc(IRTCClientPresence*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_buddy : Proc(IRTCClientPresence*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_watchers : Proc(IRTCClientPresence*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Watchers : Proc(IRTCClientPresence*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Watcher : Proc(IRTCClientPresence*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add_watcher : Proc(IRTCClientPresence*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_watcher : Proc(IRTCClientPresence*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_local_presence_info : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OfferWatcherMode : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_OFFER_WATCHER_MODE*, Win32cr::Foundation::HRESULT)
+    getter put_OfferWatcherMode : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_OFFER_WATCHER_MODE, Win32cr::Foundation::HRESULT)
+    getter get_PrivacyMode : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_PRIVACY_MODE*, Win32cr::Foundation::HRESULT)
+    getter put_PrivacyMode : Proc(IRTCClientPresence*, Win32cr::System::RealTimeCommunications::RTC_PRIVACY_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable_presence, @export, @import, @enumerate_buddies, @get_Buddies, @get_Buddy, @add_buddy, @remove_buddy, @enumerate_watchers, @get_Watchers, @get_Watcher, @add_watcher, @remove_watcher, @set_local_presence_info, @get_OfferWatcherMode, @put_OfferWatcherMode, @get_PrivacyMode, @put_PrivacyMode)
+    end
+  end
 
   @[Extern]
-  record IRTCClientPresence, lpVtbl : IRTCClientPresenceVtable* do
+  struct IRTCClientPresence
     GUID = LibC::GUID.new(0x11c3cbcc_u32, 0x744_u16, 0x42d1_u16, StaticArray[0x96_u8, 0x8a_u8, 0x51_u8, 0xaa_u8, 0x1b_u8, 0xb2_u8, 0x74_u8, 0xc6_u8])
+    getter lpVtbl : IRTCClientPresenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCClientPresence*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1084,49 +1096,53 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCClientPresence2Vtable,
-    query_interface : Proc(IRTCClientPresence2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCClientPresence2*, UInt32),
-    release : Proc(IRTCClientPresence2*, UInt32),
-    enable_presence : Proc(IRTCClientPresence2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    export : Proc(IRTCClientPresence2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    import : Proc(IRTCClientPresence2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    enumerate_buddies : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Buddies : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Buddy : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    add_buddy : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    remove_buddy : Proc(IRTCClientPresence2*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_watchers : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Watchers : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Watcher : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    add_watcher : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    remove_watcher : Proc(IRTCClientPresence2*, Void*, Win32cr::Foundation::HRESULT),
-    set_local_presence_info : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OfferWatcherMode : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_OFFER_WATCHER_MODE*, Win32cr::Foundation::HRESULT),
-    put_OfferWatcherMode : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_OFFER_WATCHER_MODE, Win32cr::Foundation::HRESULT),
-    get_PrivacyMode : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRIVACY_MODE*, Win32cr::Foundation::HRESULT),
-    put_PrivacyMode : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRIVACY_MODE, Win32cr::Foundation::HRESULT),
-    enable_presence_ex : Proc(IRTCClientPresence2*, Void*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    disable_presence : Proc(IRTCClientPresence2*, Win32cr::Foundation::HRESULT),
-    add_group : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    remove_group : Proc(IRTCClientPresence2*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_groups : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Groups : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Group : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    add_watcher_ex : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::RealTimeCommunications::RTC_ACE_SCOPE, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_WatcherEx : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_MATCH_MODE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    put_PresenceProperty : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PresenceProperty : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_presence_data : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_presence_data : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_local_presence_info : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_buddy_ex : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::RealTimeCommunications::RTC_BUDDY_SUBSCRIPTION_TYPE, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCClientPresence2Vtable
+    getter query_interface : Proc(IRTCClientPresence2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCClientPresence2*, UInt32)
+    getter release : Proc(IRTCClientPresence2*, UInt32)
+    getter enable_presence : Proc(IRTCClientPresence2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter export : Proc(IRTCClientPresence2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IRTCClientPresence2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter enumerate_buddies : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Buddies : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Buddy : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add_buddy : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_buddy : Proc(IRTCClientPresence2*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_watchers : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Watchers : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Watcher : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add_watcher : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_watcher : Proc(IRTCClientPresence2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_local_presence_info : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OfferWatcherMode : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_OFFER_WATCHER_MODE*, Win32cr::Foundation::HRESULT)
+    getter put_OfferWatcherMode : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_OFFER_WATCHER_MODE, Win32cr::Foundation::HRESULT)
+    getter get_PrivacyMode : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRIVACY_MODE*, Win32cr::Foundation::HRESULT)
+    getter put_PrivacyMode : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRIVACY_MODE, Win32cr::Foundation::HRESULT)
+    getter enable_presence_ex : Proc(IRTCClientPresence2*, Void*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter disable_presence : Proc(IRTCClientPresence2*, Win32cr::Foundation::HRESULT)
+    getter add_group : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_group : Proc(IRTCClientPresence2*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_groups : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Groups : Proc(IRTCClientPresence2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Group : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add_watcher_ex : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::RealTimeCommunications::RTC_ACE_SCOPE, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_WatcherEx : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_MATCH_MODE, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter put_PresenceProperty : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PresenceProperty : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_presence_data : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_presence_data : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_presence_info : Proc(IRTCClientPresence2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_buddy_ex : Proc(IRTCClientPresence2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::RealTimeCommunications::RTC_BUDDY_SUBSCRIPTION_TYPE, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable_presence, @export, @import, @enumerate_buddies, @get_Buddies, @get_Buddy, @add_buddy, @remove_buddy, @enumerate_watchers, @get_Watchers, @get_Watcher, @add_watcher, @remove_watcher, @set_local_presence_info, @get_OfferWatcherMode, @put_OfferWatcherMode, @get_PrivacyMode, @put_PrivacyMode, @enable_presence_ex, @disable_presence, @add_group, @remove_group, @enumerate_groups, @get_Groups, @get_Group, @add_watcher_ex, @get_WatcherEx, @put_PresenceProperty, @get_PresenceProperty, @set_presence_data, @get_presence_data, @get_local_presence_info, @add_buddy_ex)
+    end
+  end
 
   @[Extern]
-  record IRTCClientPresence2, lpVtbl : IRTCClientPresence2Vtable* do
+  struct IRTCClientPresence2
     GUID = LibC::GUID.new(0xad1809e8_u32, 0x62f7_u16, 0x4783_u16, StaticArray[0x90_u8, 0x9a_u8, 0x29_u8, 0xc9_u8, 0xd2_u8, 0xcb_u8, 0x1d_u8, 0x34_u8])
+    getter lpVtbl : IRTCClientPresence2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCClientPresence2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1239,23 +1255,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCClientProvisioningVtable,
-    query_interface : Proc(IRTCClientProvisioning*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCClientProvisioning*, UInt32),
-    release : Proc(IRTCClientProvisioning*, UInt32),
-    create_profile : Proc(IRTCClientProvisioning*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enable_profile : Proc(IRTCClientProvisioning*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    disable_profile : Proc(IRTCClientProvisioning*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_profiles : Proc(IRTCClientProvisioning*, Void**, Win32cr::Foundation::HRESULT),
-    get_Profiles : Proc(IRTCClientProvisioning*, Void**, Win32cr::Foundation::HRESULT),
-    get_profile : Proc(IRTCClientProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_SessionCapabilities : Proc(IRTCClientProvisioning*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCClientProvisioningVtable
+    getter query_interface : Proc(IRTCClientProvisioning*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCClientProvisioning*, UInt32)
+    getter release : Proc(IRTCClientProvisioning*, UInt32)
+    getter create_profile : Proc(IRTCClientProvisioning*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_profile : Proc(IRTCClientProvisioning*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter disable_profile : Proc(IRTCClientProvisioning*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_profiles : Proc(IRTCClientProvisioning*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Profiles : Proc(IRTCClientProvisioning*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_profile : Proc(IRTCClientProvisioning*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_SessionCapabilities : Proc(IRTCClientProvisioning*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_profile, @enable_profile, @disable_profile, @enumerate_profiles, @get_Profiles, @get_profile, @get_SessionCapabilities)
+    end
+  end
 
   @[Extern]
-  record IRTCClientProvisioning, lpVtbl : IRTCClientProvisioningVtable* do
+  struct IRTCClientProvisioning
     GUID = LibC::GUID.new(0xb9f5cf06_u32, 0x65b9_u16, 0x4a80_u16, StaticArray[0xa0_u8, 0xe6_u8, 0x73_u8, 0xca_u8, 0xe3_u8, 0xef_u8, 0x38_u8, 0x22_u8])
+    getter lpVtbl : IRTCClientProvisioningVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCClientProvisioning*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1290,24 +1310,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCClientProvisioning2Vtable,
-    query_interface : Proc(IRTCClientProvisioning2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCClientProvisioning2*, UInt32),
-    release : Proc(IRTCClientProvisioning2*, UInt32),
-    create_profile : Proc(IRTCClientProvisioning2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enable_profile : Proc(IRTCClientProvisioning2*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    disable_profile : Proc(IRTCClientProvisioning2*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_profiles : Proc(IRTCClientProvisioning2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Profiles : Proc(IRTCClientProvisioning2*, Void**, Win32cr::Foundation::HRESULT),
-    get_profile : Proc(IRTCClientProvisioning2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_SessionCapabilities : Proc(IRTCClientProvisioning2*, Int32*, Win32cr::Foundation::HRESULT),
-    enable_profile_ex : Proc(IRTCClientProvisioning2*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IRTCClientProvisioning2Vtable
+    getter query_interface : Proc(IRTCClientProvisioning2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCClientProvisioning2*, UInt32)
+    getter release : Proc(IRTCClientProvisioning2*, UInt32)
+    getter create_profile : Proc(IRTCClientProvisioning2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_profile : Proc(IRTCClientProvisioning2*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter disable_profile : Proc(IRTCClientProvisioning2*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_profiles : Proc(IRTCClientProvisioning2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Profiles : Proc(IRTCClientProvisioning2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_profile : Proc(IRTCClientProvisioning2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_SessionCapabilities : Proc(IRTCClientProvisioning2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enable_profile_ex : Proc(IRTCClientProvisioning2*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_profile, @enable_profile, @disable_profile, @enumerate_profiles, @get_Profiles, @get_profile, @get_SessionCapabilities, @enable_profile_ex)
+    end
+  end
 
   @[Extern]
-  record IRTCClientProvisioning2, lpVtbl : IRTCClientProvisioning2Vtable* do
+  struct IRTCClientProvisioning2
     GUID = LibC::GUID.new(0xa70909b5_u32, 0xf40e_u16, 0x4587_u16, StaticArray[0xbb_u8, 0x75_u8, 0xe6_u8, 0xbc_u8, 0x8_u8, 0x45_u8, 0x2_u8, 0x3e_u8])
+    getter lpVtbl : IRTCClientProvisioning2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCClientProvisioning2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1345,34 +1369,38 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCProfileVtable,
-    query_interface : Proc(IRTCProfile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCProfile*, UInt32),
-    release : Proc(IRTCProfile*, UInt32),
-    get_Key : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_XML : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProviderName : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProviderURI : Proc(IRTCProfile*, Win32cr::System::RealTimeCommunications::RTC_PROVIDER_URI, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProviderData : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientName : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientBanner : Proc(IRTCProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ClientMinVer : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientCurVer : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientUpdateURI : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientData : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserURI : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserName : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserAccount : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IRTCProfile*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SessionCapabilities : Proc(IRTCProfile*, Int32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCProfile*, Win32cr::System::RealTimeCommunications::RTC_REGISTRATION_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCProfileVtable
+    getter query_interface : Proc(IRTCProfile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCProfile*, UInt32)
+    getter release : Proc(IRTCProfile*, UInt32)
+    getter get_Key : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_XML : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProviderName : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProviderURI : Proc(IRTCProfile*, Win32cr::System::RealTimeCommunications::RTC_PROVIDER_URI, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProviderData : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientName : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientBanner : Proc(IRTCProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ClientMinVer : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientCurVer : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientUpdateURI : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientData : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserURI : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserName : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserAccount : Proc(IRTCProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IRTCProfile*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SessionCapabilities : Proc(IRTCProfile*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCProfile*, Win32cr::System::RealTimeCommunications::RTC_REGISTRATION_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Key, @get_Name, @get_XML, @get_ProviderName, @get_ProviderURI, @get_ProviderData, @get_ClientName, @get_ClientBanner, @get_ClientMinVer, @get_ClientCurVer, @get_ClientUpdateURI, @get_ClientData, @get_UserURI, @get_UserName, @get_UserAccount, @set_credentials, @get_SessionCapabilities, @get_State)
+    end
+  end
 
   @[Extern]
-  record IRTCProfile, lpVtbl : IRTCProfileVtable* do
+  struct IRTCProfile
     GUID = LibC::GUID.new(0xd07eca9e_u32, 0x4062_u16, 0x4dd4_u16, StaticArray[0x9e_u8, 0x7d_u8, 0x72_u8, 0x2a_u8, 0x49_u8, 0xba_u8, 0x73_u8, 0x3_u8])
+    getter lpVtbl : IRTCProfileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCProfile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1440,38 +1468,42 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCProfile2Vtable,
-    query_interface : Proc(IRTCProfile2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCProfile2*, UInt32),
-    release : Proc(IRTCProfile2*, UInt32),
-    get_Key : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_XML : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProviderName : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProviderURI : Proc(IRTCProfile2*, Win32cr::System::RealTimeCommunications::RTC_PROVIDER_URI, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProviderData : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientName : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientBanner : Proc(IRTCProfile2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ClientMinVer : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientCurVer : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientUpdateURI : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClientData : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserURI : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserName : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserAccount : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SessionCapabilities : Proc(IRTCProfile2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCProfile2*, Win32cr::System::RealTimeCommunications::RTC_REGISTRATION_STATE*, Win32cr::Foundation::HRESULT),
-    get_Realm : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Realm : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AllowedAuth : Proc(IRTCProfile2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AllowedAuth : Proc(IRTCProfile2*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IRTCProfile2Vtable
+    getter query_interface : Proc(IRTCProfile2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCProfile2*, UInt32)
+    getter release : Proc(IRTCProfile2*, UInt32)
+    getter get_Key : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_XML : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProviderName : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProviderURI : Proc(IRTCProfile2*, Win32cr::System::RealTimeCommunications::RTC_PROVIDER_URI, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProviderData : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientName : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientBanner : Proc(IRTCProfile2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ClientMinVer : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientCurVer : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientUpdateURI : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClientData : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserURI : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserName : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserAccount : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SessionCapabilities : Proc(IRTCProfile2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCProfile2*, Win32cr::System::RealTimeCommunications::RTC_REGISTRATION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Realm : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Realm : Proc(IRTCProfile2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AllowedAuth : Proc(IRTCProfile2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AllowedAuth : Proc(IRTCProfile2*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Key, @get_Name, @get_XML, @get_ProviderName, @get_ProviderURI, @get_ProviderData, @get_ClientName, @get_ClientBanner, @get_ClientMinVer, @get_ClientCurVer, @get_ClientUpdateURI, @get_ClientData, @get_UserURI, @get_UserName, @get_UserAccount, @set_credentials, @get_SessionCapabilities, @get_State, @get_Realm, @put_Realm, @get_AllowedAuth, @put_AllowedAuth)
+    end
+  end
 
   @[Extern]
-  record IRTCProfile2, lpVtbl : IRTCProfile2Vtable* do
+  struct IRTCProfile2
     GUID = LibC::GUID.new(0x4b81f84e_u32, 0xbdc7_u16, 0x4184_u16, StaticArray[0x91_u8, 0x54_u8, 0x3c_u8, 0xb2_u8, 0xdd_u8, 0x79_u8, 0x17_u8, 0xfb_u8])
+    getter lpVtbl : IRTCProfile2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCProfile2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1551,36 +1583,40 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionVtable,
-    query_interface : Proc(IRTCSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSession*, UInt32),
-    release : Proc(IRTCSession*, UInt32),
-    get_Client : Proc(IRTCSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_Participants : Proc(IRTCSession*, Void**, Win32cr::Foundation::HRESULT),
-    answer : Proc(IRTCSession*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_TERMINATE_REASON, Win32cr::Foundation::HRESULT),
-    redirect : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::Foundation::BSTR, Void*, Int32, Win32cr::Foundation::HRESULT),
-    add_participant : Proc(IRTCSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_participant : Proc(IRTCSession*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_participants : Proc(IRTCSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanAddParticipants : Proc(IRTCSession*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_RedirectedUserURI : Proc(IRTCSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RedirectedUserName : Proc(IRTCSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    next_redirected_user : Proc(IRTCSession*, Win32cr::Foundation::HRESULT),
-    send_message : Proc(IRTCSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    send_message_status : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_MESSAGING_USER_STATUS, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    add_stream : Proc(IRTCSession*, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    remove_stream : Proc(IRTCSession*, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    put_EncryptionKey : Proc(IRTCSession*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionVtable
+    getter query_interface : Proc(IRTCSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSession*, UInt32)
+    getter release : Proc(IRTCSession*, UInt32)
+    getter get_Client : Proc(IRTCSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Participants : Proc(IRTCSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter answer : Proc(IRTCSession*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_TERMINATE_REASON, Win32cr::Foundation::HRESULT)
+    getter redirect : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::Foundation::BSTR, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_participant : Proc(IRTCSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_participant : Proc(IRTCSession*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_participants : Proc(IRTCSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanAddParticipants : Proc(IRTCSession*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_RedirectedUserURI : Proc(IRTCSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RedirectedUserName : Proc(IRTCSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter next_redirected_user : Proc(IRTCSession*, Win32cr::Foundation::HRESULT)
+    getter send_message : Proc(IRTCSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter send_message_status : Proc(IRTCSession*, Win32cr::System::RealTimeCommunications::RTC_MESSAGING_USER_STATUS, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter add_stream : Proc(IRTCSession*, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter remove_stream : Proc(IRTCSession*, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter put_EncryptionKey : Proc(IRTCSession*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Client, @get_State, @get_Type, @get_Profile, @get_Participants, @answer, @terminate, @redirect, @add_participant, @remove_participant, @enumerate_participants, @get_CanAddParticipants, @get_RedirectedUserURI, @get_RedirectedUserName, @next_redirected_user, @send_message, @send_message_status, @add_stream, @remove_stream, @put_EncryptionKey)
+    end
+  end
 
   @[Extern]
-  record IRTCSession, lpVtbl : IRTCSessionVtable* do
+  struct IRTCSession
     GUID = LibC::GUID.new(0x387c8086_u32, 0x99be_u16, 0x42fb_u16, StaticArray[0x99_u8, 0x73_u8, 0x7c_u8, 0xf_u8, 0xc0_u8, 0xca_u8, 0x9f_u8, 0xa8_u8])
+    getter lpVtbl : IRTCSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1654,42 +1690,46 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSession2Vtable,
-    query_interface : Proc(IRTCSession2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSession2*, UInt32),
-    release : Proc(IRTCSession2*, UInt32),
-    get_Client : Proc(IRTCSession2*, Void**, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCSession2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Participants : Proc(IRTCSession2*, Void**, Win32cr::Foundation::HRESULT),
-    answer : Proc(IRTCSession2*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_TERMINATE_REASON, Win32cr::Foundation::HRESULT),
-    redirect : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::Foundation::BSTR, Void*, Int32, Win32cr::Foundation::HRESULT),
-    add_participant : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_participant : Proc(IRTCSession2*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_participants : Proc(IRTCSession2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanAddParticipants : Proc(IRTCSession2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_RedirectedUserURI : Proc(IRTCSession2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RedirectedUserName : Proc(IRTCSession2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    next_redirected_user : Proc(IRTCSession2*, Win32cr::Foundation::HRESULT),
-    send_message : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    send_message_status : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_MESSAGING_USER_STATUS, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    add_stream : Proc(IRTCSession2*, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    remove_stream : Proc(IRTCSession2*, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    put_EncryptionKey : Proc(IRTCSession2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    send_info : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    put_PreferredSecurityLevel : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL, Win32cr::Foundation::HRESULT),
-    get_PreferredSecurityLevel : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL*, Win32cr::Foundation::HRESULT),
-    is_security_enabled : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    answer_with_session_description : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    re_invite_with_session_description : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSession2Vtable
+    getter query_interface : Proc(IRTCSession2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSession2*, UInt32)
+    getter release : Proc(IRTCSession2*, UInt32)
+    getter get_Client : Proc(IRTCSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Participants : Proc(IRTCSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter answer : Proc(IRTCSession2*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_TERMINATE_REASON, Win32cr::Foundation::HRESULT)
+    getter redirect : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_TYPE, Win32cr::Foundation::BSTR, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_participant : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_participant : Proc(IRTCSession2*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_participants : Proc(IRTCSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanAddParticipants : Proc(IRTCSession2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_RedirectedUserURI : Proc(IRTCSession2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RedirectedUserName : Proc(IRTCSession2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter next_redirected_user : Proc(IRTCSession2*, Win32cr::Foundation::HRESULT)
+    getter send_message : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter send_message_status : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_MESSAGING_USER_STATUS, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter add_stream : Proc(IRTCSession2*, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter remove_stream : Proc(IRTCSession2*, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter put_EncryptionKey : Proc(IRTCSession2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter send_info : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter put_PreferredSecurityLevel : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL, Win32cr::Foundation::HRESULT)
+    getter get_PreferredSecurityLevel : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter is_security_enabled : Proc(IRTCSession2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter answer_with_session_description : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter re_invite_with_session_description : Proc(IRTCSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Client, @get_State, @get_Type, @get_Profile, @get_Participants, @answer, @terminate, @redirect, @add_participant, @remove_participant, @enumerate_participants, @get_CanAddParticipants, @get_RedirectedUserURI, @get_RedirectedUserName, @next_redirected_user, @send_message, @send_message_status, @add_stream, @remove_stream, @put_EncryptionKey, @send_info, @put_PreferredSecurityLevel, @get_PreferredSecurityLevel, @is_security_enabled, @answer_with_session_description, @re_invite_with_session_description)
+    end
+  end
 
   @[Extern]
-  record IRTCSession2, lpVtbl : IRTCSession2Vtable* do
+  struct IRTCSession2
     GUID = LibC::GUID.new(0x17d7cdfc_u32, 0xb007_u16, 0x484c_u16, StaticArray[0x99_u8, 0xd2_u8, 0x86_u8, 0xa8_u8, 0xa8_u8, 0x20_u8, 0x99_u8, 0x1d_u8])
+    getter lpVtbl : IRTCSession2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSession2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1781,25 +1821,29 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionCallControlVtable,
-    query_interface : Proc(IRTCSessionCallControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionCallControl*, UInt32),
-    release : Proc(IRTCSessionCallControl*, UInt32),
-    hold : Proc(IRTCSessionCallControl*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    un_hold : Proc(IRTCSessionCallControl*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    forward : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refer : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_ReferredByURI : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ReferredByURI : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ReferCookie : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ReferCookie : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsReferred : Proc(IRTCSessionCallControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionCallControlVtable
+    getter query_interface : Proc(IRTCSessionCallControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionCallControl*, UInt32)
+    getter release : Proc(IRTCSessionCallControl*, UInt32)
+    getter hold : Proc(IRTCSessionCallControl*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter un_hold : Proc(IRTCSessionCallControl*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter forward : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refer : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_ReferredByURI : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ReferredByURI : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ReferCookie : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ReferCookie : Proc(IRTCSessionCallControl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsReferred : Proc(IRTCSessionCallControl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @hold, @un_hold, @forward, @refer, @put_ReferredByURI, @get_ReferredByURI, @put_ReferCookie, @get_ReferCookie, @get_IsReferred)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionCallControl, lpVtbl : IRTCSessionCallControlVtable* do
+  struct IRTCSessionCallControl
     GUID = LibC::GUID.new(0xe9a50d94_u32, 0x190b_u16, 0x4f82_u16, StaticArray[0x95_u8, 0x30_u8, 0x3b_u8, 0x8e_u8, 0xbf_u8, 0x60_u8, 0x75_u8, 0x8a_u8])
+    getter lpVtbl : IRTCSessionCallControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionCallControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1840,21 +1884,25 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCParticipantVtable,
-    query_interface : Proc(IRTCParticipant*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCParticipant*, UInt32),
-    release : Proc(IRTCParticipant*, UInt32),
-    get_UserURI : Proc(IRTCParticipant*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRTCParticipant*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Removable : Proc(IRTCParticipant*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCParticipant*, Win32cr::System::RealTimeCommunications::RTC_PARTICIPANT_STATE*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCParticipant*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCParticipantVtable
+    getter query_interface : Proc(IRTCParticipant*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCParticipant*, UInt32)
+    getter release : Proc(IRTCParticipant*, UInt32)
+    getter get_UserURI : Proc(IRTCParticipant*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRTCParticipant*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Removable : Proc(IRTCParticipant*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCParticipant*, Win32cr::System::RealTimeCommunications::RTC_PARTICIPANT_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCParticipant*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_UserURI, @get_Name, @get_Removable, @get_State, @get_Session)
+    end
+  end
 
   @[Extern]
-  record IRTCParticipant, lpVtbl : IRTCParticipantVtable* do
+  struct IRTCParticipant
     GUID = LibC::GUID.new(0xae86add5_u32, 0x26b1_u16, 0x4414_u16, StaticArray[0xaf_u8, 0x1d_u8, 0xb9_u8, 0x4c_u8, 0xd9_u8, 0x38_u8, 0xd7_u8, 0x39_u8])
+    getter lpVtbl : IRTCParticipantVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCParticipant*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1883,24 +1931,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCRoamingEventVtable,
-    query_interface : Proc(IRTCRoamingEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCRoamingEvent*, UInt32),
-    release : Proc(IRTCRoamingEvent*, UInt32),
-    get_type_info_count : Proc(IRTCRoamingEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCRoamingEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCRoamingEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCRoamingEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IRTCRoamingEvent*, Win32cr::System::RealTimeCommunications::RTC_ROAMING_EVENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCRoamingEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCRoamingEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCRoamingEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCRoamingEventVtable
+    getter query_interface : Proc(IRTCRoamingEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCRoamingEvent*, UInt32)
+    getter release : Proc(IRTCRoamingEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCRoamingEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCRoamingEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCRoamingEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCRoamingEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IRTCRoamingEvent*, Win32cr::System::RealTimeCommunications::RTC_ROAMING_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCRoamingEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCRoamingEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCRoamingEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_EventType, @get_Profile, @get_StatusCode, @get_StatusText)
+    end
+  end
 
   @[Extern]
-  record IRTCRoamingEvent, lpVtbl : IRTCRoamingEventVtable* do
+  struct IRTCRoamingEvent
     GUID = LibC::GUID.new(0x79960a6b_u32, 0xcb1_u16, 0x4dc8_u16, StaticArray[0xa8_u8, 0x5_u8, 0x73_u8, 0x18_u8, 0xe9_u8, 0x99_u8, 0x2_u8, 0xe8_u8])
+    getter lpVtbl : IRTCRoamingEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCRoamingEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1938,23 +1990,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCProfileEventVtable,
-    query_interface : Proc(IRTCProfileEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCProfileEvent*, UInt32),
-    release : Proc(IRTCProfileEvent*, UInt32),
-    get_type_info_count : Proc(IRTCProfileEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCProfileEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCProfileEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCProfileEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCProfileEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cookie : Proc(IRTCProfileEvent*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCProfileEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCProfileEventVtable
+    getter query_interface : Proc(IRTCProfileEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCProfileEvent*, UInt32)
+    getter release : Proc(IRTCProfileEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCProfileEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCProfileEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCProfileEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCProfileEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCProfileEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cookie : Proc(IRTCProfileEvent*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCProfileEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Profile, @get_Cookie, @get_StatusCode)
+    end
+  end
 
   @[Extern]
-  record IRTCProfileEvent, lpVtbl : IRTCProfileEventVtable* do
+  struct IRTCProfileEvent
     GUID = LibC::GUID.new(0xd6d5ab3b_u32, 0x770e_u16, 0x43e8_u16, StaticArray[0x80_u8, 0xa_u8, 0x79_u8, 0xb0_u8, 0x62_u8, 0x39_u8, 0x5f_u8, 0xca_u8])
+    getter lpVtbl : IRTCProfileEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCProfileEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1989,24 +2045,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCProfileEvent2Vtable,
-    query_interface : Proc(IRTCProfileEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCProfileEvent2*, UInt32),
-    release : Proc(IRTCProfileEvent2*, UInt32),
-    get_type_info_count : Proc(IRTCProfileEvent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCProfileEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCProfileEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCProfileEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCProfileEvent2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cookie : Proc(IRTCProfileEvent2*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCProfileEvent2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IRTCProfileEvent2*, Win32cr::System::RealTimeCommunications::RTC_PROFILE_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCProfileEvent2Vtable
+    getter query_interface : Proc(IRTCProfileEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCProfileEvent2*, UInt32)
+    getter release : Proc(IRTCProfileEvent2*, UInt32)
+    getter get_type_info_count : Proc(IRTCProfileEvent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCProfileEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCProfileEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCProfileEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCProfileEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cookie : Proc(IRTCProfileEvent2*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCProfileEvent2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IRTCProfileEvent2*, Win32cr::System::RealTimeCommunications::RTC_PROFILE_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Profile, @get_Cookie, @get_StatusCode, @get_EventType)
+    end
+  end
 
   @[Extern]
-  record IRTCProfileEvent2, lpVtbl : IRTCProfileEvent2Vtable* do
+  struct IRTCProfileEvent2
     GUID = LibC::GUID.new(0x62e56edc_u32, 0x3fa_u16, 0x4121_u16, StaticArray[0x94_u8, 0xfb_u8, 0x23_u8, 0x49_u8, 0x3f_u8, 0xd0_u8, 0xae_u8, 0x64_u8])
+    getter lpVtbl : IRTCProfileEvent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCProfileEvent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2044,22 +2104,26 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCClientEventVtable,
-    query_interface : Proc(IRTCClientEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCClientEvent*, UInt32),
-    release : Proc(IRTCClientEvent*, UInt32),
-    get_type_info_count : Proc(IRTCClientEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCClientEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCClientEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCClientEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IRTCClientEvent*, Win32cr::System::RealTimeCommunications::RTC_CLIENT_EVENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Client : Proc(IRTCClientEvent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCClientEventVtable
+    getter query_interface : Proc(IRTCClientEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCClientEvent*, UInt32)
+    getter release : Proc(IRTCClientEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCClientEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCClientEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCClientEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCClientEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IRTCClientEvent*, Win32cr::System::RealTimeCommunications::RTC_CLIENT_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Client : Proc(IRTCClientEvent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_EventType, @get_Client)
+    end
+  end
 
   @[Extern]
-  record IRTCClientEvent, lpVtbl : IRTCClientEventVtable* do
+  struct IRTCClientEvent
     GUID = LibC::GUID.new(0x2b493b7a_u32, 0x3cba_u16, 0x4170_u16, StaticArray[0x9c_u8, 0x8b_u8, 0x76_u8, 0xa9_u8, 0xda_u8, 0xcd_u8, 0xd6_u8, 0x44_u8])
+    getter lpVtbl : IRTCClientEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCClientEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2091,24 +2155,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCRegistrationStateChangeEventVtable,
-    query_interface : Proc(IRTCRegistrationStateChangeEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCRegistrationStateChangeEvent*, UInt32),
-    release : Proc(IRTCRegistrationStateChangeEvent*, UInt32),
-    get_type_info_count : Proc(IRTCRegistrationStateChangeEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCRegistrationStateChangeEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCRegistrationStateChangeEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCRegistrationStateChangeEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCRegistrationStateChangeEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCRegistrationStateChangeEvent*, Win32cr::System::RealTimeCommunications::RTC_REGISTRATION_STATE*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCRegistrationStateChangeEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCRegistrationStateChangeEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCRegistrationStateChangeEventVtable
+    getter query_interface : Proc(IRTCRegistrationStateChangeEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCRegistrationStateChangeEvent*, UInt32)
+    getter release : Proc(IRTCRegistrationStateChangeEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCRegistrationStateChangeEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCRegistrationStateChangeEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCRegistrationStateChangeEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCRegistrationStateChangeEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCRegistrationStateChangeEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCRegistrationStateChangeEvent*, Win32cr::System::RealTimeCommunications::RTC_REGISTRATION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCRegistrationStateChangeEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCRegistrationStateChangeEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Profile, @get_State, @get_StatusCode, @get_StatusText)
+    end
+  end
 
   @[Extern]
-  record IRTCRegistrationStateChangeEvent, lpVtbl : IRTCRegistrationStateChangeEventVtable* do
+  struct IRTCRegistrationStateChangeEvent
     GUID = LibC::GUID.new(0x62d0991b_u32, 0x50ab_u16, 0x4f02_u16, StaticArray[0xb9_u8, 0x48_u8, 0xca_u8, 0x94_u8, 0xf2_u8, 0x6f_u8, 0x8f_u8, 0x95_u8])
+    getter lpVtbl : IRTCRegistrationStateChangeEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCRegistrationStateChangeEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2146,24 +2214,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionStateChangeEventVtable,
-    query_interface : Proc(IRTCSessionStateChangeEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionStateChangeEvent*, UInt32),
-    release : Proc(IRTCSessionStateChangeEvent*, UInt32),
-    get_type_info_count : Proc(IRTCSessionStateChangeEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCSessionStateChangeEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCSessionStateChangeEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCSessionStateChangeEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCSessionStateChangeEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCSessionStateChangeEvent*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCSessionStateChangeEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCSessionStateChangeEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionStateChangeEventVtable
+    getter query_interface : Proc(IRTCSessionStateChangeEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionStateChangeEvent*, UInt32)
+    getter release : Proc(IRTCSessionStateChangeEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCSessionStateChangeEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCSessionStateChangeEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCSessionStateChangeEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCSessionStateChangeEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCSessionStateChangeEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCSessionStateChangeEvent*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCSessionStateChangeEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCSessionStateChangeEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_State, @get_StatusCode, @get_StatusText)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionStateChangeEvent, lpVtbl : IRTCSessionStateChangeEventVtable* do
+  struct IRTCSessionStateChangeEvent
     GUID = LibC::GUID.new(0xb5bad703_u32, 0x5952_u16, 0x48b3_u16, StaticArray[0x93_u8, 0x21_u8, 0x7f_u8, 0x45_u8, 0x0_u8, 0x52_u8, 0x15_u8, 0x6_u8])
+    getter lpVtbl : IRTCSessionStateChangeEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionStateChangeEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2201,28 +2273,32 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionStateChangeEvent2Vtable,
-    query_interface : Proc(IRTCSessionStateChangeEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionStateChangeEvent2*, UInt32),
-    release : Proc(IRTCSessionStateChangeEvent2*, UInt32),
-    get_type_info_count : Proc(IRTCSessionStateChangeEvent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCSessionStateChangeEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCSessionStateChangeEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCSessionStateChangeEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCSessionStateChangeEvent2*, Void**, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCSessionStateChangeEvent2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCSessionStateChangeEvent2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCSessionStateChangeEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MediaTypes : Proc(IRTCSessionStateChangeEvent2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RemotePreferredSecurityLevel : Proc(IRTCSessionStateChangeEvent2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL*, Win32cr::Foundation::HRESULT),
-    get_IsForked : Proc(IRTCSessionStateChangeEvent2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_remote_session_description : Proc(IRTCSessionStateChangeEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionStateChangeEvent2Vtable
+    getter query_interface : Proc(IRTCSessionStateChangeEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionStateChangeEvent2*, UInt32)
+    getter release : Proc(IRTCSessionStateChangeEvent2*, UInt32)
+    getter get_type_info_count : Proc(IRTCSessionStateChangeEvent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCSessionStateChangeEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCSessionStateChangeEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCSessionStateChangeEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCSessionStateChangeEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCSessionStateChangeEvent2*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCSessionStateChangeEvent2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCSessionStateChangeEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MediaTypes : Proc(IRTCSessionStateChangeEvent2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RemotePreferredSecurityLevel : Proc(IRTCSessionStateChangeEvent2*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter get_IsForked : Proc(IRTCSessionStateChangeEvent2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_remote_session_description : Proc(IRTCSessionStateChangeEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_State, @get_StatusCode, @get_StatusText, @get_MediaTypes, @get_RemotePreferredSecurityLevel, @get_IsForked, @get_remote_session_description)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionStateChangeEvent2, lpVtbl : IRTCSessionStateChangeEvent2Vtable* do
+  struct IRTCSessionStateChangeEvent2
     GUID = LibC::GUID.new(0x4f933171_u32, 0x6f95_u16, 0x4880_u16, StaticArray[0x80_u8, 0xd9_u8, 0x2e_u8, 0xc8_u8, 0xd4_u8, 0x95_u8, 0xd2_u8, 0x61_u8])
+    getter lpVtbl : IRTCSessionStateChangeEvent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionStateChangeEvent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2272,24 +2348,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionOperationCompleteEventVtable,
-    query_interface : Proc(IRTCSessionOperationCompleteEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionOperationCompleteEvent*, UInt32),
-    release : Proc(IRTCSessionOperationCompleteEvent*, UInt32),
-    get_type_info_count : Proc(IRTCSessionOperationCompleteEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCSessionOperationCompleteEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCSessionOperationCompleteEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCSessionOperationCompleteEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCSessionOperationCompleteEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cookie : Proc(IRTCSessionOperationCompleteEvent*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCSessionOperationCompleteEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCSessionOperationCompleteEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionOperationCompleteEventVtable
+    getter query_interface : Proc(IRTCSessionOperationCompleteEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionOperationCompleteEvent*, UInt32)
+    getter release : Proc(IRTCSessionOperationCompleteEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCSessionOperationCompleteEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCSessionOperationCompleteEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCSessionOperationCompleteEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCSessionOperationCompleteEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCSessionOperationCompleteEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cookie : Proc(IRTCSessionOperationCompleteEvent*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCSessionOperationCompleteEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCSessionOperationCompleteEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_Cookie, @get_StatusCode, @get_StatusText)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionOperationCompleteEvent, lpVtbl : IRTCSessionOperationCompleteEventVtable* do
+  struct IRTCSessionOperationCompleteEvent
     GUID = LibC::GUID.new(0xa6bff4c0_u32, 0xf7c8_u16, 0x4d3c_u16, StaticArray[0x9a_u8, 0x41_u8, 0x35_u8, 0x50_u8, 0xf7_u8, 0x8a_u8, 0x95_u8, 0xb0_u8])
+    getter lpVtbl : IRTCSessionOperationCompleteEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionOperationCompleteEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2327,26 +2407,30 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionOperationCompleteEvent2Vtable,
-    query_interface : Proc(IRTCSessionOperationCompleteEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionOperationCompleteEvent2*, UInt32),
-    release : Proc(IRTCSessionOperationCompleteEvent2*, UInt32),
-    get_type_info_count : Proc(IRTCSessionOperationCompleteEvent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCSessionOperationCompleteEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCSessionOperationCompleteEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCSessionOperationCompleteEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCSessionOperationCompleteEvent2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cookie : Proc(IRTCSessionOperationCompleteEvent2*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCSessionOperationCompleteEvent2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCSessionOperationCompleteEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Participant : Proc(IRTCSessionOperationCompleteEvent2*, Void**, Win32cr::Foundation::HRESULT),
-    get_remote_session_description : Proc(IRTCSessionOperationCompleteEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionOperationCompleteEvent2Vtable
+    getter query_interface : Proc(IRTCSessionOperationCompleteEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionOperationCompleteEvent2*, UInt32)
+    getter release : Proc(IRTCSessionOperationCompleteEvent2*, UInt32)
+    getter get_type_info_count : Proc(IRTCSessionOperationCompleteEvent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCSessionOperationCompleteEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCSessionOperationCompleteEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCSessionOperationCompleteEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCSessionOperationCompleteEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cookie : Proc(IRTCSessionOperationCompleteEvent2*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCSessionOperationCompleteEvent2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCSessionOperationCompleteEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Participant : Proc(IRTCSessionOperationCompleteEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_remote_session_description : Proc(IRTCSessionOperationCompleteEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_Cookie, @get_StatusCode, @get_StatusText, @get_Participant, @get_remote_session_description)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionOperationCompleteEvent2, lpVtbl : IRTCSessionOperationCompleteEvent2Vtable* do
+  struct IRTCSessionOperationCompleteEvent2
     GUID = LibC::GUID.new(0xf6fc2a9b_u32, 0xd5bc_u16, 0x4241_u16, StaticArray[0xb4_u8, 0x36_u8, 0x1b_u8, 0x84_u8, 0x60_u8, 0xc1_u8, 0x38_u8, 0x32_u8])
+    getter lpVtbl : IRTCSessionOperationCompleteEvent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionOperationCompleteEvent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2390,23 +2474,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCParticipantStateChangeEventVtable,
-    query_interface : Proc(IRTCParticipantStateChangeEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCParticipantStateChangeEvent*, UInt32),
-    release : Proc(IRTCParticipantStateChangeEvent*, UInt32),
-    get_type_info_count : Proc(IRTCParticipantStateChangeEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCParticipantStateChangeEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCParticipantStateChangeEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCParticipantStateChangeEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Participant : Proc(IRTCParticipantStateChangeEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCParticipantStateChangeEvent*, Win32cr::System::RealTimeCommunications::RTC_PARTICIPANT_STATE*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCParticipantStateChangeEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCParticipantStateChangeEventVtable
+    getter query_interface : Proc(IRTCParticipantStateChangeEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCParticipantStateChangeEvent*, UInt32)
+    getter release : Proc(IRTCParticipantStateChangeEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCParticipantStateChangeEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCParticipantStateChangeEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCParticipantStateChangeEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCParticipantStateChangeEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Participant : Proc(IRTCParticipantStateChangeEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCParticipantStateChangeEvent*, Win32cr::System::RealTimeCommunications::RTC_PARTICIPANT_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCParticipantStateChangeEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Participant, @get_State, @get_StatusCode)
+    end
+  end
 
   @[Extern]
-  record IRTCParticipantStateChangeEvent, lpVtbl : IRTCParticipantStateChangeEventVtable* do
+  struct IRTCParticipantStateChangeEvent
     GUID = LibC::GUID.new(0x9bcb597_u32, 0xf0fa_u16, 0x48f9_u16, StaticArray[0xb4_u8, 0x20_u8, 0x46_u8, 0x8c_u8, 0xea_u8, 0x7f_u8, 0xde_u8, 0x4_u8])
+    getter lpVtbl : IRTCParticipantStateChangeEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCParticipantStateChangeEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2441,23 +2529,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCMediaEventVtable,
-    query_interface : Proc(IRTCMediaEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCMediaEvent*, UInt32),
-    release : Proc(IRTCMediaEvent*, UInt32),
-    get_type_info_count : Proc(IRTCMediaEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCMediaEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCMediaEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCMediaEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MediaType : Proc(IRTCMediaEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IRTCMediaEvent*, Win32cr::System::RealTimeCommunications::RTC_MEDIA_EVENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_EventReason : Proc(IRTCMediaEvent*, Win32cr::System::RealTimeCommunications::RTC_MEDIA_EVENT_REASON*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCMediaEventVtable
+    getter query_interface : Proc(IRTCMediaEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCMediaEvent*, UInt32)
+    getter release : Proc(IRTCMediaEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCMediaEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCMediaEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCMediaEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCMediaEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MediaType : Proc(IRTCMediaEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IRTCMediaEvent*, Win32cr::System::RealTimeCommunications::RTC_MEDIA_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_EventReason : Proc(IRTCMediaEvent*, Win32cr::System::RealTimeCommunications::RTC_MEDIA_EVENT_REASON*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_MediaType, @get_EventType, @get_EventReason)
+    end
+  end
 
   @[Extern]
-  record IRTCMediaEvent, lpVtbl : IRTCMediaEventVtable* do
+  struct IRTCMediaEvent
     GUID = LibC::GUID.new(0x99944fb_u32, 0xbcda_u16, 0x453e_u16, StaticArray[0x8c_u8, 0x41_u8, 0xe1_u8, 0x3d_u8, 0xa2_u8, 0xad_u8, 0xf7_u8, 0xf3_u8])
+    getter lpVtbl : IRTCMediaEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCMediaEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2492,24 +2584,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCIntensityEventVtable,
-    query_interface : Proc(IRTCIntensityEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCIntensityEvent*, UInt32),
-    release : Proc(IRTCIntensityEvent*, UInt32),
-    get_type_info_count : Proc(IRTCIntensityEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCIntensityEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCIntensityEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCIntensityEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Level : Proc(IRTCIntensityEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Min : Proc(IRTCIntensityEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Max : Proc(IRTCIntensityEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Direction : Proc(IRTCIntensityEvent*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCIntensityEventVtable
+    getter query_interface : Proc(IRTCIntensityEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCIntensityEvent*, UInt32)
+    getter release : Proc(IRTCIntensityEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCIntensityEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCIntensityEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCIntensityEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCIntensityEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Level : Proc(IRTCIntensityEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Min : Proc(IRTCIntensityEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Max : Proc(IRTCIntensityEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Direction : Proc(IRTCIntensityEvent*, Win32cr::System::RealTimeCommunications::RTC_AUDIO_DEVICE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Level, @get_Min, @get_Max, @get_Direction)
+    end
+  end
 
   @[Extern]
-  record IRTCIntensityEvent, lpVtbl : IRTCIntensityEventVtable* do
+  struct IRTCIntensityEvent
     GUID = LibC::GUID.new(0x4c23bf51_u32, 0x390c_u16, 0x4992_u16, StaticArray[0xa4_u8, 0x1d_u8, 0x41_u8, 0xee_u8, 0xc0_u8, 0x5b_u8, 0x2a_u8, 0x4b_u8])
+    getter lpVtbl : IRTCIntensityEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCIntensityEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2547,26 +2643,30 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCMessagingEventVtable,
-    query_interface : Proc(IRTCMessagingEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCMessagingEvent*, UInt32),
-    release : Proc(IRTCMessagingEvent*, UInt32),
-    get_type_info_count : Proc(IRTCMessagingEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCMessagingEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCMessagingEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCMessagingEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCMessagingEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Participant : Proc(IRTCMessagingEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IRTCMessagingEvent*, Win32cr::System::RealTimeCommunications::RTC_MESSAGING_EVENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(IRTCMessagingEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MessageHeader : Proc(IRTCMessagingEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserStatus : Proc(IRTCMessagingEvent*, Win32cr::System::RealTimeCommunications::RTC_MESSAGING_USER_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCMessagingEventVtable
+    getter query_interface : Proc(IRTCMessagingEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCMessagingEvent*, UInt32)
+    getter release : Proc(IRTCMessagingEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCMessagingEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCMessagingEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCMessagingEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCMessagingEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCMessagingEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Participant : Proc(IRTCMessagingEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IRTCMessagingEvent*, Win32cr::System::RealTimeCommunications::RTC_MESSAGING_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(IRTCMessagingEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MessageHeader : Proc(IRTCMessagingEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserStatus : Proc(IRTCMessagingEvent*, Win32cr::System::RealTimeCommunications::RTC_MESSAGING_USER_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_Participant, @get_EventType, @get_Message, @get_MessageHeader, @get_UserStatus)
+    end
+  end
 
   @[Extern]
-  record IRTCMessagingEvent, lpVtbl : IRTCMessagingEventVtable* do
+  struct IRTCMessagingEvent
     GUID = LibC::GUID.new(0xd3609541_u32, 0x1b29_u16, 0x4de5_u16, StaticArray[0xa4_u8, 0xad_u8, 0x5a_u8, 0xeb_u8, 0xaf_u8, 0x31_u8, 0x95_u8, 0x12_u8])
+    getter lpVtbl : IRTCMessagingEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCMessagingEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2610,21 +2710,25 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCBuddyEventVtable,
-    query_interface : Proc(IRTCBuddyEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCBuddyEvent*, UInt32),
-    release : Proc(IRTCBuddyEvent*, UInt32),
-    get_type_info_count : Proc(IRTCBuddyEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCBuddyEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCBuddyEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCBuddyEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Buddy : Proc(IRTCBuddyEvent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCBuddyEventVtable
+    getter query_interface : Proc(IRTCBuddyEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCBuddyEvent*, UInt32)
+    getter release : Proc(IRTCBuddyEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCBuddyEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCBuddyEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCBuddyEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCBuddyEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Buddy : Proc(IRTCBuddyEvent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Buddy)
+    end
+  end
 
   @[Extern]
-  record IRTCBuddyEvent, lpVtbl : IRTCBuddyEventVtable* do
+  struct IRTCBuddyEvent
     GUID = LibC::GUID.new(0xf36d755d_u32, 0x17e6_u16, 0x404e_u16, StaticArray[0x95_u8, 0x4f_u8, 0xf_u8, 0xc0_u8, 0x75_u8, 0x74_u8, 0xc7_u8, 0x8d_u8])
+    getter lpVtbl : IRTCBuddyEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCBuddyEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2653,24 +2757,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCBuddyEvent2Vtable,
-    query_interface : Proc(IRTCBuddyEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCBuddyEvent2*, UInt32),
-    release : Proc(IRTCBuddyEvent2*, UInt32),
-    get_type_info_count : Proc(IRTCBuddyEvent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCBuddyEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCBuddyEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCBuddyEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Buddy : Proc(IRTCBuddyEvent2*, Void**, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IRTCBuddyEvent2*, Win32cr::System::RealTimeCommunications::RTC_BUDDY_EVENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCBuddyEvent2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCBuddyEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCBuddyEvent2Vtable
+    getter query_interface : Proc(IRTCBuddyEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCBuddyEvent2*, UInt32)
+    getter release : Proc(IRTCBuddyEvent2*, UInt32)
+    getter get_type_info_count : Proc(IRTCBuddyEvent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCBuddyEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCBuddyEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCBuddyEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Buddy : Proc(IRTCBuddyEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IRTCBuddyEvent2*, Win32cr::System::RealTimeCommunications::RTC_BUDDY_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCBuddyEvent2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCBuddyEvent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Buddy, @get_EventType, @get_StatusCode, @get_StatusText)
+    end
+  end
 
   @[Extern]
-  record IRTCBuddyEvent2, lpVtbl : IRTCBuddyEvent2Vtable* do
+  struct IRTCBuddyEvent2
     GUID = LibC::GUID.new(0x484a7f1e_u32, 0x73f0_u16, 0x4990_u16, StaticArray[0xbf_u8, 0xc2_u8, 0x60_u8, 0xbc_u8, 0x39_u8, 0x78_u8, 0xa7_u8, 0x20_u8])
+    getter lpVtbl : IRTCBuddyEvent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCBuddyEvent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2708,21 +2816,25 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCWatcherEventVtable,
-    query_interface : Proc(IRTCWatcherEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCWatcherEvent*, UInt32),
-    release : Proc(IRTCWatcherEvent*, UInt32),
-    get_type_info_count : Proc(IRTCWatcherEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCWatcherEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCWatcherEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCWatcherEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Watcher : Proc(IRTCWatcherEvent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCWatcherEventVtable
+    getter query_interface : Proc(IRTCWatcherEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCWatcherEvent*, UInt32)
+    getter release : Proc(IRTCWatcherEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCWatcherEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCWatcherEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCWatcherEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCWatcherEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Watcher : Proc(IRTCWatcherEvent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Watcher)
+    end
+  end
 
   @[Extern]
-  record IRTCWatcherEvent, lpVtbl : IRTCWatcherEventVtable* do
+  struct IRTCWatcherEvent
     GUID = LibC::GUID.new(0xf30d7261_u32, 0x587a_u16, 0x424f_u16, StaticArray[0x82_u8, 0x2c_u8, 0x31_u8, 0x27_u8, 0x88_u8, 0xf4_u8, 0x35_u8, 0x48_u8])
+    getter lpVtbl : IRTCWatcherEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCWatcherEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2751,23 +2863,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCWatcherEvent2Vtable,
-    query_interface : Proc(IRTCWatcherEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCWatcherEvent2*, UInt32),
-    release : Proc(IRTCWatcherEvent2*, UInt32),
-    get_type_info_count : Proc(IRTCWatcherEvent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCWatcherEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCWatcherEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCWatcherEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Watcher : Proc(IRTCWatcherEvent2*, Void**, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IRTCWatcherEvent2*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_EVENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCWatcherEvent2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCWatcherEvent2Vtable
+    getter query_interface : Proc(IRTCWatcherEvent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCWatcherEvent2*, UInt32)
+    getter release : Proc(IRTCWatcherEvent2*, UInt32)
+    getter get_type_info_count : Proc(IRTCWatcherEvent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCWatcherEvent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCWatcherEvent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCWatcherEvent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Watcher : Proc(IRTCWatcherEvent2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IRTCWatcherEvent2*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCWatcherEvent2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Watcher, @get_EventType, @get_StatusCode)
+    end
+  end
 
   @[Extern]
-  record IRTCWatcherEvent2, lpVtbl : IRTCWatcherEvent2Vtable* do
+  struct IRTCWatcherEvent2
     GUID = LibC::GUID.new(0xe52891e8_u32, 0x188c_u16, 0x49af_u16, StaticArray[0xb0_u8, 0x5_u8, 0x98_u8, 0xed_u8, 0x13_u8, 0xf8_u8, 0x3f_u8, 0x9c_u8])
+    getter lpVtbl : IRTCWatcherEvent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCWatcherEvent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2802,24 +2918,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCBuddyGroupEventVtable,
-    query_interface : Proc(IRTCBuddyGroupEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCBuddyGroupEvent*, UInt32),
-    release : Proc(IRTCBuddyGroupEvent*, UInt32),
-    get_type_info_count : Proc(IRTCBuddyGroupEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCBuddyGroupEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCBuddyGroupEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCBuddyGroupEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IRTCBuddyGroupEvent*, Win32cr::System::RealTimeCommunications::RTC_GROUP_EVENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Group : Proc(IRTCBuddyGroupEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Buddy : Proc(IRTCBuddyGroupEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCBuddyGroupEvent*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCBuddyGroupEventVtable
+    getter query_interface : Proc(IRTCBuddyGroupEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCBuddyGroupEvent*, UInt32)
+    getter release : Proc(IRTCBuddyGroupEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCBuddyGroupEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCBuddyGroupEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCBuddyGroupEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCBuddyGroupEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IRTCBuddyGroupEvent*, Win32cr::System::RealTimeCommunications::RTC_GROUP_EVENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Group : Proc(IRTCBuddyGroupEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Buddy : Proc(IRTCBuddyGroupEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCBuddyGroupEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_EventType, @get_Group, @get_Buddy, @get_StatusCode)
+    end
+  end
 
   @[Extern]
-  record IRTCBuddyGroupEvent, lpVtbl : IRTCBuddyGroupEventVtable* do
+  struct IRTCBuddyGroupEvent
     GUID = LibC::GUID.new(0x3a79e1d1_u32, 0xb736_u16, 0x4414_u16, StaticArray[0x96_u8, 0xf8_u8, 0xbb_u8, 0xc7_u8, 0xf0_u8, 0x88_u8, 0x63_u8, 0xe4_u8])
+    getter lpVtbl : IRTCBuddyGroupEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCBuddyGroupEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2857,24 +2977,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCInfoEventVtable,
-    query_interface : Proc(IRTCInfoEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCInfoEvent*, UInt32),
-    release : Proc(IRTCInfoEvent*, UInt32),
-    get_type_info_count : Proc(IRTCInfoEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCInfoEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCInfoEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCInfoEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCInfoEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Participant : Proc(IRTCInfoEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Info : Proc(IRTCInfoEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InfoHeader : Proc(IRTCInfoEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCInfoEventVtable
+    getter query_interface : Proc(IRTCInfoEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCInfoEvent*, UInt32)
+    getter release : Proc(IRTCInfoEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCInfoEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCInfoEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCInfoEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCInfoEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCInfoEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Participant : Proc(IRTCInfoEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Info : Proc(IRTCInfoEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InfoHeader : Proc(IRTCInfoEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_Participant, @get_Info, @get_InfoHeader)
+    end
+  end
 
   @[Extern]
-  record IRTCInfoEvent, lpVtbl : IRTCInfoEventVtable* do
+  struct IRTCInfoEvent
     GUID = LibC::GUID.new(0x4e1d68ae_u32, 0x1912_u16, 0x4f49_u16, StaticArray[0xb2_u8, 0xc3_u8, 0x59_u8, 0x4f_u8, 0xad_u8, 0xfd_u8, 0x42_u8, 0x5f_u8])
+    getter lpVtbl : IRTCInfoEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCInfoEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2912,27 +3036,31 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCMediaRequestEventVtable,
-    query_interface : Proc(IRTCMediaRequestEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCMediaRequestEvent*, UInt32),
-    release : Proc(IRTCMediaRequestEvent*, UInt32),
-    get_type_info_count : Proc(IRTCMediaRequestEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCMediaRequestEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCMediaRequestEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCMediaRequestEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCMediaRequestEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_ProposedMedia : Proc(IRTCMediaRequestEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentMedia : Proc(IRTCMediaRequestEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    accept : Proc(IRTCMediaRequestEvent*, Int32, Win32cr::Foundation::HRESULT),
-    get_RemotePreferredSecurityLevel : Proc(IRTCMediaRequestEvent*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL*, Win32cr::Foundation::HRESULT),
-    reject : Proc(IRTCMediaRequestEvent*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCMediaRequestEvent*, Win32cr::System::RealTimeCommunications::RTC_REINVITE_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCMediaRequestEventVtable
+    getter query_interface : Proc(IRTCMediaRequestEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCMediaRequestEvent*, UInt32)
+    getter release : Proc(IRTCMediaRequestEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCMediaRequestEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCMediaRequestEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCMediaRequestEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCMediaRequestEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCMediaRequestEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ProposedMedia : Proc(IRTCMediaRequestEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentMedia : Proc(IRTCMediaRequestEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter accept : Proc(IRTCMediaRequestEvent*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_RemotePreferredSecurityLevel : Proc(IRTCMediaRequestEvent*, Win32cr::System::RealTimeCommunications::RTC_SECURITY_TYPE, Win32cr::System::RealTimeCommunications::RTC_SECURITY_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter reject : Proc(IRTCMediaRequestEvent*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCMediaRequestEvent*, Win32cr::System::RealTimeCommunications::RTC_REINVITE_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_ProposedMedia, @get_CurrentMedia, @accept, @get_RemotePreferredSecurityLevel, @reject, @get_State)
+    end
+  end
 
   @[Extern]
-  record IRTCMediaRequestEvent, lpVtbl : IRTCMediaRequestEventVtable* do
+  struct IRTCMediaRequestEvent
     GUID = LibC::GUID.new(0x52572d15_u32, 0x148c_u16, 0x4d97_u16, StaticArray[0xa3_u8, 0x6c_u8, 0x2d_u8, 0xa5_u8, 0x5c_u8, 0x28_u8, 0x9d_u8, 0x63_u8])
+    getter lpVtbl : IRTCMediaRequestEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCMediaRequestEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2979,25 +3107,29 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCReInviteEventVtable,
-    query_interface : Proc(IRTCReInviteEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCReInviteEvent*, UInt32),
-    release : Proc(IRTCReInviteEvent*, UInt32),
-    get_type_info_count : Proc(IRTCReInviteEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCReInviteEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCReInviteEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCReInviteEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCReInviteEvent*, Void**, Win32cr::Foundation::HRESULT),
-    accept : Proc(IRTCReInviteEvent*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    reject : Proc(IRTCReInviteEvent*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCReInviteEvent*, Win32cr::System::RealTimeCommunications::RTC_REINVITE_STATE*, Win32cr::Foundation::HRESULT),
-    get_remote_session_description : Proc(IRTCReInviteEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCReInviteEventVtable
+    getter query_interface : Proc(IRTCReInviteEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCReInviteEvent*, UInt32)
+    getter release : Proc(IRTCReInviteEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCReInviteEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCReInviteEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCReInviteEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCReInviteEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCReInviteEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept : Proc(IRTCReInviteEvent*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter reject : Proc(IRTCReInviteEvent*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCReInviteEvent*, Win32cr::System::RealTimeCommunications::RTC_REINVITE_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_remote_session_description : Proc(IRTCReInviteEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @accept, @reject, @get_State, @get_remote_session_description)
+    end
+  end
 
   @[Extern]
-  record IRTCReInviteEvent, lpVtbl : IRTCReInviteEventVtable* do
+  struct IRTCReInviteEvent
     GUID = LibC::GUID.new(0x11558d84_u32, 0x204c_u16, 0x43e7_u16, StaticArray[0x99_u8, 0xb0_u8, 0x20_u8, 0x34_u8, 0xe9_u8, 0x41_u8, 0x7f_u8, 0x7d_u8])
+    getter lpVtbl : IRTCReInviteEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCReInviteEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3038,24 +3170,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCPresencePropertyEventVtable,
-    query_interface : Proc(IRTCPresencePropertyEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCPresencePropertyEvent*, UInt32),
-    release : Proc(IRTCPresencePropertyEvent*, UInt32),
-    get_type_info_count : Proc(IRTCPresencePropertyEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCPresencePropertyEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCPresencePropertyEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCPresencePropertyEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCPresencePropertyEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCPresencePropertyEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PresenceProperty : Proc(IRTCPresencePropertyEvent*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IRTCPresencePropertyEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCPresencePropertyEventVtable
+    getter query_interface : Proc(IRTCPresencePropertyEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCPresencePropertyEvent*, UInt32)
+    getter release : Proc(IRTCPresencePropertyEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCPresencePropertyEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCPresencePropertyEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCPresencePropertyEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCPresencePropertyEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCPresencePropertyEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCPresencePropertyEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PresenceProperty : Proc(IRTCPresencePropertyEvent*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IRTCPresencePropertyEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StatusCode, @get_StatusText, @get_PresenceProperty, @get_Value)
+    end
+  end
 
   @[Extern]
-  record IRTCPresencePropertyEvent, lpVtbl : IRTCPresencePropertyEventVtable* do
+  struct IRTCPresencePropertyEvent
     GUID = LibC::GUID.new(0xf777f570_u32, 0xa820_u16, 0x49d5_u16, StaticArray[0x86_u8, 0xbd_u8, 0xe0_u8, 0x99_u8, 0x49_u8, 0x3f_u8, 0x15_u8, 0x18_u8])
+    getter lpVtbl : IRTCPresencePropertyEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCPresencePropertyEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3093,23 +3229,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCPresenceDataEventVtable,
-    query_interface : Proc(IRTCPresenceDataEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCPresenceDataEvent*, UInt32),
-    release : Proc(IRTCPresenceDataEvent*, UInt32),
-    get_type_info_count : Proc(IRTCPresenceDataEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCPresenceDataEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCPresenceDataEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCPresenceDataEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCPresenceDataEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCPresenceDataEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_presence_data : Proc(IRTCPresenceDataEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCPresenceDataEventVtable
+    getter query_interface : Proc(IRTCPresenceDataEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCPresenceDataEvent*, UInt32)
+    getter release : Proc(IRTCPresenceDataEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCPresenceDataEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCPresenceDataEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCPresenceDataEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCPresenceDataEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCPresenceDataEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCPresenceDataEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_presence_data : Proc(IRTCPresenceDataEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StatusCode, @get_StatusText, @get_presence_data)
+    end
+  end
 
   @[Extern]
-  record IRTCPresenceDataEvent, lpVtbl : IRTCPresenceDataEventVtable* do
+  struct IRTCPresenceDataEvent
     GUID = LibC::GUID.new(0x38f0e78c_u32, 0x8b87_u16, 0x4c04_u16, StaticArray[0xa8_u8, 0x2d_u8, 0xae_u8, 0xdd_u8, 0x83_u8, 0xc9_u8, 0x9_u8, 0xbb_u8])
+    getter lpVtbl : IRTCPresenceDataEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCPresenceDataEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3144,23 +3284,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCPresenceStatusEventVtable,
-    query_interface : Proc(IRTCPresenceStatusEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCPresenceStatusEvent*, UInt32),
-    release : Proc(IRTCPresenceStatusEvent*, UInt32),
-    get_type_info_count : Proc(IRTCPresenceStatusEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCPresenceStatusEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCPresenceStatusEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCPresenceStatusEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCPresenceStatusEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCPresenceStatusEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_local_presence_info : Proc(IRTCPresenceStatusEvent*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCPresenceStatusEventVtable
+    getter query_interface : Proc(IRTCPresenceStatusEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCPresenceStatusEvent*, UInt32)
+    getter release : Proc(IRTCPresenceStatusEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCPresenceStatusEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCPresenceStatusEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCPresenceStatusEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCPresenceStatusEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCPresenceStatusEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCPresenceStatusEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_presence_info : Proc(IRTCPresenceStatusEvent*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StatusCode, @get_StatusText, @get_local_presence_info)
+    end
+  end
 
   @[Extern]
-  record IRTCPresenceStatusEvent, lpVtbl : IRTCPresenceStatusEventVtable* do
+  struct IRTCPresenceStatusEvent
     GUID = LibC::GUID.new(0x78673f32_u32, 0x4a0f_u16, 0x462c_u16, StaticArray[0x89_u8, 0xaa_u8, 0xee_u8, 0x77_u8, 0x6_u8, 0x70_u8, 0x76_u8, 0x78_u8])
+    getter lpVtbl : IRTCPresenceStatusEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCPresenceStatusEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3195,23 +3339,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCCollectionVtable,
-    query_interface : Proc(IRTCCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCCollection*, UInt32),
-    release : Proc(IRTCCollection*, UInt32),
-    get_type_info_count : Proc(IRTCCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IRTCCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IRTCCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IRTCCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCCollectionVtable
+    getter query_interface : Proc(IRTCCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCCollection*, UInt32)
+    getter release : Proc(IRTCCollection*, UInt32)
+    getter get_type_info_count : Proc(IRTCCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IRTCCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IRTCCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IRTCCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get_Item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IRTCCollection, lpVtbl : IRTCCollectionVtable* do
+  struct IRTCCollection
     GUID = LibC::GUID.new(0xec7c8096_u32, 0xb918_u16, 0x4044_u16, StaticArray[0x94_u8, 0xf1_u8, 0xe4_u8, 0xfb_u8, 0xa0_u8, 0x36_u8, 0x1d_u8, 0x5c_u8])
+    getter lpVtbl : IRTCCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3246,20 +3394,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCEnumParticipantsVtable,
-    query_interface : Proc(IRTCEnumParticipants*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCEnumParticipants*, UInt32),
-    release : Proc(IRTCEnumParticipants*, UInt32),
-    next__ : Proc(IRTCEnumParticipants*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IRTCEnumParticipants*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IRTCEnumParticipants*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IRTCEnumParticipants*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCEnumParticipantsVtable
+    getter query_interface : Proc(IRTCEnumParticipants*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCEnumParticipants*, UInt32)
+    getter release : Proc(IRTCEnumParticipants*, UInt32)
+    getter next__ : Proc(IRTCEnumParticipants*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IRTCEnumParticipants*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IRTCEnumParticipants*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IRTCEnumParticipants*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IRTCEnumParticipants, lpVtbl : IRTCEnumParticipantsVtable* do
+  struct IRTCEnumParticipants
     GUID = LibC::GUID.new(0xfcd56f29_u32, 0x4a4f_u16, 0x41b2_u16, StaticArray[0xba_u8, 0x5c_u8, 0xf5_u8, 0xbc_u8, 0xcc_u8, 0x6_u8, 0xb_u8, 0xf6_u8])
+    getter lpVtbl : IRTCEnumParticipantsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCEnumParticipants*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3285,20 +3437,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCEnumProfilesVtable,
-    query_interface : Proc(IRTCEnumProfiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCEnumProfiles*, UInt32),
-    release : Proc(IRTCEnumProfiles*, UInt32),
-    next__ : Proc(IRTCEnumProfiles*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IRTCEnumProfiles*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IRTCEnumProfiles*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IRTCEnumProfiles*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCEnumProfilesVtable
+    getter query_interface : Proc(IRTCEnumProfiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCEnumProfiles*, UInt32)
+    getter release : Proc(IRTCEnumProfiles*, UInt32)
+    getter next__ : Proc(IRTCEnumProfiles*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IRTCEnumProfiles*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IRTCEnumProfiles*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IRTCEnumProfiles*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IRTCEnumProfiles, lpVtbl : IRTCEnumProfilesVtable* do
+  struct IRTCEnumProfiles
     GUID = LibC::GUID.new(0x29b7c41c_u32, 0xed82_u16, 0x4bca_u16, StaticArray[0x84_u8, 0xad_u8, 0x39_u8, 0xd5_u8, 0x10_u8, 0x1b_u8, 0x58_u8, 0xe3_u8])
+    getter lpVtbl : IRTCEnumProfilesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCEnumProfiles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3324,20 +3480,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCEnumBuddiesVtable,
-    query_interface : Proc(IRTCEnumBuddies*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCEnumBuddies*, UInt32),
-    release : Proc(IRTCEnumBuddies*, UInt32),
-    next__ : Proc(IRTCEnumBuddies*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IRTCEnumBuddies*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IRTCEnumBuddies*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IRTCEnumBuddies*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCEnumBuddiesVtable
+    getter query_interface : Proc(IRTCEnumBuddies*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCEnumBuddies*, UInt32)
+    getter release : Proc(IRTCEnumBuddies*, UInt32)
+    getter next__ : Proc(IRTCEnumBuddies*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IRTCEnumBuddies*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IRTCEnumBuddies*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IRTCEnumBuddies*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IRTCEnumBuddies, lpVtbl : IRTCEnumBuddiesVtable* do
+  struct IRTCEnumBuddies
     GUID = LibC::GUID.new(0xf7296917_u32, 0x5569_u16, 0x4b3b_u16, StaticArray[0xb3_u8, 0xaf_u8, 0x98_u8, 0xd1_u8, 0x14_u8, 0x4b_u8, 0x2b_u8, 0x87_u8])
+    getter lpVtbl : IRTCEnumBuddiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCEnumBuddies*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3363,20 +3523,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCEnumWatchersVtable,
-    query_interface : Proc(IRTCEnumWatchers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCEnumWatchers*, UInt32),
-    release : Proc(IRTCEnumWatchers*, UInt32),
-    next__ : Proc(IRTCEnumWatchers*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IRTCEnumWatchers*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IRTCEnumWatchers*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IRTCEnumWatchers*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCEnumWatchersVtable
+    getter query_interface : Proc(IRTCEnumWatchers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCEnumWatchers*, UInt32)
+    getter release : Proc(IRTCEnumWatchers*, UInt32)
+    getter next__ : Proc(IRTCEnumWatchers*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IRTCEnumWatchers*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IRTCEnumWatchers*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IRTCEnumWatchers*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IRTCEnumWatchers, lpVtbl : IRTCEnumWatchersVtable* do
+  struct IRTCEnumWatchers
     GUID = LibC::GUID.new(0xa87d55d7_u32, 0xdb74_u16, 0x4ed1_u16, StaticArray[0x9c_u8, 0xa4_u8, 0x77_u8, 0xa0_u8, 0xe4_u8, 0x1b_u8, 0x41_u8, 0x3e_u8])
+    getter lpVtbl : IRTCEnumWatchersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCEnumWatchers*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3402,20 +3566,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCEnumGroupsVtable,
-    query_interface : Proc(IRTCEnumGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCEnumGroups*, UInt32),
-    release : Proc(IRTCEnumGroups*, UInt32),
-    next__ : Proc(IRTCEnumGroups*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IRTCEnumGroups*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IRTCEnumGroups*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IRTCEnumGroups*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCEnumGroupsVtable
+    getter query_interface : Proc(IRTCEnumGroups*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCEnumGroups*, UInt32)
+    getter release : Proc(IRTCEnumGroups*, UInt32)
+    getter next__ : Proc(IRTCEnumGroups*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IRTCEnumGroups*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IRTCEnumGroups*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IRTCEnumGroups*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IRTCEnumGroups, lpVtbl : IRTCEnumGroupsVtable* do
+  struct IRTCEnumGroups
     GUID = LibC::GUID.new(0x742378d6_u32, 0xa141_u16, 0x4415_u16, StaticArray[0x8f_u8, 0x27_u8, 0x35_u8, 0xd9_u8, 0x90_u8, 0x76_u8, 0xcf_u8, 0x5d_u8])
+    getter lpVtbl : IRTCEnumGroupsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCEnumGroups*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3441,24 +3609,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCPresenceContactVtable,
-    query_interface : Proc(IRTCPresenceContact*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCPresenceContact*, UInt32),
-    release : Proc(IRTCPresenceContact*, UInt32),
-    get_PresentityURI : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PresentityURI : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Persistent : Proc(IRTCPresenceContact*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Persistent : Proc(IRTCPresenceContact*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IRTCPresenceContactVtable
+    getter query_interface : Proc(IRTCPresenceContact*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCPresenceContact*, UInt32)
+    getter release : Proc(IRTCPresenceContact*, UInt32)
+    getter get_PresentityURI : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PresentityURI : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IRTCPresenceContact*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Persistent : Proc(IRTCPresenceContact*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Persistent : Proc(IRTCPresenceContact*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PresentityURI, @put_PresentityURI, @get_Name, @put_Name, @get_Data, @put_Data, @get_Persistent, @put_Persistent)
+    end
+  end
 
   @[Extern]
-  record IRTCPresenceContact, lpVtbl : IRTCPresenceContactVtable* do
+  struct IRTCPresenceContact
     GUID = LibC::GUID.new(0x8b22f92c_u32, 0xcd90_u16, 0x42db_u16, StaticArray[0xa7_u8, 0x33_u8, 0x21_u8, 0x22_u8, 0x5_u8, 0xc3_u8, 0xe3_u8, 0xdf_u8])
+    getter lpVtbl : IRTCPresenceContactVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCPresenceContact*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3496,26 +3668,30 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCBuddyVtable,
-    query_interface : Proc(IRTCBuddy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCBuddy*, UInt32),
-    release : Proc(IRTCBuddy*, UInt32),
-    get_PresentityURI : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PresentityURI : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Persistent : Proc(IRTCBuddy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Persistent : Proc(IRTCBuddy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IRTCBuddy*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::HRESULT),
-    get_Notes : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCBuddyVtable
+    getter query_interface : Proc(IRTCBuddy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCBuddy*, UInt32)
+    getter release : Proc(IRTCBuddy*, UInt32)
+    getter get_PresentityURI : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PresentityURI : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Persistent : Proc(IRTCBuddy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Persistent : Proc(IRTCBuddy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IRTCBuddy*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_Notes : Proc(IRTCBuddy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PresentityURI, @put_PresentityURI, @get_Name, @put_Name, @get_Data, @put_Data, @get_Persistent, @put_Persistent, @get_Status, @get_Notes)
+    end
+  end
 
   @[Extern]
-  record IRTCBuddy, lpVtbl : IRTCBuddyVtable* do
+  struct IRTCBuddy
     GUID = LibC::GUID.new(0xfcb136c8_u32, 0x7b90_u16, 0x4e0c_u16, StaticArray[0xbe_u8, 0xfe_u8, 0x56_u8, 0xed_u8, 0xf0_u8, 0xba_u8, 0x6f_u8, 0x1c_u8])
+    getter lpVtbl : IRTCBuddyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCBuddy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3559,34 +3735,38 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCBuddy2Vtable,
-    query_interface : Proc(IRTCBuddy2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCBuddy2*, UInt32),
-    release : Proc(IRTCBuddy2*, UInt32),
-    get_PresentityURI : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PresentityURI : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Persistent : Proc(IRTCBuddy2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Persistent : Proc(IRTCBuddy2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IRTCBuddy2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::HRESULT),
-    get_Notes : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IRTCBuddy2*, Win32cr::Foundation::HRESULT),
-    enumerate_groups : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Groups : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT),
-    get_PresenceProperty : Proc(IRTCBuddy2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enumerate_presence_devices : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT),
-    get_PresenceDevices : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SubscriptionType : Proc(IRTCBuddy2*, Win32cr::System::RealTimeCommunications::RTC_BUDDY_SUBSCRIPTION_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCBuddy2Vtable
+    getter query_interface : Proc(IRTCBuddy2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCBuddy2*, UInt32)
+    getter release : Proc(IRTCBuddy2*, UInt32)
+    getter get_PresentityURI : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PresentityURI : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Persistent : Proc(IRTCBuddy2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Persistent : Proc(IRTCBuddy2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IRTCBuddy2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_Notes : Proc(IRTCBuddy2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IRTCBuddy2*, Win32cr::Foundation::HRESULT)
+    getter enumerate_groups : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Groups : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PresenceProperty : Proc(IRTCBuddy2*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enumerate_presence_devices : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PresenceDevices : Proc(IRTCBuddy2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SubscriptionType : Proc(IRTCBuddy2*, Win32cr::System::RealTimeCommunications::RTC_BUDDY_SUBSCRIPTION_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PresentityURI, @put_PresentityURI, @get_Name, @put_Name, @get_Data, @put_Data, @get_Persistent, @put_Persistent, @get_Status, @get_Notes, @get_Profile, @refresh, @enumerate_groups, @get_Groups, @get_PresenceProperty, @enumerate_presence_devices, @get_PresenceDevices, @get_SubscriptionType)
+    end
+  end
 
   @[Extern]
-  record IRTCBuddy2, lpVtbl : IRTCBuddy2Vtable* do
+  struct IRTCBuddy2
     GUID = LibC::GUID.new(0x102f9588_u32, 0x23e7_u16, 0x40e3_u16, StaticArray[0x95_u8, 0x4d_u8, 0xcd_u8, 0x7a_u8, 0x1d_u8, 0x5c_u8, 0x3_u8, 0x61_u8])
+    getter lpVtbl : IRTCBuddy2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCBuddy2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3654,26 +3834,30 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCWatcherVtable,
-    query_interface : Proc(IRTCWatcher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCWatcher*, UInt32),
-    release : Proc(IRTCWatcher*, UInt32),
-    get_PresentityURI : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PresentityURI : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Persistent : Proc(IRTCWatcher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Persistent : Proc(IRTCWatcher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCWatcher*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE*, Win32cr::Foundation::HRESULT),
-    put_State : Proc(IRTCWatcher*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IRTCWatcherVtable
+    getter query_interface : Proc(IRTCWatcher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCWatcher*, UInt32)
+    getter release : Proc(IRTCWatcher*, UInt32)
+    getter get_PresentityURI : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PresentityURI : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IRTCWatcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Persistent : Proc(IRTCWatcher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Persistent : Proc(IRTCWatcher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCWatcher*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE*, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(IRTCWatcher*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PresentityURI, @put_PresentityURI, @get_Name, @put_Name, @get_Data, @put_Data, @get_Persistent, @put_Persistent, @get_State, @put_State)
+    end
+  end
 
   @[Extern]
-  record IRTCWatcher, lpVtbl : IRTCWatcherVtable* do
+  struct IRTCWatcher
     GUID = LibC::GUID.new(0xc7cedad8_u32, 0x346b_u16, 0x4d1b_u16, StaticArray[0xac_u8, 0x2_u8, 0xa2_u8, 0x8_u8, 0x8d_u8, 0xf9_u8, 0xbe_u8, 0x4f_u8])
+    getter lpVtbl : IRTCWatcherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCWatcher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3717,28 +3901,32 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCWatcher2Vtable,
-    query_interface : Proc(IRTCWatcher2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCWatcher2*, UInt32),
-    release : Proc(IRTCWatcher2*, UInt32),
-    get_PresentityURI : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PresentityURI : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Persistent : Proc(IRTCWatcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Persistent : Proc(IRTCWatcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IRTCWatcher2*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE*, Win32cr::Foundation::HRESULT),
-    put_State : Proc(IRTCWatcher2*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCWatcher2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Scope : Proc(IRTCWatcher2*, Win32cr::System::RealTimeCommunications::RTC_ACE_SCOPE*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCWatcher2Vtable
+    getter query_interface : Proc(IRTCWatcher2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCWatcher2*, UInt32)
+    getter release : Proc(IRTCWatcher2*, UInt32)
+    getter get_PresentityURI : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PresentityURI : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IRTCWatcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Persistent : Proc(IRTCWatcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Persistent : Proc(IRTCWatcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IRTCWatcher2*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE*, Win32cr::Foundation::HRESULT)
+    getter put_State : Proc(IRTCWatcher2*, Win32cr::System::RealTimeCommunications::RTC_WATCHER_STATE, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCWatcher2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Scope : Proc(IRTCWatcher2*, Win32cr::System::RealTimeCommunications::RTC_ACE_SCOPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PresentityURI, @put_PresentityURI, @get_Name, @put_Name, @get_Data, @put_Data, @get_Persistent, @put_Persistent, @get_State, @put_State, @get_Profile, @get_Scope)
+    end
+  end
 
   @[Extern]
-  record IRTCWatcher2, lpVtbl : IRTCWatcher2Vtable* do
+  struct IRTCWatcher2
     GUID = LibC::GUID.new(0xd4d9967f_u32, 0xd011_u16, 0x4b1d_u16, StaticArray[0x91_u8, 0xe3_u8, 0xab_u8, 0xa7_u8, 0x8f_u8, 0x96_u8, 0x39_u8, 0x3d_u8])
+    getter lpVtbl : IRTCWatcher2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCWatcher2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3788,25 +3976,29 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCBuddyGroupVtable,
-    query_interface : Proc(IRTCBuddyGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCBuddyGroup*, UInt32),
-    release : Proc(IRTCBuddyGroup*, UInt32),
-    get_Name : Proc(IRTCBuddyGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IRTCBuddyGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_buddy : Proc(IRTCBuddyGroup*, Void*, Win32cr::Foundation::HRESULT),
-    remove_buddy : Proc(IRTCBuddyGroup*, Void*, Win32cr::Foundation::HRESULT),
-    enumerate_buddies : Proc(IRTCBuddyGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_Buddies : Proc(IRTCBuddyGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_Data : Proc(IRTCBuddyGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Data : Proc(IRTCBuddyGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCBuddyGroup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCBuddyGroupVtable
+    getter query_interface : Proc(IRTCBuddyGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCBuddyGroup*, UInt32)
+    getter release : Proc(IRTCBuddyGroup*, UInt32)
+    getter get_Name : Proc(IRTCBuddyGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IRTCBuddyGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_buddy : Proc(IRTCBuddyGroup*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_buddy : Proc(IRTCBuddyGroup*, Void*, Win32cr::Foundation::HRESULT)
+    getter enumerate_buddies : Proc(IRTCBuddyGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Buddies : Proc(IRTCBuddyGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Data : Proc(IRTCBuddyGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Data : Proc(IRTCBuddyGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCBuddyGroup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Name, @put_Name, @add_buddy, @remove_buddy, @enumerate_buddies, @get_Buddies, @get_Data, @put_Data, @get_Profile)
+    end
+  end
 
   @[Extern]
-  record IRTCBuddyGroup, lpVtbl : IRTCBuddyGroupVtable* do
+  struct IRTCBuddyGroup
     GUID = LibC::GUID.new(0x60361e68_u32, 0x9164_u16, 0x4389_u16, StaticArray[0xa4_u8, 0xc6_u8, 0xd0_u8, 0xb3_u8, 0x92_u8, 0x5b_u8, 0xda_u8, 0x5e_u8])
+    getter lpVtbl : IRTCBuddyGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCBuddyGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3847,17 +4039,21 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCEventNotificationVtable,
-    query_interface : Proc(IRTCEventNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCEventNotification*, UInt32),
-    release : Proc(IRTCEventNotification*, UInt32),
-    event : Proc(IRTCEventNotification*, Win32cr::System::RealTimeCommunications::RTC_EVENT, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCEventNotificationVtable
+    getter query_interface : Proc(IRTCEventNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCEventNotification*, UInt32)
+    getter release : Proc(IRTCEventNotification*, UInt32)
+    getter event : Proc(IRTCEventNotification*, Win32cr::System::RealTimeCommunications::RTC_EVENT, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @event)
+    end
+  end
 
   @[Extern]
-  record IRTCEventNotification, lpVtbl : IRTCEventNotificationVtable* do
+  struct IRTCEventNotification
     GUID = LibC::GUID.new(0x13fa24c7_u32, 0x5748_u16, 0x4b21_u16, StaticArray[0x91_u8, 0xf5_u8, 0x73_u8, 0x97_u8, 0x60_u8, 0x9c_u8, 0xe7_u8, 0x47_u8])
+    getter lpVtbl : IRTCEventNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCEventNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3874,19 +4070,23 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCPortManagerVtable,
-    query_interface : Proc(IRTCPortManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCPortManager*, UInt32),
-    release : Proc(IRTCPortManager*, UInt32),
-    get_mapping : Proc(IRTCPortManager*, Win32cr::Foundation::BSTR, Win32cr::System::RealTimeCommunications::RTC_PORT_TYPE, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::HRESULT),
-    update_remote_address : Proc(IRTCPortManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    release_mapping : Proc(IRTCPortManager*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IRTCPortManagerVtable
+    getter query_interface : Proc(IRTCPortManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCPortManager*, UInt32)
+    getter release : Proc(IRTCPortManager*, UInt32)
+    getter get_mapping : Proc(IRTCPortManager*, Win32cr::Foundation::BSTR, Win32cr::System::RealTimeCommunications::RTC_PORT_TYPE, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::HRESULT)
+    getter update_remote_address : Proc(IRTCPortManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter release_mapping : Proc(IRTCPortManager*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_mapping, @update_remote_address, @release_mapping)
+    end
+  end
 
   @[Extern]
-  record IRTCPortManager, lpVtbl : IRTCPortManagerVtable* do
+  struct IRTCPortManager
     GUID = LibC::GUID.new(0xda77c14b_u32, 0x6208_u16, 0x43ca_u16, StaticArray[0x8d_u8, 0xdf_u8, 0x5b_u8, 0x60_u8, 0xa0_u8, 0xa6_u8, 0x9f_u8, 0xac_u8])
+    getter lpVtbl : IRTCPortManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCPortManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3909,17 +4109,21 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionPortManagementVtable,
-    query_interface : Proc(IRTCSessionPortManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionPortManagement*, UInt32),
-    release : Proc(IRTCSessionPortManagement*, UInt32),
-    set_port_manager : Proc(IRTCSessionPortManagement*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionPortManagementVtable
+    getter query_interface : Proc(IRTCSessionPortManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionPortManagement*, UInt32)
+    getter release : Proc(IRTCSessionPortManagement*, UInt32)
+    getter set_port_manager : Proc(IRTCSessionPortManagement*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_port_manager)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionPortManagement, lpVtbl : IRTCSessionPortManagementVtable* do
+  struct IRTCSessionPortManagement
     GUID = LibC::GUID.new(0xa072f1d6_u32, 0x286_u16, 0x4e1f_u16, StaticArray[0x85_u8, 0xf2_u8, 0x17_u8, 0xa2_u8, 0x94_u8, 0x84_u8, 0x56_u8, 0xec_u8])
+    getter lpVtbl : IRTCSessionPortManagementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionPortManagement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3936,19 +4140,23 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCClientPortManagementVtable,
-    query_interface : Proc(IRTCClientPortManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCClientPortManagement*, UInt32),
-    release : Proc(IRTCClientPortManagement*, UInt32),
-    start_listen_address_and_port : Proc(IRTCClientPortManagement*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    stop_listen_address_and_port : Proc(IRTCClientPortManagement*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_port_range : Proc(IRTCClientPortManagement*, Win32cr::System::RealTimeCommunications::RTC_PORT_TYPE, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCClientPortManagementVtable
+    getter query_interface : Proc(IRTCClientPortManagement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCClientPortManagement*, UInt32)
+    getter release : Proc(IRTCClientPortManagement*, UInt32)
+    getter start_listen_address_and_port : Proc(IRTCClientPortManagement*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter stop_listen_address_and_port : Proc(IRTCClientPortManagement*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_port_range : Proc(IRTCClientPortManagement*, Win32cr::System::RealTimeCommunications::RTC_PORT_TYPE, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_listen_address_and_port, @stop_listen_address_and_port, @get_port_range)
+    end
+  end
 
   @[Extern]
-  record IRTCClientPortManagement, lpVtbl : IRTCClientPortManagementVtable* do
+  struct IRTCClientPortManagement
     GUID = LibC::GUID.new(0xd5df3f03_u32, 0x4bde_u16, 0x4417_u16, StaticArray[0xae_u8, 0xfe_u8, 0x71_u8, 0x17_u8, 0x7b_u8, 0xda_u8, 0xea_u8, 0x66_u8])
+    getter lpVtbl : IRTCClientPortManagementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCClientPortManagement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3971,18 +4179,22 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCUserSearchVtable,
-    query_interface : Proc(IRTCUserSearch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCUserSearch*, UInt32),
-    release : Proc(IRTCUserSearch*, UInt32),
-    create_query : Proc(IRTCUserSearch*, Void**, Win32cr::Foundation::HRESULT),
-    execute_search : Proc(IRTCUserSearch*, Void*, Void*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IRTCUserSearchVtable
+    getter query_interface : Proc(IRTCUserSearch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCUserSearch*, UInt32)
+    getter release : Proc(IRTCUserSearch*, UInt32)
+    getter create_query : Proc(IRTCUserSearch*, Void**, Win32cr::Foundation::HRESULT)
+    getter execute_search : Proc(IRTCUserSearch*, Void*, Void*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_query, @execute_search)
+    end
+  end
 
   @[Extern]
-  record IRTCUserSearch, lpVtbl : IRTCUserSearchVtable* do
+  struct IRTCUserSearch
     GUID = LibC::GUID.new(0xb619882b_u32, 0x860c_u16, 0x4db4_u16, StaticArray[0xbe_u8, 0x1b_u8, 0x69_u8, 0x3b_u8, 0x65_u8, 0x5_u8, 0xbb_u8, 0xe5_u8])
+    getter lpVtbl : IRTCUserSearchVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCUserSearch*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4002,23 +4214,27 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCUserSearchQueryVtable,
-    query_interface : Proc(IRTCUserSearchQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCUserSearchQuery*, UInt32),
-    release : Proc(IRTCUserSearchQuery*, UInt32),
-    put_SearchTerm : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SearchTerm : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SearchTerms : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SearchPreference : Proc(IRTCUserSearchQuery*, Win32cr::System::RealTimeCommunications::RTC_USER_SEARCH_PREFERENCE, Int32, Win32cr::Foundation::HRESULT),
-    get_SearchPreference : Proc(IRTCUserSearchQuery*, Win32cr::System::RealTimeCommunications::RTC_USER_SEARCH_PREFERENCE, Int32*, Win32cr::Foundation::HRESULT),
-    put_SearchDomain : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SearchDomain : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCUserSearchQueryVtable
+    getter query_interface : Proc(IRTCUserSearchQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCUserSearchQuery*, UInt32)
+    getter release : Proc(IRTCUserSearchQuery*, UInt32)
+    getter put_SearchTerm : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SearchTerm : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SearchTerms : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SearchPreference : Proc(IRTCUserSearchQuery*, Win32cr::System::RealTimeCommunications::RTC_USER_SEARCH_PREFERENCE, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SearchPreference : Proc(IRTCUserSearchQuery*, Win32cr::System::RealTimeCommunications::RTC_USER_SEARCH_PREFERENCE, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SearchDomain : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SearchDomain : Proc(IRTCUserSearchQuery*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_SearchTerm, @get_SearchTerm, @get_SearchTerms, @put_SearchPreference, @get_SearchPreference, @put_SearchDomain, @get_SearchDomain)
+    end
+  end
 
   @[Extern]
-  record IRTCUserSearchQuery, lpVtbl : IRTCUserSearchQueryVtable* do
+  struct IRTCUserSearchQuery
     GUID = LibC::GUID.new(0x288300f5_u32, 0xd23a_u16, 0x4365_u16, StaticArray[0x9a_u8, 0x73_u8, 0x99_u8, 0x85_u8, 0xc9_u8, 0x8c_u8, 0x28_u8, 0x81_u8])
+    getter lpVtbl : IRTCUserSearchQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCUserSearchQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4053,17 +4269,21 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCUserSearchResultVtable,
-    query_interface : Proc(IRTCUserSearchResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCUserSearchResult*, UInt32),
-    release : Proc(IRTCUserSearchResult*, UInt32),
-    get_Value : Proc(IRTCUserSearchResult*, Win32cr::System::RealTimeCommunications::RTC_USER_SEARCH_COLUMN, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCUserSearchResultVtable
+    getter query_interface : Proc(IRTCUserSearchResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCUserSearchResult*, UInt32)
+    getter release : Proc(IRTCUserSearchResult*, UInt32)
+    getter get_Value : Proc(IRTCUserSearchResult*, Win32cr::System::RealTimeCommunications::RTC_USER_SEARCH_COLUMN, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Value)
+    end
+  end
 
   @[Extern]
-  record IRTCUserSearchResult, lpVtbl : IRTCUserSearchResultVtable* do
+  struct IRTCUserSearchResult
     GUID = LibC::GUID.new(0x851278b2_u32, 0x9592_u16, 0x480f_u16, StaticArray[0x8d_u8, 0xb5_u8, 0x2d_u8, 0xe8_u8, 0x6b_u8, 0x26_u8, 0xb5_u8, 0x4d_u8])
+    getter lpVtbl : IRTCUserSearchResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCUserSearchResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4080,20 +4300,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCEnumUserSearchResultsVtable,
-    query_interface : Proc(IRTCEnumUserSearchResults*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCEnumUserSearchResults*, UInt32),
-    release : Proc(IRTCEnumUserSearchResults*, UInt32),
-    next__ : Proc(IRTCEnumUserSearchResults*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IRTCEnumUserSearchResults*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IRTCEnumUserSearchResults*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IRTCEnumUserSearchResults*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCEnumUserSearchResultsVtable
+    getter query_interface : Proc(IRTCEnumUserSearchResults*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCEnumUserSearchResults*, UInt32)
+    getter release : Proc(IRTCEnumUserSearchResults*, UInt32)
+    getter next__ : Proc(IRTCEnumUserSearchResults*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IRTCEnumUserSearchResults*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IRTCEnumUserSearchResults*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IRTCEnumUserSearchResults*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IRTCEnumUserSearchResults, lpVtbl : IRTCEnumUserSearchResultsVtable* do
+  struct IRTCEnumUserSearchResults
     GUID = LibC::GUID.new(0x83d4d877_u32, 0xaa5d_u16, 0x4a5b_u16, StaticArray[0x8d_u8, 0xe_u8, 0x0_u8, 0x2a_u8, 0x80_u8, 0x67_u8, 0xe0_u8, 0xe8_u8])
+    getter lpVtbl : IRTCEnumUserSearchResultsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCEnumUserSearchResults*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4119,27 +4343,31 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCUserSearchResultsEventVtable,
-    query_interface : Proc(IRTCUserSearchResultsEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCUserSearchResultsEvent*, UInt32),
-    release : Proc(IRTCUserSearchResultsEvent*, UInt32),
-    get_type_info_count : Proc(IRTCUserSearchResultsEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCUserSearchResultsEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCUserSearchResultsEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCUserSearchResultsEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    enumerate_results : Proc(IRTCUserSearchResultsEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Results : Proc(IRTCUserSearchResultsEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IRTCUserSearchResultsEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Query : Proc(IRTCUserSearchResultsEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_Cookie : Proc(IRTCUserSearchResultsEvent*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCUserSearchResultsEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MoreAvailable : Proc(IRTCUserSearchResultsEvent*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCUserSearchResultsEventVtable
+    getter query_interface : Proc(IRTCUserSearchResultsEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCUserSearchResultsEvent*, UInt32)
+    getter release : Proc(IRTCUserSearchResultsEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCUserSearchResultsEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCUserSearchResultsEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCUserSearchResultsEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCUserSearchResultsEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enumerate_results : Proc(IRTCUserSearchResultsEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Results : Proc(IRTCUserSearchResultsEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IRTCUserSearchResultsEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Query : Proc(IRTCUserSearchResultsEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Cookie : Proc(IRTCUserSearchResultsEvent*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCUserSearchResultsEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MoreAvailable : Proc(IRTCUserSearchResultsEvent*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @enumerate_results, @get_Results, @get_Profile, @get_Query, @get_Cookie, @get_StatusCode, @get_MoreAvailable)
+    end
+  end
 
   @[Extern]
-  record IRTCUserSearchResultsEvent, lpVtbl : IRTCUserSearchResultsEventVtable* do
+  struct IRTCUserSearchResultsEvent
     GUID = LibC::GUID.new(0xd8c8c3cd_u32, 0x7fac_u16, 0x4088_u16, StaticArray[0x81_u8, 0xc5_u8, 0xc2_u8, 0x4c_u8, 0xbc_u8, 0x9_u8, 0x38_u8, 0xe3_u8])
+    getter lpVtbl : IRTCUserSearchResultsEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCUserSearchResultsEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4186,24 +4414,28 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionReferStatusEventVtable,
-    query_interface : Proc(IRTCSessionReferStatusEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionReferStatusEvent*, UInt32),
-    release : Proc(IRTCSessionReferStatusEvent*, UInt32),
-    get_type_info_count : Proc(IRTCSessionReferStatusEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCSessionReferStatusEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCSessionReferStatusEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCSessionReferStatusEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCSessionReferStatusEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReferStatus : Proc(IRTCSessionReferStatusEvent*, Win32cr::System::RealTimeCommunications::RTC_SESSION_REFER_STATUS*, Win32cr::Foundation::HRESULT),
-    get_StatusCode : Proc(IRTCSessionReferStatusEvent*, Int32*, Win32cr::Foundation::HRESULT),
-    get_StatusText : Proc(IRTCSessionReferStatusEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionReferStatusEventVtable
+    getter query_interface : Proc(IRTCSessionReferStatusEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionReferStatusEvent*, UInt32)
+    getter release : Proc(IRTCSessionReferStatusEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCSessionReferStatusEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCSessionReferStatusEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCSessionReferStatusEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCSessionReferStatusEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCSessionReferStatusEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReferStatus : Proc(IRTCSessionReferStatusEvent*, Win32cr::System::RealTimeCommunications::RTC_SESSION_REFER_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_StatusCode : Proc(IRTCSessionReferStatusEvent*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_StatusText : Proc(IRTCSessionReferStatusEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_ReferStatus, @get_StatusCode, @get_StatusText)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionReferStatusEvent, lpVtbl : IRTCSessionReferStatusEventVtable* do
+  struct IRTCSessionReferStatusEvent
     GUID = LibC::GUID.new(0x3d8fc2cd_u32, 0x5d76_u16, 0x44ab_u16, StaticArray[0xbb_u8, 0x68_u8, 0x2a_u8, 0x80_u8, 0x35_u8, 0x3b_u8, 0x34_u8, 0xa2_u8])
+    getter lpVtbl : IRTCSessionReferStatusEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionReferStatusEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4241,27 +4473,31 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionReferredEventVtable,
-    query_interface : Proc(IRTCSessionReferredEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionReferredEvent*, UInt32),
-    release : Proc(IRTCSessionReferredEvent*, UInt32),
-    get_type_info_count : Proc(IRTCSessionReferredEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCSessionReferredEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCSessionReferredEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCSessionReferredEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Session : Proc(IRTCSessionReferredEvent*, Void**, Win32cr::Foundation::HRESULT),
-    get_ReferredByURI : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ReferToURI : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ReferCookie : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    accept : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::HRESULT),
-    reject : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::HRESULT),
-    set_referred_session_state : Proc(IRTCSessionReferredEvent*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionReferredEventVtable
+    getter query_interface : Proc(IRTCSessionReferredEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionReferredEvent*, UInt32)
+    getter release : Proc(IRTCSessionReferredEvent*, UInt32)
+    getter get_type_info_count : Proc(IRTCSessionReferredEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCSessionReferredEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCSessionReferredEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCSessionReferredEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Session : Proc(IRTCSessionReferredEvent*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ReferredByURI : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ReferToURI : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ReferCookie : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter accept : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::HRESULT)
+    getter reject : Proc(IRTCSessionReferredEvent*, Win32cr::Foundation::HRESULT)
+    getter set_referred_session_state : Proc(IRTCSessionReferredEvent*, Win32cr::System::RealTimeCommunications::RTC_SESSION_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Session, @get_ReferredByURI, @get_ReferToURI, @get_ReferCookie, @accept, @reject, @set_referred_session_state)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionReferredEvent, lpVtbl : IRTCSessionReferredEventVtable* do
+  struct IRTCSessionReferredEvent
     GUID = LibC::GUID.new(0x176a6828_u32, 0x4fcc_u16, 0x4f28_u16, StaticArray[0xa8_u8, 0x62_u8, 0x4_u8, 0x59_u8, 0x7a_u8, 0x6c_u8, 0xf1_u8, 0xc4_u8])
+    getter lpVtbl : IRTCSessionReferredEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionReferredEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4308,17 +4544,21 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCSessionDescriptionManagerVtable,
-    query_interface : Proc(IRTCSessionDescriptionManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCSessionDescriptionManager*, UInt32),
-    release : Proc(IRTCSessionDescriptionManager*, UInt32),
-    evaluate_session_description : Proc(IRTCSessionDescriptionManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCSessionDescriptionManagerVtable
+    getter query_interface : Proc(IRTCSessionDescriptionManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCSessionDescriptionManager*, UInt32)
+    getter release : Proc(IRTCSessionDescriptionManager*, UInt32)
+    getter evaluate_session_description : Proc(IRTCSessionDescriptionManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @evaluate_session_description)
+    end
+  end
 
   @[Extern]
-  record IRTCSessionDescriptionManager, lpVtbl : IRTCSessionDescriptionManagerVtable* do
+  struct IRTCSessionDescriptionManager
     GUID = LibC::GUID.new(0xba7f518e_u32, 0xd336_u16, 0x4070_u16, StaticArray[0x93_u8, 0xa6_u8, 0x86_u8, 0x53_u8, 0x95_u8, 0xc8_u8, 0x43_u8, 0xf9_u8])
+    getter lpVtbl : IRTCSessionDescriptionManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCSessionDescriptionManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4335,20 +4575,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCEnumPresenceDevicesVtable,
-    query_interface : Proc(IRTCEnumPresenceDevices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCEnumPresenceDevices*, UInt32),
-    release : Proc(IRTCEnumPresenceDevices*, UInt32),
-    next__ : Proc(IRTCEnumPresenceDevices*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IRTCEnumPresenceDevices*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IRTCEnumPresenceDevices*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IRTCEnumPresenceDevices*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRTCEnumPresenceDevicesVtable
+    getter query_interface : Proc(IRTCEnumPresenceDevices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCEnumPresenceDevices*, UInt32)
+    getter release : Proc(IRTCEnumPresenceDevices*, UInt32)
+    getter next__ : Proc(IRTCEnumPresenceDevices*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IRTCEnumPresenceDevices*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IRTCEnumPresenceDevices*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IRTCEnumPresenceDevices*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @reset, @skip, @clone)
+    end
+  end
 
   @[Extern]
-  record IRTCEnumPresenceDevices, lpVtbl : IRTCEnumPresenceDevicesVtable* do
+  struct IRTCEnumPresenceDevices
     GUID = LibC::GUID.new(0x708c2ab7_u32, 0x8bf8_u16, 0x42f8_u16, StaticArray[0x8c_u8, 0x7d_u8, 0x63_u8, 0x51_u8, 0x97_u8, 0xad_u8, 0x55_u8, 0x39_u8])
+    getter lpVtbl : IRTCEnumPresenceDevicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCEnumPresenceDevices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4374,20 +4618,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCPresenceDeviceVtable,
-    query_interface : Proc(IRTCPresenceDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCPresenceDevice*, UInt32),
-    release : Proc(IRTCPresenceDevice*, UInt32),
-    get_Status : Proc(IRTCPresenceDevice*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::HRESULT),
-    get_Notes : Proc(IRTCPresenceDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PresenceProperty : Proc(IRTCPresenceDevice*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_presence_data : Proc(IRTCPresenceDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCPresenceDeviceVtable
+    getter query_interface : Proc(IRTCPresenceDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCPresenceDevice*, UInt32)
+    getter release : Proc(IRTCPresenceDevice*, UInt32)
+    getter get_Status : Proc(IRTCPresenceDevice*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_Notes : Proc(IRTCPresenceDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PresenceProperty : Proc(IRTCPresenceDevice*, Win32cr::System::RealTimeCommunications::RTC_PRESENCE_PROPERTY, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_presence_data : Proc(IRTCPresenceDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Status, @get_Notes, @get_PresenceProperty, @get_presence_data)
+    end
+  end
 
   @[Extern]
-  record IRTCPresenceDevice, lpVtbl : IRTCPresenceDeviceVtable* do
+  struct IRTCPresenceDevice
     GUID = LibC::GUID.new(0xbc6a90dd_u32, 0xad9a_u16, 0x48da_u16, StaticArray[0x9b_u8, 0xc_u8, 0x25_u8, 0x15_u8, 0xe3_u8, 0x85_u8, 0x21_u8, 0xad_u8])
+    getter lpVtbl : IRTCPresenceDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCPresenceDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4413,20 +4661,24 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record IRTCDispatchEventNotificationVtable,
-    query_interface : Proc(IRTCDispatchEventNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRTCDispatchEventNotification*, UInt32),
-    release : Proc(IRTCDispatchEventNotification*, UInt32),
-    get_type_info_count : Proc(IRTCDispatchEventNotification*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRTCDispatchEventNotification*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRTCDispatchEventNotification*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRTCDispatchEventNotification*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRTCDispatchEventNotificationVtable
+    getter query_interface : Proc(IRTCDispatchEventNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRTCDispatchEventNotification*, UInt32)
+    getter release : Proc(IRTCDispatchEventNotification*, UInt32)
+    getter get_type_info_count : Proc(IRTCDispatchEventNotification*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRTCDispatchEventNotification*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRTCDispatchEventNotification*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRTCDispatchEventNotification*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IRTCDispatchEventNotification, lpVtbl : IRTCDispatchEventNotificationVtable* do
+  struct IRTCDispatchEventNotification
     GUID = LibC::GUID.new(0x176ddfbe_u32, 0xfec0_u16, 0x4d55_u16, StaticArray[0xbc_u8, 0x87_u8, 0x84_u8, 0xcf_u8, 0xf1_u8, 0xef_u8, 0x7f_u8, 0x91_u8])
+    getter lpVtbl : IRTCDispatchEventNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRTCDispatchEventNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4452,18 +4704,22 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record ITransportSettingsInternalVtable,
-    query_interface : Proc(ITransportSettingsInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITransportSettingsInternal*, UInt32),
-    release : Proc(ITransportSettingsInternal*, UInt32),
-    apply_setting : Proc(ITransportSettingsInternal*, Win32cr::System::RealTimeCommunications::TRANSPORT_SETTING*, Win32cr::Foundation::HRESULT),
-    query_setting : Proc(ITransportSettingsInternal*, Win32cr::System::RealTimeCommunications::TRANSPORT_SETTING*, Win32cr::Foundation::HRESULT)
-
+  struct ITransportSettingsInternalVtable
+    getter query_interface : Proc(ITransportSettingsInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITransportSettingsInternal*, UInt32)
+    getter release : Proc(ITransportSettingsInternal*, UInt32)
+    getter apply_setting : Proc(ITransportSettingsInternal*, Win32cr::System::RealTimeCommunications::TRANSPORT_SETTING*, Win32cr::Foundation::HRESULT)
+    getter query_setting : Proc(ITransportSettingsInternal*, Win32cr::System::RealTimeCommunications::TRANSPORT_SETTING*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @apply_setting, @query_setting)
+    end
+  end
 
   @[Extern]
-  record ITransportSettingsInternal, lpVtbl : ITransportSettingsInternalVtable* do
+  struct ITransportSettingsInternal
     GUID = LibC::GUID.new(0x5123e076_u32, 0x29e3_u16, 0x4bfd_u16, StaticArray[0x84_u8, 0xfe_u8, 0x1_u8, 0x92_u8, 0xd4_u8, 0x11_u8, 0xe3_u8, 0xe8_u8])
+    getter lpVtbl : ITransportSettingsInternalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITransportSettingsInternal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4483,18 +4739,22 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record INetworkTransportSettingsVtable,
-    query_interface : Proc(INetworkTransportSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkTransportSettings*, UInt32),
-    release : Proc(INetworkTransportSettings*, UInt32),
-    apply_setting : Proc(INetworkTransportSettings*, Win32cr::Networking::WinSock::TRANSPORT_SETTING_ID*, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    query_setting : Proc(INetworkTransportSettings*, Win32cr::Networking::WinSock::TRANSPORT_SETTING_ID*, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
-
+  struct INetworkTransportSettingsVtable
+    getter query_interface : Proc(INetworkTransportSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkTransportSettings*, UInt32)
+    getter release : Proc(INetworkTransportSettings*, UInt32)
+    getter apply_setting : Proc(INetworkTransportSettings*, Win32cr::Networking::WinSock::TRANSPORT_SETTING_ID*, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter query_setting : Proc(INetworkTransportSettings*, Win32cr::Networking::WinSock::TRANSPORT_SETTING_ID*, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @apply_setting, @query_setting)
+    end
+  end
 
   @[Extern]
-  record INetworkTransportSettings, lpVtbl : INetworkTransportSettingsVtable* do
+  struct INetworkTransportSettings
     GUID = LibC::GUID.new(0x5e7abb2c_u32, 0xf2c1_u16, 0x4a61_u16, StaticArray[0xbd_u8, 0x35_u8, 0xde_u8, 0xb7_u8, 0xa0_u8, 0x8a_u8, 0xb0_u8, 0xf1_u8])
+    getter lpVtbl : INetworkTransportSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkTransportSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4514,18 +4774,22 @@ module Win32cr::System::RealTimeCommunications
   end
 
   @[Extern]
-
-  record INotificationTransportSyncVtable,
-    query_interface : Proc(INotificationTransportSync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INotificationTransportSync*, UInt32),
-    release : Proc(INotificationTransportSync*, UInt32),
-    complete_delivery : Proc(INotificationTransportSync*, Win32cr::Foundation::HRESULT),
-    flush : Proc(INotificationTransportSync*, Win32cr::Foundation::HRESULT)
-
+  struct INotificationTransportSyncVtable
+    getter query_interface : Proc(INotificationTransportSync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INotificationTransportSync*, UInt32)
+    getter release : Proc(INotificationTransportSync*, UInt32)
+    getter complete_delivery : Proc(INotificationTransportSync*, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(INotificationTransportSync*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @complete_delivery, @flush)
+    end
+  end
 
   @[Extern]
-  record INotificationTransportSync, lpVtbl : INotificationTransportSyncVtable* do
+  struct INotificationTransportSync
     GUID = LibC::GUID.new(0x79eb1402_u32, 0xab8_u16, 0x49c0_u16, StaticArray[0x9e_u8, 0x14_u8, 0xa1_u8, 0xae_u8, 0x4b_u8, 0xa9_u8, 0x30_u8, 0x58_u8])
+    getter lpVtbl : INotificationTransportSyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INotificationTransportSync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -51,7 +51,7 @@ module Win32cr::Storage::DistributedFileSystem
     DFS_NAMESPACE_VERSION_ORIGIN_DOMAIN = 2_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DFS_INFO_1_32
     property entry_path : UInt32
@@ -60,7 +60,7 @@ module Win32cr::Storage::DistributedFileSystem
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DFS_INFO_2_32
     property entry_path : UInt32
@@ -72,7 +72,7 @@ module Win32cr::Storage::DistributedFileSystem
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DFS_STORAGE_INFO_0_32
     property state : UInt32
@@ -83,7 +83,7 @@ module Win32cr::Storage::DistributedFileSystem
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DFS_INFO_3_32
     property entry_path : UInt32
@@ -96,7 +96,7 @@ module Win32cr::Storage::DistributedFileSystem
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DFS_INFO_4_32
     property entry_path : UInt32

@@ -6,13 +6,13 @@ module Win32cr::System::Js
   extend self
   alias JsMemoryAllocationCallback = Proc(Void*, Win32cr::System::Js::JsMemoryEventType, LibC::UIntPtrT, Bool)
 
-  alias JsBeforeCollectCallback = Proc(Void*, Void)
+  alias JsBeforeCollectCallback = Proc(Void*, Nil)
 
-  alias JsBackgroundWorkItemCallback = Proc(Void*, Void)
+  alias JsBackgroundWorkItemCallback = Proc(Void*, Nil)
 
   alias JsThreadServiceCallback = Proc(Win32cr::System::Js::JsBackgroundWorkItemCallback, Void*, Bool)
 
-  alias JsFinalizeCallback = Proc(Void*, Void)
+  alias JsFinalizeCallback = Proc(Void*, Nil)
 
   alias JsNativeFunction = Proc(Void*, Bool, Void**, UInt16, Void*, Void*)
 
@@ -79,7 +79,7 @@ module Win32cr::System::Js
     JsArray = 8_i32
   end
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def jsCreateContext(runtime : Void*, debugApplication : Void*, newContext : Void**) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
     C.JsCreateContext(runtime, debugApplication, newContext)
@@ -87,7 +87,7 @@ module Win32cr::System::Js
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def jsStartDebugging(debugApplication : Void*) : Win32cr::System::Js::JsErrorCode
     {% if !flag?(:docs) %}
     C.JsStartDebugging(debugApplication)
@@ -612,12 +612,12 @@ module Win32cr::System::Js
   @[Link("chakra")]
   {% if !flag?(:docs) %}
   lib C
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun JsCreateContext(runtime : Void*, debugApplication : Void*, newContext : Void**) : Win32cr::System::Js::JsErrorCode
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun JsStartDebugging(debugApplication : Void*) : Win32cr::System::Js::JsErrorCode
     {% end %}

@@ -88,7 +88,7 @@ module Win32cr::NetworkManagement::NetBios
   NRC_PENDING = 255_u32
 
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct NCB
     property ncb_command : UInt8

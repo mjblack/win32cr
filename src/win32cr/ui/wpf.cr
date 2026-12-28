@@ -55,20 +55,24 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectConnectorInfoVtable,
-    query_interface : Proc(IMILBitmapEffectConnectorInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectConnectorInfo*, UInt32),
-    release : Proc(IMILBitmapEffectConnectorInfo*, UInt32),
-    get_index : Proc(IMILBitmapEffectConnectorInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_optimal_format : Proc(IMILBitmapEffectConnectorInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_number_formats : Proc(IMILBitmapEffectConnectorInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IMILBitmapEffectConnectorInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectConnectorInfoVtable
+    getter query_interface : Proc(IMILBitmapEffectConnectorInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectConnectorInfo*, UInt32)
+    getter release : Proc(IMILBitmapEffectConnectorInfo*, UInt32)
+    getter get_index : Proc(IMILBitmapEffectConnectorInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_optimal_format : Proc(IMILBitmapEffectConnectorInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_number_formats : Proc(IMILBitmapEffectConnectorInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IMILBitmapEffectConnectorInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_index, @get_optimal_format, @get_number_formats, @get_format)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectConnectorInfo, lpVtbl : IMILBitmapEffectConnectorInfoVtable* do
+  struct IMILBitmapEffectConnectorInfo
     GUID = LibC::GUID.new(0xf66d2e4b_u32, 0xb46b_u16, 0x42fc_u16, StaticArray[0x85_u8, 0x9e_u8, 0x3d_u8, 0xa0_u8, 0xec_u8, 0xdb_u8, 0x3c_u8, 0x43_u8])
+    getter lpVtbl : IMILBitmapEffectConnectorInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectConnectorInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -94,20 +98,24 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectConnectionsInfoVtable,
-    query_interface : Proc(IMILBitmapEffectConnectionsInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectConnectionsInfo*, UInt32),
-    release : Proc(IMILBitmapEffectConnectionsInfo*, UInt32),
-    get_number_inputs : Proc(IMILBitmapEffectConnectionsInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_number_outputs : Proc(IMILBitmapEffectConnectionsInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_input_connector_info : Proc(IMILBitmapEffectConnectionsInfo*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_output_connector_info : Proc(IMILBitmapEffectConnectionsInfo*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectConnectionsInfoVtable
+    getter query_interface : Proc(IMILBitmapEffectConnectionsInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectConnectionsInfo*, UInt32)
+    getter release : Proc(IMILBitmapEffectConnectionsInfo*, UInt32)
+    getter get_number_inputs : Proc(IMILBitmapEffectConnectionsInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_number_outputs : Proc(IMILBitmapEffectConnectionsInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_input_connector_info : Proc(IMILBitmapEffectConnectionsInfo*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_output_connector_info : Proc(IMILBitmapEffectConnectionsInfo*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_number_inputs, @get_number_outputs, @get_input_connector_info, @get_output_connector_info)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectConnectionsInfo, lpVtbl : IMILBitmapEffectConnectionsInfoVtable* do
+  struct IMILBitmapEffectConnectionsInfo
     GUID = LibC::GUID.new(0x476b538a_u32, 0xc765_u16, 0x4237_u16, StaticArray[0xba_u8, 0x4a_u8, 0xd6_u8, 0xa8_u8, 0x80_u8, 0xff_u8, 0xc_u8, 0xfc_u8])
+    getter lpVtbl : IMILBitmapEffectConnectionsInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectConnectionsInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -133,18 +141,22 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectConnectionsVtable,
-    query_interface : Proc(IMILBitmapEffectConnections*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectConnections*, UInt32),
-    release : Proc(IMILBitmapEffectConnections*, UInt32),
-    get_input_connector : Proc(IMILBitmapEffectConnections*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_output_connector : Proc(IMILBitmapEffectConnections*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectConnectionsVtable
+    getter query_interface : Proc(IMILBitmapEffectConnections*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectConnections*, UInt32)
+    getter release : Proc(IMILBitmapEffectConnections*, UInt32)
+    getter get_input_connector : Proc(IMILBitmapEffectConnections*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_output_connector : Proc(IMILBitmapEffectConnections*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_connector, @get_output_connector)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectConnections, lpVtbl : IMILBitmapEffectConnectionsVtable* do
+  struct IMILBitmapEffectConnections
     GUID = LibC::GUID.new(0xc2b5d861_u32, 0x9b1a_u16, 0x4374_u16, StaticArray[0x89_u8, 0xb0_u8, 0xde_u8, 0xc4_u8, 0x87_u8, 0x4d_u8, 0x6a_u8, 0x81_u8])
+    getter lpVtbl : IMILBitmapEffectConnectionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectConnections*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -164,19 +176,23 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectVtable,
-    query_interface : Proc(IMILBitmapEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffect*, UInt32),
-    release : Proc(IMILBitmapEffect*, UInt32),
-    get_output : Proc(IMILBitmapEffect*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_parent_effect : Proc(IMILBitmapEffect*, Void**, Win32cr::Foundation::HRESULT),
-    set_input_source : Proc(IMILBitmapEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectVtable
+    getter query_interface : Proc(IMILBitmapEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffect*, UInt32)
+    getter release : Proc(IMILBitmapEffect*, UInt32)
+    getter get_output : Proc(IMILBitmapEffect*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent_effect : Proc(IMILBitmapEffect*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_input_source : Proc(IMILBitmapEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_output, @get_parent_effect, @set_input_source)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffect, lpVtbl : IMILBitmapEffectVtable* do
+  struct IMILBitmapEffect
     GUID = LibC::GUID.new(0x8a6ff321_u32, 0xc944_u16, 0x4a1b_u16, StaticArray[0x99_u8, 0x44_u8, 0x99_u8, 0x54_u8, 0xaf_u8, 0x30_u8, 0x12_u8, 0x58_u8])
+    getter lpVtbl : IMILBitmapEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -199,23 +215,27 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectImplVtable,
-    query_interface : Proc(IMILBitmapEffectImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectImpl*, UInt32),
-    release : Proc(IMILBitmapEffectImpl*, UInt32),
-    is_in_place_modification_allowed : Proc(IMILBitmapEffectImpl*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_parent_effect : Proc(IMILBitmapEffectImpl*, Void*, Win32cr::Foundation::HRESULT),
-    get_input_source : Proc(IMILBitmapEffectImpl*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_input_source_bounds : Proc(IMILBitmapEffectImpl*, UInt32, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT),
-    get_input_bitmap_source : Proc(IMILBitmapEffectImpl*, UInt32, Void*, Win32cr::Foundation::VARIANT_BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    get_output_bitmap_source : Proc(IMILBitmapEffectImpl*, UInt32, Void*, Win32cr::Foundation::VARIANT_BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IMILBitmapEffectImpl*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectImplVtable
+    getter query_interface : Proc(IMILBitmapEffectImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectImpl*, UInt32)
+    getter release : Proc(IMILBitmapEffectImpl*, UInt32)
+    getter is_in_place_modification_allowed : Proc(IMILBitmapEffectImpl*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_parent_effect : Proc(IMILBitmapEffectImpl*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_input_source : Proc(IMILBitmapEffectImpl*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_input_source_bounds : Proc(IMILBitmapEffectImpl*, UInt32, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT)
+    getter get_input_bitmap_source : Proc(IMILBitmapEffectImpl*, UInt32, Void*, Win32cr::Foundation::VARIANT_BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_output_bitmap_source : Proc(IMILBitmapEffectImpl*, UInt32, Void*, Win32cr::Foundation::VARIANT_BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IMILBitmapEffectImpl*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_in_place_modification_allowed, @set_parent_effect, @get_input_source, @get_input_source_bounds, @get_input_bitmap_source, @get_output_bitmap_source, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectImpl, lpVtbl : IMILBitmapEffectImplVtable* do
+  struct IMILBitmapEffectImpl
     GUID = LibC::GUID.new(0xcc2468f2_u32, 0x9936_u16, 0x47be_u16, StaticArray[0xb4_u8, 0xaf_u8, 0x6_u8, 0xb5_u8, 0xdf_u8, 0x5d_u8, 0xbc_u8, 0xbb_u8])
+    getter lpVtbl : IMILBitmapEffectImplVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectImpl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -250,19 +270,23 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectGroupVtable,
-    query_interface : Proc(IMILBitmapEffectGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectGroup*, UInt32),
-    release : Proc(IMILBitmapEffectGroup*, UInt32),
-    get_interior_input_connector : Proc(IMILBitmapEffectGroup*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_interior_output_connector : Proc(IMILBitmapEffectGroup*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IMILBitmapEffectGroup*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectGroupVtable
+    getter query_interface : Proc(IMILBitmapEffectGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectGroup*, UInt32)
+    getter release : Proc(IMILBitmapEffectGroup*, UInt32)
+    getter get_interior_input_connector : Proc(IMILBitmapEffectGroup*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_interior_output_connector : Proc(IMILBitmapEffectGroup*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IMILBitmapEffectGroup*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_interior_input_connector, @get_interior_output_connector, @add)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectGroup, lpVtbl : IMILBitmapEffectGroupVtable* do
+  struct IMILBitmapEffectGroup
     GUID = LibC::GUID.new(0x2f952360_u32, 0x698a_u16, 0x4ac6_u16, StaticArray[0x81_u8, 0xa1_u8, 0xbc_u8, 0xfd_u8, 0xf0_u8, 0x8e_u8, 0xb8_u8, 0xe8_u8])
+    getter lpVtbl : IMILBitmapEffectGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -285,19 +309,23 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectGroupImplVtable,
-    query_interface : Proc(IMILBitmapEffectGroupImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectGroupImpl*, UInt32),
-    release : Proc(IMILBitmapEffectGroupImpl*, UInt32),
-    preprocess : Proc(IMILBitmapEffectGroupImpl*, Void*, Win32cr::Foundation::HRESULT),
-    get_number_children : Proc(IMILBitmapEffectGroupImpl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_children : Proc(IMILBitmapEffectGroupImpl*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectGroupImplVtable
+    getter query_interface : Proc(IMILBitmapEffectGroupImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectGroupImpl*, UInt32)
+    getter release : Proc(IMILBitmapEffectGroupImpl*, UInt32)
+    getter preprocess : Proc(IMILBitmapEffectGroupImpl*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_number_children : Proc(IMILBitmapEffectGroupImpl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_children : Proc(IMILBitmapEffectGroupImpl*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @preprocess, @get_number_children, @get_children)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectGroupImpl, lpVtbl : IMILBitmapEffectGroupImplVtable* do
+  struct IMILBitmapEffectGroupImpl
     GUID = LibC::GUID.new(0x78fed518_u32, 0x1cfc_u16, 0x4807_u16, StaticArray[0x8b_u8, 0x85_u8, 0x6b_u8, 0x6e_u8, 0x51_u8, 0x39_u8, 0x8f_u8, 0x62_u8])
+    getter lpVtbl : IMILBitmapEffectGroupImplVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectGroupImpl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -320,24 +348,28 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectRenderContextVtable,
-    query_interface : Proc(IMILBitmapEffectRenderContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectRenderContext*, UInt32),
-    release : Proc(IMILBitmapEffectRenderContext*, UInt32),
-    set_output_pixel_format : Proc(IMILBitmapEffectRenderContext*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_output_pixel_format : Proc(IMILBitmapEffectRenderContext*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_use_software_renderer : Proc(IMILBitmapEffectRenderContext*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_initial_transform : Proc(IMILBitmapEffectRenderContext*, Win32cr::UI::Wpf::MILMatrixF*, Win32cr::Foundation::HRESULT),
-    get_final_transform : Proc(IMILBitmapEffectRenderContext*, Win32cr::UI::Wpf::MILMatrixF*, Win32cr::Foundation::HRESULT),
-    set_output_dpi : Proc(IMILBitmapEffectRenderContext*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    get_output_dpi : Proc(IMILBitmapEffectRenderContext*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    set_region_of_interest : Proc(IMILBitmapEffectRenderContext*, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectRenderContextVtable
+    getter query_interface : Proc(IMILBitmapEffectRenderContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectRenderContext*, UInt32)
+    getter release : Proc(IMILBitmapEffectRenderContext*, UInt32)
+    getter set_output_pixel_format : Proc(IMILBitmapEffectRenderContext*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_output_pixel_format : Proc(IMILBitmapEffectRenderContext*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_use_software_renderer : Proc(IMILBitmapEffectRenderContext*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_initial_transform : Proc(IMILBitmapEffectRenderContext*, Win32cr::UI::Wpf::MILMatrixF*, Win32cr::Foundation::HRESULT)
+    getter get_final_transform : Proc(IMILBitmapEffectRenderContext*, Win32cr::UI::Wpf::MILMatrixF*, Win32cr::Foundation::HRESULT)
+    getter set_output_dpi : Proc(IMILBitmapEffectRenderContext*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter get_output_dpi : Proc(IMILBitmapEffectRenderContext*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_region_of_interest : Proc(IMILBitmapEffectRenderContext*, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_output_pixel_format, @get_output_pixel_format, @set_use_software_renderer, @set_initial_transform, @get_final_transform, @set_output_dpi, @get_output_dpi, @set_region_of_interest)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectRenderContext, lpVtbl : IMILBitmapEffectRenderContextVtable* do
+  struct IMILBitmapEffectRenderContext
     GUID = LibC::GUID.new(0x12a2ec7e_u32, 0x2d33_u16, 0x44b2_u16, StaticArray[0xb3_u8, 0x34_u8, 0x1a_u8, 0xbb_u8, 0x78_u8, 0x46_u8, 0xe3_u8, 0x90_u8])
+    getter lpVtbl : IMILBitmapEffectRenderContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectRenderContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -375,21 +407,25 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectRenderContextImplVtable,
-    query_interface : Proc(IMILBitmapEffectRenderContextImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectRenderContextImpl*, UInt32),
-    release : Proc(IMILBitmapEffectRenderContextImpl*, UInt32),
-    get_use_software_renderer : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::UI::Wpf::MILMatrixF*, Win32cr::Foundation::HRESULT),
-    update_transform : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::UI::Wpf::MILMatrixF*, Win32cr::Foundation::HRESULT),
-    get_output_bounds : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT),
-    update_output_bounds : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectRenderContextImplVtable
+    getter query_interface : Proc(IMILBitmapEffectRenderContextImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectRenderContextImpl*, UInt32)
+    getter release : Proc(IMILBitmapEffectRenderContextImpl*, UInt32)
+    getter get_use_software_renderer : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::UI::Wpf::MILMatrixF*, Win32cr::Foundation::HRESULT)
+    getter update_transform : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::UI::Wpf::MILMatrixF*, Win32cr::Foundation::HRESULT)
+    getter get_output_bounds : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT)
+    getter update_output_bounds : Proc(IMILBitmapEffectRenderContextImpl*, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_use_software_renderer, @get_transform, @update_transform, @get_output_bounds, @update_output_bounds)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectRenderContextImpl, lpVtbl : IMILBitmapEffectRenderContextImplVtable* do
+  struct IMILBitmapEffectRenderContextImpl
     GUID = LibC::GUID.new(0x4d25accb_u32, 0x797d_u16, 0x4fd2_u16, StaticArray[0xb1_u8, 0x28_u8, 0xdf_u8, 0xfe_u8, 0xff_u8, 0x84_u8, 0xfc_u8, 0xc3_u8])
+    getter lpVtbl : IMILBitmapEffectRenderContextImplVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectRenderContextImpl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -418,19 +454,23 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectFactoryVtable,
-    query_interface : Proc(IMILBitmapEffectFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectFactory*, UInt32),
-    release : Proc(IMILBitmapEffectFactory*, UInt32),
-    create_effect : Proc(IMILBitmapEffectFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_context : Proc(IMILBitmapEffectFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect_outer : Proc(IMILBitmapEffectFactory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectFactoryVtable
+    getter query_interface : Proc(IMILBitmapEffectFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectFactory*, UInt32)
+    getter release : Proc(IMILBitmapEffectFactory*, UInt32)
+    getter create_effect : Proc(IMILBitmapEffectFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_context : Proc(IMILBitmapEffectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect_outer : Proc(IMILBitmapEffectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_effect, @create_context, @create_effect_outer)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectFactory, lpVtbl : IMILBitmapEffectFactoryVtable* do
+  struct IMILBitmapEffectFactory
     GUID = LibC::GUID.new(0x33a9df34_u32, 0xa403_u16, 0x4ec7_u16, StaticArray[0xb0_u8, 0x7e_u8, 0xbc_u8, 0x6_u8, 0x82_u8, 0x37_u8, 0x8_u8, 0x45_u8])
+    getter lpVtbl : IMILBitmapEffectFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -453,22 +493,26 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectPrimitiveVtable,
-    query_interface : Proc(IMILBitmapEffectPrimitive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectPrimitive*, UInt32),
-    release : Proc(IMILBitmapEffectPrimitive*, UInt32),
-    get_output : Proc(IMILBitmapEffectPrimitive*, UInt32, Void*, Win32cr::Foundation::VARIANT_BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    transform_point : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::UI::Wpf::MilPoint2D*, Win32cr::Foundation::VARIANT_BOOL, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    transform_rect : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::VARIANT_BOOL, Void*, Win32cr::Foundation::HRESULT),
-    has_affine_transform : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    has_inverse_transform : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_affine_matrix : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::Graphics::Dwm::MilMatrix3x2D*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectPrimitiveVtable
+    getter query_interface : Proc(IMILBitmapEffectPrimitive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectPrimitive*, UInt32)
+    getter release : Proc(IMILBitmapEffectPrimitive*, UInt32)
+    getter get_output : Proc(IMILBitmapEffectPrimitive*, UInt32, Void*, Win32cr::Foundation::VARIANT_BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter transform_point : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::UI::Wpf::MilPoint2D*, Win32cr::Foundation::VARIANT_BOOL, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter transform_rect : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::VARIANT_BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter has_affine_transform : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter has_inverse_transform : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_affine_matrix : Proc(IMILBitmapEffectPrimitive*, UInt32, Win32cr::Graphics::Dwm::MilMatrix3x2D*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_output, @transform_point, @transform_rect, @has_affine_transform, @has_inverse_transform, @get_affine_matrix)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectPrimitive, lpVtbl : IMILBitmapEffectPrimitiveVtable* do
+  struct IMILBitmapEffectPrimitive
     GUID = LibC::GUID.new(0x67e31025_u32, 0x3091_u16, 0x4dfc_u16, StaticArray[0x98_u8, 0xd6_u8, 0xdd_u8, 0x49_u8, 0x45_u8, 0x51_u8, 0x46_u8, 0x1d_u8])
+    getter lpVtbl : IMILBitmapEffectPrimitiveVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectPrimitive*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -500,18 +544,22 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectPrimitiveImplVtable,
-    query_interface : Proc(IMILBitmapEffectPrimitiveImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectPrimitiveImpl*, UInt32),
-    release : Proc(IMILBitmapEffectPrimitiveImpl*, UInt32),
-    is_dirty : Proc(IMILBitmapEffectPrimitiveImpl*, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    is_volatile : Proc(IMILBitmapEffectPrimitiveImpl*, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectPrimitiveImplVtable
+    getter query_interface : Proc(IMILBitmapEffectPrimitiveImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectPrimitiveImpl*, UInt32)
+    getter release : Proc(IMILBitmapEffectPrimitiveImpl*, UInt32)
+    getter is_dirty : Proc(IMILBitmapEffectPrimitiveImpl*, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_volatile : Proc(IMILBitmapEffectPrimitiveImpl*, UInt32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_dirty, @is_volatile)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectPrimitiveImpl, lpVtbl : IMILBitmapEffectPrimitiveImplVtable* do
+  struct IMILBitmapEffectPrimitiveImpl
     GUID = LibC::GUID.new(0xce41e00b_u32, 0xefa6_u16, 0x44e7_u16, StaticArray[0xb0_u8, 0x7_u8, 0xdd_u8, 0x4_u8, 0x2e_u8, 0x3a_u8, 0xe1_u8, 0x26_u8])
+    getter lpVtbl : IMILBitmapEffectPrimitiveImplVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectPrimitiveImpl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -531,20 +579,24 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectsVtable,
-    query_interface : Proc(IMILBitmapEffects*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffects*, UInt32),
-    release : Proc(IMILBitmapEffects*, UInt32),
-    _new_enum : Proc(IMILBitmapEffects*, Void**, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IMILBitmapEffects*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IMILBitmapEffects*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IMILBitmapEffects*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectsVtable
+    getter query_interface : Proc(IMILBitmapEffects*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffects*, UInt32)
+    getter release : Proc(IMILBitmapEffects*, UInt32)
+    getter _new_enum : Proc(IMILBitmapEffects*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IMILBitmapEffects*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IMILBitmapEffects*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IMILBitmapEffects*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @_new_enum, @get_Parent, @item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffects, lpVtbl : IMILBitmapEffectsVtable* do
+  struct IMILBitmapEffects
     GUID = LibC::GUID.new(0x51ac3dce_u32, 0x67c5_u16, 0x448b_u16, StaticArray[0x91_u8, 0x80_u8, 0xad_u8, 0x3e_u8, 0xab_u8, 0xdd_u8, 0xd5_u8, 0xdd_u8])
+    getter lpVtbl : IMILBitmapEffectsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffects*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -570,22 +622,26 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectConnectorVtable,
-    query_interface : Proc(IMILBitmapEffectConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectConnector*, UInt32),
-    release : Proc(IMILBitmapEffectConnector*, UInt32),
-    get_index : Proc(IMILBitmapEffectConnector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_optimal_format : Proc(IMILBitmapEffectConnector*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_number_formats : Proc(IMILBitmapEffectConnector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IMILBitmapEffectConnector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_connected : Proc(IMILBitmapEffectConnector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_bitmap_effect : Proc(IMILBitmapEffectConnector*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectConnectorVtable
+    getter query_interface : Proc(IMILBitmapEffectConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectConnector*, UInt32)
+    getter release : Proc(IMILBitmapEffectConnector*, UInt32)
+    getter get_index : Proc(IMILBitmapEffectConnector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_optimal_format : Proc(IMILBitmapEffectConnector*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_number_formats : Proc(IMILBitmapEffectConnector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IMILBitmapEffectConnector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_connected : Proc(IMILBitmapEffectConnector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_bitmap_effect : Proc(IMILBitmapEffectConnector*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_index, @get_optimal_format, @get_number_formats, @get_format, @is_connected, @get_bitmap_effect)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectConnector, lpVtbl : IMILBitmapEffectConnectorVtable* do
+  struct IMILBitmapEffectConnector
     GUID = LibC::GUID.new(0xf59567b3_u32, 0x76c1_u16, 0x4d47_u16, StaticArray[0xba_u8, 0x1e_u8, 0x79_u8, 0xf9_u8, 0x55_u8, 0xe3_u8, 0x50_u8, 0xef_u8])
+    getter lpVtbl : IMILBitmapEffectConnectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectConnector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -617,24 +673,28 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectInputConnectorVtable,
-    query_interface : Proc(IMILBitmapEffectInputConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectInputConnector*, UInt32),
-    release : Proc(IMILBitmapEffectInputConnector*, UInt32),
-    get_index : Proc(IMILBitmapEffectInputConnector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_optimal_format : Proc(IMILBitmapEffectInputConnector*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_number_formats : Proc(IMILBitmapEffectInputConnector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IMILBitmapEffectInputConnector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_connected : Proc(IMILBitmapEffectInputConnector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_bitmap_effect : Proc(IMILBitmapEffectInputConnector*, Void**, Win32cr::Foundation::HRESULT),
-    connect_to : Proc(IMILBitmapEffectInputConnector*, Void*, Win32cr::Foundation::HRESULT),
-    get_connection : Proc(IMILBitmapEffectInputConnector*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectInputConnectorVtable
+    getter query_interface : Proc(IMILBitmapEffectInputConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectInputConnector*, UInt32)
+    getter release : Proc(IMILBitmapEffectInputConnector*, UInt32)
+    getter get_index : Proc(IMILBitmapEffectInputConnector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_optimal_format : Proc(IMILBitmapEffectInputConnector*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_number_formats : Proc(IMILBitmapEffectInputConnector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IMILBitmapEffectInputConnector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_connected : Proc(IMILBitmapEffectInputConnector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_bitmap_effect : Proc(IMILBitmapEffectInputConnector*, Void**, Win32cr::Foundation::HRESULT)
+    getter connect_to : Proc(IMILBitmapEffectInputConnector*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_connection : Proc(IMILBitmapEffectInputConnector*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_index, @get_optimal_format, @get_number_formats, @get_format, @is_connected, @get_bitmap_effect, @connect_to, @get_connection)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectInputConnector, lpVtbl : IMILBitmapEffectInputConnectorVtable* do
+  struct IMILBitmapEffectInputConnector
     GUID = LibC::GUID.new(0xa9b4ecaa_u32, 0x7a3c_u16, 0x45e7_u16, StaticArray[0x85_u8, 0x73_u8, 0xf4_u8, 0xb8_u8, 0x1b_u8, 0x60_u8, 0xdd_u8, 0x6c_u8])
+    getter lpVtbl : IMILBitmapEffectInputConnectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectInputConnector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -672,24 +732,28 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectOutputConnectorVtable,
-    query_interface : Proc(IMILBitmapEffectOutputConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectOutputConnector*, UInt32),
-    release : Proc(IMILBitmapEffectOutputConnector*, UInt32),
-    get_index : Proc(IMILBitmapEffectOutputConnector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_optimal_format : Proc(IMILBitmapEffectOutputConnector*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_number_formats : Proc(IMILBitmapEffectOutputConnector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IMILBitmapEffectOutputConnector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_connected : Proc(IMILBitmapEffectOutputConnector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_bitmap_effect : Proc(IMILBitmapEffectOutputConnector*, Void**, Win32cr::Foundation::HRESULT),
-    get_number_connections : Proc(IMILBitmapEffectOutputConnector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_connection : Proc(IMILBitmapEffectOutputConnector*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectOutputConnectorVtable
+    getter query_interface : Proc(IMILBitmapEffectOutputConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectOutputConnector*, UInt32)
+    getter release : Proc(IMILBitmapEffectOutputConnector*, UInt32)
+    getter get_index : Proc(IMILBitmapEffectOutputConnector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_optimal_format : Proc(IMILBitmapEffectOutputConnector*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_number_formats : Proc(IMILBitmapEffectOutputConnector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IMILBitmapEffectOutputConnector*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_connected : Proc(IMILBitmapEffectOutputConnector*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_bitmap_effect : Proc(IMILBitmapEffectOutputConnector*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_number_connections : Proc(IMILBitmapEffectOutputConnector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_connection : Proc(IMILBitmapEffectOutputConnector*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_index, @get_optimal_format, @get_number_formats, @get_format, @is_connected, @get_bitmap_effect, @get_number_connections, @get_connection)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectOutputConnector, lpVtbl : IMILBitmapEffectOutputConnectorVtable* do
+  struct IMILBitmapEffectOutputConnector
     GUID = LibC::GUID.new(0x92957aad_u32, 0x841b_u16, 0x4866_u16, StaticArray[0x82_u8, 0xec_u8, 0x87_u8, 0x52_u8, 0x46_u8, 0x8b_u8, 0x7_u8, 0xfd_u8])
+    getter lpVtbl : IMILBitmapEffectOutputConnectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectOutputConnector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -727,18 +791,22 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectOutputConnectorImplVtable,
-    query_interface : Proc(IMILBitmapEffectOutputConnectorImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectOutputConnectorImpl*, UInt32),
-    release : Proc(IMILBitmapEffectOutputConnectorImpl*, UInt32),
-    add_back_link : Proc(IMILBitmapEffectOutputConnectorImpl*, Void*, Win32cr::Foundation::HRESULT),
-    remove_back_link : Proc(IMILBitmapEffectOutputConnectorImpl*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectOutputConnectorImplVtable
+    getter query_interface : Proc(IMILBitmapEffectOutputConnectorImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectOutputConnectorImpl*, UInt32)
+    getter release : Proc(IMILBitmapEffectOutputConnectorImpl*, UInt32)
+    getter add_back_link : Proc(IMILBitmapEffectOutputConnectorImpl*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_back_link : Proc(IMILBitmapEffectOutputConnectorImpl*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_back_link, @remove_back_link)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectOutputConnectorImpl, lpVtbl : IMILBitmapEffectOutputConnectorImplVtable* do
+  struct IMILBitmapEffectOutputConnectorImpl
     GUID = LibC::GUID.new(0x21fae777_u32, 0x8b39_u16, 0x4bfa_u16, StaticArray[0x9f_u8, 0x2d_u8, 0xf3_u8, 0x94_u8, 0x1e_u8, 0xd3_u8, 0x69_u8, 0x13_u8])
+    getter lpVtbl : IMILBitmapEffectOutputConnectorImplVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectOutputConnectorImpl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -758,17 +826,21 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectInteriorInputConnectorVtable,
-    query_interface : Proc(IMILBitmapEffectInteriorInputConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectInteriorInputConnector*, UInt32),
-    release : Proc(IMILBitmapEffectInteriorInputConnector*, UInt32),
-    get_input_connector : Proc(IMILBitmapEffectInteriorInputConnector*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectInteriorInputConnectorVtable
+    getter query_interface : Proc(IMILBitmapEffectInteriorInputConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectInteriorInputConnector*, UInt32)
+    getter release : Proc(IMILBitmapEffectInteriorInputConnector*, UInt32)
+    getter get_input_connector : Proc(IMILBitmapEffectInteriorInputConnector*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_connector)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectInteriorInputConnector, lpVtbl : IMILBitmapEffectInteriorInputConnectorVtable* do
+  struct IMILBitmapEffectInteriorInputConnector
     GUID = LibC::GUID.new(0x20287e9e_u32, 0x86a2_u16, 0x4e15_u16, StaticArray[0x95_u8, 0x3d_u8, 0xeb_u8, 0x14_u8, 0x38_u8, 0xa5_u8, 0xb8_u8, 0x42_u8])
+    getter lpVtbl : IMILBitmapEffectInteriorInputConnectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectInteriorInputConnector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -785,17 +857,21 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectInteriorOutputConnectorVtable,
-    query_interface : Proc(IMILBitmapEffectInteriorOutputConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectInteriorOutputConnector*, UInt32),
-    release : Proc(IMILBitmapEffectInteriorOutputConnector*, UInt32),
-    get_output_connector : Proc(IMILBitmapEffectInteriorOutputConnector*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectInteriorOutputConnectorVtable
+    getter query_interface : Proc(IMILBitmapEffectInteriorOutputConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectInteriorOutputConnector*, UInt32)
+    getter release : Proc(IMILBitmapEffectInteriorOutputConnector*, UInt32)
+    getter get_output_connector : Proc(IMILBitmapEffectInteriorOutputConnector*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_output_connector)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectInteriorOutputConnector, lpVtbl : IMILBitmapEffectInteriorOutputConnectorVtable* do
+  struct IMILBitmapEffectInteriorOutputConnector
     GUID = LibC::GUID.new(0xbbb6dc_u32, 0xacc9_u16, 0x4bfc_u16, StaticArray[0xb3_u8, 0x44_u8, 0x8b_u8, 0xee_u8, 0x38_u8, 0x3d_u8, 0xfe_u8, 0xfa_u8])
+    getter lpVtbl : IMILBitmapEffectInteriorOutputConnectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectInteriorOutputConnector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -812,18 +888,22 @@ module Win32cr::UI::Wpf
   end
 
   @[Extern]
-
-  record IMILBitmapEffectEventsVtable,
-    query_interface : Proc(IMILBitmapEffectEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMILBitmapEffectEvents*, UInt32),
-    release : Proc(IMILBitmapEffectEvents*, UInt32),
-    property_change : Proc(IMILBitmapEffectEvents*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    dirty_region : Proc(IMILBitmapEffectEvents*, Void*, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT)
-
+  struct IMILBitmapEffectEventsVtable
+    getter query_interface : Proc(IMILBitmapEffectEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMILBitmapEffectEvents*, UInt32)
+    getter release : Proc(IMILBitmapEffectEvents*, UInt32)
+    getter property_change : Proc(IMILBitmapEffectEvents*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter dirty_region : Proc(IMILBitmapEffectEvents*, Void*, Win32cr::UI::Wpf::MilRectD*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @property_change, @dirty_region)
+    end
+  end
 
   @[Extern]
-  record IMILBitmapEffectEvents, lpVtbl : IMILBitmapEffectEventsVtable* do
+  struct IMILBitmapEffectEvents
     GUID = LibC::GUID.new(0x2e880dd8_u32, 0xf8ce_u16, 0x457b_u16, StaticArray[0x81_u8, 0x99_u8, 0xd6_u8, 0xb_u8, 0xb3_u8, 0xd7_u8, 0xef_u8, 0x98_u8])
+    getter lpVtbl : IMILBitmapEffectEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMILBitmapEffectEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

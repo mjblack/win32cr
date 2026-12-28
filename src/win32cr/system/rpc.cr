@@ -12,35 +12,35 @@ module Win32cr::System::Rpc
   alias NDR_POINTER_QUEUE_STATE = LibC::IntPtrT
   alias PFN_RPC_ALLOCATE = Proc(LibC::UIntPtrT, Void*)
 
-  alias PFN_RPC_FREE = Proc(Void*, Void)
+  alias PFN_RPC_FREE = Proc(Void*, Nil)
 
-  alias RPC_OBJECT_INQ_FN = Proc(LibC::GUID*, LibC::GUID*, Win32cr::System::Rpc::RPC_STATUS*, Void)
+  alias RPC_OBJECT_INQ_FN = Proc(LibC::GUID*, LibC::GUID*, Win32cr::System::Rpc::RPC_STATUS*, Nil)
 
   alias RPC_IF_CALLBACK_FN = Proc(Void*, Void*, Win32cr::System::Rpc::RPC_STATUS)
 
-  alias RPC_SECURITY_CALLBACK_FN = Proc(Void*, Void)
+  alias RPC_SECURITY_CALLBACK_FN = Proc(Void*, Nil)
 
   alias RPC_NEW_HTTP_PROXY_CHANNEL = Proc(Win32cr::System::Rpc::RPC_HTTP_REDIRECTOR_STAGE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::System::Rpc::RPC_STATUS)
 
-  alias RPC_HTTP_PROXY_FREE_STRING = Proc(Win32cr::Foundation::PWSTR, Void)
+  alias RPC_HTTP_PROXY_FREE_STRING = Proc(Win32cr::Foundation::PWSTR, Nil)
 
-  alias RPC_AUTH_KEY_RETRIEVAL_FN = Proc(Void*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::System::Rpc::RPC_STATUS*, Void)
+  alias RPC_AUTH_KEY_RETRIEVAL_FN = Proc(Void*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::System::Rpc::RPC_STATUS*, Nil)
 
   alias RPC_MGMT_AUTHORIZATION_FN = Proc(Void*, UInt32, Win32cr::System::Rpc::RPC_STATUS*, Int32)
 
-  alias RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN = Proc(Void*, Void*, UInt32, Void)
+  alias RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN = Proc(Void*, Void*, UInt32, Nil)
 
   alias RPC_FORWARD_FUNCTION = Proc(LibC::GUID*, Win32cr::System::Rpc::RPC_VERSION*, LibC::GUID*, UInt8*, Void**, Win32cr::System::Rpc::RPC_STATUS)
 
-  alias RPC_ADDRESS_CHANGE_FN = Proc(Void*, Void)
+  alias RPC_ADDRESS_CHANGE_FN = Proc(Void*, Nil)
 
-  alias RPC_DISPATCH_FUNCTION = Proc(Win32cr::System::Rpc::RPC_MESSAGE*, Void)
+  alias RPC_DISPATCH_FUNCTION = Proc(Win32cr::System::Rpc::RPC_MESSAGE*, Nil)
 
-  alias PRPC_RUNDOWN = Proc(Void*, Void)
+  alias PRPC_RUNDOWN = Proc(Void*, Nil)
 
-  alias RPCLT_PDU_FILTER_FUNC = Proc(Void*, UInt32, Int32, Void)
+  alias RPCLT_PDU_FILTER_FUNC = Proc(Void*, UInt32, Int32, Nil)
 
-  alias RPC_SETFILTER_FUNC = Proc(Win32cr::System::Rpc::RPCLT_PDU_FILTER_FUNC, Void)
+  alias RPC_SETFILTER_FUNC = Proc(Win32cr::System::Rpc::RPCLT_PDU_FILTER_FUNC, Nil)
 
   alias RPC_BLOCKING_FN = Proc(Void*, Void*, Void*, Win32cr::System::Rpc::RPC_STATUS)
 
@@ -52,31 +52,31 @@ module Win32cr::System::Rpc
 
   alias I_RpcPerformCalloutFn = Proc(Void*, Win32cr::System::Rpc::RDR_CALLOUT_STATE*, Win32cr::System::Rpc::RPC_HTTP_REDIRECTOR_STAGE, Win32cr::System::Rpc::RPC_STATUS)
 
-  alias I_RpcFreeCalloutStateFn = Proc(Win32cr::System::Rpc::RDR_CALLOUT_STATE*, Void)
+  alias I_RpcFreeCalloutStateFn = Proc(Win32cr::System::Rpc::RDR_CALLOUT_STATE*, Nil)
 
   alias I_RpcProxyGetClientSessionAndResourceUUID = Proc(Void*, Int32*, LibC::GUID*, Int32*, LibC::GUID*, Win32cr::System::Rpc::RPC_STATUS)
 
   alias I_RpcProxyFilterIfFn = Proc(Void*, LibC::GUID*, UInt16, Int32*, Win32cr::System::Rpc::RPC_STATUS)
 
-  alias I_RpcProxyUpdatePerfCounterFn = Proc(Win32cr::System::Rpc::RpcPerfCounters, Int32, UInt32, Void)
+  alias I_RpcProxyUpdatePerfCounterFn = Proc(Win32cr::System::Rpc::RpcPerfCounters, Int32, UInt32, Nil)
 
-  alias I_RpcProxyUpdatePerfCounterBackendServerFn = Proc(UInt16*, Int32, Void)
+  alias I_RpcProxyUpdatePerfCounterBackendServerFn = Proc(UInt16*, Int32, Nil)
 
-  alias PFN_RPCNOTIFICATION_ROUTINE = Proc(Win32cr::System::Rpc::RPC_ASYNC_STATE*, Void*, Win32cr::System::Rpc::RPC_ASYNC_EVENT, Void)
+  alias PFN_RPCNOTIFICATION_ROUTINE = Proc(Win32cr::System::Rpc::RPC_ASYNC_STATE*, Void*, Win32cr::System::Rpc::RPC_ASYNC_EVENT, Nil)
 
-  alias NDR_RUNDOWN = Proc(Void*, Void)
+  alias NDR_RUNDOWN = Proc(Void*, Nil)
 
-  alias NDR_NOTIFY_ROUTINE = Proc(Void)
+  alias NDR_NOTIFY_ROUTINE = Proc(Nil)
 
-  alias NDR_NOTIFY2_ROUTINE = Proc(UInt8, Void)
+  alias NDR_NOTIFY2_ROUTINE = Proc(UInt8, Nil)
 
-  alias EXPR_EVAL = Proc(Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, Void)
+  alias EXPR_EVAL = Proc(Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, Nil)
 
   alias GENERIC_BINDING_ROUTINE = Proc(Void*, Void*)
 
-  alias GENERIC_UNBIND_ROUTINE = Proc(Void*, UInt8*, Void)
+  alias GENERIC_UNBIND_ROUTINE = Proc(Void*, UInt8*, Nil)
 
-  alias XMIT_HELPER_ROUTINE = Proc(Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, Void)
+  alias XMIT_HELPER_ROUTINE = Proc(Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, Nil)
 
   alias USER_MARSHAL_SIZING_ROUTINE = Proc(UInt32*, UInt32, Void*, UInt32)
 
@@ -84,31 +84,31 @@ module Win32cr::System::Rpc
 
   alias USER_MARSHAL_UNMARSHALLING_ROUTINE = Proc(UInt32*, UInt8*, Void*, UInt8*)
 
-  alias USER_MARSHAL_FREEING_ROUTINE = Proc(UInt32*, Void*, Void)
+  alias USER_MARSHAL_FREEING_ROUTINE = Proc(UInt32*, Void*, Nil)
 
-  alias CS_TYPE_NET_SIZE_ROUTINE = Proc(Void*, UInt32, UInt32, Win32cr::System::Rpc::IDL_CS_CONVERT*, UInt32*, UInt32*, Void)
+  alias CS_TYPE_NET_SIZE_ROUTINE = Proc(Void*, UInt32, UInt32, Win32cr::System::Rpc::IDL_CS_CONVERT*, UInt32*, UInt32*, Nil)
 
-  alias CS_TYPE_LOCAL_SIZE_ROUTINE = Proc(Void*, UInt32, UInt32, Win32cr::System::Rpc::IDL_CS_CONVERT*, UInt32*, UInt32*, Void)
+  alias CS_TYPE_LOCAL_SIZE_ROUTINE = Proc(Void*, UInt32, UInt32, Win32cr::System::Rpc::IDL_CS_CONVERT*, UInt32*, UInt32*, Nil)
 
-  alias CS_TYPE_TO_NETCS_ROUTINE = Proc(Void*, UInt32, Void*, UInt32, UInt8*, UInt32*, UInt32*, Void)
+  alias CS_TYPE_TO_NETCS_ROUTINE = Proc(Void*, UInt32, Void*, UInt32, UInt8*, UInt32*, UInt32*, Nil)
 
-  alias CS_TYPE_FROM_NETCS_ROUTINE = Proc(Void*, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32*, UInt32*, Void)
+  alias CS_TYPE_FROM_NETCS_ROUTINE = Proc(Void*, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32*, UInt32*, Nil)
 
-  alias CS_TAG_GETTING_ROUTINE = Proc(Void*, Int32, UInt32*, UInt32*, UInt32*, UInt32*, Void)
+  alias CS_TAG_GETTING_ROUTINE = Proc(Void*, Int32, UInt32*, UInt32*, UInt32*, UInt32*, Nil)
 
-  alias STUB_THUNK = Proc(Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, Void)
+  alias STUB_THUNK = Proc(Win32cr::System::Rpc::MIDL_STUB_MESSAGE*, Nil)
 
   alias SERVER_ROUTINE = Proc(Int32)
 
   alias RPC_CLIENT_ALLOC = Proc(LibC::UIntPtrT, Void*)
 
-  alias RPC_CLIENT_FREE = Proc(Void*, Void)
+  alias RPC_CLIENT_FREE = Proc(Void*, Nil)
 
-  alias MIDL_ES_ALLOC = Proc(Void*, Int8**, UInt32*, Void)
+  alias MIDL_ES_ALLOC = Proc(Void*, Int8**, UInt32*, Nil)
 
-  alias MIDL_ES_WRITE = Proc(Void*, Win32cr::Foundation::PSTR, UInt32, Void)
+  alias MIDL_ES_WRITE = Proc(Void*, Win32cr::Foundation::PSTR, UInt32, Nil)
 
-  alias MIDL_ES_READ = Proc(Void*, Int8**, UInt32*, Void)
+  alias MIDL_ES_READ = Proc(Void*, Int8**, UInt32*, Nil)
 
   RPC_C_BINDING_INFINITE_TIMEOUT = 10_u32
   RPC_C_BINDING_MIN_TIMEOUT = 0_u32

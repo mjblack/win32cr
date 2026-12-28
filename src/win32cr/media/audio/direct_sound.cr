@@ -627,24 +627,28 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundVtable,
-    query_interface : Proc(IDirectSound*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSound*, UInt32),
-    release : Proc(IDirectSound*, UInt32),
-    create_sound_buffer : Proc(IDirectSound*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectSound*, Win32cr::Media::Audio::DirectSound::DSCAPS*, Win32cr::Foundation::HRESULT),
-    duplicate_sound_buffer : Proc(IDirectSound*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    set_cooperative_level : Proc(IDirectSound*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    compact : Proc(IDirectSound*, Win32cr::Foundation::HRESULT),
-    get_speaker_config : Proc(IDirectSound*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_speaker_config : Proc(IDirectSound*, UInt32, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectSound*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundVtable
+    getter query_interface : Proc(IDirectSound*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSound*, UInt32)
+    getter release : Proc(IDirectSound*, UInt32)
+    getter create_sound_buffer : Proc(IDirectSound*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectSound*, Win32cr::Media::Audio::DirectSound::DSCAPS*, Win32cr::Foundation::HRESULT)
+    getter duplicate_sound_buffer : Proc(IDirectSound*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_cooperative_level : Proc(IDirectSound*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter compact : Proc(IDirectSound*, Win32cr::Foundation::HRESULT)
+    getter get_speaker_config : Proc(IDirectSound*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_speaker_config : Proc(IDirectSound*, UInt32, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectSound*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_sound_buffer, @get_caps, @duplicate_sound_buffer, @set_cooperative_level, @compact, @get_speaker_config, @set_speaker_config, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IDirectSound, lpVtbl : IDirectSoundVtable* do
+  struct IDirectSound
     GUID = LibC::GUID.new(0x279afa83_u32, 0x4981_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDirectSoundVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSound*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -682,25 +686,29 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSound8Vtable,
-    query_interface : Proc(IDirectSound8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSound8*, UInt32),
-    release : Proc(IDirectSound8*, UInt32),
-    create_sound_buffer : Proc(IDirectSound8*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectSound8*, Win32cr::Media::Audio::DirectSound::DSCAPS*, Win32cr::Foundation::HRESULT),
-    duplicate_sound_buffer : Proc(IDirectSound8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    set_cooperative_level : Proc(IDirectSound8*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    compact : Proc(IDirectSound8*, Win32cr::Foundation::HRESULT),
-    get_speaker_config : Proc(IDirectSound8*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_speaker_config : Proc(IDirectSound8*, UInt32, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectSound8*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    verify_certification : Proc(IDirectSound8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSound8Vtable
+    getter query_interface : Proc(IDirectSound8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSound8*, UInt32)
+    getter release : Proc(IDirectSound8*, UInt32)
+    getter create_sound_buffer : Proc(IDirectSound8*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectSound8*, Win32cr::Media::Audio::DirectSound::DSCAPS*, Win32cr::Foundation::HRESULT)
+    getter duplicate_sound_buffer : Proc(IDirectSound8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_cooperative_level : Proc(IDirectSound8*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter compact : Proc(IDirectSound8*, Win32cr::Foundation::HRESULT)
+    getter get_speaker_config : Proc(IDirectSound8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_speaker_config : Proc(IDirectSound8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectSound8*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter verify_certification : Proc(IDirectSound8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_sound_buffer, @get_caps, @duplicate_sound_buffer, @set_cooperative_level, @compact, @get_speaker_config, @set_speaker_config, @initialize__, @verify_certification)
+    end
+  end
 
   @[Extern]
-  record IDirectSound8, lpVtbl : IDirectSound8Vtable* do
+  struct IDirectSound8
     GUID = LibC::GUID.new(0xc50a7e93_u32, 0xf395_u16, 0x4834_u16, StaticArray[0x9e_u8, 0xf6_u8, 0x7f_u8, 0xa9_u8, 0x9d_u8, 0xe5_u8, 0x9_u8, 0x66_u8])
+    getter lpVtbl : IDirectSound8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSound8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -741,34 +749,38 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundBufferVtable,
-    query_interface : Proc(IDirectSoundBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundBuffer*, UInt32),
-    release : Proc(IDirectSoundBuffer*, UInt32),
-    get_caps : Proc(IDirectSoundBuffer*, Win32cr::Media::Audio::DirectSound::DSBCAPS*, Win32cr::Foundation::HRESULT),
-    get_current_position : Proc(IDirectSoundBuffer*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IDirectSoundBuffer*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IDirectSoundBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_pan : Proc(IDirectSoundBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_frequency : Proc(IDirectSoundBuffer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDirectSoundBuffer*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectSoundBuffer*, Void*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectSoundBuffer*, UInt32, UInt32, Void**, UInt32*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    play : Proc(IDirectSoundBuffer*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_current_position : Proc(IDirectSoundBuffer*, UInt32, Win32cr::Foundation::HRESULT),
-    set_format : Proc(IDirectSoundBuffer*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    set_volume : Proc(IDirectSoundBuffer*, Int32, Win32cr::Foundation::HRESULT),
-    set_pan : Proc(IDirectSoundBuffer*, Int32, Win32cr::Foundation::HRESULT),
-    set_frequency : Proc(IDirectSoundBuffer*, UInt32, Win32cr::Foundation::HRESULT),
-    stop : Proc(IDirectSoundBuffer*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectSoundBuffer*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    restore : Proc(IDirectSoundBuffer*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundBufferVtable
+    getter query_interface : Proc(IDirectSoundBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundBuffer*, UInt32)
+    getter release : Proc(IDirectSoundBuffer*, UInt32)
+    getter get_caps : Proc(IDirectSoundBuffer*, Win32cr::Media::Audio::DirectSound::DSBCAPS*, Win32cr::Foundation::HRESULT)
+    getter get_current_position : Proc(IDirectSoundBuffer*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IDirectSoundBuffer*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IDirectSoundBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_pan : Proc(IDirectSoundBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_frequency : Proc(IDirectSoundBuffer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDirectSoundBuffer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectSoundBuffer*, Void*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectSoundBuffer*, UInt32, UInt32, Void**, UInt32*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter play : Proc(IDirectSoundBuffer*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_current_position : Proc(IDirectSoundBuffer*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(IDirectSoundBuffer*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter set_volume : Proc(IDirectSoundBuffer*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_pan : Proc(IDirectSoundBuffer*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_frequency : Proc(IDirectSoundBuffer*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IDirectSoundBuffer*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectSoundBuffer*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IDirectSoundBuffer*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_caps, @get_current_position, @get_format, @get_volume, @get_pan, @get_frequency, @get_status, @initialize__, @lock, @play, @set_current_position, @set_format, @set_volume, @set_pan, @set_frequency, @stop, @unlock, @restore)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundBuffer, lpVtbl : IDirectSoundBufferVtable* do
+  struct IDirectSoundBuffer
     GUID = LibC::GUID.new(0x279afa85_u32, 0x4981_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDirectSoundBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -836,37 +848,41 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundBuffer8Vtable,
-    query_interface : Proc(IDirectSoundBuffer8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundBuffer8*, UInt32),
-    release : Proc(IDirectSoundBuffer8*, UInt32),
-    get_caps : Proc(IDirectSoundBuffer8*, Win32cr::Media::Audio::DirectSound::DSBCAPS*, Win32cr::Foundation::HRESULT),
-    get_current_position : Proc(IDirectSoundBuffer8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IDirectSoundBuffer8*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IDirectSoundBuffer8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_pan : Proc(IDirectSoundBuffer8*, Int32*, Win32cr::Foundation::HRESULT),
-    get_frequency : Proc(IDirectSoundBuffer8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDirectSoundBuffer8*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectSoundBuffer8*, Void*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectSoundBuffer8*, UInt32, UInt32, Void**, UInt32*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    play : Proc(IDirectSoundBuffer8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_current_position : Proc(IDirectSoundBuffer8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_format : Proc(IDirectSoundBuffer8*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    set_volume : Proc(IDirectSoundBuffer8*, Int32, Win32cr::Foundation::HRESULT),
-    set_pan : Proc(IDirectSoundBuffer8*, Int32, Win32cr::Foundation::HRESULT),
-    set_frequency : Proc(IDirectSoundBuffer8*, UInt32, Win32cr::Foundation::HRESULT),
-    stop : Proc(IDirectSoundBuffer8*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectSoundBuffer8*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    restore : Proc(IDirectSoundBuffer8*, Win32cr::Foundation::HRESULT),
-    set_fx : Proc(IDirectSoundBuffer8*, UInt32, Win32cr::Media::Audio::DirectSound::DSEFFECTDESC*, UInt32*, Win32cr::Foundation::HRESULT),
-    acquire_resources : Proc(IDirectSoundBuffer8*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_object_in_path : Proc(IDirectSoundBuffer8*, LibC::GUID*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundBuffer8Vtable
+    getter query_interface : Proc(IDirectSoundBuffer8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundBuffer8*, UInt32)
+    getter release : Proc(IDirectSoundBuffer8*, UInt32)
+    getter get_caps : Proc(IDirectSoundBuffer8*, Win32cr::Media::Audio::DirectSound::DSBCAPS*, Win32cr::Foundation::HRESULT)
+    getter get_current_position : Proc(IDirectSoundBuffer8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IDirectSoundBuffer8*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IDirectSoundBuffer8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_pan : Proc(IDirectSoundBuffer8*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_frequency : Proc(IDirectSoundBuffer8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDirectSoundBuffer8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectSoundBuffer8*, Void*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectSoundBuffer8*, UInt32, UInt32, Void**, UInt32*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter play : Proc(IDirectSoundBuffer8*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_current_position : Proc(IDirectSoundBuffer8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(IDirectSoundBuffer8*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter set_volume : Proc(IDirectSoundBuffer8*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_pan : Proc(IDirectSoundBuffer8*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_frequency : Proc(IDirectSoundBuffer8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IDirectSoundBuffer8*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectSoundBuffer8*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IDirectSoundBuffer8*, Win32cr::Foundation::HRESULT)
+    getter set_fx : Proc(IDirectSoundBuffer8*, UInt32, Win32cr::Media::Audio::DirectSound::DSEFFECTDESC*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter acquire_resources : Proc(IDirectSoundBuffer8*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_object_in_path : Proc(IDirectSoundBuffer8*, LibC::GUID*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_caps, @get_current_position, @get_format, @get_volume, @get_pan, @get_frequency, @get_status, @initialize__, @lock, @play, @set_current_position, @set_format, @set_volume, @set_pan, @set_frequency, @stop, @unlock, @restore, @set_fx, @acquire_resources, @get_object_in_path)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundBuffer8, lpVtbl : IDirectSoundBuffer8Vtable* do
+  struct IDirectSoundBuffer8
     GUID = LibC::GUID.new(0x6825a449_u32, 0x7524_u16, 0x4d82_u16, StaticArray[0x92_u8, 0xf_u8, 0x50_u8, 0xe3_u8, 0x6a_u8, 0xb3_u8, 0xab_u8, 0x1e_u8])
+    getter lpVtbl : IDirectSoundBuffer8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundBuffer8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -943,31 +959,35 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSound3DListenerVtable,
-    query_interface : Proc(IDirectSound3DListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSound3DListener*, UInt32),
-    release : Proc(IDirectSound3DListener*, UInt32),
-    get_all_parameters : Proc(IDirectSound3DListener*, Win32cr::Media::Audio::DirectSound::DS3DLISTENER*, Win32cr::Foundation::HRESULT),
-    get_distance_factor : Proc(IDirectSound3DListener*, Float32*, Win32cr::Foundation::HRESULT),
-    get_doppler_factor : Proc(IDirectSound3DListener*, Float32*, Win32cr::Foundation::HRESULT),
-    get_orientation : Proc(IDirectSound3DListener*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT),
-    get_position : Proc(IDirectSound3DListener*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT),
-    get_rolloff_factor : Proc(IDirectSound3DListener*, Float32*, Win32cr::Foundation::HRESULT),
-    get_velocity : Proc(IDirectSound3DListener*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT),
-    set_all_parameters : Proc(IDirectSound3DListener*, Win32cr::Media::Audio::DirectSound::DS3DLISTENER*, UInt32, Win32cr::Foundation::HRESULT),
-    set_distance_factor : Proc(IDirectSound3DListener*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_doppler_factor : Proc(IDirectSound3DListener*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_orientation : Proc(IDirectSound3DListener*, Float32, Float32, Float32, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_position : Proc(IDirectSound3DListener*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_rolloff_factor : Proc(IDirectSound3DListener*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_velocity : Proc(IDirectSound3DListener*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    commit_deferred_settings : Proc(IDirectSound3DListener*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSound3DListenerVtable
+    getter query_interface : Proc(IDirectSound3DListener*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSound3DListener*, UInt32)
+    getter release : Proc(IDirectSound3DListener*, UInt32)
+    getter get_all_parameters : Proc(IDirectSound3DListener*, Win32cr::Media::Audio::DirectSound::DS3DLISTENER*, Win32cr::Foundation::HRESULT)
+    getter get_distance_factor : Proc(IDirectSound3DListener*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_doppler_factor : Proc(IDirectSound3DListener*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_orientation : Proc(IDirectSound3DListener*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT)
+    getter get_position : Proc(IDirectSound3DListener*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT)
+    getter get_rolloff_factor : Proc(IDirectSound3DListener*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_velocity : Proc(IDirectSound3DListener*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT)
+    getter set_all_parameters : Proc(IDirectSound3DListener*, Win32cr::Media::Audio::DirectSound::DS3DLISTENER*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_distance_factor : Proc(IDirectSound3DListener*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_doppler_factor : Proc(IDirectSound3DListener*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_orientation : Proc(IDirectSound3DListener*, Float32, Float32, Float32, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_position : Proc(IDirectSound3DListener*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_rolloff_factor : Proc(IDirectSound3DListener*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_velocity : Proc(IDirectSound3DListener*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter commit_deferred_settings : Proc(IDirectSound3DListener*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_all_parameters, @get_distance_factor, @get_doppler_factor, @get_orientation, @get_position, @get_rolloff_factor, @get_velocity, @set_all_parameters, @set_distance_factor, @set_doppler_factor, @set_orientation, @set_position, @set_rolloff_factor, @set_velocity, @commit_deferred_settings)
+    end
+  end
 
   @[Extern]
-  record IDirectSound3DListener, lpVtbl : IDirectSound3DListenerVtable* do
+  struct IDirectSound3DListener
     GUID = LibC::GUID.new(0x279afa84_u32, 0x4981_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDirectSound3DListenerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSound3DListener*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1026,34 +1046,38 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSound3DBufferVtable,
-    query_interface : Proc(IDirectSound3DBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSound3DBuffer*, UInt32),
-    release : Proc(IDirectSound3DBuffer*, UInt32),
-    get_all_parameters : Proc(IDirectSound3DBuffer*, Win32cr::Media::Audio::DirectSound::DS3DBUFFER*, Win32cr::Foundation::HRESULT),
-    get_cone_angles : Proc(IDirectSound3DBuffer*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_cone_orientation : Proc(IDirectSound3DBuffer*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT),
-    get_cone_outside_volume : Proc(IDirectSound3DBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_max_distance : Proc(IDirectSound3DBuffer*, Float32*, Win32cr::Foundation::HRESULT),
-    get_min_distance : Proc(IDirectSound3DBuffer*, Float32*, Win32cr::Foundation::HRESULT),
-    get_mode : Proc(IDirectSound3DBuffer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_position : Proc(IDirectSound3DBuffer*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT),
-    get_velocity : Proc(IDirectSound3DBuffer*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT),
-    set_all_parameters : Proc(IDirectSound3DBuffer*, Win32cr::Media::Audio::DirectSound::DS3DBUFFER*, UInt32, Win32cr::Foundation::HRESULT),
-    set_cone_angles : Proc(IDirectSound3DBuffer*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_cone_orientation : Proc(IDirectSound3DBuffer*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_cone_outside_volume : Proc(IDirectSound3DBuffer*, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    set_max_distance : Proc(IDirectSound3DBuffer*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_min_distance : Proc(IDirectSound3DBuffer*, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_mode : Proc(IDirectSound3DBuffer*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_position : Proc(IDirectSound3DBuffer*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    set_velocity : Proc(IDirectSound3DBuffer*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSound3DBufferVtable
+    getter query_interface : Proc(IDirectSound3DBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSound3DBuffer*, UInt32)
+    getter release : Proc(IDirectSound3DBuffer*, UInt32)
+    getter get_all_parameters : Proc(IDirectSound3DBuffer*, Win32cr::Media::Audio::DirectSound::DS3DBUFFER*, Win32cr::Foundation::HRESULT)
+    getter get_cone_angles : Proc(IDirectSound3DBuffer*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_cone_orientation : Proc(IDirectSound3DBuffer*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT)
+    getter get_cone_outside_volume : Proc(IDirectSound3DBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_max_distance : Proc(IDirectSound3DBuffer*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_min_distance : Proc(IDirectSound3DBuffer*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_mode : Proc(IDirectSound3DBuffer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_position : Proc(IDirectSound3DBuffer*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT)
+    getter get_velocity : Proc(IDirectSound3DBuffer*, Win32cr::Graphics::Direct3D::D3DVECTOR*, Win32cr::Foundation::HRESULT)
+    getter set_all_parameters : Proc(IDirectSound3DBuffer*, Win32cr::Media::Audio::DirectSound::DS3DBUFFER*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_cone_angles : Proc(IDirectSound3DBuffer*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_cone_orientation : Proc(IDirectSound3DBuffer*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_cone_outside_volume : Proc(IDirectSound3DBuffer*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_max_distance : Proc(IDirectSound3DBuffer*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_min_distance : Proc(IDirectSound3DBuffer*, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_mode : Proc(IDirectSound3DBuffer*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_position : Proc(IDirectSound3DBuffer*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_velocity : Proc(IDirectSound3DBuffer*, Float32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_all_parameters, @get_cone_angles, @get_cone_orientation, @get_cone_outside_volume, @get_max_distance, @get_min_distance, @get_mode, @get_position, @get_velocity, @set_all_parameters, @set_cone_angles, @set_cone_orientation, @set_cone_outside_volume, @set_max_distance, @set_min_distance, @set_mode, @set_position, @set_velocity)
+    end
+  end
 
   @[Extern]
-  record IDirectSound3DBuffer, lpVtbl : IDirectSound3DBufferVtable* do
+  struct IDirectSound3DBuffer
     GUID = LibC::GUID.new(0x279afa86_u32, 0x4981_u16, 0x11ce_u16, StaticArray[0xa5_u8, 0x21_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xe5_u8, 0x60_u8])
+    getter lpVtbl : IDirectSound3DBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSound3DBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1121,19 +1145,23 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundCaptureVtable,
-    query_interface : Proc(IDirectSoundCapture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundCapture*, UInt32),
-    release : Proc(IDirectSoundCapture*, UInt32),
-    create_capture_buffer : Proc(IDirectSoundCapture*, Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectSoundCapture*, Win32cr::Media::Audio::DirectSound::DSCCAPS*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectSoundCapture*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundCaptureVtable
+    getter query_interface : Proc(IDirectSoundCapture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundCapture*, UInt32)
+    getter release : Proc(IDirectSoundCapture*, UInt32)
+    getter create_capture_buffer : Proc(IDirectSoundCapture*, Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectSoundCapture*, Win32cr::Media::Audio::DirectSound::DSCCAPS*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectSoundCapture*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_capture_buffer, @get_caps, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundCapture, lpVtbl : IDirectSoundCaptureVtable* do
+  struct IDirectSoundCapture
     GUID = LibC::GUID.new(0xb0210781_u32, 0x89cd_u16, 0x11d0_u16, StaticArray[0xaf_u8, 0x8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x25_u8, 0xcd_u8, 0x16_u8])
+    getter lpVtbl : IDirectSoundCaptureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundCapture*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1156,25 +1184,29 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundCaptureBufferVtable,
-    query_interface : Proc(IDirectSoundCaptureBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundCaptureBuffer*, UInt32),
-    release : Proc(IDirectSoundCaptureBuffer*, UInt32),
-    get_caps : Proc(IDirectSoundCaptureBuffer*, Win32cr::Media::Audio::DirectSound::DSCBCAPS*, Win32cr::Foundation::HRESULT),
-    get_current_position : Proc(IDirectSoundCaptureBuffer*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IDirectSoundCaptureBuffer*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDirectSoundCaptureBuffer*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectSoundCaptureBuffer*, Void*, Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectSoundCaptureBuffer*, UInt32, UInt32, Void**, UInt32*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    start : Proc(IDirectSoundCaptureBuffer*, UInt32, Win32cr::Foundation::HRESULT),
-    stop : Proc(IDirectSoundCaptureBuffer*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectSoundCaptureBuffer*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundCaptureBufferVtable
+    getter query_interface : Proc(IDirectSoundCaptureBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundCaptureBuffer*, UInt32)
+    getter release : Proc(IDirectSoundCaptureBuffer*, UInt32)
+    getter get_caps : Proc(IDirectSoundCaptureBuffer*, Win32cr::Media::Audio::DirectSound::DSCBCAPS*, Win32cr::Foundation::HRESULT)
+    getter get_current_position : Proc(IDirectSoundCaptureBuffer*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IDirectSoundCaptureBuffer*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDirectSoundCaptureBuffer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectSoundCaptureBuffer*, Void*, Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectSoundCaptureBuffer*, UInt32, UInt32, Void**, UInt32*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IDirectSoundCaptureBuffer*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IDirectSoundCaptureBuffer*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectSoundCaptureBuffer*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_caps, @get_current_position, @get_format, @get_status, @initialize__, @lock, @start, @stop, @unlock)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundCaptureBuffer, lpVtbl : IDirectSoundCaptureBufferVtable* do
+  struct IDirectSoundCaptureBuffer
     GUID = LibC::GUID.new(0xb0210782_u32, 0x89cd_u16, 0x11d0_u16, StaticArray[0xaf_u8, 0x8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x25_u8, 0xcd_u8, 0x16_u8])
+    getter lpVtbl : IDirectSoundCaptureBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundCaptureBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1215,27 +1247,31 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundCaptureBuffer8Vtable,
-    query_interface : Proc(IDirectSoundCaptureBuffer8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundCaptureBuffer8*, UInt32),
-    release : Proc(IDirectSoundCaptureBuffer8*, UInt32),
-    get_caps : Proc(IDirectSoundCaptureBuffer8*, Win32cr::Media::Audio::DirectSound::DSCBCAPS*, Win32cr::Foundation::HRESULT),
-    get_current_position : Proc(IDirectSoundCaptureBuffer8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IDirectSoundCaptureBuffer8*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDirectSoundCaptureBuffer8*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IDirectSoundCaptureBuffer8*, Void*, Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IDirectSoundCaptureBuffer8*, UInt32, UInt32, Void**, UInt32*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    start : Proc(IDirectSoundCaptureBuffer8*, UInt32, Win32cr::Foundation::HRESULT),
-    stop : Proc(IDirectSoundCaptureBuffer8*, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IDirectSoundCaptureBuffer8*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_object_in_path : Proc(IDirectSoundCaptureBuffer8*, LibC::GUID*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_fx_status : Proc(IDirectSoundCaptureBuffer8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundCaptureBuffer8Vtable
+    getter query_interface : Proc(IDirectSoundCaptureBuffer8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundCaptureBuffer8*, UInt32)
+    getter release : Proc(IDirectSoundCaptureBuffer8*, UInt32)
+    getter get_caps : Proc(IDirectSoundCaptureBuffer8*, Win32cr::Media::Audio::DirectSound::DSCBCAPS*, Win32cr::Foundation::HRESULT)
+    getter get_current_position : Proc(IDirectSoundCaptureBuffer8*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IDirectSoundCaptureBuffer8*, Win32cr::Media::Audio::WAVEFORMATEX*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDirectSoundCaptureBuffer8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IDirectSoundCaptureBuffer8*, Void*, Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IDirectSoundCaptureBuffer8*, UInt32, UInt32, Void**, UInt32*, Void**, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IDirectSoundCaptureBuffer8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IDirectSoundCaptureBuffer8*, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IDirectSoundCaptureBuffer8*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_object_in_path : Proc(IDirectSoundCaptureBuffer8*, LibC::GUID*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_fx_status : Proc(IDirectSoundCaptureBuffer8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_caps, @get_current_position, @get_format, @get_status, @initialize__, @lock, @start, @stop, @unlock, @get_object_in_path, @get_fx_status)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundCaptureBuffer8, lpVtbl : IDirectSoundCaptureBuffer8Vtable* do
+  struct IDirectSoundCaptureBuffer8
     GUID = LibC::GUID.new(0x990df4_u32, 0xdbb_u16, 0x4872_u16, StaticArray[0x83_u8, 0x3e_u8, 0x6d_u8, 0x30_u8, 0x3e_u8, 0x80_u8, 0xae_u8, 0xb6_u8])
+    getter lpVtbl : IDirectSoundCaptureBuffer8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundCaptureBuffer8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1282,17 +1318,21 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundNotifyVtable,
-    query_interface : Proc(IDirectSoundNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundNotify*, UInt32),
-    release : Proc(IDirectSoundNotify*, UInt32),
-    set_notification_positions : Proc(IDirectSoundNotify*, UInt32, Win32cr::Media::Audio::DirectSound::DSBPOSITIONNOTIFY*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundNotifyVtable
+    getter query_interface : Proc(IDirectSoundNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundNotify*, UInt32)
+    getter release : Proc(IDirectSoundNotify*, UInt32)
+    getter set_notification_positions : Proc(IDirectSoundNotify*, UInt32, Win32cr::Media::Audio::DirectSound::DSBPOSITIONNOTIFY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_notification_positions)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundNotify, lpVtbl : IDirectSoundNotifyVtable* do
+  struct IDirectSoundNotify
     GUID = LibC::GUID.new(0xb0210783_u32, 0x89cd_u16, 0x11d0_u16, StaticArray[0xaf_u8, 0x8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x25_u8, 0xcd_u8, 0x16_u8])
+    getter lpVtbl : IDirectSoundNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1309,18 +1349,22 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXGargleVtable,
-    query_interface : Proc(IDirectSoundFXGargle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXGargle*, UInt32),
-    release : Proc(IDirectSoundFXGargle*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXGargle*, Win32cr::Media::Audio::DirectSound::DSFXGargle*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXGargle*, Win32cr::Media::Audio::DirectSound::DSFXGargle*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXGargleVtable
+    getter query_interface : Proc(IDirectSoundFXGargle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXGargle*, UInt32)
+    getter release : Proc(IDirectSoundFXGargle*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXGargle*, Win32cr::Media::Audio::DirectSound::DSFXGargle*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXGargle*, Win32cr::Media::Audio::DirectSound::DSFXGargle*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXGargle, lpVtbl : IDirectSoundFXGargleVtable* do
+  struct IDirectSoundFXGargle
     GUID = LibC::GUID.new(0xd616f352_u32, 0xd622_u16, 0x11ce_u16, StaticArray[0xaa_u8, 0xc5_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0x99_u8, 0xa3_u8])
+    getter lpVtbl : IDirectSoundFXGargleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXGargle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1340,18 +1384,22 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXChorusVtable,
-    query_interface : Proc(IDirectSoundFXChorus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXChorus*, UInt32),
-    release : Proc(IDirectSoundFXChorus*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXChorus*, Win32cr::Media::Audio::DirectSound::DSFXChorus*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXChorus*, Win32cr::Media::Audio::DirectSound::DSFXChorus*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXChorusVtable
+    getter query_interface : Proc(IDirectSoundFXChorus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXChorus*, UInt32)
+    getter release : Proc(IDirectSoundFXChorus*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXChorus*, Win32cr::Media::Audio::DirectSound::DSFXChorus*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXChorus*, Win32cr::Media::Audio::DirectSound::DSFXChorus*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXChorus, lpVtbl : IDirectSoundFXChorusVtable* do
+  struct IDirectSoundFXChorus
     GUID = LibC::GUID.new(0x880842e3_u32, 0x145f_u16, 0x43e6_u16, StaticArray[0xa9_u8, 0x34_u8, 0xa7_u8, 0x18_u8, 0x6_u8, 0xe5_u8, 0x5_u8, 0x47_u8])
+    getter lpVtbl : IDirectSoundFXChorusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXChorus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1371,18 +1419,22 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXFlangerVtable,
-    query_interface : Proc(IDirectSoundFXFlanger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXFlanger*, UInt32),
-    release : Proc(IDirectSoundFXFlanger*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXFlanger*, Win32cr::Media::Audio::DirectSound::DSFXFlanger*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXFlanger*, Win32cr::Media::Audio::DirectSound::DSFXFlanger*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXFlangerVtable
+    getter query_interface : Proc(IDirectSoundFXFlanger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXFlanger*, UInt32)
+    getter release : Proc(IDirectSoundFXFlanger*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXFlanger*, Win32cr::Media::Audio::DirectSound::DSFXFlanger*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXFlanger*, Win32cr::Media::Audio::DirectSound::DSFXFlanger*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXFlanger, lpVtbl : IDirectSoundFXFlangerVtable* do
+  struct IDirectSoundFXFlanger
     GUID = LibC::GUID.new(0x903e9878_u32, 0x2c92_u16, 0x4072_u16, StaticArray[0x9b_u8, 0x2c_u8, 0xea_u8, 0x68_u8, 0xf5_u8, 0x39_u8, 0x67_u8, 0x83_u8])
+    getter lpVtbl : IDirectSoundFXFlangerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXFlanger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1402,18 +1454,22 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXEchoVtable,
-    query_interface : Proc(IDirectSoundFXEcho*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXEcho*, UInt32),
-    release : Proc(IDirectSoundFXEcho*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXEcho*, Win32cr::Media::Audio::DirectSound::DSFXEcho*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXEcho*, Win32cr::Media::Audio::DirectSound::DSFXEcho*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXEchoVtable
+    getter query_interface : Proc(IDirectSoundFXEcho*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXEcho*, UInt32)
+    getter release : Proc(IDirectSoundFXEcho*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXEcho*, Win32cr::Media::Audio::DirectSound::DSFXEcho*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXEcho*, Win32cr::Media::Audio::DirectSound::DSFXEcho*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXEcho, lpVtbl : IDirectSoundFXEchoVtable* do
+  struct IDirectSoundFXEcho
     GUID = LibC::GUID.new(0x8bd28edf_u32, 0x50db_u16, 0x4e92_u16, StaticArray[0xa2_u8, 0xbd_u8, 0x44_u8, 0x54_u8, 0x88_u8, 0xd1_u8, 0xed_u8, 0x42_u8])
+    getter lpVtbl : IDirectSoundFXEchoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXEcho*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1433,18 +1489,22 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXDistortionVtable,
-    query_interface : Proc(IDirectSoundFXDistortion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXDistortion*, UInt32),
-    release : Proc(IDirectSoundFXDistortion*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXDistortion*, Win32cr::Media::Audio::DirectSound::DSFXDistortion*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXDistortion*, Win32cr::Media::Audio::DirectSound::DSFXDistortion*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXDistortionVtable
+    getter query_interface : Proc(IDirectSoundFXDistortion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXDistortion*, UInt32)
+    getter release : Proc(IDirectSoundFXDistortion*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXDistortion*, Win32cr::Media::Audio::DirectSound::DSFXDistortion*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXDistortion*, Win32cr::Media::Audio::DirectSound::DSFXDistortion*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXDistortion, lpVtbl : IDirectSoundFXDistortionVtable* do
+  struct IDirectSoundFXDistortion
     GUID = LibC::GUID.new(0x8ecf4326_u32, 0x455f_u16, 0x4d8b_u16, StaticArray[0xbd_u8, 0xa9_u8, 0x8d_u8, 0x5d_u8, 0x3e_u8, 0x9e_u8, 0x3e_u8, 0xb_u8])
+    getter lpVtbl : IDirectSoundFXDistortionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXDistortion*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1464,18 +1524,22 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXCompressorVtable,
-    query_interface : Proc(IDirectSoundFXCompressor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXCompressor*, UInt32),
-    release : Proc(IDirectSoundFXCompressor*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXCompressor*, Win32cr::Media::Audio::DirectSound::DSFXCompressor*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXCompressor*, Win32cr::Media::Audio::DirectSound::DSFXCompressor*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXCompressorVtable
+    getter query_interface : Proc(IDirectSoundFXCompressor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXCompressor*, UInt32)
+    getter release : Proc(IDirectSoundFXCompressor*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXCompressor*, Win32cr::Media::Audio::DirectSound::DSFXCompressor*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXCompressor*, Win32cr::Media::Audio::DirectSound::DSFXCompressor*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXCompressor, lpVtbl : IDirectSoundFXCompressorVtable* do
+  struct IDirectSoundFXCompressor
     GUID = LibC::GUID.new(0x4bbd1154_u32, 0x62f6_u16, 0x4e2c_u16, StaticArray[0xa1_u8, 0x5c_u8, 0xd3_u8, 0xb6_u8, 0xc4_u8, 0x17_u8, 0xf7_u8, 0xa0_u8])
+    getter lpVtbl : IDirectSoundFXCompressorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXCompressor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1495,18 +1559,22 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXParamEqVtable,
-    query_interface : Proc(IDirectSoundFXParamEq*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXParamEq*, UInt32),
-    release : Proc(IDirectSoundFXParamEq*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXParamEq*, Win32cr::Media::Audio::DirectSound::DSFXParamEq*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXParamEq*, Win32cr::Media::Audio::DirectSound::DSFXParamEq*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXParamEqVtable
+    getter query_interface : Proc(IDirectSoundFXParamEq*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXParamEq*, UInt32)
+    getter release : Proc(IDirectSoundFXParamEq*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXParamEq*, Win32cr::Media::Audio::DirectSound::DSFXParamEq*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXParamEq*, Win32cr::Media::Audio::DirectSound::DSFXParamEq*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXParamEq, lpVtbl : IDirectSoundFXParamEqVtable* do
+  struct IDirectSoundFXParamEq
     GUID = LibC::GUID.new(0xc03ca9fe_u32, 0xfe90_u16, 0x4204_u16, StaticArray[0x80_u8, 0x78_u8, 0x82_u8, 0x33_u8, 0x4c_u8, 0xd1_u8, 0x77_u8, 0xda_u8])
+    getter lpVtbl : IDirectSoundFXParamEqVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXParamEq*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1526,22 +1594,26 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXI3DL2ReverbVtable,
-    query_interface : Proc(IDirectSoundFXI3DL2Reverb*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXI3DL2Reverb*, UInt32),
-    release : Proc(IDirectSoundFXI3DL2Reverb*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXI3DL2Reverb*, Win32cr::Media::Audio::DirectSound::DSFXI3DL2Reverb*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXI3DL2Reverb*, Win32cr::Media::Audio::DirectSound::DSFXI3DL2Reverb*, Win32cr::Foundation::HRESULT),
-    set_preset : Proc(IDirectSoundFXI3DL2Reverb*, UInt32, Win32cr::Foundation::HRESULT),
-    get_preset : Proc(IDirectSoundFXI3DL2Reverb*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_quality : Proc(IDirectSoundFXI3DL2Reverb*, Int32, Win32cr::Foundation::HRESULT),
-    get_quality : Proc(IDirectSoundFXI3DL2Reverb*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXI3DL2ReverbVtable
+    getter query_interface : Proc(IDirectSoundFXI3DL2Reverb*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXI3DL2Reverb*, UInt32)
+    getter release : Proc(IDirectSoundFXI3DL2Reverb*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXI3DL2Reverb*, Win32cr::Media::Audio::DirectSound::DSFXI3DL2Reverb*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXI3DL2Reverb*, Win32cr::Media::Audio::DirectSound::DSFXI3DL2Reverb*, Win32cr::Foundation::HRESULT)
+    getter set_preset : Proc(IDirectSoundFXI3DL2Reverb*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_preset : Proc(IDirectSoundFXI3DL2Reverb*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_quality : Proc(IDirectSoundFXI3DL2Reverb*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_quality : Proc(IDirectSoundFXI3DL2Reverb*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters, @set_preset, @get_preset, @set_quality, @get_quality)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXI3DL2Reverb, lpVtbl : IDirectSoundFXI3DL2ReverbVtable* do
+  struct IDirectSoundFXI3DL2Reverb
     GUID = LibC::GUID.new(0x4b166a6a_u32, 0xd66_u16, 0x43f3_u16, StaticArray[0x80_u8, 0xe3_u8, 0xee_u8, 0x62_u8, 0x80_u8, 0xde_u8, 0xe1_u8, 0xa4_u8])
+    getter lpVtbl : IDirectSoundFXI3DL2ReverbVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXI3DL2Reverb*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1573,18 +1645,22 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFXWavesReverbVtable,
-    query_interface : Proc(IDirectSoundFXWavesReverb*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFXWavesReverb*, UInt32),
-    release : Proc(IDirectSoundFXWavesReverb*, UInt32),
-    set_all_parameters : Proc(IDirectSoundFXWavesReverb*, Win32cr::Media::Audio::DirectSound::DSFXWavesReverb*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundFXWavesReverb*, Win32cr::Media::Audio::DirectSound::DSFXWavesReverb*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFXWavesReverbVtable
+    getter query_interface : Proc(IDirectSoundFXWavesReverb*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFXWavesReverb*, UInt32)
+    getter release : Proc(IDirectSoundFXWavesReverb*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundFXWavesReverb*, Win32cr::Media::Audio::DirectSound::DSFXWavesReverb*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundFXWavesReverb*, Win32cr::Media::Audio::DirectSound::DSFXWavesReverb*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFXWavesReverb, lpVtbl : IDirectSoundFXWavesReverbVtable* do
+  struct IDirectSoundFXWavesReverb
     GUID = LibC::GUID.new(0x46858c3a_u32, 0xdc6_u16, 0x45e3_u16, StaticArray[0xb7_u8, 0x60_u8, 0xd4_u8, 0xee_u8, 0xf1_u8, 0x6c_u8, 0xb3_u8, 0x25_u8])
+    getter lpVtbl : IDirectSoundFXWavesReverbVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFXWavesReverb*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1604,20 +1680,24 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundCaptureFXAecVtable,
-    query_interface : Proc(IDirectSoundCaptureFXAec*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundCaptureFXAec*, UInt32),
-    release : Proc(IDirectSoundCaptureFXAec*, UInt32),
-    set_all_parameters : Proc(IDirectSoundCaptureFXAec*, Win32cr::Media::Audio::DirectSound::DSCFXAec*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundCaptureFXAec*, Win32cr::Media::Audio::DirectSound::DSCFXAec*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDirectSoundCaptureFXAec*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IDirectSoundCaptureFXAec*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundCaptureFXAecVtable
+    getter query_interface : Proc(IDirectSoundCaptureFXAec*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundCaptureFXAec*, UInt32)
+    getter release : Proc(IDirectSoundCaptureFXAec*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundCaptureFXAec*, Win32cr::Media::Audio::DirectSound::DSCFXAec*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundCaptureFXAec*, Win32cr::Media::Audio::DirectSound::DSCFXAec*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDirectSoundCaptureFXAec*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IDirectSoundCaptureFXAec*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters, @get_status, @reset)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundCaptureFXAec, lpVtbl : IDirectSoundCaptureFXAecVtable* do
+  struct IDirectSoundCaptureFXAec
     GUID = LibC::GUID.new(0xad74143d_u32, 0x903d_u16, 0x4ab7_u16, StaticArray[0x80_u8, 0x66_u8, 0x28_u8, 0xd3_u8, 0x63_u8, 0x3_u8, 0x6d_u8, 0x65_u8])
+    getter lpVtbl : IDirectSoundCaptureFXAecVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundCaptureFXAec*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1643,19 +1723,23 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundCaptureFXNoiseSuppressVtable,
-    query_interface : Proc(IDirectSoundCaptureFXNoiseSuppress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundCaptureFXNoiseSuppress*, UInt32),
-    release : Proc(IDirectSoundCaptureFXNoiseSuppress*, UInt32),
-    set_all_parameters : Proc(IDirectSoundCaptureFXNoiseSuppress*, Win32cr::Media::Audio::DirectSound::DSCFXNoiseSuppress*, Win32cr::Foundation::HRESULT),
-    get_all_parameters : Proc(IDirectSoundCaptureFXNoiseSuppress*, Win32cr::Media::Audio::DirectSound::DSCFXNoiseSuppress*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IDirectSoundCaptureFXNoiseSuppress*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundCaptureFXNoiseSuppressVtable
+    getter query_interface : Proc(IDirectSoundCaptureFXNoiseSuppress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundCaptureFXNoiseSuppress*, UInt32)
+    getter release : Proc(IDirectSoundCaptureFXNoiseSuppress*, UInt32)
+    getter set_all_parameters : Proc(IDirectSoundCaptureFXNoiseSuppress*, Win32cr::Media::Audio::DirectSound::DSCFXNoiseSuppress*, Win32cr::Foundation::HRESULT)
+    getter get_all_parameters : Proc(IDirectSoundCaptureFXNoiseSuppress*, Win32cr::Media::Audio::DirectSound::DSCFXNoiseSuppress*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IDirectSoundCaptureFXNoiseSuppress*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_parameters, @get_all_parameters, @reset)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundCaptureFXNoiseSuppress, lpVtbl : IDirectSoundCaptureFXNoiseSuppressVtable* do
+  struct IDirectSoundCaptureFXNoiseSuppress
     GUID = LibC::GUID.new(0xed311e41_u32, 0xfbae_u16, 0x4175_u16, StaticArray[0x96_u8, 0x25_u8, 0xcd_u8, 0x8_u8, 0x54_u8, 0xf6_u8, 0x93_u8, 0xca_u8])
+    getter lpVtbl : IDirectSoundCaptureFXNoiseSuppressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundCaptureFXNoiseSuppress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1678,17 +1762,21 @@ module Win32cr::Media::Audio::DirectSound
   end
 
   @[Extern]
-
-  record IDirectSoundFullDuplexVtable,
-    query_interface : Proc(IDirectSoundFullDuplex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectSoundFullDuplex*, UInt32),
-    release : Proc(IDirectSoundFullDuplex*, UInt32),
-    initialize__ : Proc(IDirectSoundFullDuplex*, LibC::GUID*, LibC::GUID*, Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Win32cr::Foundation::HWND, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirectSoundFullDuplexVtable
+    getter query_interface : Proc(IDirectSoundFullDuplex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectSoundFullDuplex*, UInt32)
+    getter release : Proc(IDirectSoundFullDuplex*, UInt32)
+    getter initialize__ : Proc(IDirectSoundFullDuplex*, LibC::GUID*, LibC::GUID*, Win32cr::Media::Audio::DirectSound::DSCBUFFERDESC*, Win32cr::Media::Audio::DirectSound::DSBUFFERDESC*, Win32cr::Foundation::HWND, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IDirectSoundFullDuplex, lpVtbl : IDirectSoundFullDuplexVtable* do
+  struct IDirectSoundFullDuplex
     GUID = LibC::GUID.new(0xedcb4c7a_u32, 0xdaab_u16, 0x4216_u16, StaticArray[0xa4_u8, 0x2e_u8, 0x6c_u8, 0x50_u8, 0x59_u8, 0x6d_u8, 0xdc_u8, 0x1d_u8])
+    getter lpVtbl : IDirectSoundFullDuplexVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectSoundFullDuplex*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

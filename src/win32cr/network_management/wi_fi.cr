@@ -6,13 +6,13 @@ require "./../system/remote_desktop.cr"
 
 module Win32cr::NetworkManagement::WiFi
   extend self
-  alias WLAN_NOTIFICATION_CALLBACK = Proc(Win32cr::NetworkManagement::WiFi::L2_NOTIFICATION_DATA*, Void*, Void)
+  alias WLAN_NOTIFICATION_CALLBACK = Proc(Win32cr::NetworkManagement::WiFi::L2_NOTIFICATION_DATA*, Void*, Nil)
 
-  alias WFD_OPEN_SESSION_COMPLETE_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Void*, LibC::GUID, UInt32, UInt32, Void)
+  alias WFD_OPEN_SESSION_COMPLETE_CALLBACK = Proc(Win32cr::Foundation::HANDLE, Void*, LibC::GUID, UInt32, UInt32, Nil)
 
   alias DOT11EXT_ALLOCATE_BUFFER = Proc(UInt32, Void**, UInt32)
 
-  alias DOT11EXT_FREE_BUFFER = Proc(Void*, Void)
+  alias DOT11EXT_FREE_BUFFER = Proc(Void*, Nil)
 
   alias DOT11EXT_SET_PROFILE_CUSTOM_USER_DATA = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, UInt32, UInt32, Void*, UInt32)
 
@@ -68,11 +68,11 @@ module Win32cr::NetworkManagement::WiFi
 
   alias DOT11EXTIHV_INIT_VIRTUAL_STATION = Proc(Win32cr::NetworkManagement::WiFi::DOT11EXT_VIRTUAL_STATION_APIS*, Void*, UInt32)
 
-  alias DOT11EXTIHV_DEINIT_SERVICE = Proc(Void)
+  alias DOT11EXTIHV_DEINIT_SERVICE = Proc(Nil)
 
   alias DOT11EXTIHV_INIT_ADAPTER = Proc(Win32cr::NetworkManagement::WiFi::DOT11_ADAPTER*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE*, UInt32)
 
-  alias DOT11EXTIHV_DEINIT_ADAPTER = Proc(Win32cr::Foundation::HANDLE, Void)
+  alias DOT11EXTIHV_DEINIT_ADAPTER = Proc(Win32cr::Foundation::HANDLE, Nil)
 
   alias DOT11EXTIHV_PERFORM_PRE_ASSOCIATE = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::NetworkManagement::WiFi::DOT11EXT_IHV_PROFILE_PARAMS*, Win32cr::NetworkManagement::WiFi::DOT11EXT_IHV_CONNECTIVITY_PROFILE*, Win32cr::NetworkManagement::WiFi::DOT11EXT_IHV_SECURITY_PROFILE*, Win32cr::NetworkManagement::WiFi::DOT11_BSS_LIST*, UInt32*, UInt32)
 
@@ -4881,21 +4881,25 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IDot11AdHocManagerVtable,
-    query_interface : Proc(IDot11AdHocManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDot11AdHocManager*, UInt32),
-    release : Proc(IDot11AdHocManager*, UInt32),
-    create_network : Proc(IDot11AdHocManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    commit_created_network : Proc(IDot11AdHocManager*, Void*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    get_i_enum_dot11_ad_hoc_networks : Proc(IDot11AdHocManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_i_enum_dot11_ad_hoc_interfaces : Proc(IDot11AdHocManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_network : Proc(IDot11AdHocManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDot11AdHocManagerVtable
+    getter query_interface : Proc(IDot11AdHocManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDot11AdHocManager*, UInt32)
+    getter release : Proc(IDot11AdHocManager*, UInt32)
+    getter create_network : Proc(IDot11AdHocManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter commit_created_network : Proc(IDot11AdHocManager*, Void*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter get_i_enum_dot11_ad_hoc_networks : Proc(IDot11AdHocManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_enum_dot11_ad_hoc_interfaces : Proc(IDot11AdHocManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(IDot11AdHocManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_network, @commit_created_network, @get_i_enum_dot11_ad_hoc_networks, @get_i_enum_dot11_ad_hoc_interfaces, @get_network)
+    end
+  end
 
   @[Extern]
-  record IDot11AdHocManager, lpVtbl : IDot11AdHocManagerVtable* do
+  struct IDot11AdHocManager
     GUID = LibC::GUID.new(0x8f10cc26_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IDot11AdHocManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDot11AdHocManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4924,20 +4928,24 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IDot11AdHocManagerNotificationSinkVtable,
-    query_interface : Proc(IDot11AdHocManagerNotificationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDot11AdHocManagerNotificationSink*, UInt32),
-    release : Proc(IDot11AdHocManagerNotificationSink*, UInt32),
-    on_network_add : Proc(IDot11AdHocManagerNotificationSink*, Void*, Win32cr::Foundation::HRESULT),
-    on_network_remove : Proc(IDot11AdHocManagerNotificationSink*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_interface_add : Proc(IDot11AdHocManagerNotificationSink*, Void*, Win32cr::Foundation::HRESULT),
-    on_interface_remove : Proc(IDot11AdHocManagerNotificationSink*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IDot11AdHocManagerNotificationSinkVtable
+    getter query_interface : Proc(IDot11AdHocManagerNotificationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDot11AdHocManagerNotificationSink*, UInt32)
+    getter release : Proc(IDot11AdHocManagerNotificationSink*, UInt32)
+    getter on_network_add : Proc(IDot11AdHocManagerNotificationSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_network_remove : Proc(IDot11AdHocManagerNotificationSink*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_interface_add : Proc(IDot11AdHocManagerNotificationSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_interface_remove : Proc(IDot11AdHocManagerNotificationSink*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_network_add, @on_network_remove, @on_interface_add, @on_interface_remove)
+    end
+  end
 
   @[Extern]
-  record IDot11AdHocManagerNotificationSink, lpVtbl : IDot11AdHocManagerNotificationSinkVtable* do
+  struct IDot11AdHocManagerNotificationSink
     GUID = LibC::GUID.new(0x8f10cc27_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IDot11AdHocManagerNotificationSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDot11AdHocManagerNotificationSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4963,20 +4971,24 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IEnumDot11AdHocNetworksVtable,
-    query_interface : Proc(IEnumDot11AdHocNetworks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDot11AdHocNetworks*, UInt32),
-    release : Proc(IEnumDot11AdHocNetworks*, UInt32),
-    next__ : Proc(IEnumDot11AdHocNetworks*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDot11AdHocNetworks*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDot11AdHocNetworks*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDot11AdHocNetworks*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDot11AdHocNetworksVtable
+    getter query_interface : Proc(IEnumDot11AdHocNetworks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDot11AdHocNetworks*, UInt32)
+    getter release : Proc(IEnumDot11AdHocNetworks*, UInt32)
+    getter next__ : Proc(IEnumDot11AdHocNetworks*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDot11AdHocNetworks*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDot11AdHocNetworks*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDot11AdHocNetworks*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDot11AdHocNetworks, lpVtbl : IEnumDot11AdHocNetworksVtable* do
+  struct IEnumDot11AdHocNetworks
     GUID = LibC::GUID.new(0x8f10cc28_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IEnumDot11AdHocNetworksVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDot11AdHocNetworks*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5002,28 +5014,32 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IDot11AdHocNetworkVtable,
-    query_interface : Proc(IDot11AdHocNetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDot11AdHocNetwork*, UInt32),
-    release : Proc(IDot11AdHocNetwork*, UInt32),
-    get_status : Proc(IDot11AdHocNetwork*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_NETWORK_CONNECTION_STATUS*, Win32cr::Foundation::HRESULT),
-    get_ssid : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    has_profile : Proc(IDot11AdHocNetwork*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_profile_name : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    delete_profile : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::HRESULT),
-    get_signal_quality : Proc(IDot11AdHocNetwork*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_security_setting : Proc(IDot11AdHocNetwork*, Void**, Win32cr::Foundation::HRESULT),
-    get_context_guid : Proc(IDot11AdHocNetwork*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_signature : Proc(IDot11AdHocNetwork*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_interface : Proc(IDot11AdHocNetwork*, Void**, Win32cr::Foundation::HRESULT),
-    connect : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::HRESULT)
-
+  struct IDot11AdHocNetworkVtable
+    getter query_interface : Proc(IDot11AdHocNetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDot11AdHocNetwork*, UInt32)
+    getter release : Proc(IDot11AdHocNetwork*, UInt32)
+    getter get_status : Proc(IDot11AdHocNetwork*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_NETWORK_CONNECTION_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_ssid : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter has_profile : Proc(IDot11AdHocNetwork*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_profile_name : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter delete_profile : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::HRESULT)
+    getter get_signal_quality : Proc(IDot11AdHocNetwork*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_security_setting : Proc(IDot11AdHocNetwork*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context_guid : Proc(IDot11AdHocNetwork*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_signature : Proc(IDot11AdHocNetwork*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_interface : Proc(IDot11AdHocNetwork*, Void**, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IDot11AdHocNetwork*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_status, @get_ssid, @has_profile, @get_profile_name, @delete_profile, @get_signal_quality, @get_security_setting, @get_context_guid, @get_signature, @get_interface, @connect, @disconnect)
+    end
+  end
 
   @[Extern]
-  record IDot11AdHocNetwork, lpVtbl : IDot11AdHocNetworkVtable* do
+  struct IDot11AdHocNetwork
     GUID = LibC::GUID.new(0x8f10cc29_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IDot11AdHocNetworkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDot11AdHocNetwork*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5073,18 +5089,22 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IDot11AdHocNetworkNotificationSinkVtable,
-    query_interface : Proc(IDot11AdHocNetworkNotificationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDot11AdHocNetworkNotificationSink*, UInt32),
-    release : Proc(IDot11AdHocNetworkNotificationSink*, UInt32),
-    on_status_change : Proc(IDot11AdHocNetworkNotificationSink*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_NETWORK_CONNECTION_STATUS, Win32cr::Foundation::HRESULT),
-    on_connect_fail : Proc(IDot11AdHocNetworkNotificationSink*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_CONNECT_FAIL_REASON, Win32cr::Foundation::HRESULT)
-
+  struct IDot11AdHocNetworkNotificationSinkVtable
+    getter query_interface : Proc(IDot11AdHocNetworkNotificationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDot11AdHocNetworkNotificationSink*, UInt32)
+    getter release : Proc(IDot11AdHocNetworkNotificationSink*, UInt32)
+    getter on_status_change : Proc(IDot11AdHocNetworkNotificationSink*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_NETWORK_CONNECTION_STATUS, Win32cr::Foundation::HRESULT)
+    getter on_connect_fail : Proc(IDot11AdHocNetworkNotificationSink*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_CONNECT_FAIL_REASON, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_status_change, @on_connect_fail)
+    end
+  end
 
   @[Extern]
-  record IDot11AdHocNetworkNotificationSink, lpVtbl : IDot11AdHocNetworkNotificationSinkVtable* do
+  struct IDot11AdHocNetworkNotificationSink
     GUID = LibC::GUID.new(0x8f10cc2a_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IDot11AdHocNetworkNotificationSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDot11AdHocNetworkNotificationSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5104,25 +5124,29 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IDot11AdHocInterfaceVtable,
-    query_interface : Proc(IDot11AdHocInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDot11AdHocInterface*, UInt32),
-    release : Proc(IDot11AdHocInterface*, UInt32),
-    get_device_signature : Proc(IDot11AdHocInterface*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_friendly_name : Proc(IDot11AdHocInterface*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_dot11d : Proc(IDot11AdHocInterface*, UInt8*, Win32cr::Foundation::HRESULT),
-    is_ad_hoc_capable : Proc(IDot11AdHocInterface*, UInt8*, Win32cr::Foundation::HRESULT),
-    is_radio_on : Proc(IDot11AdHocInterface*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_active_network : Proc(IDot11AdHocInterface*, Void**, Win32cr::Foundation::HRESULT),
-    get_i_enum_security_settings : Proc(IDot11AdHocInterface*, Void**, Win32cr::Foundation::HRESULT),
-    get_i_enum_dot11_ad_hoc_networks : Proc(IDot11AdHocInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IDot11AdHocInterface*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_NETWORK_CONNECTION_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IDot11AdHocInterfaceVtable
+    getter query_interface : Proc(IDot11AdHocInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDot11AdHocInterface*, UInt32)
+    getter release : Proc(IDot11AdHocInterface*, UInt32)
+    getter get_device_signature : Proc(IDot11AdHocInterface*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_friendly_name : Proc(IDot11AdHocInterface*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_dot11d : Proc(IDot11AdHocInterface*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter is_ad_hoc_capable : Proc(IDot11AdHocInterface*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter is_radio_on : Proc(IDot11AdHocInterface*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_active_network : Proc(IDot11AdHocInterface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_enum_security_settings : Proc(IDot11AdHocInterface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_enum_dot11_ad_hoc_networks : Proc(IDot11AdHocInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IDot11AdHocInterface*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_NETWORK_CONNECTION_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_signature, @get_friendly_name, @is_dot11d, @is_ad_hoc_capable, @is_radio_on, @get_active_network, @get_i_enum_security_settings, @get_i_enum_dot11_ad_hoc_networks, @get_status)
+    end
+  end
 
   @[Extern]
-  record IDot11AdHocInterface, lpVtbl : IDot11AdHocInterfaceVtable* do
+  struct IDot11AdHocInterface
     GUID = LibC::GUID.new(0x8f10cc2b_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IDot11AdHocInterfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDot11AdHocInterface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5163,20 +5187,24 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IEnumDot11AdHocInterfacesVtable,
-    query_interface : Proc(IEnumDot11AdHocInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDot11AdHocInterfaces*, UInt32),
-    release : Proc(IEnumDot11AdHocInterfaces*, UInt32),
-    next__ : Proc(IEnumDot11AdHocInterfaces*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDot11AdHocInterfaces*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDot11AdHocInterfaces*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDot11AdHocInterfaces*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDot11AdHocInterfacesVtable
+    getter query_interface : Proc(IEnumDot11AdHocInterfaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDot11AdHocInterfaces*, UInt32)
+    getter release : Proc(IEnumDot11AdHocInterfaces*, UInt32)
+    getter next__ : Proc(IEnumDot11AdHocInterfaces*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDot11AdHocInterfaces*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDot11AdHocInterfaces*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDot11AdHocInterfaces*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDot11AdHocInterfaces, lpVtbl : IEnumDot11AdHocInterfacesVtable* do
+  struct IEnumDot11AdHocInterfaces
     GUID = LibC::GUID.new(0x8f10cc2c_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IEnumDot11AdHocInterfacesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDot11AdHocInterfaces*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5202,20 +5230,24 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IEnumDot11AdHocSecuritySettingsVtable,
-    query_interface : Proc(IEnumDot11AdHocSecuritySettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDot11AdHocSecuritySettings*, UInt32),
-    release : Proc(IEnumDot11AdHocSecuritySettings*, UInt32),
-    next__ : Proc(IEnumDot11AdHocSecuritySettings*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDot11AdHocSecuritySettings*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDot11AdHocSecuritySettings*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDot11AdHocSecuritySettings*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDot11AdHocSecuritySettingsVtable
+    getter query_interface : Proc(IEnumDot11AdHocSecuritySettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDot11AdHocSecuritySettings*, UInt32)
+    getter release : Proc(IEnumDot11AdHocSecuritySettings*, UInt32)
+    getter next__ : Proc(IEnumDot11AdHocSecuritySettings*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDot11AdHocSecuritySettings*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDot11AdHocSecuritySettings*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDot11AdHocSecuritySettings*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumDot11AdHocSecuritySettings, lpVtbl : IEnumDot11AdHocSecuritySettingsVtable* do
+  struct IEnumDot11AdHocSecuritySettings
     GUID = LibC::GUID.new(0x8f10cc2d_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IEnumDot11AdHocSecuritySettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDot11AdHocSecuritySettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5241,18 +5273,22 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IDot11AdHocSecuritySettingsVtable,
-    query_interface : Proc(IDot11AdHocSecuritySettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDot11AdHocSecuritySettings*, UInt32),
-    release : Proc(IDot11AdHocSecuritySettings*, UInt32),
-    get_dot11_auth_algorithm : Proc(IDot11AdHocSecuritySettings*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_AUTH_ALGORITHM*, Win32cr::Foundation::HRESULT),
-    get_dot11_cipher_algorithm : Proc(IDot11AdHocSecuritySettings*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_CIPHER_ALGORITHM*, Win32cr::Foundation::HRESULT)
-
+  struct IDot11AdHocSecuritySettingsVtable
+    getter query_interface : Proc(IDot11AdHocSecuritySettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDot11AdHocSecuritySettings*, UInt32)
+    getter release : Proc(IDot11AdHocSecuritySettings*, UInt32)
+    getter get_dot11_auth_algorithm : Proc(IDot11AdHocSecuritySettings*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_AUTH_ALGORITHM*, Win32cr::Foundation::HRESULT)
+    getter get_dot11_cipher_algorithm : Proc(IDot11AdHocSecuritySettings*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_CIPHER_ALGORITHM*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dot11_auth_algorithm, @get_dot11_cipher_algorithm)
+    end
+  end
 
   @[Extern]
-  record IDot11AdHocSecuritySettings, lpVtbl : IDot11AdHocSecuritySettingsVtable* do
+  struct IDot11AdHocSecuritySettings
     GUID = LibC::GUID.new(0x8f10cc2e_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IDot11AdHocSecuritySettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDot11AdHocSecuritySettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5272,17 +5308,21 @@ module Win32cr::NetworkManagement::WiFi
   end
 
   @[Extern]
-
-  record IDot11AdHocInterfaceNotificationSinkVtable,
-    query_interface : Proc(IDot11AdHocInterfaceNotificationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDot11AdHocInterfaceNotificationSink*, UInt32),
-    release : Proc(IDot11AdHocInterfaceNotificationSink*, UInt32),
-    on_connection_status_change : Proc(IDot11AdHocInterfaceNotificationSink*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_NETWORK_CONNECTION_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IDot11AdHocInterfaceNotificationSinkVtable
+    getter query_interface : Proc(IDot11AdHocInterfaceNotificationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDot11AdHocInterfaceNotificationSink*, UInt32)
+    getter release : Proc(IDot11AdHocInterfaceNotificationSink*, UInt32)
+    getter on_connection_status_change : Proc(IDot11AdHocInterfaceNotificationSink*, Win32cr::NetworkManagement::WiFi::DOT11_ADHOC_NETWORK_CONNECTION_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connection_status_change)
+    end
+  end
 
   @[Extern]
-  record IDot11AdHocInterfaceNotificationSink, lpVtbl : IDot11AdHocInterfaceNotificationSinkVtable* do
+  struct IDot11AdHocInterfaceNotificationSink
     GUID = LibC::GUID.new(0x8f10cc2f_u32, 0xcf0d_u16, 0x42a0_u16, StaticArray[0xac_u8, 0xbe_u8, 0xe2_u8, 0xde_u8, 0x70_u8, 0x7_u8, 0x38_u8, 0x4d_u8])
+    getter lpVtbl : IDot11AdHocInterfaceNotificationSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDot11AdHocInterfaceNotificationSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

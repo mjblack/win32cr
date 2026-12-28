@@ -2177,20 +2177,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10DeviceChildVtable,
-    query_interface : Proc(ID3D10DeviceChild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10DeviceChild*, UInt32),
-    release : Proc(ID3D10DeviceChild*, UInt32),
-    get_device : Proc(ID3D10DeviceChild*, Void**, Void),
-    get_private_data : Proc(ID3D10DeviceChild*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10DeviceChild*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10DeviceChild*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10DeviceChildVtable
+    getter query_interface : Proc(ID3D10DeviceChild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10DeviceChild*, UInt32)
+    getter release : Proc(ID3D10DeviceChild*, UInt32)
+    getter get_device : Proc(ID3D10DeviceChild*, Void**, Void)
+    getter get_private_data : Proc(ID3D10DeviceChild*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10DeviceChild*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10DeviceChild*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D10DeviceChild, lpVtbl : ID3D10DeviceChildVtable* do
+  struct ID3D10DeviceChild
     GUID = LibC::GUID.new(0x9b7e4c00_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10DeviceChildVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10DeviceChild*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2216,21 +2220,25 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10DepthStencilStateVtable,
-    query_interface : Proc(ID3D10DepthStencilState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10DepthStencilState*, UInt32),
-    release : Proc(ID3D10DepthStencilState*, UInt32),
-    get_device : Proc(ID3D10DepthStencilState*, Void**, Void),
-    get_private_data : Proc(ID3D10DepthStencilState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10DepthStencilState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10DepthStencilState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D10DepthStencilState*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_DESC*, Void)
-
+  struct ID3D10DepthStencilStateVtable
+    getter query_interface : Proc(ID3D10DepthStencilState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10DepthStencilState*, UInt32)
+    getter release : Proc(ID3D10DepthStencilState*, UInt32)
+    getter get_device : Proc(ID3D10DepthStencilState*, Void**, Void)
+    getter get_private_data : Proc(ID3D10DepthStencilState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10DepthStencilState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10DepthStencilState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D10DepthStencilState*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10DepthStencilState, lpVtbl : ID3D10DepthStencilStateVtable* do
+  struct ID3D10DepthStencilState
     GUID = LibC::GUID.new(0x2b4b1cc8_u32, 0xa4ad_u16, 0x41f8_u16, StaticArray[0x83_u8, 0x22_u8, 0xca_u8, 0x86_u8, 0xfc_u8, 0x3e_u8, 0xc6_u8, 0x75_u8])
+    getter lpVtbl : ID3D10DepthStencilStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10DepthStencilState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2259,21 +2267,25 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10BlendStateVtable,
-    query_interface : Proc(ID3D10BlendState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10BlendState*, UInt32),
-    release : Proc(ID3D10BlendState*, UInt32),
-    get_device : Proc(ID3D10BlendState*, Void**, Void),
-    get_private_data : Proc(ID3D10BlendState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10BlendState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10BlendState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D10BlendState*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Void)
-
+  struct ID3D10BlendStateVtable
+    getter query_interface : Proc(ID3D10BlendState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10BlendState*, UInt32)
+    getter release : Proc(ID3D10BlendState*, UInt32)
+    getter get_device : Proc(ID3D10BlendState*, Void**, Void)
+    getter get_private_data : Proc(ID3D10BlendState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10BlendState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10BlendState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D10BlendState*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10BlendState, lpVtbl : ID3D10BlendStateVtable* do
+  struct ID3D10BlendState
     GUID = LibC::GUID.new(0xedad8d19_u32, 0x8a35_u16, 0x4d6d_u16, StaticArray[0x85_u8, 0x66_u8, 0x2e_u8, 0xa2_u8, 0x76_u8, 0xcd_u8, 0xe1_u8, 0x61_u8])
+    getter lpVtbl : ID3D10BlendStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10BlendState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2302,21 +2314,25 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10RasterizerStateVtable,
-    query_interface : Proc(ID3D10RasterizerState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10RasterizerState*, UInt32),
-    release : Proc(ID3D10RasterizerState*, UInt32),
-    get_device : Proc(ID3D10RasterizerState*, Void**, Void),
-    get_private_data : Proc(ID3D10RasterizerState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10RasterizerState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10RasterizerState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D10RasterizerState*, Win32cr::Graphics::Direct3D10::D3D10_RASTERIZER_DESC*, Void)
-
+  struct ID3D10RasterizerStateVtable
+    getter query_interface : Proc(ID3D10RasterizerState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10RasterizerState*, UInt32)
+    getter release : Proc(ID3D10RasterizerState*, UInt32)
+    getter get_device : Proc(ID3D10RasterizerState*, Void**, Void)
+    getter get_private_data : Proc(ID3D10RasterizerState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10RasterizerState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10RasterizerState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D10RasterizerState*, Win32cr::Graphics::Direct3D10::D3D10_RASTERIZER_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10RasterizerState, lpVtbl : ID3D10RasterizerStateVtable* do
+  struct ID3D10RasterizerState
     GUID = LibC::GUID.new(0xa2a07292_u32, 0x89af_u16, 0x4345_u16, StaticArray[0xbe_u8, 0x2e_u8, 0xc5_u8, 0x3d_u8, 0x9f_u8, 0xbb_u8, 0x6e_u8, 0x9f_u8])
+    getter lpVtbl : ID3D10RasterizerStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10RasterizerState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2345,23 +2361,27 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ResourceVtable,
-    query_interface : Proc(ID3D10Resource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Resource*, UInt32),
-    release : Proc(ID3D10Resource*, UInt32),
-    get_device : Proc(ID3D10Resource*, Void**, Void),
-    get_private_data : Proc(ID3D10Resource*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Resource*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Resource*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D10Resource*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D10Resource*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D10Resource*, UInt32)
-
+  struct ID3D10ResourceVtable
+    getter query_interface : Proc(ID3D10Resource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Resource*, UInt32)
+    getter release : Proc(ID3D10Resource*, UInt32)
+    getter get_device : Proc(ID3D10Resource*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Resource*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Resource*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Resource*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D10Resource*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D10Resource*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D10Resource*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority)
+    end
+  end
 
   @[Extern]
-  record ID3D10Resource, lpVtbl : ID3D10ResourceVtable* do
+  struct ID3D10Resource
     GUID = LibC::GUID.new(0x9b7e4c01_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10ResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Resource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2396,26 +2416,30 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10BufferVtable,
-    query_interface : Proc(ID3D10Buffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Buffer*, UInt32),
-    release : Proc(ID3D10Buffer*, UInt32),
-    get_device : Proc(ID3D10Buffer*, Void**, Void),
-    get_private_data : Proc(ID3D10Buffer*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Buffer*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Buffer*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D10Buffer*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D10Buffer*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D10Buffer*, UInt32),
-    map : Proc(ID3D10Buffer*, Win32cr::Graphics::Direct3D10::D3D10_MAP, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D10Buffer*, Void),
-    get_desc : Proc(ID3D10Buffer*, Win32cr::Graphics::Direct3D10::D3D10_BUFFER_DESC*, Void)
-
+  struct ID3D10BufferVtable
+    getter query_interface : Proc(ID3D10Buffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Buffer*, UInt32)
+    getter release : Proc(ID3D10Buffer*, UInt32)
+    getter get_device : Proc(ID3D10Buffer*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Buffer*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Buffer*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Buffer*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D10Buffer*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D10Buffer*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D10Buffer*, UInt32)
+    getter map : Proc(ID3D10Buffer*, Win32cr::Graphics::Direct3D10::D3D10_MAP, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D10Buffer*, Void)
+    getter get_desc : Proc(ID3D10Buffer*, Win32cr::Graphics::Direct3D10::D3D10_BUFFER_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @map, @unmap, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10Buffer, lpVtbl : ID3D10BufferVtable* do
+  struct ID3D10Buffer
     GUID = LibC::GUID.new(0x9b7e4c02_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10BufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Buffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2459,26 +2483,30 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10Texture1DVtable,
-    query_interface : Proc(ID3D10Texture1D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Texture1D*, UInt32),
-    release : Proc(ID3D10Texture1D*, UInt32),
-    get_device : Proc(ID3D10Texture1D*, Void**, Void),
-    get_private_data : Proc(ID3D10Texture1D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Texture1D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Texture1D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D10Texture1D*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D10Texture1D*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D10Texture1D*, UInt32),
-    map : Proc(ID3D10Texture1D*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAP, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D10Texture1D*, UInt32, Void),
-    get_desc : Proc(ID3D10Texture1D*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE1D_DESC*, Void)
-
+  struct ID3D10Texture1DVtable
+    getter query_interface : Proc(ID3D10Texture1D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Texture1D*, UInt32)
+    getter release : Proc(ID3D10Texture1D*, UInt32)
+    getter get_device : Proc(ID3D10Texture1D*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Texture1D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Texture1D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Texture1D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D10Texture1D*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D10Texture1D*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D10Texture1D*, UInt32)
+    getter map : Proc(ID3D10Texture1D*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAP, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D10Texture1D*, UInt32, Void)
+    getter get_desc : Proc(ID3D10Texture1D*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE1D_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @map, @unmap, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10Texture1D, lpVtbl : ID3D10Texture1DVtable* do
+  struct ID3D10Texture1D
     GUID = LibC::GUID.new(0x9b7e4c03_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10Texture1DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Texture1D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2522,26 +2550,30 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10Texture2DVtable,
-    query_interface : Proc(ID3D10Texture2D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Texture2D*, UInt32),
-    release : Proc(ID3D10Texture2D*, UInt32),
-    get_device : Proc(ID3D10Texture2D*, Void**, Void),
-    get_private_data : Proc(ID3D10Texture2D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Texture2D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Texture2D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D10Texture2D*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D10Texture2D*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D10Texture2D*, UInt32),
-    map : Proc(ID3D10Texture2D*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAP, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAPPED_TEXTURE2D*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D10Texture2D*, UInt32, Void),
-    get_desc : Proc(ID3D10Texture2D*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE2D_DESC*, Void)
-
+  struct ID3D10Texture2DVtable
+    getter query_interface : Proc(ID3D10Texture2D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Texture2D*, UInt32)
+    getter release : Proc(ID3D10Texture2D*, UInt32)
+    getter get_device : Proc(ID3D10Texture2D*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Texture2D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Texture2D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Texture2D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D10Texture2D*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D10Texture2D*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D10Texture2D*, UInt32)
+    getter map : Proc(ID3D10Texture2D*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAP, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAPPED_TEXTURE2D*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D10Texture2D*, UInt32, Void)
+    getter get_desc : Proc(ID3D10Texture2D*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE2D_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @map, @unmap, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10Texture2D, lpVtbl : ID3D10Texture2DVtable* do
+  struct ID3D10Texture2D
     GUID = LibC::GUID.new(0x9b7e4c04_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10Texture2DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Texture2D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2585,26 +2617,30 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10Texture3DVtable,
-    query_interface : Proc(ID3D10Texture3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Texture3D*, UInt32),
-    release : Proc(ID3D10Texture3D*, UInt32),
-    get_device : Proc(ID3D10Texture3D*, Void**, Void),
-    get_private_data : Proc(ID3D10Texture3D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Texture3D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Texture3D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D10Texture3D*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D10Texture3D*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D10Texture3D*, UInt32),
-    map : Proc(ID3D10Texture3D*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAP, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAPPED_TEXTURE3D*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D10Texture3D*, UInt32, Void),
-    get_desc : Proc(ID3D10Texture3D*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE3D_DESC*, Void)
-
+  struct ID3D10Texture3DVtable
+    getter query_interface : Proc(ID3D10Texture3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Texture3D*, UInt32)
+    getter release : Proc(ID3D10Texture3D*, UInt32)
+    getter get_device : Proc(ID3D10Texture3D*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Texture3D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Texture3D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Texture3D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D10Texture3D*, Win32cr::Graphics::Direct3D10::D3D10_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D10Texture3D*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D10Texture3D*, UInt32)
+    getter map : Proc(ID3D10Texture3D*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAP, UInt32, Win32cr::Graphics::Direct3D10::D3D10_MAPPED_TEXTURE3D*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D10Texture3D*, UInt32, Void)
+    getter get_desc : Proc(ID3D10Texture3D*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE3D_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @map, @unmap, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10Texture3D, lpVtbl : ID3D10Texture3DVtable* do
+  struct ID3D10Texture3D
     GUID = LibC::GUID.new(0x9b7e4c05_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10Texture3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Texture3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2648,21 +2684,25 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ViewVtable,
-    query_interface : Proc(ID3D10View*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10View*, UInt32),
-    release : Proc(ID3D10View*, UInt32),
-    get_device : Proc(ID3D10View*, Void**, Void),
-    get_private_data : Proc(ID3D10View*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10View*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10View*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D10View*, Void**, Void)
-
+  struct ID3D10ViewVtable
+    getter query_interface : Proc(ID3D10View*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10View*, UInt32)
+    getter release : Proc(ID3D10View*, UInt32)
+    getter get_device : Proc(ID3D10View*, Void**, Void)
+    getter get_private_data : Proc(ID3D10View*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10View*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10View*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D10View*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource)
+    end
+  end
 
   @[Extern]
-  record ID3D10View, lpVtbl : ID3D10ViewVtable* do
+  struct ID3D10View
     GUID = LibC::GUID.new(0xc902b03f_u32, 0x60a7_u16, 0x49ba_u16, StaticArray[0x99_u8, 0x36_u8, 0x2a_u8, 0x3a_u8, 0xb3_u8, 0x7a_u8, 0x7e_u8, 0x33_u8])
+    getter lpVtbl : ID3D10ViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10View*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2691,22 +2731,26 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ShaderResourceViewVtable,
-    query_interface : Proc(ID3D10ShaderResourceView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10ShaderResourceView*, UInt32),
-    release : Proc(ID3D10ShaderResourceView*, UInt32),
-    get_device : Proc(ID3D10ShaderResourceView*, Void**, Void),
-    get_private_data : Proc(ID3D10ShaderResourceView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10ShaderResourceView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10ShaderResourceView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D10ShaderResourceView*, Void**, Void),
-    get_desc : Proc(ID3D10ShaderResourceView*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC*, Void)
-
+  struct ID3D10ShaderResourceViewVtable
+    getter query_interface : Proc(ID3D10ShaderResourceView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10ShaderResourceView*, UInt32)
+    getter release : Proc(ID3D10ShaderResourceView*, UInt32)
+    getter get_device : Proc(ID3D10ShaderResourceView*, Void**, Void)
+    getter get_private_data : Proc(ID3D10ShaderResourceView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10ShaderResourceView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10ShaderResourceView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D10ShaderResourceView*, Void**, Void)
+    getter get_desc : Proc(ID3D10ShaderResourceView*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10ShaderResourceView, lpVtbl : ID3D10ShaderResourceViewVtable* do
+  struct ID3D10ShaderResourceView
     GUID = LibC::GUID.new(0x9b7e4c07_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10ShaderResourceViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10ShaderResourceView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2738,22 +2782,26 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10RenderTargetViewVtable,
-    query_interface : Proc(ID3D10RenderTargetView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10RenderTargetView*, UInt32),
-    release : Proc(ID3D10RenderTargetView*, UInt32),
-    get_device : Proc(ID3D10RenderTargetView*, Void**, Void),
-    get_private_data : Proc(ID3D10RenderTargetView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10RenderTargetView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10RenderTargetView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D10RenderTargetView*, Void**, Void),
-    get_desc : Proc(ID3D10RenderTargetView*, Win32cr::Graphics::Direct3D10::D3D10_RENDER_TARGET_VIEW_DESC*, Void)
-
+  struct ID3D10RenderTargetViewVtable
+    getter query_interface : Proc(ID3D10RenderTargetView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10RenderTargetView*, UInt32)
+    getter release : Proc(ID3D10RenderTargetView*, UInt32)
+    getter get_device : Proc(ID3D10RenderTargetView*, Void**, Void)
+    getter get_private_data : Proc(ID3D10RenderTargetView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10RenderTargetView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10RenderTargetView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D10RenderTargetView*, Void**, Void)
+    getter get_desc : Proc(ID3D10RenderTargetView*, Win32cr::Graphics::Direct3D10::D3D10_RENDER_TARGET_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10RenderTargetView, lpVtbl : ID3D10RenderTargetViewVtable* do
+  struct ID3D10RenderTargetView
     GUID = LibC::GUID.new(0x9b7e4c08_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10RenderTargetViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10RenderTargetView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2785,22 +2833,26 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10DepthStencilViewVtable,
-    query_interface : Proc(ID3D10DepthStencilView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10DepthStencilView*, UInt32),
-    release : Proc(ID3D10DepthStencilView*, UInt32),
-    get_device : Proc(ID3D10DepthStencilView*, Void**, Void),
-    get_private_data : Proc(ID3D10DepthStencilView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10DepthStencilView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10DepthStencilView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D10DepthStencilView*, Void**, Void),
-    get_desc : Proc(ID3D10DepthStencilView*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_VIEW_DESC*, Void)
-
+  struct ID3D10DepthStencilViewVtable
+    getter query_interface : Proc(ID3D10DepthStencilView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10DepthStencilView*, UInt32)
+    getter release : Proc(ID3D10DepthStencilView*, UInt32)
+    getter get_device : Proc(ID3D10DepthStencilView*, Void**, Void)
+    getter get_private_data : Proc(ID3D10DepthStencilView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10DepthStencilView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10DepthStencilView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D10DepthStencilView*, Void**, Void)
+    getter get_desc : Proc(ID3D10DepthStencilView*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10DepthStencilView, lpVtbl : ID3D10DepthStencilViewVtable* do
+  struct ID3D10DepthStencilView
     GUID = LibC::GUID.new(0x9b7e4c09_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10DepthStencilViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10DepthStencilView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2832,20 +2884,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10VertexShaderVtable,
-    query_interface : Proc(ID3D10VertexShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10VertexShader*, UInt32),
-    release : Proc(ID3D10VertexShader*, UInt32),
-    get_device : Proc(ID3D10VertexShader*, Void**, Void),
-    get_private_data : Proc(ID3D10VertexShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10VertexShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10VertexShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10VertexShaderVtable
+    getter query_interface : Proc(ID3D10VertexShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10VertexShader*, UInt32)
+    getter release : Proc(ID3D10VertexShader*, UInt32)
+    getter get_device : Proc(ID3D10VertexShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D10VertexShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10VertexShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10VertexShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D10VertexShader, lpVtbl : ID3D10VertexShaderVtable* do
+  struct ID3D10VertexShader
     GUID = LibC::GUID.new(0x9b7e4c0a_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10VertexShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10VertexShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2871,20 +2927,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10GeometryShaderVtable,
-    query_interface : Proc(ID3D10GeometryShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10GeometryShader*, UInt32),
-    release : Proc(ID3D10GeometryShader*, UInt32),
-    get_device : Proc(ID3D10GeometryShader*, Void**, Void),
-    get_private_data : Proc(ID3D10GeometryShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10GeometryShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10GeometryShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10GeometryShaderVtable
+    getter query_interface : Proc(ID3D10GeometryShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10GeometryShader*, UInt32)
+    getter release : Proc(ID3D10GeometryShader*, UInt32)
+    getter get_device : Proc(ID3D10GeometryShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D10GeometryShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10GeometryShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10GeometryShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D10GeometryShader, lpVtbl : ID3D10GeometryShaderVtable* do
+  struct ID3D10GeometryShader
     GUID = LibC::GUID.new(0x6316be88_u32, 0x54cd_u16, 0x4040_u16, StaticArray[0xab_u8, 0x44_u8, 0x20_u8, 0x46_u8, 0x1b_u8, 0xc8_u8, 0x1f_u8, 0x68_u8])
+    getter lpVtbl : ID3D10GeometryShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10GeometryShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2910,20 +2970,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10PixelShaderVtable,
-    query_interface : Proc(ID3D10PixelShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10PixelShader*, UInt32),
-    release : Proc(ID3D10PixelShader*, UInt32),
-    get_device : Proc(ID3D10PixelShader*, Void**, Void),
-    get_private_data : Proc(ID3D10PixelShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10PixelShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10PixelShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10PixelShaderVtable
+    getter query_interface : Proc(ID3D10PixelShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10PixelShader*, UInt32)
+    getter release : Proc(ID3D10PixelShader*, UInt32)
+    getter get_device : Proc(ID3D10PixelShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D10PixelShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10PixelShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10PixelShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D10PixelShader, lpVtbl : ID3D10PixelShaderVtable* do
+  struct ID3D10PixelShader
     GUID = LibC::GUID.new(0x4968b601_u32, 0x9d00_u16, 0x4cde_u16, StaticArray[0x83_u8, 0x46_u8, 0x8e_u8, 0x7f_u8, 0x67_u8, 0x58_u8, 0x19_u8, 0xb6_u8])
+    getter lpVtbl : ID3D10PixelShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10PixelShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2949,20 +3013,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10InputLayoutVtable,
-    query_interface : Proc(ID3D10InputLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10InputLayout*, UInt32),
-    release : Proc(ID3D10InputLayout*, UInt32),
-    get_device : Proc(ID3D10InputLayout*, Void**, Void),
-    get_private_data : Proc(ID3D10InputLayout*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10InputLayout*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10InputLayout*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10InputLayoutVtable
+    getter query_interface : Proc(ID3D10InputLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10InputLayout*, UInt32)
+    getter release : Proc(ID3D10InputLayout*, UInt32)
+    getter get_device : Proc(ID3D10InputLayout*, Void**, Void)
+    getter get_private_data : Proc(ID3D10InputLayout*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10InputLayout*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10InputLayout*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D10InputLayout, lpVtbl : ID3D10InputLayoutVtable* do
+  struct ID3D10InputLayout
     GUID = LibC::GUID.new(0x9b7e4c0b_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10InputLayoutVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10InputLayout*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2988,21 +3056,25 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10SamplerStateVtable,
-    query_interface : Proc(ID3D10SamplerState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10SamplerState*, UInt32),
-    release : Proc(ID3D10SamplerState*, UInt32),
-    get_device : Proc(ID3D10SamplerState*, Void**, Void),
-    get_private_data : Proc(ID3D10SamplerState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10SamplerState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10SamplerState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D10SamplerState*, Win32cr::Graphics::Direct3D10::D3D10_SAMPLER_DESC*, Void)
-
+  struct ID3D10SamplerStateVtable
+    getter query_interface : Proc(ID3D10SamplerState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10SamplerState*, UInt32)
+    getter release : Proc(ID3D10SamplerState*, UInt32)
+    getter get_device : Proc(ID3D10SamplerState*, Void**, Void)
+    getter get_private_data : Proc(ID3D10SamplerState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10SamplerState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10SamplerState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D10SamplerState*, Win32cr::Graphics::Direct3D10::D3D10_SAMPLER_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10SamplerState, lpVtbl : ID3D10SamplerStateVtable* do
+  struct ID3D10SamplerState
     GUID = LibC::GUID.new(0x9b7e4c0c_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10SamplerStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10SamplerState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3031,24 +3103,28 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10AsynchronousVtable,
-    query_interface : Proc(ID3D10Asynchronous*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Asynchronous*, UInt32),
-    release : Proc(ID3D10Asynchronous*, UInt32),
-    get_device : Proc(ID3D10Asynchronous*, Void**, Void),
-    get_private_data : Proc(ID3D10Asynchronous*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Asynchronous*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Asynchronous*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    begin__ : Proc(ID3D10Asynchronous*, Void),
-    end__ : Proc(ID3D10Asynchronous*, Void),
-    get_data : Proc(ID3D10Asynchronous*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D10Asynchronous*, UInt32)
-
+  struct ID3D10AsynchronousVtable
+    getter query_interface : Proc(ID3D10Asynchronous*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Asynchronous*, UInt32)
+    getter release : Proc(ID3D10Asynchronous*, UInt32)
+    getter get_device : Proc(ID3D10Asynchronous*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Asynchronous*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Asynchronous*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Asynchronous*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin__ : Proc(ID3D10Asynchronous*, Void)
+    getter end__ : Proc(ID3D10Asynchronous*, Void)
+    getter get_data : Proc(ID3D10Asynchronous*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D10Asynchronous*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @begin__, @end__, @get_data, @get_data_size)
+    end
+  end
 
   @[Extern]
-  record ID3D10Asynchronous, lpVtbl : ID3D10AsynchronousVtable* do
+  struct ID3D10Asynchronous
     GUID = LibC::GUID.new(0x9b7e4c0d_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10AsynchronousVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Asynchronous*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3086,25 +3162,29 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10QueryVtable,
-    query_interface : Proc(ID3D10Query*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Query*, UInt32),
-    release : Proc(ID3D10Query*, UInt32),
-    get_device : Proc(ID3D10Query*, Void**, Void),
-    get_private_data : Proc(ID3D10Query*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Query*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Query*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    begin__ : Proc(ID3D10Query*, Void),
-    end__ : Proc(ID3D10Query*, Void),
-    get_data : Proc(ID3D10Query*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D10Query*, UInt32),
-    get_desc : Proc(ID3D10Query*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void)
-
+  struct ID3D10QueryVtable
+    getter query_interface : Proc(ID3D10Query*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Query*, UInt32)
+    getter release : Proc(ID3D10Query*, UInt32)
+    getter get_device : Proc(ID3D10Query*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Query*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Query*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Query*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin__ : Proc(ID3D10Query*, Void)
+    getter end__ : Proc(ID3D10Query*, Void)
+    getter get_data : Proc(ID3D10Query*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D10Query*, UInt32)
+    getter get_desc : Proc(ID3D10Query*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @begin__, @end__, @get_data, @get_data_size, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10Query, lpVtbl : ID3D10QueryVtable* do
+  struct ID3D10Query
     GUID = LibC::GUID.new(0x9b7e4c0e_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10QueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Query*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3145,25 +3225,29 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10PredicateVtable,
-    query_interface : Proc(ID3D10Predicate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Predicate*, UInt32),
-    release : Proc(ID3D10Predicate*, UInt32),
-    get_device : Proc(ID3D10Predicate*, Void**, Void),
-    get_private_data : Proc(ID3D10Predicate*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Predicate*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Predicate*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    begin__ : Proc(ID3D10Predicate*, Void),
-    end__ : Proc(ID3D10Predicate*, Void),
-    get_data : Proc(ID3D10Predicate*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D10Predicate*, UInt32),
-    get_desc : Proc(ID3D10Predicate*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void)
-
+  struct ID3D10PredicateVtable
+    getter query_interface : Proc(ID3D10Predicate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Predicate*, UInt32)
+    getter release : Proc(ID3D10Predicate*, UInt32)
+    getter get_device : Proc(ID3D10Predicate*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Predicate*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Predicate*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Predicate*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin__ : Proc(ID3D10Predicate*, Void)
+    getter end__ : Proc(ID3D10Predicate*, Void)
+    getter get_data : Proc(ID3D10Predicate*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D10Predicate*, UInt32)
+    getter get_desc : Proc(ID3D10Predicate*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @begin__, @end__, @get_data, @get_data_size, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10Predicate, lpVtbl : ID3D10PredicateVtable* do
+  struct ID3D10Predicate
     GUID = LibC::GUID.new(0x9b7e4c10_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10PredicateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Predicate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3204,25 +3288,29 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10CounterVtable,
-    query_interface : Proc(ID3D10Counter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Counter*, UInt32),
-    release : Proc(ID3D10Counter*, UInt32),
-    get_device : Proc(ID3D10Counter*, Void**, Void),
-    get_private_data : Proc(ID3D10Counter*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Counter*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Counter*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    begin__ : Proc(ID3D10Counter*, Void),
-    end__ : Proc(ID3D10Counter*, Void),
-    get_data : Proc(ID3D10Counter*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D10Counter*, UInt32),
-    get_desc : Proc(ID3D10Counter*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Void)
-
+  struct ID3D10CounterVtable
+    getter query_interface : Proc(ID3D10Counter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Counter*, UInt32)
+    getter release : Proc(ID3D10Counter*, UInt32)
+    getter get_device : Proc(ID3D10Counter*, Void**, Void)
+    getter get_private_data : Proc(ID3D10Counter*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Counter*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Counter*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin__ : Proc(ID3D10Counter*, Void)
+    getter end__ : Proc(ID3D10Counter*, Void)
+    getter get_data : Proc(ID3D10Counter*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D10Counter*, UInt32)
+    getter get_desc : Proc(ID3D10Counter*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @begin__, @end__, @get_data, @get_data_size, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10Counter, lpVtbl : ID3D10CounterVtable* do
+  struct ID3D10Counter
     GUID = LibC::GUID.new(0x9b7e4c11_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10CounterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Counter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3263,111 +3351,115 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10DeviceVtable,
-    query_interface : Proc(ID3D10Device*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Device*, UInt32),
-    release : Proc(ID3D10Device*, UInt32),
-    vs_set_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    ps_set_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    ps_set_shader : Proc(ID3D10Device*, Void*, Void),
-    ps_set_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    vs_set_shader : Proc(ID3D10Device*, Void*, Void),
-    draw_indexed : Proc(ID3D10Device*, UInt32, UInt32, Int32, Void),
-    draw : Proc(ID3D10Device*, UInt32, UInt32, Void),
-    ps_set_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    ia_set_input_layout : Proc(ID3D10Device*, Void*, Void),
-    ia_set_vertex_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_set_index_buffer : Proc(ID3D10Device*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void),
-    draw_indexed_instanced : Proc(ID3D10Device*, UInt32, UInt32, UInt32, Int32, UInt32, Void),
-    draw_instanced : Proc(ID3D10Device*, UInt32, UInt32, UInt32, UInt32, Void),
-    gs_set_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    gs_set_shader : Proc(ID3D10Device*, Void*, Void),
-    ia_set_primitive_topology : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void),
-    vs_set_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    vs_set_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    set_predication : Proc(ID3D10Device*, Void*, Win32cr::Foundation::BOOL, Void),
-    gs_set_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    gs_set_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    om_set_render_targets : Proc(ID3D10Device*, UInt32, Void**, Void*, Void),
-    om_set_blend_state : Proc(ID3D10Device*, Void*, Float32*, UInt32, Void),
-    om_set_depth_stencil_state : Proc(ID3D10Device*, Void*, UInt32, Void),
-    so_set_targets : Proc(ID3D10Device*, UInt32, Void**, UInt32*, Void),
-    draw_auto : Proc(ID3D10Device*, Void),
-    rs_set_state : Proc(ID3D10Device*, Void*, Void),
-    rs_set_viewports : Proc(ID3D10Device*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_VIEWPORT*, Void),
-    rs_set_scissor_rects : Proc(ID3D10Device*, UInt32, Win32cr::Foundation::RECT*, Void),
-    copy_subresource_region : Proc(ID3D10Device*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BOX*, Void),
-    copy_resource : Proc(ID3D10Device*, Void*, Void*, Void),
-    update_subresource : Proc(ID3D10Device*, Void*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BOX*, Void*, UInt32, UInt32, Void),
-    clear_render_target_view : Proc(ID3D10Device*, Void*, Float32*, Void),
-    clear_depth_stencil_view : Proc(ID3D10Device*, Void*, UInt32, Float32, UInt8, Void),
-    generate_mips : Proc(ID3D10Device*, Void*, Void),
-    resolve_subresource : Proc(ID3D10Device*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void),
-    vs_get_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    ps_get_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    ps_get_shader : Proc(ID3D10Device*, Void**, Void),
-    ps_get_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    vs_get_shader : Proc(ID3D10Device*, Void**, Void),
-    ps_get_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    ia_get_input_layout : Proc(ID3D10Device*, Void**, Void),
-    ia_get_vertex_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_get_index_buffer : Proc(ID3D10Device*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void),
-    gs_get_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    gs_get_shader : Proc(ID3D10Device*, Void**, Void),
-    ia_get_primitive_topology : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void),
-    vs_get_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    vs_get_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    get_predication : Proc(ID3D10Device*, Void**, Win32cr::Foundation::BOOL*, Void),
-    gs_get_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    gs_get_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void),
-    om_get_render_targets : Proc(ID3D10Device*, UInt32, Void**, Void**, Void),
-    om_get_blend_state : Proc(ID3D10Device*, Void**, Float32*, UInt32*, Void),
-    om_get_depth_stencil_state : Proc(ID3D10Device*, Void**, UInt32*, Void),
-    so_get_targets : Proc(ID3D10Device*, UInt32, Void**, UInt32*, Void),
-    rs_get_state : Proc(ID3D10Device*, Void**, Void),
-    rs_get_viewports : Proc(ID3D10Device*, UInt32*, Win32cr::Graphics::Direct3D10::D3D10_VIEWPORT*, Void),
-    rs_get_scissor_rects : Proc(ID3D10Device*, UInt32*, Win32cr::Foundation::RECT*, Void),
-    get_device_removed_reason : Proc(ID3D10Device*, Win32cr::Foundation::HRESULT),
-    set_exception_mode : Proc(ID3D10Device*, UInt32, Win32cr::Foundation::HRESULT),
-    get_exception_mode : Proc(ID3D10Device*, UInt32),
-    get_private_data : Proc(ID3D10Device*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Device*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Device*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    clear_state : Proc(ID3D10Device*, Void),
-    flush : Proc(ID3D10Device*, Void),
-    create_buffer : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_BUFFER_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture1_d : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture2_d : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view : Proc(ID3D10Device*, Void*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view : Proc(ID3D10Device*, Void*, Win32cr::Graphics::Direct3D10::D3D10_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_view : Proc(ID3D10Device*, Void*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_input_layout : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(ID3D10Device*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader : Proc(ID3D10Device*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader_with_stream_output : Proc(ID3D10Device*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D10::D3D10_SO_DECLARATION_ENTRY*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(ID3D10Device*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_state : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_sampler_state : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_query : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_predicate : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_counter : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    check_format_support : Proc(ID3D10Device*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    check_multisample_quality_levels : Proc(ID3D10Device*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    check_counter_info : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_INFO*, Void),
-    check_counter : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_creation_flags : Proc(ID3D10Device*, UInt32),
-    open_shared_resource : Proc(ID3D10Device*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_text_filter_size : Proc(ID3D10Device*, UInt32, UInt32, Void),
-    get_text_filter_size : Proc(ID3D10Device*, UInt32*, UInt32*, Void)
-
+  struct ID3D10DeviceVtable
+    getter query_interface : Proc(ID3D10Device*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Device*, UInt32)
+    getter release : Proc(ID3D10Device*, UInt32)
+    getter vs_set_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader : Proc(ID3D10Device*, Void*, Void)
+    getter ps_set_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter vs_set_shader : Proc(ID3D10Device*, Void*, Void)
+    getter draw_indexed : Proc(ID3D10Device*, UInt32, UInt32, Int32, Void)
+    getter draw : Proc(ID3D10Device*, UInt32, UInt32, Void)
+    getter ps_set_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter ia_set_input_layout : Proc(ID3D10Device*, Void*, Void)
+    getter ia_set_vertex_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_set_index_buffer : Proc(ID3D10Device*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void)
+    getter draw_indexed_instanced : Proc(ID3D10Device*, UInt32, UInt32, UInt32, Int32, UInt32, Void)
+    getter draw_instanced : Proc(ID3D10Device*, UInt32, UInt32, UInt32, UInt32, Void)
+    getter gs_set_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter gs_set_shader : Proc(ID3D10Device*, Void*, Void)
+    getter ia_set_primitive_topology : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void)
+    getter vs_set_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter vs_set_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter set_predication : Proc(ID3D10Device*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter gs_set_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter gs_set_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter om_set_render_targets : Proc(ID3D10Device*, UInt32, Void**, Void*, Void)
+    getter om_set_blend_state : Proc(ID3D10Device*, Void*, Float32*, UInt32, Void)
+    getter om_set_depth_stencil_state : Proc(ID3D10Device*, Void*, UInt32, Void)
+    getter so_set_targets : Proc(ID3D10Device*, UInt32, Void**, UInt32*, Void)
+    getter draw_auto : Proc(ID3D10Device*, Void)
+    getter rs_set_state : Proc(ID3D10Device*, Void*, Void)
+    getter rs_set_viewports : Proc(ID3D10Device*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_VIEWPORT*, Void)
+    getter rs_set_scissor_rects : Proc(ID3D10Device*, UInt32, Win32cr::Foundation::RECT*, Void)
+    getter copy_subresource_region : Proc(ID3D10Device*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BOX*, Void)
+    getter copy_resource : Proc(ID3D10Device*, Void*, Void*, Void)
+    getter update_subresource : Proc(ID3D10Device*, Void*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BOX*, Void*, UInt32, UInt32, Void)
+    getter clear_render_target_view : Proc(ID3D10Device*, Void*, Float32*, Void)
+    getter clear_depth_stencil_view : Proc(ID3D10Device*, Void*, UInt32, Float32, UInt8, Void)
+    getter generate_mips : Proc(ID3D10Device*, Void*, Void)
+    getter resolve_subresource : Proc(ID3D10Device*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void)
+    getter vs_get_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader : Proc(ID3D10Device*, Void**, Void)
+    getter ps_get_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter vs_get_shader : Proc(ID3D10Device*, Void**, Void)
+    getter ps_get_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter ia_get_input_layout : Proc(ID3D10Device*, Void**, Void)
+    getter ia_get_vertex_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_get_index_buffer : Proc(ID3D10Device*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void)
+    getter gs_get_constant_buffers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter gs_get_shader : Proc(ID3D10Device*, Void**, Void)
+    getter ia_get_primitive_topology : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void)
+    getter vs_get_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter vs_get_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter get_predication : Proc(ID3D10Device*, Void**, Win32cr::Foundation::BOOL*, Void)
+    getter gs_get_shader_resources : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter gs_get_samplers : Proc(ID3D10Device*, UInt32, UInt32, Void**, Void)
+    getter om_get_render_targets : Proc(ID3D10Device*, UInt32, Void**, Void**, Void)
+    getter om_get_blend_state : Proc(ID3D10Device*, Void**, Float32*, UInt32*, Void)
+    getter om_get_depth_stencil_state : Proc(ID3D10Device*, Void**, UInt32*, Void)
+    getter so_get_targets : Proc(ID3D10Device*, UInt32, Void**, UInt32*, Void)
+    getter rs_get_state : Proc(ID3D10Device*, Void**, Void)
+    getter rs_get_viewports : Proc(ID3D10Device*, UInt32*, Win32cr::Graphics::Direct3D10::D3D10_VIEWPORT*, Void)
+    getter rs_get_scissor_rects : Proc(ID3D10Device*, UInt32*, Win32cr::Foundation::RECT*, Void)
+    getter get_device_removed_reason : Proc(ID3D10Device*, Win32cr::Foundation::HRESULT)
+    getter set_exception_mode : Proc(ID3D10Device*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_exception_mode : Proc(ID3D10Device*, UInt32)
+    getter get_private_data : Proc(ID3D10Device*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Device*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Device*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter clear_state : Proc(ID3D10Device*, Void)
+    getter flush : Proc(ID3D10Device*, Void)
+    getter create_buffer : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_BUFFER_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture1_d : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view : Proc(ID3D10Device*, Void*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view : Proc(ID3D10Device*, Void*, Win32cr::Graphics::Direct3D10::D3D10_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_view : Proc(ID3D10Device*, Void*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_input_layout : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(ID3D10Device*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader : Proc(ID3D10Device*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader_with_stream_output : Proc(ID3D10Device*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D10::D3D10_SO_DECLARATION_ENTRY*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(ID3D10Device*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_state : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sampler_state : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_predicate : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_counter : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_format_support : Proc(ID3D10Device*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_multisample_quality_levels : Proc(ID3D10Device*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_counter_info : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_INFO*, Void)
+    getter check_counter : Proc(ID3D10Device*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_creation_flags : Proc(ID3D10Device*, UInt32)
+    getter open_shared_resource : Proc(ID3D10Device*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_text_filter_size : Proc(ID3D10Device*, UInt32, UInt32, Void)
+    getter get_text_filter_size : Proc(ID3D10Device*, UInt32*, UInt32*, Void)
+    def initialize(@query_interface, @add_ref, @release, @vs_set_constant_buffers, @ps_set_shader_resources, @ps_set_shader, @ps_set_samplers, @vs_set_shader, @draw_indexed, @draw, @ps_set_constant_buffers, @ia_set_input_layout, @ia_set_vertex_buffers, @ia_set_index_buffer, @draw_indexed_instanced, @draw_instanced, @gs_set_constant_buffers, @gs_set_shader, @ia_set_primitive_topology, @vs_set_shader_resources, @vs_set_samplers, @set_predication, @gs_set_shader_resources, @gs_set_samplers, @om_set_render_targets, @om_set_blend_state, @om_set_depth_stencil_state, @so_set_targets, @draw_auto, @rs_set_state, @rs_set_viewports, @rs_set_scissor_rects, @copy_subresource_region, @copy_resource, @update_subresource, @clear_render_target_view, @clear_depth_stencil_view, @generate_mips, @resolve_subresource, @vs_get_constant_buffers, @ps_get_shader_resources, @ps_get_shader, @ps_get_samplers, @vs_get_shader, @ps_get_constant_buffers, @ia_get_input_layout, @ia_get_vertex_buffers, @ia_get_index_buffer, @gs_get_constant_buffers, @gs_get_shader, @ia_get_primitive_topology, @vs_get_shader_resources, @vs_get_samplers, @get_predication, @gs_get_shader_resources, @gs_get_samplers, @om_get_render_targets, @om_get_blend_state, @om_get_depth_stencil_state, @so_get_targets, @rs_get_state, @rs_get_viewports, @rs_get_scissor_rects, @get_device_removed_reason, @set_exception_mode, @get_exception_mode, @get_private_data, @set_private_data, @set_private_data_interface, @clear_state, @flush, @create_buffer, @create_texture1_d, @create_texture2_d, @create_texture3_d, @create_shader_resource_view, @create_render_target_view, @create_depth_stencil_view, @create_input_layout, @create_vertex_shader, @create_geometry_shader, @create_geometry_shader_with_stream_output, @create_pixel_shader, @create_blend_state, @create_depth_stencil_state, @create_rasterizer_state, @create_sampler_state, @create_query, @create_predicate, @create_counter, @check_format_support, @check_multisample_quality_levels, @check_counter_info, @check_counter, @get_creation_flags, @open_shared_resource, @set_text_filter_size, @get_text_filter_size)
+    end
+  end
 
   @[Extern]
-  record ID3D10Device, lpVtbl : ID3D10DeviceVtable* do
+  struct ID3D10Device
     GUID = LibC::GUID.new(0x9b7e4c0f_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10DeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Device*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3666,20 +3758,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10MultithreadVtable,
-    query_interface : Proc(ID3D10Multithread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Multithread*, UInt32),
-    release : Proc(ID3D10Multithread*, UInt32),
-    enter : Proc(ID3D10Multithread*, Void),
-    leave : Proc(ID3D10Multithread*, Void),
-    set_multithread_protected : Proc(ID3D10Multithread*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    get_multithread_protected : Proc(ID3D10Multithread*, Win32cr::Foundation::BOOL)
-
+  struct ID3D10MultithreadVtable
+    getter query_interface : Proc(ID3D10Multithread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Multithread*, UInt32)
+    getter release : Proc(ID3D10Multithread*, UInt32)
+    getter enter : Proc(ID3D10Multithread*, Void)
+    getter leave : Proc(ID3D10Multithread*, Void)
+    getter set_multithread_protected : Proc(ID3D10Multithread*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter get_multithread_protected : Proc(ID3D10Multithread*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @enter, @leave, @set_multithread_protected, @get_multithread_protected)
+    end
+  end
 
   @[Extern]
-  record ID3D10Multithread, lpVtbl : ID3D10MultithreadVtable* do
+  struct ID3D10Multithread
     GUID = LibC::GUID.new(0x9b7e4e00_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10MultithreadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Multithread*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3705,23 +3801,27 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10DebugVtable,
-    query_interface : Proc(ID3D10Debug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Debug*, UInt32),
-    release : Proc(ID3D10Debug*, UInt32),
-    set_feature_mask : Proc(ID3D10Debug*, UInt32, Win32cr::Foundation::HRESULT),
-    get_feature_mask : Proc(ID3D10Debug*, UInt32),
-    set_present_per_render_op_delay : Proc(ID3D10Debug*, UInt32, Win32cr::Foundation::HRESULT),
-    get_present_per_render_op_delay : Proc(ID3D10Debug*, UInt32),
-    set_swap_chain : Proc(ID3D10Debug*, Void*, Win32cr::Foundation::HRESULT),
-    get_swap_chain : Proc(ID3D10Debug*, Void**, Win32cr::Foundation::HRESULT),
-    validate : Proc(ID3D10Debug*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10DebugVtable
+    getter query_interface : Proc(ID3D10Debug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Debug*, UInt32)
+    getter release : Proc(ID3D10Debug*, UInt32)
+    getter set_feature_mask : Proc(ID3D10Debug*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_feature_mask : Proc(ID3D10Debug*, UInt32)
+    getter set_present_per_render_op_delay : Proc(ID3D10Debug*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_present_per_render_op_delay : Proc(ID3D10Debug*, UInt32)
+    getter set_swap_chain : Proc(ID3D10Debug*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_swap_chain : Proc(ID3D10Debug*, Void**, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(ID3D10Debug*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_feature_mask, @get_feature_mask, @set_present_per_render_op_delay, @get_present_per_render_op_delay, @set_swap_chain, @get_swap_chain, @validate)
+    end
+  end
 
   @[Extern]
-  record ID3D10Debug, lpVtbl : ID3D10DebugVtable* do
+  struct ID3D10Debug
     GUID = LibC::GUID.new(0x9b7e4e01_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10DebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Debug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3756,18 +3856,22 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10SwitchToRefVtable,
-    query_interface : Proc(ID3D10SwitchToRef*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10SwitchToRef*, UInt32),
-    release : Proc(ID3D10SwitchToRef*, UInt32),
-    set_use_ref : Proc(ID3D10SwitchToRef*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    get_use_ref : Proc(ID3D10SwitchToRef*, Win32cr::Foundation::BOOL)
-
+  struct ID3D10SwitchToRefVtable
+    getter query_interface : Proc(ID3D10SwitchToRef*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10SwitchToRef*, UInt32)
+    getter release : Proc(ID3D10SwitchToRef*, UInt32)
+    getter set_use_ref : Proc(ID3D10SwitchToRef*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter get_use_ref : Proc(ID3D10SwitchToRef*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_use_ref, @get_use_ref)
+    end
+  end
 
   @[Extern]
-  record ID3D10SwitchToRef, lpVtbl : ID3D10SwitchToRefVtable* do
+  struct ID3D10SwitchToRef
     GUID = LibC::GUID.new(0x9b7e4e02_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10SwitchToRefVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10SwitchToRef*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3787,51 +3891,55 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10InfoQueueVtable,
-    query_interface : Proc(ID3D10InfoQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10InfoQueue*, UInt32),
-    release : Proc(ID3D10InfoQueue*, UInt32),
-    set_message_count_limit : Proc(ID3D10InfoQueue*, UInt64, Win32cr::Foundation::HRESULT),
-    clear_stored_messages : Proc(ID3D10InfoQueue*, Void),
-    get_message : Proc(ID3D10InfoQueue*, UInt64, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_num_messages_allowed_by_storage_filter : Proc(ID3D10InfoQueue*, UInt64),
-    get_num_messages_denied_by_storage_filter : Proc(ID3D10InfoQueue*, UInt64),
-    get_num_stored_messages : Proc(ID3D10InfoQueue*, UInt64),
-    get_num_stored_messages_allowed_by_retrieval_filter : Proc(ID3D10InfoQueue*, UInt64),
-    get_num_messages_discarded_by_message_count_limit : Proc(ID3D10InfoQueue*, UInt64),
-    get_message_count_limit : Proc(ID3D10InfoQueue*, UInt64),
-    add_storage_filter_entries : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    get_storage_filter : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    clear_storage_filter : Proc(ID3D10InfoQueue*, Void),
-    push_empty_storage_filter : Proc(ID3D10InfoQueue*, Win32cr::Foundation::HRESULT),
-    push_copy_of_storage_filter : Proc(ID3D10InfoQueue*, Win32cr::Foundation::HRESULT),
-    push_storage_filter : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    pop_storage_filter : Proc(ID3D10InfoQueue*, Void),
-    get_storage_filter_stack_size : Proc(ID3D10InfoQueue*, UInt32),
-    add_retrieval_filter_entries : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    get_retrieval_filter : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    clear_retrieval_filter : Proc(ID3D10InfoQueue*, Void),
-    push_empty_retrieval_filter : Proc(ID3D10InfoQueue*, Win32cr::Foundation::HRESULT),
-    push_copy_of_retrieval_filter : Proc(ID3D10InfoQueue*, Win32cr::Foundation::HRESULT),
-    push_retrieval_filter : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    pop_retrieval_filter : Proc(ID3D10InfoQueue*, Void),
-    get_retrieval_filter_stack_size : Proc(ID3D10InfoQueue*, UInt32),
-    add_message : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_CATEGORY, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_SEVERITY, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_ID, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    add_application_message : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_SEVERITY, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    set_break_on_category : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_break_on_severity : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_break_on_id : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_ID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_break_on_category : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL),
-    get_break_on_severity : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL),
-    get_break_on_id : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_ID, Win32cr::Foundation::BOOL),
-    set_mute_debug_output : Proc(ID3D10InfoQueue*, Win32cr::Foundation::BOOL, Void),
-    get_mute_debug_output : Proc(ID3D10InfoQueue*, Win32cr::Foundation::BOOL)
-
+  struct ID3D10InfoQueueVtable
+    getter query_interface : Proc(ID3D10InfoQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10InfoQueue*, UInt32)
+    getter release : Proc(ID3D10InfoQueue*, UInt32)
+    getter set_message_count_limit : Proc(ID3D10InfoQueue*, UInt64, Win32cr::Foundation::HRESULT)
+    getter clear_stored_messages : Proc(ID3D10InfoQueue*, Void)
+    getter get_message : Proc(ID3D10InfoQueue*, UInt64, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_num_messages_allowed_by_storage_filter : Proc(ID3D10InfoQueue*, UInt64)
+    getter get_num_messages_denied_by_storage_filter : Proc(ID3D10InfoQueue*, UInt64)
+    getter get_num_stored_messages : Proc(ID3D10InfoQueue*, UInt64)
+    getter get_num_stored_messages_allowed_by_retrieval_filter : Proc(ID3D10InfoQueue*, UInt64)
+    getter get_num_messages_discarded_by_message_count_limit : Proc(ID3D10InfoQueue*, UInt64)
+    getter get_message_count_limit : Proc(ID3D10InfoQueue*, UInt64)
+    getter add_storage_filter_entries : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter get_storage_filter : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter clear_storage_filter : Proc(ID3D10InfoQueue*, Void)
+    getter push_empty_storage_filter : Proc(ID3D10InfoQueue*, Win32cr::Foundation::HRESULT)
+    getter push_copy_of_storage_filter : Proc(ID3D10InfoQueue*, Win32cr::Foundation::HRESULT)
+    getter push_storage_filter : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter pop_storage_filter : Proc(ID3D10InfoQueue*, Void)
+    getter get_storage_filter_stack_size : Proc(ID3D10InfoQueue*, UInt32)
+    getter add_retrieval_filter_entries : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter get_retrieval_filter : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter clear_retrieval_filter : Proc(ID3D10InfoQueue*, Void)
+    getter push_empty_retrieval_filter : Proc(ID3D10InfoQueue*, Win32cr::Foundation::HRESULT)
+    getter push_copy_of_retrieval_filter : Proc(ID3D10InfoQueue*, Win32cr::Foundation::HRESULT)
+    getter push_retrieval_filter : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter pop_retrieval_filter : Proc(ID3D10InfoQueue*, Void)
+    getter get_retrieval_filter_stack_size : Proc(ID3D10InfoQueue*, UInt32)
+    getter add_message : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_CATEGORY, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_SEVERITY, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_ID, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter add_application_message : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_SEVERITY, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter set_break_on_category : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_break_on_severity : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_break_on_id : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_ID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_break_on_category : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL)
+    getter get_break_on_severity : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL)
+    getter get_break_on_id : Proc(ID3D10InfoQueue*, Win32cr::Graphics::Direct3D10::D3D10_MESSAGE_ID, Win32cr::Foundation::BOOL)
+    getter set_mute_debug_output : Proc(ID3D10InfoQueue*, Win32cr::Foundation::BOOL, Void)
+    getter get_mute_debug_output : Proc(ID3D10InfoQueue*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_message_count_limit, @clear_stored_messages, @get_message, @get_num_messages_allowed_by_storage_filter, @get_num_messages_denied_by_storage_filter, @get_num_stored_messages, @get_num_stored_messages_allowed_by_retrieval_filter, @get_num_messages_discarded_by_message_count_limit, @get_message_count_limit, @add_storage_filter_entries, @get_storage_filter, @clear_storage_filter, @push_empty_storage_filter, @push_copy_of_storage_filter, @push_storage_filter, @pop_storage_filter, @get_storage_filter_stack_size, @add_retrieval_filter_entries, @get_retrieval_filter, @clear_retrieval_filter, @push_empty_retrieval_filter, @push_copy_of_retrieval_filter, @push_retrieval_filter, @pop_retrieval_filter, @get_retrieval_filter_stack_size, @add_message, @add_application_message, @set_break_on_category, @set_break_on_severity, @set_break_on_id, @get_break_on_category, @get_break_on_severity, @get_break_on_id, @set_mute_debug_output, @get_mute_debug_output)
+    end
+  end
 
   @[Extern]
-  record ID3D10InfoQueue, lpVtbl : ID3D10InfoQueueVtable* do
+  struct ID3D10InfoQueue
     GUID = LibC::GUID.new(0x1b940b17_u32, 0x2642_u16, 0x4d1f_u16, StaticArray[0xab_u8, 0x1f_u8, 0xb9_u8, 0x9b_u8, 0xad_u8, 0xc_u8, 0x39_u8, 0x5f_u8])
+    getter lpVtbl : ID3D10InfoQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10InfoQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3950,17 +4058,21 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ShaderReflectionTypeVtable,
-    get_desc : Proc(ID3D10ShaderReflectionType*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_TYPE_DESC*, Win32cr::Foundation::HRESULT),
-    get_member_type_by_index : Proc(ID3D10ShaderReflectionType*, UInt32, Void*),
-    get_member_type_by_name : Proc(ID3D10ShaderReflectionType*, Win32cr::Foundation::PSTR, Void*),
-    get_member_type_name : Proc(ID3D10ShaderReflectionType*, UInt32, Win32cr::Foundation::PSTR)
-
+  struct ID3D10ShaderReflectionTypeVtable
+    getter get_desc : Proc(ID3D10ShaderReflectionType*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_TYPE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_member_type_by_index : Proc(ID3D10ShaderReflectionType*, UInt32, Void*)
+    getter get_member_type_by_name : Proc(ID3D10ShaderReflectionType*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_type_name : Proc(ID3D10ShaderReflectionType*, UInt32, Win32cr::Foundation::PSTR)
+    def initialize(@get_desc, @get_member_type_by_index, @get_member_type_by_name, @get_member_type_name)
+    end
+  end
 
   @[Extern]
-  record ID3D10ShaderReflectionType, lpVtbl : ID3D10ShaderReflectionTypeVtable* do
+  struct ID3D10ShaderReflectionType
     GUID = LibC::GUID.new(0xc530ad7d_u32, 0x9b16_u16, 0x4395_u16, StaticArray[0xa9_u8, 0x79_u8, 0xba_u8, 0x2e_u8, 0xcf_u8, 0xf8_u8, 0x3a_u8, 0xdd_u8])
+    getter lpVtbl : ID3D10ShaderReflectionTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def get_desc(this : ID3D10ShaderReflectionType*, pDesc : Win32cr::Graphics::Direct3D10::D3D10_SHADER_TYPE_DESC*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_desc.call(this, pDesc)
     end
@@ -3977,15 +4089,19 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ShaderReflectionVariableVtable,
-    get_desc : Proc(ID3D10ShaderReflectionVariable*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D10ShaderReflectionVariable*, Void*)
-
+  struct ID3D10ShaderReflectionVariableVtable
+    getter get_desc : Proc(ID3D10ShaderReflectionVariable*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D10ShaderReflectionVariable*, Void*)
+    def initialize(@get_desc, @get_type)
+    end
+  end
 
   @[Extern]
-  record ID3D10ShaderReflectionVariable, lpVtbl : ID3D10ShaderReflectionVariableVtable* do
+  struct ID3D10ShaderReflectionVariable
     GUID = LibC::GUID.new(0x1bf63c95_u32, 0x2650_u16, 0x405d_u16, StaticArray[0x99_u8, 0xc1_u8, 0x36_u8, 0x36_u8, 0xbd_u8, 0x1d_u8, 0xa0_u8, 0xa1_u8])
+    getter lpVtbl : ID3D10ShaderReflectionVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def get_desc(this : ID3D10ShaderReflectionVariable*, pDesc : Win32cr::Graphics::Direct3D10::D3D10_SHADER_VARIABLE_DESC*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_desc.call(this, pDesc)
     end
@@ -3996,16 +4112,20 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ShaderReflectionConstantBufferVtable,
-    get_desc : Proc(ID3D10ShaderReflectionConstantBuffer*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_BUFFER_DESC*, Win32cr::Foundation::HRESULT),
-    get_variable_by_index : Proc(ID3D10ShaderReflectionConstantBuffer*, UInt32, Void*),
-    get_variable_by_name : Proc(ID3D10ShaderReflectionConstantBuffer*, Win32cr::Foundation::PSTR, Void*)
-
+  struct ID3D10ShaderReflectionConstantBufferVtable
+    getter get_desc : Proc(ID3D10ShaderReflectionConstantBuffer*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_BUFFER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_variable_by_index : Proc(ID3D10ShaderReflectionConstantBuffer*, UInt32, Void*)
+    getter get_variable_by_name : Proc(ID3D10ShaderReflectionConstantBuffer*, Win32cr::Foundation::PSTR, Void*)
+    def initialize(@get_desc, @get_variable_by_index, @get_variable_by_name)
+    end
+  end
 
   @[Extern]
-  record ID3D10ShaderReflectionConstantBuffer, lpVtbl : ID3D10ShaderReflectionConstantBufferVtable* do
+  struct ID3D10ShaderReflectionConstantBuffer
     GUID = LibC::GUID.new(0x66c66a94_u32, 0xdddd_u16, 0x4b62_u16, StaticArray[0xa6_u8, 0x6a_u8, 0xf0_u8, 0xda_u8, 0x33_u8, 0xc2_u8, 0xb4_u8, 0xd0_u8])
+    getter lpVtbl : ID3D10ShaderReflectionConstantBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def get_desc(this : ID3D10ShaderReflectionConstantBuffer*, pDesc : Win32cr::Graphics::Direct3D10::D3D10_SHADER_BUFFER_DESC*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_desc.call(this, pDesc)
     end
@@ -4019,22 +4139,26 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ShaderReflectionVtable,
-    query_interface : Proc(ID3D10ShaderReflection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10ShaderReflection*, UInt32),
-    release : Proc(ID3D10ShaderReflection*, UInt32),
-    get_desc : Proc(ID3D10ShaderReflection*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_DESC*, Win32cr::Foundation::HRESULT),
-    get_constant_buffer_by_index : Proc(ID3D10ShaderReflection*, UInt32, Void*),
-    get_constant_buffer_by_name : Proc(ID3D10ShaderReflection*, Win32cr::Foundation::PSTR, Void*),
-    get_resource_binding_desc : Proc(ID3D10ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT),
-    get_input_parameter_desc : Proc(ID3D10ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT),
-    get_output_parameter_desc : Proc(ID3D10ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10ShaderReflectionVtable
+    getter query_interface : Proc(ID3D10ShaderReflection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10ShaderReflection*, UInt32)
+    getter release : Proc(ID3D10ShaderReflection*, UInt32)
+    getter get_desc : Proc(ID3D10ShaderReflection*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_constant_buffer_by_index : Proc(ID3D10ShaderReflection*, UInt32, Void*)
+    getter get_constant_buffer_by_name : Proc(ID3D10ShaderReflection*, Win32cr::Foundation::PSTR, Void*)
+    getter get_resource_binding_desc : Proc(ID3D10ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_input_parameter_desc : Proc(ID3D10ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_output_parameter_desc : Proc(ID3D10ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_desc, @get_constant_buffer_by_index, @get_constant_buffer_by_name, @get_resource_binding_desc, @get_input_parameter_desc, @get_output_parameter_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10ShaderReflection, lpVtbl : ID3D10ShaderReflectionVtable* do
+  struct ID3D10ShaderReflection
     GUID = LibC::GUID.new(0xd40e20b6_u32, 0xf8f7_u16, 0x42ad_u16, StaticArray[0xab_u8, 0x20_u8, 0x4b_u8, 0xaf_u8, 0x8f_u8, 0x15_u8, 0xdf_u8, 0xaa_u8])
+    getter lpVtbl : ID3D10ShaderReflectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10ShaderReflection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4066,20 +4190,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10StateBlockVtable,
-    query_interface : Proc(ID3D10StateBlock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10StateBlock*, UInt32),
-    release : Proc(ID3D10StateBlock*, UInt32),
-    capture : Proc(ID3D10StateBlock*, Win32cr::Foundation::HRESULT),
-    apply : Proc(ID3D10StateBlock*, Win32cr::Foundation::HRESULT),
-    release_all_device_objects : Proc(ID3D10StateBlock*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID3D10StateBlock*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10StateBlockVtable
+    getter query_interface : Proc(ID3D10StateBlock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10StateBlock*, UInt32)
+    getter release : Proc(ID3D10StateBlock*, UInt32)
+    getter capture : Proc(ID3D10StateBlock*, Win32cr::Foundation::HRESULT)
+    getter apply : Proc(ID3D10StateBlock*, Win32cr::Foundation::HRESULT)
+    getter release_all_device_objects : Proc(ID3D10StateBlock*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID3D10StateBlock*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @capture, @apply, @release_all_device_objects, @get_device)
+    end
+  end
 
   @[Extern]
-  record ID3D10StateBlock, lpVtbl : ID3D10StateBlockVtable* do
+  struct ID3D10StateBlock
     GUID = LibC::GUID.new(0x803425a_u32, 0x57f5_u16, 0x4dd6_u16, StaticArray[0x94_u8, 0x65_u8, 0xa8_u8, 0x75_u8, 0x70_u8, 0x83_u8, 0x4a_u8, 0x8_u8])
+    getter lpVtbl : ID3D10StateBlockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10StateBlock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4105,20 +4233,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectTypeVtable,
-    is_valid : Proc(ID3D10EffectType*, Win32cr::Foundation::BOOL),
-    get_desc : Proc(ID3D10EffectType*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_TYPE_DESC*, Win32cr::Foundation::HRESULT),
-    get_member_type_by_index : Proc(ID3D10EffectType*, UInt32, Void*),
-    get_member_type_by_name : Proc(ID3D10EffectType*, Win32cr::Foundation::PSTR, Void*),
-    get_member_type_by_semantic : Proc(ID3D10EffectType*, Win32cr::Foundation::PSTR, Void*),
-    get_member_name : Proc(ID3D10EffectType*, UInt32, Win32cr::Foundation::PSTR),
-    get_member_semantic : Proc(ID3D10EffectType*, UInt32, Win32cr::Foundation::PSTR)
-
+  struct ID3D10EffectTypeVtable
+    getter is_valid : Proc(ID3D10EffectType*, Win32cr::Foundation::BOOL)
+    getter get_desc : Proc(ID3D10EffectType*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_TYPE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_member_type_by_index : Proc(ID3D10EffectType*, UInt32, Void*)
+    getter get_member_type_by_name : Proc(ID3D10EffectType*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_type_by_semantic : Proc(ID3D10EffectType*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_name : Proc(ID3D10EffectType*, UInt32, Win32cr::Foundation::PSTR)
+    getter get_member_semantic : Proc(ID3D10EffectType*, UInt32, Win32cr::Foundation::PSTR)
+    def initialize(@is_valid, @get_desc, @get_member_type_by_index, @get_member_type_by_name, @get_member_type_by_semantic, @get_member_name, @get_member_semantic)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectType, lpVtbl : ID3D10EffectTypeVtable* do
+  struct ID3D10EffectType
     GUID = LibC::GUID.new(0x4e9e1ddc_u32, 0xcd9d_u16, 0x4772_u16, StaticArray[0xa8_u8, 0x37_u8, 0x0_u8, 0x18_u8, 0xb_u8, 0x9b_u8, 0x88_u8, 0xfd_u8])
+    getter lpVtbl : ID3D10EffectTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectType*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -4144,38 +4276,42 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectVariableVtable,
-    is_valid : Proc(ID3D10EffectVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectVariable*, Void*),
-    get_desc : Proc(ID3D10EffectVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectVariable*, Void*),
-    as_vector : Proc(ID3D10EffectVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectVariable*, Void*),
-    as_string : Proc(ID3D10EffectVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectVariable*, Void*),
-    as_shader : Proc(ID3D10EffectVariable*, Void*),
-    as_blend : Proc(ID3D10EffectVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectVariableVtable
+    getter is_valid : Proc(ID3D10EffectVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectVariable, lpVtbl : ID3D10EffectVariableVtable* do
+  struct ID3D10EffectVariable
     GUID = LibC::GUID.new(0xae897105_u32, 0xe6_u16, 0x45bf_u16, StaticArray[0xbb_u8, 0x8e_u8, 0x28_u8, 0x1d_u8, 0xd6_u8, 0xdb_u8, 0x8e_u8, 0x1b_u8])
+    getter lpVtbl : ID3D10EffectVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -4255,50 +4391,54 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectScalarVariableVtable,
-    is_valid : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectScalarVariable*, Void*),
-    get_desc : Proc(ID3D10EffectScalarVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectScalarVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectScalarVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectScalarVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_vector : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_string : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_shader : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_blend : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectScalarVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectScalarVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectScalarVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectScalarVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_float : Proc(ID3D10EffectScalarVariable*, Float32, Win32cr::Foundation::HRESULT),
-    get_float : Proc(ID3D10EffectScalarVariable*, Float32*, Win32cr::Foundation::HRESULT),
-    set_float_array : Proc(ID3D10EffectScalarVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_float_array : Proc(ID3D10EffectScalarVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_int : Proc(ID3D10EffectScalarVariable*, Int32, Win32cr::Foundation::HRESULT),
-    get_int : Proc(ID3D10EffectScalarVariable*, Int32*, Win32cr::Foundation::HRESULT),
-    set_int_array : Proc(ID3D10EffectScalarVariable*, Int32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_int_array : Proc(ID3D10EffectScalarVariable*, Int32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_bool : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_bool : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_bool_array : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_bool_array : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectScalarVariableVtable
+    getter is_valid : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectScalarVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectScalarVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectScalarVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectScalarVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectScalarVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectScalarVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectScalarVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_float : Proc(ID3D10EffectScalarVariable*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_float : Proc(ID3D10EffectScalarVariable*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_float_array : Proc(ID3D10EffectScalarVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_float_array : Proc(ID3D10EffectScalarVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_int : Proc(ID3D10EffectScalarVariable*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_int : Proc(ID3D10EffectScalarVariable*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_int_array : Proc(ID3D10EffectScalarVariable*, Int32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_int_array : Proc(ID3D10EffectScalarVariable*, Int32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_bool : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_bool : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_bool_array : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_bool_array : Proc(ID3D10EffectScalarVariable*, Win32cr::Foundation::BOOL*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @set_float, @get_float, @set_float_array, @get_float_array, @set_int, @get_int, @set_int_array, @get_int_array, @set_bool, @get_bool, @set_bool_array, @get_bool_array)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectScalarVariable, lpVtbl : ID3D10EffectScalarVariableVtable* do
+  struct ID3D10EffectScalarVariable
     GUID = LibC::GUID.new(0xe48f7b_u32, 0xd2c8_u16, 0x49e8_u16, StaticArray[0xa8_u8, 0x6c_u8, 0x2_u8, 0x2d_u8, 0xee_u8, 0x53_u8, 0x43_u8, 0x1f_u8])
+    getter lpVtbl : ID3D10EffectScalarVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectScalarVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -4414,50 +4554,54 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectVectorVariableVtable,
-    is_valid : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectVectorVariable*, Void*),
-    get_desc : Proc(ID3D10EffectVectorVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectVectorVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectVectorVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectVectorVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_vector : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_string : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_shader : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_blend : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectVectorVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectVectorVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectVectorVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectVectorVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_bool_vector : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_int_vector : Proc(ID3D10EffectVectorVariable*, Int32*, Win32cr::Foundation::HRESULT),
-    set_float_vector : Proc(ID3D10EffectVectorVariable*, Float32*, Win32cr::Foundation::HRESULT),
-    get_bool_vector : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_int_vector : Proc(ID3D10EffectVectorVariable*, Int32*, Win32cr::Foundation::HRESULT),
-    get_float_vector : Proc(ID3D10EffectVectorVariable*, Float32*, Win32cr::Foundation::HRESULT),
-    set_bool_vector_array : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_int_vector_array : Proc(ID3D10EffectVectorVariable*, Int32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_float_vector_array : Proc(ID3D10EffectVectorVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_bool_vector_array : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_int_vector_array : Proc(ID3D10EffectVectorVariable*, Int32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_float_vector_array : Proc(ID3D10EffectVectorVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectVectorVariableVtable
+    getter is_valid : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectVectorVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectVectorVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectVectorVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectVectorVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectVectorVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectVectorVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectVectorVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_bool_vector : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_int_vector : Proc(ID3D10EffectVectorVariable*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_float_vector : Proc(ID3D10EffectVectorVariable*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_bool_vector : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_int_vector : Proc(ID3D10EffectVectorVariable*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_float_vector : Proc(ID3D10EffectVectorVariable*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_bool_vector_array : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_int_vector_array : Proc(ID3D10EffectVectorVariable*, Int32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_float_vector_array : Proc(ID3D10EffectVectorVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_bool_vector_array : Proc(ID3D10EffectVectorVariable*, Win32cr::Foundation::BOOL*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_int_vector_array : Proc(ID3D10EffectVectorVariable*, Int32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_float_vector_array : Proc(ID3D10EffectVectorVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @set_bool_vector, @set_int_vector, @set_float_vector, @get_bool_vector, @get_int_vector, @get_float_vector, @set_bool_vector_array, @set_int_vector_array, @set_float_vector_array, @get_bool_vector_array, @get_int_vector_array, @get_float_vector_array)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectVectorVariable, lpVtbl : ID3D10EffectVectorVariableVtable* do
+  struct ID3D10EffectVectorVariable
     GUID = LibC::GUID.new(0x62b98c44_u32, 0x1f82_u16, 0x4c67_u16, StaticArray[0xbc_u8, 0xd0_u8, 0x72_u8, 0xcf_u8, 0x8f_u8, 0x21_u8, 0x7e_u8, 0x81_u8])
+    getter lpVtbl : ID3D10EffectVectorVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectVectorVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -4573,46 +4717,50 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectMatrixVariableVtable,
-    is_valid : Proc(ID3D10EffectMatrixVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectMatrixVariable*, Void*),
-    get_desc : Proc(ID3D10EffectMatrixVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectMatrixVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectMatrixVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectMatrixVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectMatrixVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectMatrixVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectMatrixVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_vector : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_string : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_shader : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_blend : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectMatrixVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectMatrixVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectMatrixVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectMatrixVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_matrix : Proc(ID3D10EffectMatrixVariable*, Float32*, Win32cr::Foundation::HRESULT),
-    get_matrix : Proc(ID3D10EffectMatrixVariable*, Float32*, Win32cr::Foundation::HRESULT),
-    set_matrix_array : Proc(ID3D10EffectMatrixVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_matrix_array : Proc(ID3D10EffectMatrixVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_matrix_transpose : Proc(ID3D10EffectMatrixVariable*, Float32*, Win32cr::Foundation::HRESULT),
-    get_matrix_transpose : Proc(ID3D10EffectMatrixVariable*, Float32*, Win32cr::Foundation::HRESULT),
-    set_matrix_transpose_array : Proc(ID3D10EffectMatrixVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_matrix_transpose_array : Proc(ID3D10EffectMatrixVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectMatrixVariableVtable
+    getter is_valid : Proc(ID3D10EffectMatrixVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectMatrixVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectMatrixVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectMatrixVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectMatrixVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectMatrixVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectMatrixVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectMatrixVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectMatrixVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectMatrixVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectMatrixVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_matrix : Proc(ID3D10EffectMatrixVariable*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_matrix : Proc(ID3D10EffectMatrixVariable*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_matrix_array : Proc(ID3D10EffectMatrixVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_matrix_array : Proc(ID3D10EffectMatrixVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_matrix_transpose : Proc(ID3D10EffectMatrixVariable*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_matrix_transpose : Proc(ID3D10EffectMatrixVariable*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_matrix_transpose_array : Proc(ID3D10EffectMatrixVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_matrix_transpose_array : Proc(ID3D10EffectMatrixVariable*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @set_matrix, @get_matrix, @set_matrix_array, @get_matrix_array, @set_matrix_transpose, @get_matrix_transpose, @set_matrix_transpose_array, @get_matrix_transpose_array)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectMatrixVariable, lpVtbl : ID3D10EffectMatrixVariableVtable* do
+  struct ID3D10EffectMatrixVariable
     GUID = LibC::GUID.new(0x50666c24_u32, 0xb82f_u16, 0x4eed_u16, StaticArray[0xa1_u8, 0x72_u8, 0x5b_u8, 0x6e_u8, 0x7e_u8, 0x85_u8, 0x22_u8, 0xe0_u8])
+    getter lpVtbl : ID3D10EffectMatrixVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectMatrixVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -4716,40 +4864,44 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectStringVariableVtable,
-    is_valid : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectStringVariable*, Void*),
-    get_desc : Proc(ID3D10EffectStringVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectStringVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectStringVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectStringVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectStringVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectStringVariable*, Void*),
-    as_vector : Proc(ID3D10EffectStringVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectStringVariable*, Void*),
-    as_string : Proc(ID3D10EffectStringVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectStringVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectStringVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectStringVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectStringVariable*, Void*),
-    as_shader : Proc(ID3D10EffectStringVariable*, Void*),
-    as_blend : Proc(ID3D10EffectStringVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectStringVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectStringVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectStringVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectStringVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectStringVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_string : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR*, Win32cr::Foundation::HRESULT),
-    get_string_array : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectStringVariableVtable
+    getter is_valid : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectStringVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectStringVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectStringVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectStringVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectStringVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectStringVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectStringVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectStringVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectStringVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR*, Win32cr::Foundation::HRESULT)
+    getter get_string_array : Proc(ID3D10EffectStringVariable*, Win32cr::Foundation::PSTR*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @get_string, @get_string_array)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectStringVariable, lpVtbl : ID3D10EffectStringVariableVtable* do
+  struct ID3D10EffectStringVariable
     GUID = LibC::GUID.new(0x71417501_u32, 0x8df9_u16, 0x4e0a_u16, StaticArray[0xa7_u8, 0x8a_u8, 0x25_u8, 0x5f_u8, 0x97_u8, 0x56_u8, 0xba_u8, 0xff_u8])
+    getter lpVtbl : ID3D10EffectStringVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectStringVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -4835,42 +4987,46 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectShaderResourceVariableVtable,
-    is_valid : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    get_desc : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectShaderResourceVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectShaderResourceVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectShaderResourceVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_vector : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_string : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_shader : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_blend : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectShaderResourceVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectShaderResourceVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectShaderResourceVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_resource : Proc(ID3D10EffectShaderResourceVariable*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D10EffectShaderResourceVariable*, Void**, Win32cr::Foundation::HRESULT),
-    set_resource_array : Proc(ID3D10EffectShaderResourceVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_resource_array : Proc(ID3D10EffectShaderResourceVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectShaderResourceVariableVtable
+    getter is_valid : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectShaderResourceVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectShaderResourceVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectShaderResourceVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectShaderResourceVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectShaderResourceVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectShaderResourceVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectShaderResourceVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_resource : Proc(ID3D10EffectShaderResourceVariable*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D10EffectShaderResourceVariable*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_resource_array : Proc(ID3D10EffectShaderResourceVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_resource_array : Proc(ID3D10EffectShaderResourceVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @set_resource, @get_resource, @set_resource_array, @get_resource_array)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectShaderResourceVariable, lpVtbl : ID3D10EffectShaderResourceVariableVtable* do
+  struct ID3D10EffectShaderResourceVariable
     GUID = LibC::GUID.new(0xc0a7157b_u32, 0xd872_u16, 0x4b1d_u16, StaticArray[0x80_u8, 0x73_u8, 0xef_u8, 0xc2_u8, 0xac_u8, 0xd4_u8, 0xb1_u8, 0xfc_u8])
+    getter lpVtbl : ID3D10EffectShaderResourceVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectShaderResourceVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -4962,42 +5118,46 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectRenderTargetViewVariableVtable,
-    is_valid : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    get_desc : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectRenderTargetViewVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectRenderTargetViewVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectRenderTargetViewVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_vector : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_string : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_shader : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_blend : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectRenderTargetViewVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectRenderTargetViewVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectRenderTargetViewVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_render_target : Proc(ID3D10EffectRenderTargetViewVariable*, Void*, Win32cr::Foundation::HRESULT),
-    get_render_target : Proc(ID3D10EffectRenderTargetViewVariable*, Void**, Win32cr::Foundation::HRESULT),
-    set_render_target_array : Proc(ID3D10EffectRenderTargetViewVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_render_target_array : Proc(ID3D10EffectRenderTargetViewVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectRenderTargetViewVariableVtable
+    getter is_valid : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectRenderTargetViewVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectRenderTargetViewVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectRenderTargetViewVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectRenderTargetViewVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectRenderTargetViewVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectRenderTargetViewVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectRenderTargetViewVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_render_target : Proc(ID3D10EffectRenderTargetViewVariable*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_render_target : Proc(ID3D10EffectRenderTargetViewVariable*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_render_target_array : Proc(ID3D10EffectRenderTargetViewVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_render_target_array : Proc(ID3D10EffectRenderTargetViewVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @set_render_target, @get_render_target, @set_render_target_array, @get_render_target_array)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectRenderTargetViewVariable, lpVtbl : ID3D10EffectRenderTargetViewVariableVtable* do
+  struct ID3D10EffectRenderTargetViewVariable
     GUID = LibC::GUID.new(0x28ca0cc3_u32, 0xc2c9_u16, 0x40bb_u16, StaticArray[0xb5_u8, 0x7f_u8, 0x67_u8, 0xb7_u8, 0x37_u8, 0x12_u8, 0x2b_u8, 0x17_u8])
+    getter lpVtbl : ID3D10EffectRenderTargetViewVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectRenderTargetViewVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -5089,42 +5249,46 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectDepthStencilViewVariableVtable,
-    is_valid : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    get_desc : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectDepthStencilViewVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectDepthStencilViewVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectDepthStencilViewVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_vector : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_string : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_shader : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_blend : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectDepthStencilViewVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectDepthStencilViewVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectDepthStencilViewVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_depth_stencil : Proc(ID3D10EffectDepthStencilViewVariable*, Void*, Win32cr::Foundation::HRESULT),
-    get_depth_stencil : Proc(ID3D10EffectDepthStencilViewVariable*, Void**, Win32cr::Foundation::HRESULT),
-    set_depth_stencil_array : Proc(ID3D10EffectDepthStencilViewVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_depth_stencil_array : Proc(ID3D10EffectDepthStencilViewVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectDepthStencilViewVariableVtable
+    getter is_valid : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectDepthStencilViewVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectDepthStencilViewVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectDepthStencilViewVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectDepthStencilViewVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectDepthStencilViewVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectDepthStencilViewVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectDepthStencilViewVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_depth_stencil : Proc(ID3D10EffectDepthStencilViewVariable*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_depth_stencil : Proc(ID3D10EffectDepthStencilViewVariable*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_depth_stencil_array : Proc(ID3D10EffectDepthStencilViewVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_depth_stencil_array : Proc(ID3D10EffectDepthStencilViewVariable*, Void**, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @set_depth_stencil, @get_depth_stencil, @set_depth_stencil_array, @get_depth_stencil_array)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectDepthStencilViewVariable, lpVtbl : ID3D10EffectDepthStencilViewVariableVtable* do
+  struct ID3D10EffectDepthStencilViewVariable
     GUID = LibC::GUID.new(0x3e02c918_u32, 0xcc79_u16, 0x4985_u16, StaticArray[0xb6_u8, 0x22_u8, 0x2d_u8, 0x92_u8, 0xad_u8, 0x70_u8, 0x16_u8, 0x23_u8])
+    getter lpVtbl : ID3D10EffectDepthStencilViewVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectDepthStencilViewVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -5216,42 +5380,46 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectConstantBufferVtable,
-    is_valid : Proc(ID3D10EffectConstantBuffer*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectConstantBuffer*, Void*),
-    get_desc : Proc(ID3D10EffectConstantBuffer*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectConstantBuffer*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectConstantBuffer*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectConstantBuffer*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectConstantBuffer*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectConstantBuffer*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectConstantBuffer*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_scalar : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_vector : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_matrix : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_string : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_shader_resource : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_render_target_view : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_shader : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_blend : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_rasterizer : Proc(ID3D10EffectConstantBuffer*, Void*),
-    as_sampler : Proc(ID3D10EffectConstantBuffer*, Void*),
-    set_raw_value : Proc(ID3D10EffectConstantBuffer*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectConstantBuffer*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_constant_buffer : Proc(ID3D10EffectConstantBuffer*, Void*, Win32cr::Foundation::HRESULT),
-    get_constant_buffer : Proc(ID3D10EffectConstantBuffer*, Void**, Win32cr::Foundation::HRESULT),
-    set_texture_buffer : Proc(ID3D10EffectConstantBuffer*, Void*, Win32cr::Foundation::HRESULT),
-    get_texture_buffer : Proc(ID3D10EffectConstantBuffer*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectConstantBufferVtable
+    getter is_valid : Proc(ID3D10EffectConstantBuffer*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter get_desc : Proc(ID3D10EffectConstantBuffer*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectConstantBuffer*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectConstantBuffer*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectConstantBuffer*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectConstantBuffer*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectConstantBuffer*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectConstantBuffer*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_scalar : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_vector : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_matrix : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_string : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_shader : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_blend : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter as_sampler : Proc(ID3D10EffectConstantBuffer*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectConstantBuffer*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectConstantBuffer*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_constant_buffer : Proc(ID3D10EffectConstantBuffer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_constant_buffer : Proc(ID3D10EffectConstantBuffer*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_texture_buffer : Proc(ID3D10EffectConstantBuffer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_texture_buffer : Proc(ID3D10EffectConstantBuffer*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @set_constant_buffer, @get_constant_buffer, @set_texture_buffer, @get_texture_buffer)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectConstantBuffer, lpVtbl : ID3D10EffectConstantBufferVtable* do
+  struct ID3D10EffectConstantBuffer
     GUID = LibC::GUID.new(0x56648f4d_u32, 0xcc8b_u16, 0x4444_u16, StaticArray[0xa5_u8, 0xad_u8, 0xb5_u8, 0xa3_u8, 0xd7_u8, 0x6e_u8, 0x91_u8, 0xb3_u8])
+    getter lpVtbl : ID3D10EffectConstantBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectConstantBuffer*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -5343,44 +5511,48 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectShaderVariableVtable,
-    is_valid : Proc(ID3D10EffectShaderVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectShaderVariable*, Void*),
-    get_desc : Proc(ID3D10EffectShaderVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectShaderVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectShaderVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectShaderVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectShaderVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectShaderVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectShaderVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_vector : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_string : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_shader : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_blend : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectShaderVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectShaderVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectShaderVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectShaderVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_shader_desc : Proc(ID3D10EffectShaderVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_SHADER_DESC*, Win32cr::Foundation::HRESULT),
-    get_vertex_shader : Proc(ID3D10EffectShaderVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_geometry_shader : Proc(ID3D10EffectShaderVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_pixel_shader : Proc(ID3D10EffectShaderVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_input_signature_element_desc : Proc(ID3D10EffectShaderVariable*, UInt32, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT),
-    get_output_signature_element_desc : Proc(ID3D10EffectShaderVariable*, UInt32, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectShaderVariableVtable
+    getter is_valid : Proc(ID3D10EffectShaderVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectShaderVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectShaderVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectShaderVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectShaderVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectShaderVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectShaderVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectShaderVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectShaderVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectShaderVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectShaderVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_shader_desc : Proc(ID3D10EffectShaderVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_SHADER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader : Proc(ID3D10EffectShaderVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_geometry_shader : Proc(ID3D10EffectShaderVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader : Proc(ID3D10EffectShaderVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_input_signature_element_desc : Proc(ID3D10EffectShaderVariable*, UInt32, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_output_signature_element_desc : Proc(ID3D10EffectShaderVariable*, UInt32, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @get_shader_desc, @get_vertex_shader, @get_geometry_shader, @get_pixel_shader, @get_input_signature_element_desc, @get_output_signature_element_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectShaderVariable, lpVtbl : ID3D10EffectShaderVariableVtable* do
+  struct ID3D10EffectShaderVariable
     GUID = LibC::GUID.new(0x80849279_u32, 0xc799_u16, 0x4797_u16, StaticArray[0x8c_u8, 0x33_u8, 0x4_u8, 0x7_u8, 0xa0_u8, 0x7d_u8, 0x9e_u8, 0x6_u8])
+    getter lpVtbl : ID3D10EffectShaderVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectShaderVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -5478,40 +5650,44 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectBlendVariableVtable,
-    is_valid : Proc(ID3D10EffectBlendVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectBlendVariable*, Void*),
-    get_desc : Proc(ID3D10EffectBlendVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectBlendVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectBlendVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectBlendVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectBlendVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectBlendVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectBlendVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_vector : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_string : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_shader : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_blend : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectBlendVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectBlendVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectBlendVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectBlendVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_blend_state : Proc(ID3D10EffectBlendVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_backing_store : Proc(ID3D10EffectBlendVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectBlendVariableVtable
+    getter is_valid : Proc(ID3D10EffectBlendVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectBlendVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectBlendVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectBlendVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectBlendVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectBlendVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectBlendVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectBlendVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectBlendVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectBlendVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectBlendVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_blend_state : Proc(ID3D10EffectBlendVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backing_store : Proc(ID3D10EffectBlendVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @get_blend_state, @get_backing_store)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectBlendVariable, lpVtbl : ID3D10EffectBlendVariableVtable* do
+  struct ID3D10EffectBlendVariable
     GUID = LibC::GUID.new(0x1fcd2294_u32, 0xdf6d_u16, 0x4eae_u16, StaticArray[0x86_u8, 0xb3_u8, 0xe_u8, 0x91_u8, 0x60_u8, 0xcf_u8, 0xb0_u8, 0x7b_u8])
+    getter lpVtbl : ID3D10EffectBlendVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectBlendVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -5597,40 +5773,44 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectDepthStencilVariableVtable,
-    is_valid : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    get_desc : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_vector : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_string : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_shader : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_blend : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectDepthStencilVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectDepthStencilVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectDepthStencilVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_depth_stencil_state : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_backing_store : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectDepthStencilVariableVtable
+    getter is_valid : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectDepthStencilVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectDepthStencilVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectDepthStencilVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectDepthStencilVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_depth_stencil_state : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backing_store : Proc(ID3D10EffectDepthStencilVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @get_depth_stencil_state, @get_backing_store)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectDepthStencilVariable, lpVtbl : ID3D10EffectDepthStencilVariableVtable* do
+  struct ID3D10EffectDepthStencilVariable
     GUID = LibC::GUID.new(0xaf482368_u32, 0x330a_u16, 0x46a5_u16, StaticArray[0x9a_u8, 0x5c_u8, 0x1_u8, 0xc7_u8, 0x1a_u8, 0xf2_u8, 0x4c_u8, 0x8d_u8])
+    getter lpVtbl : ID3D10EffectDepthStencilVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectDepthStencilVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -5716,40 +5896,44 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectRasterizerVariableVtable,
-    is_valid : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    get_desc : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectRasterizerVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectRasterizerVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectRasterizerVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_vector : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_string : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_shader : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_blend : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectRasterizerVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectRasterizerVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectRasterizerVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_rasterizer_state : Proc(ID3D10EffectRasterizerVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_backing_store : Proc(ID3D10EffectRasterizerVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_RASTERIZER_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectRasterizerVariableVtable
+    getter is_valid : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectRasterizerVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectRasterizerVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectRasterizerVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectRasterizerVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectRasterizerVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectRasterizerVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectRasterizerVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rasterizer_state : Proc(ID3D10EffectRasterizerVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backing_store : Proc(ID3D10EffectRasterizerVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_RASTERIZER_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @get_rasterizer_state, @get_backing_store)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectRasterizerVariable, lpVtbl : ID3D10EffectRasterizerVariableVtable* do
+  struct ID3D10EffectRasterizerVariable
     GUID = LibC::GUID.new(0x21af9f0e_u32, 0x4d94_u16, 0x4ea9_u16, StaticArray[0x97_u8, 0x85_u8, 0x2c_u8, 0xb7_u8, 0x6b_u8, 0x8c_u8, 0xb_u8, 0x34_u8])
+    getter lpVtbl : ID3D10EffectRasterizerVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectRasterizerVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -5835,40 +6019,44 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectSamplerVariableVtable,
-    is_valid : Proc(ID3D10EffectSamplerVariable*, Win32cr::Foundation::BOOL),
-    get_type : Proc(ID3D10EffectSamplerVariable*, Void*),
-    get_desc : Proc(ID3D10EffectSamplerVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectSamplerVariable*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectSamplerVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_index : Proc(ID3D10EffectSamplerVariable*, UInt32, Void*),
-    get_member_by_name : Proc(ID3D10EffectSamplerVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_member_by_semantic : Proc(ID3D10EffectSamplerVariable*, Win32cr::Foundation::PSTR, Void*),
-    get_element : Proc(ID3D10EffectSamplerVariable*, UInt32, Void*),
-    get_parent_constant_buffer : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_scalar : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_vector : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_matrix : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_string : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_shader_resource : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_render_target_view : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_depth_stencil_view : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_constant_buffer : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_shader : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_blend : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_depth_stencil : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_rasterizer : Proc(ID3D10EffectSamplerVariable*, Void*),
-    as_sampler : Proc(ID3D10EffectSamplerVariable*, Void*),
-    set_raw_value : Proc(ID3D10EffectSamplerVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_raw_value : Proc(ID3D10EffectSamplerVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_sampler : Proc(ID3D10EffectSamplerVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_backing_store : Proc(ID3D10EffectSamplerVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SAMPLER_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectSamplerVariableVtable
+    getter is_valid : Proc(ID3D10EffectSamplerVariable*, Win32cr::Foundation::BOOL)
+    getter get_type : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter get_desc : Proc(ID3D10EffectSamplerVariable*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectSamplerVariable*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectSamplerVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_index : Proc(ID3D10EffectSamplerVariable*, UInt32, Void*)
+    getter get_member_by_name : Proc(ID3D10EffectSamplerVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_by_semantic : Proc(ID3D10EffectSamplerVariable*, Win32cr::Foundation::PSTR, Void*)
+    getter get_element : Proc(ID3D10EffectSamplerVariable*, UInt32, Void*)
+    getter get_parent_constant_buffer : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_scalar : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_vector : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_matrix : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_string : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_shader_resource : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_render_target_view : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_depth_stencil_view : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_constant_buffer : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_shader : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_blend : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_depth_stencil : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_rasterizer : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter as_sampler : Proc(ID3D10EffectSamplerVariable*, Void*)
+    getter set_raw_value : Proc(ID3D10EffectSamplerVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_raw_value : Proc(ID3D10EffectSamplerVariable*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_sampler : Proc(ID3D10EffectSamplerVariable*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backing_store : Proc(ID3D10EffectSamplerVariable*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SAMPLER_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_type, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_member_by_index, @get_member_by_name, @get_member_by_semantic, @get_element, @get_parent_constant_buffer, @as_scalar, @as_vector, @as_matrix, @as_string, @as_shader_resource, @as_render_target_view, @as_depth_stencil_view, @as_constant_buffer, @as_shader, @as_blend, @as_depth_stencil, @as_rasterizer, @as_sampler, @set_raw_value, @get_raw_value, @get_sampler, @get_backing_store)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectSamplerVariable, lpVtbl : ID3D10EffectSamplerVariableVtable* do
+  struct ID3D10EffectSamplerVariable
     GUID = LibC::GUID.new(0x6530d5c7_u32, 0x7e9_u16, 0x4271_u16, StaticArray[0xa4_u8, 0x18_u8, 0xe7_u8, 0xce_u8, 0x4b_u8, 0xd1_u8, 0xe4_u8, 0x80_u8])
+    getter lpVtbl : ID3D10EffectSamplerVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectSamplerVariable*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -5954,22 +6142,26 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectPassVtable,
-    is_valid : Proc(ID3D10EffectPass*, Win32cr::Foundation::BOOL),
-    get_desc : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_PASS_DESC*, Win32cr::Foundation::HRESULT),
-    get_vertex_shader_desc : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_PASS_SHADER_DESC*, Win32cr::Foundation::HRESULT),
-    get_geometry_shader_desc : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_PASS_SHADER_DESC*, Win32cr::Foundation::HRESULT),
-    get_pixel_shader_desc : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_PASS_SHADER_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectPass*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectPass*, Win32cr::Foundation::PSTR, Void*),
-    apply : Proc(ID3D10EffectPass*, UInt32, Win32cr::Foundation::HRESULT),
-    compute_state_block_mask : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_STATE_BLOCK_MASK*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectPassVtable
+    getter is_valid : Proc(ID3D10EffectPass*, Win32cr::Foundation::BOOL)
+    getter get_desc : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_PASS_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_vertex_shader_desc : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_PASS_SHADER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_geometry_shader_desc : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_PASS_SHADER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_shader_desc : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_PASS_SHADER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectPass*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectPass*, Win32cr::Foundation::PSTR, Void*)
+    getter apply : Proc(ID3D10EffectPass*, UInt32, Win32cr::Foundation::HRESULT)
+    getter compute_state_block_mask : Proc(ID3D10EffectPass*, Win32cr::Graphics::Direct3D10::D3D10_STATE_BLOCK_MASK*, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_desc, @get_vertex_shader_desc, @get_geometry_shader_desc, @get_pixel_shader_desc, @get_annotation_by_index, @get_annotation_by_name, @apply, @compute_state_block_mask)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectPass, lpVtbl : ID3D10EffectPassVtable* do
+  struct ID3D10EffectPass
     GUID = LibC::GUID.new(0x5cfbeb89_u32, 0x1a06_u16, 0x46e0_u16, StaticArray[0xb2_u8, 0x82_u8, 0xe3_u8, 0xf9_u8, 0xbf_u8, 0xa3_u8, 0x6a_u8, 0x54_u8])
+    getter lpVtbl : ID3D10EffectPassVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectPass*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -6001,20 +6193,24 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectTechniqueVtable,
-    is_valid : Proc(ID3D10EffectTechnique*, Win32cr::Foundation::BOOL),
-    get_desc : Proc(ID3D10EffectTechnique*, Win32cr::Graphics::Direct3D10::D3D10_TECHNIQUE_DESC*, Win32cr::Foundation::HRESULT),
-    get_annotation_by_index : Proc(ID3D10EffectTechnique*, UInt32, Void*),
-    get_annotation_by_name : Proc(ID3D10EffectTechnique*, Win32cr::Foundation::PSTR, Void*),
-    get_pass_by_index : Proc(ID3D10EffectTechnique*, UInt32, Void*),
-    get_pass_by_name : Proc(ID3D10EffectTechnique*, Win32cr::Foundation::PSTR, Void*),
-    compute_state_block_mask : Proc(ID3D10EffectTechnique*, Win32cr::Graphics::Direct3D10::D3D10_STATE_BLOCK_MASK*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10EffectTechniqueVtable
+    getter is_valid : Proc(ID3D10EffectTechnique*, Win32cr::Foundation::BOOL)
+    getter get_desc : Proc(ID3D10EffectTechnique*, Win32cr::Graphics::Direct3D10::D3D10_TECHNIQUE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_annotation_by_index : Proc(ID3D10EffectTechnique*, UInt32, Void*)
+    getter get_annotation_by_name : Proc(ID3D10EffectTechnique*, Win32cr::Foundation::PSTR, Void*)
+    getter get_pass_by_index : Proc(ID3D10EffectTechnique*, UInt32, Void*)
+    getter get_pass_by_name : Proc(ID3D10EffectTechnique*, Win32cr::Foundation::PSTR, Void*)
+    getter compute_state_block_mask : Proc(ID3D10EffectTechnique*, Win32cr::Graphics::Direct3D10::D3D10_STATE_BLOCK_MASK*, Win32cr::Foundation::HRESULT)
+    def initialize(@is_valid, @get_desc, @get_annotation_by_index, @get_annotation_by_name, @get_pass_by_index, @get_pass_by_name, @compute_state_block_mask)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectTechnique, lpVtbl : ID3D10EffectTechniqueVtable* do
+  struct ID3D10EffectTechnique
     GUID = LibC::GUID.new(0xdb122ce8_u32, 0xd1c9_u16, 0x4292_u16, StaticArray[0xb2_u8, 0x37_u8, 0x24_u8, 0xed_u8, 0x3d_u8, 0xe8_u8, 0xb1_u8, 0x75_u8])
+    getter lpVtbl : ID3D10EffectTechniqueVtable*
+    def initialize(@lpVtbl)
+    end
     def is_valid(this : ID3D10EffectTechnique*) : Win32cr::Foundation::BOOL
       @lpVtbl.try &.value.is_valid.call(this)
     end
@@ -6040,29 +6236,33 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectVtable,
-    query_interface : Proc(ID3D10Effect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Effect*, UInt32),
-    release : Proc(ID3D10Effect*, UInt32),
-    is_valid : Proc(ID3D10Effect*, Win32cr::Foundation::BOOL),
-    is_pool : Proc(ID3D10Effect*, Win32cr::Foundation::BOOL),
-    get_device : Proc(ID3D10Effect*, Void**, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D10Effect*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_DESC*, Win32cr::Foundation::HRESULT),
-    get_constant_buffer_by_index : Proc(ID3D10Effect*, UInt32, Void*),
-    get_constant_buffer_by_name : Proc(ID3D10Effect*, Win32cr::Foundation::PSTR, Void*),
-    get_variable_by_index : Proc(ID3D10Effect*, UInt32, Void*),
-    get_variable_by_name : Proc(ID3D10Effect*, Win32cr::Foundation::PSTR, Void*),
-    get_variable_by_semantic : Proc(ID3D10Effect*, Win32cr::Foundation::PSTR, Void*),
-    get_technique_by_index : Proc(ID3D10Effect*, UInt32, Void*),
-    get_technique_by_name : Proc(ID3D10Effect*, Win32cr::Foundation::PSTR, Void*),
-    optimize : Proc(ID3D10Effect*, Win32cr::Foundation::HRESULT),
-    is_optimized : Proc(ID3D10Effect*, Win32cr::Foundation::BOOL)
-
+  struct ID3D10EffectVtable
+    getter query_interface : Proc(ID3D10Effect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Effect*, UInt32)
+    getter release : Proc(ID3D10Effect*, UInt32)
+    getter is_valid : Proc(ID3D10Effect*, Win32cr::Foundation::BOOL)
+    getter is_pool : Proc(ID3D10Effect*, Win32cr::Foundation::BOOL)
+    getter get_device : Proc(ID3D10Effect*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D10Effect*, Win32cr::Graphics::Direct3D10::D3D10_EFFECT_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_constant_buffer_by_index : Proc(ID3D10Effect*, UInt32, Void*)
+    getter get_constant_buffer_by_name : Proc(ID3D10Effect*, Win32cr::Foundation::PSTR, Void*)
+    getter get_variable_by_index : Proc(ID3D10Effect*, UInt32, Void*)
+    getter get_variable_by_name : Proc(ID3D10Effect*, Win32cr::Foundation::PSTR, Void*)
+    getter get_variable_by_semantic : Proc(ID3D10Effect*, Win32cr::Foundation::PSTR, Void*)
+    getter get_technique_by_index : Proc(ID3D10Effect*, UInt32, Void*)
+    getter get_technique_by_name : Proc(ID3D10Effect*, Win32cr::Foundation::PSTR, Void*)
+    getter optimize : Proc(ID3D10Effect*, Win32cr::Foundation::HRESULT)
+    getter is_optimized : Proc(ID3D10Effect*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @is_valid, @is_pool, @get_device, @get_desc, @get_constant_buffer_by_index, @get_constant_buffer_by_name, @get_variable_by_index, @get_variable_by_name, @get_variable_by_semantic, @get_technique_by_index, @get_technique_by_name, @optimize, @is_optimized)
+    end
+  end
 
   @[Extern]
-  record ID3D10Effect, lpVtbl : ID3D10EffectVtable* do
+  struct ID3D10Effect
     GUID = LibC::GUID.new(0x51b0ca8b_u32, 0xec0b_u16, 0x4519_u16, StaticArray[0x87_u8, 0xd_u8, 0x8e_u8, 0xe1_u8, 0xcb_u8, 0x50_u8, 0x17_u8, 0xc7_u8])
+    getter lpVtbl : ID3D10EffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Effect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6115,17 +6315,21 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10EffectPoolVtable,
-    query_interface : Proc(ID3D10EffectPool*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10EffectPool*, UInt32),
-    release : Proc(ID3D10EffectPool*, UInt32),
-    as_effect : Proc(ID3D10EffectPool*, Void*)
-
+  struct ID3D10EffectPoolVtable
+    getter query_interface : Proc(ID3D10EffectPool*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10EffectPool*, UInt32)
+    getter release : Proc(ID3D10EffectPool*, UInt32)
+    getter as_effect : Proc(ID3D10EffectPool*, Void*)
+    def initialize(@query_interface, @add_ref, @release, @as_effect)
+    end
+  end
 
   @[Extern]
-  record ID3D10EffectPool, lpVtbl : ID3D10EffectPoolVtable* do
+  struct ID3D10EffectPool
     GUID = LibC::GUID.new(0x9537ab04_u32, 0x3250_u16, 0x412e_u16, StaticArray[0x82_u8, 0x13_u8, 0xfc_u8, 0xd2_u8, 0xf8_u8, 0x67_u8, 0x79_u8, 0x33_u8])
+    getter lpVtbl : ID3D10EffectPoolVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10EffectPool*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6142,22 +6346,26 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10BlendState1Vtable,
-    query_interface : Proc(ID3D10BlendState1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10BlendState1*, UInt32),
-    release : Proc(ID3D10BlendState1*, UInt32),
-    get_device : Proc(ID3D10BlendState1*, Void**, Void),
-    get_private_data : Proc(ID3D10BlendState1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10BlendState1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10BlendState1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D10BlendState1*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Void),
-    get_desc1 : Proc(ID3D10BlendState1*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC1*, Void)
-
+  struct ID3D10BlendState1Vtable
+    getter query_interface : Proc(ID3D10BlendState1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10BlendState1*, UInt32)
+    getter release : Proc(ID3D10BlendState1*, UInt32)
+    getter get_device : Proc(ID3D10BlendState1*, Void**, Void)
+    getter get_private_data : Proc(ID3D10BlendState1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10BlendState1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10BlendState1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D10BlendState1*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Void)
+    getter get_desc1 : Proc(ID3D10BlendState1*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D10BlendState1, lpVtbl : ID3D10BlendState1Vtable* do
+  struct ID3D10BlendState1
     GUID = LibC::GUID.new(0xedad8d99_u32, 0x8a35_u16, 0x4d6d_u16, StaticArray[0x85_u8, 0x66_u8, 0x2e_u8, 0xa2_u8, 0x76_u8, 0xcd_u8, 0xe1_u8, 0x61_u8])
+    getter lpVtbl : ID3D10BlendState1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10BlendState1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6189,23 +6397,27 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ShaderResourceView1Vtable,
-    query_interface : Proc(ID3D10ShaderResourceView1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10ShaderResourceView1*, UInt32),
-    release : Proc(ID3D10ShaderResourceView1*, UInt32),
-    get_device : Proc(ID3D10ShaderResourceView1*, Void**, Void),
-    get_private_data : Proc(ID3D10ShaderResourceView1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10ShaderResourceView1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10ShaderResourceView1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D10ShaderResourceView1*, Void**, Void),
-    get_desc : Proc(ID3D10ShaderResourceView1*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC*, Void),
-    get_desc1 : Proc(ID3D10ShaderResourceView1*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC1*, Void)
-
+  struct ID3D10ShaderResourceView1Vtable
+    getter query_interface : Proc(ID3D10ShaderResourceView1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10ShaderResourceView1*, UInt32)
+    getter release : Proc(ID3D10ShaderResourceView1*, UInt32)
+    getter get_device : Proc(ID3D10ShaderResourceView1*, Void**, Void)
+    getter get_private_data : Proc(ID3D10ShaderResourceView1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10ShaderResourceView1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10ShaderResourceView1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D10ShaderResourceView1*, Void**, Void)
+    getter get_desc : Proc(ID3D10ShaderResourceView1*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC*, Void)
+    getter get_desc1 : Proc(ID3D10ShaderResourceView1*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D10ShaderResourceView1, lpVtbl : ID3D10ShaderResourceView1Vtable* do
+  struct ID3D10ShaderResourceView1
     GUID = LibC::GUID.new(0x9b7e4c87_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10ShaderResourceView1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10ShaderResourceView1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6240,114 +6452,118 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10Device1Vtable,
-    query_interface : Proc(ID3D10Device1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10Device1*, UInt32),
-    release : Proc(ID3D10Device1*, UInt32),
-    vs_set_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    ps_set_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    ps_set_shader : Proc(ID3D10Device1*, Void*, Void),
-    ps_set_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    vs_set_shader : Proc(ID3D10Device1*, Void*, Void),
-    draw_indexed : Proc(ID3D10Device1*, UInt32, UInt32, Int32, Void),
-    draw : Proc(ID3D10Device1*, UInt32, UInt32, Void),
-    ps_set_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    ia_set_input_layout : Proc(ID3D10Device1*, Void*, Void),
-    ia_set_vertex_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_set_index_buffer : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void),
-    draw_indexed_instanced : Proc(ID3D10Device1*, UInt32, UInt32, UInt32, Int32, UInt32, Void),
-    draw_instanced : Proc(ID3D10Device1*, UInt32, UInt32, UInt32, UInt32, Void),
-    gs_set_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    gs_set_shader : Proc(ID3D10Device1*, Void*, Void),
-    ia_set_primitive_topology : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void),
-    vs_set_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    vs_set_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    set_predication : Proc(ID3D10Device1*, Void*, Win32cr::Foundation::BOOL, Void),
-    gs_set_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    gs_set_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    om_set_render_targets : Proc(ID3D10Device1*, UInt32, Void**, Void*, Void),
-    om_set_blend_state : Proc(ID3D10Device1*, Void*, Float32*, UInt32, Void),
-    om_set_depth_stencil_state : Proc(ID3D10Device1*, Void*, UInt32, Void),
-    so_set_targets : Proc(ID3D10Device1*, UInt32, Void**, UInt32*, Void),
-    draw_auto : Proc(ID3D10Device1*, Void),
-    rs_set_state : Proc(ID3D10Device1*, Void*, Void),
-    rs_set_viewports : Proc(ID3D10Device1*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_VIEWPORT*, Void),
-    rs_set_scissor_rects : Proc(ID3D10Device1*, UInt32, Win32cr::Foundation::RECT*, Void),
-    copy_subresource_region : Proc(ID3D10Device1*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BOX*, Void),
-    copy_resource : Proc(ID3D10Device1*, Void*, Void*, Void),
-    update_subresource : Proc(ID3D10Device1*, Void*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BOX*, Void*, UInt32, UInt32, Void),
-    clear_render_target_view : Proc(ID3D10Device1*, Void*, Float32*, Void),
-    clear_depth_stencil_view : Proc(ID3D10Device1*, Void*, UInt32, Float32, UInt8, Void),
-    generate_mips : Proc(ID3D10Device1*, Void*, Void),
-    resolve_subresource : Proc(ID3D10Device1*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void),
-    vs_get_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    ps_get_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    ps_get_shader : Proc(ID3D10Device1*, Void**, Void),
-    ps_get_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    vs_get_shader : Proc(ID3D10Device1*, Void**, Void),
-    ps_get_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    ia_get_input_layout : Proc(ID3D10Device1*, Void**, Void),
-    ia_get_vertex_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_get_index_buffer : Proc(ID3D10Device1*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void),
-    gs_get_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    gs_get_shader : Proc(ID3D10Device1*, Void**, Void),
-    ia_get_primitive_topology : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void),
-    vs_get_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    vs_get_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    get_predication : Proc(ID3D10Device1*, Void**, Win32cr::Foundation::BOOL*, Void),
-    gs_get_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    gs_get_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void),
-    om_get_render_targets : Proc(ID3D10Device1*, UInt32, Void**, Void**, Void),
-    om_get_blend_state : Proc(ID3D10Device1*, Void**, Float32*, UInt32*, Void),
-    om_get_depth_stencil_state : Proc(ID3D10Device1*, Void**, UInt32*, Void),
-    so_get_targets : Proc(ID3D10Device1*, UInt32, Void**, UInt32*, Void),
-    rs_get_state : Proc(ID3D10Device1*, Void**, Void),
-    rs_get_viewports : Proc(ID3D10Device1*, UInt32*, Win32cr::Graphics::Direct3D10::D3D10_VIEWPORT*, Void),
-    rs_get_scissor_rects : Proc(ID3D10Device1*, UInt32*, Win32cr::Foundation::RECT*, Void),
-    get_device_removed_reason : Proc(ID3D10Device1*, Win32cr::Foundation::HRESULT),
-    set_exception_mode : Proc(ID3D10Device1*, UInt32, Win32cr::Foundation::HRESULT),
-    get_exception_mode : Proc(ID3D10Device1*, UInt32),
-    get_private_data : Proc(ID3D10Device1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D10Device1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D10Device1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    clear_state : Proc(ID3D10Device1*, Void),
-    flush : Proc(ID3D10Device1*, Void),
-    create_buffer : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_BUFFER_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture1_d : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture2_d : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Direct3D10::D3D10_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_view : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_input_layout : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(ID3D10Device1*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader : Proc(ID3D10Device1*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader_with_stream_output : Proc(ID3D10Device1*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D10::D3D10_SO_DECLARATION_ENTRY*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(ID3D10Device1*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_state : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_sampler_state : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_query : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_predicate : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_counter : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    check_format_support : Proc(ID3D10Device1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    check_multisample_quality_levels : Proc(ID3D10Device1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    check_counter_info : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_INFO*, Void),
-    check_counter : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_creation_flags : Proc(ID3D10Device1*, UInt32),
-    open_shared_resource : Proc(ID3D10Device1*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_text_filter_size : Proc(ID3D10Device1*, UInt32, UInt32, Void),
-    get_text_filter_size : Proc(ID3D10Device1*, UInt32*, UInt32*, Void),
-    create_shader_resource_view1 : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state1 : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    get_feature_level : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_FEATURE_LEVEL1)
-
+  struct ID3D10Device1Vtable
+    getter query_interface : Proc(ID3D10Device1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10Device1*, UInt32)
+    getter release : Proc(ID3D10Device1*, UInt32)
+    getter vs_set_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader : Proc(ID3D10Device1*, Void*, Void)
+    getter ps_set_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter vs_set_shader : Proc(ID3D10Device1*, Void*, Void)
+    getter draw_indexed : Proc(ID3D10Device1*, UInt32, UInt32, Int32, Void)
+    getter draw : Proc(ID3D10Device1*, UInt32, UInt32, Void)
+    getter ps_set_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter ia_set_input_layout : Proc(ID3D10Device1*, Void*, Void)
+    getter ia_set_vertex_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_set_index_buffer : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void)
+    getter draw_indexed_instanced : Proc(ID3D10Device1*, UInt32, UInt32, UInt32, Int32, UInt32, Void)
+    getter draw_instanced : Proc(ID3D10Device1*, UInt32, UInt32, UInt32, UInt32, Void)
+    getter gs_set_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter gs_set_shader : Proc(ID3D10Device1*, Void*, Void)
+    getter ia_set_primitive_topology : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void)
+    getter vs_set_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter vs_set_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter set_predication : Proc(ID3D10Device1*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter gs_set_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter gs_set_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter om_set_render_targets : Proc(ID3D10Device1*, UInt32, Void**, Void*, Void)
+    getter om_set_blend_state : Proc(ID3D10Device1*, Void*, Float32*, UInt32, Void)
+    getter om_set_depth_stencil_state : Proc(ID3D10Device1*, Void*, UInt32, Void)
+    getter so_set_targets : Proc(ID3D10Device1*, UInt32, Void**, UInt32*, Void)
+    getter draw_auto : Proc(ID3D10Device1*, Void)
+    getter rs_set_state : Proc(ID3D10Device1*, Void*, Void)
+    getter rs_set_viewports : Proc(ID3D10Device1*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_VIEWPORT*, Void)
+    getter rs_set_scissor_rects : Proc(ID3D10Device1*, UInt32, Win32cr::Foundation::RECT*, Void)
+    getter copy_subresource_region : Proc(ID3D10Device1*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BOX*, Void)
+    getter copy_resource : Proc(ID3D10Device1*, Void*, Void*, Void)
+    getter update_subresource : Proc(ID3D10Device1*, Void*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_BOX*, Void*, UInt32, UInt32, Void)
+    getter clear_render_target_view : Proc(ID3D10Device1*, Void*, Float32*, Void)
+    getter clear_depth_stencil_view : Proc(ID3D10Device1*, Void*, UInt32, Float32, UInt8, Void)
+    getter generate_mips : Proc(ID3D10Device1*, Void*, Void)
+    getter resolve_subresource : Proc(ID3D10Device1*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void)
+    getter vs_get_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader : Proc(ID3D10Device1*, Void**, Void)
+    getter ps_get_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter vs_get_shader : Proc(ID3D10Device1*, Void**, Void)
+    getter ps_get_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter ia_get_input_layout : Proc(ID3D10Device1*, Void**, Void)
+    getter ia_get_vertex_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_get_index_buffer : Proc(ID3D10Device1*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void)
+    getter gs_get_constant_buffers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter gs_get_shader : Proc(ID3D10Device1*, Void**, Void)
+    getter ia_get_primitive_topology : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void)
+    getter vs_get_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter vs_get_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter get_predication : Proc(ID3D10Device1*, Void**, Win32cr::Foundation::BOOL*, Void)
+    getter gs_get_shader_resources : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter gs_get_samplers : Proc(ID3D10Device1*, UInt32, UInt32, Void**, Void)
+    getter om_get_render_targets : Proc(ID3D10Device1*, UInt32, Void**, Void**, Void)
+    getter om_get_blend_state : Proc(ID3D10Device1*, Void**, Float32*, UInt32*, Void)
+    getter om_get_depth_stencil_state : Proc(ID3D10Device1*, Void**, UInt32*, Void)
+    getter so_get_targets : Proc(ID3D10Device1*, UInt32, Void**, UInt32*, Void)
+    getter rs_get_state : Proc(ID3D10Device1*, Void**, Void)
+    getter rs_get_viewports : Proc(ID3D10Device1*, UInt32*, Win32cr::Graphics::Direct3D10::D3D10_VIEWPORT*, Void)
+    getter rs_get_scissor_rects : Proc(ID3D10Device1*, UInt32*, Win32cr::Foundation::RECT*, Void)
+    getter get_device_removed_reason : Proc(ID3D10Device1*, Win32cr::Foundation::HRESULT)
+    getter set_exception_mode : Proc(ID3D10Device1*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_exception_mode : Proc(ID3D10Device1*, UInt32)
+    getter get_private_data : Proc(ID3D10Device1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D10Device1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D10Device1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter clear_state : Proc(ID3D10Device1*, Void)
+    getter flush : Proc(ID3D10Device1*, Void)
+    getter create_buffer : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_BUFFER_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture1_d : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D10::D3D10_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Direct3D10::D3D10_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_view : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_input_layout : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(ID3D10Device1*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader : Proc(ID3D10Device1*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader_with_stream_output : Proc(ID3D10Device1*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D10::D3D10_SO_DECLARATION_ENTRY*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(ID3D10Device1*, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_state : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sampler_state : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_predicate : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_counter : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_format_support : Proc(ID3D10Device1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_multisample_quality_levels : Proc(ID3D10Device1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_counter_info : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_INFO*, Void)
+    getter check_counter : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_DESC*, Win32cr::Graphics::Direct3D10::D3D10_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_creation_flags : Proc(ID3D10Device1*, UInt32)
+    getter open_shared_resource : Proc(ID3D10Device1*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_text_filter_size : Proc(ID3D10Device1*, UInt32, UInt32, Void)
+    getter get_text_filter_size : Proc(ID3D10Device1*, UInt32*, UInt32*, Void)
+    getter create_shader_resource_view1 : Proc(ID3D10Device1*, Void*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_RESOURCE_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state1 : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_feature_level : Proc(ID3D10Device1*, Win32cr::Graphics::Direct3D10::D3D10_FEATURE_LEVEL1)
+    def initialize(@query_interface, @add_ref, @release, @vs_set_constant_buffers, @ps_set_shader_resources, @ps_set_shader, @ps_set_samplers, @vs_set_shader, @draw_indexed, @draw, @ps_set_constant_buffers, @ia_set_input_layout, @ia_set_vertex_buffers, @ia_set_index_buffer, @draw_indexed_instanced, @draw_instanced, @gs_set_constant_buffers, @gs_set_shader, @ia_set_primitive_topology, @vs_set_shader_resources, @vs_set_samplers, @set_predication, @gs_set_shader_resources, @gs_set_samplers, @om_set_render_targets, @om_set_blend_state, @om_set_depth_stencil_state, @so_set_targets, @draw_auto, @rs_set_state, @rs_set_viewports, @rs_set_scissor_rects, @copy_subresource_region, @copy_resource, @update_subresource, @clear_render_target_view, @clear_depth_stencil_view, @generate_mips, @resolve_subresource, @vs_get_constant_buffers, @ps_get_shader_resources, @ps_get_shader, @ps_get_samplers, @vs_get_shader, @ps_get_constant_buffers, @ia_get_input_layout, @ia_get_vertex_buffers, @ia_get_index_buffer, @gs_get_constant_buffers, @gs_get_shader, @ia_get_primitive_topology, @vs_get_shader_resources, @vs_get_samplers, @get_predication, @gs_get_shader_resources, @gs_get_samplers, @om_get_render_targets, @om_get_blend_state, @om_get_depth_stencil_state, @so_get_targets, @rs_get_state, @rs_get_viewports, @rs_get_scissor_rects, @get_device_removed_reason, @set_exception_mode, @get_exception_mode, @get_private_data, @set_private_data, @set_private_data_interface, @clear_state, @flush, @create_buffer, @create_texture1_d, @create_texture2_d, @create_texture3_d, @create_shader_resource_view, @create_render_target_view, @create_depth_stencil_view, @create_input_layout, @create_vertex_shader, @create_geometry_shader, @create_geometry_shader_with_stream_output, @create_pixel_shader, @create_blend_state, @create_depth_stencil_state, @create_rasterizer_state, @create_sampler_state, @create_query, @create_predicate, @create_counter, @check_format_support, @check_multisample_quality_levels, @check_counter_info, @check_counter, @get_creation_flags, @open_shared_resource, @set_text_filter_size, @get_text_filter_size, @create_shader_resource_view1, @create_blend_state1, @get_feature_level)
+    end
+  end
 
   @[Extern]
-  record ID3D10Device1, lpVtbl : ID3D10Device1Vtable* do
+  struct ID3D10Device1
     GUID = LibC::GUID.new(0x9b7e4c8f_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D10Device1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10Device1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6655,31 +6871,35 @@ module Win32cr::Graphics::Direct3D10
   end
 
   @[Extern]
-
-  record ID3D10ShaderReflection1Vtable,
-    query_interface : Proc(ID3D10ShaderReflection1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D10ShaderReflection1*, UInt32),
-    release : Proc(ID3D10ShaderReflection1*, UInt32),
-    get_desc : Proc(ID3D10ShaderReflection1*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_DESC*, Win32cr::Foundation::HRESULT),
-    get_constant_buffer_by_index : Proc(ID3D10ShaderReflection1*, UInt32, Void*),
-    get_constant_buffer_by_name : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::PSTR, Void*),
-    get_resource_binding_desc : Proc(ID3D10ShaderReflection1*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT),
-    get_input_parameter_desc : Proc(ID3D10ShaderReflection1*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT),
-    get_output_parameter_desc : Proc(ID3D10ShaderReflection1*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT),
-    get_variable_by_name : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::PSTR, Void*),
-    get_resource_binding_desc_by_name : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::PSTR, Win32cr::Graphics::Direct3D10::D3D10_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT),
-    get_mov_instruction_count : Proc(ID3D10ShaderReflection1*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_movc_instruction_count : Proc(ID3D10ShaderReflection1*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_conversion_instruction_count : Proc(ID3D10ShaderReflection1*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_bitwise_instruction_count : Proc(ID3D10ShaderReflection1*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_gs_input_primitive : Proc(ID3D10ShaderReflection1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE*, Win32cr::Foundation::HRESULT),
-    is_level9_shader : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_sample_frequency_shader : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D10ShaderReflection1Vtable
+    getter query_interface : Proc(ID3D10ShaderReflection1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D10ShaderReflection1*, UInt32)
+    getter release : Proc(ID3D10ShaderReflection1*, UInt32)
+    getter get_desc : Proc(ID3D10ShaderReflection1*, Win32cr::Graphics::Direct3D10::D3D10_SHADER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_constant_buffer_by_index : Proc(ID3D10ShaderReflection1*, UInt32, Void*)
+    getter get_constant_buffer_by_name : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::PSTR, Void*)
+    getter get_resource_binding_desc : Proc(ID3D10ShaderReflection1*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_input_parameter_desc : Proc(ID3D10ShaderReflection1*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_output_parameter_desc : Proc(ID3D10ShaderReflection1*, UInt32, Win32cr::Graphics::Direct3D10::D3D10_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_variable_by_name : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::PSTR, Void*)
+    getter get_resource_binding_desc_by_name : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::PSTR, Win32cr::Graphics::Direct3D10::D3D10_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_mov_instruction_count : Proc(ID3D10ShaderReflection1*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_movc_instruction_count : Proc(ID3D10ShaderReflection1*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_conversion_instruction_count : Proc(ID3D10ShaderReflection1*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_bitwise_instruction_count : Proc(ID3D10ShaderReflection1*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_gs_input_primitive : Proc(ID3D10ShaderReflection1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE*, Win32cr::Foundation::HRESULT)
+    getter is_level9_shader : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_sample_frequency_shader : Proc(ID3D10ShaderReflection1*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_desc, @get_constant_buffer_by_index, @get_constant_buffer_by_name, @get_resource_binding_desc, @get_input_parameter_desc, @get_output_parameter_desc, @get_variable_by_name, @get_resource_binding_desc_by_name, @get_mov_instruction_count, @get_movc_instruction_count, @get_conversion_instruction_count, @get_bitwise_instruction_count, @get_gs_input_primitive, @is_level9_shader, @is_sample_frequency_shader)
+    end
+  end
 
   @[Extern]
-  record ID3D10ShaderReflection1, lpVtbl : ID3D10ShaderReflection1Vtable* do
+  struct ID3D10ShaderReflection1
     GUID = LibC::GUID.new(0xc3457783_u32, 0xa846_u16, 0x47ce_u16, StaticArray[0x95_u8, 0x20_u8, 0xce_u8, 0xa6_u8, 0xf6_u8, 0x6e_u8, 0x74_u8, 0x47_u8])
+    getter lpVtbl : ID3D10ShaderReflection1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D10ShaderReflection1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

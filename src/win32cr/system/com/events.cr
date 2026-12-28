@@ -36,26 +36,30 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventSystemVtable,
-    query_interface : Proc(IEventSystem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventSystem*, UInt32),
-    release : Proc(IEventSystem*, UInt32),
-    get_type_info_count : Proc(IEventSystem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventSystem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventSystem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventSystem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    query : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    store : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    get_EventObjectChangeEventClassID : Proc(IEventSystem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    query_s : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_s : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IEventSystemVtable
+    getter query_interface : Proc(IEventSystem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventSystem*, UInt32)
+    getter release : Proc(IEventSystem*, UInt32)
+    getter get_type_info_count : Proc(IEventSystem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventSystem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventSystem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventSystem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter store : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_EventObjectChangeEventClassID : Proc(IEventSystem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter query_s : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_s : Proc(IEventSystem*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @query, @store, @remove, @get_EventObjectChangeEventClassID, @query_s, @remove_s)
+    end
+  end
 
   @[Extern]
-  record IEventSystem, lpVtbl : IEventSystemVtable* do
+  struct IEventSystem
     GUID = LibC::GUID.new(0x4e14fb9f_u32, 0x2e22_u16, 0x11d1_u16, StaticArray[0x99_u8, 0x64_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xbb_u8, 0xb3_u8, 0x45_u8])
+    getter lpVtbl : IEventSystemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventSystem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -99,34 +103,38 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventPublisherVtable,
-    query_interface : Proc(IEventPublisher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventPublisher*, UInt32),
-    release : Proc(IEventPublisher*, UInt32),
-    get_type_info_count : Proc(IEventPublisher*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventPublisher*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventPublisher*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventPublisher*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PublisherID : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PublisherID : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PublisherName : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PublisherName : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PublisherType : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PublisherType : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OwnerSID : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OwnerSID : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_default_property : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_default_property : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    remove_default_property : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_default_property_collection : Proc(IEventPublisher*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEventPublisherVtable
+    getter query_interface : Proc(IEventPublisher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventPublisher*, UInt32)
+    getter release : Proc(IEventPublisher*, UInt32)
+    getter get_type_info_count : Proc(IEventPublisher*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventPublisher*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventPublisher*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventPublisher*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PublisherID : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PublisherID : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PublisherName : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PublisherName : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PublisherType : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PublisherType : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OwnerSID : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OwnerSID : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IEventPublisher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_default_property : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_default_property : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove_default_property : Proc(IEventPublisher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_default_property_collection : Proc(IEventPublisher*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_PublisherID, @put_PublisherID, @get_PublisherName, @put_PublisherName, @get_PublisherType, @put_PublisherType, @get_OwnerSID, @put_OwnerSID, @get_Description, @put_Description, @get_default_property, @put_default_property, @remove_default_property, @get_default_property_collection)
+    end
+  end
 
   @[Extern]
-  record IEventPublisher, lpVtbl : IEventPublisherVtable* do
+  struct IEventPublisher
     GUID = LibC::GUID.new(0xe341516b_u32, 0x2e32_u16, 0x11d1_u16, StaticArray[0x99_u8, 0x64_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xbb_u8, 0xb3_u8, 0x45_u8])
+    getter lpVtbl : IEventPublisherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventPublisher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -194,34 +202,38 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventClassVtable,
-    query_interface : Proc(IEventClass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventClass*, UInt32),
-    release : Proc(IEventClass*, UInt32),
-    get_type_info_count : Proc(IEventClass*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventClass*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventClass*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventClass*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_EventClassID : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EventClassID : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EventClassName : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EventClassName : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OwnerSID : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OwnerSID : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FiringInterfaceID : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FiringInterfaceID : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CustomConfigCLSID : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CustomConfigCLSID : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TypeLib : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TypeLib : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IEventClassVtable
+    getter query_interface : Proc(IEventClass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventClass*, UInt32)
+    getter release : Proc(IEventClass*, UInt32)
+    getter get_type_info_count : Proc(IEventClass*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventClass*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventClass*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventClass*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_EventClassID : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EventClassID : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EventClassName : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EventClassName : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OwnerSID : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OwnerSID : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FiringInterfaceID : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FiringInterfaceID : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CustomConfigCLSID : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CustomConfigCLSID : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TypeLib : Proc(IEventClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TypeLib : Proc(IEventClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_EventClassID, @put_EventClassID, @get_EventClassName, @put_EventClassName, @get_OwnerSID, @put_OwnerSID, @get_FiringInterfaceID, @put_FiringInterfaceID, @get_Description, @put_Description, @get_CustomConfigCLSID, @put_CustomConfigCLSID, @get_TypeLib, @put_TypeLib)
+    end
+  end
 
   @[Extern]
-  record IEventClass, lpVtbl : IEventClassVtable* do
+  struct IEventClass
     GUID = LibC::GUID.new(0xfb2b72a0_u32, 0x7a68_u16, 0x11d1_u16, StaticArray[0x88_u8, 0xf9_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0xd7_u8, 0x71_u8, 0xbf_u8])
+    getter lpVtbl : IEventClassVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventClass*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -289,42 +301,46 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventClass2Vtable,
-    query_interface : Proc(IEventClass2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventClass2*, UInt32),
-    release : Proc(IEventClass2*, UInt32),
-    get_type_info_count : Proc(IEventClass2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventClass2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventClass2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventClass2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_EventClassID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EventClassID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EventClassName : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EventClassName : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OwnerSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OwnerSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FiringInterfaceID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FiringInterfaceID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CustomConfigCLSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CustomConfigCLSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TypeLib : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TypeLib : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PublisherID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PublisherID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MultiInterfacePublisherFilterCLSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MultiInterfacePublisherFilterCLSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AllowInprocActivation : Proc(IEventClass2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowInprocActivation : Proc(IEventClass2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_FireInParallel : Proc(IEventClass2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_FireInParallel : Proc(IEventClass2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IEventClass2Vtable
+    getter query_interface : Proc(IEventClass2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventClass2*, UInt32)
+    getter release : Proc(IEventClass2*, UInt32)
+    getter get_type_info_count : Proc(IEventClass2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventClass2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventClass2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventClass2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_EventClassID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EventClassID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EventClassName : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EventClassName : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OwnerSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OwnerSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FiringInterfaceID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FiringInterfaceID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CustomConfigCLSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CustomConfigCLSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TypeLib : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TypeLib : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PublisherID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PublisherID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MultiInterfacePublisherFilterCLSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MultiInterfacePublisherFilterCLSID : Proc(IEventClass2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AllowInprocActivation : Proc(IEventClass2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowInprocActivation : Proc(IEventClass2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FireInParallel : Proc(IEventClass2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_FireInParallel : Proc(IEventClass2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_EventClassID, @put_EventClassID, @get_EventClassName, @put_EventClassName, @get_OwnerSID, @put_OwnerSID, @get_FiringInterfaceID, @put_FiringInterfaceID, @get_Description, @put_Description, @get_CustomConfigCLSID, @put_CustomConfigCLSID, @get_TypeLib, @put_TypeLib, @get_PublisherID, @put_PublisherID, @get_MultiInterfacePublisherFilterCLSID, @put_MultiInterfacePublisherFilterCLSID, @get_AllowInprocActivation, @put_AllowInprocActivation, @get_FireInParallel, @put_FireInParallel)
+    end
+  end
 
   @[Extern]
-  record IEventClass2, lpVtbl : IEventClass2Vtable* do
+  struct IEventClass2
     GUID = LibC::GUID.new(0xfb2b72a1_u32, 0x7a68_u16, 0x11d1_u16, StaticArray[0x88_u8, 0xf9_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0xd7_u8, 0x71_u8, 0xbf_u8])
+    getter lpVtbl : IEventClass2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventClass2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -416,54 +432,58 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventSubscriptionVtable,
-    query_interface : Proc(IEventSubscription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventSubscription*, UInt32),
-    release : Proc(IEventSubscription*, UInt32),
-    get_type_info_count : Proc(IEventSubscription*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventSubscription*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventSubscription*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventSubscription*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SubscriptionID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SubscriptionID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SubscriptionName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SubscriptionName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PublisherID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PublisherID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EventClassID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EventClassID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MethodName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MethodName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SubscriberCLSID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SubscriberCLSID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SubscriberInterface : Proc(IEventSubscription*, Void**, Win32cr::Foundation::HRESULT),
-    put_SubscriberInterface : Proc(IEventSubscription*, Void*, Win32cr::Foundation::HRESULT),
-    get_PerUser : Proc(IEventSubscription*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_PerUser : Proc(IEventSubscription*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_OwnerSID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OwnerSID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IEventSubscription*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IEventSubscription*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MachineName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MachineName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_publisher_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_publisher_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    remove_publisher_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_publisher_property_collection : Proc(IEventSubscription*, Void**, Win32cr::Foundation::HRESULT),
-    get_subscriber_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_subscriber_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    remove_subscriber_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_subscriber_property_collection : Proc(IEventSubscription*, Void**, Win32cr::Foundation::HRESULT),
-    get_InterfaceID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_InterfaceID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IEventSubscriptionVtable
+    getter query_interface : Proc(IEventSubscription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventSubscription*, UInt32)
+    getter release : Proc(IEventSubscription*, UInt32)
+    getter get_type_info_count : Proc(IEventSubscription*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventSubscription*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventSubscription*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventSubscription*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SubscriptionID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SubscriptionID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SubscriptionName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SubscriptionName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PublisherID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PublisherID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EventClassID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EventClassID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MethodName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MethodName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SubscriberCLSID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SubscriberCLSID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SubscriberInterface : Proc(IEventSubscription*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_SubscriberInterface : Proc(IEventSubscription*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_PerUser : Proc(IEventSubscription*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PerUser : Proc(IEventSubscription*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_OwnerSID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OwnerSID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IEventSubscription*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IEventSubscription*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MachineName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MachineName : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_publisher_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_publisher_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove_publisher_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_publisher_property_collection : Proc(IEventSubscription*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_subscriber_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_subscriber_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter remove_subscriber_property : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_subscriber_property_collection : Proc(IEventSubscription*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InterfaceID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_InterfaceID : Proc(IEventSubscription*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SubscriptionID, @put_SubscriptionID, @get_SubscriptionName, @put_SubscriptionName, @get_PublisherID, @put_PublisherID, @get_EventClassID, @put_EventClassID, @get_MethodName, @put_MethodName, @get_SubscriberCLSID, @put_SubscriberCLSID, @get_SubscriberInterface, @put_SubscriberInterface, @get_PerUser, @put_PerUser, @get_OwnerSID, @put_OwnerSID, @get_Enabled, @put_Enabled, @get_Description, @put_Description, @get_MachineName, @put_MachineName, @get_publisher_property, @put_publisher_property, @remove_publisher_property, @get_publisher_property_collection, @get_subscriber_property, @put_subscriber_property, @remove_subscriber_property, @get_subscriber_property_collection, @get_InterfaceID, @put_InterfaceID)
+    end
+  end
 
   @[Extern]
-  record IEventSubscription, lpVtbl : IEventSubscriptionVtable* do
+  struct IEventSubscription
     GUID = LibC::GUID.new(0x4a6b0e15_u32, 0x2e38_u16, 0x11d1_u16, StaticArray[0x99_u8, 0x65_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xbb_u8, 0xb3_u8, 0x45_u8])
+    getter lpVtbl : IEventSubscriptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventSubscription*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -591,21 +611,25 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IFiringControlVtable,
-    query_interface : Proc(IFiringControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFiringControl*, UInt32),
-    release : Proc(IFiringControl*, UInt32),
-    get_type_info_count : Proc(IFiringControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFiringControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFiringControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFiringControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    fire_subscription : Proc(IFiringControl*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFiringControlVtable
+    getter query_interface : Proc(IFiringControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFiringControl*, UInt32)
+    getter release : Proc(IFiringControl*, UInt32)
+    getter get_type_info_count : Proc(IFiringControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFiringControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFiringControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFiringControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter fire_subscription : Proc(IFiringControl*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @fire_subscription)
+    end
+  end
 
   @[Extern]
-  record IFiringControl, lpVtbl : IFiringControlVtable* do
+  struct IFiringControl
     GUID = LibC::GUID.new(0xe0498c93_u32, 0x4efe_u16, 0x11d1_u16, StaticArray[0x99_u8, 0x71_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xbb_u8, 0xb3_u8, 0x45_u8])
+    getter lpVtbl : IFiringControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFiringControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -634,18 +658,22 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IPublisherFilterVtable,
-    query_interface : Proc(IPublisherFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPublisherFilter*, UInt32),
-    release : Proc(IPublisherFilter*, UInt32),
-    initialize__ : Proc(IPublisherFilter*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    prepare_to_fire : Proc(IPublisherFilter*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPublisherFilterVtable
+    getter query_interface : Proc(IPublisherFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPublisherFilter*, UInt32)
+    getter release : Proc(IPublisherFilter*, UInt32)
+    getter initialize__ : Proc(IPublisherFilter*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter prepare_to_fire : Proc(IPublisherFilter*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @prepare_to_fire)
+    end
+  end
 
   @[Extern]
-  record IPublisherFilter, lpVtbl : IPublisherFilterVtable* do
+  struct IPublisherFilter
     GUID = LibC::GUID.new(0x465e5cc0_u32, 0x7b26_u16, 0x11d1_u16, StaticArray[0x88_u8, 0xfb_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0xd7_u8, 0x71_u8, 0xbf_u8])
+    getter lpVtbl : IPublisherFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPublisherFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -665,18 +693,22 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IMultiInterfacePublisherFilterVtable,
-    query_interface : Proc(IMultiInterfacePublisherFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultiInterfacePublisherFilter*, UInt32),
-    release : Proc(IMultiInterfacePublisherFilter*, UInt32),
-    initialize__ : Proc(IMultiInterfacePublisherFilter*, Void*, Win32cr::Foundation::HRESULT),
-    prepare_to_fire : Proc(IMultiInterfacePublisherFilter*, LibC::GUID*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMultiInterfacePublisherFilterVtable
+    getter query_interface : Proc(IMultiInterfacePublisherFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultiInterfacePublisherFilter*, UInt32)
+    getter release : Proc(IMultiInterfacePublisherFilter*, UInt32)
+    getter initialize__ : Proc(IMultiInterfacePublisherFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter prepare_to_fire : Proc(IMultiInterfacePublisherFilter*, LibC::GUID*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @prepare_to_fire)
+    end
+  end
 
   @[Extern]
-  record IMultiInterfacePublisherFilter, lpVtbl : IMultiInterfacePublisherFilterVtable* do
+  struct IMultiInterfacePublisherFilter
     GUID = LibC::GUID.new(0x465e5cc1_u32, 0x7b26_u16, 0x11d1_u16, StaticArray[0x88_u8, 0xfb_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0xd7_u8, 0x71_u8, 0xbf_u8])
+    getter lpVtbl : IMultiInterfacePublisherFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultiInterfacePublisherFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -696,19 +728,23 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventObjectChangeVtable,
-    query_interface : Proc(IEventObjectChange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventObjectChange*, UInt32),
-    release : Proc(IEventObjectChange*, UInt32),
-    changed_subscription : Proc(IEventObjectChange*, Win32cr::System::Com::Events::EOC_ChangeType, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    changed_event_class : Proc(IEventObjectChange*, Win32cr::System::Com::Events::EOC_ChangeType, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    changed_publisher : Proc(IEventObjectChange*, Win32cr::System::Com::Events::EOC_ChangeType, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IEventObjectChangeVtable
+    getter query_interface : Proc(IEventObjectChange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventObjectChange*, UInt32)
+    getter release : Proc(IEventObjectChange*, UInt32)
+    getter changed_subscription : Proc(IEventObjectChange*, Win32cr::System::Com::Events::EOC_ChangeType, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter changed_event_class : Proc(IEventObjectChange*, Win32cr::System::Com::Events::EOC_ChangeType, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter changed_publisher : Proc(IEventObjectChange*, Win32cr::System::Com::Events::EOC_ChangeType, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @changed_subscription, @changed_event_class, @changed_publisher)
+    end
+  end
 
   @[Extern]
-  record IEventObjectChange, lpVtbl : IEventObjectChangeVtable* do
+  struct IEventObjectChange
     GUID = LibC::GUID.new(0xf4a07d70_u32, 0x2e25_u16, 0x11d1_u16, StaticArray[0x99_u8, 0x64_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xbb_u8, 0xb3_u8, 0x45_u8])
+    getter lpVtbl : IEventObjectChangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventObjectChange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -731,18 +767,22 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventObjectChange2Vtable,
-    query_interface : Proc(IEventObjectChange2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventObjectChange2*, UInt32),
-    release : Proc(IEventObjectChange2*, UInt32),
-    changed_subscription : Proc(IEventObjectChange2*, Win32cr::System::Com::Events::COMEVENTSYSCHANGEINFO*, Win32cr::Foundation::HRESULT),
-    changed_event_class : Proc(IEventObjectChange2*, Win32cr::System::Com::Events::COMEVENTSYSCHANGEINFO*, Win32cr::Foundation::HRESULT)
-
+  struct IEventObjectChange2Vtable
+    getter query_interface : Proc(IEventObjectChange2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventObjectChange2*, UInt32)
+    getter release : Proc(IEventObjectChange2*, UInt32)
+    getter changed_subscription : Proc(IEventObjectChange2*, Win32cr::System::Com::Events::COMEVENTSYSCHANGEINFO*, Win32cr::Foundation::HRESULT)
+    getter changed_event_class : Proc(IEventObjectChange2*, Win32cr::System::Com::Events::COMEVENTSYSCHANGEINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @changed_subscription, @changed_event_class)
+    end
+  end
 
   @[Extern]
-  record IEventObjectChange2, lpVtbl : IEventObjectChange2Vtable* do
+  struct IEventObjectChange2
     GUID = LibC::GUID.new(0x7701a9c3_u32, 0xbd68_u16, 0x438f_u16, StaticArray[0x83_u8, 0xe0_u8, 0x67_u8, 0xbf_u8, 0x4f_u8, 0x53_u8, 0xa4_u8, 0x22_u8])
+    getter lpVtbl : IEventObjectChange2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventObjectChange2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -762,20 +802,24 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEnumEventObjectVtable,
-    query_interface : Proc(IEnumEventObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumEventObject*, UInt32),
-    release : Proc(IEnumEventObject*, UInt32),
-    clone : Proc(IEnumEventObject*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumEventObject*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumEventObject*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumEventObject*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumEventObjectVtable
+    getter query_interface : Proc(IEnumEventObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumEventObject*, UInt32)
+    getter release : Proc(IEnumEventObject*, UInt32)
+    getter clone : Proc(IEnumEventObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumEventObject*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumEventObject*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumEventObject*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumEventObject, lpVtbl : IEnumEventObjectVtable* do
+  struct IEnumEventObject
     GUID = LibC::GUID.new(0xf4a07d63_u32, 0x2e25_u16, 0x11d1_u16, StaticArray[0x99_u8, 0x64_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xbb_u8, 0xb3_u8, 0x45_u8])
+    getter lpVtbl : IEnumEventObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumEventObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -801,26 +845,30 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventObjectCollectionVtable,
-    query_interface : Proc(IEventObjectCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventObjectCollection*, UInt32),
-    release : Proc(IEventObjectCollection*, UInt32),
-    get_type_info_count : Proc(IEventObjectCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventObjectCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventObjectCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventObjectCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IEventObjectCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IEventObjectCollection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_NewEnum : Proc(IEventObjectCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IEventObjectCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IEventObjectCollection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove : Proc(IEventObjectCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IEventObjectCollectionVtable
+    getter query_interface : Proc(IEventObjectCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventObjectCollection*, UInt32)
+    getter release : Proc(IEventObjectCollection*, UInt32)
+    getter get_type_info_count : Proc(IEventObjectCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventObjectCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventObjectCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventObjectCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IEventObjectCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IEventObjectCollection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_NewEnum : Proc(IEventObjectCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IEventObjectCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IEventObjectCollection*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IEventObjectCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_NewEnum, @get_Count, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record IEventObjectCollection, lpVtbl : IEventObjectCollectionVtable* do
+  struct IEventObjectCollection
     GUID = LibC::GUID.new(0xf89ac270_u32, 0xd4eb_u16, 0x11d1_u16, StaticArray[0xb6_u8, 0x82_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc7_u8, 0x92_u8, 0x16_u8])
+    getter lpVtbl : IEventObjectCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventObjectCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -864,24 +912,28 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventPropertyVtable,
-    query_interface : Proc(IEventProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventProperty*, UInt32),
-    release : Proc(IEventProperty*, UInt32),
-    get_type_info_count : Proc(IEventProperty*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IEventProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IEventProperty*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IEventProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(IEventProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IEventPropertyVtable
+    getter query_interface : Proc(IEventProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventProperty*, UInt32)
+    getter release : Proc(IEventProperty*, UInt32)
+    getter get_type_info_count : Proc(IEventProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IEventProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IEventProperty*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IEventProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(IEventProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Value, @put_Value)
+    end
+  end
 
   @[Extern]
-  record IEventProperty, lpVtbl : IEventPropertyVtable* do
+  struct IEventProperty
     GUID = LibC::GUID.new(0xda538ee2_u32, 0xf4de_u16, 0x11d1_u16, StaticArray[0xb6_u8, 0xbb_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc7_u8, 0x92_u8, 0x16_u8])
+    getter lpVtbl : IEventPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -919,25 +971,29 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IEventControlVtable,
-    query_interface : Proc(IEventControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEventControl*, UInt32),
-    release : Proc(IEventControl*, UInt32),
-    get_type_info_count : Proc(IEventControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEventControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEventControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEventControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_publisher_filter : Proc(IEventControl*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    get_AllowInprocActivation : Proc(IEventControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowInprocActivation : Proc(IEventControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_subscriptions : Proc(IEventControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    set_default_query : Proc(IEventControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IEventControlVtable
+    getter query_interface : Proc(IEventControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEventControl*, UInt32)
+    getter release : Proc(IEventControl*, UInt32)
+    getter get_type_info_count : Proc(IEventControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEventControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEventControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEventControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_publisher_filter : Proc(IEventControl*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AllowInprocActivation : Proc(IEventControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowInprocActivation : Proc(IEventControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_subscriptions : Proc(IEventControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_default_query : Proc(IEventControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @set_publisher_filter, @get_AllowInprocActivation, @put_AllowInprocActivation, @get_subscriptions, @set_default_query)
+    end
+  end
 
   @[Extern]
-  record IEventControl, lpVtbl : IEventControlVtable* do
+  struct IEventControl
     GUID = LibC::GUID.new(0x343e2f4_u32, 0x86f6_u16, 0x11d1_u16, StaticArray[0xb7_u8, 0x60_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x26_u8, 0xaf_u8])
+    getter lpVtbl : IEventControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEventControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -978,23 +1034,27 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IMultiInterfaceEventControlVtable,
-    query_interface : Proc(IMultiInterfaceEventControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultiInterfaceEventControl*, UInt32),
-    release : Proc(IMultiInterfaceEventControl*, UInt32),
-    set_multi_interface_publisher_filter : Proc(IMultiInterfaceEventControl*, Void*, Win32cr::Foundation::HRESULT),
-    get_subscriptions : Proc(IMultiInterfaceEventControl*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    set_default_query : Proc(IMultiInterfaceEventControl*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    get_AllowInprocActivation : Proc(IMultiInterfaceEventControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowInprocActivation : Proc(IMultiInterfaceEventControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_FireInParallel : Proc(IMultiInterfaceEventControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_FireInParallel : Proc(IMultiInterfaceEventControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IMultiInterfaceEventControlVtable
+    getter query_interface : Proc(IMultiInterfaceEventControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultiInterfaceEventControl*, UInt32)
+    getter release : Proc(IMultiInterfaceEventControl*, UInt32)
+    getter set_multi_interface_publisher_filter : Proc(IMultiInterfaceEventControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_subscriptions : Proc(IMultiInterfaceEventControl*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_default_query : Proc(IMultiInterfaceEventControl*, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AllowInprocActivation : Proc(IMultiInterfaceEventControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowInprocActivation : Proc(IMultiInterfaceEventControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FireInParallel : Proc(IMultiInterfaceEventControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_FireInParallel : Proc(IMultiInterfaceEventControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_multi_interface_publisher_filter, @get_subscriptions, @set_default_query, @get_AllowInprocActivation, @put_AllowInprocActivation, @get_FireInParallel, @put_FireInParallel)
+    end
+  end
 
   @[Extern]
-  record IMultiInterfaceEventControl, lpVtbl : IMultiInterfaceEventControlVtable* do
+  struct IMultiInterfaceEventControl
     GUID = LibC::GUID.new(0x343e2f5_u32, 0x86f6_u16, 0x11d1_u16, StaticArray[0xb7_u8, 0x60_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x26_u8, 0xaf_u8])
+    getter lpVtbl : IMultiInterfaceEventControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultiInterfaceEventControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1029,16 +1089,20 @@ module Win32cr::System::Com::Events
   end
 
   @[Extern]
-
-  record IDontSupportEventSubscriptionVtable,
-    query_interface : Proc(IDontSupportEventSubscription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDontSupportEventSubscription*, UInt32),
-    release : Proc(IDontSupportEventSubscription*, UInt32)
-
+  struct IDontSupportEventSubscriptionVtable
+    getter query_interface : Proc(IDontSupportEventSubscription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDontSupportEventSubscription*, UInt32)
+    getter release : Proc(IDontSupportEventSubscription*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IDontSupportEventSubscription, lpVtbl : IDontSupportEventSubscriptionVtable* do
+  struct IDontSupportEventSubscription
     GUID = LibC::GUID.new(0x784121f1_u32, 0x62a6_u16, 0x4b89_u16, StaticArray[0x85_u8, 0x5f_u8, 0xd6_u8, 0x5f_u8, 0x29_u8, 0x6d_u8, 0xe8_u8, 0x3a_u8])
+    getter lpVtbl : IDontSupportEventSubscriptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDontSupportEventSubscription*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

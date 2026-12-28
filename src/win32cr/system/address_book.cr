@@ -15,11 +15,11 @@ module Win32cr::System::AddressBook
 
   alias LPFNABSDI = Proc(LibC::UIntPtrT, Void*, Win32cr::Foundation::BOOL)
 
-  alias LPFNDISMISS = Proc(LibC::UIntPtrT, Void*, Void)
+  alias LPFNDISMISS = Proc(LibC::UIntPtrT, Void*, Nil)
 
   alias LPFNBUTTON = Proc(LibC::UIntPtrT, Void*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Int32)
 
-  alias CALLERRELEASE = Proc(UInt32, Void*, Void*, Void)
+  alias CALLERRELEASE = Proc(UInt32, Void*, Void*, Nil)
 
   alias PFNIDLE = Proc(Void*, Win32cr::Foundation::BOOL)
 
@@ -1026,17 +1026,21 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMAPIAdviseSinkVtable,
-    query_interface : Proc(IMAPIAdviseSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMAPIAdviseSink*, UInt32),
-    release : Proc(IMAPIAdviseSink*, UInt32),
-    on_notify : Proc(IMAPIAdviseSink*, UInt32, Win32cr::System::AddressBook::NOTIFICATION*, UInt32)
-
+  struct IMAPIAdviseSinkVtable
+    getter query_interface : Proc(IMAPIAdviseSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMAPIAdviseSink*, UInt32)
+    getter release : Proc(IMAPIAdviseSink*, UInt32)
+    getter on_notify : Proc(IMAPIAdviseSink*, UInt32, Win32cr::System::AddressBook::NOTIFICATION*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @on_notify)
+    end
+  end
 
   @[Extern]
-  record IMAPIAdviseSink, lpVtbl : IMAPIAdviseSinkVtable* do
+  struct IMAPIAdviseSink
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMAPIAdviseSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMAPIAdviseSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1053,21 +1057,25 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMAPIProgressVtable,
-    query_interface : Proc(IMAPIProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMAPIProgress*, UInt32),
-    release : Proc(IMAPIProgress*, UInt32),
-    progress : Proc(IMAPIProgress*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(IMAPIProgress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_max : Proc(IMAPIProgress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_min : Proc(IMAPIProgress*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_limits : Proc(IMAPIProgress*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMAPIProgressVtable
+    getter query_interface : Proc(IMAPIProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMAPIProgress*, UInt32)
+    getter release : Proc(IMAPIProgress*, UInt32)
+    getter progress : Proc(IMAPIProgress*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(IMAPIProgress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_max : Proc(IMAPIProgress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_min : Proc(IMAPIProgress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_limits : Proc(IMAPIProgress*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @progress, @get_flags, @get_max, @get_min, @set_limits)
+    end
+  end
 
   @[Extern]
-  record IMAPIProgress, lpVtbl : IMAPIProgressVtable* do
+  struct IMAPIProgress
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMAPIProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMAPIProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1096,27 +1104,31 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMAPIPropVtable,
-    query_interface : Proc(IMAPIProp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMAPIProp*, UInt32),
-    release : Proc(IMAPIProp*, UInt32),
-    get_last_error : Proc(IMAPIProp*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IMAPIProp*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IMAPIProp*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IMAPIProp*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IMAPIProp*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IMAPIProp*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IMAPIProp*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IMAPIProp*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IMAPIProp*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IMAPIProp*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IMAPIProp*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
-
+  struct IMAPIPropVtable
+    getter query_interface : Proc(IMAPIProp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMAPIProp*, UInt32)
+    getter release : Proc(IMAPIProp*, UInt32)
+    getter get_last_error : Proc(IMAPIProp*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IMAPIProp*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IMAPIProp*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IMAPIProp*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IMAPIProp*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IMAPIProp*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IMAPIProp*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IMAPIProp*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IMAPIProp*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IMAPIProp*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IMAPIProp*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names)
+    end
+  end
 
   @[Extern]
-  record IMAPIProp, lpVtbl : IMAPIPropVtable* do
+  struct IMAPIProp
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMAPIPropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMAPIProp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1163,39 +1175,43 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMAPITableVtable,
-    query_interface : Proc(IMAPITable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMAPITable*, UInt32),
-    release : Proc(IMAPITable*, UInt32),
-    get_last_error : Proc(IMAPITable*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    advise : Proc(IMAPITable*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IMAPITable*, UInt32, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IMAPITable*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_columns : Proc(IMAPITable*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, Win32cr::Foundation::HRESULT),
-    query_columns : Proc(IMAPITable*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    get_row_count : Proc(IMAPITable*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    seek_row : Proc(IMAPITable*, UInt32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    seek_row_approx : Proc(IMAPITable*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    query_position : Proc(IMAPITable*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    find_row : Proc(IMAPITable*, Win32cr::System::AddressBook::SRestriction*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    restrict : Proc(IMAPITable*, Win32cr::System::AddressBook::SRestriction*, UInt32, Win32cr::Foundation::HRESULT),
-    create_bookmark : Proc(IMAPITable*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_bookmark : Proc(IMAPITable*, UInt32, Win32cr::Foundation::HRESULT),
-    sort_table : Proc(IMAPITable*, Win32cr::System::AddressBook::SSortOrderSet*, UInt32, Win32cr::Foundation::HRESULT),
-    query_sort_order : Proc(IMAPITable*, Win32cr::System::AddressBook::SSortOrderSet**, Win32cr::Foundation::HRESULT),
-    query_rows : Proc(IMAPITable*, Int32, UInt32, Win32cr::System::AddressBook::SRowSet**, Win32cr::Foundation::HRESULT),
-    abort : Proc(IMAPITable*, Win32cr::Foundation::HRESULT),
-    expand_row : Proc(IMAPITable*, UInt32, UInt8*, UInt32, UInt32, Win32cr::System::AddressBook::SRowSet**, UInt32*, Win32cr::Foundation::HRESULT),
-    collapse_row : Proc(IMAPITable*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    wait_for_completion : Proc(IMAPITable*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_collapse_state : Proc(IMAPITable*, UInt32, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_collapse_state : Proc(IMAPITable*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMAPITableVtable
+    getter query_interface : Proc(IMAPITable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMAPITable*, UInt32)
+    getter release : Proc(IMAPITable*, UInt32)
+    getter get_last_error : Proc(IMAPITable*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IMAPITable*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IMAPITable*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IMAPITable*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_columns : Proc(IMAPITable*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_columns : Proc(IMAPITable*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter get_row_count : Proc(IMAPITable*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter seek_row : Proc(IMAPITable*, UInt32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter seek_row_approx : Proc(IMAPITable*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_position : Proc(IMAPITable*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_row : Proc(IMAPITable*, Win32cr::System::AddressBook::SRestriction*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter restrict : Proc(IMAPITable*, Win32cr::System::AddressBook::SRestriction*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_bookmark : Proc(IMAPITable*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_bookmark : Proc(IMAPITable*, UInt32, Win32cr::Foundation::HRESULT)
+    getter sort_table : Proc(IMAPITable*, Win32cr::System::AddressBook::SSortOrderSet*, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_sort_order : Proc(IMAPITable*, Win32cr::System::AddressBook::SSortOrderSet**, Win32cr::Foundation::HRESULT)
+    getter query_rows : Proc(IMAPITable*, Int32, UInt32, Win32cr::System::AddressBook::SRowSet**, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IMAPITable*, Win32cr::Foundation::HRESULT)
+    getter expand_row : Proc(IMAPITable*, UInt32, UInt8*, UInt32, UInt32, Win32cr::System::AddressBook::SRowSet**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter collapse_row : Proc(IMAPITable*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter wait_for_completion : Proc(IMAPITable*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_collapse_state : Proc(IMAPITable*, UInt32, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_collapse_state : Proc(IMAPITable*, UInt32, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @advise, @unadvise, @get_status, @set_columns, @query_columns, @get_row_count, @seek_row, @seek_row_approx, @query_position, @find_row, @restrict, @create_bookmark, @free_bookmark, @sort_table, @query_sort_order, @query_rows, @abort, @expand_row, @collapse_row, @wait_for_completion, @get_collapse_state, @set_collapse_state)
+    end
+  end
 
   @[Extern]
-  record IMAPITable, lpVtbl : IMAPITableVtable* do
+  struct IMAPITable
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMAPITableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMAPITable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1278,27 +1294,31 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IProfSectVtable,
-    query_interface : Proc(IProfSect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProfSect*, UInt32),
-    release : Proc(IProfSect*, UInt32),
-    get_last_error : Proc(IProfSect*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IProfSect*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IProfSect*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IProfSect*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IProfSect*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IProfSect*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IProfSect*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IProfSect*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IProfSect*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IProfSect*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IProfSect*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
-
+  struct IProfSectVtable
+    getter query_interface : Proc(IProfSect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProfSect*, UInt32)
+    getter release : Proc(IProfSect*, UInt32)
+    getter get_last_error : Proc(IProfSect*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IProfSect*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IProfSect*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IProfSect*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IProfSect*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IProfSect*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IProfSect*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IProfSect*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IProfSect*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IProfSect*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IProfSect*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names)
+    end
+  end
 
   @[Extern]
-  record IProfSect, lpVtbl : IProfSectVtable* do
+  struct IProfSect
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IProfSectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProfSect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1345,31 +1365,35 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMAPIStatusVtable,
-    query_interface : Proc(IMAPIStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMAPIStatus*, UInt32),
-    release : Proc(IMAPIStatus*, UInt32),
-    get_last_error : Proc(IMAPIStatus*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IMAPIStatus*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IMAPIStatus*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IMAPIStatus*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IMAPIStatus*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IMAPIStatus*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IMAPIStatus*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IMAPIStatus*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IMAPIStatus*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IMAPIStatus*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IMAPIStatus*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    validate_state : Proc(IMAPIStatus*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    settings_dialog : Proc(IMAPIStatus*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    change_password : Proc(IMAPIStatus*, Int8*, Int8*, UInt32, Win32cr::Foundation::HRESULT),
-    flush_queues : Proc(IMAPIStatus*, LibC::UIntPtrT, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMAPIStatusVtable
+    getter query_interface : Proc(IMAPIStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMAPIStatus*, UInt32)
+    getter release : Proc(IMAPIStatus*, UInt32)
+    getter get_last_error : Proc(IMAPIStatus*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IMAPIStatus*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IMAPIStatus*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IMAPIStatus*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IMAPIStatus*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IMAPIStatus*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IMAPIStatus*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IMAPIStatus*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IMAPIStatus*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IMAPIStatus*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IMAPIStatus*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter validate_state : Proc(IMAPIStatus*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter settings_dialog : Proc(IMAPIStatus*, LibC::UIntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter change_password : Proc(IMAPIStatus*, Int8*, Int8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter flush_queues : Proc(IMAPIStatus*, LibC::UIntPtrT, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @validate_state, @settings_dialog, @change_password, @flush_queues)
+    end
+  end
 
   @[Extern]
-  record IMAPIStatus, lpVtbl : IMAPIStatusVtable* do
+  struct IMAPIStatus
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMAPIStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMAPIStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1428,32 +1452,36 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMAPIContainerVtable,
-    query_interface : Proc(IMAPIContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMAPIContainer*, UInt32),
-    release : Proc(IMAPIContainer*, UInt32),
-    get_last_error : Proc(IMAPIContainer*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IMAPIContainer*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IMAPIContainer*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IMAPIContainer*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    get_contents_table : Proc(IMAPIContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_hierarchy_table : Proc(IMAPIContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_entry : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_search_criteria : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SRestriction*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT),
-    get_search_criteria : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::SRestriction**, Win32cr::System::AddressBook::SBinaryArray**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMAPIContainerVtable
+    getter query_interface : Proc(IMAPIContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMAPIContainer*, UInt32)
+    getter release : Proc(IMAPIContainer*, UInt32)
+    getter get_last_error : Proc(IMAPIContainer*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IMAPIContainer*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IMAPIContainer*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IMAPIContainer*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter get_contents_table : Proc(IMAPIContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_hierarchy_table : Proc(IMAPIContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_entry : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_search_criteria : Proc(IMAPIContainer*, Win32cr::System::AddressBook::SRestriction*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_search_criteria : Proc(IMAPIContainer*, UInt32, Win32cr::System::AddressBook::SRestriction**, Win32cr::System::AddressBook::SBinaryArray**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @get_contents_table, @get_hierarchy_table, @open_entry, @set_search_criteria, @get_search_criteria)
+    end
+  end
 
   @[Extern]
-  record IMAPIContainer, lpVtbl : IMAPIContainerVtable* do
+  struct IMAPIContainer
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMAPIContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMAPIContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1515,36 +1543,40 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IABContainerVtable,
-    query_interface : Proc(IABContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IABContainer*, UInt32),
-    release : Proc(IABContainer*, UInt32),
-    get_last_error : Proc(IABContainer*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IABContainer*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IABContainer*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IABContainer*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    get_contents_table : Proc(IABContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_hierarchy_table : Proc(IABContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_entry : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_search_criteria : Proc(IABContainer*, Win32cr::System::AddressBook::SRestriction*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT),
-    get_search_criteria : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::SRestriction**, Win32cr::System::AddressBook::SBinaryArray**, UInt32*, Win32cr::Foundation::HRESULT),
-    create_entry : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    copy_entries : Proc(IABContainer*, Win32cr::System::AddressBook::SBinaryArray*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_entries : Proc(IABContainer*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT),
-    resolve_names : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, Win32cr::System::AddressBook::ADRLIST*, Win32cr::System::AddressBook::FlagList*, Win32cr::Foundation::HRESULT)
-
+  struct IABContainerVtable
+    getter query_interface : Proc(IABContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IABContainer*, UInt32)
+    getter release : Proc(IABContainer*, UInt32)
+    getter get_last_error : Proc(IABContainer*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IABContainer*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IABContainer*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IABContainer*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter get_contents_table : Proc(IABContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_hierarchy_table : Proc(IABContainer*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_entry : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_search_criteria : Proc(IABContainer*, Win32cr::System::AddressBook::SRestriction*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_search_criteria : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::SRestriction**, Win32cr::System::AddressBook::SBinaryArray**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_entry : Proc(IABContainer*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_entries : Proc(IABContainer*, Win32cr::System::AddressBook::SBinaryArray*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_entries : Proc(IABContainer*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter resolve_names : Proc(IABContainer*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, Win32cr::System::AddressBook::ADRLIST*, Win32cr::System::AddressBook::FlagList*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @get_contents_table, @get_hierarchy_table, @open_entry, @set_search_criteria, @get_search_criteria, @create_entry, @copy_entries, @delete_entries, @resolve_names)
+    end
+  end
 
   @[Extern]
-  record IABContainer, lpVtbl : IABContainerVtable* do
+  struct IABContainer
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IABContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IABContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1618,27 +1650,31 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMailUserVtable,
-    query_interface : Proc(IMailUser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMailUser*, UInt32),
-    release : Proc(IMailUser*, UInt32),
-    get_last_error : Proc(IMailUser*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IMailUser*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IMailUser*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IMailUser*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IMailUser*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IMailUser*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IMailUser*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IMailUser*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IMailUser*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IMailUser*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IMailUser*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
-
+  struct IMailUserVtable
+    getter query_interface : Proc(IMailUser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMailUser*, UInt32)
+    getter release : Proc(IMailUser*, UInt32)
+    getter get_last_error : Proc(IMailUser*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IMailUser*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IMailUser*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IMailUser*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IMailUser*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IMailUser*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IMailUser*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IMailUser*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IMailUser*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IMailUser*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IMailUser*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names)
+    end
+  end
 
   @[Extern]
-  record IMailUser, lpVtbl : IMailUserVtable* do
+  struct IMailUser
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMailUserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMailUser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1685,36 +1721,40 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IDistListVtable,
-    query_interface : Proc(IDistList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDistList*, UInt32),
-    release : Proc(IDistList*, UInt32),
-    get_last_error : Proc(IDistList*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IDistList*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IDistList*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IDistList*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    get_contents_table : Proc(IDistList*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_hierarchy_table : Proc(IDistList*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_entry : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_search_criteria : Proc(IDistList*, Win32cr::System::AddressBook::SRestriction*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT),
-    get_search_criteria : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::SRestriction**, Win32cr::System::AddressBook::SBinaryArray**, UInt32*, Win32cr::Foundation::HRESULT),
-    create_entry : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    copy_entries : Proc(IDistList*, Win32cr::System::AddressBook::SBinaryArray*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_entries : Proc(IDistList*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT),
-    resolve_names : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, Win32cr::System::AddressBook::ADRLIST*, Win32cr::System::AddressBook::FlagList*, Win32cr::Foundation::HRESULT)
-
+  struct IDistListVtable
+    getter query_interface : Proc(IDistList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDistList*, UInt32)
+    getter release : Proc(IDistList*, UInt32)
+    getter get_last_error : Proc(IDistList*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IDistList*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IDistList*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IDistList*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter get_contents_table : Proc(IDistList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_hierarchy_table : Proc(IDistList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_entry : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_search_criteria : Proc(IDistList*, Win32cr::System::AddressBook::SRestriction*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_search_criteria : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::SRestriction**, Win32cr::System::AddressBook::SBinaryArray**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_entry : Proc(IDistList*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_entries : Proc(IDistList*, Win32cr::System::AddressBook::SBinaryArray*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_entries : Proc(IDistList*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter resolve_names : Proc(IDistList*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, Win32cr::System::AddressBook::ADRLIST*, Win32cr::System::AddressBook::FlagList*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @get_contents_table, @get_hierarchy_table, @open_entry, @set_search_criteria, @get_search_criteria, @create_entry, @copy_entries, @delete_entries, @resolve_names)
+    end
+  end
 
   @[Extern]
-  record IDistList, lpVtbl : IDistListVtable* do
+  struct IDistList
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IDistListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDistList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1788,43 +1828,47 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMAPIFolderVtable,
-    query_interface : Proc(IMAPIFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMAPIFolder*, UInt32),
-    release : Proc(IMAPIFolder*, UInt32),
-    get_last_error : Proc(IMAPIFolder*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IMAPIFolder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IMAPIFolder*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IMAPIFolder*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    get_contents_table : Proc(IMAPIFolder*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_hierarchy_table : Proc(IMAPIFolder*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_entry : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_search_criteria : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SRestriction*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT),
-    get_search_criteria : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::SRestriction**, Win32cr::System::AddressBook::SBinaryArray**, UInt32*, Win32cr::Foundation::HRESULT),
-    create_message : Proc(IMAPIFolder*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    copy_messages : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SBinaryArray*, LibC::GUID*, Void*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_messages : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SBinaryArray*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    create_folder : Proc(IMAPIFolder*, UInt32, Int8*, Int8*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    copy_folder : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, Void*, Int8*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_folder : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_read_flags : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SBinaryArray*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_message_status : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_message_status : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    save_contents_sort : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SSortOrderSet*, UInt32, Win32cr::Foundation::HRESULT),
-    empty_folder : Proc(IMAPIFolder*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMAPIFolderVtable
+    getter query_interface : Proc(IMAPIFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMAPIFolder*, UInt32)
+    getter release : Proc(IMAPIFolder*, UInt32)
+    getter get_last_error : Proc(IMAPIFolder*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IMAPIFolder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IMAPIFolder*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IMAPIFolder*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter get_contents_table : Proc(IMAPIFolder*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_hierarchy_table : Proc(IMAPIFolder*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_entry : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_search_criteria : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SRestriction*, Win32cr::System::AddressBook::SBinaryArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_search_criteria : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::SRestriction**, Win32cr::System::AddressBook::SBinaryArray**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_message : Proc(IMAPIFolder*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_messages : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SBinaryArray*, LibC::GUID*, Void*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_messages : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SBinaryArray*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_folder : Proc(IMAPIFolder*, UInt32, Int8*, Int8*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_folder : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, Void*, Int8*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_folder : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_read_flags : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SBinaryArray*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_message_status : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_message_status : Proc(IMAPIFolder*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter save_contents_sort : Proc(IMAPIFolder*, Win32cr::System::AddressBook::SSortOrderSet*, UInt32, Win32cr::Foundation::HRESULT)
+    getter empty_folder : Proc(IMAPIFolder*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @get_contents_table, @get_hierarchy_table, @open_entry, @set_search_criteria, @get_search_criteria, @create_message, @copy_messages, @delete_messages, @create_folder, @copy_folder, @delete_folder, @set_read_flags, @get_message_status, @set_message_status, @save_contents_sort, @empty_folder)
+    end
+  end
 
   @[Extern]
-  record IMAPIFolder, lpVtbl : IMAPIFolderVtable* do
+  struct IMAPIFolder
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMAPIFolderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMAPIFolder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1919,40 +1963,44 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMsgStoreVtable,
-    query_interface : Proc(IMsgStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMsgStore*, UInt32),
-    release : Proc(IMsgStore*, UInt32),
-    get_last_error : Proc(IMsgStore*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IMsgStore*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IMsgStore*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IMsgStore*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IMsgStore*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IMsgStore*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IMsgStore*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IMsgStore*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    advise : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IMsgStore*, UInt32, Win32cr::Foundation::HRESULT),
-    compare_entry_i_ds : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    open_entry : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    set_receive_folder : Proc(IMsgStore*, Int8*, UInt32, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::Foundation::HRESULT),
-    get_receive_folder : Proc(IMsgStore*, Int8*, UInt32, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Int8**, Win32cr::Foundation::HRESULT),
-    get_receive_folder_table : Proc(IMsgStore*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    store_logoff : Proc(IMsgStore*, UInt32*, Win32cr::Foundation::HRESULT),
-    abort_submit : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::Foundation::HRESULT),
-    get_outgoing_queue : Proc(IMsgStore*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_lock_state : Proc(IMsgStore*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    finished_msg : Proc(IMsgStore*, UInt32, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::Foundation::HRESULT),
-    notify_new_mail : Proc(IMsgStore*, Win32cr::System::AddressBook::NOTIFICATION*, Win32cr::Foundation::HRESULT)
-
+  struct IMsgStoreVtable
+    getter query_interface : Proc(IMsgStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMsgStore*, UInt32)
+    getter release : Proc(IMsgStore*, UInt32)
+    getter get_last_error : Proc(IMsgStore*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IMsgStore*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IMsgStore*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IMsgStore*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IMsgStore*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IMsgStore*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IMsgStore*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IMsgStore*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IMsgStore*, UInt32, Win32cr::Foundation::HRESULT)
+    getter compare_entry_i_ds : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_entry : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_receive_folder : Proc(IMsgStore*, Int8*, UInt32, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::Foundation::HRESULT)
+    getter get_receive_folder : Proc(IMsgStore*, Int8*, UInt32, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_receive_folder_table : Proc(IMsgStore*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter store_logoff : Proc(IMsgStore*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter abort_submit : Proc(IMsgStore*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_outgoing_queue : Proc(IMsgStore*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_lock_state : Proc(IMsgStore*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter finished_msg : Proc(IMsgStore*, UInt32, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::Foundation::HRESULT)
+    getter notify_new_mail : Proc(IMsgStore*, Win32cr::System::AddressBook::NOTIFICATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @advise, @unadvise, @compare_entry_i_ds, @open_entry, @set_receive_folder, @get_receive_folder, @get_receive_folder_table, @store_logoff, @abort_submit, @get_outgoing_queue, @set_lock_state, @finished_msg, @notify_new_mail)
+    end
+  end
 
   @[Extern]
-  record IMsgStore, lpVtbl : IMsgStoreVtable* do
+  struct IMsgStore
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMsgStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMsgStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2038,35 +2086,39 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMessageVtable,
-    query_interface : Proc(IMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMessage*, UInt32),
-    release : Proc(IMessage*, UInt32),
-    get_last_error : Proc(IMessage*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IMessage*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IMessage*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IMessage*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IMessage*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IMessage*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IMessage*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IMessage*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IMessage*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IMessage*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IMessage*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    get_attachment_table : Proc(IMessage*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_attach : Proc(IMessage*, UInt32, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_attach : Proc(IMessage*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    delete_attach : Proc(IMessage*, UInt32, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_recipient_table : Proc(IMessage*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    modify_recipients : Proc(IMessage*, UInt32, Win32cr::System::AddressBook::ADRLIST*, Win32cr::Foundation::HRESULT),
-    submit_message : Proc(IMessage*, UInt32, Win32cr::Foundation::HRESULT),
-    set_read_flag : Proc(IMessage*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMessageVtable
+    getter query_interface : Proc(IMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMessage*, UInt32)
+    getter release : Proc(IMessage*, UInt32)
+    getter get_last_error : Proc(IMessage*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IMessage*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IMessage*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IMessage*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IMessage*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IMessage*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IMessage*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IMessage*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IMessage*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IMessage*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IMessage*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter get_attachment_table : Proc(IMessage*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_attach : Proc(IMessage*, UInt32, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_attach : Proc(IMessage*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_attach : Proc(IMessage*, UInt32, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_recipient_table : Proc(IMessage*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter modify_recipients : Proc(IMessage*, UInt32, Win32cr::System::AddressBook::ADRLIST*, Win32cr::Foundation::HRESULT)
+    getter submit_message : Proc(IMessage*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_read_flag : Proc(IMessage*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @get_attachment_table, @open_attach, @create_attach, @delete_attach, @get_recipient_table, @modify_recipients, @submit_message, @set_read_flag)
+    end
+  end
 
   @[Extern]
-  record IMessage, lpVtbl : IMessageVtable* do
+  struct IMessage
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMessageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMessage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2137,27 +2189,31 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IAttachVtable,
-    query_interface : Proc(IAttach*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAttach*, UInt32),
-    release : Proc(IAttach*, UInt32),
-    get_last_error : Proc(IAttach*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IAttach*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IAttach*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IAttach*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IAttach*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IAttach*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IAttach*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IAttach*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IAttach*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IAttach*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IAttach*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
-
+  struct IAttachVtable
+    getter query_interface : Proc(IAttach*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAttach*, UInt32)
+    getter release : Proc(IAttach*, UInt32)
+    getter get_last_error : Proc(IAttach*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IAttach*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IAttach*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IAttach*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IAttach*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IAttach*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IAttach*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IAttach*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IAttach*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IAttach*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IAttach*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names)
+    end
+  end
 
   @[Extern]
-  record IAttach, lpVtbl : IAttachVtable* do
+  struct IAttach
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAttachVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAttach*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2204,19 +2260,23 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IMAPIControlVtable,
-    query_interface : Proc(IMAPIControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMAPIControl*, UInt32),
-    release : Proc(IMAPIControl*, UInt32),
-    get_last_error : Proc(IMAPIControl*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    activate : Proc(IMAPIControl*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IMAPIControl*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMAPIControlVtable
+    getter query_interface : Proc(IMAPIControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMAPIControl*, UInt32)
+    getter release : Proc(IMAPIControl*, UInt32)
+    getter get_last_error : Proc(IMAPIControl*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IMAPIControl*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IMAPIControl*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @activate, @get_state)
+    end
+  end
 
   @[Extern]
-  record IMAPIControl, lpVtbl : IMAPIControlVtable* do
+  struct IMAPIControl
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IMAPIControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMAPIControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2239,21 +2299,25 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IProviderAdminVtable,
-    query_interface : Proc(IProviderAdmin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProviderAdmin*, UInt32),
-    release : Proc(IProviderAdmin*, UInt32),
-    get_last_error : Proc(IProviderAdmin*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    get_provider_table : Proc(IProviderAdmin*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_provider : Proc(IProviderAdmin*, Int8*, UInt32, Win32cr::System::AddressBook::SPropValue*, LibC::UIntPtrT, UInt32, Win32cr::System::AddressBook::MAPIUID*, Win32cr::Foundation::HRESULT),
-    delete_provider : Proc(IProviderAdmin*, Win32cr::System::AddressBook::MAPIUID*, Win32cr::Foundation::HRESULT),
-    open_profile_section : Proc(IProviderAdmin*, Win32cr::System::AddressBook::MAPIUID*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProviderAdminVtable
+    getter query_interface : Proc(IProviderAdmin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProviderAdmin*, UInt32)
+    getter release : Proc(IProviderAdmin*, UInt32)
+    getter get_last_error : Proc(IProviderAdmin*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter get_provider_table : Proc(IProviderAdmin*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_provider : Proc(IProviderAdmin*, Int8*, UInt32, Win32cr::System::AddressBook::SPropValue*, LibC::UIntPtrT, UInt32, Win32cr::System::AddressBook::MAPIUID*, Win32cr::Foundation::HRESULT)
+    getter delete_provider : Proc(IProviderAdmin*, Win32cr::System::AddressBook::MAPIUID*, Win32cr::Foundation::HRESULT)
+    getter open_profile_section : Proc(IProviderAdmin*, Win32cr::System::AddressBook::MAPIUID*, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @get_provider_table, @create_provider, @delete_provider, @open_profile_section)
+    end
+  end
 
   @[Extern]
-  record IProviderAdmin, lpVtbl : IProviderAdminVtable* do
+  struct IProviderAdmin
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IProviderAdminVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProviderAdmin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2282,25 +2346,29 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record ITableDataVtable,
-    query_interface : Proc(ITableData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITableData*, UInt32),
-    release : Proc(ITableData*, UInt32),
-    hr_get_view : Proc(ITableData*, Win32cr::System::AddressBook::SSortOrderSet*, Win32cr::System::AddressBook::CALLERRELEASE, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    hr_modify_row : Proc(ITableData*, Win32cr::System::AddressBook::SRow*, Win32cr::Foundation::HRESULT),
-    hr_delete_row : Proc(ITableData*, Win32cr::System::AddressBook::SPropValue*, Win32cr::Foundation::HRESULT),
-    hr_query_row : Proc(ITableData*, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SRow**, UInt32*, Win32cr::Foundation::HRESULT),
-    hr_enum_row : Proc(ITableData*, UInt32, Win32cr::System::AddressBook::SRow**, Win32cr::Foundation::HRESULT),
-    hr_notify : Proc(ITableData*, UInt32, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::Foundation::HRESULT),
-    hr_insert_row : Proc(ITableData*, UInt32, Win32cr::System::AddressBook::SRow*, Win32cr::Foundation::HRESULT),
-    hr_modify_rows : Proc(ITableData*, UInt32, Win32cr::System::AddressBook::SRowSet*, Win32cr::Foundation::HRESULT),
-    hr_delete_rows : Proc(ITableData*, UInt32, Win32cr::System::AddressBook::SRowSet*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITableDataVtable
+    getter query_interface : Proc(ITableData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITableData*, UInt32)
+    getter release : Proc(ITableData*, UInt32)
+    getter hr_get_view : Proc(ITableData*, Win32cr::System::AddressBook::SSortOrderSet*, Win32cr::System::AddressBook::CALLERRELEASE, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter hr_modify_row : Proc(ITableData*, Win32cr::System::AddressBook::SRow*, Win32cr::Foundation::HRESULT)
+    getter hr_delete_row : Proc(ITableData*, Win32cr::System::AddressBook::SPropValue*, Win32cr::Foundation::HRESULT)
+    getter hr_query_row : Proc(ITableData*, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SRow**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter hr_enum_row : Proc(ITableData*, UInt32, Win32cr::System::AddressBook::SRow**, Win32cr::Foundation::HRESULT)
+    getter hr_notify : Proc(ITableData*, UInt32, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::Foundation::HRESULT)
+    getter hr_insert_row : Proc(ITableData*, UInt32, Win32cr::System::AddressBook::SRow*, Win32cr::Foundation::HRESULT)
+    getter hr_modify_rows : Proc(ITableData*, UInt32, Win32cr::System::AddressBook::SRowSet*, Win32cr::Foundation::HRESULT)
+    getter hr_delete_rows : Proc(ITableData*, UInt32, Win32cr::System::AddressBook::SRowSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @hr_get_view, @hr_modify_row, @hr_delete_row, @hr_query_row, @hr_enum_row, @hr_notify, @hr_insert_row, @hr_modify_rows, @hr_delete_rows)
+    end
+  end
 
   @[Extern]
-  record ITableData, lpVtbl : ITableDataVtable* do
+  struct ITableData
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : ITableDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITableData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2341,31 +2409,35 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IPropDataVtable,
-    query_interface : Proc(IPropData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropData*, UInt32),
-    release : Proc(IPropData*, UInt32),
-    get_last_error : Proc(IPropData*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IPropData*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IPropData*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IPropData*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IPropData*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IPropData*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IPropData*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    hr_set_obj_access : Proc(IPropData*, UInt32, Win32cr::Foundation::HRESULT),
-    hr_set_prop_access : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, UInt32*, Win32cr::Foundation::HRESULT),
-    hr_get_prop_access : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray**, UInt32**, Win32cr::Foundation::HRESULT),
-    hr_add_obj_props : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
-
+  struct IPropDataVtable
+    getter query_interface : Proc(IPropData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropData*, UInt32)
+    getter release : Proc(IPropData*, UInt32)
+    getter get_last_error : Proc(IPropData*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IPropData*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IPropData*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IPropData*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IPropData*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IPropData*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IPropData*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter hr_set_obj_access : Proc(IPropData*, UInt32, Win32cr::Foundation::HRESULT)
+    getter hr_set_prop_access : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter hr_get_prop_access : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray**, UInt32**, Win32cr::Foundation::HRESULT)
+    getter hr_add_obj_props : Proc(IPropData*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @hr_set_obj_access, @hr_set_prop_access, @hr_get_prop_access, @hr_add_obj_props)
+    end
+  end
 
   @[Extern]
-  record IPropData, lpVtbl : IPropDataVtable* do
+  struct IPropData
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IPropDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2424,45 +2496,49 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IAddrBookVtable,
-    query_interface : Proc(IAddrBook*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAddrBook*, UInt32),
-    release : Proc(IAddrBook*, UInt32),
-    get_last_error : Proc(IAddrBook*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    save_changes : Proc(IAddrBook*, UInt32, Win32cr::Foundation::HRESULT),
-    get_props : Proc(IAddrBook*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_prop_list : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_property : Proc(IAddrBook*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_props : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    delete_props : Proc(IAddrBook*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_to : Proc(IAddrBook*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    copy_props : Proc(IAddrBook*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT),
-    get_names_from_i_ds : Proc(IAddrBook*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT),
-    get_i_ds_from_names : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT),
-    open_entry : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    compare_entry_i_ds : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    advise : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IAddrBook*, UInt32, Win32cr::Foundation::HRESULT),
-    create_one_off : Proc(IAddrBook*, Int8*, Int8*, Int8*, UInt32, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT),
-    new_entry : Proc(IAddrBook*, UInt32, UInt32, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT),
-    resolve_name : Proc(IAddrBook*, LibC::UIntPtrT, UInt32, Int8*, Win32cr::System::AddressBook::ADRLIST*, Win32cr::Foundation::HRESULT),
-    address : Proc(IAddrBook*, UInt32*, Win32cr::System::AddressBook::ADRPARM*, Win32cr::System::AddressBook::ADRLIST**, Win32cr::Foundation::HRESULT),
-    details : Proc(IAddrBook*, LibC::UIntPtrT*, Win32cr::System::AddressBook::LPFNDISMISS, Void*, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::System::AddressBook::LPFNBUTTON, Void*, Int8*, UInt32, Win32cr::Foundation::HRESULT),
-    recip_options : Proc(IAddrBook*, UInt32, UInt32, Win32cr::System::AddressBook::ADRENTRY*, Win32cr::Foundation::HRESULT),
-    query_default_recip_opt : Proc(IAddrBook*, Int8*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT),
-    get_pab : Proc(IAddrBook*, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT),
-    set_pab : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::Foundation::HRESULT),
-    get_default_dir : Proc(IAddrBook*, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT),
-    set_default_dir : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::Foundation::HRESULT),
-    get_search_path : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SRowSet**, Win32cr::Foundation::HRESULT),
-    set_search_path : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SRowSet*, Win32cr::Foundation::HRESULT),
-    prepare_recips : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::ADRLIST*, Win32cr::Foundation::HRESULT)
-
+  struct IAddrBookVtable
+    getter query_interface : Proc(IAddrBook*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAddrBook*, UInt32)
+    getter release : Proc(IAddrBook*, UInt32)
+    getter get_last_error : Proc(IAddrBook*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter save_changes : Proc(IAddrBook*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_props : Proc(IAddrBook*, Win32cr::System::AddressBook::SPropTagArray*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_prop_list : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_property : Proc(IAddrBook*, UInt32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_props : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter delete_props : Proc(IAddrBook*, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_to : Proc(IAddrBook*, UInt32, LibC::GUID*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter copy_props : Proc(IAddrBook*, Win32cr::System::AddressBook::SPropTagArray*, LibC::UIntPtrT, Void*, LibC::GUID*, Void*, UInt32, Win32cr::System::AddressBook::SPropProblemArray**, Win32cr::Foundation::HRESULT)
+    getter get_names_from_i_ds : Proc(IAddrBook*, Win32cr::System::AddressBook::SPropTagArray**, LibC::GUID*, UInt32, UInt32*, Win32cr::System::AddressBook::MAPINAMEID***, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_from_names : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::MAPINAMEID**, UInt32, Win32cr::System::AddressBook::SPropTagArray**, Win32cr::Foundation::HRESULT)
+    getter open_entry : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, LibC::GUID*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter compare_entry_i_ds : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IAddrBook*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_one_off : Proc(IAddrBook*, Int8*, Int8*, Int8*, UInt32, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT)
+    getter new_entry : Proc(IAddrBook*, UInt32, UInt32, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT)
+    getter resolve_name : Proc(IAddrBook*, LibC::UIntPtrT, UInt32, Int8*, Win32cr::System::AddressBook::ADRLIST*, Win32cr::Foundation::HRESULT)
+    getter address : Proc(IAddrBook*, UInt32*, Win32cr::System::AddressBook::ADRPARM*, Win32cr::System::AddressBook::ADRLIST**, Win32cr::Foundation::HRESULT)
+    getter details : Proc(IAddrBook*, LibC::UIntPtrT*, Win32cr::System::AddressBook::LPFNDISMISS, Void*, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::System::AddressBook::LPFNBUTTON, Void*, Int8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter recip_options : Proc(IAddrBook*, UInt32, UInt32, Win32cr::System::AddressBook::ADRENTRY*, Win32cr::Foundation::HRESULT)
+    getter query_default_recip_opt : Proc(IAddrBook*, Int8*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
+    getter get_pab : Proc(IAddrBook*, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT)
+    getter set_pab : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::Foundation::HRESULT)
+    getter get_default_dir : Proc(IAddrBook*, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT)
+    getter set_default_dir : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::Foundation::HRESULT)
+    getter get_search_path : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SRowSet**, Win32cr::Foundation::HRESULT)
+    getter set_search_path : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SRowSet*, Win32cr::Foundation::HRESULT)
+    getter prepare_recips : Proc(IAddrBook*, UInt32, Win32cr::System::AddressBook::SPropTagArray*, Win32cr::System::AddressBook::ADRLIST*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @save_changes, @get_props, @get_prop_list, @open_property, @set_props, @delete_props, @copy_to, @copy_props, @get_names_from_i_ds, @get_i_ds_from_names, @open_entry, @compare_entry_i_ds, @advise, @unadvise, @create_one_off, @new_entry, @resolve_name, @address, @details, @recip_options, @query_default_recip_opt, @get_pab, @set_pab, @get_default_dir, @set_default_dir, @get_search_path, @set_search_path, @prepare_recips)
+    end
+  end
 
   @[Extern]
-  record IAddrBook, lpVtbl : IAddrBookVtable* do
+  struct IAddrBook
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAddrBookVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAddrBook*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2563,29 +2639,33 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IWABObjectVtable,
-    query_interface : Proc(IWABObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWABObject*, UInt32),
-    release : Proc(IWABObject*, UInt32),
-    get_last_error : Proc(IWABObject*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT),
-    allocate_buffer : Proc(IWABObject*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    allocate_more : Proc(IWABObject*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    free_buffer : Proc(IWABObject*, Void*, Win32cr::Foundation::HRESULT),
-    backup : Proc(IWABObject*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    import : Proc(IWABObject*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    find : Proc(IWABObject*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    v_card_display : Proc(IWABObject*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    ldap_url : Proc(IWABObject*, Void*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT),
-    v_card_create : Proc(IWABObject*, Void*, UInt32, Win32cr::Foundation::PSTR, Void*, Win32cr::Foundation::HRESULT),
-    v_card_retrieve : Proc(IWABObject*, Void*, UInt32, Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_me : Proc(IWABObject*, Void*, UInt32, UInt32*, Win32cr::System::AddressBook::SBinary*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    set_me : Proc(IWABObject*, Void*, UInt32, Win32cr::System::AddressBook::SBinary, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
-
+  struct IWABObjectVtable
+    getter query_interface : Proc(IWABObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWABObject*, UInt32)
+    getter release : Proc(IWABObject*, UInt32)
+    getter get_last_error : Proc(IWABObject*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::System::AddressBook::MAPIERROR**, Win32cr::Foundation::HRESULT)
+    getter allocate_buffer : Proc(IWABObject*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter allocate_more : Proc(IWABObject*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter free_buffer : Proc(IWABObject*, Void*, Win32cr::Foundation::HRESULT)
+    getter backup : Proc(IWABObject*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IWABObject*, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter find : Proc(IWABObject*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter v_card_display : Proc(IWABObject*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter ldap_url : Proc(IWABObject*, Void*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter v_card_create : Proc(IWABObject*, Void*, UInt32, Win32cr::Foundation::PSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter v_card_retrieve : Proc(IWABObject*, Void*, UInt32, Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_me : Proc(IWABObject*, Void*, UInt32, UInt32*, Win32cr::System::AddressBook::SBinary*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter set_me : Proc(IWABObject*, Void*, UInt32, Win32cr::System::AddressBook::SBinary, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_last_error, @allocate_buffer, @allocate_more, @free_buffer, @backup, @import, @find, @v_card_display, @ldap_url, @v_card_create, @v_card_retrieve, @get_me, @set_me)
+    end
+  end
 
   @[Extern]
-  record IWABObject, lpVtbl : IWABObjectVtable* do
+  struct IWABObject
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IWABObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWABObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2638,17 +2718,21 @@ module Win32cr::System::AddressBook
   end
 
   @[Extern]
-
-  record IWABExtInitVtable,
-    query_interface : Proc(IWABExtInit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWABExtInit*, UInt32),
-    release : Proc(IWABExtInit*, UInt32),
-    initialize__ : Proc(IWABExtInit*, Win32cr::System::AddressBook::WABEXTDISPLAY*, Win32cr::Foundation::HRESULT)
-
+  struct IWABExtInitVtable
+    getter query_interface : Proc(IWABExtInit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWABExtInit*, UInt32)
+    getter release : Proc(IWABExtInit*, UInt32)
+    getter initialize__ : Proc(IWABExtInit*, Win32cr::System::AddressBook::WABEXTDISPLAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWABExtInit, lpVtbl : IWABExtInitVtable* do
+  struct IWABExtInit
     GUID = LibC::GUID.new(0xea22ebf0_u32, 0x87a4_u16, 0x11d1_u16, StaticArray[0x9a_u8, 0xcf_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x1f_u8, 0x9c_u8, 0x8b_u8])
+    getter lpVtbl : IWABExtInitVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWABExtInit*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

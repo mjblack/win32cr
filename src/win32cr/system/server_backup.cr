@@ -57,17 +57,21 @@ module Win32cr::System::ServerBackup
   end
 
   @[Extern]
-
-  record IWsbApplicationBackupSupportVtable,
-    query_interface : Proc(IWsbApplicationBackupSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWsbApplicationBackupSupport*, UInt32),
-    release : Proc(IWsbApplicationBackupSupport*, UInt32),
-    check_consistency : Proc(IWsbApplicationBackupSupport*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWsbApplicationBackupSupportVtable
+    getter query_interface : Proc(IWsbApplicationBackupSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWsbApplicationBackupSupport*, UInt32)
+    getter release : Proc(IWsbApplicationBackupSupport*, UInt32)
+    getter check_consistency : Proc(IWsbApplicationBackupSupport*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @check_consistency)
+    end
+  end
 
   @[Extern]
-  record IWsbApplicationBackupSupport, lpVtbl : IWsbApplicationBackupSupportVtable* do
+  struct IWsbApplicationBackupSupport
     GUID = LibC::GUID.new(0x1eff3510_u32, 0x4a27_u16, 0x46ad_u16, StaticArray[0xb9_u8, 0xe0_u8, 0x8_u8, 0x33_u8, 0x2f_u8, 0xf_u8, 0x4f_u8, 0x6d_u8])
+    getter lpVtbl : IWsbApplicationBackupSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWsbApplicationBackupSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -84,20 +88,24 @@ module Win32cr::System::ServerBackup
   end
 
   @[Extern]
-
-  record IWsbApplicationRestoreSupportVtable,
-    query_interface : Proc(IWsbApplicationRestoreSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWsbApplicationRestoreSupport*, UInt32),
-    release : Proc(IWsbApplicationRestoreSupport*, UInt32),
-    pre_restore : Proc(IWsbApplicationRestoreSupport*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    post_restore : Proc(IWsbApplicationRestoreSupport*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    order_components : Proc(IWsbApplicationRestoreSupport*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR**, Win32cr::Foundation::PWSTR**, Win32cr::Foundation::HRESULT),
-    is_roll_forward_supported : Proc(IWsbApplicationRestoreSupport*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWsbApplicationRestoreSupportVtable
+    getter query_interface : Proc(IWsbApplicationRestoreSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWsbApplicationRestoreSupport*, UInt32)
+    getter release : Proc(IWsbApplicationRestoreSupport*, UInt32)
+    getter pre_restore : Proc(IWsbApplicationRestoreSupport*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter post_restore : Proc(IWsbApplicationRestoreSupport*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter order_components : Proc(IWsbApplicationRestoreSupport*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR**, Win32cr::Foundation::PWSTR**, Win32cr::Foundation::HRESULT)
+    getter is_roll_forward_supported : Proc(IWsbApplicationRestoreSupport*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @pre_restore, @post_restore, @order_components, @is_roll_forward_supported)
+    end
+  end
 
   @[Extern]
-  record IWsbApplicationRestoreSupport, lpVtbl : IWsbApplicationRestoreSupportVtable* do
+  struct IWsbApplicationRestoreSupport
     GUID = LibC::GUID.new(0x8d3bdb38_u32, 0x4ee8_u16, 0x4718_u16, StaticArray[0x85_u8, 0xf9_u8, 0xc7_u8, 0xdb_u8, 0xc4_u8, 0xab_u8, 0x77_u8, 0xaa_u8])
+    getter lpVtbl : IWsbApplicationRestoreSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWsbApplicationRestoreSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -123,18 +131,22 @@ module Win32cr::System::ServerBackup
   end
 
   @[Extern]
-
-  record IWsbApplicationAsyncVtable,
-    query_interface : Proc(IWsbApplicationAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWsbApplicationAsync*, UInt32),
-    release : Proc(IWsbApplicationAsync*, UInt32),
-    query_status : Proc(IWsbApplicationAsync*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IWsbApplicationAsync*, Win32cr::Foundation::HRESULT)
-
+  struct IWsbApplicationAsyncVtable
+    getter query_interface : Proc(IWsbApplicationAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWsbApplicationAsync*, UInt32)
+    getter release : Proc(IWsbApplicationAsync*, UInt32)
+    getter query_status : Proc(IWsbApplicationAsync*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IWsbApplicationAsync*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_status, @abort)
+    end
+  end
 
   @[Extern]
-  record IWsbApplicationAsync, lpVtbl : IWsbApplicationAsyncVtable* do
+  struct IWsbApplicationAsync
     GUID = LibC::GUID.new(0x843f6f7_u32, 0x895c_u16, 0x44a6_u16, StaticArray[0xb0_u8, 0xc2_u8, 0x5_u8, 0xa5_u8, 0x2_u8, 0x2a_u8, 0xa3_u8, 0xa1_u8])
+    getter lpVtbl : IWsbApplicationAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWsbApplicationAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

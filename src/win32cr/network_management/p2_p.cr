@@ -14,7 +14,7 @@ module Win32cr::NetworkManagement::P2P
 
   alias PFNPEER_ON_PASSWORD_AUTH_FAILED = Proc(Void*, Void*, Win32cr::Foundation::HRESULT)
 
-  alias DRT_BOOTSTRAP_RESOLVE_CALLBACK = Proc(Win32cr::Foundation::HRESULT, Void*, Win32cr::Networking::WinSock::SOCKET_ADDRESS_LIST*, Win32cr::Foundation::BOOL, Void)
+  alias DRT_BOOTSTRAP_RESOLVE_CALLBACK = Proc(Win32cr::Foundation::HRESULT, Void*, Win32cr::Networking::WinSock::SOCKET_ADDRESS_LIST*, Win32cr::Foundation::BOOL, Nil)
 
   NS_PNRPNAME = 38_u32
   NS_PNRPCLOUD = 39_u32

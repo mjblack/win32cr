@@ -9,35 +9,35 @@ module Win32cr::System::RemoteManagement
   alias WSMAN_OPERATION_HANDLE = LibC::IntPtrT
   alias WSMAN_SESSION_HANDLE = LibC::IntPtrT
   alias WSMAN_SHELL_HANDLE = LibC::IntPtrT
-  alias WSMAN_SHELL_COMPLETION_FUNCTION = Proc(Void*, UInt32, Win32cr::System::RemoteManagement::WSMAN_ERROR*, Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE, Win32cr::System::RemoteManagement::WSMAN_OPERATION_HANDLE, Win32cr::System::RemoteManagement::WSMAN_RESPONSE_DATA*, Void)
+  alias WSMAN_SHELL_COMPLETION_FUNCTION = Proc(Void*, UInt32, Win32cr::System::RemoteManagement::WSMAN_ERROR*, Win32cr::System::RemoteManagement::WSMAN_SHELL_HANDLE, Win32cr::System::RemoteManagement::WSMAN_COMMAND_HANDLE, Win32cr::System::RemoteManagement::WSMAN_OPERATION_HANDLE, Win32cr::System::RemoteManagement::WSMAN_RESPONSE_DATA*, Nil)
 
-  alias WSMAN_PLUGIN_RELEASE_SHELL_CONTEXT = Proc(Void*, Void)
+  alias WSMAN_PLUGIN_RELEASE_SHELL_CONTEXT = Proc(Void*, Nil)
 
-  alias WSMAN_PLUGIN_RELEASE_COMMAND_CONTEXT = Proc(Void*, Void*, Void)
+  alias WSMAN_PLUGIN_RELEASE_COMMAND_CONTEXT = Proc(Void*, Void*, Nil)
 
   alias WSMAN_PLUGIN_STARTUP = Proc(UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, UInt32)
 
   alias WSMAN_PLUGIN_SHUTDOWN = Proc(Void*, UInt32, UInt32, UInt32)
 
-  alias WSMAN_PLUGIN_SHELL = Proc(Void*, Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Win32cr::System::RemoteManagement::WSMAN_SHELL_STARTUP_INFO_V11*, Win32cr::System::RemoteManagement::WSMAN_DATA*, Void)
+  alias WSMAN_PLUGIN_SHELL = Proc(Void*, Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Win32cr::System::RemoteManagement::WSMAN_SHELL_STARTUP_INFO_V11*, Win32cr::System::RemoteManagement::WSMAN_DATA*, Nil)
 
-  alias WSMAN_PLUGIN_COMMAND = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteManagement::WSMAN_COMMAND_ARG_SET*, Void)
+  alias WSMAN_PLUGIN_COMMAND = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteManagement::WSMAN_COMMAND_ARG_SET*, Nil)
 
-  alias WSMAN_PLUGIN_SEND = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteManagement::WSMAN_DATA*, Void)
+  alias WSMAN_PLUGIN_SEND = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Win32cr::System::RemoteManagement::WSMAN_DATA*, Nil)
 
-  alias WSMAN_PLUGIN_RECEIVE = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Void*, Win32cr::System::RemoteManagement::WSMAN_STREAM_ID_SET*, Void)
+  alias WSMAN_PLUGIN_RECEIVE = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Void*, Win32cr::System::RemoteManagement::WSMAN_STREAM_ID_SET*, Nil)
 
-  alias WSMAN_PLUGIN_SIGNAL = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Void)
+  alias WSMAN_PLUGIN_SIGNAL = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Nil)
 
-  alias WSMAN_PLUGIN_CONNECT = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Void*, Win32cr::System::RemoteManagement::WSMAN_DATA*, Void)
+  alias WSMAN_PLUGIN_CONNECT = Proc(Win32cr::System::RemoteManagement::WSMAN_PLUGIN_REQUEST*, UInt32, Void*, Void*, Win32cr::System::RemoteManagement::WSMAN_DATA*, Nil)
 
-  alias WSMAN_PLUGIN_AUTHORIZE_USER = Proc(Void*, Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, UInt32, Void)
+  alias WSMAN_PLUGIN_AUTHORIZE_USER = Proc(Void*, Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, UInt32, Nil)
 
-  alias WSMAN_PLUGIN_AUTHORIZE_OPERATION = Proc(Void*, Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void)
+  alias WSMAN_PLUGIN_AUTHORIZE_OPERATION = Proc(Void*, Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Nil)
 
-  alias WSMAN_PLUGIN_AUTHORIZE_QUERY_QUOTA = Proc(Void*, Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, UInt32, Void)
+  alias WSMAN_PLUGIN_AUTHORIZE_QUERY_QUOTA = Proc(Void*, Win32cr::System::RemoteManagement::WSMAN_SENDER_DETAILS*, UInt32, Nil)
 
-  alias WSMAN_PLUGIN_AUTHORIZE_RELEASE_CONTEXT = Proc(Void*, Void)
+  alias WSMAN_PLUGIN_AUTHORIZE_RELEASE_CONTEXT = Proc(Void*, Nil)
 
   WSMAN_FLAG_REQUESTED_API_VERSION_1_0 = 0_u32
   WSMAN_FLAG_REQUESTED_API_VERSION_1_1 = 1_u32
@@ -1008,24 +1008,28 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManVtable,
-    query_interface : Proc(IWSMan*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSMan*, UInt32),
-    release : Proc(IWSMan*, UInt32),
-    get_type_info_count : Proc(IWSMan*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSMan*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSMan*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSMan*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_session : Proc(IWSMan*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_connection_options : Proc(IWSMan*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommandLine : Proc(IWSMan*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(IWSMan*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWSManVtable
+    getter query_interface : Proc(IWSMan*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSMan*, UInt32)
+    getter release : Proc(IWSMan*, UInt32)
+    getter get_type_info_count : Proc(IWSMan*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSMan*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSMan*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSMan*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_session : Proc(IWSMan*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_connection_options : Proc(IWSMan*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommandLine : Proc(IWSMan*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(IWSMan*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_session, @create_connection_options, @get_CommandLine, @get_Error)
+    end
+  end
 
   @[Extern]
-  record IWSMan, lpVtbl : IWSManVtable* do
+  struct IWSMan
     GUID = LibC::GUID.new(0x190d8637_u32, 0x5cd3_u16, 0x496d_u16, StaticArray[0xad_u8, 0x24_u8, 0x69_u8, 0x63_u8, 0x6b_u8, 0xb5_u8, 0xa3_u8, 0xb5_u8])
+    getter lpVtbl : IWSManVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSMan*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1063,44 +1067,48 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManExVtable,
-    query_interface : Proc(IWSManEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManEx*, UInt32),
-    release : Proc(IWSManEx*, UInt32),
-    get_type_info_count : Proc(IWSManEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_session : Proc(IWSManEx*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_connection_options : Proc(IWSManEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommandLine : Proc(IWSManEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(IWSManEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_resource_locator : Proc(IWSManEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    session_flag_utf8 : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_cred_username_password : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_skip_ca_check : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_skip_cn_check : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_digest : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_negotiate : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_basic : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_kerberos : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_no_encryption : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_enable_spn_server_port : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_no_authentication : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_non_xml_text : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_epr : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_object_and_epr : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_error_message : Proc(IWSManEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_deep : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_shallow : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_deep_base_props_only : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_object : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWSManExVtable
+    getter query_interface : Proc(IWSManEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManEx*, UInt32)
+    getter release : Proc(IWSManEx*, UInt32)
+    getter get_type_info_count : Proc(IWSManEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_session : Proc(IWSManEx*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_connection_options : Proc(IWSManEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommandLine : Proc(IWSManEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(IWSManEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_resource_locator : Proc(IWSManEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter session_flag_utf8 : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_cred_username_password : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_skip_ca_check : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_skip_cn_check : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_digest : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_negotiate : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_basic : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_kerberos : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_no_encryption : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_enable_spn_server_port : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_no_authentication : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_non_xml_text : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_epr : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_object_and_epr : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_error_message : Proc(IWSManEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_deep : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_shallow : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_deep_base_props_only : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_object : Proc(IWSManEx*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_session, @create_connection_options, @get_CommandLine, @get_Error, @create_resource_locator, @session_flag_utf8, @session_flag_cred_username_password, @session_flag_skip_ca_check, @session_flag_skip_cn_check, @session_flag_use_digest, @session_flag_use_negotiate, @session_flag_use_basic, @session_flag_use_kerberos, @session_flag_no_encryption, @session_flag_enable_spn_server_port, @session_flag_use_no_authentication, @enumeration_flag_non_xml_text, @enumeration_flag_return_epr, @enumeration_flag_return_object_and_epr, @get_error_message, @enumeration_flag_hierarchy_deep, @enumeration_flag_hierarchy_shallow, @enumeration_flag_hierarchy_deep_base_props_only, @enumeration_flag_return_object)
+    end
+  end
 
   @[Extern]
-  record IWSManEx, lpVtbl : IWSManExVtable* do
+  struct IWSManEx
     GUID = LibC::GUID.new(0x2d53bdaa_u32, 0x798e_u16, 0x49e6_u16, StaticArray[0xa1_u8, 0xaa_u8, 0x74_u8, 0xd0_u8, 0x12_u8, 0x56_u8, 0xf4_u8, 0x11_u8])
+    getter lpVtbl : IWSManExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1198,45 +1206,49 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManEx2Vtable,
-    query_interface : Proc(IWSManEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManEx2*, UInt32),
-    release : Proc(IWSManEx2*, UInt32),
-    get_type_info_count : Proc(IWSManEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManEx2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManEx2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManEx2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_session : Proc(IWSManEx2*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_connection_options : Proc(IWSManEx2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommandLine : Proc(IWSManEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(IWSManEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_resource_locator : Proc(IWSManEx2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    session_flag_utf8 : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_cred_username_password : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_skip_ca_check : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_skip_cn_check : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_digest : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_negotiate : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_basic : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_kerberos : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_no_encryption : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_enable_spn_server_port : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_no_authentication : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_non_xml_text : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_epr : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_object_and_epr : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_error_message : Proc(IWSManEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_deep : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_shallow : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_deep_base_props_only : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_object : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_client_certificate : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWSManEx2Vtable
+    getter query_interface : Proc(IWSManEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManEx2*, UInt32)
+    getter release : Proc(IWSManEx2*, UInt32)
+    getter get_type_info_count : Proc(IWSManEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManEx2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManEx2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManEx2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_session : Proc(IWSManEx2*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_connection_options : Proc(IWSManEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommandLine : Proc(IWSManEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(IWSManEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_resource_locator : Proc(IWSManEx2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter session_flag_utf8 : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_cred_username_password : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_skip_ca_check : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_skip_cn_check : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_digest : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_negotiate : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_basic : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_kerberos : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_no_encryption : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_enable_spn_server_port : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_no_authentication : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_non_xml_text : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_epr : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_object_and_epr : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_error_message : Proc(IWSManEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_deep : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_shallow : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_deep_base_props_only : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_object : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_client_certificate : Proc(IWSManEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_session, @create_connection_options, @get_CommandLine, @get_Error, @create_resource_locator, @session_flag_utf8, @session_flag_cred_username_password, @session_flag_skip_ca_check, @session_flag_skip_cn_check, @session_flag_use_digest, @session_flag_use_negotiate, @session_flag_use_basic, @session_flag_use_kerberos, @session_flag_no_encryption, @session_flag_enable_spn_server_port, @session_flag_use_no_authentication, @enumeration_flag_non_xml_text, @enumeration_flag_return_epr, @enumeration_flag_return_object_and_epr, @get_error_message, @enumeration_flag_hierarchy_deep, @enumeration_flag_hierarchy_shallow, @enumeration_flag_hierarchy_deep_base_props_only, @enumeration_flag_return_object, @session_flag_use_client_certificate)
+    end
+  end
 
   @[Extern]
-  record IWSManEx2, lpVtbl : IWSManEx2Vtable* do
+  struct IWSManEx2
     GUID = LibC::GUID.new(0x1d1b5ae0_u32, 0x42d9_u16, 0x4021_u16, StaticArray[0x82_u8, 0x61_u8, 0x39_u8, 0x87_u8, 0x61_u8, 0x95_u8, 0x12_u8, 0xe9_u8])
+    getter lpVtbl : IWSManEx2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManEx2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1337,52 +1349,56 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManEx3Vtable,
-    query_interface : Proc(IWSManEx3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManEx3*, UInt32),
-    release : Proc(IWSManEx3*, UInt32),
-    get_type_info_count : Proc(IWSManEx3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManEx3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManEx3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManEx3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_session : Proc(IWSManEx3*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_connection_options : Proc(IWSManEx3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CommandLine : Proc(IWSManEx3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(IWSManEx3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_resource_locator : Proc(IWSManEx3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    session_flag_utf8 : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_cred_username_password : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_skip_ca_check : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_skip_cn_check : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_digest : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_negotiate : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_basic : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_kerberos : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_no_encryption : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_enable_spn_server_port : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_no_authentication : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_non_xml_text : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_epr : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_object_and_epr : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_error_message : Proc(IWSManEx3*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_deep : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_shallow : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_hierarchy_deep_base_props_only : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_return_object : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_client_certificate : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_utf16 : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_cred_ssp : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_association_instance : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    enumeration_flag_associated_instance : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_skip_revocation_check : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_allow_negotiate_implicit_credentials : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT),
-    session_flag_use_ssl : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWSManEx3Vtable
+    getter query_interface : Proc(IWSManEx3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManEx3*, UInt32)
+    getter release : Proc(IWSManEx3*, UInt32)
+    getter get_type_info_count : Proc(IWSManEx3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManEx3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManEx3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManEx3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_session : Proc(IWSManEx3*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_connection_options : Proc(IWSManEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CommandLine : Proc(IWSManEx3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(IWSManEx3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_resource_locator : Proc(IWSManEx3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter session_flag_utf8 : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_cred_username_password : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_skip_ca_check : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_skip_cn_check : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_digest : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_negotiate : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_basic : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_kerberos : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_no_encryption : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_enable_spn_server_port : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_no_authentication : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_non_xml_text : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_epr : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_object_and_epr : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_error_message : Proc(IWSManEx3*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_deep : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_shallow : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_hierarchy_deep_base_props_only : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_return_object : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_client_certificate : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_utf16 : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_cred_ssp : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_association_instance : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter enumeration_flag_associated_instance : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_skip_revocation_check : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_allow_negotiate_implicit_credentials : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter session_flag_use_ssl : Proc(IWSManEx3*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_session, @create_connection_options, @get_CommandLine, @get_Error, @create_resource_locator, @session_flag_utf8, @session_flag_cred_username_password, @session_flag_skip_ca_check, @session_flag_skip_cn_check, @session_flag_use_digest, @session_flag_use_negotiate, @session_flag_use_basic, @session_flag_use_kerberos, @session_flag_no_encryption, @session_flag_enable_spn_server_port, @session_flag_use_no_authentication, @enumeration_flag_non_xml_text, @enumeration_flag_return_epr, @enumeration_flag_return_object_and_epr, @get_error_message, @enumeration_flag_hierarchy_deep, @enumeration_flag_hierarchy_shallow, @enumeration_flag_hierarchy_deep_base_props_only, @enumeration_flag_return_object, @session_flag_use_client_certificate, @session_flag_utf16, @session_flag_use_cred_ssp, @enumeration_flag_association_instance, @enumeration_flag_associated_instance, @session_flag_skip_revocation_check, @session_flag_allow_negotiate_implicit_credentials, @session_flag_use_ssl)
+    end
+  end
 
   @[Extern]
-  record IWSManEx3, lpVtbl : IWSManEx3Vtable* do
+  struct IWSManEx3
     GUID = LibC::GUID.new(0x6400e966_u32, 0x11d_u16, 0x4eac_u16, StaticArray[0x84_u8, 0x74_u8, 0x4_u8, 0x9e_u8, 0x8_u8, 0x48_u8, 0xaf_u8, 0xad_u8])
+    getter lpVtbl : IWSManEx3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManEx3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1504,23 +1520,27 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManConnectionOptionsVtable,
-    query_interface : Proc(IWSManConnectionOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManConnectionOptions*, UInt32),
-    release : Proc(IWSManConnectionOptions*, UInt32),
-    get_type_info_count : Proc(IWSManConnectionOptions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManConnectionOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManConnectionOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManConnectionOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UserName : Proc(IWSManConnectionOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_UserName : Proc(IWSManConnectionOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_Password : Proc(IWSManConnectionOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWSManConnectionOptionsVtable
+    getter query_interface : Proc(IWSManConnectionOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManConnectionOptions*, UInt32)
+    getter release : Proc(IWSManConnectionOptions*, UInt32)
+    getter get_type_info_count : Proc(IWSManConnectionOptions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManConnectionOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManConnectionOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManConnectionOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UserName : Proc(IWSManConnectionOptions*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_UserName : Proc(IWSManConnectionOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_Password : Proc(IWSManConnectionOptions*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_UserName, @put_UserName, @put_Password)
+    end
+  end
 
   @[Extern]
-  record IWSManConnectionOptions, lpVtbl : IWSManConnectionOptionsVtable* do
+  struct IWSManConnectionOptions
     GUID = LibC::GUID.new(0xf704e861_u32, 0x9e52_u16, 0x464f_u16, StaticArray[0xb7_u8, 0x86_u8, 0xda_u8, 0x5e_u8, 0xb2_u8, 0x32_u8, 0xf_u8, 0xdd_u8])
+    getter lpVtbl : IWSManConnectionOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManConnectionOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1555,25 +1575,29 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManConnectionOptionsExVtable,
-    query_interface : Proc(IWSManConnectionOptionsEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManConnectionOptionsEx*, UInt32),
-    release : Proc(IWSManConnectionOptionsEx*, UInt32),
-    get_type_info_count : Proc(IWSManConnectionOptionsEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManConnectionOptionsEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManConnectionOptionsEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManConnectionOptionsEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UserName : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_UserName : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_Password : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CertificateThumbprint : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CertificateThumbprint : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWSManConnectionOptionsExVtable
+    getter query_interface : Proc(IWSManConnectionOptionsEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManConnectionOptionsEx*, UInt32)
+    getter release : Proc(IWSManConnectionOptionsEx*, UInt32)
+    getter get_type_info_count : Proc(IWSManConnectionOptionsEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManConnectionOptionsEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManConnectionOptionsEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManConnectionOptionsEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UserName : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_UserName : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_Password : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CertificateThumbprint : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CertificateThumbprint : Proc(IWSManConnectionOptionsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_UserName, @put_UserName, @put_Password, @get_CertificateThumbprint, @put_CertificateThumbprint)
+    end
+  end
 
   @[Extern]
-  record IWSManConnectionOptionsEx, lpVtbl : IWSManConnectionOptionsExVtable* do
+  struct IWSManConnectionOptionsEx
     GUID = LibC::GUID.new(0xef43edf7_u32, 0x2a48_u16, 0x4d93_u16, StaticArray[0x95_u8, 0x26_u8, 0x8b_u8, 0xd6_u8, 0xab_u8, 0x6d_u8, 0x4a_u8, 0x6b_u8])
+    getter lpVtbl : IWSManConnectionOptionsExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManConnectionOptionsEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1614,33 +1638,37 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManConnectionOptionsEx2Vtable,
-    query_interface : Proc(IWSManConnectionOptionsEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManConnectionOptionsEx2*, UInt32),
-    release : Proc(IWSManConnectionOptionsEx2*, UInt32),
-    get_type_info_count : Proc(IWSManConnectionOptionsEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManConnectionOptionsEx2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManConnectionOptionsEx2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManConnectionOptionsEx2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UserName : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_UserName : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_Password : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CertificateThumbprint : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CertificateThumbprint : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_proxy : Proc(IWSManConnectionOptionsEx2*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    proxy_ie_config : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    proxy_win_http_config : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    proxy_auto_detect : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    proxy_no_proxy_server : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    proxy_authentication_use_negotiate : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    proxy_authentication_use_basic : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT),
-    proxy_authentication_use_digest : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWSManConnectionOptionsEx2Vtable
+    getter query_interface : Proc(IWSManConnectionOptionsEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManConnectionOptionsEx2*, UInt32)
+    getter release : Proc(IWSManConnectionOptionsEx2*, UInt32)
+    getter get_type_info_count : Proc(IWSManConnectionOptionsEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManConnectionOptionsEx2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManConnectionOptionsEx2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManConnectionOptionsEx2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UserName : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_UserName : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_Password : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CertificateThumbprint : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CertificateThumbprint : Proc(IWSManConnectionOptionsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_proxy : Proc(IWSManConnectionOptionsEx2*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter proxy_ie_config : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter proxy_win_http_config : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter proxy_auto_detect : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter proxy_no_proxy_server : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter proxy_authentication_use_negotiate : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter proxy_authentication_use_basic : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter proxy_authentication_use_digest : Proc(IWSManConnectionOptionsEx2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_UserName, @put_UserName, @put_Password, @get_CertificateThumbprint, @put_CertificateThumbprint, @set_proxy, @proxy_ie_config, @proxy_win_http_config, @proxy_auto_detect, @proxy_no_proxy_server, @proxy_authentication_use_negotiate, @proxy_authentication_use_basic, @proxy_authentication_use_digest)
+    end
+  end
 
   @[Extern]
-  record IWSManConnectionOptionsEx2, lpVtbl : IWSManConnectionOptionsEx2Vtable* do
+  struct IWSManConnectionOptionsEx2
     GUID = LibC::GUID.new(0xf500c9ec_u32, 0x24ee_u16, 0x48ab_u16, StaticArray[0xb3_u8, 0x8d_u8, 0xfc_u8, 0x9a_u8, 0x16_u8, 0x4c_u8, 0x65_u8, 0x8e_u8])
+    getter lpVtbl : IWSManConnectionOptionsEx2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManConnectionOptionsEx2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1705,32 +1733,36 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManSessionVtable,
-    query_interface : Proc(IWSManSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManSession*, UInt32),
-    release : Proc(IWSManSession*, UInt32),
-    get_type_info_count : Proc(IWSManSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke_1 : Proc(IWSManSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    invoke_2 : Proc(IWSManSession*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enumerate : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    identify : Proc(IWSManSession*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(IWSManSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BatchItems : Proc(IWSManSession*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BatchItems : Proc(IWSManSession*, Int32, Win32cr::Foundation::HRESULT),
-    get_Timeout : Proc(IWSManSession*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Timeout : Proc(IWSManSession*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWSManSessionVtable
+    getter query_interface : Proc(IWSManSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManSession*, UInt32)
+    getter release : Proc(IWSManSession*, UInt32)
+    getter get_type_info_count : Proc(IWSManSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke_1 : Proc(IWSManSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter invoke_2 : Proc(IWSManSession*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enumerate : Proc(IWSManSession*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter identify : Proc(IWSManSession*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(IWSManSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BatchItems : Proc(IWSManSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BatchItems : Proc(IWSManSession*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Timeout : Proc(IWSManSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Timeout : Proc(IWSManSession*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke_1, @get, @put, @create, @delete, @invoke_2, @enumerate, @identify, @get_Error, @get_BatchItems, @put_BatchItems, @get_Timeout, @put_Timeout)
+    end
+  end
 
   @[Extern]
-  record IWSManSession, lpVtbl : IWSManSessionVtable* do
+  struct IWSManSession
     GUID = LibC::GUID.new(0xfc84fc58_u32, 0x1286_u16, 0x40c4_u16, StaticArray[0x9d_u8, 0xa0_u8, 0xc8_u8, 0xef_u8, 0x6e_u8, 0xc2_u8, 0x41_u8, 0xe0_u8])
+    getter lpVtbl : IWSManSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1792,23 +1824,27 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManEnumeratorVtable,
-    query_interface : Proc(IWSManEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManEnumerator*, UInt32),
-    release : Proc(IWSManEnumerator*, UInt32),
-    get_type_info_count : Proc(IWSManEnumerator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManEnumerator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManEnumerator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManEnumerator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    read_item : Proc(IWSManEnumerator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AtEndOfStream : Proc(IWSManEnumerator*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(IWSManEnumerator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWSManEnumeratorVtable
+    getter query_interface : Proc(IWSManEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManEnumerator*, UInt32)
+    getter release : Proc(IWSManEnumerator*, UInt32)
+    getter get_type_info_count : Proc(IWSManEnumerator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManEnumerator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManEnumerator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManEnumerator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter read_item : Proc(IWSManEnumerator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AtEndOfStream : Proc(IWSManEnumerator*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(IWSManEnumerator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @read_item, @get_AtEndOfStream, @get_Error)
+    end
+  end
 
   @[Extern]
-  record IWSManEnumerator, lpVtbl : IWSManEnumeratorVtable* do
+  struct IWSManEnumerator
     GUID = LibC::GUID.new(0xf3457ca9_u32, 0xabb9_u16, 0x4fa5_u16, StaticArray[0xb8_u8, 0x50_u8, 0x90_u8, 0xe8_u8, 0xca_u8, 0x30_u8, 0xe_u8, 0x7f_u8])
+    getter lpVtbl : IWSManEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1843,33 +1879,37 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManResourceLocatorVtable,
-    query_interface : Proc(IWSManResourceLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManResourceLocator*, UInt32),
-    release : Proc(IWSManResourceLocator*, UInt32),
-    get_type_info_count : Proc(IWSManResourceLocator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManResourceLocator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManResourceLocator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManResourceLocator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ResourceURI : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ResourceURI : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_selector : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    clear_selectors : Proc(IWSManResourceLocator*, Win32cr::Foundation::HRESULT),
-    get_FragmentPath : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FragmentPath : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FragmentDialect : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FragmentDialect : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_option : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    put_MustUnderstandOptions : Proc(IWSManResourceLocator*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_MustUnderstandOptions : Proc(IWSManResourceLocator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    clear_options : Proc(IWSManResourceLocator*, Win32cr::Foundation::HRESULT),
-    get_Error : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWSManResourceLocatorVtable
+    getter query_interface : Proc(IWSManResourceLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManResourceLocator*, UInt32)
+    getter release : Proc(IWSManResourceLocator*, UInt32)
+    getter get_type_info_count : Proc(IWSManResourceLocator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManResourceLocator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManResourceLocator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManResourceLocator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ResourceURI : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ResourceURI : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_selector : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter clear_selectors : Proc(IWSManResourceLocator*, Win32cr::Foundation::HRESULT)
+    getter get_FragmentPath : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FragmentPath : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FragmentDialect : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FragmentDialect : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_option : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter put_MustUnderstandOptions : Proc(IWSManResourceLocator*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MustUnderstandOptions : Proc(IWSManResourceLocator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter clear_options : Proc(IWSManResourceLocator*, Win32cr::Foundation::HRESULT)
+    getter get_Error : Proc(IWSManResourceLocator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_ResourceURI, @get_ResourceURI, @add_selector, @clear_selectors, @get_FragmentPath, @put_FragmentPath, @get_FragmentDialect, @put_FragmentDialect, @add_option, @put_MustUnderstandOptions, @get_MustUnderstandOptions, @clear_options, @get_Error)
+    end
+  end
 
   @[Extern]
-  record IWSManResourceLocator, lpVtbl : IWSManResourceLocatorVtable* do
+  struct IWSManResourceLocator
     GUID = LibC::GUID.new(0xa7a1ba28_u32, 0xde41_u16, 0x466a_u16, StaticArray[0xad_u8, 0xa_u8, 0xc4_u8, 0x5_u8, 0x9e_u8, 0xad_u8, 0x74_u8, 0x28_u8])
+    getter lpVtbl : IWSManResourceLocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManResourceLocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1934,16 +1974,20 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManResourceLocatorInternalVtable,
-    query_interface : Proc(IWSManResourceLocatorInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManResourceLocatorInternal*, UInt32),
-    release : Proc(IWSManResourceLocatorInternal*, UInt32)
-
+  struct IWSManResourceLocatorInternalVtable
+    getter query_interface : Proc(IWSManResourceLocatorInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManResourceLocatorInternal*, UInt32)
+    getter release : Proc(IWSManResourceLocatorInternal*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IWSManResourceLocatorInternal, lpVtbl : IWSManResourceLocatorInternalVtable* do
+  struct IWSManResourceLocatorInternal
     GUID = LibC::GUID.new(0xeffaead7_u32, 0x7ec8_u16, 0x4716_u16, StaticArray[0xb9_u8, 0xbe_u8, 0xf2_u8, 0xe7_u8, 0xe9_u8, 0xfb_u8, 0x4a_u8, 0xdb_u8])
+    getter lpVtbl : IWSManResourceLocatorInternalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManResourceLocatorInternal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1957,21 +2001,25 @@ module Win32cr::System::RemoteManagement
   end
 
   @[Extern]
-
-  record IWSManInternalVtable,
-    query_interface : Proc(IWSManInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSManInternal*, UInt32),
-    release : Proc(IWSManInternal*, UInt32),
-    get_type_info_count : Proc(IWSManInternal*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSManInternal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSManInternal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSManInternal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    config_sddl : Proc(IWSManInternal*, Void*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWSManInternalVtable
+    getter query_interface : Proc(IWSManInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSManInternal*, UInt32)
+    getter release : Proc(IWSManInternal*, UInt32)
+    getter get_type_info_count : Proc(IWSManInternal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSManInternal*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSManInternal*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSManInternal*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter config_sddl : Proc(IWSManInternal*, Void*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @config_sddl)
+    end
+  end
 
   @[Extern]
-  record IWSManInternal, lpVtbl : IWSManInternalVtable* do
+  struct IWSManInternal
     GUID = LibC::GUID.new(0x4ae2b1d_u32, 0x9954_u16, 0x4d99_u16, StaticArray[0x94_u8, 0xa9_u8, 0xa9_u8, 0x61_u8, 0xe7_u8, 0x2c_u8, 0x3a_u8, 0x13_u8])
+    getter lpVtbl : IWSManInternalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSManInternal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

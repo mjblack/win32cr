@@ -177,20 +177,24 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcGeneratorParametersVtable,
-    query_interface : Proc(IRdcGeneratorParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcGeneratorParameters*, UInt32),
-    release : Proc(IRdcGeneratorParameters*, UInt32),
-    get_generator_parameters_type : Proc(IRdcGeneratorParameters*, Win32cr::Networking::RemoteDifferentialCompression::GeneratorParametersType*, Win32cr::Foundation::HRESULT),
-    get_parameters_version : Proc(IRdcGeneratorParameters*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_serialize_size : Proc(IRdcGeneratorParameters*, UInt32*, Win32cr::Foundation::HRESULT),
-    serialize : Proc(IRdcGeneratorParameters*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRdcGeneratorParametersVtable
+    getter query_interface : Proc(IRdcGeneratorParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcGeneratorParameters*, UInt32)
+    getter release : Proc(IRdcGeneratorParameters*, UInt32)
+    getter get_generator_parameters_type : Proc(IRdcGeneratorParameters*, Win32cr::Networking::RemoteDifferentialCompression::GeneratorParametersType*, Win32cr::Foundation::HRESULT)
+    getter get_parameters_version : Proc(IRdcGeneratorParameters*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_serialize_size : Proc(IRdcGeneratorParameters*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter serialize : Proc(IRdcGeneratorParameters*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_generator_parameters_type, @get_parameters_version, @get_serialize_size, @serialize)
+    end
+  end
 
   @[Extern]
-  record IRdcGeneratorParameters, lpVtbl : IRdcGeneratorParametersVtable* do
+  struct IRdcGeneratorParameters
     GUID = LibC::GUID.new(0x96236a71_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcGeneratorParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcGeneratorParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -216,20 +220,24 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcGeneratorFilterMaxParametersVtable,
-    query_interface : Proc(IRdcGeneratorFilterMaxParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcGeneratorFilterMaxParameters*, UInt32),
-    release : Proc(IRdcGeneratorFilterMaxParameters*, UInt32),
-    get_horizon_size : Proc(IRdcGeneratorFilterMaxParameters*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_horizon_size : Proc(IRdcGeneratorFilterMaxParameters*, UInt32, Win32cr::Foundation::HRESULT),
-    get_hash_window_size : Proc(IRdcGeneratorFilterMaxParameters*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_hash_window_size : Proc(IRdcGeneratorFilterMaxParameters*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IRdcGeneratorFilterMaxParametersVtable
+    getter query_interface : Proc(IRdcGeneratorFilterMaxParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcGeneratorFilterMaxParameters*, UInt32)
+    getter release : Proc(IRdcGeneratorFilterMaxParameters*, UInt32)
+    getter get_horizon_size : Proc(IRdcGeneratorFilterMaxParameters*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_horizon_size : Proc(IRdcGeneratorFilterMaxParameters*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_hash_window_size : Proc(IRdcGeneratorFilterMaxParameters*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_hash_window_size : Proc(IRdcGeneratorFilterMaxParameters*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_horizon_size, @set_horizon_size, @get_hash_window_size, @set_hash_window_size)
+    end
+  end
 
   @[Extern]
-  record IRdcGeneratorFilterMaxParameters, lpVtbl : IRdcGeneratorFilterMaxParametersVtable* do
+  struct IRdcGeneratorFilterMaxParameters
     GUID = LibC::GUID.new(0x96236a72_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcGeneratorFilterMaxParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcGeneratorFilterMaxParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -255,18 +263,22 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcGeneratorVtable,
-    query_interface : Proc(IRdcGenerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcGenerator*, UInt32),
-    release : Proc(IRdcGenerator*, UInt32),
-    get_generator_parameters : Proc(IRdcGenerator*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    process : Proc(IRdcGenerator*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Networking::RemoteDifferentialCompression::RdcBufferPointer*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcBufferPointer**, Win32cr::Networking::RemoteDifferentialCompression::RDC_ErrorCode*, Win32cr::Foundation::HRESULT)
-
+  struct IRdcGeneratorVtable
+    getter query_interface : Proc(IRdcGenerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcGenerator*, UInt32)
+    getter release : Proc(IRdcGenerator*, UInt32)
+    getter get_generator_parameters : Proc(IRdcGenerator*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter process : Proc(IRdcGenerator*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Networking::RemoteDifferentialCompression::RdcBufferPointer*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcBufferPointer**, Win32cr::Networking::RemoteDifferentialCompression::RDC_ErrorCode*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_generator_parameters, @process)
+    end
+  end
 
   @[Extern]
-  record IRdcGenerator, lpVtbl : IRdcGeneratorVtable* do
+  struct IRdcGenerator
     GUID = LibC::GUID.new(0x96236a73_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcGeneratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcGenerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -286,19 +298,23 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcFileReaderVtable,
-    query_interface : Proc(IRdcFileReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcFileReader*, UInt32),
-    release : Proc(IRdcFileReader*, UInt32),
-    get_file_size : Proc(IRdcFileReader*, UInt64*, Win32cr::Foundation::HRESULT),
-    read : Proc(IRdcFileReader*, UInt64, UInt32, UInt32*, UInt8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_file_position : Proc(IRdcFileReader*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IRdcFileReaderVtable
+    getter query_interface : Proc(IRdcFileReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcFileReader*, UInt32)
+    getter release : Proc(IRdcFileReader*, UInt32)
+    getter get_file_size : Proc(IRdcFileReader*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IRdcFileReader*, UInt64, UInt32, UInt32*, UInt8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_file_position : Proc(IRdcFileReader*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_file_size, @read, @get_file_position)
+    end
+  end
 
   @[Extern]
-  record IRdcFileReader, lpVtbl : IRdcFileReaderVtable* do
+  struct IRdcFileReader
     GUID = LibC::GUID.new(0x96236a74_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcFileReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcFileReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -321,22 +337,26 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcFileWriterVtable,
-    query_interface : Proc(IRdcFileWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcFileWriter*, UInt32),
-    release : Proc(IRdcFileWriter*, UInt32),
-    get_file_size : Proc(IRdcFileWriter*, UInt64*, Win32cr::Foundation::HRESULT),
-    read : Proc(IRdcFileWriter*, UInt64, UInt32, UInt32*, UInt8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_file_position : Proc(IRdcFileWriter*, UInt64*, Win32cr::Foundation::HRESULT),
-    write : Proc(IRdcFileWriter*, UInt64, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    truncate : Proc(IRdcFileWriter*, Win32cr::Foundation::HRESULT),
-    delete_on_close : Proc(IRdcFileWriter*, Win32cr::Foundation::HRESULT)
-
+  struct IRdcFileWriterVtable
+    getter query_interface : Proc(IRdcFileWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcFileWriter*, UInt32)
+    getter release : Proc(IRdcFileWriter*, UInt32)
+    getter get_file_size : Proc(IRdcFileWriter*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IRdcFileWriter*, UInt64, UInt32, UInt32*, UInt8*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_file_position : Proc(IRdcFileWriter*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IRdcFileWriter*, UInt64, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter truncate : Proc(IRdcFileWriter*, Win32cr::Foundation::HRESULT)
+    getter delete_on_close : Proc(IRdcFileWriter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_file_size, @read, @get_file_position, @write, @truncate, @delete_on_close)
+    end
+  end
 
   @[Extern]
-  record IRdcFileWriter, lpVtbl : IRdcFileWriterVtable* do
+  struct IRdcFileWriter
     GUID = LibC::GUID.new(0x96236a75_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcFileWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcFileWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -368,18 +388,22 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcSignatureReaderVtable,
-    query_interface : Proc(IRdcSignatureReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcSignatureReader*, UInt32),
-    release : Proc(IRdcSignatureReader*, UInt32),
-    read_header : Proc(IRdcSignatureReader*, Win32cr::Networking::RemoteDifferentialCompression::RDC_ErrorCode*, Win32cr::Foundation::HRESULT),
-    read_signatures : Proc(IRdcSignatureReader*, Win32cr::Networking::RemoteDifferentialCompression::RdcSignaturePointer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IRdcSignatureReaderVtable
+    getter query_interface : Proc(IRdcSignatureReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcSignatureReader*, UInt32)
+    getter release : Proc(IRdcSignatureReader*, UInt32)
+    getter read_header : Proc(IRdcSignatureReader*, Win32cr::Networking::RemoteDifferentialCompression::RDC_ErrorCode*, Win32cr::Foundation::HRESULT)
+    getter read_signatures : Proc(IRdcSignatureReader*, Win32cr::Networking::RemoteDifferentialCompression::RdcSignaturePointer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read_header, @read_signatures)
+    end
+  end
 
   @[Extern]
-  record IRdcSignatureReader, lpVtbl : IRdcSignatureReaderVtable* do
+  struct IRdcSignatureReader
     GUID = LibC::GUID.new(0x96236a76_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcSignatureReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcSignatureReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -399,17 +423,21 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcComparatorVtable,
-    query_interface : Proc(IRdcComparator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcComparator*, UInt32),
-    release : Proc(IRdcComparator*, UInt32),
-    process : Proc(IRdcComparator*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Networking::RemoteDifferentialCompression::RdcBufferPointer*, Win32cr::Networking::RemoteDifferentialCompression::RdcNeedPointer*, Win32cr::Networking::RemoteDifferentialCompression::RDC_ErrorCode*, Win32cr::Foundation::HRESULT)
-
+  struct IRdcComparatorVtable
+    getter query_interface : Proc(IRdcComparator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcComparator*, UInt32)
+    getter release : Proc(IRdcComparator*, UInt32)
+    getter process : Proc(IRdcComparator*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Networking::RemoteDifferentialCompression::RdcBufferPointer*, Win32cr::Networking::RemoteDifferentialCompression::RdcNeedPointer*, Win32cr::Networking::RemoteDifferentialCompression::RDC_ErrorCode*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @process)
+    end
+  end
 
   @[Extern]
-  record IRdcComparator, lpVtbl : IRdcComparatorVtable* do
+  struct IRdcComparator
     GUID = LibC::GUID.new(0x96236a77_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcComparatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcComparator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -426,23 +454,27 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcLibraryVtable,
-    query_interface : Proc(IRdcLibrary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcLibrary*, UInt32),
-    release : Proc(IRdcLibrary*, UInt32),
-    compute_default_recursion_depth : Proc(IRdcLibrary*, UInt64, UInt32*, Win32cr::Foundation::HRESULT),
-    create_generator_parameters : Proc(IRdcLibrary*, Win32cr::Networking::RemoteDifferentialCompression::GeneratorParametersType, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_generator_parameters : Proc(IRdcLibrary*, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT),
-    create_generator : Proc(IRdcLibrary*, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT),
-    create_comparator : Proc(IRdcLibrary*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_signature_reader : Proc(IRdcLibrary*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_rdc_version : Proc(IRdcLibrary*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRdcLibraryVtable
+    getter query_interface : Proc(IRdcLibrary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcLibrary*, UInt32)
+    getter release : Proc(IRdcLibrary*, UInt32)
+    getter compute_default_recursion_depth : Proc(IRdcLibrary*, UInt64, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_generator_parameters : Proc(IRdcLibrary*, Win32cr::Networking::RemoteDifferentialCompression::GeneratorParametersType, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_generator_parameters : Proc(IRdcLibrary*, UInt32, UInt8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_generator : Proc(IRdcLibrary*, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter create_comparator : Proc(IRdcLibrary*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_signature_reader : Proc(IRdcLibrary*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rdc_version : Proc(IRdcLibrary*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compute_default_recursion_depth, @create_generator_parameters, @open_generator_parameters, @create_generator, @create_comparator, @create_signature_reader, @get_rdc_version)
+    end
+  end
 
   @[Extern]
-  record IRdcLibrary, lpVtbl : IRdcLibraryVtable* do
+  struct IRdcLibrary
     GUID = LibC::GUID.new(0x96236a78_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcLibraryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcLibrary*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -477,17 +509,21 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record ISimilarityReportProgressVtable,
-    query_interface : Proc(ISimilarityReportProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimilarityReportProgress*, UInt32),
-    release : Proc(ISimilarityReportProgress*, UInt32),
-    report_progress : Proc(ISimilarityReportProgress*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISimilarityReportProgressVtable
+    getter query_interface : Proc(ISimilarityReportProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimilarityReportProgress*, UInt32)
+    getter release : Proc(ISimilarityReportProgress*, UInt32)
+    getter report_progress : Proc(ISimilarityReportProgress*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @report_progress)
+    end
+  end
 
   @[Extern]
-  record ISimilarityReportProgress, lpVtbl : ISimilarityReportProgressVtable* do
+  struct ISimilarityReportProgress
     GUID = LibC::GUID.new(0x96236a7a_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : ISimilarityReportProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimilarityReportProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -504,17 +540,21 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record ISimilarityTableDumpStateVtable,
-    query_interface : Proc(ISimilarityTableDumpState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimilarityTableDumpState*, UInt32),
-    release : Proc(ISimilarityTableDumpState*, UInt32),
-    get_next_data : Proc(ISimilarityTableDumpState*, UInt32, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityDumpData*, Win32cr::Foundation::HRESULT)
-
+  struct ISimilarityTableDumpStateVtable
+    getter query_interface : Proc(ISimilarityTableDumpState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimilarityTableDumpState*, UInt32)
+    getter release : Proc(ISimilarityTableDumpState*, UInt32)
+    getter get_next_data : Proc(ISimilarityTableDumpState*, UInt32, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityDumpData*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_next_data)
+    end
+  end
 
   @[Extern]
-  record ISimilarityTableDumpState, lpVtbl : ISimilarityTableDumpStateVtable* do
+  struct ISimilarityTableDumpState
     GUID = LibC::GUID.new(0x96236a7b_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : ISimilarityTableDumpStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimilarityTableDumpState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -531,20 +571,24 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record ISimilarityTraitsMappedViewVtable,
-    query_interface : Proc(ISimilarityTraitsMappedView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimilarityTraitsMappedView*, UInt32),
-    release : Proc(ISimilarityTraitsMappedView*, UInt32),
-    flush : Proc(ISimilarityTraitsMappedView*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ISimilarityTraitsMappedView*, Win32cr::Foundation::HRESULT),
-    get : Proc(ISimilarityTraitsMappedView*, UInt64, Win32cr::Foundation::BOOL, UInt32, Win32cr::Networking::RemoteDifferentialCompression::SimilarityMappedViewInfo*, Win32cr::Foundation::HRESULT),
-    get_view : Proc(ISimilarityTraitsMappedView*, UInt8**, UInt8**, Void)
-
+  struct ISimilarityTraitsMappedViewVtable
+    getter query_interface : Proc(ISimilarityTraitsMappedView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimilarityTraitsMappedView*, UInt32)
+    getter release : Proc(ISimilarityTraitsMappedView*, UInt32)
+    getter flush : Proc(ISimilarityTraitsMappedView*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ISimilarityTraitsMappedView*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(ISimilarityTraitsMappedView*, UInt64, Win32cr::Foundation::BOOL, UInt32, Win32cr::Networking::RemoteDifferentialCompression::SimilarityMappedViewInfo*, Win32cr::Foundation::HRESULT)
+    getter get_view : Proc(ISimilarityTraitsMappedView*, UInt8**, UInt8**, Void)
+    def initialize(@query_interface, @add_ref, @release, @flush, @unmap, @get, @get_view)
+    end
+  end
 
   @[Extern]
-  record ISimilarityTraitsMappedView, lpVtbl : ISimilarityTraitsMappedViewVtable* do
+  struct ISimilarityTraitsMappedView
     GUID = LibC::GUID.new(0x96236a7c_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : ISimilarityTraitsMappedViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimilarityTraitsMappedView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -570,23 +614,27 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record ISimilarityTraitsMappingVtable,
-    query_interface : Proc(ISimilarityTraitsMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimilarityTraitsMapping*, UInt32),
-    release : Proc(ISimilarityTraitsMapping*, UInt32),
-    close_mapping : Proc(ISimilarityTraitsMapping*, Void),
-    set_file_size : Proc(ISimilarityTraitsMapping*, UInt64, Win32cr::Foundation::HRESULT),
-    get_file_size : Proc(ISimilarityTraitsMapping*, UInt64*, Win32cr::Foundation::HRESULT),
-    open_mapping : Proc(ISimilarityTraitsMapping*, Win32cr::Networking::RemoteDifferentialCompression::RdcMappingAccessMode, UInt64, UInt64, UInt64*, Win32cr::Foundation::HRESULT),
-    resize_mapping : Proc(ISimilarityTraitsMapping*, Win32cr::Networking::RemoteDifferentialCompression::RdcMappingAccessMode, UInt64, UInt64, UInt64*, Win32cr::Foundation::HRESULT),
-    get_page_size : Proc(ISimilarityTraitsMapping*, UInt32*, Void),
-    create_view : Proc(ISimilarityTraitsMapping*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcMappingAccessMode, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISimilarityTraitsMappingVtable
+    getter query_interface : Proc(ISimilarityTraitsMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimilarityTraitsMapping*, UInt32)
+    getter release : Proc(ISimilarityTraitsMapping*, UInt32)
+    getter close_mapping : Proc(ISimilarityTraitsMapping*, Void)
+    getter set_file_size : Proc(ISimilarityTraitsMapping*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_file_size : Proc(ISimilarityTraitsMapping*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter open_mapping : Proc(ISimilarityTraitsMapping*, Win32cr::Networking::RemoteDifferentialCompression::RdcMappingAccessMode, UInt64, UInt64, UInt64*, Win32cr::Foundation::HRESULT)
+    getter resize_mapping : Proc(ISimilarityTraitsMapping*, Win32cr::Networking::RemoteDifferentialCompression::RdcMappingAccessMode, UInt64, UInt64, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_page_size : Proc(ISimilarityTraitsMapping*, UInt32*, Void)
+    getter create_view : Proc(ISimilarityTraitsMapping*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcMappingAccessMode, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @close_mapping, @set_file_size, @get_file_size, @open_mapping, @resize_mapping, @get_page_size, @create_view)
+    end
+  end
 
   @[Extern]
-  record ISimilarityTraitsMapping, lpVtbl : ISimilarityTraitsMappingVtable* do
+  struct ISimilarityTraitsMapping
     GUID = LibC::GUID.new(0x96236a7d_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : ISimilarityTraitsMappingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimilarityTraitsMapping*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -621,23 +669,27 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record ISimilarityTraitsTableVtable,
-    query_interface : Proc(ISimilarityTraitsTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimilarityTraitsTable*, UInt32),
-    release : Proc(ISimilarityTraitsTable*, UInt32),
-    create_table : Proc(ISimilarityTraitsTable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, UInt8*, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT),
-    create_table_indirect : Proc(ISimilarityTraitsTable*, Void*, Win32cr::Foundation::BOOL, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT),
-    close_table : Proc(ISimilarityTraitsTable*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    append : Proc(ISimilarityTraitsTable*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, UInt32, Win32cr::Foundation::HRESULT),
-    find_similar_file_index : Proc(ISimilarityTraitsTable*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, UInt16, Win32cr::Networking::RemoteDifferentialCompression::FindSimilarFileIndexResults*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    begin_dump : Proc(ISimilarityTraitsTable*, Void**, Win32cr::Foundation::HRESULT),
-    get_last_index : Proc(ISimilarityTraitsTable*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISimilarityTraitsTableVtable
+    getter query_interface : Proc(ISimilarityTraitsTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimilarityTraitsTable*, UInt32)
+    getter release : Proc(ISimilarityTraitsTable*, UInt32)
+    getter create_table : Proc(ISimilarityTraitsTable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, UInt8*, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT)
+    getter create_table_indirect : Proc(ISimilarityTraitsTable*, Void*, Win32cr::Foundation::BOOL, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT)
+    getter close_table : Proc(ISimilarityTraitsTable*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter append : Proc(ISimilarityTraitsTable*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, UInt32, Win32cr::Foundation::HRESULT)
+    getter find_similar_file_index : Proc(ISimilarityTraitsTable*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, UInt16, Win32cr::Networking::RemoteDifferentialCompression::FindSimilarFileIndexResults*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin_dump : Proc(ISimilarityTraitsTable*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_last_index : Proc(ISimilarityTraitsTable*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_table, @create_table_indirect, @close_table, @append, @find_similar_file_index, @begin_dump, @get_last_index)
+    end
+  end
 
   @[Extern]
-  record ISimilarityTraitsTable, lpVtbl : ISimilarityTraitsTableVtable* do
+  struct ISimilarityTraitsTable
     GUID = LibC::GUID.new(0x96236a7e_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : ISimilarityTraitsTableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimilarityTraitsTable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -672,23 +724,27 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record ISimilarityFileIdTableVtable,
-    query_interface : Proc(ISimilarityFileIdTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimilarityFileIdTable*, UInt32),
-    release : Proc(ISimilarityFileIdTable*, UInt32),
-    create_table : Proc(ISimilarityFileIdTable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT),
-    create_table_indirect : Proc(ISimilarityFileIdTable*, Void*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT),
-    close_table : Proc(ISimilarityFileIdTable*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    append : Proc(ISimilarityFileIdTable*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityFileId*, UInt32*, Win32cr::Foundation::HRESULT),
-    lookup : Proc(ISimilarityFileIdTable*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::SimilarityFileId*, Win32cr::Foundation::HRESULT),
-    invalidate : Proc(ISimilarityFileIdTable*, UInt32, Win32cr::Foundation::HRESULT),
-    get_record_count : Proc(ISimilarityFileIdTable*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISimilarityFileIdTableVtable
+    getter query_interface : Proc(ISimilarityFileIdTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimilarityFileIdTable*, UInt32)
+    getter release : Proc(ISimilarityFileIdTable*, UInt32)
+    getter create_table : Proc(ISimilarityFileIdTable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT)
+    getter create_table_indirect : Proc(ISimilarityFileIdTable*, Void*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT)
+    getter close_table : Proc(ISimilarityFileIdTable*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter append : Proc(ISimilarityFileIdTable*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityFileId*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lookup : Proc(ISimilarityFileIdTable*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::SimilarityFileId*, Win32cr::Foundation::HRESULT)
+    getter invalidate : Proc(ISimilarityFileIdTable*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_record_count : Proc(ISimilarityFileIdTable*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_table, @create_table_indirect, @close_table, @append, @lookup, @invalidate, @get_record_count)
+    end
+  end
 
   @[Extern]
-  record ISimilarityFileIdTable, lpVtbl : ISimilarityFileIdTableVtable* do
+  struct ISimilarityFileIdTable
     GUID = LibC::GUID.new(0x96236a7f_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : ISimilarityFileIdTableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimilarityFileIdTable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -723,18 +779,22 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IRdcSimilarityGeneratorVtable,
-    query_interface : Proc(IRdcSimilarityGenerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRdcSimilarityGenerator*, UInt32),
-    release : Proc(IRdcSimilarityGenerator*, UInt32),
-    enable_similarity : Proc(IRdcSimilarityGenerator*, Win32cr::Foundation::HRESULT),
-    results : Proc(IRdcSimilarityGenerator*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, Win32cr::Foundation::HRESULT)
-
+  struct IRdcSimilarityGeneratorVtable
+    getter query_interface : Proc(IRdcSimilarityGenerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRdcSimilarityGenerator*, UInt32)
+    getter release : Proc(IRdcSimilarityGenerator*, UInt32)
+    getter enable_similarity : Proc(IRdcSimilarityGenerator*, Win32cr::Foundation::HRESULT)
+    getter results : Proc(IRdcSimilarityGenerator*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable_similarity, @results)
+    end
+  end
 
   @[Extern]
-  record IRdcSimilarityGenerator, lpVtbl : IRdcSimilarityGeneratorVtable* do
+  struct IRdcSimilarityGenerator
     GUID = LibC::GUID.new(0x96236a80_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IRdcSimilarityGeneratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRdcSimilarityGenerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -754,18 +814,22 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record IFindSimilarResultsVtable,
-    query_interface : Proc(IFindSimilarResults*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFindSimilarResults*, UInt32),
-    release : Proc(IFindSimilarResults*, UInt32),
-    get_size : Proc(IFindSimilarResults*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_next_file_id : Proc(IFindSimilarResults*, UInt32*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityFileId*, Win32cr::Foundation::HRESULT)
-
+  struct IFindSimilarResultsVtable
+    getter query_interface : Proc(IFindSimilarResults*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFindSimilarResults*, UInt32)
+    getter release : Proc(IFindSimilarResults*, UInt32)
+    getter get_size : Proc(IFindSimilarResults*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_next_file_id : Proc(IFindSimilarResults*, UInt32*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityFileId*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_size, @get_next_file_id)
+    end
+  end
 
   @[Extern]
-  record IFindSimilarResults, lpVtbl : IFindSimilarResultsVtable* do
+  struct IFindSimilarResults
     GUID = LibC::GUID.new(0x96236a81_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : IFindSimilarResultsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFindSimilarResults*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -785,23 +849,27 @@ module Win32cr::Networking::RemoteDifferentialCompression
   end
 
   @[Extern]
-
-  record ISimilarityVtable,
-    query_interface : Proc(ISimilarity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISimilarity*, UInt32),
-    release : Proc(ISimilarity*, UInt32),
-    create_table : Proc(ISimilarity*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT),
-    create_table_indirect : Proc(ISimilarity*, Void*, Void*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT),
-    close_table : Proc(ISimilarity*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    append : Proc(ISimilarity*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityFileId*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, Win32cr::Foundation::HRESULT),
-    find_similar_file_id : Proc(ISimilarity*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, UInt16, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    copy_and_swap : Proc(ISimilarity*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_record_count : Proc(ISimilarity*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISimilarityVtable
+    getter query_interface : Proc(ISimilarity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISimilarity*, UInt32)
+    getter release : Proc(ISimilarity*, UInt32)
+    getter create_table : Proc(ISimilarity*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, UInt8*, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT)
+    getter create_table_indirect : Proc(ISimilarity*, Void*, Void*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Networking::RemoteDifferentialCompression::RdcCreatedTables*, Win32cr::Foundation::HRESULT)
+    getter close_table : Proc(ISimilarity*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter append : Proc(ISimilarity*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityFileId*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, Win32cr::Foundation::HRESULT)
+    getter find_similar_file_id : Proc(ISimilarity*, Win32cr::Networking::RemoteDifferentialCompression::SimilarityData*, UInt16, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_and_swap : Proc(ISimilarity*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_record_count : Proc(ISimilarity*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_table, @create_table_indirect, @close_table, @append, @find_similar_file_id, @copy_and_swap, @get_record_count)
+    end
+  end
 
   @[Extern]
-  record ISimilarity, lpVtbl : ISimilarityVtable* do
+  struct ISimilarity
     GUID = LibC::GUID.new(0x96236a83_u32, 0x9dbc_u16, 0x11da_u16, StaticArray[0x9e_u8, 0x3f_u8, 0x0_u8, 0x11_u8, 0x11_u8, 0x4a_u8, 0xe3_u8, 0x11_u8])
+    getter lpVtbl : ISimilarityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISimilarity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

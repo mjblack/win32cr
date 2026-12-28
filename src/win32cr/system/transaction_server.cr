@@ -73,24 +73,28 @@ module Win32cr::System::TransactionServer
   end
 
   @[Extern]
-
-  record ICatalogVtable,
-    query_interface : Proc(ICatalog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICatalog*, UInt32),
-    release : Proc(ICatalog*, UInt32),
-    get_type_info_count : Proc(ICatalog*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICatalog*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICatalog*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICatalog*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_collection : Proc(ICatalog*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    connect : Proc(ICatalog*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_MajorVersion : Proc(ICatalog*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MinorVersion : Proc(ICatalog*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ICatalogVtable
+    getter query_interface : Proc(ICatalog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICatalog*, UInt32)
+    getter release : Proc(ICatalog*, UInt32)
+    getter get_type_info_count : Proc(ICatalog*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICatalog*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICatalog*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICatalog*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_collection : Proc(ICatalog*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(ICatalog*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MajorVersion : Proc(ICatalog*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MinorVersion : Proc(ICatalog*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_collection, @connect, @get_MajorVersion, @get_MinorVersion)
+    end
+  end
 
   @[Extern]
-  record ICatalog, lpVtbl : ICatalogVtable* do
+  struct ICatalog
     GUID = LibC::GUID.new(0x6eb22870_u32, 0x8a19_u16, 0x11d0_u16, StaticArray[0x81_u8, 0xb6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x23_u8, 0x1c_u8, 0x29_u8])
+    getter lpVtbl : ICatalogVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICatalog*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -128,24 +132,28 @@ module Win32cr::System::TransactionServer
   end
 
   @[Extern]
-
-  record IComponentUtilVtable,
-    query_interface : Proc(IComponentUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IComponentUtil*, UInt32),
-    release : Proc(IComponentUtil*, UInt32),
-    get_type_info_count : Proc(IComponentUtil*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IComponentUtil*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IComponentUtil*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IComponentUtil*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    install_component : Proc(IComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    import_component : Proc(IComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    import_component_by_name : Proc(IComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_clsi_ds : Proc(IComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IComponentUtilVtable
+    getter query_interface : Proc(IComponentUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IComponentUtil*, UInt32)
+    getter release : Proc(IComponentUtil*, UInt32)
+    getter get_type_info_count : Proc(IComponentUtil*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IComponentUtil*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IComponentUtil*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IComponentUtil*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter install_component : Proc(IComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter import_component : Proc(IComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter import_component_by_name : Proc(IComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_clsi_ds : Proc(IComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @install_component, @import_component, @import_component_by_name, @get_clsi_ds)
+    end
+  end
 
   @[Extern]
-  record IComponentUtil, lpVtbl : IComponentUtilVtable* do
+  struct IComponentUtil
     GUID = LibC::GUID.new(0x6eb22873_u32, 0x8a19_u16, 0x11d0_u16, StaticArray[0x81_u8, 0xb6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x23_u8, 0x1c_u8, 0x29_u8])
+    getter lpVtbl : IComponentUtilVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IComponentUtil*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -183,23 +191,27 @@ module Win32cr::System::TransactionServer
   end
 
   @[Extern]
-
-  record IPackageUtilVtable,
-    query_interface : Proc(IPackageUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPackageUtil*, UInt32),
-    release : Proc(IPackageUtil*, UInt32),
-    get_type_info_count : Proc(IPackageUtil*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPackageUtil*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPackageUtil*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPackageUtil*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    install_package : Proc(IPackageUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    export_package : Proc(IPackageUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    shutdown_package : Proc(IPackageUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IPackageUtilVtable
+    getter query_interface : Proc(IPackageUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPackageUtil*, UInt32)
+    getter release : Proc(IPackageUtil*, UInt32)
+    getter get_type_info_count : Proc(IPackageUtil*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPackageUtil*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPackageUtil*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPackageUtil*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter install_package : Proc(IPackageUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter export_package : Proc(IPackageUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter shutdown_package : Proc(IPackageUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @install_package, @export_package, @shutdown_package)
+    end
+  end
 
   @[Extern]
-  record IPackageUtil, lpVtbl : IPackageUtilVtable* do
+  struct IPackageUtil
     GUID = LibC::GUID.new(0x6eb22874_u32, 0x8a19_u16, 0x11d0_u16, StaticArray[0x81_u8, 0xb6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x23_u8, 0x1c_u8, 0x29_u8])
+    getter lpVtbl : IPackageUtilVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPackageUtil*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -234,22 +246,26 @@ module Win32cr::System::TransactionServer
   end
 
   @[Extern]
-
-  record IRemoteComponentUtilVtable,
-    query_interface : Proc(IRemoteComponentUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRemoteComponentUtil*, UInt32),
-    release : Proc(IRemoteComponentUtil*, UInt32),
-    get_type_info_count : Proc(IRemoteComponentUtil*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRemoteComponentUtil*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRemoteComponentUtil*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRemoteComponentUtil*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    install_remote_component : Proc(IRemoteComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    install_remote_component_by_name : Proc(IRemoteComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IRemoteComponentUtilVtable
+    getter query_interface : Proc(IRemoteComponentUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRemoteComponentUtil*, UInt32)
+    getter release : Proc(IRemoteComponentUtil*, UInt32)
+    getter get_type_info_count : Proc(IRemoteComponentUtil*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRemoteComponentUtil*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRemoteComponentUtil*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRemoteComponentUtil*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter install_remote_component : Proc(IRemoteComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter install_remote_component_by_name : Proc(IRemoteComponentUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @install_remote_component, @install_remote_component_by_name)
+    end
+  end
 
   @[Extern]
-  record IRemoteComponentUtil, lpVtbl : IRemoteComponentUtilVtable* do
+  struct IRemoteComponentUtil
     GUID = LibC::GUID.new(0x6eb22875_u32, 0x8a19_u16, 0x11d0_u16, StaticArray[0x81_u8, 0xb6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x23_u8, 0x1c_u8, 0x29_u8])
+    getter lpVtbl : IRemoteComponentUtilVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRemoteComponentUtil*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -281,22 +297,26 @@ module Win32cr::System::TransactionServer
   end
 
   @[Extern]
-
-  record IRoleAssociationUtilVtable,
-    query_interface : Proc(IRoleAssociationUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRoleAssociationUtil*, UInt32),
-    release : Proc(IRoleAssociationUtil*, UInt32),
-    get_type_info_count : Proc(IRoleAssociationUtil*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRoleAssociationUtil*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRoleAssociationUtil*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRoleAssociationUtil*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    associate_role : Proc(IRoleAssociationUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    associate_role_by_name : Proc(IRoleAssociationUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IRoleAssociationUtilVtable
+    getter query_interface : Proc(IRoleAssociationUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRoleAssociationUtil*, UInt32)
+    getter release : Proc(IRoleAssociationUtil*, UInt32)
+    getter get_type_info_count : Proc(IRoleAssociationUtil*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRoleAssociationUtil*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRoleAssociationUtil*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRoleAssociationUtil*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter associate_role : Proc(IRoleAssociationUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter associate_role_by_name : Proc(IRoleAssociationUtil*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @associate_role, @associate_role_by_name)
+    end
+  end
 
   @[Extern]
-  record IRoleAssociationUtil, lpVtbl : IRoleAssociationUtilVtable* do
+  struct IRoleAssociationUtil
     GUID = LibC::GUID.new(0x6eb22876_u32, 0x8a19_u16, 0x11d0_u16, StaticArray[0x81_u8, 0xb6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x23_u8, 0x1c_u8, 0x29_u8])
+    getter lpVtbl : IRoleAssociationUtilVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRoleAssociationUtil*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

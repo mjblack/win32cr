@@ -6,9 +6,9 @@ require "./../system/ole.cr"
 
 module Win32cr::NetworkManagement::WindowsFirewall
   extend self
-  alias PAC_CHANGES_CALLBACK_FN = Proc(Void*, Win32cr::NetworkManagement::WindowsFirewall::INET_FIREWALL_AC_CHANGE*, Void)
+  alias PAC_CHANGES_CALLBACK_FN = Proc(Void*, Win32cr::NetworkManagement::WindowsFirewall::INET_FIREWALL_AC_CHANGE*, Nil)
 
-  alias PNETISO_EDP_ID_CALLBACK_FN = Proc(Void*, Win32cr::Foundation::PWSTR, UInt32, Void)
+  alias PNETISO_EDP_ID_CALLBACK_FN = Proc(Void*, Win32cr::Foundation::PWSTR, UInt32, Nil)
 
   alias PFN_FWADDDYNAMICKEYWORDADDRESS0 = Proc(Win32cr::NetworkManagement::WindowsFirewall::FW_DYNAMIC_KEYWORD_ADDRESS0*, UInt32)
 
@@ -332,23 +332,27 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IUPnPNATVtable,
-    query_interface : Proc(IUPnPNAT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUPnPNAT*, UInt32),
-    release : Proc(IUPnPNAT*, UInt32),
-    get_type_info_count : Proc(IUPnPNAT*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUPnPNAT*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUPnPNAT*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUPnPNAT*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StaticPortMappingCollection : Proc(IUPnPNAT*, Void**, Win32cr::Foundation::HRESULT),
-    get_DynamicPortMappingCollection : Proc(IUPnPNAT*, Void**, Win32cr::Foundation::HRESULT),
-    get_NATEventManager : Proc(IUPnPNAT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUPnPNATVtable
+    getter query_interface : Proc(IUPnPNAT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUPnPNAT*, UInt32)
+    getter release : Proc(IUPnPNAT*, UInt32)
+    getter get_type_info_count : Proc(IUPnPNAT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUPnPNAT*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUPnPNAT*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUPnPNAT*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StaticPortMappingCollection : Proc(IUPnPNAT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DynamicPortMappingCollection : Proc(IUPnPNAT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_NATEventManager : Proc(IUPnPNAT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StaticPortMappingCollection, @get_DynamicPortMappingCollection, @get_NATEventManager)
+    end
+  end
 
   @[Extern]
-  record IUPnPNAT, lpVtbl : IUPnPNATVtable* do
+  struct IUPnPNAT
     GUID = LibC::GUID.new(0xb171c812_u32, 0xcc76_u16, 0x485a_u16, StaticArray[0x94_u8, 0xd8_u8, 0xb6_u8, 0xb3_u8, 0xa2_u8, 0x79_u8, 0x4e_u8, 0x99_u8])
+    getter lpVtbl : IUPnPNATVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUPnPNAT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -383,22 +387,26 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INATEventManagerVtable,
-    query_interface : Proc(INATEventManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INATEventManager*, UInt32),
-    release : Proc(INATEventManager*, UInt32),
-    get_type_info_count : Proc(INATEventManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INATEventManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INATEventManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INATEventManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ExternalIPAddressCallback : Proc(INATEventManager*, Void*, Win32cr::Foundation::HRESULT),
-    put_NumberOfEntriesCallback : Proc(INATEventManager*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct INATEventManagerVtable
+    getter query_interface : Proc(INATEventManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INATEventManager*, UInt32)
+    getter release : Proc(INATEventManager*, UInt32)
+    getter get_type_info_count : Proc(INATEventManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INATEventManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INATEventManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INATEventManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ExternalIPAddressCallback : Proc(INATEventManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter put_NumberOfEntriesCallback : Proc(INATEventManager*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_ExternalIPAddressCallback, @put_NumberOfEntriesCallback)
+    end
+  end
 
   @[Extern]
-  record INATEventManager, lpVtbl : INATEventManagerVtable* do
+  struct INATEventManager
     GUID = LibC::GUID.new(0x624bd588_u32, 0x9060_u16, 0x4109_u16, StaticArray[0xb0_u8, 0xb0_u8, 0x1a_u8, 0xdb_u8, 0xbc_u8, 0xac_u8, 0x32_u8, 0xdf_u8])
+    getter lpVtbl : INATEventManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INATEventManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -430,17 +438,21 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INATExternalIPAddressCallbackVtable,
-    query_interface : Proc(INATExternalIPAddressCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INATExternalIPAddressCallback*, UInt32),
-    release : Proc(INATExternalIPAddressCallback*, UInt32),
-    new_external_ip_address : Proc(INATExternalIPAddressCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct INATExternalIPAddressCallbackVtable
+    getter query_interface : Proc(INATExternalIPAddressCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INATExternalIPAddressCallback*, UInt32)
+    getter release : Proc(INATExternalIPAddressCallback*, UInt32)
+    getter new_external_ip_address : Proc(INATExternalIPAddressCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @new_external_ip_address)
+    end
+  end
 
   @[Extern]
-  record INATExternalIPAddressCallback, lpVtbl : INATExternalIPAddressCallbackVtable* do
+  struct INATExternalIPAddressCallback
     GUID = LibC::GUID.new(0x9c416740_u32, 0xa34e_u16, 0x446f_u16, StaticArray[0xba_u8, 0x6_u8, 0xab_u8, 0xd0_u8, 0x4c_u8, 0x31_u8, 0x49_u8, 0xae_u8])
+    getter lpVtbl : INATExternalIPAddressCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INATExternalIPAddressCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -457,17 +469,21 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INATNumberOfEntriesCallbackVtable,
-    query_interface : Proc(INATNumberOfEntriesCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INATNumberOfEntriesCallback*, UInt32),
-    release : Proc(INATNumberOfEntriesCallback*, UInt32),
-    new_number_of_entries : Proc(INATNumberOfEntriesCallback*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct INATNumberOfEntriesCallbackVtable
+    getter query_interface : Proc(INATNumberOfEntriesCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INATNumberOfEntriesCallback*, UInt32)
+    getter release : Proc(INATNumberOfEntriesCallback*, UInt32)
+    getter new_number_of_entries : Proc(INATNumberOfEntriesCallback*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @new_number_of_entries)
+    end
+  end
 
   @[Extern]
-  record INATNumberOfEntriesCallback, lpVtbl : INATNumberOfEntriesCallbackVtable* do
+  struct INATNumberOfEntriesCallback
     GUID = LibC::GUID.new(0xc83a0a74_u32, 0x91ee_u16, 0x41b6_u16, StaticArray[0xb6_u8, 0x7a_u8, 0x67_u8, 0xe0_u8, 0xf0_u8, 0xb_u8, 0xbd_u8, 0x78_u8])
+    getter lpVtbl : INATNumberOfEntriesCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INATNumberOfEntriesCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -484,25 +500,29 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IDynamicPortMappingCollectionVtable,
-    query_interface : Proc(IDynamicPortMappingCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDynamicPortMappingCollection*, UInt32),
-    release : Proc(IDynamicPortMappingCollection*, UInt32),
-    get_type_info_count : Proc(IDynamicPortMappingCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDynamicPortMappingCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDynamicPortMappingCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDynamicPortMappingCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IDynamicPortMappingCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IDynamicPortMappingCollection*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IDynamicPortMappingCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IDynamicPortMappingCollection*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add : Proc(IDynamicPortMappingCollection*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDynamicPortMappingCollectionVtable
+    getter query_interface : Proc(IDynamicPortMappingCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDynamicPortMappingCollection*, UInt32)
+    getter release : Proc(IDynamicPortMappingCollection*, UInt32)
+    getter get_type_info_count : Proc(IDynamicPortMappingCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDynamicPortMappingCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDynamicPortMappingCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDynamicPortMappingCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IDynamicPortMappingCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IDynamicPortMappingCollection*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IDynamicPortMappingCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IDynamicPortMappingCollection*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IDynamicPortMappingCollection*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @remove, @add)
+    end
+  end
 
   @[Extern]
-  record IDynamicPortMappingCollection, lpVtbl : IDynamicPortMappingCollectionVtable* do
+  struct IDynamicPortMappingCollection
     GUID = LibC::GUID.new(0xb60de00f_u32, 0x156e_u16, 0x4e8d_u16, StaticArray[0x9e_u8, 0xc1_u8, 0x3a_u8, 0x23_u8, 0x42_u8, 0xc1_u8, 0x8_u8, 0x99_u8])
+    getter lpVtbl : IDynamicPortMappingCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDynamicPortMappingCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -543,34 +563,38 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IDynamicPortMappingVtable,
-    query_interface : Proc(IDynamicPortMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDynamicPortMapping*, UInt32),
-    release : Proc(IDynamicPortMapping*, UInt32),
-    get_type_info_count : Proc(IDynamicPortMapping*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDynamicPortMapping*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDynamicPortMapping*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDynamicPortMapping*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ExternalIPAddress : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RemoteHost : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ExternalPort : Proc(IDynamicPortMapping*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Protocol : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InternalPort : Proc(IDynamicPortMapping*, Int32*, Win32cr::Foundation::HRESULT),
-    get_InternalClient : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IDynamicPortMapping*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LeaseDuration : Proc(IDynamicPortMapping*, Int32*, Win32cr::Foundation::HRESULT),
-    renew_lease : Proc(IDynamicPortMapping*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    edit_internal_client : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    enable : Proc(IDynamicPortMapping*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    edit_description : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    edit_internal_port : Proc(IDynamicPortMapping*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IDynamicPortMappingVtable
+    getter query_interface : Proc(IDynamicPortMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDynamicPortMapping*, UInt32)
+    getter release : Proc(IDynamicPortMapping*, UInt32)
+    getter get_type_info_count : Proc(IDynamicPortMapping*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDynamicPortMapping*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDynamicPortMapping*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDynamicPortMapping*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ExternalIPAddress : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RemoteHost : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ExternalPort : Proc(IDynamicPortMapping*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Protocol : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InternalPort : Proc(IDynamicPortMapping*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_InternalClient : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IDynamicPortMapping*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LeaseDuration : Proc(IDynamicPortMapping*, Int32*, Win32cr::Foundation::HRESULT)
+    getter renew_lease : Proc(IDynamicPortMapping*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter edit_internal_client : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(IDynamicPortMapping*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter edit_description : Proc(IDynamicPortMapping*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter edit_internal_port : Proc(IDynamicPortMapping*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ExternalIPAddress, @get_RemoteHost, @get_ExternalPort, @get_Protocol, @get_InternalPort, @get_InternalClient, @get_Enabled, @get_Description, @get_LeaseDuration, @renew_lease, @edit_internal_client, @enable, @edit_description, @edit_internal_port)
+    end
+  end
 
   @[Extern]
-  record IDynamicPortMapping, lpVtbl : IDynamicPortMappingVtable* do
+  struct IDynamicPortMapping
     GUID = LibC::GUID.new(0x4fc80282_u32, 0x23b6_u16, 0x4378_u16, StaticArray[0x9a_u8, 0x27_u8, 0xcd_u8, 0x8f_u8, 0x17_u8, 0xc9_u8, 0x40_u8, 0xc_u8])
+    getter lpVtbl : IDynamicPortMappingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDynamicPortMapping*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -638,25 +662,29 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IStaticPortMappingCollectionVtable,
-    query_interface : Proc(IStaticPortMappingCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStaticPortMappingCollection*, UInt32),
-    release : Proc(IStaticPortMappingCollection*, UInt32),
-    get_type_info_count : Proc(IStaticPortMappingCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IStaticPortMappingCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IStaticPortMappingCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IStaticPortMappingCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IStaticPortMappingCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IStaticPortMappingCollection*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IStaticPortMappingCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IStaticPortMappingCollection*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add : Proc(IStaticPortMappingCollection*, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IStaticPortMappingCollectionVtable
+    getter query_interface : Proc(IStaticPortMappingCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStaticPortMappingCollection*, UInt32)
+    getter release : Proc(IStaticPortMappingCollection*, UInt32)
+    getter get_type_info_count : Proc(IStaticPortMappingCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IStaticPortMappingCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IStaticPortMappingCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IStaticPortMappingCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IStaticPortMappingCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IStaticPortMappingCollection*, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IStaticPortMappingCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IStaticPortMappingCollection*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IStaticPortMappingCollection*, Int32, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @remove, @add)
+    end
+  end
 
   @[Extern]
-  record IStaticPortMappingCollection, lpVtbl : IStaticPortMappingCollectionVtable* do
+  struct IStaticPortMappingCollection
     GUID = LibC::GUID.new(0xcd1f3e77_u32, 0x66d6_u16, 0x4664_u16, StaticArray[0x82_u8, 0xc7_u8, 0x36_u8, 0xdb_u8, 0xb6_u8, 0x41_u8, 0xd0_u8, 0xf1_u8])
+    getter lpVtbl : IStaticPortMappingCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStaticPortMappingCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -697,31 +725,35 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IStaticPortMappingVtable,
-    query_interface : Proc(IStaticPortMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStaticPortMapping*, UInt32),
-    release : Proc(IStaticPortMapping*, UInt32),
-    get_type_info_count : Proc(IStaticPortMapping*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IStaticPortMapping*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IStaticPortMapping*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IStaticPortMapping*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ExternalIPAddress : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ExternalPort : Proc(IStaticPortMapping*, Int32*, Win32cr::Foundation::HRESULT),
-    get_InternalPort : Proc(IStaticPortMapping*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Protocol : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InternalClient : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IStaticPortMapping*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    edit_internal_client : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    enable : Proc(IStaticPortMapping*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    edit_description : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    edit_internal_port : Proc(IStaticPortMapping*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IStaticPortMappingVtable
+    getter query_interface : Proc(IStaticPortMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStaticPortMapping*, UInt32)
+    getter release : Proc(IStaticPortMapping*, UInt32)
+    getter get_type_info_count : Proc(IStaticPortMapping*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IStaticPortMapping*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IStaticPortMapping*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IStaticPortMapping*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ExternalIPAddress : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ExternalPort : Proc(IStaticPortMapping*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_InternalPort : Proc(IStaticPortMapping*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Protocol : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InternalClient : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IStaticPortMapping*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter edit_internal_client : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(IStaticPortMapping*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter edit_description : Proc(IStaticPortMapping*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter edit_internal_port : Proc(IStaticPortMapping*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ExternalIPAddress, @get_ExternalPort, @get_InternalPort, @get_Protocol, @get_InternalClient, @get_Enabled, @get_Description, @edit_internal_client, @enable, @edit_description, @edit_internal_port)
+    end
+  end
 
   @[Extern]
-  record IStaticPortMapping, lpVtbl : IStaticPortMappingVtable* do
+  struct IStaticPortMapping
     GUID = LibC::GUID.new(0x6f10711f_u32, 0x729b_u16, 0x41e5_u16, StaticArray[0x93_u8, 0xb8_u8, 0xf2_u8, 0x1d_u8, 0xf_u8, 0x81_u8, 0x8d_u8, 0xf1_u8])
+    getter lpVtbl : IStaticPortMappingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStaticPortMapping*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -780,20 +812,24 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IEnumNetConnectionVtable,
-    query_interface : Proc(IEnumNetConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetConnection*, UInt32),
-    release : Proc(IEnumNetConnection*, UInt32),
-    next__ : Proc(IEnumNetConnection*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetConnection*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetConnection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetConnectionVtable
+    getter query_interface : Proc(IEnumNetConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetConnection*, UInt32)
+    getter release : Proc(IEnumNetConnection*, UInt32)
+    getter next__ : Proc(IEnumNetConnection*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetConnection*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetConnection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetConnection, lpVtbl : IEnumNetConnectionVtable* do
+  struct IEnumNetConnection
     GUID = LibC::GUID.new(0xc08956a0_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : IEnumNetConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -819,23 +855,27 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetConnectionVtable,
-    query_interface : Proc(INetConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetConnection*, UInt32),
-    release : Proc(INetConnection*, UInt32),
-    connect : Proc(INetConnection*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(INetConnection*, Win32cr::Foundation::HRESULT),
-    delete : Proc(INetConnection*, Win32cr::Foundation::HRESULT),
-    duplicate : Proc(INetConnection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(INetConnection*, Win32cr::NetworkManagement::WindowsFirewall::NETCON_PROPERTIES**, Win32cr::Foundation::HRESULT),
-    get_ui_object_class_id : Proc(INetConnection*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    rename : Proc(INetConnection*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct INetConnectionVtable
+    getter query_interface : Proc(INetConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetConnection*, UInt32)
+    getter release : Proc(INetConnection*, UInt32)
+    getter connect : Proc(INetConnection*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(INetConnection*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(INetConnection*, Win32cr::Foundation::HRESULT)
+    getter duplicate : Proc(INetConnection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(INetConnection*, Win32cr::NetworkManagement::WindowsFirewall::NETCON_PROPERTIES**, Win32cr::Foundation::HRESULT)
+    getter get_ui_object_class_id : Proc(INetConnection*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(INetConnection*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect, @disconnect, @delete, @duplicate, @get_properties, @get_ui_object_class_id, @rename)
+    end
+  end
 
   @[Extern]
-  record INetConnection, lpVtbl : INetConnectionVtable* do
+  struct INetConnection
     GUID = LibC::GUID.new(0xc08956a1_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -870,17 +910,21 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetConnectionManagerVtable,
-    query_interface : Proc(INetConnectionManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetConnectionManager*, UInt32),
-    release : Proc(INetConnectionManager*, UInt32),
-    enum_connections : Proc(INetConnectionManager*, Win32cr::NetworkManagement::WindowsFirewall::NETCONMGR_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetConnectionManagerVtable
+    getter query_interface : Proc(INetConnectionManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetConnectionManager*, UInt32)
+    getter release : Proc(INetConnectionManager*, UInt32)
+    getter enum_connections : Proc(INetConnectionManager*, Win32cr::NetworkManagement::WindowsFirewall::NETCONMGR_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_connections)
+    end
+  end
 
   @[Extern]
-  record INetConnectionManager, lpVtbl : INetConnectionManagerVtable* do
+  struct INetConnectionManager
     GUID = LibC::GUID.new(0xc08956a2_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetConnectionManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetConnectionManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -897,19 +941,23 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetConnectionConnectUiVtable,
-    query_interface : Proc(INetConnectionConnectUi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetConnectionConnectUi*, UInt32),
-    release : Proc(INetConnectionConnectUi*, UInt32),
-    set_connection : Proc(INetConnectionConnectUi*, Void*, Win32cr::Foundation::HRESULT),
-    connect : Proc(INetConnectionConnectUi*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(INetConnectionConnectUi*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct INetConnectionConnectUiVtable
+    getter query_interface : Proc(INetConnectionConnectUi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetConnectionConnectUi*, UInt32)
+    getter release : Proc(INetConnectionConnectUi*, UInt32)
+    getter set_connection : Proc(INetConnectionConnectUi*, Void*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(INetConnectionConnectUi*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(INetConnectionConnectUi*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_connection, @connect, @disconnect)
+    end
+  end
 
   @[Extern]
-  record INetConnectionConnectUi, lpVtbl : INetConnectionConnectUiVtable* do
+  struct INetConnectionConnectUi
     GUID = LibC::GUID.new(0xc08956a3_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetConnectionConnectUiVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetConnectionConnectUi*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -932,20 +980,24 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IEnumNetSharingPortMappingVtable,
-    query_interface : Proc(IEnumNetSharingPortMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetSharingPortMapping*, UInt32),
-    release : Proc(IEnumNetSharingPortMapping*, UInt32),
-    next__ : Proc(IEnumNetSharingPortMapping*, UInt32, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetSharingPortMapping*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetSharingPortMapping*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetSharingPortMapping*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetSharingPortMappingVtable
+    getter query_interface : Proc(IEnumNetSharingPortMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetSharingPortMapping*, UInt32)
+    getter release : Proc(IEnumNetSharingPortMapping*, UInt32)
+    getter next__ : Proc(IEnumNetSharingPortMapping*, UInt32, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetSharingPortMapping*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetSharingPortMapping*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetSharingPortMapping*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetSharingPortMapping, lpVtbl : IEnumNetSharingPortMappingVtable* do
+  struct IEnumNetSharingPortMapping
     GUID = LibC::GUID.new(0xc08956b0_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : IEnumNetSharingPortMappingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetSharingPortMapping*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -971,28 +1023,32 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetSharingPortMappingPropsVtable,
-    query_interface : Proc(INetSharingPortMappingProps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetSharingPortMappingProps*, UInt32),
-    release : Proc(INetSharingPortMappingProps*, UInt32),
-    get_type_info_count : Proc(INetSharingPortMappingProps*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetSharingPortMappingProps*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetSharingPortMappingProps*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetSharingPortMappingProps*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetSharingPortMappingProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IPProtocol : Proc(INetSharingPortMappingProps*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_ExternalPort : Proc(INetSharingPortMappingProps*, Int32*, Win32cr::Foundation::HRESULT),
-    get_InternalPort : Proc(INetSharingPortMappingProps*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Options : Proc(INetSharingPortMappingProps*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TargetName : Proc(INetSharingPortMappingProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TargetIPAddress : Proc(INetSharingPortMappingProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(INetSharingPortMappingProps*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct INetSharingPortMappingPropsVtable
+    getter query_interface : Proc(INetSharingPortMappingProps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetSharingPortMappingProps*, UInt32)
+    getter release : Proc(INetSharingPortMappingProps*, UInt32)
+    getter get_type_info_count : Proc(INetSharingPortMappingProps*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetSharingPortMappingProps*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetSharingPortMappingProps*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetSharingPortMappingProps*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetSharingPortMappingProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IPProtocol : Proc(INetSharingPortMappingProps*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_ExternalPort : Proc(INetSharingPortMappingProps*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_InternalPort : Proc(INetSharingPortMappingProps*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Options : Proc(INetSharingPortMappingProps*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TargetName : Proc(INetSharingPortMappingProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TargetIPAddress : Proc(INetSharingPortMappingProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(INetSharingPortMappingProps*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_IPProtocol, @get_ExternalPort, @get_InternalPort, @get_Options, @get_TargetName, @get_TargetIPAddress, @get_Enabled)
+    end
+  end
 
   @[Extern]
-  record INetSharingPortMappingProps, lpVtbl : INetSharingPortMappingPropsVtable* do
+  struct INetSharingPortMappingProps
     GUID = LibC::GUID.new(0x24b7e9b5_u32, 0xe38f_u16, 0x4685_u16, StaticArray[0x85_u8, 0x1b_u8, 0x0_u8, 0x89_u8, 0x2c_u8, 0xf5_u8, 0xf9_u8, 0x40_u8])
+    getter lpVtbl : INetSharingPortMappingPropsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetSharingPortMappingProps*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1042,24 +1098,28 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetSharingPortMappingVtable,
-    query_interface : Proc(INetSharingPortMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetSharingPortMapping*, UInt32),
-    release : Proc(INetSharingPortMapping*, UInt32),
-    get_type_info_count : Proc(INetSharingPortMapping*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetSharingPortMapping*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetSharingPortMapping*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetSharingPortMapping*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    disable : Proc(INetSharingPortMapping*, Win32cr::Foundation::HRESULT),
-    enable : Proc(INetSharingPortMapping*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(INetSharingPortMapping*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(INetSharingPortMapping*, Win32cr::Foundation::HRESULT)
-
+  struct INetSharingPortMappingVtable
+    getter query_interface : Proc(INetSharingPortMapping*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetSharingPortMapping*, UInt32)
+    getter release : Proc(INetSharingPortMapping*, UInt32)
+    getter get_type_info_count : Proc(INetSharingPortMapping*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetSharingPortMapping*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetSharingPortMapping*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetSharingPortMapping*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter disable : Proc(INetSharingPortMapping*, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(INetSharingPortMapping*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(INetSharingPortMapping*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(INetSharingPortMapping*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @disable, @enable, @get_Properties, @delete)
+    end
+  end
 
   @[Extern]
-  record INetSharingPortMapping, lpVtbl : INetSharingPortMappingVtable* do
+  struct INetSharingPortMapping
     GUID = LibC::GUID.new(0xc08956b1_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetSharingPortMappingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetSharingPortMapping*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1097,20 +1157,24 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IEnumNetSharingEveryConnectionVtable,
-    query_interface : Proc(IEnumNetSharingEveryConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetSharingEveryConnection*, UInt32),
-    release : Proc(IEnumNetSharingEveryConnection*, UInt32),
-    next__ : Proc(IEnumNetSharingEveryConnection*, UInt32, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetSharingEveryConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetSharingEveryConnection*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetSharingEveryConnection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetSharingEveryConnectionVtable
+    getter query_interface : Proc(IEnumNetSharingEveryConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetSharingEveryConnection*, UInt32)
+    getter release : Proc(IEnumNetSharingEveryConnection*, UInt32)
+    getter next__ : Proc(IEnumNetSharingEveryConnection*, UInt32, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetSharingEveryConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetSharingEveryConnection*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetSharingEveryConnection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetSharingEveryConnection, lpVtbl : IEnumNetSharingEveryConnectionVtable* do
+  struct IEnumNetSharingEveryConnection
     GUID = LibC::GUID.new(0xc08956b8_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : IEnumNetSharingEveryConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetSharingEveryConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1136,20 +1200,24 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IEnumNetSharingPublicConnectionVtable,
-    query_interface : Proc(IEnumNetSharingPublicConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetSharingPublicConnection*, UInt32),
-    release : Proc(IEnumNetSharingPublicConnection*, UInt32),
-    next__ : Proc(IEnumNetSharingPublicConnection*, UInt32, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetSharingPublicConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetSharingPublicConnection*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetSharingPublicConnection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetSharingPublicConnectionVtable
+    getter query_interface : Proc(IEnumNetSharingPublicConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetSharingPublicConnection*, UInt32)
+    getter release : Proc(IEnumNetSharingPublicConnection*, UInt32)
+    getter next__ : Proc(IEnumNetSharingPublicConnection*, UInt32, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetSharingPublicConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetSharingPublicConnection*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetSharingPublicConnection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetSharingPublicConnection, lpVtbl : IEnumNetSharingPublicConnectionVtable* do
+  struct IEnumNetSharingPublicConnection
     GUID = LibC::GUID.new(0xc08956b4_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : IEnumNetSharingPublicConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetSharingPublicConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1175,20 +1243,24 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record IEnumNetSharingPrivateConnectionVtable,
-    query_interface : Proc(IEnumNetSharingPrivateConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetSharingPrivateConnection*, UInt32),
-    release : Proc(IEnumNetSharingPrivateConnection*, UInt32),
-    next__ : Proc(IEnumNetSharingPrivateConnection*, UInt32, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetSharingPrivateConnection*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetSharingPrivateConnection*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetSharingPrivateConnection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetSharingPrivateConnectionVtable
+    getter query_interface : Proc(IEnumNetSharingPrivateConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetSharingPrivateConnection*, UInt32)
+    getter release : Proc(IEnumNetSharingPrivateConnection*, UInt32)
+    getter next__ : Proc(IEnumNetSharingPrivateConnection*, UInt32, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetSharingPrivateConnection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetSharingPrivateConnection*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetSharingPrivateConnection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetSharingPrivateConnection, lpVtbl : IEnumNetSharingPrivateConnectionVtable* do
+  struct IEnumNetSharingPrivateConnection
     GUID = LibC::GUID.new(0xc08956b5_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : IEnumNetSharingPrivateConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetSharingPrivateConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1214,22 +1286,26 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetSharingPortMappingCollectionVtable,
-    query_interface : Proc(INetSharingPortMappingCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetSharingPortMappingCollection*, UInt32),
-    release : Proc(INetSharingPortMappingCollection*, UInt32),
-    get_type_info_count : Proc(INetSharingPortMappingCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetSharingPortMappingCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetSharingPortMappingCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetSharingPortMappingCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetSharingPortMappingCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetSharingPortMappingCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct INetSharingPortMappingCollectionVtable
+    getter query_interface : Proc(INetSharingPortMappingCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetSharingPortMappingCollection*, UInt32)
+    getter release : Proc(INetSharingPortMappingCollection*, UInt32)
+    getter get_type_info_count : Proc(INetSharingPortMappingCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetSharingPortMappingCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetSharingPortMappingCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetSharingPortMappingCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetSharingPortMappingCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetSharingPortMappingCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record INetSharingPortMappingCollection, lpVtbl : INetSharingPortMappingCollectionVtable* do
+  struct INetSharingPortMappingCollection
     GUID = LibC::GUID.new(0x2e4a2de_u32, 0xda20_u16, 0x4e34_u16, StaticArray[0x89_u8, 0xc8_u8, 0xac_u8, 0x22_u8, 0x27_u8, 0x5a_u8, 0x1_u8, 0xb_u8])
+    getter lpVtbl : INetSharingPortMappingCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetSharingPortMappingCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1261,26 +1337,30 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetConnectionPropsVtable,
-    query_interface : Proc(INetConnectionProps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetConnectionProps*, UInt32),
-    release : Proc(INetConnectionProps*, UInt32),
-    get_type_info_count : Proc(INetConnectionProps*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetConnectionProps*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetConnectionProps*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetConnectionProps*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Guid : Proc(INetConnectionProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetConnectionProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DeviceName : Proc(INetConnectionProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(INetConnectionProps*, Win32cr::NetworkManagement::WindowsFirewall::NETCON_STATUS*, Win32cr::Foundation::HRESULT),
-    get_MediaType : Proc(INetConnectionProps*, Win32cr::NetworkManagement::WindowsFirewall::NETCON_MEDIATYPE*, Win32cr::Foundation::HRESULT),
-    get_Characteristics : Proc(INetConnectionProps*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct INetConnectionPropsVtable
+    getter query_interface : Proc(INetConnectionProps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetConnectionProps*, UInt32)
+    getter release : Proc(INetConnectionProps*, UInt32)
+    getter get_type_info_count : Proc(INetConnectionProps*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetConnectionProps*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetConnectionProps*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetConnectionProps*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Guid : Proc(INetConnectionProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetConnectionProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceName : Proc(INetConnectionProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(INetConnectionProps*, Win32cr::NetworkManagement::WindowsFirewall::NETCON_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_MediaType : Proc(INetConnectionProps*, Win32cr::NetworkManagement::WindowsFirewall::NETCON_MEDIATYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Characteristics : Proc(INetConnectionProps*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Guid, @get_Name, @get_DeviceName, @get_Status, @get_MediaType, @get_Characteristics)
+    end
+  end
 
   @[Extern]
-  record INetConnectionProps, lpVtbl : INetConnectionPropsVtable* do
+  struct INetConnectionProps
     GUID = LibC::GUID.new(0xf4277c95_u32, 0xce5b_u16, 0x463d_u16, StaticArray[0x81_u8, 0x67_u8, 0x56_u8, 0x62_u8, 0xd9_u8, 0xbc_u8, 0xaa_u8, 0x72_u8])
+    getter lpVtbl : INetConnectionPropsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetConnectionProps*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1324,30 +1404,34 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetSharingConfigurationVtable,
-    query_interface : Proc(INetSharingConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetSharingConfiguration*, UInt32),
-    release : Proc(INetSharingConfiguration*, UInt32),
-    get_type_info_count : Proc(INetSharingConfiguration*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetSharingConfiguration*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetSharingConfiguration*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetSharingConfiguration*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SharingEnabled : Proc(INetSharingConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SharingConnectionType : Proc(INetSharingConfiguration*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTIONTYPE*, Win32cr::Foundation::HRESULT),
-    disable_sharing : Proc(INetSharingConfiguration*, Win32cr::Foundation::HRESULT),
-    enable_sharing : Proc(INetSharingConfiguration*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTIONTYPE, Win32cr::Foundation::HRESULT),
-    get_InternetFirewallEnabled : Proc(INetSharingConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    disable_internet_firewall : Proc(INetSharingConfiguration*, Win32cr::Foundation::HRESULT),
-    enable_internet_firewall : Proc(INetSharingConfiguration*, Win32cr::Foundation::HRESULT),
-    get_EnumPortMappings : Proc(INetSharingConfiguration*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTION_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    add_port_mapping : Proc(INetSharingConfiguration*, Win32cr::Foundation::BSTR, UInt8, UInt16, UInt16, UInt32, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::WindowsFirewall::ICS_TARGETTYPE, Void**, Win32cr::Foundation::HRESULT),
-    remove_port_mapping : Proc(INetSharingConfiguration*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct INetSharingConfigurationVtable
+    getter query_interface : Proc(INetSharingConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetSharingConfiguration*, UInt32)
+    getter release : Proc(INetSharingConfiguration*, UInt32)
+    getter get_type_info_count : Proc(INetSharingConfiguration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetSharingConfiguration*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetSharingConfiguration*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetSharingConfiguration*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SharingEnabled : Proc(INetSharingConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SharingConnectionType : Proc(INetSharingConfiguration*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTIONTYPE*, Win32cr::Foundation::HRESULT)
+    getter disable_sharing : Proc(INetSharingConfiguration*, Win32cr::Foundation::HRESULT)
+    getter enable_sharing : Proc(INetSharingConfiguration*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTIONTYPE, Win32cr::Foundation::HRESULT)
+    getter get_InternetFirewallEnabled : Proc(INetSharingConfiguration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter disable_internet_firewall : Proc(INetSharingConfiguration*, Win32cr::Foundation::HRESULT)
+    getter enable_internet_firewall : Proc(INetSharingConfiguration*, Win32cr::Foundation::HRESULT)
+    getter get_EnumPortMappings : Proc(INetSharingConfiguration*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTION_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter add_port_mapping : Proc(INetSharingConfiguration*, Win32cr::Foundation::BSTR, UInt8, UInt16, UInt16, UInt32, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::WindowsFirewall::ICS_TARGETTYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_port_mapping : Proc(INetSharingConfiguration*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SharingEnabled, @get_SharingConnectionType, @disable_sharing, @enable_sharing, @get_InternetFirewallEnabled, @disable_internet_firewall, @enable_internet_firewall, @get_EnumPortMappings, @add_port_mapping, @remove_port_mapping)
+    end
+  end
 
   @[Extern]
-  record INetSharingConfiguration, lpVtbl : INetSharingConfigurationVtable* do
+  struct INetSharingConfiguration
     GUID = LibC::GUID.new(0xc08956b6_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetSharingConfigurationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetSharingConfiguration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1403,22 +1487,26 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetSharingEveryConnectionCollectionVtable,
-    query_interface : Proc(INetSharingEveryConnectionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetSharingEveryConnectionCollection*, UInt32),
-    release : Proc(INetSharingEveryConnectionCollection*, UInt32),
-    get_type_info_count : Proc(INetSharingEveryConnectionCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetSharingEveryConnectionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetSharingEveryConnectionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetSharingEveryConnectionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetSharingEveryConnectionCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetSharingEveryConnectionCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct INetSharingEveryConnectionCollectionVtable
+    getter query_interface : Proc(INetSharingEveryConnectionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetSharingEveryConnectionCollection*, UInt32)
+    getter release : Proc(INetSharingEveryConnectionCollection*, UInt32)
+    getter get_type_info_count : Proc(INetSharingEveryConnectionCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetSharingEveryConnectionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetSharingEveryConnectionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetSharingEveryConnectionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetSharingEveryConnectionCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetSharingEveryConnectionCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record INetSharingEveryConnectionCollection, lpVtbl : INetSharingEveryConnectionCollectionVtable* do
+  struct INetSharingEveryConnectionCollection
     GUID = LibC::GUID.new(0x33c4643c_u32, 0x7811_u16, 0x46fa_u16, StaticArray[0xa8_u8, 0x9a_u8, 0x76_u8, 0x85_u8, 0x97_u8, 0xbd_u8, 0x72_u8, 0x23_u8])
+    getter lpVtbl : INetSharingEveryConnectionCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetSharingEveryConnectionCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1450,22 +1538,26 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetSharingPublicConnectionCollectionVtable,
-    query_interface : Proc(INetSharingPublicConnectionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetSharingPublicConnectionCollection*, UInt32),
-    release : Proc(INetSharingPublicConnectionCollection*, UInt32),
-    get_type_info_count : Proc(INetSharingPublicConnectionCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetSharingPublicConnectionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetSharingPublicConnectionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetSharingPublicConnectionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetSharingPublicConnectionCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetSharingPublicConnectionCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct INetSharingPublicConnectionCollectionVtable
+    getter query_interface : Proc(INetSharingPublicConnectionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetSharingPublicConnectionCollection*, UInt32)
+    getter release : Proc(INetSharingPublicConnectionCollection*, UInt32)
+    getter get_type_info_count : Proc(INetSharingPublicConnectionCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetSharingPublicConnectionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetSharingPublicConnectionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetSharingPublicConnectionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetSharingPublicConnectionCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetSharingPublicConnectionCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record INetSharingPublicConnectionCollection, lpVtbl : INetSharingPublicConnectionCollectionVtable* do
+  struct INetSharingPublicConnectionCollection
     GUID = LibC::GUID.new(0x7d7a6355_u32, 0xf372_u16, 0x4971_u16, StaticArray[0xa1_u8, 0x49_u8, 0xbf_u8, 0xc9_u8, 0x27_u8, 0xbe_u8, 0x76_u8, 0x2a_u8])
+    getter lpVtbl : INetSharingPublicConnectionCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetSharingPublicConnectionCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1497,22 +1589,26 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetSharingPrivateConnectionCollectionVtable,
-    query_interface : Proc(INetSharingPrivateConnectionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetSharingPrivateConnectionCollection*, UInt32),
-    release : Proc(INetSharingPrivateConnectionCollection*, UInt32),
-    get_type_info_count : Proc(INetSharingPrivateConnectionCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetSharingPrivateConnectionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetSharingPrivateConnectionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetSharingPrivateConnectionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetSharingPrivateConnectionCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetSharingPrivateConnectionCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct INetSharingPrivateConnectionCollectionVtable
+    getter query_interface : Proc(INetSharingPrivateConnectionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetSharingPrivateConnectionCollection*, UInt32)
+    getter release : Proc(INetSharingPrivateConnectionCollection*, UInt32)
+    getter get_type_info_count : Proc(INetSharingPrivateConnectionCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetSharingPrivateConnectionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetSharingPrivateConnectionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetSharingPrivateConnectionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetSharingPrivateConnectionCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetSharingPrivateConnectionCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record INetSharingPrivateConnectionCollection, lpVtbl : INetSharingPrivateConnectionCollectionVtable* do
+  struct INetSharingPrivateConnectionCollection
     GUID = LibC::GUID.new(0x38ae69e0_u32, 0x4409_u16, 0x402a_u16, StaticArray[0xa2_u8, 0xcb_u8, 0xe9_u8, 0x65_u8, 0xc7_u8, 0x27_u8, 0xf8_u8, 0x40_u8])
+    getter lpVtbl : INetSharingPrivateConnectionCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetSharingPrivateConnectionCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1544,26 +1640,30 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetSharingManagerVtable,
-    query_interface : Proc(INetSharingManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetSharingManager*, UInt32),
-    release : Proc(INetSharingManager*, UInt32),
-    get_type_info_count : Proc(INetSharingManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetSharingManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetSharingManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetSharingManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SharingInstalled : Proc(INetSharingManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EnumPublicConnections : Proc(INetSharingManager*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTION_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    get_EnumPrivateConnections : Proc(INetSharingManager*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTION_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    get_INetSharingConfigurationForINetConnection : Proc(INetSharingManager*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_EnumEveryConnection : Proc(INetSharingManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_NetConnectionProps : Proc(INetSharingManager*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetSharingManagerVtable
+    getter query_interface : Proc(INetSharingManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetSharingManager*, UInt32)
+    getter release : Proc(INetSharingManager*, UInt32)
+    getter get_type_info_count : Proc(INetSharingManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetSharingManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetSharingManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetSharingManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SharingInstalled : Proc(INetSharingManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EnumPublicConnections : Proc(INetSharingManager*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTION_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EnumPrivateConnections : Proc(INetSharingManager*, Win32cr::NetworkManagement::WindowsFirewall::SHARINGCONNECTION_ENUM_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_INetSharingConfigurationForINetConnection : Proc(INetSharingManager*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_EnumEveryConnection : Proc(INetSharingManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_NetConnectionProps : Proc(INetSharingManager*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SharingInstalled, @get_EnumPublicConnections, @get_EnumPrivateConnections, @get_INetSharingConfigurationForINetConnection, @get_EnumEveryConnection, @get_NetConnectionProps)
+    end
+  end
 
   @[Extern]
-  record INetSharingManager, lpVtbl : INetSharingManagerVtable* do
+  struct INetSharingManager
     GUID = LibC::GUID.new(0xc08956b7_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetSharingManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetSharingManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1607,28 +1707,32 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwRemoteAdminSettingsVtable,
-    query_interface : Proc(INetFwRemoteAdminSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwRemoteAdminSettings*, UInt32),
-    release : Proc(INetFwRemoteAdminSettings*, UInt32),
-    get_type_info_count : Proc(INetFwRemoteAdminSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwRemoteAdminSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwRemoteAdminSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwRemoteAdminSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IpVersion : Proc(INetFwRemoteAdminSettings*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION*, Win32cr::Foundation::HRESULT),
-    put_IpVersion : Proc(INetFwRemoteAdminSettings*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::HRESULT),
-    get_Scope : Proc(INetFwRemoteAdminSettings*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE*, Win32cr::Foundation::HRESULT),
-    put_Scope : Proc(INetFwRemoteAdminSettings*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE, Win32cr::Foundation::HRESULT),
-    get_RemoteAddresses : Proc(INetFwRemoteAdminSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteAddresses : Proc(INetFwRemoteAdminSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(INetFwRemoteAdminSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(INetFwRemoteAdminSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct INetFwRemoteAdminSettingsVtable
+    getter query_interface : Proc(INetFwRemoteAdminSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwRemoteAdminSettings*, UInt32)
+    getter release : Proc(INetFwRemoteAdminSettings*, UInt32)
+    getter get_type_info_count : Proc(INetFwRemoteAdminSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwRemoteAdminSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwRemoteAdminSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwRemoteAdminSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IpVersion : Proc(INetFwRemoteAdminSettings*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION*, Win32cr::Foundation::HRESULT)
+    getter put_IpVersion : Proc(INetFwRemoteAdminSettings*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::HRESULT)
+    getter get_Scope : Proc(INetFwRemoteAdminSettings*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE*, Win32cr::Foundation::HRESULT)
+    getter put_Scope : Proc(INetFwRemoteAdminSettings*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE, Win32cr::Foundation::HRESULT)
+    getter get_RemoteAddresses : Proc(INetFwRemoteAdminSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteAddresses : Proc(INetFwRemoteAdminSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(INetFwRemoteAdminSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(INetFwRemoteAdminSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IpVersion, @put_IpVersion, @get_Scope, @put_Scope, @get_RemoteAddresses, @put_RemoteAddresses, @get_Enabled, @put_Enabled)
+    end
+  end
 
   @[Extern]
-  record INetFwRemoteAdminSettings, lpVtbl : INetFwRemoteAdminSettingsVtable* do
+  struct INetFwRemoteAdminSettings
     GUID = LibC::GUID.new(0xd4becddf_u32, 0x6f73_u16, 0x4a83_u16, StaticArray[0xb8_u8, 0x32_u8, 0x9c_u8, 0x66_u8, 0x87_u8, 0x4c_u8, 0xd2_u8, 0xe_u8])
+    getter lpVtbl : INetFwRemoteAdminSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwRemoteAdminSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1678,40 +1782,44 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwIcmpSettingsVtable,
-    query_interface : Proc(INetFwIcmpSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwIcmpSettings*, UInt32),
-    release : Proc(INetFwIcmpSettings*, UInt32),
-    get_type_info_count : Proc(INetFwIcmpSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwIcmpSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwIcmpSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwIcmpSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AllowOutboundDestinationUnreachable : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowOutboundDestinationUnreachable : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowRedirect : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowRedirect : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowInboundEchoRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowInboundEchoRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowOutboundTimeExceeded : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowOutboundTimeExceeded : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowOutboundParameterProblem : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowOutboundParameterProblem : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowOutboundSourceQuench : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowOutboundSourceQuench : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowInboundRouterRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowInboundRouterRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowInboundTimestampRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowInboundTimestampRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowInboundMaskRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowInboundMaskRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AllowOutboundPacketTooBig : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowOutboundPacketTooBig : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct INetFwIcmpSettingsVtable
+    getter query_interface : Proc(INetFwIcmpSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwIcmpSettings*, UInt32)
+    getter release : Proc(INetFwIcmpSettings*, UInt32)
+    getter get_type_info_count : Proc(INetFwIcmpSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwIcmpSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwIcmpSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwIcmpSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AllowOutboundDestinationUnreachable : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowOutboundDestinationUnreachable : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowRedirect : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowRedirect : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowInboundEchoRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowInboundEchoRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowOutboundTimeExceeded : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowOutboundTimeExceeded : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowOutboundParameterProblem : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowOutboundParameterProblem : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowOutboundSourceQuench : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowOutboundSourceQuench : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowInboundRouterRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowInboundRouterRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowInboundTimestampRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowInboundTimestampRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowInboundMaskRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowInboundMaskRequest : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AllowOutboundPacketTooBig : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowOutboundPacketTooBig : Proc(INetFwIcmpSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AllowOutboundDestinationUnreachable, @put_AllowOutboundDestinationUnreachable, @get_AllowRedirect, @put_AllowRedirect, @get_AllowInboundEchoRequest, @put_AllowInboundEchoRequest, @get_AllowOutboundTimeExceeded, @put_AllowOutboundTimeExceeded, @get_AllowOutboundParameterProblem, @put_AllowOutboundParameterProblem, @get_AllowOutboundSourceQuench, @put_AllowOutboundSourceQuench, @get_AllowInboundRouterRequest, @put_AllowInboundRouterRequest, @get_AllowInboundTimestampRequest, @put_AllowInboundTimestampRequest, @get_AllowInboundMaskRequest, @put_AllowInboundMaskRequest, @get_AllowOutboundPacketTooBig, @put_AllowOutboundPacketTooBig)
+    end
+  end
 
   @[Extern]
-  record INetFwIcmpSettings, lpVtbl : INetFwIcmpSettingsVtable* do
+  struct INetFwIcmpSettings
     GUID = LibC::GUID.new(0xa6207b2e_u32, 0x7cdd_u16, 0x426a_u16, StaticArray[0x95_u8, 0x1e_u8, 0x5e_u8, 0x1c_u8, 0xbc_u8, 0x5a_u8, 0xfe_u8, 0xad_u8])
+    getter lpVtbl : INetFwIcmpSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwIcmpSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1797,35 +1905,39 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwOpenPortVtable,
-    query_interface : Proc(INetFwOpenPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwOpenPort*, UInt32),
-    release : Proc(INetFwOpenPort*, UInt32),
-    get_type_info_count : Proc(INetFwOpenPort*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwOpenPort*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwOpenPort*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwOpenPort*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetFwOpenPort*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(INetFwOpenPort*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IpVersion : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION*, Win32cr::Foundation::HRESULT),
-    put_IpVersion : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::HRESULT),
-    get_Protocol : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL*, Win32cr::Foundation::HRESULT),
-    put_Protocol : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL, Win32cr::Foundation::HRESULT),
-    get_Port : Proc(INetFwOpenPort*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Port : Proc(INetFwOpenPort*, Int32, Win32cr::Foundation::HRESULT),
-    get_Scope : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE*, Win32cr::Foundation::HRESULT),
-    put_Scope : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE, Win32cr::Foundation::HRESULT),
-    get_RemoteAddresses : Proc(INetFwOpenPort*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteAddresses : Proc(INetFwOpenPort*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(INetFwOpenPort*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(INetFwOpenPort*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_BuiltIn : Proc(INetFwOpenPort*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct INetFwOpenPortVtable
+    getter query_interface : Proc(INetFwOpenPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwOpenPort*, UInt32)
+    getter release : Proc(INetFwOpenPort*, UInt32)
+    getter get_type_info_count : Proc(INetFwOpenPort*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwOpenPort*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwOpenPort*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwOpenPort*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetFwOpenPort*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(INetFwOpenPort*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IpVersion : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION*, Win32cr::Foundation::HRESULT)
+    getter put_IpVersion : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::HRESULT)
+    getter get_Protocol : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL*, Win32cr::Foundation::HRESULT)
+    getter put_Protocol : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL, Win32cr::Foundation::HRESULT)
+    getter get_Port : Proc(INetFwOpenPort*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Port : Proc(INetFwOpenPort*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Scope : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE*, Win32cr::Foundation::HRESULT)
+    getter put_Scope : Proc(INetFwOpenPort*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE, Win32cr::Foundation::HRESULT)
+    getter get_RemoteAddresses : Proc(INetFwOpenPort*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteAddresses : Proc(INetFwOpenPort*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(INetFwOpenPort*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(INetFwOpenPort*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_BuiltIn : Proc(INetFwOpenPort*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_IpVersion, @put_IpVersion, @get_Protocol, @put_Protocol, @get_Port, @put_Port, @get_Scope, @put_Scope, @get_RemoteAddresses, @put_RemoteAddresses, @get_Enabled, @put_Enabled, @get_BuiltIn)
+    end
+  end
 
   @[Extern]
-  record INetFwOpenPort, lpVtbl : INetFwOpenPortVtable* do
+  struct INetFwOpenPort
     GUID = LibC::GUID.new(0xe0483ba0_u32, 0x47ff_u16, 0x4d9c_u16, StaticArray[0xa6_u8, 0xd6_u8, 0x77_u8, 0x41_u8, 0xd0_u8, 0xb1_u8, 0x95_u8, 0xf7_u8])
+    getter lpVtbl : INetFwOpenPortVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwOpenPort*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1896,25 +2008,29 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwOpenPortsVtable,
-    query_interface : Proc(INetFwOpenPorts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwOpenPorts*, UInt32),
-    release : Proc(INetFwOpenPorts*, UInt32),
-    get_type_info_count : Proc(INetFwOpenPorts*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwOpenPorts*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwOpenPorts*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwOpenPorts*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetFwOpenPorts*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(INetFwOpenPorts*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(INetFwOpenPorts*, Int32, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL, Win32cr::Foundation::HRESULT),
-    item : Proc(INetFwOpenPorts*, Int32, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetFwOpenPorts*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwOpenPortsVtable
+    getter query_interface : Proc(INetFwOpenPorts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwOpenPorts*, UInt32)
+    getter release : Proc(INetFwOpenPorts*, UInt32)
+    getter get_type_info_count : Proc(INetFwOpenPorts*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwOpenPorts*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwOpenPorts*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwOpenPorts*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetFwOpenPorts*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(INetFwOpenPorts*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(INetFwOpenPorts*, Int32, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL, Win32cr::Foundation::HRESULT)
+    getter item : Proc(INetFwOpenPorts*, Int32, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetFwOpenPorts*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @add, @remove, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record INetFwOpenPorts, lpVtbl : INetFwOpenPortsVtable* do
+  struct INetFwOpenPorts
     GUID = LibC::GUID.new(0xc0e9d7fa_u32, 0xe07e_u16, 0x430a_u16, StaticArray[0xb1_u8, 0x9a_u8, 0x9_u8, 0xc_u8, 0xe8_u8, 0x2d_u8, 0x92_u8, 0xe2_u8])
+    getter lpVtbl : INetFwOpenPortsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwOpenPorts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1955,32 +2071,36 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwServiceVtable,
-    query_interface : Proc(INetFwService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwService*, UInt32),
-    release : Proc(INetFwService*, UInt32),
-    get_type_info_count : Proc(INetFwService*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetFwService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SERVICE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Customized : Proc(INetFwService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IpVersion : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION*, Win32cr::Foundation::HRESULT),
-    put_IpVersion : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::HRESULT),
-    get_Scope : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE*, Win32cr::Foundation::HRESULT),
-    put_Scope : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE, Win32cr::Foundation::HRESULT),
-    get_RemoteAddresses : Proc(INetFwService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteAddresses : Proc(INetFwService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(INetFwService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(INetFwService*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_GloballyOpenPorts : Proc(INetFwService*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwServiceVtable
+    getter query_interface : Proc(INetFwService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwService*, UInt32)
+    getter release : Proc(INetFwService*, UInt32)
+    getter get_type_info_count : Proc(INetFwService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetFwService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SERVICE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Customized : Proc(INetFwService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IpVersion : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION*, Win32cr::Foundation::HRESULT)
+    getter put_IpVersion : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::HRESULT)
+    getter get_Scope : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE*, Win32cr::Foundation::HRESULT)
+    getter put_Scope : Proc(INetFwService*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE, Win32cr::Foundation::HRESULT)
+    getter get_RemoteAddresses : Proc(INetFwService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteAddresses : Proc(INetFwService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(INetFwService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(INetFwService*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_GloballyOpenPorts : Proc(INetFwService*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Type, @get_Customized, @get_IpVersion, @put_IpVersion, @get_Scope, @put_Scope, @get_RemoteAddresses, @put_RemoteAddresses, @get_Enabled, @put_Enabled, @get_GloballyOpenPorts)
+    end
+  end
 
   @[Extern]
-  record INetFwService, lpVtbl : INetFwServiceVtable* do
+  struct INetFwService
     GUID = LibC::GUID.new(0x79fd57c8_u32, 0x908e_u16, 0x4a36_u16, StaticArray[0x98_u8, 0x88_u8, 0xd5_u8, 0xb3_u8, 0xf0_u8, 0xa4_u8, 0x44_u8, 0xcf_u8])
+    getter lpVtbl : INetFwServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2042,23 +2162,27 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwServicesVtable,
-    query_interface : Proc(INetFwServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwServices*, UInt32),
-    release : Proc(INetFwServices*, UInt32),
-    get_type_info_count : Proc(INetFwServices*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwServices*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwServices*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwServices*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetFwServices*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(INetFwServices*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SERVICE_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetFwServices*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwServicesVtable
+    getter query_interface : Proc(INetFwServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwServices*, UInt32)
+    getter release : Proc(INetFwServices*, UInt32)
+    getter get_type_info_count : Proc(INetFwServices*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwServices*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwServices*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwServices*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetFwServices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(INetFwServices*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SERVICE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetFwServices*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record INetFwServices, lpVtbl : INetFwServicesVtable* do
+  struct INetFwServices
     GUID = LibC::GUID.new(0x79649bb4_u32, 0x903e_u16, 0x421b_u16, StaticArray[0x94_u8, 0xc9_u8, 0x79_u8, 0x84_u8, 0x8e_u8, 0x79_u8, 0xf6_u8, 0xee_u8])
+    getter lpVtbl : INetFwServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2093,32 +2217,36 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwAuthorizedApplicationVtable,
-    query_interface : Proc(INetFwAuthorizedApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwAuthorizedApplication*, UInt32),
-    release : Proc(INetFwAuthorizedApplication*, UInt32),
-    get_type_info_count : Proc(INetFwAuthorizedApplication*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwAuthorizedApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwAuthorizedApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwAuthorizedApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ProcessImageFileName : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ProcessImageFileName : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IpVersion : Proc(INetFwAuthorizedApplication*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION*, Win32cr::Foundation::HRESULT),
-    put_IpVersion : Proc(INetFwAuthorizedApplication*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::HRESULT),
-    get_Scope : Proc(INetFwAuthorizedApplication*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE*, Win32cr::Foundation::HRESULT),
-    put_Scope : Proc(INetFwAuthorizedApplication*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE, Win32cr::Foundation::HRESULT),
-    get_RemoteAddresses : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteAddresses : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct INetFwAuthorizedApplicationVtable
+    getter query_interface : Proc(INetFwAuthorizedApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwAuthorizedApplication*, UInt32)
+    getter release : Proc(INetFwAuthorizedApplication*, UInt32)
+    getter get_type_info_count : Proc(INetFwAuthorizedApplication*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwAuthorizedApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwAuthorizedApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwAuthorizedApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ProcessImageFileName : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ProcessImageFileName : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IpVersion : Proc(INetFwAuthorizedApplication*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION*, Win32cr::Foundation::HRESULT)
+    getter put_IpVersion : Proc(INetFwAuthorizedApplication*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::HRESULT)
+    getter get_Scope : Proc(INetFwAuthorizedApplication*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE*, Win32cr::Foundation::HRESULT)
+    getter put_Scope : Proc(INetFwAuthorizedApplication*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_SCOPE, Win32cr::Foundation::HRESULT)
+    getter get_RemoteAddresses : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteAddresses : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(INetFwAuthorizedApplication*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_ProcessImageFileName, @put_ProcessImageFileName, @get_IpVersion, @put_IpVersion, @get_Scope, @put_Scope, @get_RemoteAddresses, @put_RemoteAddresses, @get_Enabled, @put_Enabled)
+    end
+  end
 
   @[Extern]
-  record INetFwAuthorizedApplication, lpVtbl : INetFwAuthorizedApplicationVtable* do
+  struct INetFwAuthorizedApplication
     GUID = LibC::GUID.new(0xb5e64ffa_u32, 0xc2c5_u16, 0x444e_u16, StaticArray[0xa3_u8, 0x1_u8, 0xfb_u8, 0x5e_u8, 0x0_u8, 0x1_u8, 0x80_u8, 0x50_u8])
+    getter lpVtbl : INetFwAuthorizedApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwAuthorizedApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2180,25 +2308,29 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwAuthorizedApplicationsVtable,
-    query_interface : Proc(INetFwAuthorizedApplications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwAuthorizedApplications*, UInt32),
-    release : Proc(INetFwAuthorizedApplications*, UInt32),
-    get_type_info_count : Proc(INetFwAuthorizedApplications*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwAuthorizedApplications*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwAuthorizedApplications*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwAuthorizedApplications*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetFwAuthorizedApplications*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(INetFwAuthorizedApplications*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(INetFwAuthorizedApplications*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    item : Proc(INetFwAuthorizedApplications*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetFwAuthorizedApplications*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwAuthorizedApplicationsVtable
+    getter query_interface : Proc(INetFwAuthorizedApplications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwAuthorizedApplications*, UInt32)
+    getter release : Proc(INetFwAuthorizedApplications*, UInt32)
+    getter get_type_info_count : Proc(INetFwAuthorizedApplications*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwAuthorizedApplications*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwAuthorizedApplications*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwAuthorizedApplications*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetFwAuthorizedApplications*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(INetFwAuthorizedApplications*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(INetFwAuthorizedApplications*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter item : Proc(INetFwAuthorizedApplications*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetFwAuthorizedApplications*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @add, @remove, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record INetFwAuthorizedApplications, lpVtbl : INetFwAuthorizedApplicationsVtable* do
+  struct INetFwAuthorizedApplications
     GUID = LibC::GUID.new(0x644efd52_u32, 0xccf9_u16, 0x486c_u16, StaticArray[0x97_u8, 0xa2_u8, 0x39_u8, 0xf3_u8, 0x52_u8, 0x57_u8, 0xb_u8, 0x30_u8])
+    getter lpVtbl : INetFwAuthorizedApplicationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwAuthorizedApplications*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2239,56 +2371,60 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwRuleVtable,
-    query_interface : Proc(INetFwRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwRule*, UInt32),
-    release : Proc(INetFwRule*, UInt32),
-    get_type_info_count : Proc(INetFwRule*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationName : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationName : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceName : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceName : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Protocol : Proc(INetFwRule*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Protocol : Proc(INetFwRule*, Int32, Win32cr::Foundation::HRESULT),
-    get_LocalPorts : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalPorts : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RemotePorts : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemotePorts : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalAddresses : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalAddresses : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RemoteAddresses : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteAddresses : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IcmpTypesAndCodes : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_IcmpTypesAndCodes : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Direction : Proc(INetFwRule*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION*, Win32cr::Foundation::HRESULT),
-    put_Direction : Proc(INetFwRule*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION, Win32cr::Foundation::HRESULT),
-    get_Interfaces : Proc(INetFwRule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Interfaces : Proc(INetFwRule*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_InterfaceTypes : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_InterfaceTypes : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(INetFwRule*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(INetFwRule*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Grouping : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Grouping : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Profiles : Proc(INetFwRule*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Profiles : Proc(INetFwRule*, Int32, Win32cr::Foundation::HRESULT),
-    get_EdgeTraversal : Proc(INetFwRule*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EdgeTraversal : Proc(INetFwRule*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Action : Proc(INetFwRule*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT),
-    put_Action : Proc(INetFwRule*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT)
-
+  struct INetFwRuleVtable
+    getter query_interface : Proc(INetFwRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwRule*, UInt32)
+    getter release : Proc(INetFwRule*, UInt32)
+    getter get_type_info_count : Proc(INetFwRule*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationName : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationName : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceName : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceName : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Protocol : Proc(INetFwRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Protocol : Proc(INetFwRule*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LocalPorts : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalPorts : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemotePorts : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemotePorts : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalAddresses : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalAddresses : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemoteAddresses : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteAddresses : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IcmpTypesAndCodes : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_IcmpTypesAndCodes : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Direction : Proc(INetFwRule*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION*, Win32cr::Foundation::HRESULT)
+    getter put_Direction : Proc(INetFwRule*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter get_Interfaces : Proc(INetFwRule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Interfaces : Proc(INetFwRule*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_InterfaceTypes : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_InterfaceTypes : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(INetFwRule*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(INetFwRule*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Grouping : Proc(INetFwRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Grouping : Proc(INetFwRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Profiles : Proc(INetFwRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Profiles : Proc(INetFwRule*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EdgeTraversal : Proc(INetFwRule*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EdgeTraversal : Proc(INetFwRule*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Action : Proc(INetFwRule*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT)
+    getter put_Action : Proc(INetFwRule*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationName, @put_ApplicationName, @get_ServiceName, @put_ServiceName, @get_Protocol, @put_Protocol, @get_LocalPorts, @put_LocalPorts, @get_RemotePorts, @put_RemotePorts, @get_LocalAddresses, @put_LocalAddresses, @get_RemoteAddresses, @put_RemoteAddresses, @get_IcmpTypesAndCodes, @put_IcmpTypesAndCodes, @get_Direction, @put_Direction, @get_Interfaces, @put_Interfaces, @get_InterfaceTypes, @put_InterfaceTypes, @get_Enabled, @put_Enabled, @get_Grouping, @put_Grouping, @get_Profiles, @put_Profiles, @get_EdgeTraversal, @put_EdgeTraversal, @get_Action, @put_Action)
+    end
+  end
 
   @[Extern]
-  record INetFwRule, lpVtbl : INetFwRuleVtable* do
+  struct INetFwRule
     GUID = LibC::GUID.new(0xaf230d27_u32, 0xbaba_u16, 0x4e42_u16, StaticArray[0xac_u8, 0xed_u8, 0xf5_u8, 0x24_u8, 0xf2_u8, 0x2c_u8, 0xfc_u8, 0xe2_u8])
+    getter lpVtbl : INetFwRuleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwRule*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2422,58 +2558,62 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwRule2Vtable,
-    query_interface : Proc(INetFwRule2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwRule2*, UInt32),
-    release : Proc(INetFwRule2*, UInt32),
-    get_type_info_count : Proc(INetFwRule2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwRule2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwRule2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwRule2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationName : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationName : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceName : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceName : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Protocol : Proc(INetFwRule2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Protocol : Proc(INetFwRule2*, Int32, Win32cr::Foundation::HRESULT),
-    get_LocalPorts : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalPorts : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RemotePorts : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemotePorts : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalAddresses : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalAddresses : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RemoteAddresses : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteAddresses : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IcmpTypesAndCodes : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_IcmpTypesAndCodes : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Direction : Proc(INetFwRule2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION*, Win32cr::Foundation::HRESULT),
-    put_Direction : Proc(INetFwRule2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION, Win32cr::Foundation::HRESULT),
-    get_Interfaces : Proc(INetFwRule2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Interfaces : Proc(INetFwRule2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_InterfaceTypes : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_InterfaceTypes : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(INetFwRule2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(INetFwRule2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Grouping : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Grouping : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Profiles : Proc(INetFwRule2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Profiles : Proc(INetFwRule2*, Int32, Win32cr::Foundation::HRESULT),
-    get_EdgeTraversal : Proc(INetFwRule2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EdgeTraversal : Proc(INetFwRule2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Action : Proc(INetFwRule2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT),
-    put_Action : Proc(INetFwRule2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT),
-    get_EdgeTraversalOptions : Proc(INetFwRule2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EdgeTraversalOptions : Proc(INetFwRule2*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct INetFwRule2Vtable
+    getter query_interface : Proc(INetFwRule2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwRule2*, UInt32)
+    getter release : Proc(INetFwRule2*, UInt32)
+    getter get_type_info_count : Proc(INetFwRule2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwRule2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwRule2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwRule2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationName : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationName : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceName : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceName : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Protocol : Proc(INetFwRule2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Protocol : Proc(INetFwRule2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LocalPorts : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalPorts : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemotePorts : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemotePorts : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalAddresses : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalAddresses : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemoteAddresses : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteAddresses : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IcmpTypesAndCodes : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_IcmpTypesAndCodes : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Direction : Proc(INetFwRule2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION*, Win32cr::Foundation::HRESULT)
+    getter put_Direction : Proc(INetFwRule2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter get_Interfaces : Proc(INetFwRule2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Interfaces : Proc(INetFwRule2*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_InterfaceTypes : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_InterfaceTypes : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(INetFwRule2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(INetFwRule2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Grouping : Proc(INetFwRule2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Grouping : Proc(INetFwRule2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Profiles : Proc(INetFwRule2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Profiles : Proc(INetFwRule2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EdgeTraversal : Proc(INetFwRule2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EdgeTraversal : Proc(INetFwRule2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Action : Proc(INetFwRule2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT)
+    getter put_Action : Proc(INetFwRule2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT)
+    getter get_EdgeTraversalOptions : Proc(INetFwRule2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EdgeTraversalOptions : Proc(INetFwRule2*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationName, @put_ApplicationName, @get_ServiceName, @put_ServiceName, @get_Protocol, @put_Protocol, @get_LocalPorts, @put_LocalPorts, @get_RemotePorts, @put_RemotePorts, @get_LocalAddresses, @put_LocalAddresses, @get_RemoteAddresses, @put_RemoteAddresses, @get_IcmpTypesAndCodes, @put_IcmpTypesAndCodes, @get_Direction, @put_Direction, @get_Interfaces, @put_Interfaces, @get_InterfaceTypes, @put_InterfaceTypes, @get_Enabled, @put_Enabled, @get_Grouping, @put_Grouping, @get_Profiles, @put_Profiles, @get_EdgeTraversal, @put_EdgeTraversal, @get_Action, @put_Action, @get_EdgeTraversalOptions, @put_EdgeTraversalOptions)
+    end
+  end
 
   @[Extern]
-  record INetFwRule2, lpVtbl : INetFwRule2Vtable* do
+  struct INetFwRule2
     GUID = LibC::GUID.new(0x9c27c8da_u32, 0x189b_u16, 0x4dde_u16, StaticArray[0x89_u8, 0xf7_u8, 0x8b_u8, 0x39_u8, 0xa3_u8, 0x16_u8, 0x78_u8, 0x2c_u8])
+    getter lpVtbl : INetFwRule2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwRule2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2613,70 +2753,74 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwRule3Vtable,
-    query_interface : Proc(INetFwRule3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwRule3*, UInt32),
-    release : Proc(INetFwRule3*, UInt32),
-    get_type_info_count : Proc(INetFwRule3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwRule3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwRule3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwRule3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ApplicationName : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ApplicationName : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceName : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceName : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Protocol : Proc(INetFwRule3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Protocol : Proc(INetFwRule3*, Int32, Win32cr::Foundation::HRESULT),
-    get_LocalPorts : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalPorts : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RemotePorts : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemotePorts : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalAddresses : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalAddresses : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RemoteAddresses : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteAddresses : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IcmpTypesAndCodes : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_IcmpTypesAndCodes : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Direction : Proc(INetFwRule3*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION*, Win32cr::Foundation::HRESULT),
-    put_Direction : Proc(INetFwRule3*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION, Win32cr::Foundation::HRESULT),
-    get_Interfaces : Proc(INetFwRule3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Interfaces : Proc(INetFwRule3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_InterfaceTypes : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_InterfaceTypes : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(INetFwRule3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(INetFwRule3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Grouping : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Grouping : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Profiles : Proc(INetFwRule3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Profiles : Proc(INetFwRule3*, Int32, Win32cr::Foundation::HRESULT),
-    get_EdgeTraversal : Proc(INetFwRule3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EdgeTraversal : Proc(INetFwRule3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Action : Proc(INetFwRule3*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT),
-    put_Action : Proc(INetFwRule3*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT),
-    get_EdgeTraversalOptions : Proc(INetFwRule3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EdgeTraversalOptions : Proc(INetFwRule3*, Int32, Win32cr::Foundation::HRESULT),
-    get_LocalAppPackageId : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalAppPackageId : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalUserOwner : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalUserOwner : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalUserAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalUserAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RemoteUserAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteUserAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RemoteMachineAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RemoteMachineAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SecureFlags : Proc(INetFwRule3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SecureFlags : Proc(INetFwRule3*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct INetFwRule3Vtable
+    getter query_interface : Proc(INetFwRule3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwRule3*, UInt32)
+    getter release : Proc(INetFwRule3*, UInt32)
+    getter get_type_info_count : Proc(INetFwRule3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwRule3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwRule3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwRule3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationName : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ApplicationName : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceName : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceName : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Protocol : Proc(INetFwRule3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Protocol : Proc(INetFwRule3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LocalPorts : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalPorts : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemotePorts : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemotePorts : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalAddresses : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalAddresses : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemoteAddresses : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteAddresses : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IcmpTypesAndCodes : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_IcmpTypesAndCodes : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Direction : Proc(INetFwRule3*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION*, Win32cr::Foundation::HRESULT)
+    getter put_Direction : Proc(INetFwRule3*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_RULE_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter get_Interfaces : Proc(INetFwRule3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Interfaces : Proc(INetFwRule3*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_InterfaceTypes : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_InterfaceTypes : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(INetFwRule3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(INetFwRule3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Grouping : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Grouping : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Profiles : Proc(INetFwRule3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Profiles : Proc(INetFwRule3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EdgeTraversal : Proc(INetFwRule3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EdgeTraversal : Proc(INetFwRule3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Action : Proc(INetFwRule3*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT)
+    getter put_Action : Proc(INetFwRule3*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT)
+    getter get_EdgeTraversalOptions : Proc(INetFwRule3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EdgeTraversalOptions : Proc(INetFwRule3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LocalAppPackageId : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalAppPackageId : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalUserOwner : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalUserOwner : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalUserAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalUserAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemoteUserAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteUserAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemoteMachineAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteMachineAuthorizedList : Proc(INetFwRule3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SecureFlags : Proc(INetFwRule3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SecureFlags : Proc(INetFwRule3*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Description, @put_Description, @get_ApplicationName, @put_ApplicationName, @get_ServiceName, @put_ServiceName, @get_Protocol, @put_Protocol, @get_LocalPorts, @put_LocalPorts, @get_RemotePorts, @put_RemotePorts, @get_LocalAddresses, @put_LocalAddresses, @get_RemoteAddresses, @put_RemoteAddresses, @get_IcmpTypesAndCodes, @put_IcmpTypesAndCodes, @get_Direction, @put_Direction, @get_Interfaces, @put_Interfaces, @get_InterfaceTypes, @put_InterfaceTypes, @get_Enabled, @put_Enabled, @get_Grouping, @put_Grouping, @get_Profiles, @put_Profiles, @get_EdgeTraversal, @put_EdgeTraversal, @get_Action, @put_Action, @get_EdgeTraversalOptions, @put_EdgeTraversalOptions, @get_LocalAppPackageId, @put_LocalAppPackageId, @get_LocalUserOwner, @put_LocalUserOwner, @get_LocalUserAuthorizedList, @put_LocalUserAuthorizedList, @get_RemoteUserAuthorizedList, @put_RemoteUserAuthorizedList, @get_RemoteMachineAuthorizedList, @put_RemoteMachineAuthorizedList, @get_SecureFlags, @put_SecureFlags)
+    end
+  end
 
   @[Extern]
-  record INetFwRule3, lpVtbl : INetFwRule3Vtable* do
+  struct INetFwRule3
     GUID = LibC::GUID.new(0xb21563ff_u32, 0xd696_u16, 0x4222_u16, StaticArray[0xab_u8, 0x46_u8, 0x4e_u8, 0x89_u8, 0xb7_u8, 0x3a_u8, 0xb3_u8, 0x4a_u8])
+    getter lpVtbl : INetFwRule3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwRule3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2852,25 +2996,29 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwRulesVtable,
-    query_interface : Proc(INetFwRules*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwRules*, UInt32),
-    release : Proc(INetFwRules*, UInt32),
-    get_type_info_count : Proc(INetFwRules*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwRules*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwRules*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwRules*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetFwRules*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(INetFwRules*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(INetFwRules*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    item : Proc(INetFwRules*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetFwRules*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwRulesVtable
+    getter query_interface : Proc(INetFwRules*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwRules*, UInt32)
+    getter release : Proc(INetFwRules*, UInt32)
+    getter get_type_info_count : Proc(INetFwRules*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwRules*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwRules*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwRules*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetFwRules*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(INetFwRules*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(INetFwRules*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter item : Proc(INetFwRules*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetFwRules*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @add, @remove, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record INetFwRules, lpVtbl : INetFwRulesVtable* do
+  struct INetFwRules
     GUID = LibC::GUID.new(0x9c4c6277_u32, 0x5027_u16, 0x441e_u16, StaticArray[0xaf_u8, 0xae_u8, 0xca_u8, 0x1f_u8, 0x54_u8, 0x2d_u8, 0xa0_u8, 0x9_u8])
+    getter lpVtbl : INetFwRulesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwRules*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2911,23 +3059,27 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwServiceRestrictionVtable,
-    query_interface : Proc(INetFwServiceRestriction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwServiceRestriction*, UInt32),
-    release : Proc(INetFwServiceRestriction*, UInt32),
-    get_type_info_count : Proc(INetFwServiceRestriction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwServiceRestriction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwServiceRestriction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwServiceRestriction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    restrict_service : Proc(INetFwServiceRestriction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    service_restricted : Proc(INetFwServiceRestriction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Rules : Proc(INetFwServiceRestriction*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwServiceRestrictionVtable
+    getter query_interface : Proc(INetFwServiceRestriction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwServiceRestriction*, UInt32)
+    getter release : Proc(INetFwServiceRestriction*, UInt32)
+    getter get_type_info_count : Proc(INetFwServiceRestriction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwServiceRestriction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwServiceRestriction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwServiceRestriction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter restrict_service : Proc(INetFwServiceRestriction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter service_restricted : Proc(INetFwServiceRestriction*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Rules : Proc(INetFwServiceRestriction*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @restrict_service, @service_restricted, @get_Rules)
+    end
+  end
 
   @[Extern]
-  record INetFwServiceRestriction, lpVtbl : INetFwServiceRestrictionVtable* do
+  struct INetFwServiceRestriction
     GUID = LibC::GUID.new(0x8267bbe3_u32, 0xf890_u16, 0x491c_u16, StaticArray[0xb7_u8, 0xb6_u8, 0x2d_u8, 0xb1_u8, 0xef_u8, 0xe_u8, 0x5d_u8, 0x2b_u8])
+    getter lpVtbl : INetFwServiceRestrictionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwServiceRestriction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2962,34 +3114,38 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwProfileVtable,
-    query_interface : Proc(INetFwProfile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwProfile*, UInt32),
-    release : Proc(INetFwProfile*, UInt32),
-    get_type_info_count : Proc(INetFwProfile*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwProfile*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwProfile*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwProfile*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(INetFwProfile*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_FirewallEnabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_FirewallEnabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ExceptionsNotAllowed : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ExceptionsNotAllowed : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_NotificationsDisabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_NotificationsDisabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UnicastResponsesToMulticastBroadcastDisabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UnicastResponsesToMulticastBroadcastDisabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RemoteAdminSettings : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT),
-    get_IcmpSettings : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT),
-    get_GloballyOpenPorts : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT),
-    get_Services : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT),
-    get_AuthorizedApplications : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwProfileVtable
+    getter query_interface : Proc(INetFwProfile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwProfile*, UInt32)
+    getter release : Proc(INetFwProfile*, UInt32)
+    getter get_type_info_count : Proc(INetFwProfile*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwProfile*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwProfile*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwProfile*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(INetFwProfile*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_FirewallEnabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_FirewallEnabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ExceptionsNotAllowed : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ExceptionsNotAllowed : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_NotificationsDisabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_NotificationsDisabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UnicastResponsesToMulticastBroadcastDisabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UnicastResponsesToMulticastBroadcastDisabled : Proc(INetFwProfile*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RemoteAdminSettings : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IcmpSettings : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_GloballyOpenPorts : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Services : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AuthorizedApplications : Proc(INetFwProfile*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_FirewallEnabled, @put_FirewallEnabled, @get_ExceptionsNotAllowed, @put_ExceptionsNotAllowed, @get_NotificationsDisabled, @put_NotificationsDisabled, @get_UnicastResponsesToMulticastBroadcastDisabled, @put_UnicastResponsesToMulticastBroadcastDisabled, @get_RemoteAdminSettings, @get_IcmpSettings, @get_GloballyOpenPorts, @get_Services, @get_AuthorizedApplications)
+    end
+  end
 
   @[Extern]
-  record INetFwProfile, lpVtbl : INetFwProfileVtable* do
+  struct INetFwProfile
     GUID = LibC::GUID.new(0x174a0dda_u32, 0xe9f9_u16, 0x449d_u16, StaticArray[0x99_u8, 0x3b_u8, 0x21_u8, 0xab_u8, 0x66_u8, 0x7c_u8, 0xa4_u8, 0x56_u8])
+    getter lpVtbl : INetFwProfileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwProfile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3057,22 +3213,26 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwPolicyVtable,
-    query_interface : Proc(INetFwPolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwPolicy*, UInt32),
-    release : Proc(INetFwPolicy*, UInt32),
-    get_type_info_count : Proc(INetFwPolicy*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwPolicy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwPolicy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwPolicy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CurrentProfile : Proc(INetFwPolicy*, Void**, Win32cr::Foundation::HRESULT),
-    get_profile_by_type : Proc(INetFwPolicy*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwPolicyVtable
+    getter query_interface : Proc(INetFwPolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwPolicy*, UInt32)
+    getter release : Proc(INetFwPolicy*, UInt32)
+    getter get_type_info_count : Proc(INetFwPolicy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwPolicy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwPolicy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwPolicy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProfile : Proc(INetFwPolicy*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_profile_by_type : Proc(INetFwPolicy*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CurrentProfile, @get_profile_by_type)
+    end
+  end
 
   @[Extern]
-  record INetFwPolicy, lpVtbl : INetFwPolicyVtable* do
+  struct INetFwPolicy
     GUID = LibC::GUID.new(0xd46d2478_u32, 0x9ac9_u16, 0x4008_u16, StaticArray[0x9d_u8, 0xc7_u8, 0x55_u8, 0x63_u8, 0xce_u8, 0x55_u8, 0x36_u8, 0xcc_u8])
+    getter lpVtbl : INetFwPolicyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwPolicy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3104,42 +3264,46 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwPolicy2Vtable,
-    query_interface : Proc(INetFwPolicy2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwPolicy2*, UInt32),
-    release : Proc(INetFwPolicy2*, UInt32),
-    get_type_info_count : Proc(INetFwPolicy2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwPolicy2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwPolicy2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwPolicy2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CurrentProfileTypes : Proc(INetFwPolicy2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FirewallEnabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_FirewallEnabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ExcludedInterfaces : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ExcludedInterfaces : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_BlockAllInboundTraffic : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_BlockAllInboundTraffic : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_NotificationsDisabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_NotificationsDisabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UnicastResponsesToMulticastBroadcastDisabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UnicastResponsesToMulticastBroadcastDisabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Rules : Proc(INetFwPolicy2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ServiceRestriction : Proc(INetFwPolicy2*, Void**, Win32cr::Foundation::HRESULT),
-    enable_rule_group : Proc(INetFwPolicy2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    is_rule_group_enabled : Proc(INetFwPolicy2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    restore_local_firewall_defaults : Proc(INetFwPolicy2*, Win32cr::Foundation::HRESULT),
-    get_DefaultInboundAction : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT),
-    put_DefaultInboundAction : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT),
-    get_DefaultOutboundAction : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT),
-    put_DefaultOutboundAction : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT),
-    get_IsRuleGroupCurrentlyEnabled : Proc(INetFwPolicy2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_LocalPolicyModifyState : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_MODIFY_STATE*, Win32cr::Foundation::HRESULT)
-
+  struct INetFwPolicy2Vtable
+    getter query_interface : Proc(INetFwPolicy2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwPolicy2*, UInt32)
+    getter release : Proc(INetFwPolicy2*, UInt32)
+    getter get_type_info_count : Proc(INetFwPolicy2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwPolicy2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwPolicy2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwPolicy2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProfileTypes : Proc(INetFwPolicy2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FirewallEnabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_FirewallEnabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ExcludedInterfaces : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ExcludedInterfaces : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_BlockAllInboundTraffic : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_BlockAllInboundTraffic : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_NotificationsDisabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_NotificationsDisabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UnicastResponsesToMulticastBroadcastDisabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UnicastResponsesToMulticastBroadcastDisabled : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Rules : Proc(INetFwPolicy2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ServiceRestriction : Proc(INetFwPolicy2*, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_rule_group : Proc(INetFwPolicy2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter is_rule_group_enabled : Proc(INetFwPolicy2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter restore_local_firewall_defaults : Proc(INetFwPolicy2*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultInboundAction : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultInboundAction : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT)
+    getter get_DefaultOutboundAction : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultOutboundAction : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE2, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_ACTION, Win32cr::Foundation::HRESULT)
+    getter get_IsRuleGroupCurrentlyEnabled : Proc(INetFwPolicy2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_LocalPolicyModifyState : Proc(INetFwPolicy2*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_MODIFY_STATE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CurrentProfileTypes, @get_FirewallEnabled, @put_FirewallEnabled, @get_ExcludedInterfaces, @put_ExcludedInterfaces, @get_BlockAllInboundTraffic, @put_BlockAllInboundTraffic, @get_NotificationsDisabled, @put_NotificationsDisabled, @get_UnicastResponsesToMulticastBroadcastDisabled, @put_UnicastResponsesToMulticastBroadcastDisabled, @get_Rules, @get_ServiceRestriction, @enable_rule_group, @is_rule_group_enabled, @restore_local_firewall_defaults, @get_DefaultInboundAction, @put_DefaultInboundAction, @get_DefaultOutboundAction, @put_DefaultOutboundAction, @get_IsRuleGroupCurrentlyEnabled, @get_LocalPolicyModifyState)
+    end
+  end
 
   @[Extern]
-  record INetFwPolicy2, lpVtbl : INetFwPolicy2Vtable* do
+  struct INetFwPolicy2
     GUID = LibC::GUID.new(0x98325047_u32, 0xc671_u16, 0x4174_u16, StaticArray[0x8d_u8, 0x81_u8, 0xde_u8, 0xfc_u8, 0xd3_u8, 0xf0_u8, 0x31_u8, 0x86_u8])
+    getter lpVtbl : INetFwPolicy2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwPolicy2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3231,25 +3395,29 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwMgrVtable,
-    query_interface : Proc(INetFwMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwMgr*, UInt32),
-    release : Proc(INetFwMgr*, UInt32),
-    get_type_info_count : Proc(INetFwMgr*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwMgr*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwMgr*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwMgr*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_LocalPolicy : Proc(INetFwMgr*, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentProfileType : Proc(INetFwMgr*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE*, Win32cr::Foundation::HRESULT),
-    restore_defaults : Proc(INetFwMgr*, Win32cr::Foundation::HRESULT),
-    is_port_allowed : Proc(INetFwMgr*, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Int32, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    is_icmp_type_allowed : Proc(INetFwMgr*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::BSTR, UInt8, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct INetFwMgrVtable
+    getter query_interface : Proc(INetFwMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwMgr*, UInt32)
+    getter release : Proc(INetFwMgr*, UInt32)
+    getter get_type_info_count : Proc(INetFwMgr*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwMgr*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwMgr*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwMgr*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_LocalPolicy : Proc(INetFwMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentProfileType : Proc(INetFwMgr*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_PROFILE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter restore_defaults : Proc(INetFwMgr*, Win32cr::Foundation::HRESULT)
+    getter is_port_allowed : Proc(INetFwMgr*, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Int32, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_PROTOCOL, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter is_icmp_type_allowed : Proc(INetFwMgr*, Win32cr::NetworkManagement::WindowsFirewall::NET_FW_IP_VERSION, Win32cr::Foundation::BSTR, UInt8, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_LocalPolicy, @get_CurrentProfileType, @restore_defaults, @is_port_allowed, @is_icmp_type_allowed)
+    end
+  end
 
   @[Extern]
-  record INetFwMgr, lpVtbl : INetFwMgrVtable* do
+  struct INetFwMgr
     GUID = LibC::GUID.new(0xf7898af5_u32, 0xcac4_u16, 0x4632_u16, StaticArray[0xa2_u8, 0xec_u8, 0xda_u8, 0x6_u8, 0xe5_u8, 0x11_u8, 0x1a_u8, 0xf2_u8])
+    getter lpVtbl : INetFwMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3290,25 +3458,29 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwProductVtable,
-    query_interface : Proc(INetFwProduct*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwProduct*, UInt32),
-    release : Proc(INetFwProduct*, UInt32),
-    get_type_info_count : Proc(INetFwProduct*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwProduct*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwProduct*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwProduct*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RuleCategories : Proc(INetFwProduct*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_RuleCategories : Proc(INetFwProduct*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(INetFwProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(INetFwProduct*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PathToSignedProductExe : Proc(INetFwProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct INetFwProductVtable
+    getter query_interface : Proc(INetFwProduct*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwProduct*, UInt32)
+    getter release : Proc(INetFwProduct*, UInt32)
+    getter get_type_info_count : Proc(INetFwProduct*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwProduct*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwProduct*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwProduct*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RuleCategories : Proc(INetFwProduct*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_RuleCategories : Proc(INetFwProduct*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(INetFwProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(INetFwProduct*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PathToSignedProductExe : Proc(INetFwProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RuleCategories, @put_RuleCategories, @get_DisplayName, @put_DisplayName, @get_PathToSignedProductExe)
+    end
+  end
 
   @[Extern]
-  record INetFwProduct, lpVtbl : INetFwProductVtable* do
+  struct INetFwProduct
     GUID = LibC::GUID.new(0x71881699_u32, 0x18f4_u16, 0x458b_u16, StaticArray[0xb8_u8, 0x92_u8, 0x3f_u8, 0xfc_u8, 0xe5_u8, 0xe0_u8, 0x7f_u8, 0x75_u8])
+    getter lpVtbl : INetFwProductVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwProduct*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3349,24 +3521,28 @@ module Win32cr::NetworkManagement::WindowsFirewall
   end
 
   @[Extern]
-
-  record INetFwProductsVtable,
-    query_interface : Proc(INetFwProducts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetFwProducts*, UInt32),
-    release : Proc(INetFwProducts*, UInt32),
-    get_type_info_count : Proc(INetFwProducts*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetFwProducts*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetFwProducts*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetFwProducts*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(INetFwProducts*, Int32*, Win32cr::Foundation::HRESULT),
-    register : Proc(INetFwProducts*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(INetFwProducts*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(INetFwProducts*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetFwProductsVtable
+    getter query_interface : Proc(INetFwProducts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetFwProducts*, UInt32)
+    getter release : Proc(INetFwProducts*, UInt32)
+    getter get_type_info_count : Proc(INetFwProducts*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetFwProducts*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetFwProducts*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetFwProducts*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(INetFwProducts*, Int32*, Win32cr::Foundation::HRESULT)
+    getter register : Proc(INetFwProducts*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(INetFwProducts*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(INetFwProducts*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @register, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record INetFwProducts, lpVtbl : INetFwProductsVtable* do
+  struct INetFwProducts
     GUID = LibC::GUID.new(0x39eb36e0_u32, 0x2097_u16, 0x40bd_u16, StaticArray[0x8a_u8, 0xf2_u8, 0x63_u8, 0xa1_u8, 0x3b_u8, 0x52_u8, 0x53_u8, 0x62_u8])
+    getter lpVtbl : INetFwProductsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetFwProducts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

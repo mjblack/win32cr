@@ -40,18 +40,22 @@ module Win32cr::UI::LegacyWindowsEnvironmentFeatures
   end
 
   @[Extern]
-
-  record IEmptyVolumeCacheCallBackVtable,
-    query_interface : Proc(IEmptyVolumeCacheCallBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEmptyVolumeCacheCallBack*, UInt32),
-    release : Proc(IEmptyVolumeCacheCallBack*, UInt32),
-    scan_progress : Proc(IEmptyVolumeCacheCallBack*, UInt64, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    purge_progress : Proc(IEmptyVolumeCacheCallBack*, UInt64, UInt64, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IEmptyVolumeCacheCallBackVtable
+    getter query_interface : Proc(IEmptyVolumeCacheCallBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEmptyVolumeCacheCallBack*, UInt32)
+    getter release : Proc(IEmptyVolumeCacheCallBack*, UInt32)
+    getter scan_progress : Proc(IEmptyVolumeCacheCallBack*, UInt64, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter purge_progress : Proc(IEmptyVolumeCacheCallBack*, UInt64, UInt64, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @scan_progress, @purge_progress)
+    end
+  end
 
   @[Extern]
-  record IEmptyVolumeCacheCallBack, lpVtbl : IEmptyVolumeCacheCallBackVtable* do
+  struct IEmptyVolumeCacheCallBack
     GUID = LibC::GUID.new(0x6e793361_u32, 0x73c6_u16, 0x11d0_u16, StaticArray[0x84_u8, 0x69_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x44_u8, 0x29_u8, 0x1_u8])
+    getter lpVtbl : IEmptyVolumeCacheCallBackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEmptyVolumeCacheCallBack*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -71,21 +75,25 @@ module Win32cr::UI::LegacyWindowsEnvironmentFeatures
   end
 
   @[Extern]
-
-  record IEmptyVolumeCacheVtable,
-    query_interface : Proc(IEmptyVolumeCache*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEmptyVolumeCache*, UInt32),
-    release : Proc(IEmptyVolumeCache*, UInt32),
-    initialize__ : Proc(IEmptyVolumeCache*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_space_used : Proc(IEmptyVolumeCache*, UInt64*, Void*, Win32cr::Foundation::HRESULT),
-    purge : Proc(IEmptyVolumeCache*, UInt64, Void*, Win32cr::Foundation::HRESULT),
-    show_properties : Proc(IEmptyVolumeCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(IEmptyVolumeCache*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT)
-
+  struct IEmptyVolumeCacheVtable
+    getter query_interface : Proc(IEmptyVolumeCache*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEmptyVolumeCache*, UInt32)
+    getter release : Proc(IEmptyVolumeCache*, UInt32)
+    getter initialize__ : Proc(IEmptyVolumeCache*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_space_used : Proc(IEmptyVolumeCache*, UInt64*, Void*, Win32cr::Foundation::HRESULT)
+    getter purge : Proc(IEmptyVolumeCache*, UInt64, Void*, Win32cr::Foundation::HRESULT)
+    getter show_properties : Proc(IEmptyVolumeCache*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(IEmptyVolumeCache*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_space_used, @purge, @show_properties, @deactivate)
+    end
+  end
 
   @[Extern]
-  record IEmptyVolumeCache, lpVtbl : IEmptyVolumeCacheVtable* do
+  struct IEmptyVolumeCache
     GUID = LibC::GUID.new(0x8fce5227_u32, 0x4da_u16, 0x11d1_u16, StaticArray[0xa0_u8, 0x4_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x8a_u8, 0xbe_u8, 0x6_u8])
+    getter lpVtbl : IEmptyVolumeCacheVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEmptyVolumeCache*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -114,22 +122,26 @@ module Win32cr::UI::LegacyWindowsEnvironmentFeatures
   end
 
   @[Extern]
-
-  record IEmptyVolumeCache2Vtable,
-    query_interface : Proc(IEmptyVolumeCache2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEmptyVolumeCache2*, UInt32),
-    release : Proc(IEmptyVolumeCache2*, UInt32),
-    initialize__ : Proc(IEmptyVolumeCache2*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_space_used : Proc(IEmptyVolumeCache2*, UInt64*, Void*, Win32cr::Foundation::HRESULT),
-    purge : Proc(IEmptyVolumeCache2*, UInt64, Void*, Win32cr::Foundation::HRESULT),
-    show_properties : Proc(IEmptyVolumeCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(IEmptyVolumeCache2*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT),
-    initialize_ex : Proc(IEmptyVolumeCache2*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT)
-
+  struct IEmptyVolumeCache2Vtable
+    getter query_interface : Proc(IEmptyVolumeCache2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEmptyVolumeCache2*, UInt32)
+    getter release : Proc(IEmptyVolumeCache2*, UInt32)
+    getter initialize__ : Proc(IEmptyVolumeCache2*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_space_used : Proc(IEmptyVolumeCache2*, UInt64*, Void*, Win32cr::Foundation::HRESULT)
+    getter purge : Proc(IEmptyVolumeCache2*, UInt64, Void*, Win32cr::Foundation::HRESULT)
+    getter show_properties : Proc(IEmptyVolumeCache2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(IEmptyVolumeCache2*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter initialize_ex : Proc(IEmptyVolumeCache2*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::UI::LegacyWindowsEnvironmentFeatures::EMPTY_VOLUME_CACHE_FLAGS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_space_used, @purge, @show_properties, @deactivate, @initialize_ex)
+    end
+  end
 
   @[Extern]
-  record IEmptyVolumeCache2, lpVtbl : IEmptyVolumeCache2Vtable* do
+  struct IEmptyVolumeCache2
     GUID = LibC::GUID.new(0x2b7e3ba_u32, 0x4db3_u16, 0x11d2_u16, StaticArray[0xb2_u8, 0xd9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xec_u8, 0x8c_u8])
+    getter lpVtbl : IEmptyVolumeCache2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEmptyVolumeCache2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -161,18 +173,22 @@ module Win32cr::UI::LegacyWindowsEnvironmentFeatures
   end
 
   @[Extern]
-
-  record IReconcileInitiatorVtable,
-    query_interface : Proc(IReconcileInitiator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IReconcileInitiator*, UInt32),
-    release : Proc(IReconcileInitiator*, UInt32),
-    set_abort_callback : Proc(IReconcileInitiator*, Void*, Win32cr::Foundation::HRESULT),
-    set_progress_feedback : Proc(IReconcileInitiator*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IReconcileInitiatorVtable
+    getter query_interface : Proc(IReconcileInitiator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IReconcileInitiator*, UInt32)
+    getter release : Proc(IReconcileInitiator*, UInt32)
+    getter set_abort_callback : Proc(IReconcileInitiator*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_progress_feedback : Proc(IReconcileInitiator*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_abort_callback, @set_progress_feedback)
+    end
+  end
 
   @[Extern]
-  record IReconcileInitiator, lpVtbl : IReconcileInitiatorVtable* do
+  struct IReconcileInitiator
     GUID = LibC::GUID.new(0x99180161_u32, 0xda16_u16, 0x101a_u16, StaticArray[0x93_u8, 0x5c_u8, 0x44_u8, 0x45_u8, 0x53_u8, 0x54_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IReconcileInitiatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IReconcileInitiator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -192,18 +208,22 @@ module Win32cr::UI::LegacyWindowsEnvironmentFeatures
   end
 
   @[Extern]
-
-  record IReconcilableObjectVtable,
-    query_interface : Proc(IReconcilableObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IReconcilableObject*, UInt32),
-    release : Proc(IReconcilableObject*, UInt32),
-    reconcile : Proc(IReconcilableObject*, Void*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND, UInt32, Void**, Int32*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_progress_feedback_max_estimate : Proc(IReconcilableObject*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IReconcilableObjectVtable
+    getter query_interface : Proc(IReconcilableObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IReconcilableObject*, UInt32)
+    getter release : Proc(IReconcilableObject*, UInt32)
+    getter reconcile : Proc(IReconcilableObject*, Void*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND, UInt32, Void**, Int32*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_progress_feedback_max_estimate : Proc(IReconcilableObject*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reconcile, @get_progress_feedback_max_estimate)
+    end
+  end
 
   @[Extern]
-  record IReconcilableObject, lpVtbl : IReconcilableObjectVtable* do
+  struct IReconcilableObject
     GUID = LibC::GUID.new(0x99180162_u32, 0xda16_u16, 0x101a_u16, StaticArray[0x93_u8, 0x5c_u8, 0x44_u8, 0x45_u8, 0x53_u8, 0x54_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IReconcilableObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IReconcilableObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -223,17 +243,21 @@ module Win32cr::UI::LegacyWindowsEnvironmentFeatures
   end
 
   @[Extern]
-
-  record IBriefcaseInitiatorVtable,
-    query_interface : Proc(IBriefcaseInitiator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBriefcaseInitiator*, UInt32),
-    release : Proc(IBriefcaseInitiator*, UInt32),
-    is_moniker_in_briefcase : Proc(IBriefcaseInitiator*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IBriefcaseInitiatorVtable
+    getter query_interface : Proc(IBriefcaseInitiator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBriefcaseInitiator*, UInt32)
+    getter release : Proc(IBriefcaseInitiator*, UInt32)
+    getter is_moniker_in_briefcase : Proc(IBriefcaseInitiator*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_moniker_in_briefcase)
+    end
+  end
 
   @[Extern]
-  record IBriefcaseInitiator, lpVtbl : IBriefcaseInitiatorVtable* do
+  struct IBriefcaseInitiator
     GUID = LibC::GUID.new(0x99180164_u32, 0xda16_u16, 0x101a_u16, StaticArray[0x93_u8, 0x5c_u8, 0x44_u8, 0x45_u8, 0x53_u8, 0x54_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IBriefcaseInitiatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBriefcaseInitiator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -250,20 +274,24 @@ module Win32cr::UI::LegacyWindowsEnvironmentFeatures
   end
 
   @[Extern]
-
-  record IActiveDesktopPVtable,
-    query_interface : Proc(IActiveDesktopP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveDesktopP*, UInt32),
-    release : Proc(IActiveDesktopP*, UInt32),
-    set_safe_mode : Proc(IActiveDesktopP*, UInt32, Win32cr::Foundation::HRESULT),
-    ensure_update_html : Proc(IActiveDesktopP*, Win32cr::Foundation::HRESULT),
-    set_scheme : Proc(IActiveDesktopP*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_scheme : Proc(IActiveDesktopP*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IActiveDesktopPVtable
+    getter query_interface : Proc(IActiveDesktopP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveDesktopP*, UInt32)
+    getter release : Proc(IActiveDesktopP*, UInt32)
+    getter set_safe_mode : Proc(IActiveDesktopP*, UInt32, Win32cr::Foundation::HRESULT)
+    getter ensure_update_html : Proc(IActiveDesktopP*, Win32cr::Foundation::HRESULT)
+    getter set_scheme : Proc(IActiveDesktopP*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_scheme : Proc(IActiveDesktopP*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_safe_mode, @ensure_update_html, @set_scheme, @get_scheme)
+    end
+  end
 
   @[Extern]
-  record IActiveDesktopP, lpVtbl : IActiveDesktopPVtable* do
+  struct IActiveDesktopP
     GUID = LibC::GUID.new(0x52502ee0_u32, 0xec80_u16, 0x11d0_u16, StaticArray[0x89_u8, 0xab_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0x97_u8, 0x2d_u8])
+    getter lpVtbl : IActiveDesktopPVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveDesktopP*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -289,20 +317,24 @@ module Win32cr::UI::LegacyWindowsEnvironmentFeatures
   end
 
   @[Extern]
-
-  record IADesktopP2Vtable,
-    query_interface : Proc(IADesktopP2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADesktopP2*, UInt32),
-    release : Proc(IADesktopP2*, UInt32),
-    re_read_wallpaper : Proc(IADesktopP2*, Win32cr::Foundation::HRESULT),
-    get_ad_object_flags : Proc(IADesktopP2*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    update_all_desktop_subscriptions : Proc(IADesktopP2*, Win32cr::Foundation::HRESULT),
-    make_dynamic_changes : Proc(IADesktopP2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IADesktopP2Vtable
+    getter query_interface : Proc(IADesktopP2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADesktopP2*, UInt32)
+    getter release : Proc(IADesktopP2*, UInt32)
+    getter re_read_wallpaper : Proc(IADesktopP2*, Win32cr::Foundation::HRESULT)
+    getter get_ad_object_flags : Proc(IADesktopP2*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_all_desktop_subscriptions : Proc(IADesktopP2*, Win32cr::Foundation::HRESULT)
+    getter make_dynamic_changes : Proc(IADesktopP2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @re_read_wallpaper, @get_ad_object_flags, @update_all_desktop_subscriptions, @make_dynamic_changes)
+    end
+  end
 
   @[Extern]
-  record IADesktopP2, lpVtbl : IADesktopP2Vtable* do
+  struct IADesktopP2
     GUID = LibC::GUID.new(0xb22754e2_u32, 0x4574_u16, 0x11d1_u16, StaticArray[0x98_u8, 0x88_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xde_u8, 0xac_u8, 0xf9_u8])
+    getter lpVtbl : IADesktopP2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADesktopP2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

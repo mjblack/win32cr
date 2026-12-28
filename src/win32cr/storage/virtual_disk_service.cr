@@ -2427,19 +2427,23 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsProviderPrivateVtable,
-    query_interface : Proc(IVdsProviderPrivate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsProviderPrivate*, UInt32),
-    release : Proc(IVdsProviderPrivate*, UInt32),
-    get_object : Proc(IVdsProviderPrivate*, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    on_load : Proc(IVdsProviderPrivate*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    on_unload : Proc(IVdsProviderPrivate*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IVdsProviderPrivateVtable
+    getter query_interface : Proc(IVdsProviderPrivate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsProviderPrivate*, UInt32)
+    getter release : Proc(IVdsProviderPrivate*, UInt32)
+    getter get_object : Proc(IVdsProviderPrivate*, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter on_load : Proc(IVdsProviderPrivate*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter on_unload : Proc(IVdsProviderPrivate*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_object, @on_load, @on_unload)
+    end
+  end
 
   @[Extern]
-  record IVdsProviderPrivate, lpVtbl : IVdsProviderPrivateVtable* do
+  struct IVdsProviderPrivate
     GUID = LibC::GUID.new(0x11f3cd41_u32, 0xb7e8_u16, 0x48ff_u16, StaticArray[0x94_u8, 0x72_u8, 0x9d_u8, 0xff_u8, 0x1_u8, 0x8a_u8, 0xa2_u8, 0x92_u8])
+    getter lpVtbl : IVdsProviderPrivateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsProviderPrivate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2462,17 +2466,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsHwProviderPrivateVtable,
-    query_interface : Proc(IVdsHwProviderPrivate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsHwProviderPrivate*, UInt32),
-    release : Proc(IVdsHwProviderPrivate*, UInt32),
-    query_if_created_lun : Proc(IVdsHwProviderPrivate*, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsHwProviderPrivateVtable
+    getter query_interface : Proc(IVdsHwProviderPrivate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsHwProviderPrivate*, UInt32)
+    getter release : Proc(IVdsHwProviderPrivate*, UInt32)
+    getter query_if_created_lun : Proc(IVdsHwProviderPrivate*, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_if_created_lun)
+    end
+  end
 
   @[Extern]
-  record IVdsHwProviderPrivate, lpVtbl : IVdsHwProviderPrivateVtable* do
+  struct IVdsHwProviderPrivate
     GUID = LibC::GUID.new(0x98f17bf3_u32, 0x9f33_u16, 0x4f12_u16, StaticArray[0x87_u8, 0x14_u8, 0x8b_u8, 0x40_u8, 0x75_u8, 0x9_u8, 0x2c_u8, 0x2e_u8])
+    getter lpVtbl : IVdsHwProviderPrivateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsHwProviderPrivate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2489,17 +2497,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsHwProviderPrivateMpioVtable,
-    query_interface : Proc(IVdsHwProviderPrivateMpio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsHwProviderPrivateMpio*, UInt32),
-    release : Proc(IVdsHwProviderPrivateMpio*, UInt32),
-    set_all_path_statuses_from_hba_port : Proc(IVdsHwProviderPrivateMpio*, Win32cr::Storage::VirtualDiskService::VDS_HBAPORT_PROP, Win32cr::Storage::VirtualDiskService::VDS_PATH_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IVdsHwProviderPrivateMpioVtable
+    getter query_interface : Proc(IVdsHwProviderPrivateMpio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsHwProviderPrivateMpio*, UInt32)
+    getter release : Proc(IVdsHwProviderPrivateMpio*, UInt32)
+    getter set_all_path_statuses_from_hba_port : Proc(IVdsHwProviderPrivateMpio*, Win32cr::Storage::VirtualDiskService::VDS_HBAPORT_PROP, Win32cr::Storage::VirtualDiskService::VDS_PATH_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_all_path_statuses_from_hba_port)
+    end
+  end
 
   @[Extern]
-  record IVdsHwProviderPrivateMpio, lpVtbl : IVdsHwProviderPrivateMpioVtable* do
+  struct IVdsHwProviderPrivateMpio
     GUID = LibC::GUID.new(0x310a7715_u32, 0xac2b_u16, 0x4c6f_u16, StaticArray[0x98_u8, 0x27_u8, 0x3d_u8, 0x74_u8, 0x2f_u8, 0x35_u8, 0x16_u8, 0x76_u8])
+    getter lpVtbl : IVdsHwProviderPrivateMpioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsHwProviderPrivateMpio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2516,18 +2528,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsAdminVtable,
-    query_interface : Proc(IVdsAdmin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsAdmin*, UInt32),
-    release : Proc(IVdsAdmin*, UInt32),
-    register_provider : Proc(IVdsAdmin*, LibC::GUID, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_PROVIDER_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unregister_provider : Proc(IVdsAdmin*, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IVdsAdminVtable
+    getter query_interface : Proc(IVdsAdmin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsAdmin*, UInt32)
+    getter release : Proc(IVdsAdmin*, UInt32)
+    getter register_provider : Proc(IVdsAdmin*, LibC::GUID, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_PROVIDER_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unregister_provider : Proc(IVdsAdmin*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_provider, @unregister_provider)
+    end
+  end
 
   @[Extern]
-  record IVdsAdmin, lpVtbl : IVdsAdminVtable* do
+  struct IVdsAdmin
     GUID = LibC::GUID.new(0xd188e97d_u32, 0x85aa_u16, 0x4d33_u16, StaticArray[0xab_u8, 0xc6_u8, 0x26_u8, 0x29_u8, 0x9a_u8, 0x10_u8, 0xff_u8, 0xc1_u8])
+    getter lpVtbl : IVdsAdminVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsAdmin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2547,20 +2563,24 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IEnumVdsObjectVtable,
-    query_interface : Proc(IEnumVdsObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumVdsObject*, UInt32),
-    release : Proc(IEnumVdsObject*, UInt32),
-    next__ : Proc(IEnumVdsObject*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumVdsObject*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumVdsObject*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumVdsObject*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumVdsObjectVtable
+    getter query_interface : Proc(IEnumVdsObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumVdsObject*, UInt32)
+    getter release : Proc(IEnumVdsObject*, UInt32)
+    getter next__ : Proc(IEnumVdsObject*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumVdsObject*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumVdsObject*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumVdsObject*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumVdsObject, lpVtbl : IEnumVdsObjectVtable* do
+  struct IEnumVdsObject
     GUID = LibC::GUID.new(0x118610b7_u32, 0x8d94_u16, 0x4030_u16, StaticArray[0xb5_u8, 0xb8_u8, 0x50_u8, 0x8_u8, 0x89_u8, 0x78_u8, 0x8e_u8, 0x4e_u8])
+    getter lpVtbl : IEnumVdsObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumVdsObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2586,19 +2606,23 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsAsyncVtable,
-    query_interface : Proc(IVdsAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsAsync*, UInt32),
-    release : Proc(IVdsAsync*, UInt32),
-    cancel : Proc(IVdsAsync*, Win32cr::Foundation::HRESULT),
-    wait : Proc(IVdsAsync*, Win32cr::Foundation::HRESULT*, Win32cr::Storage::VirtualDiskService::VDS_ASYNC_OUTPUT*, Win32cr::Foundation::HRESULT),
-    query_status : Proc(IVdsAsync*, Win32cr::Foundation::HRESULT*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsAsyncVtable
+    getter query_interface : Proc(IVdsAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsAsync*, UInt32)
+    getter release : Proc(IVdsAsync*, UInt32)
+    getter cancel : Proc(IVdsAsync*, Win32cr::Foundation::HRESULT)
+    getter wait : Proc(IVdsAsync*, Win32cr::Foundation::HRESULT*, Win32cr::Storage::VirtualDiskService::VDS_ASYNC_OUTPUT*, Win32cr::Foundation::HRESULT)
+    getter query_status : Proc(IVdsAsync*, Win32cr::Foundation::HRESULT*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cancel, @wait, @query_status)
+    end
+  end
 
   @[Extern]
-  record IVdsAsync, lpVtbl : IVdsAsyncVtable* do
+  struct IVdsAsync
     GUID = LibC::GUID.new(0xd5d23b6d_u32, 0x5a55_u16, 0x4492_u16, StaticArray[0x98_u8, 0x89_u8, 0x39_u8, 0x7a_u8, 0x3c_u8, 0x2d_u8, 0x2d_u8, 0xbc_u8])
+    getter lpVtbl : IVdsAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2621,17 +2645,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsAdviseSinkVtable,
-    query_interface : Proc(IVdsAdviseSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsAdviseSink*, UInt32),
-    release : Proc(IVdsAdviseSink*, UInt32),
-    on_notify : Proc(IVdsAdviseSink*, Int32, Win32cr::Storage::VirtualDiskService::VDS_NOTIFICATION*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsAdviseSinkVtable
+    getter query_interface : Proc(IVdsAdviseSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsAdviseSink*, UInt32)
+    getter release : Proc(IVdsAdviseSink*, UInt32)
+    getter on_notify : Proc(IVdsAdviseSink*, Int32, Win32cr::Storage::VirtualDiskService::VDS_NOTIFICATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_notify)
+    end
+  end
 
   @[Extern]
-  record IVdsAdviseSink, lpVtbl : IVdsAdviseSinkVtable* do
+  struct IVdsAdviseSink
     GUID = LibC::GUID.new(0x8326cd1d_u32, 0xcf59_u16, 0x4936_u16, StaticArray[0xb7_u8, 0x86_u8, 0x5e_u8, 0xfc_u8, 0x8_u8, 0x79_u8, 0x8e_u8, 0x25_u8])
+    getter lpVtbl : IVdsAdviseSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsAdviseSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2648,17 +2676,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsProviderVtable,
-    query_interface : Proc(IVdsProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsProvider*, UInt32),
-    release : Proc(IVdsProvider*, UInt32),
-    get_properties : Proc(IVdsProvider*, Win32cr::Storage::VirtualDiskService::VDS_PROVIDER_PROP*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsProviderVtable
+    getter query_interface : Proc(IVdsProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsProvider*, UInt32)
+    getter release : Proc(IVdsProvider*, UInt32)
+    getter get_properties : Proc(IVdsProvider*, Win32cr::Storage::VirtualDiskService::VDS_PROVIDER_PROP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties)
+    end
+  end
 
   @[Extern]
-  record IVdsProvider, lpVtbl : IVdsProviderVtable* do
+  struct IVdsProvider
     GUID = LibC::GUID.new(0x10c5e575_u32, 0x7984_u16, 0x4e81_u16, StaticArray[0xa5_u8, 0x6b_u8, 0x43_u8, 0x1f_u8, 0x5f_u8, 0x92_u8, 0xae_u8, 0x42_u8])
+    getter lpVtbl : IVdsProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2675,17 +2707,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsProviderSupportVtable,
-    query_interface : Proc(IVdsProviderSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsProviderSupport*, UInt32),
-    release : Proc(IVdsProviderSupport*, UInt32),
-    get_version_support : Proc(IVdsProviderSupport*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsProviderSupportVtable
+    getter query_interface : Proc(IVdsProviderSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsProviderSupport*, UInt32)
+    getter release : Proc(IVdsProviderSupport*, UInt32)
+    getter get_version_support : Proc(IVdsProviderSupport*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_version_support)
+    end
+  end
 
   @[Extern]
-  record IVdsProviderSupport, lpVtbl : IVdsProviderSupportVtable* do
+  struct IVdsProviderSupport
     GUID = LibC::GUID.new(0x1732be13_u32, 0xe8f9_u16, 0x4a03_u16, StaticArray[0xbf_u8, 0xbc_u8, 0x5f_u8, 0x61_u8, 0x6a_u8, 0xa6_u8, 0x6c_u8, 0xe1_u8])
+    getter lpVtbl : IVdsProviderSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsProviderSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2702,18 +2738,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsSwProviderVtable,
-    query_interface : Proc(IVdsSwProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsSwProvider*, UInt32),
-    release : Proc(IVdsSwProvider*, UInt32),
-    query_packs : Proc(IVdsSwProvider*, Void**, Win32cr::Foundation::HRESULT),
-    create_pack : Proc(IVdsSwProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsSwProviderVtable
+    getter query_interface : Proc(IVdsSwProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsSwProvider*, UInt32)
+    getter release : Proc(IVdsSwProvider*, UInt32)
+    getter query_packs : Proc(IVdsSwProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pack : Proc(IVdsSwProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_packs, @create_pack)
+    end
+  end
 
   @[Extern]
-  record IVdsSwProvider, lpVtbl : IVdsSwProviderVtable* do
+  struct IVdsSwProvider
     GUID = LibC::GUID.new(0x9aa58360_u32, 0xce33_u16, 0x4f92_u16, StaticArray[0xb6_u8, 0x58_u8, 0xed_u8, 0x24_u8, 0xb1_u8, 0x44_u8, 0x25_u8, 0xb8_u8])
+    getter lpVtbl : IVdsSwProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsSwProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2733,26 +2773,30 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsPackVtable,
-    query_interface : Proc(IVdsPack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsPack*, UInt32),
-    release : Proc(IVdsPack*, UInt32),
-    get_properties : Proc(IVdsPack*, Win32cr::Storage::VirtualDiskService::VDS_PACK_PROP*, Win32cr::Foundation::HRESULT),
-    get_provider : Proc(IVdsPack*, Void**, Win32cr::Foundation::HRESULT),
-    query_volumes : Proc(IVdsPack*, Void**, Win32cr::Foundation::HRESULT),
-    query_disks : Proc(IVdsPack*, Void**, Win32cr::Foundation::HRESULT),
-    create_volume : Proc(IVdsPack*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_TYPE, Win32cr::Storage::VirtualDiskService::VDS_INPUT_DISK*, Int32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add_disk : Proc(IVdsPack*, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_PARTITION_STYLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    migrate_disks : Proc(IVdsPack*, LibC::GUID*, Int32, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    replace_disk : Proc(IVdsPack*, LibC::GUID, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    remove_missing_disk : Proc(IVdsPack*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    recover : Proc(IVdsPack*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsPackVtable
+    getter query_interface : Proc(IVdsPack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsPack*, UInt32)
+    getter release : Proc(IVdsPack*, UInt32)
+    getter get_properties : Proc(IVdsPack*, Win32cr::Storage::VirtualDiskService::VDS_PACK_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_provider : Proc(IVdsPack*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_volumes : Proc(IVdsPack*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_disks : Proc(IVdsPack*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_volume : Proc(IVdsPack*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_TYPE, Win32cr::Storage::VirtualDiskService::VDS_INPUT_DISK*, Int32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_disk : Proc(IVdsPack*, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_PARTITION_STYLE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter migrate_disks : Proc(IVdsPack*, LibC::GUID*, Int32, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter replace_disk : Proc(IVdsPack*, LibC::GUID, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_missing_disk : Proc(IVdsPack*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter recover : Proc(IVdsPack*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_provider, @query_volumes, @query_disks, @create_volume, @add_disk, @migrate_disks, @replace_disk, @remove_missing_disk, @recover)
+    end
+  end
 
   @[Extern]
-  record IVdsPack, lpVtbl : IVdsPackVtable* do
+  struct IVdsPack
     GUID = LibC::GUID.new(0x3b69d7f5_u32, 0x9d94_u16, 0x4648_u16, StaticArray[0x91_u8, 0xca_u8, 0x79_u8, 0x93_u8, 0x9b_u8, 0xa2_u8, 0x63_u8, 0xbf_u8])
+    getter lpVtbl : IVdsPackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsPack*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2796,17 +2840,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsPack2Vtable,
-    query_interface : Proc(IVdsPack2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsPack2*, UInt32),
-    release : Proc(IVdsPack2*, UInt32),
-    create_volume2 : Proc(IVdsPack2*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_TYPE, Win32cr::Storage::VirtualDiskService::VDS_INPUT_DISK*, Int32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsPack2Vtable
+    getter query_interface : Proc(IVdsPack2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsPack2*, UInt32)
+    getter release : Proc(IVdsPack2*, UInt32)
+    getter create_volume2 : Proc(IVdsPack2*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_TYPE, Win32cr::Storage::VirtualDiskService::VDS_INPUT_DISK*, Int32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_volume2)
+    end
+  end
 
   @[Extern]
-  record IVdsPack2, lpVtbl : IVdsPack2Vtable* do
+  struct IVdsPack2
     GUID = LibC::GUID.new(0x13b50bff_u32, 0x290a_u16, 0x47dd_u16, StaticArray[0x85_u8, 0x58_u8, 0xb7_u8, 0xc5_u8, 0x8d_u8, 0xb1_u8, 0xa7_u8, 0x1a_u8])
+    getter lpVtbl : IVdsPack2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsPack2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2823,23 +2871,27 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsDiskVtable,
-    query_interface : Proc(IVdsDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsDisk*, UInt32),
-    release : Proc(IVdsDisk*, UInt32),
-    get_properties : Proc(IVdsDisk*, Win32cr::Storage::VirtualDiskService::VDS_DISK_PROP*, Win32cr::Foundation::HRESULT),
-    get_pack : Proc(IVdsDisk*, Void**, Win32cr::Foundation::HRESULT),
-    get_identification_data : Proc(IVdsDisk*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    query_extents : Proc(IVdsDisk*, Win32cr::Storage::VirtualDiskService::VDS_DISK_EXTENT**, Int32*, Win32cr::Foundation::HRESULT),
-    convert_style : Proc(IVdsDisk*, Win32cr::Storage::VirtualDiskService::VDS_PARTITION_STYLE, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(IVdsDisk*, UInt32, Win32cr::Foundation::HRESULT),
-    clear_flags : Proc(IVdsDisk*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVdsDiskVtable
+    getter query_interface : Proc(IVdsDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsDisk*, UInt32)
+    getter release : Proc(IVdsDisk*, UInt32)
+    getter get_properties : Proc(IVdsDisk*, Win32cr::Storage::VirtualDiskService::VDS_DISK_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_pack : Proc(IVdsDisk*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_identification_data : Proc(IVdsDisk*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter query_extents : Proc(IVdsDisk*, Win32cr::Storage::VirtualDiskService::VDS_DISK_EXTENT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter convert_style : Proc(IVdsDisk*, Win32cr::Storage::VirtualDiskService::VDS_PARTITION_STYLE, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(IVdsDisk*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_flags : Proc(IVdsDisk*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_pack, @get_identification_data, @query_extents, @convert_style, @set_flags, @clear_flags)
+    end
+  end
 
   @[Extern]
-  record IVdsDisk, lpVtbl : IVdsDiskVtable* do
+  struct IVdsDisk
     GUID = LibC::GUID.new(0x7e5c822_u32, 0xf00c_u16, 0x47a1_u16, StaticArray[0x8f_u8, 0xce_u8, 0xb2_u8, 0x44_u8, 0xda_u8, 0x56_u8, 0xfd_u8, 0x6_u8])
+    getter lpVtbl : IVdsDiskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsDisk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2874,17 +2926,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsDisk2Vtable,
-    query_interface : Proc(IVdsDisk2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsDisk2*, UInt32),
-    release : Proc(IVdsDisk2*, UInt32),
-    set_san_mode : Proc(IVdsDisk2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IVdsDisk2Vtable
+    getter query_interface : Proc(IVdsDisk2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsDisk2*, UInt32)
+    getter release : Proc(IVdsDisk2*, UInt32)
+    getter set_san_mode : Proc(IVdsDisk2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_san_mode)
+    end
+  end
 
   @[Extern]
-  record IVdsDisk2, lpVtbl : IVdsDisk2Vtable* do
+  struct IVdsDisk2
     GUID = LibC::GUID.new(0x40f73c8b_u32, 0x687d_u16, 0x4a13_u16, StaticArray[0x8d_u8, 0x96_u8, 0x3d_u8, 0x7f_u8, 0x2e_u8, 0x68_u8, 0x39_u8, 0x36_u8])
+    getter lpVtbl : IVdsDisk2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsDisk2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2901,18 +2957,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsDiskOnlineVtable,
-    query_interface : Proc(IVdsDiskOnline*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsDiskOnline*, UInt32),
-    release : Proc(IVdsDiskOnline*, UInt32),
-    online : Proc(IVdsDiskOnline*, Win32cr::Foundation::HRESULT),
-    offline : Proc(IVdsDiskOnline*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsDiskOnlineVtable
+    getter query_interface : Proc(IVdsDiskOnline*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsDiskOnline*, UInt32)
+    getter release : Proc(IVdsDiskOnline*, UInt32)
+    getter online : Proc(IVdsDiskOnline*, Win32cr::Foundation::HRESULT)
+    getter offline : Proc(IVdsDiskOnline*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @online, @offline)
+    end
+  end
 
   @[Extern]
-  record IVdsDiskOnline, lpVtbl : IVdsDiskOnlineVtable* do
+  struct IVdsDiskOnline
     GUID = LibC::GUID.new(0x90681b1d_u32, 0x6a7f_u16, 0x48e8_u16, StaticArray[0x90_u8, 0x61_u8, 0x31_u8, 0xb7_u8, 0xaa_u8, 0x12_u8, 0x53_u8, 0x22_u8])
+    getter lpVtbl : IVdsDiskOnlineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsDiskOnline*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2932,26 +2992,30 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsAdvancedDiskVtable,
-    query_interface : Proc(IVdsAdvancedDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsAdvancedDisk*, UInt32),
-    release : Proc(IVdsAdvancedDisk*, UInt32),
-    get_partition_properties : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_PARTITION_PROP*, Win32cr::Foundation::HRESULT),
-    query_partitions : Proc(IVdsAdvancedDisk*, Win32cr::Storage::VirtualDiskService::VDS_PARTITION_PROP**, Int32*, Win32cr::Foundation::HRESULT),
-    create_partition : Proc(IVdsAdvancedDisk*, UInt64, UInt64, Win32cr::Storage::VirtualDiskService::CREATE_PARTITION_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT),
-    delete_partition : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    change_attributes : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Storage::VirtualDiskService::CHANGE_ATTRIBUTES_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    assign_drive_letter : Proc(IVdsAdvancedDisk*, UInt64, UInt16, Win32cr::Foundation::HRESULT),
-    delete_drive_letter : Proc(IVdsAdvancedDisk*, UInt64, UInt16, Win32cr::Foundation::HRESULT),
-    get_drive_letter : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    format_partition : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_TYPE, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    clean : Proc(IVdsAdvancedDisk*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsAdvancedDiskVtable
+    getter query_interface : Proc(IVdsAdvancedDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsAdvancedDisk*, UInt32)
+    getter release : Proc(IVdsAdvancedDisk*, UInt32)
+    getter get_partition_properties : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_PARTITION_PROP*, Win32cr::Foundation::HRESULT)
+    getter query_partitions : Proc(IVdsAdvancedDisk*, Win32cr::Storage::VirtualDiskService::VDS_PARTITION_PROP**, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_partition : Proc(IVdsAdvancedDisk*, UInt64, UInt64, Win32cr::Storage::VirtualDiskService::CREATE_PARTITION_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_partition : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter change_attributes : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Storage::VirtualDiskService::CHANGE_ATTRIBUTES_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter assign_drive_letter : Proc(IVdsAdvancedDisk*, UInt64, UInt16, Win32cr::Foundation::HRESULT)
+    getter delete_drive_letter : Proc(IVdsAdvancedDisk*, UInt64, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_drive_letter : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter format_partition : Proc(IVdsAdvancedDisk*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_TYPE, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter clean : Proc(IVdsAdvancedDisk*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_partition_properties, @query_partitions, @create_partition, @delete_partition, @change_attributes, @assign_drive_letter, @delete_drive_letter, @get_drive_letter, @format_partition, @clean)
+    end
+  end
 
   @[Extern]
-  record IVdsAdvancedDisk, lpVtbl : IVdsAdvancedDiskVtable* do
+  struct IVdsAdvancedDisk
     GUID = LibC::GUID.new(0x6e6f6b40_u32, 0x977c_u16, 0x4069_u16, StaticArray[0xbd_u8, 0xdd_u8, 0xac_u8, 0x71_u8, 0x0_u8, 0x59_u8, 0xf8_u8, 0xc0_u8])
+    getter lpVtbl : IVdsAdvancedDiskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsAdvancedDisk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2995,17 +3059,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsAdvancedDisk2Vtable,
-    query_interface : Proc(IVdsAdvancedDisk2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsAdvancedDisk2*, UInt32),
-    release : Proc(IVdsAdvancedDisk2*, UInt32),
-    change_partition_type : Proc(IVdsAdvancedDisk2*, UInt64, Win32cr::Foundation::BOOL, Win32cr::Storage::VirtualDiskService::CHANGE_PARTITION_TYPE_PARAMETERS*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsAdvancedDisk2Vtable
+    getter query_interface : Proc(IVdsAdvancedDisk2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsAdvancedDisk2*, UInt32)
+    getter release : Proc(IVdsAdvancedDisk2*, UInt32)
+    getter change_partition_type : Proc(IVdsAdvancedDisk2*, UInt64, Win32cr::Foundation::BOOL, Win32cr::Storage::VirtualDiskService::CHANGE_PARTITION_TYPE_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @change_partition_type)
+    end
+  end
 
   @[Extern]
-  record IVdsAdvancedDisk2, lpVtbl : IVdsAdvancedDisk2Vtable* do
+  struct IVdsAdvancedDisk2
     GUID = LibC::GUID.new(0x9723f420_u32, 0x9355_u16, 0x42de_u16, StaticArray[0xab_u8, 0x66_u8, 0xe3_u8, 0x1b_u8, 0xb1_u8, 0x5b_u8, 0xee_u8, 0xac_u8])
+    getter lpVtbl : IVdsAdvancedDisk2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsAdvancedDisk2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3022,18 +3090,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsAdvancedDisk3Vtable,
-    query_interface : Proc(IVdsAdvancedDisk3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsAdvancedDisk3*, UInt32),
-    release : Proc(IVdsAdvancedDisk3*, UInt32),
-    get_properties : Proc(IVdsAdvancedDisk3*, Win32cr::Storage::VirtualDiskService::VDS_ADVANCEDDISK_PROP*, Win32cr::Foundation::HRESULT),
-    get_unique_id : Proc(IVdsAdvancedDisk3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsAdvancedDisk3Vtable
+    getter query_interface : Proc(IVdsAdvancedDisk3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsAdvancedDisk3*, UInt32)
+    getter release : Proc(IVdsAdvancedDisk3*, UInt32)
+    getter get_properties : Proc(IVdsAdvancedDisk3*, Win32cr::Storage::VirtualDiskService::VDS_ADVANCEDDISK_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_unique_id : Proc(IVdsAdvancedDisk3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_unique_id)
+    end
+  end
 
   @[Extern]
-  record IVdsAdvancedDisk3, lpVtbl : IVdsAdvancedDisk3Vtable* do
+  struct IVdsAdvancedDisk3
     GUID = LibC::GUID.new(0x3858c0d5_u32, 0xf35_u16, 0x4bf5_u16, StaticArray[0x97_u8, 0x14_u8, 0x69_u8, 0x87_u8, 0x49_u8, 0x63_u8, 0xbc_u8, 0x36_u8])
+    getter lpVtbl : IVdsAdvancedDisk3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsAdvancedDisk3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3053,17 +3125,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsCreatePartitionExVtable,
-    query_interface : Proc(IVdsCreatePartitionEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsCreatePartitionEx*, UInt32),
-    release : Proc(IVdsCreatePartitionEx*, UInt32),
-    create_partition_ex : Proc(IVdsCreatePartitionEx*, UInt64, UInt64, UInt32, Win32cr::Storage::VirtualDiskService::CREATE_PARTITION_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsCreatePartitionExVtable
+    getter query_interface : Proc(IVdsCreatePartitionEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsCreatePartitionEx*, UInt32)
+    getter release : Proc(IVdsCreatePartitionEx*, UInt32)
+    getter create_partition_ex : Proc(IVdsCreatePartitionEx*, UInt64, UInt64, UInt32, Win32cr::Storage::VirtualDiskService::CREATE_PARTITION_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_partition_ex)
+    end
+  end
 
   @[Extern]
-  record IVdsCreatePartitionEx, lpVtbl : IVdsCreatePartitionExVtable* do
+  struct IVdsCreatePartitionEx
     GUID = LibC::GUID.new(0x9882f547_u32, 0xcfc3_u16, 0x420b_u16, StaticArray[0x97_u8, 0x50_u8, 0x0_u8, 0xdf_u8, 0xbe_u8, 0xc5_u8, 0x6_u8, 0x62_u8])
+    getter lpVtbl : IVdsCreatePartitionExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsCreatePartitionEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3080,18 +3156,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsRemovableVtable,
-    query_interface : Proc(IVdsRemovable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsRemovable*, UInt32),
-    release : Proc(IVdsRemovable*, UInt32),
-    query_media : Proc(IVdsRemovable*, Win32cr::Foundation::HRESULT),
-    eject : Proc(IVdsRemovable*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsRemovableVtable
+    getter query_interface : Proc(IVdsRemovable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsRemovable*, UInt32)
+    getter release : Proc(IVdsRemovable*, UInt32)
+    getter query_media : Proc(IVdsRemovable*, Win32cr::Foundation::HRESULT)
+    getter eject : Proc(IVdsRemovable*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_media, @eject)
+    end
+  end
 
   @[Extern]
-  record IVdsRemovable, lpVtbl : IVdsRemovableVtable* do
+  struct IVdsRemovable
     GUID = LibC::GUID.new(0x316560b_u32, 0x5db4_u16, 0x4ed9_u16, StaticArray[0xbb_u8, 0xb5_u8, 0x21_u8, 0x34_u8, 0x36_u8, 0xdd_u8, 0xc0_u8, 0xd9_u8])
+    getter lpVtbl : IVdsRemovableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsRemovable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3111,27 +3191,31 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVolumeVtable,
-    query_interface : Proc(IVdsVolume*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVolume*, UInt32),
-    release : Proc(IVdsVolume*, UInt32),
-    get_properties : Proc(IVdsVolume*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_PROP*, Win32cr::Foundation::HRESULT),
-    get_pack : Proc(IVdsVolume*, Void**, Win32cr::Foundation::HRESULT),
-    query_plexes : Proc(IVdsVolume*, Void**, Win32cr::Foundation::HRESULT),
-    extend__ : Proc(IVdsVolume*, Win32cr::Storage::VirtualDiskService::VDS_INPUT_DISK*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    shrink : Proc(IVdsVolume*, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    add_plex : Proc(IVdsVolume*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    break_plex : Proc(IVdsVolume*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    remove_plex : Proc(IVdsVolume*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IVdsVolume*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(IVdsVolume*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    clear_flags : Proc(IVdsVolume*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVolumeVtable
+    getter query_interface : Proc(IVdsVolume*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVolume*, UInt32)
+    getter release : Proc(IVdsVolume*, UInt32)
+    getter get_properties : Proc(IVdsVolume*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_pack : Proc(IVdsVolume*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_plexes : Proc(IVdsVolume*, Void**, Win32cr::Foundation::HRESULT)
+    getter extend__ : Proc(IVdsVolume*, Win32cr::Storage::VirtualDiskService::VDS_INPUT_DISK*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter shrink : Proc(IVdsVolume*, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter add_plex : Proc(IVdsVolume*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter break_plex : Proc(IVdsVolume*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_plex : Proc(IVdsVolume*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IVdsVolume*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(IVdsVolume*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter clear_flags : Proc(IVdsVolume*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_pack, @query_plexes, @extend__, @shrink, @add_plex, @break_plex, @remove_plex, @delete, @set_flags, @clear_flags)
+    end
+  end
 
   @[Extern]
-  record IVdsVolume, lpVtbl : IVdsVolumeVtable* do
+  struct IVdsVolume
     GUID = LibC::GUID.new(0x88306bb2_u32, 0xe71f_u16, 0x478c_u16, StaticArray[0x86_u8, 0xa2_u8, 0x79_u8, 0xda_u8, 0x20_u8, 0xa_u8, 0xf_u8, 0x11_u8])
+    getter lpVtbl : IVdsVolumeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVolume*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3178,17 +3262,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVolume2Vtable,
-    query_interface : Proc(IVdsVolume2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVolume2*, UInt32),
-    release : Proc(IVdsVolume2*, UInt32),
-    get_properties2 : Proc(IVdsVolume2*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_PROP2*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVolume2Vtable
+    getter query_interface : Proc(IVdsVolume2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVolume2*, UInt32)
+    getter release : Proc(IVdsVolume2*, UInt32)
+    getter get_properties2 : Proc(IVdsVolume2*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_PROP2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties2)
+    end
+  end
 
   @[Extern]
-  record IVdsVolume2, lpVtbl : IVdsVolume2Vtable* do
+  struct IVdsVolume2
     GUID = LibC::GUID.new(0x72ae6713_u32, 0xdcbb_u16, 0x4a03_u16, StaticArray[0xb3_u8, 0x6b_u8, 0x37_u8, 0x1f_u8, 0x6a_u8, 0xc6_u8, 0xb5_u8, 0x3d_u8])
+    getter lpVtbl : IVdsVolume2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVolume2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3205,17 +3293,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVolumeOnlineVtable,
-    query_interface : Proc(IVdsVolumeOnline*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVolumeOnline*, UInt32),
-    release : Proc(IVdsVolumeOnline*, UInt32),
-    online : Proc(IVdsVolumeOnline*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVolumeOnlineVtable
+    getter query_interface : Proc(IVdsVolumeOnline*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVolumeOnline*, UInt32)
+    getter release : Proc(IVdsVolumeOnline*, UInt32)
+    getter online : Proc(IVdsVolumeOnline*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @online)
+    end
+  end
 
   @[Extern]
-  record IVdsVolumeOnline, lpVtbl : IVdsVolumeOnlineVtable* do
+  struct IVdsVolumeOnline
     GUID = LibC::GUID.new(0x1be2275a_u32, 0xb315_u16, 0x4f70_u16, StaticArray[0x9e_u8, 0x44_u8, 0x87_u8, 0x9b_u8, 0x3a_u8, 0x2a_u8, 0x53_u8, 0xf2_u8])
+    getter lpVtbl : IVdsVolumeOnlineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVolumeOnline*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3232,20 +3324,24 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVolumePlexVtable,
-    query_interface : Proc(IVdsVolumePlex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVolumePlex*, UInt32),
-    release : Proc(IVdsVolumePlex*, UInt32),
-    get_properties : Proc(IVdsVolumePlex*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_PLEX_PROP*, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IVdsVolumePlex*, Void**, Win32cr::Foundation::HRESULT),
-    query_extents : Proc(IVdsVolumePlex*, Win32cr::Storage::VirtualDiskService::VDS_DISK_EXTENT**, Int32*, Win32cr::Foundation::HRESULT),
-    repair : Proc(IVdsVolumePlex*, Win32cr::Storage::VirtualDiskService::VDS_INPUT_DISK*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVolumePlexVtable
+    getter query_interface : Proc(IVdsVolumePlex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVolumePlex*, UInt32)
+    getter release : Proc(IVdsVolumePlex*, UInt32)
+    getter get_properties : Proc(IVdsVolumePlex*, Win32cr::Storage::VirtualDiskService::VDS_VOLUME_PLEX_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IVdsVolumePlex*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_extents : Proc(IVdsVolumePlex*, Win32cr::Storage::VirtualDiskService::VDS_DISK_EXTENT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter repair : Proc(IVdsVolumePlex*, Win32cr::Storage::VirtualDiskService::VDS_INPUT_DISK*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_volume, @query_extents, @repair)
+    end
+  end
 
   @[Extern]
-  record IVdsVolumePlex, lpVtbl : IVdsVolumePlexVtable* do
+  struct IVdsVolumePlex
     GUID = LibC::GUID.new(0x4daa0135_u32, 0xe1d1_u16, 0x40f1_u16, StaticArray[0xaa_u8, 0xa5_u8, 0x3c_u8, 0xc1_u8, 0xe5_u8, 0x32_u8, 0x21_u8, 0xc3_u8])
+    getter lpVtbl : IVdsVolumePlexVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVolumePlex*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3271,18 +3367,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsDisk3Vtable,
-    query_interface : Proc(IVdsDisk3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsDisk3*, UInt32),
-    release : Proc(IVdsDisk3*, UInt32),
-    get_properties2 : Proc(IVdsDisk3*, Win32cr::Storage::VirtualDiskService::VDS_DISK_PROP2*, Win32cr::Foundation::HRESULT),
-    query_free_extents : Proc(IVdsDisk3*, UInt32, Win32cr::Storage::VirtualDiskService::VDS_DISK_FREE_EXTENT**, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsDisk3Vtable
+    getter query_interface : Proc(IVdsDisk3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsDisk3*, UInt32)
+    getter release : Proc(IVdsDisk3*, UInt32)
+    getter get_properties2 : Proc(IVdsDisk3*, Win32cr::Storage::VirtualDiskService::VDS_DISK_PROP2*, Win32cr::Foundation::HRESULT)
+    getter query_free_extents : Proc(IVdsDisk3*, UInt32, Win32cr::Storage::VirtualDiskService::VDS_DISK_FREE_EXTENT**, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties2, @query_free_extents)
+    end
+  end
 
   @[Extern]
-  record IVdsDisk3, lpVtbl : IVdsDisk3Vtable* do
+  struct IVdsDisk3
     GUID = LibC::GUID.new(0x8f4b2f5d_u32, 0xec15_u16, 0x4357_u16, StaticArray[0x99_u8, 0x2f_u8, 0x47_u8, 0x3e_u8, 0xf1_u8, 0x9_u8, 0x75_u8, 0xb9_u8])
+    getter lpVtbl : IVdsDisk3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsDisk3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3302,19 +3402,23 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsHwProviderVtable,
-    query_interface : Proc(IVdsHwProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsHwProvider*, UInt32),
-    release : Proc(IVdsHwProvider*, UInt32),
-    query_sub_systems : Proc(IVdsHwProvider*, Void**, Win32cr::Foundation::HRESULT),
-    reenumerate : Proc(IVdsHwProvider*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IVdsHwProvider*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsHwProviderVtable
+    getter query_interface : Proc(IVdsHwProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsHwProvider*, UInt32)
+    getter release : Proc(IVdsHwProvider*, UInt32)
+    getter query_sub_systems : Proc(IVdsHwProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter reenumerate : Proc(IVdsHwProvider*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IVdsHwProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_sub_systems, @reenumerate, @refresh)
+    end
+  end
 
   @[Extern]
-  record IVdsHwProvider, lpVtbl : IVdsHwProviderVtable* do
+  struct IVdsHwProvider
     GUID = LibC::GUID.new(0xd99bdaae_u32, 0xb13a_u16, 0x4178_u16, StaticArray[0x9f_u8, 0xdb_u8, 0xe2_u8, 0x7f_u8, 0x16_u8, 0xb4_u8, 0x60_u8, 0x3e_u8])
+    getter lpVtbl : IVdsHwProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsHwProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3337,17 +3441,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsHwProviderTypeVtable,
-    query_interface : Proc(IVdsHwProviderType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsHwProviderType*, UInt32),
-    release : Proc(IVdsHwProviderType*, UInt32),
-    get_provider_type : Proc(IVdsHwProviderType*, Win32cr::Storage::VirtualDiskService::VDS_HWPROVIDER_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsHwProviderTypeVtable
+    getter query_interface : Proc(IVdsHwProviderType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsHwProviderType*, UInt32)
+    getter release : Proc(IVdsHwProviderType*, UInt32)
+    getter get_provider_type : Proc(IVdsHwProviderType*, Win32cr::Storage::VirtualDiskService::VDS_HWPROVIDER_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_provider_type)
+    end
+  end
 
   @[Extern]
-  record IVdsHwProviderType, lpVtbl : IVdsHwProviderTypeVtable* do
+  struct IVdsHwProviderType
     GUID = LibC::GUID.new(0x3e0f5166_u32, 0x542d_u16, 0x4fc6_u16, StaticArray[0x94_u8, 0x7a_u8, 0x1_u8, 0x21_u8, 0x74_u8, 0x24_u8, 0xb_u8, 0x7e_u8])
+    getter lpVtbl : IVdsHwProviderTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsHwProviderType*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3364,17 +3472,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsHwProviderType2Vtable,
-    query_interface : Proc(IVdsHwProviderType2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsHwProviderType2*, UInt32),
-    release : Proc(IVdsHwProviderType2*, UInt32),
-    get_provider_type2 : Proc(IVdsHwProviderType2*, Win32cr::Storage::VirtualDiskService::VDS_HWPROVIDER_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsHwProviderType2Vtable
+    getter query_interface : Proc(IVdsHwProviderType2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsHwProviderType2*, UInt32)
+    getter release : Proc(IVdsHwProviderType2*, UInt32)
+    getter get_provider_type2 : Proc(IVdsHwProviderType2*, Win32cr::Storage::VirtualDiskService::VDS_HWPROVIDER_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_provider_type2)
+    end
+  end
 
   @[Extern]
-  record IVdsHwProviderType2, lpVtbl : IVdsHwProviderType2Vtable* do
+  struct IVdsHwProviderType2
     GUID = LibC::GUID.new(0x8190236f_u32, 0xc4d0_u16, 0x4e81_u16, StaticArray[0x80_u8, 0x11_u8, 0xd6_u8, 0x95_u8, 0x12_u8, 0xfc_u8, 0xc9_u8, 0x84_u8])
+    getter lpVtbl : IVdsHwProviderType2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsHwProviderType2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3391,19 +3503,23 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsHwProviderStoragePoolsVtable,
-    query_interface : Proc(IVdsHwProviderStoragePools*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsHwProviderStoragePools*, UInt32),
-    release : Proc(IVdsHwProviderStoragePools*, UInt32),
-    query_storage_pools : Proc(IVdsHwProviderStoragePools*, UInt32, UInt64, Win32cr::Storage::VirtualDiskService::VDS_POOL_ATTRIBUTES*, Void**, Win32cr::Foundation::HRESULT),
-    create_lun_in_storage_pool : Proc(IVdsHwProviderStoragePools*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, UInt64, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, Void**, Win32cr::Foundation::HRESULT),
-    query_max_lun_create_size_in_storage_pool : Proc(IVdsHwProviderStoragePools*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsHwProviderStoragePoolsVtable
+    getter query_interface : Proc(IVdsHwProviderStoragePools*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsHwProviderStoragePools*, UInt32)
+    getter release : Proc(IVdsHwProviderStoragePools*, UInt32)
+    getter query_storage_pools : Proc(IVdsHwProviderStoragePools*, UInt32, UInt64, Win32cr::Storage::VirtualDiskService::VDS_POOL_ATTRIBUTES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lun_in_storage_pool : Proc(IVdsHwProviderStoragePools*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, UInt64, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_max_lun_create_size_in_storage_pool : Proc(IVdsHwProviderStoragePools*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_storage_pools, @create_lun_in_storage_pool, @query_max_lun_create_size_in_storage_pool)
+    end
+  end
 
   @[Extern]
-  record IVdsHwProviderStoragePools, lpVtbl : IVdsHwProviderStoragePoolsVtable* do
+  struct IVdsHwProviderStoragePools
     GUID = LibC::GUID.new(0xd5b5937a_u32, 0xf188_u16, 0x4c79_u16, StaticArray[0xb8_u8, 0x6c_u8, 0x11_u8, 0xc9_u8, 0x20_u8, 0xad_u8, 0x11_u8, 0xb8_u8])
+    getter lpVtbl : IVdsHwProviderStoragePoolsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsHwProviderStoragePools*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3426,28 +3542,32 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsSubSystemVtable,
-    query_interface : Proc(IVdsSubSystem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsSubSystem*, UInt32),
-    release : Proc(IVdsSubSystem*, UInt32),
-    get_properties : Proc(IVdsSubSystem*, Win32cr::Storage::VirtualDiskService::VDS_SUB_SYSTEM_PROP*, Win32cr::Foundation::HRESULT),
-    get_provider : Proc(IVdsSubSystem*, Void**, Win32cr::Foundation::HRESULT),
-    query_controllers : Proc(IVdsSubSystem*, Void**, Win32cr::Foundation::HRESULT),
-    query_luns : Proc(IVdsSubSystem*, Void**, Win32cr::Foundation::HRESULT),
-    query_drives : Proc(IVdsSubSystem*, Void**, Win32cr::Foundation::HRESULT),
-    get_drive : Proc(IVdsSubSystem*, Int16, Int16, Void**, Win32cr::Foundation::HRESULT),
-    reenumerate : Proc(IVdsSubSystem*, Win32cr::Foundation::HRESULT),
-    set_controller_status : Proc(IVdsSubSystem*, LibC::GUID*, Int32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT),
-    create_lun : Proc(IVdsSubSystem*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, UInt64, LibC::GUID*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Void**, Win32cr::Foundation::HRESULT),
-    replace_drive : Proc(IVdsSubSystem*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IVdsSubSystem*, Win32cr::Storage::VirtualDiskService::VDS_SUB_SYSTEM_STATUS, Win32cr::Foundation::HRESULT),
-    query_max_lun_create_size : Proc(IVdsSubSystem*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, LibC::GUID*, Int32, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsSubSystemVtable
+    getter query_interface : Proc(IVdsSubSystem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsSubSystem*, UInt32)
+    getter release : Proc(IVdsSubSystem*, UInt32)
+    getter get_properties : Proc(IVdsSubSystem*, Win32cr::Storage::VirtualDiskService::VDS_SUB_SYSTEM_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_provider : Proc(IVdsSubSystem*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_controllers : Proc(IVdsSubSystem*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_luns : Proc(IVdsSubSystem*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_drives : Proc(IVdsSubSystem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_drive : Proc(IVdsSubSystem*, Int16, Int16, Void**, Win32cr::Foundation::HRESULT)
+    getter reenumerate : Proc(IVdsSubSystem*, Win32cr::Foundation::HRESULT)
+    getter set_controller_status : Proc(IVdsSubSystem*, LibC::GUID*, Int32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_lun : Proc(IVdsSubSystem*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, UInt64, LibC::GUID*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Void**, Win32cr::Foundation::HRESULT)
+    getter replace_drive : Proc(IVdsSubSystem*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IVdsSubSystem*, Win32cr::Storage::VirtualDiskService::VDS_SUB_SYSTEM_STATUS, Win32cr::Foundation::HRESULT)
+    getter query_max_lun_create_size : Proc(IVdsSubSystem*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, LibC::GUID*, Int32, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_provider, @query_controllers, @query_luns, @query_drives, @get_drive, @reenumerate, @set_controller_status, @create_lun, @replace_drive, @set_status, @query_max_lun_create_size)
+    end
+  end
 
   @[Extern]
-  record IVdsSubSystem, lpVtbl : IVdsSubSystemVtable* do
+  struct IVdsSubSystem
     GUID = LibC::GUID.new(0x6fcee2d3_u32, 0x6d90_u16, 0x4f91_u16, StaticArray[0x80_u8, 0xe2_u8, 0xa5_u8, 0xc7_u8, 0xca_u8, 0xac_u8, 0xa9_u8, 0xd8_u8])
+    getter lpVtbl : IVdsSubSystemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsSubSystem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3497,20 +3617,24 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsSubSystem2Vtable,
-    query_interface : Proc(IVdsSubSystem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsSubSystem2*, UInt32),
-    release : Proc(IVdsSubSystem2*, UInt32),
-    get_properties2 : Proc(IVdsSubSystem2*, Win32cr::Storage::VirtualDiskService::VDS_SUB_SYSTEM_PROP2*, Win32cr::Foundation::HRESULT),
-    get_drive2 : Proc(IVdsSubSystem2*, Int16, Int16, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_lun2 : Proc(IVdsSubSystem2*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, UInt64, LibC::GUID*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, Void**, Win32cr::Foundation::HRESULT),
-    query_max_lun_create_size2 : Proc(IVdsSubSystem2*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, LibC::GUID*, Int32, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsSubSystem2Vtable
+    getter query_interface : Proc(IVdsSubSystem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsSubSystem2*, UInt32)
+    getter release : Proc(IVdsSubSystem2*, UInt32)
+    getter get_properties2 : Proc(IVdsSubSystem2*, Win32cr::Storage::VirtualDiskService::VDS_SUB_SYSTEM_PROP2*, Win32cr::Foundation::HRESULT)
+    getter get_drive2 : Proc(IVdsSubSystem2*, Int16, Int16, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lun2 : Proc(IVdsSubSystem2*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, UInt64, LibC::GUID*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_max_lun_create_size2 : Proc(IVdsSubSystem2*, Win32cr::Storage::VirtualDiskService::VDS_LUN_TYPE, LibC::GUID*, Int32, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties2, @get_drive2, @create_lun2, @query_max_lun_create_size2)
+    end
+  end
 
   @[Extern]
-  record IVdsSubSystem2, lpVtbl : IVdsSubSystem2Vtable* do
+  struct IVdsSubSystem2
     GUID = LibC::GUID.new(0xbe666735_u32, 0x7800_u16, 0x4a77_u16, StaticArray[0x9d_u8, 0x9c_u8, 0x40_u8, 0xf8_u8, 0x5b_u8, 0x87_u8, 0xe2_u8, 0x92_u8])
+    getter lpVtbl : IVdsSubSystem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsSubSystem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3536,17 +3660,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsSubSystemNamingVtable,
-    query_interface : Proc(IVdsSubSystemNaming*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsSubSystemNaming*, UInt32),
-    release : Proc(IVdsSubSystemNaming*, UInt32),
-    set_friendly_name : Proc(IVdsSubSystemNaming*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IVdsSubSystemNamingVtable
+    getter query_interface : Proc(IVdsSubSystemNaming*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsSubSystemNaming*, UInt32)
+    getter release : Proc(IVdsSubSystemNaming*, UInt32)
+    getter set_friendly_name : Proc(IVdsSubSystemNaming*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_friendly_name)
+    end
+  end
 
   @[Extern]
-  record IVdsSubSystemNaming, lpVtbl : IVdsSubSystemNamingVtable* do
+  struct IVdsSubSystemNaming
     GUID = LibC::GUID.new(0xd70faa3_u32, 0x9cd4_u16, 0x4900_u16, StaticArray[0xaa_u8, 0x20_u8, 0x69_u8, 0x81_u8, 0xb6_u8, 0xaa_u8, 0xfc_u8, 0x75_u8])
+    getter lpVtbl : IVdsSubSystemNamingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsSubSystemNaming*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3563,20 +3691,24 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsSubSystemIscsiVtable,
-    query_interface : Proc(IVdsSubSystemIscsi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsSubSystemIscsi*, UInt32),
-    release : Proc(IVdsSubSystemIscsi*, UInt32),
-    query_targets : Proc(IVdsSubSystemIscsi*, Void**, Win32cr::Foundation::HRESULT),
-    query_portals : Proc(IVdsSubSystemIscsi*, Void**, Win32cr::Foundation::HRESULT),
-    create_target : Proc(IVdsSubSystemIscsi*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_ipsec_group_preshared_key : Proc(IVdsSubSystemIscsi*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsSubSystemIscsiVtable
+    getter query_interface : Proc(IVdsSubSystemIscsi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsSubSystemIscsi*, UInt32)
+    getter release : Proc(IVdsSubSystemIscsi*, UInt32)
+    getter query_targets : Proc(IVdsSubSystemIscsi*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_portals : Proc(IVdsSubSystemIscsi*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_target : Proc(IVdsSubSystemIscsi*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_ipsec_group_preshared_key : Proc(IVdsSubSystemIscsi*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_targets, @query_portals, @create_target, @set_ipsec_group_preshared_key)
+    end
+  end
 
   @[Extern]
-  record IVdsSubSystemIscsi, lpVtbl : IVdsSubSystemIscsiVtable* do
+  struct IVdsSubSystemIscsi
     GUID = LibC::GUID.new(0x27346f_u32, 0x40d0_u16, 0x4b45_u16, StaticArray[0x8c_u8, 0xec_u8, 0x59_u8, 0x6_u8, 0xdc_u8, 0x3_u8, 0x80_u8, 0xc8_u8])
+    getter lpVtbl : IVdsSubSystemIscsiVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsSubSystemIscsi*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3602,17 +3734,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsSubSystemInterconnectVtable,
-    query_interface : Proc(IVdsSubSystemInterconnect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsSubSystemInterconnect*, UInt32),
-    release : Proc(IVdsSubSystemInterconnect*, UInt32),
-    get_supported_interconnects : Proc(IVdsSubSystemInterconnect*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsSubSystemInterconnectVtable
+    getter query_interface : Proc(IVdsSubSystemInterconnect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsSubSystemInterconnect*, UInt32)
+    getter release : Proc(IVdsSubSystemInterconnect*, UInt32)
+    getter get_supported_interconnects : Proc(IVdsSubSystemInterconnect*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_supported_interconnects)
+    end
+  end
 
   @[Extern]
-  record IVdsSubSystemInterconnect, lpVtbl : IVdsSubSystemInterconnectVtable* do
+  struct IVdsSubSystemInterconnect
     GUID = LibC::GUID.new(0x9e6fa560_u32, 0xc141_u16, 0x477b_u16, StaticArray[0x83_u8, 0xba_u8, 0xb_u8, 0x6c_u8, 0x38_u8, 0xf7_u8, 0xfe_u8, 0xbf_u8])
+    getter lpVtbl : IVdsSubSystemInterconnectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsSubSystemInterconnect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3629,21 +3765,25 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsControllerPortVtable,
-    query_interface : Proc(IVdsControllerPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsControllerPort*, UInt32),
-    release : Proc(IVdsControllerPort*, UInt32),
-    get_properties : Proc(IVdsControllerPort*, Win32cr::Storage::VirtualDiskService::VDS_PORT_PROP*, Win32cr::Foundation::HRESULT),
-    get_controller : Proc(IVdsControllerPort*, Void**, Win32cr::Foundation::HRESULT),
-    query_associated_luns : Proc(IVdsControllerPort*, Void**, Win32cr::Foundation::HRESULT),
-    reset : Proc(IVdsControllerPort*, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IVdsControllerPort*, Win32cr::Storage::VirtualDiskService::VDS_PORT_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IVdsControllerPortVtable
+    getter query_interface : Proc(IVdsControllerPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsControllerPort*, UInt32)
+    getter release : Proc(IVdsControllerPort*, UInt32)
+    getter get_properties : Proc(IVdsControllerPort*, Win32cr::Storage::VirtualDiskService::VDS_PORT_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_controller : Proc(IVdsControllerPort*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_associated_luns : Proc(IVdsControllerPort*, Void**, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IVdsControllerPort*, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IVdsControllerPort*, Win32cr::Storage::VirtualDiskService::VDS_PORT_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_controller, @query_associated_luns, @reset, @set_status)
+    end
+  end
 
   @[Extern]
-  record IVdsControllerPort, lpVtbl : IVdsControllerPortVtable* do
+  struct IVdsControllerPort
     GUID = LibC::GUID.new(0x18691d0d_u32, 0x4e7f_u16, 0x43e8_u16, StaticArray[0x92_u8, 0xe4_u8, 0xcf_u8, 0x44_u8, 0xbe_u8, 0xee_u8, 0xd1_u8, 0x1c_u8])
+    getter lpVtbl : IVdsControllerPortVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsControllerPort*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3672,24 +3812,28 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsControllerVtable,
-    query_interface : Proc(IVdsController*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsController*, UInt32),
-    release : Proc(IVdsController*, UInt32),
-    get_properties : Proc(IVdsController*, Win32cr::Storage::VirtualDiskService::VDS_CONTROLLER_PROP*, Win32cr::Foundation::HRESULT),
-    get_sub_system : Proc(IVdsController*, Void**, Win32cr::Foundation::HRESULT),
-    get_port_properties : Proc(IVdsController*, Int16, Win32cr::Storage::VirtualDiskService::VDS_PORT_PROP*, Win32cr::Foundation::HRESULT),
-    flush_cache : Proc(IVdsController*, Win32cr::Foundation::HRESULT),
-    invalidate_cache : Proc(IVdsController*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IVdsController*, Win32cr::Foundation::HRESULT),
-    query_associated_luns : Proc(IVdsController*, Void**, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IVdsController*, Win32cr::Storage::VirtualDiskService::VDS_CONTROLLER_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IVdsControllerVtable
+    getter query_interface : Proc(IVdsController*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsController*, UInt32)
+    getter release : Proc(IVdsController*, UInt32)
+    getter get_properties : Proc(IVdsController*, Win32cr::Storage::VirtualDiskService::VDS_CONTROLLER_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_sub_system : Proc(IVdsController*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_port_properties : Proc(IVdsController*, Int16, Win32cr::Storage::VirtualDiskService::VDS_PORT_PROP*, Win32cr::Foundation::HRESULT)
+    getter flush_cache : Proc(IVdsController*, Win32cr::Foundation::HRESULT)
+    getter invalidate_cache : Proc(IVdsController*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IVdsController*, Win32cr::Foundation::HRESULT)
+    getter query_associated_luns : Proc(IVdsController*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IVdsController*, Win32cr::Storage::VirtualDiskService::VDS_CONTROLLER_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_sub_system, @get_port_properties, @flush_cache, @invalidate_cache, @reset, @query_associated_luns, @set_status)
+    end
+  end
 
   @[Extern]
-  record IVdsController, lpVtbl : IVdsControllerVtable* do
+  struct IVdsController
     GUID = LibC::GUID.new(0xcb53d96e_u32, 0xdffb_u16, 0x474a_u16, StaticArray[0xa0_u8, 0x78_u8, 0x79_u8, 0xd_u8, 0x1e_u8, 0x2b_u8, 0xc0_u8, 0x82_u8])
+    getter lpVtbl : IVdsControllerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsController*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3727,17 +3871,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsControllerControllerPortVtable,
-    query_interface : Proc(IVdsControllerControllerPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsControllerControllerPort*, UInt32),
-    release : Proc(IVdsControllerControllerPort*, UInt32),
-    query_controller_ports : Proc(IVdsControllerControllerPort*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsControllerControllerPortVtable
+    getter query_interface : Proc(IVdsControllerControllerPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsControllerControllerPort*, UInt32)
+    getter release : Proc(IVdsControllerControllerPort*, UInt32)
+    getter query_controller_ports : Proc(IVdsControllerControllerPort*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_controller_ports)
+    end
+  end
 
   @[Extern]
-  record IVdsControllerControllerPort, lpVtbl : IVdsControllerControllerPortVtable* do
+  struct IVdsControllerControllerPort
     GUID = LibC::GUID.new(0xca5d735f_u32, 0x6bae_u16, 0x42c0_u16, StaticArray[0xb3_u8, 0xe_u8, 0xf2_u8, 0x66_u8, 0x60_u8, 0x45_u8, 0xce_u8, 0x71_u8])
+    getter lpVtbl : IVdsControllerControllerPortVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsControllerControllerPort*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3754,22 +3902,26 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsDriveVtable,
-    query_interface : Proc(IVdsDrive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsDrive*, UInt32),
-    release : Proc(IVdsDrive*, UInt32),
-    get_properties : Proc(IVdsDrive*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_PROP*, Win32cr::Foundation::HRESULT),
-    get_sub_system : Proc(IVdsDrive*, Void**, Win32cr::Foundation::HRESULT),
-    query_extents : Proc(IVdsDrive*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_EXTENT**, Int32*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(IVdsDrive*, UInt32, Win32cr::Foundation::HRESULT),
-    clear_flags : Proc(IVdsDrive*, UInt32, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IVdsDrive*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IVdsDriveVtable
+    getter query_interface : Proc(IVdsDrive*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsDrive*, UInt32)
+    getter release : Proc(IVdsDrive*, UInt32)
+    getter get_properties : Proc(IVdsDrive*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_sub_system : Proc(IVdsDrive*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_extents : Proc(IVdsDrive*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_EXTENT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(IVdsDrive*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_flags : Proc(IVdsDrive*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IVdsDrive*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_sub_system, @query_extents, @set_flags, @clear_flags, @set_status)
+    end
+  end
 
   @[Extern]
-  record IVdsDrive, lpVtbl : IVdsDriveVtable* do
+  struct IVdsDrive
     GUID = LibC::GUID.new(0xff24efa4_u32, 0xaade_u16, 0x4b6b_u16, StaticArray[0x89_u8, 0x8b_u8, 0xea_u8, 0xa6_u8, 0xa2_u8, 0x8_u8, 0x87_u8, 0xc7_u8])
+    getter lpVtbl : IVdsDriveVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsDrive*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3801,17 +3953,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsDrive2Vtable,
-    query_interface : Proc(IVdsDrive2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsDrive2*, UInt32),
-    release : Proc(IVdsDrive2*, UInt32),
-    get_properties2 : Proc(IVdsDrive2*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_PROP2*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsDrive2Vtable
+    getter query_interface : Proc(IVdsDrive2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsDrive2*, UInt32)
+    getter release : Proc(IVdsDrive2*, UInt32)
+    getter get_properties2 : Proc(IVdsDrive2*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_PROP2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties2)
+    end
+  end
 
   @[Extern]
-  record IVdsDrive2, lpVtbl : IVdsDrive2Vtable* do
+  struct IVdsDrive2
     GUID = LibC::GUID.new(0x60b5a730_u32, 0xaddf_u16, 0x4436_u16, StaticArray[0x8c_u8, 0xa7_u8, 0x57_u8, 0x69_u8, 0xe2_u8, 0xd1_u8, 0xff_u8, 0xa4_u8])
+    getter lpVtbl : IVdsDrive2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsDrive2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3828,33 +3984,37 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsLunVtable,
-    query_interface : Proc(IVdsLun*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsLun*, UInt32),
-    release : Proc(IVdsLun*, UInt32),
-    get_properties : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_LUN_PROP*, Win32cr::Foundation::HRESULT),
-    get_sub_system : Proc(IVdsLun*, Void**, Win32cr::Foundation::HRESULT),
-    get_identification_data : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    query_active_controllers : Proc(IVdsLun*, Void**, Win32cr::Foundation::HRESULT),
-    extend__ : Proc(IVdsLun*, UInt64, LibC::GUID*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    shrink : Proc(IVdsLun*, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    query_plexes : Proc(IVdsLun*, Void**, Win32cr::Foundation::HRESULT),
-    add_plex : Proc(IVdsLun*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    remove_plex : Proc(IVdsLun*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    recover : Proc(IVdsLun*, Void**, Win32cr::Foundation::HRESULT),
-    set_mask : Proc(IVdsLun*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IVdsLun*, Win32cr::Foundation::HRESULT),
-    associate_controllers : Proc(IVdsLun*, LibC::GUID*, Int32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT),
-    query_hints : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Win32cr::Foundation::HRESULT),
-    apply_hints : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_LUN_STATUS, Win32cr::Foundation::HRESULT),
-    query_max_lun_extend_size : Proc(IVdsLun*, LibC::GUID*, Int32, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsLunVtable
+    getter query_interface : Proc(IVdsLun*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsLun*, UInt32)
+    getter release : Proc(IVdsLun*, UInt32)
+    getter get_properties : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_LUN_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_sub_system : Proc(IVdsLun*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_identification_data : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter query_active_controllers : Proc(IVdsLun*, Void**, Win32cr::Foundation::HRESULT)
+    getter extend__ : Proc(IVdsLun*, UInt64, LibC::GUID*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter shrink : Proc(IVdsLun*, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter query_plexes : Proc(IVdsLun*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_plex : Proc(IVdsLun*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_plex : Proc(IVdsLun*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter recover : Proc(IVdsLun*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_mask : Proc(IVdsLun*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IVdsLun*, Win32cr::Foundation::HRESULT)
+    getter associate_controllers : Proc(IVdsLun*, LibC::GUID*, Int32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT)
+    getter query_hints : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Win32cr::Foundation::HRESULT)
+    getter apply_hints : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IVdsLun*, Win32cr::Storage::VirtualDiskService::VDS_LUN_STATUS, Win32cr::Foundation::HRESULT)
+    getter query_max_lun_extend_size : Proc(IVdsLun*, LibC::GUID*, Int32, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_sub_system, @get_identification_data, @query_active_controllers, @extend__, @shrink, @query_plexes, @add_plex, @remove_plex, @recover, @set_mask, @delete, @associate_controllers, @query_hints, @apply_hints, @set_status, @query_max_lun_extend_size)
+    end
+  end
 
   @[Extern]
-  record IVdsLun, lpVtbl : IVdsLunVtable* do
+  struct IVdsLun
     GUID = LibC::GUID.new(0x3540a9c7_u32, 0xe60f_u16, 0x4111_u16, StaticArray[0xa8_u8, 0x40_u8, 0x8b_u8, 0xba_u8, 0x6c_u8, 0x2c_u8, 0x83_u8, 0xd8_u8])
+    getter lpVtbl : IVdsLunVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsLun*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3919,18 +4079,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsLun2Vtable,
-    query_interface : Proc(IVdsLun2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsLun2*, UInt32),
-    release : Proc(IVdsLun2*, UInt32),
-    query_hints2 : Proc(IVdsLun2*, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, Win32cr::Foundation::HRESULT),
-    apply_hints2 : Proc(IVdsLun2*, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsLun2Vtable
+    getter query_interface : Proc(IVdsLun2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsLun2*, UInt32)
+    getter release : Proc(IVdsLun2*, UInt32)
+    getter query_hints2 : Proc(IVdsLun2*, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, Win32cr::Foundation::HRESULT)
+    getter apply_hints2 : Proc(IVdsLun2*, Win32cr::Storage::VirtualDiskService::VDS_HINTS2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_hints2, @apply_hints2)
+    end
+  end
 
   @[Extern]
-  record IVdsLun2, lpVtbl : IVdsLun2Vtable* do
+  struct IVdsLun2
     GUID = LibC::GUID.new(0xe5b3a735_u32, 0x9efb_u16, 0x499a_u16, StaticArray[0x80_u8, 0x71_u8, 0x43_u8, 0x94_u8, 0xd9_u8, 0xee_u8, 0x6f_u8, 0xcb_u8])
+    getter lpVtbl : IVdsLun2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsLun2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3950,17 +4114,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsLunNamingVtable,
-    query_interface : Proc(IVdsLunNaming*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsLunNaming*, UInt32),
-    release : Proc(IVdsLunNaming*, UInt32),
-    set_friendly_name : Proc(IVdsLunNaming*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IVdsLunNamingVtable
+    getter query_interface : Proc(IVdsLunNaming*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsLunNaming*, UInt32)
+    getter release : Proc(IVdsLunNaming*, UInt32)
+    getter set_friendly_name : Proc(IVdsLunNaming*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_friendly_name)
+    end
+  end
 
   @[Extern]
-  record IVdsLunNaming, lpVtbl : IVdsLunNamingVtable* do
+  struct IVdsLunNaming
     GUID = LibC::GUID.new(0x907504cb_u32, 0x6b4e_u16, 0x4d88_u16, StaticArray[0xa3_u8, 0x4d_u8, 0x17_u8, 0xba_u8, 0x66_u8, 0x1f_u8, 0xbb_u8, 0x6_u8])
+    getter lpVtbl : IVdsLunNamingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsLunNaming*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3977,17 +4145,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsLunNumberVtable,
-    query_interface : Proc(IVdsLunNumber*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsLunNumber*, UInt32),
-    release : Proc(IVdsLunNumber*, UInt32),
-    get_lun_number : Proc(IVdsLunNumber*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsLunNumberVtable
+    getter query_interface : Proc(IVdsLunNumber*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsLunNumber*, UInt32)
+    getter release : Proc(IVdsLunNumber*, UInt32)
+    getter get_lun_number : Proc(IVdsLunNumber*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_lun_number)
+    end
+  end
 
   @[Extern]
-  record IVdsLunNumber, lpVtbl : IVdsLunNumberVtable* do
+  struct IVdsLunNumber
     GUID = LibC::GUID.new(0xd3f95e46_u32, 0x54b3_u16, 0x41f9_u16, StaticArray[0xb6_u8, 0x78_u8, 0xf_u8, 0x18_u8, 0x71_u8, 0x44_u8, 0x3a_u8, 0x8_u8])
+    getter lpVtbl : IVdsLunNumberVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsLunNumber*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4004,18 +4176,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsLunControllerPortsVtable,
-    query_interface : Proc(IVdsLunControllerPorts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsLunControllerPorts*, UInt32),
-    release : Proc(IVdsLunControllerPorts*, UInt32),
-    associate_controller_ports : Proc(IVdsLunControllerPorts*, LibC::GUID*, Int32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT),
-    query_active_controller_ports : Proc(IVdsLunControllerPorts*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsLunControllerPortsVtable
+    getter query_interface : Proc(IVdsLunControllerPorts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsLunControllerPorts*, UInt32)
+    getter release : Proc(IVdsLunControllerPorts*, UInt32)
+    getter associate_controller_ports : Proc(IVdsLunControllerPorts*, LibC::GUID*, Int32, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT)
+    getter query_active_controller_ports : Proc(IVdsLunControllerPorts*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @associate_controller_ports, @query_active_controller_ports)
+    end
+  end
 
   @[Extern]
-  record IVdsLunControllerPorts, lpVtbl : IVdsLunControllerPortsVtable* do
+  struct IVdsLunControllerPorts
     GUID = LibC::GUID.new(0x451fe266_u32, 0xda6d_u16, 0x406a_u16, StaticArray[0xbb_u8, 0x60_u8, 0x82_u8, 0xe5_u8, 0x34_u8, 0xf8_u8, 0x5a_u8, 0xeb_u8])
+    getter lpVtbl : IVdsLunControllerPortsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsLunControllerPorts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4035,20 +4211,24 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsLunMpioVtable,
-    query_interface : Proc(IVdsLunMpio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsLunMpio*, UInt32),
-    release : Proc(IVdsLunMpio*, UInt32),
-    get_path_info : Proc(IVdsLunMpio*, Win32cr::Storage::VirtualDiskService::VDS_PATH_INFO**, Int32*, Win32cr::Foundation::HRESULT),
-    get_load_balance_policy : Proc(IVdsLunMpio*, Win32cr::Storage::VirtualDiskService::VDS_LOADBALANCE_POLICY_ENUM*, Win32cr::Storage::VirtualDiskService::VDS_PATH_POLICY**, Int32*, Win32cr::Foundation::HRESULT),
-    set_load_balance_policy : Proc(IVdsLunMpio*, Win32cr::Storage::VirtualDiskService::VDS_LOADBALANCE_POLICY_ENUM, Win32cr::Storage::VirtualDiskService::VDS_PATH_POLICY*, Int32, Win32cr::Foundation::HRESULT),
-    get_supported_lb_policies : Proc(IVdsLunMpio*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsLunMpioVtable
+    getter query_interface : Proc(IVdsLunMpio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsLunMpio*, UInt32)
+    getter release : Proc(IVdsLunMpio*, UInt32)
+    getter get_path_info : Proc(IVdsLunMpio*, Win32cr::Storage::VirtualDiskService::VDS_PATH_INFO**, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_load_balance_policy : Proc(IVdsLunMpio*, Win32cr::Storage::VirtualDiskService::VDS_LOADBALANCE_POLICY_ENUM*, Win32cr::Storage::VirtualDiskService::VDS_PATH_POLICY**, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_load_balance_policy : Proc(IVdsLunMpio*, Win32cr::Storage::VirtualDiskService::VDS_LOADBALANCE_POLICY_ENUM, Win32cr::Storage::VirtualDiskService::VDS_PATH_POLICY*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_supported_lb_policies : Proc(IVdsLunMpio*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_path_info, @get_load_balance_policy, @set_load_balance_policy, @get_supported_lb_policies)
+    end
+  end
 
   @[Extern]
-  record IVdsLunMpio, lpVtbl : IVdsLunMpioVtable* do
+  struct IVdsLunMpio
     GUID = LibC::GUID.new(0x7c5fbae3_u32, 0x333a_u16, 0x48a1_u16, StaticArray[0xa9_u8, 0x82_u8, 0x33_u8, 0xc1_u8, 0x57_u8, 0x88_u8, 0xcd_u8, 0xe3_u8])
+    getter lpVtbl : IVdsLunMpioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsLunMpio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4074,18 +4254,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsLunIscsiVtable,
-    query_interface : Proc(IVdsLunIscsi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsLunIscsi*, UInt32),
-    release : Proc(IVdsLunIscsi*, UInt32),
-    associate_targets : Proc(IVdsLunIscsi*, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT),
-    query_associated_targets : Proc(IVdsLunIscsi*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsLunIscsiVtable
+    getter query_interface : Proc(IVdsLunIscsi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsLunIscsi*, UInt32)
+    getter release : Proc(IVdsLunIscsi*, UInt32)
+    getter associate_targets : Proc(IVdsLunIscsi*, LibC::GUID*, Int32, Win32cr::Foundation::HRESULT)
+    getter query_associated_targets : Proc(IVdsLunIscsi*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @associate_targets, @query_associated_targets)
+    end
+  end
 
   @[Extern]
-  record IVdsLunIscsi, lpVtbl : IVdsLunIscsiVtable* do
+  struct IVdsLunIscsi
     GUID = LibC::GUID.new(0xd7c1e64_u32, 0xb59b_u16, 0x45ae_u16, StaticArray[0xb8_u8, 0x6a_u8, 0x2c_u8, 0x2c_u8, 0xc6_u8, 0xa4_u8, 0x20_u8, 0x67_u8])
+    getter lpVtbl : IVdsLunIscsiVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsLunIscsi*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4105,21 +4289,25 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsLunPlexVtable,
-    query_interface : Proc(IVdsLunPlex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsLunPlex*, UInt32),
-    release : Proc(IVdsLunPlex*, UInt32),
-    get_properties : Proc(IVdsLunPlex*, Win32cr::Storage::VirtualDiskService::VDS_LUN_PLEX_PROP*, Win32cr::Foundation::HRESULT),
-    get_lun : Proc(IVdsLunPlex*, Void**, Win32cr::Foundation::HRESULT),
-    query_extents : Proc(IVdsLunPlex*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_EXTENT**, Int32*, Win32cr::Foundation::HRESULT),
-    query_hints : Proc(IVdsLunPlex*, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Win32cr::Foundation::HRESULT),
-    apply_hints : Proc(IVdsLunPlex*, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsLunPlexVtable
+    getter query_interface : Proc(IVdsLunPlex*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsLunPlex*, UInt32)
+    getter release : Proc(IVdsLunPlex*, UInt32)
+    getter get_properties : Proc(IVdsLunPlex*, Win32cr::Storage::VirtualDiskService::VDS_LUN_PLEX_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_lun : Proc(IVdsLunPlex*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_extents : Proc(IVdsLunPlex*, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_EXTENT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter query_hints : Proc(IVdsLunPlex*, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Win32cr::Foundation::HRESULT)
+    getter apply_hints : Proc(IVdsLunPlex*, Win32cr::Storage::VirtualDiskService::VDS_HINTS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_lun, @query_extents, @query_hints, @apply_hints)
+    end
+  end
 
   @[Extern]
-  record IVdsLunPlex, lpVtbl : IVdsLunPlexVtable* do
+  struct IVdsLunPlex
     GUID = LibC::GUID.new(0xee1a790_u32, 0x5d2e_u16, 0x4abb_u16, StaticArray[0x8c_u8, 0x99_u8, 0xc4_u8, 0x81_u8, 0xe8_u8, 0xbe_u8, 0x21_u8, 0x38_u8])
+    getter lpVtbl : IVdsLunPlexVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsLunPlex*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4148,23 +4336,27 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsIscsiPortalVtable,
-    query_interface : Proc(IVdsIscsiPortal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsIscsiPortal*, UInt32),
-    release : Proc(IVdsIscsiPortal*, UInt32),
-    get_properties : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_PORTAL_PROP*, Win32cr::Foundation::HRESULT),
-    get_sub_system : Proc(IVdsIscsiPortal*, Void**, Win32cr::Foundation::HRESULT),
-    query_associated_portal_groups : Proc(IVdsIscsiPortal*, Void**, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_PORTAL_STATUS, Win32cr::Foundation::HRESULT),
-    set_ipsec_tunnel_address : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Foundation::HRESULT),
-    get_ipsec_security : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, UInt64*, Win32cr::Foundation::HRESULT),
-    set_ipsec_security : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsIscsiPortalVtable
+    getter query_interface : Proc(IVdsIscsiPortal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsIscsiPortal*, UInt32)
+    getter release : Proc(IVdsIscsiPortal*, UInt32)
+    getter get_properties : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_PORTAL_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_sub_system : Proc(IVdsIscsiPortal*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_associated_portal_groups : Proc(IVdsIscsiPortal*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_PORTAL_STATUS, Win32cr::Foundation::HRESULT)
+    getter set_ipsec_tunnel_address : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Foundation::HRESULT)
+    getter get_ipsec_security : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_ipsec_security : Proc(IVdsIscsiPortal*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_sub_system, @query_associated_portal_groups, @set_status, @set_ipsec_tunnel_address, @get_ipsec_security, @set_ipsec_security)
+    end
+  end
 
   @[Extern]
-  record IVdsIscsiPortal, lpVtbl : IVdsIscsiPortalVtable* do
+  struct IVdsIscsiPortal
     GUID = LibC::GUID.new(0x7fa1499d_u32, 0xec85_u16, 0x4a8a_u16, StaticArray[0xa4_u8, 0x7b_u8, 0xff_u8, 0x69_u8, 0x20_u8, 0x1f_u8, 0xcd_u8, 0x34_u8])
+    getter lpVtbl : IVdsIscsiPortalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsIscsiPortal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4199,26 +4391,30 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsIscsiTargetVtable,
-    query_interface : Proc(IVdsIscsiTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsIscsiTarget*, UInt32),
-    release : Proc(IVdsIscsiTarget*, UInt32),
-    get_properties : Proc(IVdsIscsiTarget*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_TARGET_PROP*, Win32cr::Foundation::HRESULT),
-    get_sub_system : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT),
-    query_portal_groups : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT),
-    query_associated_luns : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT),
-    create_portal_group : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT),
-    set_friendly_name : Proc(IVdsIscsiTarget*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_shared_secret : Proc(IVdsIscsiTarget*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_SHARED_SECRET*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remember_initiator_shared_secret : Proc(IVdsIscsiTarget*, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_SHARED_SECRET*, Win32cr::Foundation::HRESULT),
-    get_connected_initiators : Proc(IVdsIscsiTarget*, Win32cr::Foundation::PWSTR**, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsIscsiTargetVtable
+    getter query_interface : Proc(IVdsIscsiTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsIscsiTarget*, UInt32)
+    getter release : Proc(IVdsIscsiTarget*, UInt32)
+    getter get_properties : Proc(IVdsIscsiTarget*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_TARGET_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_sub_system : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_portal_groups : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_associated_luns : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_portal_group : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IVdsIscsiTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_friendly_name : Proc(IVdsIscsiTarget*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_shared_secret : Proc(IVdsIscsiTarget*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_SHARED_SECRET*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remember_initiator_shared_secret : Proc(IVdsIscsiTarget*, Win32cr::Foundation::PWSTR, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_SHARED_SECRET*, Win32cr::Foundation::HRESULT)
+    getter get_connected_initiators : Proc(IVdsIscsiTarget*, Win32cr::Foundation::PWSTR**, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_sub_system, @query_portal_groups, @query_associated_luns, @create_portal_group, @delete, @set_friendly_name, @set_shared_secret, @remember_initiator_shared_secret, @get_connected_initiators)
+    end
+  end
 
   @[Extern]
-  record IVdsIscsiTarget, lpVtbl : IVdsIscsiTargetVtable* do
+  struct IVdsIscsiTarget
     GUID = LibC::GUID.new(0xaa8f5055_u32, 0x83e5_u16, 0x4bcc_u16, StaticArray[0xaa_u8, 0x73_u8, 0x19_u8, 0x85_u8, 0x1a_u8, 0x36_u8, 0xa8_u8, 0x49_u8])
+    getter lpVtbl : IVdsIscsiTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsIscsiTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4262,22 +4458,26 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsIscsiPortalGroupVtable,
-    query_interface : Proc(IVdsIscsiPortalGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsIscsiPortalGroup*, UInt32),
-    release : Proc(IVdsIscsiPortalGroup*, UInt32),
-    get_properties : Proc(IVdsIscsiPortalGroup*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_PORTALGROUP_PROP*, Win32cr::Foundation::HRESULT),
-    get_target : Proc(IVdsIscsiPortalGroup*, Void**, Win32cr::Foundation::HRESULT),
-    query_associated_portals : Proc(IVdsIscsiPortalGroup*, Void**, Win32cr::Foundation::HRESULT),
-    add_portal : Proc(IVdsIscsiPortalGroup*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    remove_portal : Proc(IVdsIscsiPortalGroup*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IVdsIscsiPortalGroup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsIscsiPortalGroupVtable
+    getter query_interface : Proc(IVdsIscsiPortalGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsIscsiPortalGroup*, UInt32)
+    getter release : Proc(IVdsIscsiPortalGroup*, UInt32)
+    getter get_properties : Proc(IVdsIscsiPortalGroup*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_PORTALGROUP_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_target : Proc(IVdsIscsiPortalGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_associated_portals : Proc(IVdsIscsiPortalGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_portal : Proc(IVdsIscsiPortalGroup*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_portal : Proc(IVdsIscsiPortalGroup*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IVdsIscsiPortalGroup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_target, @query_associated_portals, @add_portal, @remove_portal, @delete)
+    end
+  end
 
   @[Extern]
-  record IVdsIscsiPortalGroup, lpVtbl : IVdsIscsiPortalGroupVtable* do
+  struct IVdsIscsiPortalGroup
     GUID = LibC::GUID.new(0xfef5f89d_u32, 0xa3dd_u16, 0x4b36_u16, StaticArray[0xbf_u8, 0x28_u8, 0xe7_u8, 0xdd_u8, 0xe0_u8, 0x45_u8, 0xc5_u8, 0x93_u8])
+    getter lpVtbl : IVdsIscsiPortalGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsIscsiPortalGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4309,22 +4509,26 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsStoragePoolVtable,
-    query_interface : Proc(IVdsStoragePool*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsStoragePool*, UInt32),
-    release : Proc(IVdsStoragePool*, UInt32),
-    get_provider : Proc(IVdsStoragePool*, Void**, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IVdsStoragePool*, Win32cr::Storage::VirtualDiskService::VDS_STORAGE_POOL_PROP*, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(IVdsStoragePool*, Win32cr::Storage::VirtualDiskService::VDS_POOL_ATTRIBUTES*, Win32cr::Foundation::HRESULT),
-    query_drive_extents : Proc(IVdsStoragePool*, Win32cr::Storage::VirtualDiskService::VDS_STORAGE_POOL_DRIVE_EXTENT**, Int32*, Win32cr::Foundation::HRESULT),
-    query_allocated_luns : Proc(IVdsStoragePool*, Void**, Win32cr::Foundation::HRESULT),
-    query_allocated_storage_pools : Proc(IVdsStoragePool*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsStoragePoolVtable
+    getter query_interface : Proc(IVdsStoragePool*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsStoragePool*, UInt32)
+    getter release : Proc(IVdsStoragePool*, UInt32)
+    getter get_provider : Proc(IVdsStoragePool*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IVdsStoragePool*, Win32cr::Storage::VirtualDiskService::VDS_STORAGE_POOL_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(IVdsStoragePool*, Win32cr::Storage::VirtualDiskService::VDS_POOL_ATTRIBUTES*, Win32cr::Foundation::HRESULT)
+    getter query_drive_extents : Proc(IVdsStoragePool*, Win32cr::Storage::VirtualDiskService::VDS_STORAGE_POOL_DRIVE_EXTENT**, Int32*, Win32cr::Foundation::HRESULT)
+    getter query_allocated_luns : Proc(IVdsStoragePool*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_allocated_storage_pools : Proc(IVdsStoragePool*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_provider, @get_properties, @get_attributes, @query_drive_extents, @query_allocated_luns, @query_allocated_storage_pools)
+    end
+  end
 
   @[Extern]
-  record IVdsStoragePool, lpVtbl : IVdsStoragePoolVtable* do
+  struct IVdsStoragePool
     GUID = LibC::GUID.new(0x932ca8cf_u32, 0xeb3_u16, 0x4ba8_u16, StaticArray[0x96_u8, 0x20_u8, 0x22_u8, 0x66_u8, 0x5d_u8, 0x7f_u8, 0x84_u8, 0x50_u8])
+    getter lpVtbl : IVdsStoragePoolVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsStoragePool*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4356,19 +4560,23 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsMaintenanceVtable,
-    query_interface : Proc(IVdsMaintenance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsMaintenance*, UInt32),
-    release : Proc(IVdsMaintenance*, UInt32),
-    start_maintenance : Proc(IVdsMaintenance*, Win32cr::Storage::VirtualDiskService::VDS_MAINTENANCE_OPERATION, Win32cr::Foundation::HRESULT),
-    stop_maintenance : Proc(IVdsMaintenance*, Win32cr::Storage::VirtualDiskService::VDS_MAINTENANCE_OPERATION, Win32cr::Foundation::HRESULT),
-    pulse_maintenance : Proc(IVdsMaintenance*, Win32cr::Storage::VirtualDiskService::VDS_MAINTENANCE_OPERATION, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVdsMaintenanceVtable
+    getter query_interface : Proc(IVdsMaintenance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsMaintenance*, UInt32)
+    getter release : Proc(IVdsMaintenance*, UInt32)
+    getter start_maintenance : Proc(IVdsMaintenance*, Win32cr::Storage::VirtualDiskService::VDS_MAINTENANCE_OPERATION, Win32cr::Foundation::HRESULT)
+    getter stop_maintenance : Proc(IVdsMaintenance*, Win32cr::Storage::VirtualDiskService::VDS_MAINTENANCE_OPERATION, Win32cr::Foundation::HRESULT)
+    getter pulse_maintenance : Proc(IVdsMaintenance*, Win32cr::Storage::VirtualDiskService::VDS_MAINTENANCE_OPERATION, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_maintenance, @stop_maintenance, @pulse_maintenance)
+    end
+  end
 
   @[Extern]
-  record IVdsMaintenance, lpVtbl : IVdsMaintenanceVtable* do
+  struct IVdsMaintenance
     GUID = LibC::GUID.new(0xdaebeef3_u32, 0x8523_u16, 0x47ed_u16, StaticArray[0xa2_u8, 0xb9_u8, 0x5_u8, 0xce_u8, 0xcc_u8, 0xe2_u8, 0xa1_u8, 0xae_u8])
+    getter lpVtbl : IVdsMaintenanceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsMaintenance*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4391,21 +4599,25 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVdProviderVtable,
-    query_interface : Proc(IVdsVdProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVdProvider*, UInt32),
-    release : Proc(IVdsVdProvider*, UInt32),
-    query_v_disks : Proc(IVdsVdProvider*, Void**, Win32cr::Foundation::HRESULT),
-    create_v_disk : Proc(IVdsVdProvider*, Win32cr::Storage::Vhd::VIRTUAL_STORAGE_TYPE*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vhd::CREATE_VIRTUAL_DISK_FLAG, UInt32, UInt32, Win32cr::Storage::VirtualDiskService::VDS_CREATE_VDISK_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT),
-    add_v_disk : Proc(IVdsVdProvider*, Win32cr::Storage::Vhd::VIRTUAL_STORAGE_TYPE*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_disk_from_v_disk : Proc(IVdsVdProvider*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_v_disk_from_disk : Proc(IVdsVdProvider*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVdProviderVtable
+    getter query_interface : Proc(IVdsVdProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVdProvider*, UInt32)
+    getter release : Proc(IVdsVdProvider*, UInt32)
+    getter query_v_disks : Proc(IVdsVdProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_v_disk : Proc(IVdsVdProvider*, Win32cr::Storage::Vhd::VIRTUAL_STORAGE_TYPE*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vhd::CREATE_VIRTUAL_DISK_FLAG, UInt32, UInt32, Win32cr::Storage::VirtualDiskService::VDS_CREATE_VDISK_PARAMETERS*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_v_disk : Proc(IVdsVdProvider*, Win32cr::Storage::Vhd::VIRTUAL_STORAGE_TYPE*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_disk_from_v_disk : Proc(IVdsVdProvider*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_v_disk_from_disk : Proc(IVdsVdProvider*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_v_disks, @create_v_disk, @add_v_disk, @get_disk_from_v_disk, @get_v_disk_from_disk)
+    end
+  end
 
   @[Extern]
-  record IVdsVdProvider, lpVtbl : IVdsVdProviderVtable* do
+  struct IVdsVdProvider
     GUID = LibC::GUID.new(0xb481498c_u32, 0x8354_u16, 0x45f9_u16, StaticArray[0x84_u8, 0xa0_u8, 0xb_u8, 0xdd_u8, 0x28_u8, 0x32_u8, 0xa9_u8, 0x1f_u8])
+    getter lpVtbl : IVdsVdProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVdProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4434,20 +4646,24 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVDiskVtable,
-    query_interface : Proc(IVdsVDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVDisk*, UInt32),
-    release : Proc(IVdsVDisk*, UInt32),
-    open : Proc(IVdsVDisk*, Win32cr::Storage::Vhd::VIRTUAL_DISK_ACCESS_MASK, Win32cr::Storage::Vhd::OPEN_VIRTUAL_DISK_FLAG, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IVdsVDisk*, Win32cr::Storage::VirtualDiskService::VDS_VDISK_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    get_host_volume : Proc(IVdsVDisk*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_name : Proc(IVdsVDisk*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVDiskVtable
+    getter query_interface : Proc(IVdsVDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVDisk*, UInt32)
+    getter release : Proc(IVdsVDisk*, UInt32)
+    getter open : Proc(IVdsVDisk*, Win32cr::Storage::Vhd::VIRTUAL_DISK_ACCESS_MASK, Win32cr::Storage::Vhd::OPEN_VIRTUAL_DISK_FLAG, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IVdsVDisk*, Win32cr::Storage::VirtualDiskService::VDS_VDISK_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter get_host_volume : Proc(IVdsVDisk*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_name : Proc(IVdsVDisk*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @get_properties, @get_host_volume, @get_device_name)
+    end
+  end
 
   @[Extern]
-  record IVdsVDisk, lpVtbl : IVdsVDiskVtable* do
+  struct IVdsVDisk
     GUID = LibC::GUID.new(0x1e062b84_u32, 0xe5e6_u16, 0x4b4b_u16, StaticArray[0x8a_u8, 0x25_u8, 0x67_u8, 0xb8_u8, 0x1e_u8, 0x8f_u8, 0x13_u8, 0xe8_u8])
+    getter lpVtbl : IVdsVDiskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVDisk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4473,22 +4689,26 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsOpenVDiskVtable,
-    query_interface : Proc(IVdsOpenVDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsOpenVDisk*, UInt32),
-    release : Proc(IVdsOpenVDisk*, UInt32),
-    attach : Proc(IVdsOpenVDisk*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vhd::ATTACH_VIRTUAL_DISK_FLAG, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    detach : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::DETACH_VIRTUAL_DISK_FLAG, UInt32, Win32cr::Foundation::HRESULT),
-    detach_and_delete : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::DETACH_VIRTUAL_DISK_FLAG, UInt32, Win32cr::Foundation::HRESULT),
-    compact : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::COMPACT_VIRTUAL_DISK_FLAG, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    merge : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::MERGE_VIRTUAL_DISK_FLAG, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    expand : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::EXPAND_VIRTUAL_DISK_FLAG, UInt64, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsOpenVDiskVtable
+    getter query_interface : Proc(IVdsOpenVDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsOpenVDisk*, UInt32)
+    getter release : Proc(IVdsOpenVDisk*, UInt32)
+    getter attach : Proc(IVdsOpenVDisk*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vhd::ATTACH_VIRTUAL_DISK_FLAG, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter detach : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::DETACH_VIRTUAL_DISK_FLAG, UInt32, Win32cr::Foundation::HRESULT)
+    getter detach_and_delete : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::DETACH_VIRTUAL_DISK_FLAG, UInt32, Win32cr::Foundation::HRESULT)
+    getter compact : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::COMPACT_VIRTUAL_DISK_FLAG, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::MERGE_VIRTUAL_DISK_FLAG, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter expand : Proc(IVdsOpenVDisk*, Win32cr::Storage::Vhd::EXPAND_VIRTUAL_DISK_FLAG, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @attach, @detach, @detach_and_delete, @compact, @merge, @expand)
+    end
+  end
 
   @[Extern]
-  record IVdsOpenVDisk, lpVtbl : IVdsOpenVDiskVtable* do
+  struct IVdsOpenVDisk
     GUID = LibC::GUID.new(0x75c8f324_u32, 0xf715_u16, 0x4fe3_u16, StaticArray[0xa2_u8, 0x8e_u8, 0xf9_u8, 0x1_u8, 0x1b_u8, 0x61_u8, 0xa4_u8, 0xa1_u8])
+    getter lpVtbl : IVdsOpenVDiskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsOpenVDisk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4520,17 +4740,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsServiceLoaderVtable,
-    query_interface : Proc(IVdsServiceLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsServiceLoader*, UInt32),
-    release : Proc(IVdsServiceLoader*, UInt32),
-    load_service : Proc(IVdsServiceLoader*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsServiceLoaderVtable
+    getter query_interface : Proc(IVdsServiceLoader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsServiceLoader*, UInt32)
+    getter release : Proc(IVdsServiceLoader*, UInt32)
+    getter load_service : Proc(IVdsServiceLoader*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @load_service)
+    end
+  end
 
   @[Extern]
-  record IVdsServiceLoader, lpVtbl : IVdsServiceLoaderVtable* do
+  struct IVdsServiceLoader
     GUID = LibC::GUID.new(0xe0393303_u32, 0x90d4_u16, 0x4a97_u16, StaticArray[0xab_u8, 0x71_u8, 0xe9_u8, 0xb6_u8, 0x71_u8, 0xee_u8, 0x27_u8, 0x29_u8])
+    getter lpVtbl : IVdsServiceLoaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsServiceLoader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4547,33 +4771,37 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsServiceVtable,
-    query_interface : Proc(IVdsService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsService*, UInt32),
-    release : Proc(IVdsService*, UInt32),
-    is_service_ready : Proc(IVdsService*, Win32cr::Foundation::HRESULT),
-    wait_for_service_ready : Proc(IVdsService*, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IVdsService*, Win32cr::Storage::VirtualDiskService::VDS_SERVICE_PROP*, Win32cr::Foundation::HRESULT),
-    query_providers : Proc(IVdsService*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    query_masked_disks : Proc(IVdsService*, Void**, Win32cr::Foundation::HRESULT),
-    query_unallocated_disks : Proc(IVdsService*, Void**, Win32cr::Foundation::HRESULT),
-    get_object : Proc(IVdsService*, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    query_drive_letters : Proc(IVdsService*, UInt16, UInt32, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_LETTER_PROP*, Win32cr::Foundation::HRESULT),
-    query_file_system_types : Proc(IVdsService*, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_TYPE_PROP**, Int32*, Win32cr::Foundation::HRESULT),
-    reenumerate : Proc(IVdsService*, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IVdsService*, Win32cr::Foundation::HRESULT),
-    cleanup_obsolete_mount_points : Proc(IVdsService*, Win32cr::Foundation::HRESULT),
-    advise : Proc(IVdsService*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IVdsService*, UInt32, Win32cr::Foundation::HRESULT),
-    reboot : Proc(IVdsService*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(IVdsService*, UInt32, Win32cr::Foundation::HRESULT),
-    clear_flags : Proc(IVdsService*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVdsServiceVtable
+    getter query_interface : Proc(IVdsService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsService*, UInt32)
+    getter release : Proc(IVdsService*, UInt32)
+    getter is_service_ready : Proc(IVdsService*, Win32cr::Foundation::HRESULT)
+    getter wait_for_service_ready : Proc(IVdsService*, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IVdsService*, Win32cr::Storage::VirtualDiskService::VDS_SERVICE_PROP*, Win32cr::Foundation::HRESULT)
+    getter query_providers : Proc(IVdsService*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter query_masked_disks : Proc(IVdsService*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_unallocated_disks : Proc(IVdsService*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(IVdsService*, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter query_drive_letters : Proc(IVdsService*, UInt16, UInt32, Win32cr::Storage::VirtualDiskService::VDS_DRIVE_LETTER_PROP*, Win32cr::Foundation::HRESULT)
+    getter query_file_system_types : Proc(IVdsService*, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_TYPE_PROP**, Int32*, Win32cr::Foundation::HRESULT)
+    getter reenumerate : Proc(IVdsService*, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IVdsService*, Win32cr::Foundation::HRESULT)
+    getter cleanup_obsolete_mount_points : Proc(IVdsService*, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IVdsService*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IVdsService*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reboot : Proc(IVdsService*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(IVdsService*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_flags : Proc(IVdsService*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_service_ready, @wait_for_service_ready, @get_properties, @query_providers, @query_masked_disks, @query_unallocated_disks, @get_object, @query_drive_letters, @query_file_system_types, @reenumerate, @refresh, @cleanup_obsolete_mount_points, @advise, @unadvise, @reboot, @set_flags, @clear_flags)
+    end
+  end
 
   @[Extern]
-  record IVdsService, lpVtbl : IVdsServiceVtable* do
+  struct IVdsService
     GUID = LibC::GUID.new(0x818a8ef_u32, 0x9ba9_u16, 0x40d8_u16, StaticArray[0xa6_u8, 0xf9_u8, 0xe2_u8, 0x28_u8, 0x33_u8, 0xcc_u8, 0x77_u8, 0x1e_u8])
+    getter lpVtbl : IVdsServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4638,18 +4866,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsServiceUninstallDiskVtable,
-    query_interface : Proc(IVdsServiceUninstallDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsServiceUninstallDisk*, UInt32),
-    release : Proc(IVdsServiceUninstallDisk*, UInt32),
-    get_disk_id_from_lun_info : Proc(IVdsServiceUninstallDisk*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    uninstall_disks : Proc(IVdsServiceUninstallDisk*, LibC::GUID*, UInt32, Win32cr::Foundation::BOOLEAN, UInt8*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsServiceUninstallDiskVtable
+    getter query_interface : Proc(IVdsServiceUninstallDisk*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsServiceUninstallDisk*, UInt32)
+    getter release : Proc(IVdsServiceUninstallDisk*, UInt32)
+    getter get_disk_id_from_lun_info : Proc(IVdsServiceUninstallDisk*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter uninstall_disks : Proc(IVdsServiceUninstallDisk*, LibC::GUID*, UInt32, Win32cr::Foundation::BOOLEAN, UInt8*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_disk_id_from_lun_info, @uninstall_disks)
+    end
+  end
 
   @[Extern]
-  record IVdsServiceUninstallDisk, lpVtbl : IVdsServiceUninstallDiskVtable* do
+  struct IVdsServiceUninstallDisk
     GUID = LibC::GUID.new(0xb6b22da8_u32, 0xf903_u16, 0x4be7_u16, StaticArray[0xb4_u8, 0x92_u8, 0xc0_u8, 0x9d_u8, 0x87_u8, 0x5a_u8, 0xc9_u8, 0xda_u8])
+    getter lpVtbl : IVdsServiceUninstallDiskVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsServiceUninstallDisk*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4669,17 +4901,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsServiceHbaVtable,
-    query_interface : Proc(IVdsServiceHba*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsServiceHba*, UInt32),
-    release : Proc(IVdsServiceHba*, UInt32),
-    query_hba_ports : Proc(IVdsServiceHba*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsServiceHbaVtable
+    getter query_interface : Proc(IVdsServiceHba*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsServiceHba*, UInt32)
+    getter release : Proc(IVdsServiceHba*, UInt32)
+    getter query_hba_ports : Proc(IVdsServiceHba*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_hba_ports)
+    end
+  end
 
   @[Extern]
-  record IVdsServiceHba, lpVtbl : IVdsServiceHbaVtable* do
+  struct IVdsServiceHba
     GUID = LibC::GUID.new(0xac13689_u32, 0x3134_u16, 0x47c6_u16, StaticArray[0xa1_u8, 0x7c_u8, 0x46_u8, 0x69_u8, 0x21_u8, 0x68_u8, 0x1_u8, 0xbe_u8])
+    getter lpVtbl : IVdsServiceHbaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsServiceHba*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4696,23 +4932,27 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsServiceIscsiVtable,
-    query_interface : Proc(IVdsServiceIscsi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsServiceIscsi*, UInt32),
-    release : Proc(IVdsServiceIscsi*, UInt32),
-    get_initiator_name : Proc(IVdsServiceIscsi*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    query_initiator_adapters : Proc(IVdsServiceIscsi*, Void**, Win32cr::Foundation::HRESULT),
-    set_ipsec_group_preshared_key : Proc(IVdsServiceIscsi*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT),
-    set_all_ipsec_tunnel_addresses : Proc(IVdsServiceIscsi*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Foundation::HRESULT),
-    set_all_ipsec_security : Proc(IVdsServiceIscsi*, LibC::GUID, UInt64, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT),
-    set_initiator_shared_secret : Proc(IVdsServiceIscsi*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_SHARED_SECRET*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    remember_target_shared_secret : Proc(IVdsServiceIscsi*, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_SHARED_SECRET*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsServiceIscsiVtable
+    getter query_interface : Proc(IVdsServiceIscsi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsServiceIscsi*, UInt32)
+    getter release : Proc(IVdsServiceIscsi*, UInt32)
+    getter get_initiator_name : Proc(IVdsServiceIscsi*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter query_initiator_adapters : Proc(IVdsServiceIscsi*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_ipsec_group_preshared_key : Proc(IVdsServiceIscsi*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
+    getter set_all_ipsec_tunnel_addresses : Proc(IVdsServiceIscsi*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Foundation::HRESULT)
+    getter set_all_ipsec_security : Proc(IVdsServiceIscsi*, LibC::GUID, UInt64, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
+    getter set_initiator_shared_secret : Proc(IVdsServiceIscsi*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_SHARED_SECRET*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter remember_target_shared_secret : Proc(IVdsServiceIscsi*, LibC::GUID, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_SHARED_SECRET*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_initiator_name, @query_initiator_adapters, @set_ipsec_group_preshared_key, @set_all_ipsec_tunnel_addresses, @set_all_ipsec_security, @set_initiator_shared_secret, @remember_target_shared_secret)
+    end
+  end
 
   @[Extern]
-  record IVdsServiceIscsi, lpVtbl : IVdsServiceIscsiVtable* do
+  struct IVdsServiceIscsi
     GUID = LibC::GUID.new(0x14fbe036_u32, 0x3ed7_u16, 0x4e10_u16, StaticArray[0x90_u8, 0xe9_u8, 0xa5_u8, 0xff_u8, 0x99_u8, 0x1a_u8, 0xff_u8, 0x1_u8])
+    getter lpVtbl : IVdsServiceIscsiVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsServiceIscsi*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4747,17 +4987,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsServiceInitializationVtable,
-    query_interface : Proc(IVdsServiceInitialization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsServiceInitialization*, UInt32),
-    release : Proc(IVdsServiceInitialization*, UInt32),
-    initialize__ : Proc(IVdsServiceInitialization*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IVdsServiceInitializationVtable
+    getter query_interface : Proc(IVdsServiceInitialization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsServiceInitialization*, UInt32)
+    getter release : Proc(IVdsServiceInitialization*, UInt32)
+    getter initialize__ : Proc(IVdsServiceInitialization*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IVdsServiceInitialization, lpVtbl : IVdsServiceInitializationVtable* do
+  struct IVdsServiceInitialization
     GUID = LibC::GUID.new(0x4afc3636_u32, 0xdb01_u16, 0x4052_u16, StaticArray[0x80_u8, 0xc3_u8, 0x3_u8, 0xbb_u8, 0xcb_u8, 0x8d_u8, 0x3c_u8, 0x69_u8])
+    getter lpVtbl : IVdsServiceInitializationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsServiceInitialization*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4774,18 +5018,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsHbaPortVtable,
-    query_interface : Proc(IVdsHbaPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsHbaPort*, UInt32),
-    release : Proc(IVdsHbaPort*, UInt32),
-    get_properties : Proc(IVdsHbaPort*, Win32cr::Storage::VirtualDiskService::VDS_HBAPORT_PROP*, Win32cr::Foundation::HRESULT),
-    set_all_path_statuses : Proc(IVdsHbaPort*, Win32cr::Storage::VirtualDiskService::VDS_PATH_STATUS, Win32cr::Foundation::HRESULT)
-
+  struct IVdsHbaPortVtable
+    getter query_interface : Proc(IVdsHbaPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsHbaPort*, UInt32)
+    getter release : Proc(IVdsHbaPort*, UInt32)
+    getter get_properties : Proc(IVdsHbaPort*, Win32cr::Storage::VirtualDiskService::VDS_HBAPORT_PROP*, Win32cr::Foundation::HRESULT)
+    getter set_all_path_statuses : Proc(IVdsHbaPort*, Win32cr::Storage::VirtualDiskService::VDS_PATH_STATUS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @set_all_path_statuses)
+    end
+  end
 
   @[Extern]
-  record IVdsHbaPort, lpVtbl : IVdsHbaPortVtable* do
+  struct IVdsHbaPort
     GUID = LibC::GUID.new(0x2abd757f_u32, 0x2851_u16, 0x4997_u16, StaticArray[0x9a_u8, 0x13_u8, 0x47_u8, 0xd2_u8, 0xa8_u8, 0x85_u8, 0xd6_u8, 0xca_u8])
+    getter lpVtbl : IVdsHbaPortVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsHbaPort*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4805,20 +5053,24 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsIscsiInitiatorAdapterVtable,
-    query_interface : Proc(IVdsIscsiInitiatorAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsIscsiInitiatorAdapter*, UInt32),
-    release : Proc(IVdsIscsiInitiatorAdapter*, UInt32),
-    get_properties : Proc(IVdsIscsiInitiatorAdapter*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_INITIATOR_ADAPTER_PROP*, Win32cr::Foundation::HRESULT),
-    query_initiator_portals : Proc(IVdsIscsiInitiatorAdapter*, Void**, Win32cr::Foundation::HRESULT),
-    login_to_target : Proc(IVdsIscsiInitiatorAdapter*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_LOGIN_TYPE, LibC::GUID, LibC::GUID, LibC::GUID, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_AUTH_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    logout_from_target : Proc(IVdsIscsiInitiatorAdapter*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsIscsiInitiatorAdapterVtable
+    getter query_interface : Proc(IVdsIscsiInitiatorAdapter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsIscsiInitiatorAdapter*, UInt32)
+    getter release : Proc(IVdsIscsiInitiatorAdapter*, UInt32)
+    getter get_properties : Proc(IVdsIscsiInitiatorAdapter*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_INITIATOR_ADAPTER_PROP*, Win32cr::Foundation::HRESULT)
+    getter query_initiator_portals : Proc(IVdsIscsiInitiatorAdapter*, Void**, Win32cr::Foundation::HRESULT)
+    getter login_to_target : Proc(IVdsIscsiInitiatorAdapter*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_LOGIN_TYPE, LibC::GUID, LibC::GUID, LibC::GUID, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_AUTH_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter logout_from_target : Proc(IVdsIscsiInitiatorAdapter*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @query_initiator_portals, @login_to_target, @logout_from_target)
+    end
+  end
 
   @[Extern]
-  record IVdsIscsiInitiatorAdapter, lpVtbl : IVdsIscsiInitiatorAdapterVtable* do
+  struct IVdsIscsiInitiatorAdapter
     GUID = LibC::GUID.new(0xb07fedd4_u32, 0x1682_u16, 0x4440_u16, StaticArray[0x91_u8, 0x89_u8, 0xa3_u8, 0x9b_u8, 0x55_u8, 0x19_u8, 0x4d_u8, 0xc5_u8])
+    getter lpVtbl : IVdsIscsiInitiatorAdapterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsIscsiInitiatorAdapter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4844,21 +5096,25 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsIscsiInitiatorPortalVtable,
-    query_interface : Proc(IVdsIscsiInitiatorPortal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsIscsiInitiatorPortal*, UInt32),
-    release : Proc(IVdsIscsiInitiatorPortal*, UInt32),
-    get_properties : Proc(IVdsIscsiInitiatorPortal*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_INITIATOR_PORTAL_PROP*, Win32cr::Foundation::HRESULT),
-    get_initiator_adapter : Proc(IVdsIscsiInitiatorPortal*, Void**, Win32cr::Foundation::HRESULT),
-    set_ipsec_tunnel_address : Proc(IVdsIscsiInitiatorPortal*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Foundation::HRESULT),
-    get_ipsec_security : Proc(IVdsIscsiInitiatorPortal*, LibC::GUID, UInt64*, Win32cr::Foundation::HRESULT),
-    set_ipsec_security : Proc(IVdsIscsiInitiatorPortal*, LibC::GUID, UInt64, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsIscsiInitiatorPortalVtable
+    getter query_interface : Proc(IVdsIscsiInitiatorPortal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsIscsiInitiatorPortal*, UInt32)
+    getter release : Proc(IVdsIscsiInitiatorPortal*, UInt32)
+    getter get_properties : Proc(IVdsIscsiInitiatorPortal*, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_INITIATOR_PORTAL_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_initiator_adapter : Proc(IVdsIscsiInitiatorPortal*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_ipsec_tunnel_address : Proc(IVdsIscsiInitiatorPortal*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Storage::VirtualDiskService::VDS_IPADDRESS*, Win32cr::Foundation::HRESULT)
+    getter get_ipsec_security : Proc(IVdsIscsiInitiatorPortal*, LibC::GUID, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_ipsec_security : Proc(IVdsIscsiInitiatorPortal*, LibC::GUID, UInt64, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_properties, @get_initiator_adapter, @set_ipsec_tunnel_address, @get_ipsec_security, @set_ipsec_security)
+    end
+  end
 
   @[Extern]
-  record IVdsIscsiInitiatorPortal, lpVtbl : IVdsIscsiInitiatorPortalVtable* do
+  struct IVdsIscsiInitiatorPortal
     GUID = LibC::GUID.new(0x38a0a9ab_u32, 0x7cc8_u16, 0x4693_u16, StaticArray[0xac_u8, 0x7_u8, 0x1f_u8, 0x28_u8, 0xbd_u8, 0x3_u8, 0xc3_u8, 0xda_u8])
+    getter lpVtbl : IVdsIscsiInitiatorPortalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsIscsiInitiatorPortal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4887,20 +5143,24 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsDiskPartitionMFVtable,
-    query_interface : Proc(IVdsDiskPartitionMF*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsDiskPartitionMF*, UInt32),
-    release : Proc(IVdsDiskPartitionMF*, UInt32),
-    get_partition_file_system_properties : Proc(IVdsDiskPartitionMF*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_PROP*, Win32cr::Foundation::HRESULT),
-    get_partition_file_system_type_name : Proc(IVdsDiskPartitionMF*, UInt64, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    query_partition_file_system_format_support : Proc(IVdsDiskPartitionMF*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_FORMAT_SUPPORT_PROP**, Int32*, Win32cr::Foundation::HRESULT),
-    format_partition_ex : Proc(IVdsDiskPartitionMF*, UInt64, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsDiskPartitionMFVtable
+    getter query_interface : Proc(IVdsDiskPartitionMF*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsDiskPartitionMF*, UInt32)
+    getter release : Proc(IVdsDiskPartitionMF*, UInt32)
+    getter get_partition_file_system_properties : Proc(IVdsDiskPartitionMF*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_PROP*, Win32cr::Foundation::HRESULT)
+    getter get_partition_file_system_type_name : Proc(IVdsDiskPartitionMF*, UInt64, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter query_partition_file_system_format_support : Proc(IVdsDiskPartitionMF*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_FORMAT_SUPPORT_PROP**, Int32*, Win32cr::Foundation::HRESULT)
+    getter format_partition_ex : Proc(IVdsDiskPartitionMF*, UInt64, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_partition_file_system_properties, @get_partition_file_system_type_name, @query_partition_file_system_format_support, @format_partition_ex)
+    end
+  end
 
   @[Extern]
-  record IVdsDiskPartitionMF, lpVtbl : IVdsDiskPartitionMFVtable* do
+  struct IVdsDiskPartitionMF
     GUID = LibC::GUID.new(0x538684e0_u32, 0xba3d_u16, 0x4bc0_u16, StaticArray[0xac_u8, 0xa9_u8, 0x16_u8, 0x4a_u8, 0xff_u8, 0x85_u8, 0xc2_u8, 0xa9_u8])
+    getter lpVtbl : IVdsDiskPartitionMFVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsDiskPartitionMF*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4926,26 +5186,30 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVolumeMFVtable,
-    query_interface : Proc(IVdsVolumeMF*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVolumeMF*, UInt32),
-    release : Proc(IVdsVolumeMF*, UInt32),
-    get_file_system_properties : Proc(IVdsVolumeMF*, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_PROP*, Win32cr::Foundation::HRESULT),
-    format : Proc(IVdsVolumeMF*, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_TYPE, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    add_access_path : Proc(IVdsVolumeMF*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    query_access_paths : Proc(IVdsVolumeMF*, Win32cr::Foundation::PWSTR**, Int32*, Win32cr::Foundation::HRESULT),
-    query_reparse_points : Proc(IVdsVolumeMF*, Win32cr::Storage::VirtualDiskService::VDS_REPARSE_POINT_PROP**, Int32*, Win32cr::Foundation::HRESULT),
-    delete_access_path : Proc(IVdsVolumeMF*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    mount : Proc(IVdsVolumeMF*, Win32cr::Foundation::HRESULT),
-    dismount : Proc(IVdsVolumeMF*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_file_system_flags : Proc(IVdsVolumeMF*, UInt32, Win32cr::Foundation::HRESULT),
-    clear_file_system_flags : Proc(IVdsVolumeMF*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVolumeMFVtable
+    getter query_interface : Proc(IVdsVolumeMF*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVolumeMF*, UInt32)
+    getter release : Proc(IVdsVolumeMF*, UInt32)
+    getter get_file_system_properties : Proc(IVdsVolumeMF*, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_PROP*, Win32cr::Foundation::HRESULT)
+    getter format : Proc(IVdsVolumeMF*, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_TYPE, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter add_access_path : Proc(IVdsVolumeMF*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter query_access_paths : Proc(IVdsVolumeMF*, Win32cr::Foundation::PWSTR**, Int32*, Win32cr::Foundation::HRESULT)
+    getter query_reparse_points : Proc(IVdsVolumeMF*, Win32cr::Storage::VirtualDiskService::VDS_REPARSE_POINT_PROP**, Int32*, Win32cr::Foundation::HRESULT)
+    getter delete_access_path : Proc(IVdsVolumeMF*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter mount : Proc(IVdsVolumeMF*, Win32cr::Foundation::HRESULT)
+    getter dismount : Proc(IVdsVolumeMF*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_file_system_flags : Proc(IVdsVolumeMF*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear_file_system_flags : Proc(IVdsVolumeMF*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_file_system_properties, @format, @add_access_path, @query_access_paths, @query_reparse_points, @delete_access_path, @mount, @dismount, @set_file_system_flags, @clear_file_system_flags)
+    end
+  end
 
   @[Extern]
-  record IVdsVolumeMF, lpVtbl : IVdsVolumeMFVtable* do
+  struct IVdsVolumeMF
     GUID = LibC::GUID.new(0xee2d5ded_u32, 0x6236_u16, 0x4169_u16, StaticArray[0x93_u8, 0x1d_u8, 0xb9_u8, 0x77_u8, 0x8c_u8, 0xe0_u8, 0x3d_u8, 0xc6_u8])
+    getter lpVtbl : IVdsVolumeMFVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVolumeMF*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4989,19 +5253,23 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVolumeMF2Vtable,
-    query_interface : Proc(IVdsVolumeMF2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVolumeMF2*, UInt32),
-    release : Proc(IVdsVolumeMF2*, UInt32),
-    get_file_system_type_name : Proc(IVdsVolumeMF2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    query_file_system_format_support : Proc(IVdsVolumeMF2*, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_FORMAT_SUPPORT_PROP**, Int32*, Win32cr::Foundation::HRESULT),
-    format_ex : Proc(IVdsVolumeMF2*, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVolumeMF2Vtable
+    getter query_interface : Proc(IVdsVolumeMF2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVolumeMF2*, UInt32)
+    getter release : Proc(IVdsVolumeMF2*, UInt32)
+    getter get_file_system_type_name : Proc(IVdsVolumeMF2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter query_file_system_format_support : Proc(IVdsVolumeMF2*, Win32cr::Storage::VirtualDiskService::VDS_FILE_SYSTEM_FORMAT_SUPPORT_PROP**, Int32*, Win32cr::Foundation::HRESULT)
+    getter format_ex : Proc(IVdsVolumeMF2*, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_file_system_type_name, @query_file_system_format_support, @format_ex)
+    end
+  end
 
   @[Extern]
-  record IVdsVolumeMF2, lpVtbl : IVdsVolumeMF2Vtable* do
+  struct IVdsVolumeMF2
     GUID = LibC::GUID.new(0x4dbcee9a_u32, 0x6343_u16, 0x4651_u16, StaticArray[0xb8_u8, 0x5f_u8, 0x5e_u8, 0x75_u8, 0xd7_u8, 0x4d_u8, 0x98_u8, 0x3c_u8])
+    getter lpVtbl : IVdsVolumeMF2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVolumeMF2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5024,18 +5292,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVolumeShrinkVtable,
-    query_interface : Proc(IVdsVolumeShrink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVolumeShrink*, UInt32),
-    release : Proc(IVdsVolumeShrink*, UInt32),
-    query_max_reclaimable_bytes : Proc(IVdsVolumeShrink*, UInt64*, Win32cr::Foundation::HRESULT),
-    shrink : Proc(IVdsVolumeShrink*, UInt64, UInt64, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVolumeShrinkVtable
+    getter query_interface : Proc(IVdsVolumeShrink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVolumeShrink*, UInt32)
+    getter release : Proc(IVdsVolumeShrink*, UInt32)
+    getter query_max_reclaimable_bytes : Proc(IVdsVolumeShrink*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter shrink : Proc(IVdsVolumeShrink*, UInt64, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_max_reclaimable_bytes, @shrink)
+    end
+  end
 
   @[Extern]
-  record IVdsVolumeShrink, lpVtbl : IVdsVolumeShrinkVtable* do
+  struct IVdsVolumeShrink
     GUID = LibC::GUID.new(0xd68168c9_u32, 0x82a2_u16, 0x4f85_u16, StaticArray[0xb6_u8, 0xe9_u8, 0x74_u8, 0x70_u8, 0x7c_u8, 0x49_u8, 0xa5_u8, 0x8f_u8])
+    getter lpVtbl : IVdsVolumeShrinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVolumeShrink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5055,18 +5327,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsSubSystemImportTargetVtable,
-    query_interface : Proc(IVdsSubSystemImportTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsSubSystemImportTarget*, UInt32),
-    release : Proc(IVdsSubSystemImportTarget*, UInt32),
-    get_import_target : Proc(IVdsSubSystemImportTarget*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_import_target : Proc(IVdsSubSystemImportTarget*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IVdsSubSystemImportTargetVtable
+    getter query_interface : Proc(IVdsSubSystemImportTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsSubSystemImportTarget*, UInt32)
+    getter release : Proc(IVdsSubSystemImportTarget*, UInt32)
+    getter get_import_target : Proc(IVdsSubSystemImportTarget*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_import_target : Proc(IVdsSubSystemImportTarget*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_import_target, @set_import_target)
+    end
+  end
 
   @[Extern]
-  record IVdsSubSystemImportTarget, lpVtbl : IVdsSubSystemImportTargetVtable* do
+  struct IVdsSubSystemImportTarget
     GUID = LibC::GUID.new(0x83bfb87f_u32, 0x43fb_u16, 0x4903_u16, StaticArray[0xba_u8, 0xa6_u8, 0x12_u8, 0x7f_u8, 0x1_u8, 0x2_u8, 0x9e_u8, 0xec_u8])
+    getter lpVtbl : IVdsSubSystemImportTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsSubSystemImportTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5086,17 +5362,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsIscsiPortalLocalVtable,
-    query_interface : Proc(IVdsIscsiPortalLocal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsIscsiPortalLocal*, UInt32),
-    release : Proc(IVdsIscsiPortalLocal*, UInt32),
-    set_ipsec_security_local : Proc(IVdsIscsiPortalLocal*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsIscsiPortalLocalVtable
+    getter query_interface : Proc(IVdsIscsiPortalLocal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsIscsiPortalLocal*, UInt32)
+    getter release : Proc(IVdsIscsiPortalLocal*, UInt32)
+    getter set_ipsec_security_local : Proc(IVdsIscsiPortalLocal*, UInt64, Win32cr::Storage::VirtualDiskService::VDS_ISCSI_IPSEC_KEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_ipsec_security_local)
+    end
+  end
 
   @[Extern]
-  record IVdsIscsiPortalLocal, lpVtbl : IVdsIscsiPortalLocalVtable* do
+  struct IVdsIscsiPortalLocal
     GUID = LibC::GUID.new(0xad837c28_u32, 0x52c1_u16, 0x421d_u16, StaticArray[0xbf_u8, 0x4_u8, 0xfa_u8, 0xe7_u8, 0xda_u8, 0x66_u8, 0x53_u8, 0x96_u8])
+    getter lpVtbl : IVdsIscsiPortalLocalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsIscsiPortalLocal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5113,18 +5393,22 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsServiceSANVtable,
-    query_interface : Proc(IVdsServiceSAN*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsServiceSAN*, UInt32),
-    release : Proc(IVdsServiceSAN*, UInt32),
-    get_san_policy : Proc(IVdsServiceSAN*, Win32cr::Storage::VirtualDiskService::VDS_SAN_POLICY*, Win32cr::Foundation::HRESULT),
-    set_san_policy : Proc(IVdsServiceSAN*, Win32cr::Storage::VirtualDiskService::VDS_SAN_POLICY, Win32cr::Foundation::HRESULT)
-
+  struct IVdsServiceSANVtable
+    getter query_interface : Proc(IVdsServiceSAN*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsServiceSAN*, UInt32)
+    getter release : Proc(IVdsServiceSAN*, UInt32)
+    getter get_san_policy : Proc(IVdsServiceSAN*, Win32cr::Storage::VirtualDiskService::VDS_SAN_POLICY*, Win32cr::Foundation::HRESULT)
+    getter set_san_policy : Proc(IVdsServiceSAN*, Win32cr::Storage::VirtualDiskService::VDS_SAN_POLICY, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_san_policy, @set_san_policy)
+    end
+  end
 
   @[Extern]
-  record IVdsServiceSAN, lpVtbl : IVdsServiceSANVtable* do
+  struct IVdsServiceSAN
     GUID = LibC::GUID.new(0xfc5d23e8_u32, 0xa88b_u16, 0x41a5_u16, StaticArray[0x8d_u8, 0xe0_u8, 0x2d_u8, 0x2f_u8, 0x73_u8, 0xc5_u8, 0xa6_u8, 0x30_u8])
+    getter lpVtbl : IVdsServiceSANVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsServiceSAN*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5144,19 +5428,23 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsVolumeMF3Vtable,
-    query_interface : Proc(IVdsVolumeMF3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsVolumeMF3*, UInt32),
-    release : Proc(IVdsVolumeMF3*, UInt32),
-    query_volume_guid_pathnames : Proc(IVdsVolumeMF3*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    format_ex2 : Proc(IVdsVolumeMF3*, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    offline_volume : Proc(IVdsVolumeMF3*, Win32cr::Foundation::HRESULT)
-
+  struct IVdsVolumeMF3Vtable
+    getter query_interface : Proc(IVdsVolumeMF3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsVolumeMF3*, UInt32)
+    getter release : Proc(IVdsVolumeMF3*, UInt32)
+    getter query_volume_guid_pathnames : Proc(IVdsVolumeMF3*, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter format_ex2 : Proc(IVdsVolumeMF3*, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter offline_volume : Proc(IVdsVolumeMF3*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_volume_guid_pathnames, @format_ex2, @offline_volume)
+    end
+  end
 
   @[Extern]
-  record IVdsVolumeMF3, lpVtbl : IVdsVolumeMF3Vtable* do
+  struct IVdsVolumeMF3
     GUID = LibC::GUID.new(0x6788faf9_u32, 0x214e_u16, 0x4b85_u16, StaticArray[0xba_u8, 0x59_u8, 0x26_u8, 0x69_u8, 0x53_u8, 0x61_u8, 0x6e_u8, 0x9_u8])
+    getter lpVtbl : IVdsVolumeMF3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsVolumeMF3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5179,17 +5467,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsDiskPartitionMF2Vtable,
-    query_interface : Proc(IVdsDiskPartitionMF2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsDiskPartitionMF2*, UInt32),
-    release : Proc(IVdsDiskPartitionMF2*, UInt32),
-    format_partition_ex2 : Proc(IVdsDiskPartitionMF2*, UInt64, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsDiskPartitionMF2Vtable
+    getter query_interface : Proc(IVdsDiskPartitionMF2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsDiskPartitionMF2*, UInt32)
+    getter release : Proc(IVdsDiskPartitionMF2*, UInt32)
+    getter format_partition_ex2 : Proc(IVdsDiskPartitionMF2*, UInt64, Win32cr::Foundation::PWSTR, UInt16, UInt32, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @format_partition_ex2)
+    end
+  end
 
   @[Extern]
-  record IVdsDiskPartitionMF2, lpVtbl : IVdsDiskPartitionMF2Vtable* do
+  struct IVdsDiskPartitionMF2
     GUID = LibC::GUID.new(0x9cbe50ca_u32, 0xf2d2_u16, 0x4bf4_u16, StaticArray[0xac_u8, 0xe1_u8, 0x96_u8, 0x89_u8, 0x6b_u8, 0x72_u8, 0x96_u8, 0x25_u8])
+    getter lpVtbl : IVdsDiskPartitionMF2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsDiskPartitionMF2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5206,17 +5498,21 @@ module Win32cr::Storage::VirtualDiskService
   end
 
   @[Extern]
-
-  record IVdsServiceSwVtable,
-    query_interface : Proc(IVdsServiceSw*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVdsServiceSw*, UInt32),
-    release : Proc(IVdsServiceSw*, UInt32),
-    get_disk_object : Proc(IVdsServiceSw*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVdsServiceSwVtable
+    getter query_interface : Proc(IVdsServiceSw*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVdsServiceSw*, UInt32)
+    getter release : Proc(IVdsServiceSw*, UInt32)
+    getter get_disk_object : Proc(IVdsServiceSw*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_disk_object)
+    end
+  end
 
   @[Extern]
-  record IVdsServiceSw, lpVtbl : IVdsServiceSwVtable* do
+  struct IVdsServiceSw
     GUID = LibC::GUID.new(0x15fc031c_u32, 0x652_u16, 0x4306_u16, StaticArray[0xb2_u8, 0xc3_u8, 0xf5_u8, 0x58_u8, 0xb8_u8, 0xf8_u8, 0x37_u8, 0xe2_u8])
+    getter lpVtbl : IVdsServiceSwVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVdsServiceSw*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

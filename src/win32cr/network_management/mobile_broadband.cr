@@ -385,20 +385,24 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IDummyMBNUCMExtVtable,
-    query_interface : Proc(IDummyMBNUCMExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDummyMBNUCMExt*, UInt32),
-    release : Proc(IDummyMBNUCMExt*, UInt32),
-    get_type_info_count : Proc(IDummyMBNUCMExt*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDummyMBNUCMExt*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDummyMBNUCMExt*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDummyMBNUCMExt*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDummyMBNUCMExtVtable
+    getter query_interface : Proc(IDummyMBNUCMExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDummyMBNUCMExt*, UInt32)
+    getter release : Proc(IDummyMBNUCMExt*, UInt32)
+    getter get_type_info_count : Proc(IDummyMBNUCMExt*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDummyMBNUCMExt*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDummyMBNUCMExt*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDummyMBNUCMExt*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IDummyMBNUCMExt, lpVtbl : IDummyMBNUCMExtVtable* do
+  struct IDummyMBNUCMExt
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0xffff_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IDummyMBNUCMExtVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDummyMBNUCMExt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -424,23 +428,27 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionVtable,
-    query_interface : Proc(IMbnConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnection*, UInt32),
-    release : Proc(IMbnConnection*, UInt32),
-    get_ConnectionID : Proc(IMbnConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InterfaceID : Proc(IMbnConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IMbnConnection*, Win32cr::NetworkManagement::MobileBroadband::MBN_CONNECTION_MODE, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IMbnConnection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_connection_state : Proc(IMbnConnection*, Win32cr::NetworkManagement::MobileBroadband::MBN_ACTIVATION_STATE*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_voice_call_state : Proc(IMbnConnection*, Win32cr::NetworkManagement::MobileBroadband::MBN_VOICE_CALL_STATE*, Win32cr::Foundation::HRESULT),
-    get_activation_network_error : Proc(IMbnConnection*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionVtable
+    getter query_interface : Proc(IMbnConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnection*, UInt32)
+    getter release : Proc(IMbnConnection*, UInt32)
+    getter get_ConnectionID : Proc(IMbnConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InterfaceID : Proc(IMbnConnection*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IMbnConnection*, Win32cr::NetworkManagement::MobileBroadband::MBN_CONNECTION_MODE, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IMbnConnection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_connection_state : Proc(IMbnConnection*, Win32cr::NetworkManagement::MobileBroadband::MBN_ACTIVATION_STATE*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_voice_call_state : Proc(IMbnConnection*, Win32cr::NetworkManagement::MobileBroadband::MBN_VOICE_CALL_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_activation_network_error : Proc(IMbnConnection*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ConnectionID, @get_InterfaceID, @connect, @disconnect, @get_connection_state, @get_voice_call_state, @get_activation_network_error)
+    end
+  end
 
   @[Extern]
-  record IMbnConnection, lpVtbl : IMbnConnectionVtable* do
+  struct IMbnConnection
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x200d_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -475,20 +483,24 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionEventsVtable,
-    query_interface : Proc(IMbnConnectionEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionEvents*, UInt32),
-    release : Proc(IMbnConnectionEvents*, UInt32),
-    on_connect_complete : Proc(IMbnConnectionEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_disconnect_complete : Proc(IMbnConnectionEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_connect_state_change : Proc(IMbnConnectionEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_voice_call_state_change : Proc(IMbnConnectionEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionEventsVtable
+    getter query_interface : Proc(IMbnConnectionEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionEvents*, UInt32)
+    getter release : Proc(IMbnConnectionEvents*, UInt32)
+    getter on_connect_complete : Proc(IMbnConnectionEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_disconnect_complete : Proc(IMbnConnectionEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_connect_state_change : Proc(IMbnConnectionEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_voice_call_state_change : Proc(IMbnConnectionEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connect_complete, @on_disconnect_complete, @on_connect_state_change, @on_voice_call_state_change)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionEvents, lpVtbl : IMbnConnectionEventsVtable* do
+  struct IMbnConnectionEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x200e_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -514,27 +526,31 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnInterfaceVtable,
-    query_interface : Proc(IMbnInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnInterface*, UInt32),
-    release : Proc(IMbnInterface*, UInt32),
-    get_InterfaceID : Proc(IMbnInterface*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_interface_capability : Proc(IMbnInterface*, Win32cr::NetworkManagement::MobileBroadband::MBN_INTERFACE_CAPS*, Win32cr::Foundation::HRESULT),
-    get_subscriber_information : Proc(IMbnInterface*, Void**, Win32cr::Foundation::HRESULT),
-    get_ready_state : Proc(IMbnInterface*, Win32cr::NetworkManagement::MobileBroadband::MBN_READY_STATE*, Win32cr::Foundation::HRESULT),
-    in_emergency_mode : Proc(IMbnInterface*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_home_provider : Proc(IMbnInterface*, Win32cr::NetworkManagement::MobileBroadband::MBN_PROVIDER*, Win32cr::Foundation::HRESULT),
-    get_preferred_providers : Proc(IMbnInterface*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    set_preferred_providers : Proc(IMbnInterface*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_visible_providers : Proc(IMbnInterface*, UInt32*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    scan_network : Proc(IMbnInterface*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_connection : Proc(IMbnInterface*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMbnInterfaceVtable
+    getter query_interface : Proc(IMbnInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnInterface*, UInt32)
+    getter release : Proc(IMbnInterface*, UInt32)
+    getter get_InterfaceID : Proc(IMbnInterface*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_interface_capability : Proc(IMbnInterface*, Win32cr::NetworkManagement::MobileBroadband::MBN_INTERFACE_CAPS*, Win32cr::Foundation::HRESULT)
+    getter get_subscriber_information : Proc(IMbnInterface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ready_state : Proc(IMbnInterface*, Win32cr::NetworkManagement::MobileBroadband::MBN_READY_STATE*, Win32cr::Foundation::HRESULT)
+    getter in_emergency_mode : Proc(IMbnInterface*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_home_provider : Proc(IMbnInterface*, Win32cr::NetworkManagement::MobileBroadband::MBN_PROVIDER*, Win32cr::Foundation::HRESULT)
+    getter get_preferred_providers : Proc(IMbnInterface*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter set_preferred_providers : Proc(IMbnInterface*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_visible_providers : Proc(IMbnInterface*, UInt32*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter scan_network : Proc(IMbnInterface*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_connection : Proc(IMbnInterface*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_InterfaceID, @get_interface_capability, @get_subscriber_information, @get_ready_state, @in_emergency_mode, @get_home_provider, @get_preferred_providers, @set_preferred_providers, @get_visible_providers, @scan_network, @get_connection)
+    end
+  end
 
   @[Extern]
-  record IMbnInterface, lpVtbl : IMbnInterfaceVtable* do
+  struct IMbnInterface
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2001_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnInterfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnInterface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -581,24 +597,28 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnInterfaceEventsVtable,
-    query_interface : Proc(IMbnInterfaceEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnInterfaceEvents*, UInt32),
-    release : Proc(IMbnInterfaceEvents*, UInt32),
-    on_interface_capability_available : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_subscriber_information_change : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_ready_state_change : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_emergency_mode_change : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_home_provider_available : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_preferred_providers_change : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_set_preferred_providers_complete : Proc(IMbnInterfaceEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_scan_network_complete : Proc(IMbnInterfaceEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IMbnInterfaceEventsVtable
+    getter query_interface : Proc(IMbnInterfaceEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnInterfaceEvents*, UInt32)
+    getter release : Proc(IMbnInterfaceEvents*, UInt32)
+    getter on_interface_capability_available : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_subscriber_information_change : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_ready_state_change : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_emergency_mode_change : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_home_provider_available : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_preferred_providers_change : Proc(IMbnInterfaceEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_set_preferred_providers_complete : Proc(IMbnInterfaceEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_scan_network_complete : Proc(IMbnInterfaceEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_interface_capability_available, @on_subscriber_information_change, @on_ready_state_change, @on_emergency_mode_change, @on_home_provider_available, @on_preferred_providers_change, @on_set_preferred_providers_complete, @on_scan_network_complete)
+    end
+  end
 
   @[Extern]
-  record IMbnInterfaceEvents, lpVtbl : IMbnInterfaceEventsVtable* do
+  struct IMbnInterfaceEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2002_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnInterfaceEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnInterfaceEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -636,18 +656,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnInterfaceManagerVtable,
-    query_interface : Proc(IMbnInterfaceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnInterfaceManager*, UInt32),
-    release : Proc(IMbnInterfaceManager*, UInt32),
-    get_interface : Proc(IMbnInterfaceManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_interfaces : Proc(IMbnInterfaceManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IMbnInterfaceManagerVtable
+    getter query_interface : Proc(IMbnInterfaceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnInterfaceManager*, UInt32)
+    getter release : Proc(IMbnInterfaceManager*, UInt32)
+    getter get_interface : Proc(IMbnInterfaceManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_interfaces : Proc(IMbnInterfaceManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_interface, @get_interfaces)
+    end
+  end
 
   @[Extern]
-  record IMbnInterfaceManager, lpVtbl : IMbnInterfaceManagerVtable* do
+  struct IMbnInterfaceManager
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x201b_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnInterfaceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnInterfaceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -667,18 +691,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnInterfaceManagerEventsVtable,
-    query_interface : Proc(IMbnInterfaceManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnInterfaceManagerEvents*, UInt32),
-    release : Proc(IMbnInterfaceManagerEvents*, UInt32),
-    on_interface_arrival : Proc(IMbnInterfaceManagerEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_interface_removal : Proc(IMbnInterfaceManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnInterfaceManagerEventsVtable
+    getter query_interface : Proc(IMbnInterfaceManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnInterfaceManagerEvents*, UInt32)
+    getter release : Proc(IMbnInterfaceManagerEvents*, UInt32)
+    getter on_interface_arrival : Proc(IMbnInterfaceManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_interface_removal : Proc(IMbnInterfaceManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_interface_arrival, @on_interface_removal)
+    end
+  end
 
   @[Extern]
-  record IMbnInterfaceManagerEvents, lpVtbl : IMbnInterfaceManagerEventsVtable* do
+  struct IMbnInterfaceManagerEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x201c_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnInterfaceManagerEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnInterfaceManagerEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -698,26 +726,30 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnRegistrationVtable,
-    query_interface : Proc(IMbnRegistration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnRegistration*, UInt32),
-    release : Proc(IMbnRegistration*, UInt32),
-    get_register_state : Proc(IMbnRegistration*, Win32cr::NetworkManagement::MobileBroadband::MBN_REGISTER_STATE*, Win32cr::Foundation::HRESULT),
-    get_register_mode : Proc(IMbnRegistration*, Win32cr::NetworkManagement::MobileBroadband::MBN_REGISTER_MODE*, Win32cr::Foundation::HRESULT),
-    get_provider_id : Proc(IMbnRegistration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_provider_name : Proc(IMbnRegistration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_roaming_text : Proc(IMbnRegistration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_available_data_classes : Proc(IMbnRegistration*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_data_class : Proc(IMbnRegistration*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_registration_network_error : Proc(IMbnRegistration*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_packet_attach_network_error : Proc(IMbnRegistration*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_register_mode : Proc(IMbnRegistration*, Win32cr::NetworkManagement::MobileBroadband::MBN_REGISTER_MODE, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnRegistrationVtable
+    getter query_interface : Proc(IMbnRegistration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnRegistration*, UInt32)
+    getter release : Proc(IMbnRegistration*, UInt32)
+    getter get_register_state : Proc(IMbnRegistration*, Win32cr::NetworkManagement::MobileBroadband::MBN_REGISTER_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_register_mode : Proc(IMbnRegistration*, Win32cr::NetworkManagement::MobileBroadband::MBN_REGISTER_MODE*, Win32cr::Foundation::HRESULT)
+    getter get_provider_id : Proc(IMbnRegistration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_provider_name : Proc(IMbnRegistration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_roaming_text : Proc(IMbnRegistration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_available_data_classes : Proc(IMbnRegistration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_data_class : Proc(IMbnRegistration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_registration_network_error : Proc(IMbnRegistration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_packet_attach_network_error : Proc(IMbnRegistration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_register_mode : Proc(IMbnRegistration*, Win32cr::NetworkManagement::MobileBroadband::MBN_REGISTER_MODE, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_register_state, @get_register_mode, @get_provider_id, @get_provider_name, @get_roaming_text, @get_available_data_classes, @get_current_data_class, @get_registration_network_error, @get_packet_attach_network_error, @set_register_mode)
+    end
+  end
 
   @[Extern]
-  record IMbnRegistration, lpVtbl : IMbnRegistrationVtable* do
+  struct IMbnRegistration
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2009_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnRegistrationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnRegistration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -761,20 +793,24 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnRegistrationEventsVtable,
-    query_interface : Proc(IMbnRegistrationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnRegistrationEvents*, UInt32),
-    release : Proc(IMbnRegistrationEvents*, UInt32),
-    on_register_mode_available : Proc(IMbnRegistrationEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_register_state_change : Proc(IMbnRegistrationEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_packet_service_state_change : Proc(IMbnRegistrationEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_set_register_mode_complete : Proc(IMbnRegistrationEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IMbnRegistrationEventsVtable
+    getter query_interface : Proc(IMbnRegistrationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnRegistrationEvents*, UInt32)
+    getter release : Proc(IMbnRegistrationEvents*, UInt32)
+    getter on_register_mode_available : Proc(IMbnRegistrationEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_register_state_change : Proc(IMbnRegistrationEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_packet_service_state_change : Proc(IMbnRegistrationEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_set_register_mode_complete : Proc(IMbnRegistrationEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_register_mode_available, @on_register_state_change, @on_packet_service_state_change, @on_set_register_mode_complete)
+    end
+  end
 
   @[Extern]
-  record IMbnRegistrationEvents, lpVtbl : IMbnRegistrationEventsVtable* do
+  struct IMbnRegistrationEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x200a_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnRegistrationEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnRegistrationEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -800,18 +836,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionManagerVtable,
-    query_interface : Proc(IMbnConnectionManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionManager*, UInt32),
-    release : Proc(IMbnConnectionManager*, UInt32),
-    get_connection : Proc(IMbnConnectionManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_connections : Proc(IMbnConnectionManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionManagerVtable
+    getter query_interface : Proc(IMbnConnectionManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionManager*, UInt32)
+    getter release : Proc(IMbnConnectionManager*, UInt32)
+    getter get_connection : Proc(IMbnConnectionManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_connections : Proc(IMbnConnectionManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connection, @get_connections)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionManager, lpVtbl : IMbnConnectionManagerVtable* do
+  struct IMbnConnectionManager
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x201d_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -831,18 +871,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionManagerEventsVtable,
-    query_interface : Proc(IMbnConnectionManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionManagerEvents*, UInt32),
-    release : Proc(IMbnConnectionManagerEvents*, UInt32),
-    on_connection_arrival : Proc(IMbnConnectionManagerEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_connection_removal : Proc(IMbnConnectionManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionManagerEventsVtable
+    getter query_interface : Proc(IMbnConnectionManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionManagerEvents*, UInt32)
+    getter release : Proc(IMbnConnectionManagerEvents*, UInt32)
+    getter on_connection_arrival : Proc(IMbnConnectionManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_connection_removal : Proc(IMbnConnectionManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connection_arrival, @on_connection_removal)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionManagerEvents, lpVtbl : IMbnConnectionManagerEventsVtable* do
+  struct IMbnConnectionManagerEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x201e_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionManagerEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionManagerEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -862,19 +906,23 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnPinManagerVtable,
-    query_interface : Proc(IMbnPinManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnPinManager*, UInt32),
-    release : Proc(IMbnPinManager*, UInt32),
-    get_pin_list : Proc(IMbnPinManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_pin : Proc(IMbnPinManager*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_pin_state : Proc(IMbnPinManager*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnPinManagerVtable
+    getter query_interface : Proc(IMbnPinManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnPinManager*, UInt32)
+    getter release : Proc(IMbnPinManager*, UInt32)
+    getter get_pin_list : Proc(IMbnPinManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_pin : Proc(IMbnPinManager*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_pin_state : Proc(IMbnPinManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_pin_list, @get_pin, @get_pin_state)
+    end
+  end
 
   @[Extern]
-  record IMbnPinManager, lpVtbl : IMbnPinManagerVtable* do
+  struct IMbnPinManager
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2005_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnPinManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnPinManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -897,18 +945,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnPinManagerEventsVtable,
-    query_interface : Proc(IMbnPinManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnPinManagerEvents*, UInt32),
-    release : Proc(IMbnPinManagerEvents*, UInt32),
-    on_pin_list_available : Proc(IMbnPinManagerEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_get_pin_state_complete : Proc(IMbnPinManagerEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IMbnPinManagerEventsVtable
+    getter query_interface : Proc(IMbnPinManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnPinManagerEvents*, UInt32)
+    getter release : Proc(IMbnPinManagerEvents*, UInt32)
+    getter on_pin_list_available : Proc(IMbnPinManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_get_pin_state_complete : Proc(IMbnPinManagerEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_pin_list_available, @on_get_pin_state_complete)
+    end
+  end
 
   @[Extern]
-  record IMbnPinManagerEvents, lpVtbl : IMbnPinManagerEventsVtable* do
+  struct IMbnPinManagerEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2006_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnPinManagerEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnPinManagerEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -928,21 +980,25 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnPinEventsVtable,
-    query_interface : Proc(IMbnPinEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnPinEvents*, UInt32),
-    release : Proc(IMbnPinEvents*, UInt32),
-    on_enable_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_disable_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_enter_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_change_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_unblock_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IMbnPinEventsVtable
+    getter query_interface : Proc(IMbnPinEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnPinEvents*, UInt32)
+    getter release : Proc(IMbnPinEvents*, UInt32)
+    getter on_enable_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_disable_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_enter_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_change_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_unblock_complete : Proc(IMbnPinEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_INFO*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_enable_complete, @on_disable_complete, @on_enter_complete, @on_change_complete, @on_unblock_complete)
+    end
+  end
 
   @[Extern]
-  record IMbnPinEvents, lpVtbl : IMbnPinEventsVtable* do
+  struct IMbnPinEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2008_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnPinEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnPinEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -971,19 +1027,23 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnSubscriberInformationVtable,
-    query_interface : Proc(IMbnSubscriberInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnSubscriberInformation*, UInt32),
-    release : Proc(IMbnSubscriberInformation*, UInt32),
-    get_SubscriberID : Proc(IMbnSubscriberInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SimIccID : Proc(IMbnSubscriberInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TelephoneNumbers : Proc(IMbnSubscriberInformation*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IMbnSubscriberInformationVtable
+    getter query_interface : Proc(IMbnSubscriberInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnSubscriberInformation*, UInt32)
+    getter release : Proc(IMbnSubscriberInformation*, UInt32)
+    getter get_SubscriberID : Proc(IMbnSubscriberInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SimIccID : Proc(IMbnSubscriberInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TelephoneNumbers : Proc(IMbnSubscriberInformation*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SubscriberID, @get_SimIccID, @get_TelephoneNumbers)
+    end
+  end
 
   @[Extern]
-  record IMbnSubscriberInformation, lpVtbl : IMbnSubscriberInformationVtable* do
+  struct IMbnSubscriberInformation
     GUID = LibC::GUID.new(0x459ecc43_u32, 0xbcf5_u16, 0x11dc_u16, StaticArray[0xa8_u8, 0xa8_u8, 0x0_u8, 0x13_u8, 0x21_u8, 0xf1_u8, 0x40_u8, 0x5f_u8])
+    getter lpVtbl : IMbnSubscriberInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnSubscriberInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1006,18 +1066,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnSignalVtable,
-    query_interface : Proc(IMbnSignal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnSignal*, UInt32),
-    release : Proc(IMbnSignal*, UInt32),
-    get_signal_strength : Proc(IMbnSignal*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_signal_error : Proc(IMbnSignal*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnSignalVtable
+    getter query_interface : Proc(IMbnSignal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnSignal*, UInt32)
+    getter release : Proc(IMbnSignal*, UInt32)
+    getter get_signal_strength : Proc(IMbnSignal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_signal_error : Proc(IMbnSignal*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_signal_strength, @get_signal_error)
+    end
+  end
 
   @[Extern]
-  record IMbnSignal, lpVtbl : IMbnSignalVtable* do
+  struct IMbnSignal
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2003_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnSignalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnSignal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1037,17 +1101,21 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnSignalEventsVtable,
-    query_interface : Proc(IMbnSignalEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnSignalEvents*, UInt32),
-    release : Proc(IMbnSignalEvents*, UInt32),
-    on_signal_state_change : Proc(IMbnSignalEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnSignalEventsVtable
+    getter query_interface : Proc(IMbnSignalEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnSignalEvents*, UInt32)
+    getter release : Proc(IMbnSignalEvents*, UInt32)
+    getter on_signal_state_change : Proc(IMbnSignalEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_signal_state_change)
+    end
+  end
 
   @[Extern]
-  record IMbnSignalEvents, lpVtbl : IMbnSignalEventsVtable* do
+  struct IMbnSignalEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2004_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnSignalEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnSignalEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1064,18 +1132,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionContextVtable,
-    query_interface : Proc(IMbnConnectionContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionContext*, UInt32),
-    release : Proc(IMbnConnectionContext*, UInt32),
-    get_provisioned_contexts : Proc(IMbnConnectionContext*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    set_provisioned_context : Proc(IMbnConnectionContext*, Win32cr::NetworkManagement::MobileBroadband::MBN_CONTEXT, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionContextVtable
+    getter query_interface : Proc(IMbnConnectionContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionContext*, UInt32)
+    getter release : Proc(IMbnConnectionContext*, UInt32)
+    getter get_provisioned_contexts : Proc(IMbnConnectionContext*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter set_provisioned_context : Proc(IMbnConnectionContext*, Win32cr::NetworkManagement::MobileBroadband::MBN_CONTEXT, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_provisioned_contexts, @set_provisioned_context)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionContext, lpVtbl : IMbnConnectionContextVtable* do
+  struct IMbnConnectionContext
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x200b_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1095,18 +1167,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionContextEventsVtable,
-    query_interface : Proc(IMbnConnectionContextEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionContextEvents*, UInt32),
-    release : Proc(IMbnConnectionContextEvents*, UInt32),
-    on_provisioned_context_list_change : Proc(IMbnConnectionContextEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_set_provisioned_context_complete : Proc(IMbnConnectionContextEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionContextEventsVtable
+    getter query_interface : Proc(IMbnConnectionContextEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionContextEvents*, UInt32)
+    getter release : Proc(IMbnConnectionContextEvents*, UInt32)
+    getter on_provisioned_context_list_change : Proc(IMbnConnectionContextEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_set_provisioned_context_complete : Proc(IMbnConnectionContextEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_provisioned_context_list_change, @on_set_provisioned_context_complete)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionContextEvents, lpVtbl : IMbnConnectionContextEventsVtable* do
+  struct IMbnConnectionContextEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x200c_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionContextEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionContextEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1126,19 +1202,23 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionProfileManagerVtable,
-    query_interface : Proc(IMbnConnectionProfileManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionProfileManager*, UInt32),
-    release : Proc(IMbnConnectionProfileManager*, UInt32),
-    get_connection_profiles : Proc(IMbnConnectionProfileManager*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_connection_profile : Proc(IMbnConnectionProfileManager*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_connection_profile : Proc(IMbnConnectionProfileManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionProfileManagerVtable
+    getter query_interface : Proc(IMbnConnectionProfileManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionProfileManager*, UInt32)
+    getter release : Proc(IMbnConnectionProfileManager*, UInt32)
+    getter get_connection_profiles : Proc(IMbnConnectionProfileManager*, Void*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_connection_profile : Proc(IMbnConnectionProfileManager*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_connection_profile : Proc(IMbnConnectionProfileManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connection_profiles, @get_connection_profile, @create_connection_profile)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionProfileManager, lpVtbl : IMbnConnectionProfileManagerVtable* do
+  struct IMbnConnectionProfileManager
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x200f_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionProfileManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionProfileManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1161,19 +1241,23 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionProfileVtable,
-    query_interface : Proc(IMbnConnectionProfile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionProfile*, UInt32),
-    release : Proc(IMbnConnectionProfile*, UInt32),
-    get_profile_xml_data : Proc(IMbnConnectionProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    update_profile : Proc(IMbnConnectionProfile*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMbnConnectionProfile*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionProfileVtable
+    getter query_interface : Proc(IMbnConnectionProfile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionProfile*, UInt32)
+    getter release : Proc(IMbnConnectionProfile*, UInt32)
+    getter get_profile_xml_data : Proc(IMbnConnectionProfile*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter update_profile : Proc(IMbnConnectionProfile*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMbnConnectionProfile*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_profile_xml_data, @update_profile, @delete)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionProfile, lpVtbl : IMbnConnectionProfileVtable* do
+  struct IMbnConnectionProfile
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2010_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionProfileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionProfile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1196,17 +1280,21 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionProfileEventsVtable,
-    query_interface : Proc(IMbnConnectionProfileEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionProfileEvents*, UInt32),
-    release : Proc(IMbnConnectionProfileEvents*, UInt32),
-    on_profile_update : Proc(IMbnConnectionProfileEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionProfileEventsVtable
+    getter query_interface : Proc(IMbnConnectionProfileEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionProfileEvents*, UInt32)
+    getter release : Proc(IMbnConnectionProfileEvents*, UInt32)
+    getter on_profile_update : Proc(IMbnConnectionProfileEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_profile_update)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionProfileEvents, lpVtbl : IMbnConnectionProfileEventsVtable* do
+  struct IMbnConnectionProfileEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2011_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionProfileEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionProfileEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1223,22 +1311,26 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnSmsConfigurationVtable,
-    query_interface : Proc(IMbnSmsConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnSmsConfiguration*, UInt32),
-    release : Proc(IMbnSmsConfiguration*, UInt32),
-    get_ServiceCenterAddress : Proc(IMbnSmsConfiguration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceCenterAddress : Proc(IMbnSmsConfiguration*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_MaxMessageIndex : Proc(IMbnSmsConfiguration*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CdmaShortMsgSize : Proc(IMbnSmsConfiguration*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SmsFormat : Proc(IMbnSmsConfiguration*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT*, Win32cr::Foundation::HRESULT),
-    put_SmsFormat : Proc(IMbnSmsConfiguration*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT, Win32cr::Foundation::HRESULT)
-
+  struct IMbnSmsConfigurationVtable
+    getter query_interface : Proc(IMbnSmsConfiguration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnSmsConfiguration*, UInt32)
+    getter release : Proc(IMbnSmsConfiguration*, UInt32)
+    getter get_ServiceCenterAddress : Proc(IMbnSmsConfiguration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceCenterAddress : Proc(IMbnSmsConfiguration*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_MaxMessageIndex : Proc(IMbnSmsConfiguration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CdmaShortMsgSize : Proc(IMbnSmsConfiguration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SmsFormat : Proc(IMbnSmsConfiguration*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT*, Win32cr::Foundation::HRESULT)
+    getter put_SmsFormat : Proc(IMbnSmsConfiguration*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ServiceCenterAddress, @put_ServiceCenterAddress, @get_MaxMessageIndex, @get_CdmaShortMsgSize, @get_SmsFormat, @put_SmsFormat)
+    end
+  end
 
   @[Extern]
-  record IMbnSmsConfiguration, lpVtbl : IMbnSmsConfigurationVtable* do
+  struct IMbnSmsConfiguration
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2012_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnSmsConfigurationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnSmsConfiguration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1270,20 +1362,24 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnSmsReadMsgPduVtable,
-    query_interface : Proc(IMbnSmsReadMsgPdu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnSmsReadMsgPdu*, UInt32),
-    release : Proc(IMbnSmsReadMsgPdu*, UInt32),
-    get_Index : Proc(IMbnSmsReadMsgPdu*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IMbnSmsReadMsgPdu*, Win32cr::NetworkManagement::MobileBroadband::MBN_MSG_STATUS*, Win32cr::Foundation::HRESULT),
-    get_PduData : Proc(IMbnSmsReadMsgPdu*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(IMbnSmsReadMsgPdu*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IMbnSmsReadMsgPduVtable
+    getter query_interface : Proc(IMbnSmsReadMsgPdu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnSmsReadMsgPdu*, UInt32)
+    getter release : Proc(IMbnSmsReadMsgPdu*, UInt32)
+    getter get_Index : Proc(IMbnSmsReadMsgPdu*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IMbnSmsReadMsgPdu*, Win32cr::NetworkManagement::MobileBroadband::MBN_MSG_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_PduData : Proc(IMbnSmsReadMsgPdu*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(IMbnSmsReadMsgPdu*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Index, @get_Status, @get_PduData, @get_Message)
+    end
+  end
 
   @[Extern]
-  record IMbnSmsReadMsgPdu, lpVtbl : IMbnSmsReadMsgPduVtable* do
+  struct IMbnSmsReadMsgPdu
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2013_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnSmsReadMsgPduVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnSmsReadMsgPdu*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1309,24 +1405,28 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnSmsReadMsgTextCdmaVtable,
-    query_interface : Proc(IMbnSmsReadMsgTextCdma*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnSmsReadMsgTextCdma*, UInt32),
-    release : Proc(IMbnSmsReadMsgTextCdma*, UInt32),
-    get_Index : Proc(IMbnSmsReadMsgTextCdma*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::NetworkManagement::MobileBroadband::MBN_MSG_STATUS*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Timestamp : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EncodingID : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_CDMA_ENCODING*, Win32cr::Foundation::HRESULT),
-    get_LanguageID : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_CDMA_LANG*, Win32cr::Foundation::HRESULT),
-    get_SizeInCharacters : Proc(IMbnSmsReadMsgTextCdma*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IMbnSmsReadMsgTextCdmaVtable
+    getter query_interface : Proc(IMbnSmsReadMsgTextCdma*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnSmsReadMsgTextCdma*, UInt32)
+    getter release : Proc(IMbnSmsReadMsgTextCdma*, UInt32)
+    getter get_Index : Proc(IMbnSmsReadMsgTextCdma*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::NetworkManagement::MobileBroadband::MBN_MSG_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Timestamp : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EncodingID : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_CDMA_ENCODING*, Win32cr::Foundation::HRESULT)
+    getter get_LanguageID : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_CDMA_LANG*, Win32cr::Foundation::HRESULT)
+    getter get_SizeInCharacters : Proc(IMbnSmsReadMsgTextCdma*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(IMbnSmsReadMsgTextCdma*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Index, @get_Status, @get_Address, @get_Timestamp, @get_EncodingID, @get_LanguageID, @get_SizeInCharacters, @get_Message)
+    end
+  end
 
   @[Extern]
-  record IMbnSmsReadMsgTextCdma, lpVtbl : IMbnSmsReadMsgTextCdmaVtable* do
+  struct IMbnSmsReadMsgTextCdma
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2014_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnSmsReadMsgTextCdmaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnSmsReadMsgTextCdma*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1364,24 +1464,28 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnSmsVtable,
-    query_interface : Proc(IMbnSms*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnSms*, UInt32),
-    release : Proc(IMbnSms*, UInt32),
-    get_sms_configuration : Proc(IMbnSms*, Void**, Win32cr::Foundation::HRESULT),
-    set_sms_configuration : Proc(IMbnSms*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    sms_send_pdu : Proc(IMbnSms*, Win32cr::Foundation::PWSTR, UInt8, UInt32*, Win32cr::Foundation::HRESULT),
-    sms_send_cdma : Proc(IMbnSms*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_CDMA_ENCODING, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_CDMA_LANG, UInt32, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT),
-    sms_send_cdma_pdu : Proc(IMbnSms*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT),
-    sms_read : Proc(IMbnSms*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FILTER*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    sms_delete : Proc(IMbnSms*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FILTER*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sms_status : Proc(IMbnSms*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_STATUS_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnSmsVtable
+    getter query_interface : Proc(IMbnSms*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnSms*, UInt32)
+    getter release : Proc(IMbnSms*, UInt32)
+    getter get_sms_configuration : Proc(IMbnSms*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_sms_configuration : Proc(IMbnSms*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter sms_send_pdu : Proc(IMbnSms*, Win32cr::Foundation::PWSTR, UInt8, UInt32*, Win32cr::Foundation::HRESULT)
+    getter sms_send_cdma : Proc(IMbnSms*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_CDMA_ENCODING, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_CDMA_LANG, UInt32, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter sms_send_cdma_pdu : Proc(IMbnSms*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter sms_read : Proc(IMbnSms*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FILTER*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter sms_delete : Proc(IMbnSms*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FILTER*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sms_status : Proc(IMbnSms*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_STATUS_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_sms_configuration, @set_sms_configuration, @sms_send_pdu, @sms_send_cdma, @sms_send_cdma_pdu, @sms_read, @sms_delete, @get_sms_status)
+    end
+  end
 
   @[Extern]
-  record IMbnSms, lpVtbl : IMbnSmsVtable* do
+  struct IMbnSms
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2015_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnSmsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnSms*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1419,23 +1523,27 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnSmsEventsVtable,
-    query_interface : Proc(IMbnSmsEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnSmsEvents*, UInt32),
-    release : Proc(IMbnSmsEvents*, UInt32),
-    on_sms_configuration_change : Proc(IMbnSmsEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_set_sms_configuration_complete : Proc(IMbnSmsEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_sms_send_complete : Proc(IMbnSmsEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_sms_read_complete : Proc(IMbnSmsEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::VARIANT_BOOL, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_sms_new_class0_message : Proc(IMbnSmsEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    on_sms_delete_complete : Proc(IMbnSmsEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_sms_status_change : Proc(IMbnSmsEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnSmsEventsVtable
+    getter query_interface : Proc(IMbnSmsEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnSmsEvents*, UInt32)
+    getter release : Proc(IMbnSmsEvents*, UInt32)
+    getter on_sms_configuration_change : Proc(IMbnSmsEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_set_sms_configuration_complete : Proc(IMbnSmsEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_sms_send_complete : Proc(IMbnSmsEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_sms_read_complete : Proc(IMbnSmsEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::VARIANT_BOOL, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_sms_new_class0_message : Proc(IMbnSmsEvents*, Void*, Win32cr::NetworkManagement::MobileBroadband::MBN_SMS_FORMAT, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter on_sms_delete_complete : Proc(IMbnSmsEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_sms_status_change : Proc(IMbnSmsEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_sms_configuration_change, @on_set_sms_configuration_complete, @on_sms_send_complete, @on_sms_read_complete, @on_sms_new_class0_message, @on_sms_delete_complete, @on_sms_status_change)
+    end
+  end
 
   @[Extern]
-  record IMbnSmsEvents, lpVtbl : IMbnSmsEventsVtable* do
+  struct IMbnSmsEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2016_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnSmsEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnSmsEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1470,17 +1578,21 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnServiceActivationVtable,
-    query_interface : Proc(IMbnServiceActivation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnServiceActivation*, UInt32),
-    release : Proc(IMbnServiceActivation*, UInt32),
-    activate : Proc(IMbnServiceActivation*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnServiceActivationVtable
+    getter query_interface : Proc(IMbnServiceActivation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnServiceActivation*, UInt32)
+    getter release : Proc(IMbnServiceActivation*, UInt32)
+    getter activate : Proc(IMbnServiceActivation*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate)
+    end
+  end
 
   @[Extern]
-  record IMbnServiceActivation, lpVtbl : IMbnServiceActivationVtable* do
+  struct IMbnServiceActivation
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2017_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnServiceActivationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnServiceActivation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1497,17 +1609,21 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnServiceActivationEventsVtable,
-    query_interface : Proc(IMbnServiceActivationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnServiceActivationEvents*, UInt32),
-    release : Proc(IMbnServiceActivationEvents*, UInt32),
-    on_activation_complete : Proc(IMbnServiceActivationEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, UInt32, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMbnServiceActivationEventsVtable
+    getter query_interface : Proc(IMbnServiceActivationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnServiceActivationEvents*, UInt32)
+    getter release : Proc(IMbnServiceActivationEvents*, UInt32)
+    getter on_activation_complete : Proc(IMbnServiceActivationEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, UInt32, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_activation_complete)
+    end
+  end
 
   @[Extern]
-  record IMbnServiceActivationEvents, lpVtbl : IMbnServiceActivationEventsVtable* do
+  struct IMbnServiceActivationEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2018_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnServiceActivationEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnServiceActivationEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1524,17 +1640,21 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnVendorSpecificOperationVtable,
-    query_interface : Proc(IMbnVendorSpecificOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnVendorSpecificOperation*, UInt32),
-    release : Proc(IMbnVendorSpecificOperation*, UInt32),
-    set_vendor_specific : Proc(IMbnVendorSpecificOperation*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnVendorSpecificOperationVtable
+    getter query_interface : Proc(IMbnVendorSpecificOperation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnVendorSpecificOperation*, UInt32)
+    getter release : Proc(IMbnVendorSpecificOperation*, UInt32)
+    getter set_vendor_specific : Proc(IMbnVendorSpecificOperation*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_vendor_specific)
+    end
+  end
 
   @[Extern]
-  record IMbnVendorSpecificOperation, lpVtbl : IMbnVendorSpecificOperationVtable* do
+  struct IMbnVendorSpecificOperation
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2019_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnVendorSpecificOperationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnVendorSpecificOperation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1551,18 +1671,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnVendorSpecificEventsVtable,
-    query_interface : Proc(IMbnVendorSpecificEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnVendorSpecificEvents*, UInt32),
-    release : Proc(IMbnVendorSpecificEvents*, UInt32),
-    on_event_notification : Proc(IMbnVendorSpecificEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    on_set_vendor_specific_complete : Proc(IMbnVendorSpecificEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMbnVendorSpecificEventsVtable
+    getter query_interface : Proc(IMbnVendorSpecificEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnVendorSpecificEvents*, UInt32)
+    getter release : Proc(IMbnVendorSpecificEvents*, UInt32)
+    getter on_event_notification : Proc(IMbnVendorSpecificEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter on_set_vendor_specific_complete : Proc(IMbnVendorSpecificEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_event_notification, @on_set_vendor_specific_complete)
+    end
+  end
 
   @[Extern]
-  record IMbnVendorSpecificEvents, lpVtbl : IMbnVendorSpecificEventsVtable* do
+  struct IMbnVendorSpecificEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x201a_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnVendorSpecificEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnVendorSpecificEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1582,18 +1706,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnConnectionProfileManagerEventsVtable,
-    query_interface : Proc(IMbnConnectionProfileManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnConnectionProfileManagerEvents*, UInt32),
-    release : Proc(IMbnConnectionProfileManagerEvents*, UInt32),
-    on_connection_profile_arrival : Proc(IMbnConnectionProfileManagerEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_connection_profile_removal : Proc(IMbnConnectionProfileManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnConnectionProfileManagerEventsVtable
+    getter query_interface : Proc(IMbnConnectionProfileManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnConnectionProfileManagerEvents*, UInt32)
+    getter release : Proc(IMbnConnectionProfileManagerEvents*, UInt32)
+    getter on_connection_profile_arrival : Proc(IMbnConnectionProfileManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_connection_profile_removal : Proc(IMbnConnectionProfileManagerEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_connection_profile_arrival, @on_connection_profile_removal)
+    end
+  end
 
   @[Extern]
-  record IMbnConnectionProfileManagerEvents, lpVtbl : IMbnConnectionProfileManagerEventsVtable* do
+  struct IMbnConnectionProfileManagerEvents
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x201f_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnConnectionProfileManagerEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnConnectionProfileManagerEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1613,19 +1741,23 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnRadioVtable,
-    query_interface : Proc(IMbnRadio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnRadio*, UInt32),
-    release : Proc(IMbnRadio*, UInt32),
-    get_SoftwareRadioState : Proc(IMbnRadio*, Win32cr::NetworkManagement::MobileBroadband::MBN_RADIO*, Win32cr::Foundation::HRESULT),
-    get_HardwareRadioState : Proc(IMbnRadio*, Win32cr::NetworkManagement::MobileBroadband::MBN_RADIO*, Win32cr::Foundation::HRESULT),
-    set_software_radio_state : Proc(IMbnRadio*, Win32cr::NetworkManagement::MobileBroadband::MBN_RADIO, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnRadioVtable
+    getter query_interface : Proc(IMbnRadio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnRadio*, UInt32)
+    getter release : Proc(IMbnRadio*, UInt32)
+    getter get_SoftwareRadioState : Proc(IMbnRadio*, Win32cr::NetworkManagement::MobileBroadband::MBN_RADIO*, Win32cr::Foundation::HRESULT)
+    getter get_HardwareRadioState : Proc(IMbnRadio*, Win32cr::NetworkManagement::MobileBroadband::MBN_RADIO*, Win32cr::Foundation::HRESULT)
+    getter set_software_radio_state : Proc(IMbnRadio*, Win32cr::NetworkManagement::MobileBroadband::MBN_RADIO, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SoftwareRadioState, @get_HardwareRadioState, @set_software_radio_state)
+    end
+  end
 
   @[Extern]
-  record IMbnRadio, lpVtbl : IMbnRadioVtable* do
+  struct IMbnRadio
     GUID = LibC::GUID.new(0xdccccab6_u32, 0x201f_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnRadioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnRadio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1648,18 +1780,22 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnRadioEventsVtable,
-    query_interface : Proc(IMbnRadioEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnRadioEvents*, UInt32),
-    release : Proc(IMbnRadioEvents*, UInt32),
-    on_radio_state_change : Proc(IMbnRadioEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_set_software_radio_state_complete : Proc(IMbnRadioEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IMbnRadioEventsVtable
+    getter query_interface : Proc(IMbnRadioEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnRadioEvents*, UInt32)
+    getter release : Proc(IMbnRadioEvents*, UInt32)
+    getter on_radio_state_change : Proc(IMbnRadioEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_set_software_radio_state_complete : Proc(IMbnRadioEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_radio_state_change, @on_set_software_radio_state_complete)
+    end
+  end
 
   @[Extern]
-  record IMbnRadioEvents, lpVtbl : IMbnRadioEventsVtable* do
+  struct IMbnRadioEvents
     GUID = LibC::GUID.new(0xdcdddab6_u32, 0x201f_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnRadioEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnRadioEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1679,22 +1815,26 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnMultiCarrierVtable,
-    query_interface : Proc(IMbnMultiCarrier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnMultiCarrier*, UInt32),
-    release : Proc(IMbnMultiCarrier*, UInt32),
-    set_home_provider : Proc(IMbnMultiCarrier*, Win32cr::NetworkManagement::MobileBroadband::MBN_PROVIDER2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_preferred_providers : Proc(IMbnMultiCarrier*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_visible_providers : Proc(IMbnMultiCarrier*, UInt32*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_supported_cellular_classes : Proc(IMbnMultiCarrier*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_current_cellular_class : Proc(IMbnMultiCarrier*, Win32cr::NetworkManagement::MobileBroadband::MBN_CELLULAR_CLASS*, Win32cr::Foundation::HRESULT),
-    scan_network : Proc(IMbnMultiCarrier*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnMultiCarrierVtable
+    getter query_interface : Proc(IMbnMultiCarrier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnMultiCarrier*, UInt32)
+    getter release : Proc(IMbnMultiCarrier*, UInt32)
+    getter set_home_provider : Proc(IMbnMultiCarrier*, Win32cr::NetworkManagement::MobileBroadband::MBN_PROVIDER2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_preferred_providers : Proc(IMbnMultiCarrier*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_visible_providers : Proc(IMbnMultiCarrier*, UInt32*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_supported_cellular_classes : Proc(IMbnMultiCarrier*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_current_cellular_class : Proc(IMbnMultiCarrier*, Win32cr::NetworkManagement::MobileBroadband::MBN_CELLULAR_CLASS*, Win32cr::Foundation::HRESULT)
+    getter scan_network : Proc(IMbnMultiCarrier*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_home_provider, @get_preferred_providers, @get_visible_providers, @get_supported_cellular_classes, @get_current_cellular_class, @scan_network)
+    end
+  end
 
   @[Extern]
-  record IMbnMultiCarrier, lpVtbl : IMbnMultiCarrierVtable* do
+  struct IMbnMultiCarrier
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2020_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnMultiCarrierVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnMultiCarrier*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1726,21 +1866,25 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnMultiCarrierEventsVtable,
-    query_interface : Proc(IMbnMultiCarrierEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnMultiCarrierEvents*, UInt32),
-    release : Proc(IMbnMultiCarrierEvents*, UInt32),
-    on_set_home_provider_complete : Proc(IMbnMultiCarrierEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_current_cellular_class_change : Proc(IMbnMultiCarrierEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_preferred_providers_change : Proc(IMbnMultiCarrierEvents*, Void*, Win32cr::Foundation::HRESULT),
-    on_scan_network_complete : Proc(IMbnMultiCarrierEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_interface_capability_change : Proc(IMbnMultiCarrierEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnMultiCarrierEventsVtable
+    getter query_interface : Proc(IMbnMultiCarrierEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnMultiCarrierEvents*, UInt32)
+    getter release : Proc(IMbnMultiCarrierEvents*, UInt32)
+    getter on_set_home_provider_complete : Proc(IMbnMultiCarrierEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_current_cellular_class_change : Proc(IMbnMultiCarrierEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_preferred_providers_change : Proc(IMbnMultiCarrierEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_scan_network_complete : Proc(IMbnMultiCarrierEvents*, Void*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_interface_capability_change : Proc(IMbnMultiCarrierEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_set_home_provider_complete, @on_current_cellular_class_change, @on_preferred_providers_change, @on_scan_network_complete, @on_interface_capability_change)
+    end
+  end
 
   @[Extern]
-  record IMbnMultiCarrierEvents, lpVtbl : IMbnMultiCarrierEventsVtable* do
+  struct IMbnMultiCarrierEvents
     GUID = LibC::GUID.new(0xdcdddab6_u32, 0x2021_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnMultiCarrierEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnMultiCarrierEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1769,17 +1913,21 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnDeviceServiceStateEventsVtable,
-    query_interface : Proc(IMbnDeviceServiceStateEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnDeviceServiceStateEvents*, UInt32),
-    release : Proc(IMbnDeviceServiceStateEvents*, UInt32),
-    on_sessions_state_change : Proc(IMbnDeviceServiceStateEvents*, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::MobileBroadband::MBN_DEVICE_SERVICE_SESSIONS_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IMbnDeviceServiceStateEventsVtable
+    getter query_interface : Proc(IMbnDeviceServiceStateEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnDeviceServiceStateEvents*, UInt32)
+    getter release : Proc(IMbnDeviceServiceStateEvents*, UInt32)
+    getter on_sessions_state_change : Proc(IMbnDeviceServiceStateEvents*, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::MobileBroadband::MBN_DEVICE_SERVICE_SESSIONS_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_sessions_state_change)
+    end
+  end
 
   @[Extern]
-  record IMbnDeviceServiceStateEvents, lpVtbl : IMbnDeviceServiceStateEventsVtable* do
+  struct IMbnDeviceServiceStateEvents
     GUID = LibC::GUID.new(0x5d3ff196_u32, 0x89ee_u16, 0x49d8_u16, StaticArray[0x8b_u8, 0x60_u8, 0x33_u8, 0xff_u8, 0xdd_u8, 0xff_u8, 0xc5_u8, 0x8d_u8])
+    getter lpVtbl : IMbnDeviceServiceStateEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnDeviceServiceStateEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1796,17 +1944,21 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnDeviceServicesManagerVtable,
-    query_interface : Proc(IMbnDeviceServicesManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnDeviceServicesManager*, UInt32),
-    release : Proc(IMbnDeviceServicesManager*, UInt32),
-    get_device_services_context : Proc(IMbnDeviceServicesManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMbnDeviceServicesManagerVtable
+    getter query_interface : Proc(IMbnDeviceServicesManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnDeviceServicesManager*, UInt32)
+    getter release : Proc(IMbnDeviceServicesManager*, UInt32)
+    getter get_device_services_context : Proc(IMbnDeviceServicesManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_services_context)
+    end
+  end
 
   @[Extern]
-  record IMbnDeviceServicesManager, lpVtbl : IMbnDeviceServicesManagerVtable* do
+  struct IMbnDeviceServicesManager
     GUID = LibC::GUID.new(0x20a26258_u32, 0x6811_u16, 0x4478_u16, StaticArray[0xac_u8, 0x1d_u8, 0x13_u8, 0x32_u8, 0x4e_u8, 0x45_u8, 0xe4_u8, 0x1c_u8])
+    getter lpVtbl : IMbnDeviceServicesManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnDeviceServicesManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1823,20 +1975,24 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnDeviceServicesContextVtable,
-    query_interface : Proc(IMbnDeviceServicesContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnDeviceServicesContext*, UInt32),
-    release : Proc(IMbnDeviceServicesContext*, UInt32),
-    enumerate_device_services : Proc(IMbnDeviceServicesContext*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_device_service : Proc(IMbnDeviceServicesContext*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_MaxCommandSize : Proc(IMbnDeviceServicesContext*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MaxDataSize : Proc(IMbnDeviceServicesContext*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnDeviceServicesContextVtable
+    getter query_interface : Proc(IMbnDeviceServicesContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnDeviceServicesContext*, UInt32)
+    getter release : Proc(IMbnDeviceServicesContext*, UInt32)
+    getter enumerate_device_services : Proc(IMbnDeviceServicesContext*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_device_service : Proc(IMbnDeviceServicesContext*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MaxCommandSize : Proc(IMbnDeviceServicesContext*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDataSize : Proc(IMbnDeviceServicesContext*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enumerate_device_services, @get_device_service, @get_MaxCommandSize, @get_MaxDataSize)
+    end
+  end
 
   @[Extern]
-  record IMbnDeviceServicesContext, lpVtbl : IMbnDeviceServicesContextVtable* do
+  struct IMbnDeviceServicesContext
     GUID = LibC::GUID.new(0xfc5ac347_u32, 0x1592_u16, 0x4068_u16, StaticArray[0x80_u8, 0xbb_u8, 0x6a_u8, 0x57_u8, 0x58_u8, 0x1_u8, 0x50_u8, 0xd8_u8])
+    getter lpVtbl : IMbnDeviceServicesContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnDeviceServicesContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1862,27 +2018,31 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnDeviceServicesEventsVtable,
-    query_interface : Proc(IMbnDeviceServicesEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnDeviceServicesEvents*, UInt32),
-    release : Proc(IMbnDeviceServicesEvents*, UInt32),
-    on_query_supported_commands_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    on_open_command_session_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    on_close_command_session_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    on_set_command_complete : Proc(IMbnDeviceServicesEvents*, Void*, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    on_query_command_complete : Proc(IMbnDeviceServicesEvents*, Void*, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    on_event_notification : Proc(IMbnDeviceServicesEvents*, Void*, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    on_open_data_session_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    on_close_data_session_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    on_write_data_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    on_read_data : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    on_interface_state_change : Proc(IMbnDeviceServicesEvents*, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::MobileBroadband::MBN_DEVICE_SERVICES_INTERFACE_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IMbnDeviceServicesEventsVtable
+    getter query_interface : Proc(IMbnDeviceServicesEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnDeviceServicesEvents*, UInt32)
+    getter release : Proc(IMbnDeviceServicesEvents*, UInt32)
+    getter on_query_supported_commands_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_open_command_session_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_close_command_session_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_set_command_complete : Proc(IMbnDeviceServicesEvents*, Void*, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_query_command_complete : Proc(IMbnDeviceServicesEvents*, Void*, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_event_notification : Proc(IMbnDeviceServicesEvents*, Void*, UInt32, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter on_open_data_session_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_close_data_session_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_write_data_complete : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_read_data : Proc(IMbnDeviceServicesEvents*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter on_interface_state_change : Proc(IMbnDeviceServicesEvents*, Win32cr::Foundation::BSTR, Win32cr::NetworkManagement::MobileBroadband::MBN_DEVICE_SERVICES_INTERFACE_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_query_supported_commands_complete, @on_open_command_session_complete, @on_close_command_session_complete, @on_set_command_complete, @on_query_command_complete, @on_event_notification, @on_open_data_session_complete, @on_close_data_session_complete, @on_write_data_complete, @on_read_data, @on_interface_state_change)
+    end
+  end
 
   @[Extern]
-  record IMbnDeviceServicesEvents, lpVtbl : IMbnDeviceServicesEventsVtable* do
+  struct IMbnDeviceServicesEvents
     GUID = LibC::GUID.new(0xa900c19_u32, 0x6824_u16, 0x4e97_u16, StaticArray[0xb7_u8, 0x6e_u8, 0xcf_u8, 0x23_u8, 0x9d_u8, 0xc_u8, 0xa6_u8, 0x42_u8])
+    getter lpVtbl : IMbnDeviceServicesEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnDeviceServicesEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1929,28 +2089,32 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnDeviceServiceVtable,
-    query_interface : Proc(IMbnDeviceService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnDeviceService*, UInt32),
-    release : Proc(IMbnDeviceService*, UInt32),
-    query_supported_commands : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT),
-    open_command_session : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT),
-    close_command_session : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_command : Proc(IMbnDeviceService*, UInt32, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT),
-    query_command : Proc(IMbnDeviceService*, UInt32, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT),
-    open_data_session : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT),
-    close_data_session : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT),
-    write_data : Proc(IMbnDeviceService*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_InterfaceID : Proc(IMbnDeviceService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DeviceServiceID : Proc(IMbnDeviceService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsCommandSessionOpen : Proc(IMbnDeviceService*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDataSessionOpen : Proc(IMbnDeviceService*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IMbnDeviceServiceVtable
+    getter query_interface : Proc(IMbnDeviceService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnDeviceService*, UInt32)
+    getter release : Proc(IMbnDeviceService*, UInt32)
+    getter query_supported_commands : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_command_session : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close_command_session : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_command : Proc(IMbnDeviceService*, UInt32, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter query_command : Proc(IMbnDeviceService*, UInt32, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_data_session : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close_data_session : Proc(IMbnDeviceService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write_data : Proc(IMbnDeviceService*, Win32cr::System::Com::SAFEARRAY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_InterfaceID : Proc(IMbnDeviceService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceServiceID : Proc(IMbnDeviceService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsCommandSessionOpen : Proc(IMbnDeviceService*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDataSessionOpen : Proc(IMbnDeviceService*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_supported_commands, @open_command_session, @close_command_session, @set_command, @query_command, @open_data_session, @close_data_session, @write_data, @get_InterfaceID, @get_DeviceServiceID, @get_IsCommandSessionOpen, @get_IsDataSessionOpen)
+    end
+  end
 
   @[Extern]
-  record IMbnDeviceService, lpVtbl : IMbnDeviceServiceVtable* do
+  struct IMbnDeviceService
     GUID = LibC::GUID.new(0xb3bb9a71_u32, 0xdc70_u16, 0x4be9_u16, StaticArray[0xa4_u8, 0xda_u8, 0x78_u8, 0x86_u8, 0xae_u8, 0x8b_u8, 0x19_u8, 0x1b_u8])
+    getter lpVtbl : IMbnDeviceServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnDeviceService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2000,27 +2164,31 @@ module Win32cr::NetworkManagement::MobileBroadband
   end
 
   @[Extern]
-
-  record IMbnPinVtable,
-    query_interface : Proc(IMbnPin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMbnPin*, UInt32),
-    release : Proc(IMbnPin*, UInt32),
-    get_PinType : Proc(IMbnPin*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_TYPE*, Win32cr::Foundation::HRESULT),
-    get_PinFormat : Proc(IMbnPin*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_FORMAT*, Win32cr::Foundation::HRESULT),
-    get_PinLengthMin : Proc(IMbnPin*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PinLengthMax : Proc(IMbnPin*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PinMode : Proc(IMbnPin*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_MODE*, Win32cr::Foundation::HRESULT),
-    enable : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    disable : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    enter : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    change : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    unblock : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pin_manager : Proc(IMbnPin*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMbnPinVtable
+    getter query_interface : Proc(IMbnPin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMbnPin*, UInt32)
+    getter release : Proc(IMbnPin*, UInt32)
+    getter get_PinType : Proc(IMbnPin*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_PinFormat : Proc(IMbnPin*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_FORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_PinLengthMin : Proc(IMbnPin*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PinLengthMax : Proc(IMbnPin*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PinMode : Proc(IMbnPin*, Win32cr::NetworkManagement::MobileBroadband::MBN_PIN_MODE*, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter disable : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enter : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter change : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unblock : Proc(IMbnPin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pin_manager : Proc(IMbnPin*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PinType, @get_PinFormat, @get_PinLengthMin, @get_PinLengthMax, @get_PinMode, @enable, @disable, @enter, @change, @unblock, @get_pin_manager)
+    end
+  end
 
   @[Extern]
-  record IMbnPin, lpVtbl : IMbnPinVtable* do
+  struct IMbnPin
     GUID = LibC::GUID.new(0xdcbbbab6_u32, 0x2007_u16, 0x4bbb_u16, StaticArray[0xaa_u8, 0xee_u8, 0x33_u8, 0x8e_u8, 0x36_u8, 0x8a_u8, 0xf6_u8, 0xfa_u8])
+    getter lpVtbl : IMbnPinVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMbnPin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

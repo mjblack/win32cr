@@ -125,19 +125,23 @@ module Win32cr::Storage::DataDeduplication
   end
 
   @[Extern]
-
-  record IDedupReadFileCallbackVtable,
-    query_interface : Proc(IDedupReadFileCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDedupReadFileCallback*, UInt32),
-    release : Proc(IDedupReadFileCallback*, UInt32),
-    read_backup_file : Proc(IDedupReadFileCallback*, Win32cr::Foundation::BSTR, Int64, UInt32, UInt8*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    order_containers_restore : Proc(IDedupReadFileCallback*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Storage::DataDeduplication::DEDUP_CONTAINER_EXTENT**, Win32cr::Foundation::HRESULT),
-    preview_container_read : Proc(IDedupReadFileCallback*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Storage::DataDeduplication::DDP_FILE_EXTENT*, Win32cr::Foundation::HRESULT)
-
+  struct IDedupReadFileCallbackVtable
+    getter query_interface : Proc(IDedupReadFileCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDedupReadFileCallback*, UInt32)
+    getter release : Proc(IDedupReadFileCallback*, UInt32)
+    getter read_backup_file : Proc(IDedupReadFileCallback*, Win32cr::Foundation::BSTR, Int64, UInt32, UInt8*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter order_containers_restore : Proc(IDedupReadFileCallback*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Storage::DataDeduplication::DEDUP_CONTAINER_EXTENT**, Win32cr::Foundation::HRESULT)
+    getter preview_container_read : Proc(IDedupReadFileCallback*, Win32cr::Foundation::BSTR, UInt32, Win32cr::Storage::DataDeduplication::DDP_FILE_EXTENT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read_backup_file, @order_containers_restore, @preview_container_read)
+    end
+  end
 
   @[Extern]
-  record IDedupReadFileCallback, lpVtbl : IDedupReadFileCallbackVtable* do
+  struct IDedupReadFileCallback
     GUID = LibC::GUID.new(0x7bacc67a_u32, 0x2f1d_u16, 0x42d0_u16, StaticArray[0x89_u8, 0x7e_u8, 0x6f_u8, 0xf6_u8, 0x2d_u8, 0xd5_u8, 0x33_u8, 0xbb_u8])
+    getter lpVtbl : IDedupReadFileCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDedupReadFileCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -160,17 +164,21 @@ module Win32cr::Storage::DataDeduplication
   end
 
   @[Extern]
-
-  record IDedupBackupSupportVtable,
-    query_interface : Proc(IDedupBackupSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDedupBackupSupport*, UInt32),
-    release : Proc(IDedupBackupSupport*, UInt32),
-    restore_files : Proc(IDedupBackupSupport*, UInt32, Win32cr::Foundation::BSTR*, Void*, UInt32, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct IDedupBackupSupportVtable
+    getter query_interface : Proc(IDedupBackupSupport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDedupBackupSupport*, UInt32)
+    getter release : Proc(IDedupBackupSupport*, UInt32)
+    getter restore_files : Proc(IDedupBackupSupport*, UInt32, Win32cr::Foundation::BSTR*, Void*, UInt32, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @restore_files)
+    end
+  end
 
   @[Extern]
-  record IDedupBackupSupport, lpVtbl : IDedupBackupSupportVtable* do
+  struct IDedupBackupSupport
     GUID = LibC::GUID.new(0xc719d963_u32, 0x2b2d_u16, 0x415e_u16, StaticArray[0xac_u8, 0xf7_u8, 0x7e_u8, 0xb7_u8, 0xca_u8, 0x59_u8, 0x6f_u8, 0xf4_u8])
+    getter lpVtbl : IDedupBackupSupportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDedupBackupSupport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -187,20 +195,24 @@ module Win32cr::Storage::DataDeduplication
   end
 
   @[Extern]
-
-  record IDedupChunkLibraryVtable,
-    query_interface : Proc(IDedupChunkLibrary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDedupChunkLibrary*, UInt32),
-    release : Proc(IDedupChunkLibrary*, UInt32),
-    initialize_for_push_buffers : Proc(IDedupChunkLibrary*, Win32cr::Foundation::HRESULT),
-    uninitialize : Proc(IDedupChunkLibrary*, Win32cr::Foundation::HRESULT),
-    set_parameter : Proc(IDedupChunkLibrary*, UInt32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    start_chunking : Proc(IDedupChunkLibrary*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDedupChunkLibraryVtable
+    getter query_interface : Proc(IDedupChunkLibrary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDedupChunkLibrary*, UInt32)
+    getter release : Proc(IDedupChunkLibrary*, UInt32)
+    getter initialize_for_push_buffers : Proc(IDedupChunkLibrary*, Win32cr::Foundation::HRESULT)
+    getter uninitialize : Proc(IDedupChunkLibrary*, Win32cr::Foundation::HRESULT)
+    getter set_parameter : Proc(IDedupChunkLibrary*, UInt32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter start_chunking : Proc(IDedupChunkLibrary*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_for_push_buffers, @uninitialize, @set_parameter, @start_chunking)
+    end
+  end
 
   @[Extern]
-  record IDedupChunkLibrary, lpVtbl : IDedupChunkLibraryVtable* do
+  struct IDedupChunkLibrary
     GUID = LibC::GUID.new(0xbb5144d7_u32, 0x2720_u16, 0x4dcc_u16, StaticArray[0x87_u8, 0x77_u8, 0x78_u8, 0x59_u8, 0x74_u8, 0x16_u8, 0xec_u8, 0x23_u8])
+    getter lpVtbl : IDedupChunkLibraryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDedupChunkLibrary*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -226,20 +238,24 @@ module Win32cr::Storage::DataDeduplication
   end
 
   @[Extern]
-
-  record IDedupIterateChunksHash32Vtable,
-    query_interface : Proc(IDedupIterateChunksHash32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDedupIterateChunksHash32*, UInt32),
-    release : Proc(IDedupIterateChunksHash32*, UInt32),
-    push_buffer : Proc(IDedupIterateChunksHash32*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IDedupIterateChunksHash32*, UInt32, Win32cr::Storage::DataDeduplication::DEDUP_CHUNK_INFO_HASH32*, UInt32*, Win32cr::Foundation::HRESULT),
-    drain : Proc(IDedupIterateChunksHash32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IDedupIterateChunksHash32*, Win32cr::Foundation::HRESULT)
-
+  struct IDedupIterateChunksHash32Vtable
+    getter query_interface : Proc(IDedupIterateChunksHash32*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDedupIterateChunksHash32*, UInt32)
+    getter release : Proc(IDedupIterateChunksHash32*, UInt32)
+    getter push_buffer : Proc(IDedupIterateChunksHash32*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IDedupIterateChunksHash32*, UInt32, Win32cr::Storage::DataDeduplication::DEDUP_CHUNK_INFO_HASH32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter drain : Proc(IDedupIterateChunksHash32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IDedupIterateChunksHash32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @push_buffer, @next__, @drain, @reset)
+    end
+  end
 
   @[Extern]
-  record IDedupIterateChunksHash32, lpVtbl : IDedupIterateChunksHash32Vtable* do
+  struct IDedupIterateChunksHash32
     GUID = LibC::GUID.new(0x90b584d3_u32, 0x72aa_u16, 0x400f_u16, StaticArray[0x97_u8, 0x67_u8, 0xca_u8, 0xd8_u8, 0x66_u8, 0xa5_u8, 0xa2_u8, 0xd8_u8])
+    getter lpVtbl : IDedupIterateChunksHash32Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDedupIterateChunksHash32*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -265,28 +281,32 @@ module Win32cr::Storage::DataDeduplication
   end
 
   @[Extern]
-
-  record IDedupDataPortVtable,
-    query_interface : Proc(IDedupDataPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDedupDataPort*, UInt32),
-    release : Proc(IDedupDataPort*, UInt32),
-    get_status : Proc(IDedupDataPort*, Win32cr::Storage::DataDeduplication::DedupDataPortVolumeStatus*, UInt32*, Win32cr::Foundation::HRESULT),
-    lookup_chunks : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupHash*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    insert_chunks : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupChunk*, UInt32, UInt8*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    insert_chunks_with_stream : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupChunk*, UInt32, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    commit_streams : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupStream*, UInt32, Win32cr::Storage::DataDeduplication::DedupStreamEntry*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    commit_streams_with_stream : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupStream*, UInt32, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_streams : Proc(IDedupDataPort*, UInt32, Win32cr::Foundation::BSTR*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_streams_results : Proc(IDedupDataPort*, LibC::GUID, UInt32, UInt32, UInt32*, Win32cr::Storage::DataDeduplication::DedupStream**, UInt32*, Win32cr::Storage::DataDeduplication::DedupStreamEntry**, Win32cr::Storage::DataDeduplication::DedupDataPortRequestStatus*, Win32cr::Foundation::HRESULT**, Win32cr::Foundation::HRESULT),
-    get_chunks : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupHash*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_chunks_results : Proc(IDedupDataPort*, LibC::GUID, UInt32, UInt32, UInt32*, Win32cr::Storage::DataDeduplication::DedupChunk**, UInt32*, UInt8**, Win32cr::Storage::DataDeduplication::DedupDataPortRequestStatus*, Win32cr::Foundation::HRESULT**, Win32cr::Foundation::HRESULT),
-    get_request_status : Proc(IDedupDataPort*, LibC::GUID, Win32cr::Storage::DataDeduplication::DedupDataPortRequestStatus*, Win32cr::Foundation::HRESULT),
-    get_request_results : Proc(IDedupDataPort*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT*, UInt32*, Win32cr::Storage::DataDeduplication::DedupDataPortRequestStatus*, Win32cr::Foundation::HRESULT**, Win32cr::Foundation::HRESULT)
-
+  struct IDedupDataPortVtable
+    getter query_interface : Proc(IDedupDataPort*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDedupDataPort*, UInt32)
+    getter release : Proc(IDedupDataPort*, UInt32)
+    getter get_status : Proc(IDedupDataPort*, Win32cr::Storage::DataDeduplication::DedupDataPortVolumeStatus*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lookup_chunks : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupHash*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter insert_chunks : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupChunk*, UInt32, UInt8*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter insert_chunks_with_stream : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupChunk*, UInt32, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter commit_streams : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupStream*, UInt32, Win32cr::Storage::DataDeduplication::DedupStreamEntry*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter commit_streams_with_stream : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupStream*, UInt32, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_streams : Proc(IDedupDataPort*, UInt32, Win32cr::Foundation::BSTR*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_streams_results : Proc(IDedupDataPort*, LibC::GUID, UInt32, UInt32, UInt32*, Win32cr::Storage::DataDeduplication::DedupStream**, UInt32*, Win32cr::Storage::DataDeduplication::DedupStreamEntry**, Win32cr::Storage::DataDeduplication::DedupDataPortRequestStatus*, Win32cr::Foundation::HRESULT**, Win32cr::Foundation::HRESULT)
+    getter get_chunks : Proc(IDedupDataPort*, UInt32, Win32cr::Storage::DataDeduplication::DedupHash*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_chunks_results : Proc(IDedupDataPort*, LibC::GUID, UInt32, UInt32, UInt32*, Win32cr::Storage::DataDeduplication::DedupChunk**, UInt32*, UInt8**, Win32cr::Storage::DataDeduplication::DedupDataPortRequestStatus*, Win32cr::Foundation::HRESULT**, Win32cr::Foundation::HRESULT)
+    getter get_request_status : Proc(IDedupDataPort*, LibC::GUID, Win32cr::Storage::DataDeduplication::DedupDataPortRequestStatus*, Win32cr::Foundation::HRESULT)
+    getter get_request_results : Proc(IDedupDataPort*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT*, UInt32*, Win32cr::Storage::DataDeduplication::DedupDataPortRequestStatus*, Win32cr::Foundation::HRESULT**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_status, @lookup_chunks, @insert_chunks, @insert_chunks_with_stream, @commit_streams, @commit_streams_with_stream, @get_streams, @get_streams_results, @get_chunks, @get_chunks_results, @get_request_status, @get_request_results)
+    end
+  end
 
   @[Extern]
-  record IDedupDataPort, lpVtbl : IDedupDataPortVtable* do
+  struct IDedupDataPort
     GUID = LibC::GUID.new(0x7963d734_u32, 0x40a9_u16, 0x4ea3_u16, StaticArray[0xbb_u8, 0xf6_u8, 0x5a_u8, 0x89_u8, 0xd2_u8, 0x6f_u8, 0x7a_u8, 0xe8_u8])
+    getter lpVtbl : IDedupDataPortVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDedupDataPort*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -336,19 +356,23 @@ module Win32cr::Storage::DataDeduplication
   end
 
   @[Extern]
-
-  record IDedupDataPortManagerVtable,
-    query_interface : Proc(IDedupDataPortManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDedupDataPortManager*, UInt32),
-    release : Proc(IDedupDataPortManager*, UInt32),
-    get_configuration : Proc(IDedupDataPortManager*, UInt32*, UInt32*, Win32cr::Storage::DataDeduplication::DedupChunkingAlgorithm*, Win32cr::Storage::DataDeduplication::DedupHashingAlgorithm*, Win32cr::Storage::DataDeduplication::DedupCompressionAlgorithm*, Win32cr::Foundation::HRESULT),
-    get_volume_status : Proc(IDedupDataPortManager*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Storage::DataDeduplication::DedupDataPortVolumeStatus*, Win32cr::Foundation::HRESULT),
-    get_volume_data_port : Proc(IDedupDataPortManager*, UInt32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDedupDataPortManagerVtable
+    getter query_interface : Proc(IDedupDataPortManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDedupDataPortManager*, UInt32)
+    getter release : Proc(IDedupDataPortManager*, UInt32)
+    getter get_configuration : Proc(IDedupDataPortManager*, UInt32*, UInt32*, Win32cr::Storage::DataDeduplication::DedupChunkingAlgorithm*, Win32cr::Storage::DataDeduplication::DedupHashingAlgorithm*, Win32cr::Storage::DataDeduplication::DedupCompressionAlgorithm*, Win32cr::Foundation::HRESULT)
+    getter get_volume_status : Proc(IDedupDataPortManager*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Storage::DataDeduplication::DedupDataPortVolumeStatus*, Win32cr::Foundation::HRESULT)
+    getter get_volume_data_port : Proc(IDedupDataPortManager*, UInt32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_configuration, @get_volume_status, @get_volume_data_port)
+    end
+  end
 
   @[Extern]
-  record IDedupDataPortManager, lpVtbl : IDedupDataPortManagerVtable* do
+  struct IDedupDataPortManager
     GUID = LibC::GUID.new(0x44677452_u32, 0xb90a_u16, 0x445e_u16, StaticArray[0x81_u8, 0x92_u8, 0xcd_u8, 0xcf_u8, 0xe8_u8, 0x15_u8, 0x11_u8, 0xfb_u8])
+    getter lpVtbl : IDedupDataPortManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDedupDataPortManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

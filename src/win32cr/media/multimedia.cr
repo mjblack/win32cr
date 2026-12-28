@@ -39,7 +39,7 @@ module Win32cr::Media::Multimedia
 
   alias CAPCONTROLCALLBACK = Proc(Win32cr::Foundation::HWND, Int32, Win32cr::Foundation::LRESULT)
 
-  alias LPTASKCALLBACK = Proc(LibC::UIntPtrT, Void)
+  alias LPTASKCALLBACK = Proc(LibC::UIntPtrT, Nil)
 
   alias VFWWDMExtensionProc = Proc(Void*, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, UInt32)
 
@@ -6546,27 +6546,31 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
-
-  record IAVIStreamVtable,
-    query_interface : Proc(IAVIStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAVIStream*, UInt32),
-    release : Proc(IAVIStream*, UInt32),
-    create : Proc(IAVIStream*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    info : Proc(IAVIStream*, Win32cr::Media::Multimedia::AVISTREAMINFOW*, Int32, Win32cr::Foundation::HRESULT),
-    find_sample : Proc(IAVIStream*, Int32, Int32, Int32),
-    read_format : Proc(IAVIStream*, Int32, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    set_format : Proc(IAVIStream*, Int32, Void*, Int32, Win32cr::Foundation::HRESULT),
-    read : Proc(IAVIStream*, Int32, Int32, Void*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    write : Proc(IAVIStream*, Int32, Int32, Void*, Int32, UInt32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IAVIStream*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    read_data : Proc(IAVIStream*, UInt32, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    write_data : Proc(IAVIStream*, UInt32, Void*, Int32, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IAVIStream*, Win32cr::Media::Multimedia::AVISTREAMINFOW*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAVIStreamVtable
+    getter query_interface : Proc(IAVIStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAVIStream*, UInt32)
+    getter release : Proc(IAVIStream*, UInt32)
+    getter create : Proc(IAVIStream*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter info : Proc(IAVIStream*, Win32cr::Media::Multimedia::AVISTREAMINFOW*, Int32, Win32cr::Foundation::HRESULT)
+    getter find_sample : Proc(IAVIStream*, Int32, Int32, Int32)
+    getter read_format : Proc(IAVIStream*, Int32, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(IAVIStream*, Int32, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter read : Proc(IAVIStream*, Int32, Int32, Void*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IAVIStream*, Int32, Int32, Void*, Int32, UInt32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IAVIStream*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter read_data : Proc(IAVIStream*, UInt32, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter write_data : Proc(IAVIStream*, UInt32, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IAVIStream*, Win32cr::Media::Multimedia::AVISTREAMINFOW*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @info, @find_sample, @read_format, @set_format, @read, @write, @delete, @read_data, @write_data, @set_info)
+    end
+  end
 
   @[Extern]
-  record IAVIStream, lpVtbl : IAVIStreamVtable* do
+  struct IAVIStream
     GUID = LibC::GUID.new(0x20021_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IAVIStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAVIStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6613,18 +6617,22 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
-
-  record IAVIStreamingVtable,
-    query_interface : Proc(IAVIStreaming*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAVIStreaming*, UInt32),
-    release : Proc(IAVIStreaming*, UInt32),
-    begin__ : Proc(IAVIStreaming*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IAVIStreaming*, Win32cr::Foundation::HRESULT)
-
+  struct IAVIStreamingVtable
+    getter query_interface : Proc(IAVIStreaming*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAVIStreaming*, UInt32)
+    getter release : Proc(IAVIStreaming*, UInt32)
+    getter begin__ : Proc(IAVIStreaming*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IAVIStreaming*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin__, @end__)
+    end
+  end
 
   @[Extern]
-  record IAVIStreaming, lpVtbl : IAVIStreamingVtable* do
+  struct IAVIStreaming
     GUID = LibC::GUID.new(0x20022_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IAVIStreamingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAVIStreaming*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6644,21 +6652,25 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
-
-  record IAVIEditStreamVtable,
-    query_interface : Proc(IAVIEditStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAVIEditStream*, UInt32),
-    release : Proc(IAVIEditStream*, UInt32),
-    cut : Proc(IAVIEditStream*, Int32*, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    copy : Proc(IAVIEditStream*, Int32*, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    paste : Proc(IAVIEditStream*, Int32*, Int32*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IAVIEditStream*, Void**, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IAVIEditStream*, Win32cr::Media::Multimedia::AVISTREAMINFOW*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAVIEditStreamVtable
+    getter query_interface : Proc(IAVIEditStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAVIEditStream*, UInt32)
+    getter release : Proc(IAVIEditStream*, UInt32)
+    getter cut : Proc(IAVIEditStream*, Int32*, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(IAVIEditStream*, Int32*, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter paste : Proc(IAVIEditStream*, Int32*, Int32*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IAVIEditStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IAVIEditStream*, Win32cr::Media::Multimedia::AVISTREAMINFOW*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cut, @copy, @paste, @clone, @set_info)
+    end
+  end
 
   @[Extern]
-  record IAVIEditStream, lpVtbl : IAVIEditStreamVtable* do
+  struct IAVIEditStream
     GUID = LibC::GUID.new(0x20024_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IAVIEditStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAVIEditStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6687,23 +6699,27 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
-
-  record IAVIPersistFileVtable,
-    query_interface : Proc(IAVIPersistFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAVIPersistFile*, UInt32),
-    release : Proc(IAVIPersistFile*, UInt32),
-    get_class_id : Proc(IAVIPersistFile*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_dirty : Proc(IAVIPersistFile*, Win32cr::Foundation::HRESULT),
-    load : Proc(IAVIPersistFile*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::STGM, Win32cr::Foundation::HRESULT),
-    save : Proc(IAVIPersistFile*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    save_completed : Proc(IAVIPersistFile*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_cur_file : Proc(IAVIPersistFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    reserved1 : Proc(IAVIPersistFile*, Win32cr::Foundation::HRESULT)
-
+  struct IAVIPersistFileVtable
+    getter query_interface : Proc(IAVIPersistFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAVIPersistFile*, UInt32)
+    getter release : Proc(IAVIPersistFile*, UInt32)
+    getter get_class_id : Proc(IAVIPersistFile*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_dirty : Proc(IAVIPersistFile*, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IAVIPersistFile*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::STGM, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IAVIPersistFile*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter save_completed : Proc(IAVIPersistFile*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_cur_file : Proc(IAVIPersistFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter reserved1 : Proc(IAVIPersistFile*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @is_dirty, @load, @save, @save_completed, @get_cur_file, @reserved1)
+    end
+  end
 
   @[Extern]
-  record IAVIPersistFile, lpVtbl : IAVIPersistFileVtable* do
+  struct IAVIPersistFile
     GUID = LibC::GUID.new(0x20025_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IAVIPersistFileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAVIPersistFile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6738,23 +6754,27 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
-
-  record IAVIFileVtable,
-    query_interface : Proc(IAVIFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAVIFile*, UInt32),
-    release : Proc(IAVIFile*, UInt32),
-    info : Proc(IAVIFile*, Win32cr::Media::Multimedia::AVIFILEINFOW*, Int32, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAVIFile*, Void**, UInt32, Int32, Win32cr::Foundation::HRESULT),
-    create_stream : Proc(IAVIFile*, Void**, Win32cr::Media::Multimedia::AVISTREAMINFOW*, Win32cr::Foundation::HRESULT),
-    write_data : Proc(IAVIFile*, UInt32, Void*, Int32, Win32cr::Foundation::HRESULT),
-    read_data : Proc(IAVIFile*, UInt32, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    end_record : Proc(IAVIFile*, Win32cr::Foundation::HRESULT),
-    delete_stream : Proc(IAVIFile*, UInt32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAVIFileVtable
+    getter query_interface : Proc(IAVIFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAVIFile*, UInt32)
+    getter release : Proc(IAVIFile*, UInt32)
+    getter info : Proc(IAVIFile*, Win32cr::Media::Multimedia::AVIFILEINFOW*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAVIFile*, Void**, UInt32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_stream : Proc(IAVIFile*, Void**, Win32cr::Media::Multimedia::AVISTREAMINFOW*, Win32cr::Foundation::HRESULT)
+    getter write_data : Proc(IAVIFile*, UInt32, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter read_data : Proc(IAVIFile*, UInt32, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_record : Proc(IAVIFile*, Win32cr::Foundation::HRESULT)
+    getter delete_stream : Proc(IAVIFile*, UInt32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @info, @get_stream, @create_stream, @write_data, @read_data, @end_record, @delete_stream)
+    end
+  end
 
   @[Extern]
-  record IAVIFile, lpVtbl : IAVIFileVtable* do
+  struct IAVIFile
     GUID = LibC::GUID.new(0x20020_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IAVIFileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAVIFile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6789,20 +6809,24 @@ module Win32cr::Media::Multimedia
   end
 
   @[Extern]
-
-  record IGetFrameVtable,
-    query_interface : Proc(IGetFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetFrame*, UInt32),
-    release : Proc(IGetFrame*, UInt32),
-    get_frame : Proc(IGetFrame*, Int32, Void*),
-    begin__ : Proc(IGetFrame*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IGetFrame*, Win32cr::Foundation::HRESULT),
-    set_format : Proc(IGetFrame*, Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, Void*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IGetFrameVtable
+    getter query_interface : Proc(IGetFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetFrame*, UInt32)
+    getter release : Proc(IGetFrame*, UInt32)
+    getter get_frame : Proc(IGetFrame*, Int32, Void*)
+    getter begin__ : Proc(IGetFrame*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IGetFrame*, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(IGetFrame*, Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, Void*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_frame, @begin__, @end__, @set_format)
+    end
+  end
 
   @[Extern]
-  record IGetFrame, lpVtbl : IGetFrameVtable* do
+  struct IGetFrame
     GUID = LibC::GUID.new(0x20023_u32, 0x0_u16, 0x0_u16, StaticArray[0xc0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x46_u8])
+    getter lpVtbl : IGetFrameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetFrame*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

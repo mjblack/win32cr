@@ -479,25 +479,29 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmObjectVtable,
-    query_interface : Proc(IFsrmObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmObject*, UInt32),
-    release : Proc(IFsrmObject*, UInt32),
-    get_type_info_count : Proc(IFsrmObject*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmObject*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmObject*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmObject*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmObjectVtable
+    getter query_interface : Proc(IFsrmObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmObject*, UInt32)
+    getter release : Proc(IFsrmObject*, UInt32)
+    getter get_type_info_count : Proc(IFsrmObject*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmObject*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmObject*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmObject*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit)
+    end
+  end
 
   @[Extern]
-  record IFsrmObject, lpVtbl : IFsrmObjectVtable* do
+  struct IFsrmObject
     GUID = LibC::GUID.new(0x22bcef93_u32, 0x4a3f_u16, 0x4183_u16, StaticArray[0x89_u8, 0xf9_u8, 0x2f_u8, 0x8b_u8, 0x8a_u8, 0x62_u8, 0x8a_u8, 0xee_u8])
+    getter lpVtbl : IFsrmObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -538,27 +542,31 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmCollectionVtable,
-    query_interface : Proc(IFsrmCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmCollection*, UInt32),
-    release : Proc(IFsrmCollection*, UInt32),
-    get_type_info_count : Proc(IFsrmCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFsrmCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFsrmCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFsrmCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IFsrmCollection*, Win32cr::Storage::FileServerResourceManager::FsrmCollectionState*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IFsrmCollection*, Win32cr::Foundation::HRESULT),
-    wait_for_completion : Proc(IFsrmCollection*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_by_id : Proc(IFsrmCollection*, LibC::GUID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmCollectionVtable
+    getter query_interface : Proc(IFsrmCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmCollection*, UInt32)
+    getter release : Proc(IFsrmCollection*, UInt32)
+    getter get_type_info_count : Proc(IFsrmCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFsrmCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFsrmCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFsrmCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IFsrmCollection*, Win32cr::Storage::FileServerResourceManager::FsrmCollectionState*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IFsrmCollection*, Win32cr::Foundation::HRESULT)
+    getter wait_for_completion : Proc(IFsrmCollection*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_by_id : Proc(IFsrmCollection*, LibC::GUID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @get_State, @cancel, @wait_for_completion, @get_by_id)
+    end
+  end
 
   @[Extern]
-  record IFsrmCollection, lpVtbl : IFsrmCollectionVtable* do
+  struct IFsrmCollection
     GUID = LibC::GUID.new(0xf76fbf3b_u32, 0x8ddd_u16, 0x4b42_u16, StaticArray[0xb0_u8, 0x5a_u8, 0xcb_u8, 0x1c_u8, 0x3f_u8, 0xf1_u8, 0xfe_u8, 0xe8_u8])
+    getter lpVtbl : IFsrmCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -605,31 +613,35 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmMutableCollectionVtable,
-    query_interface : Proc(IFsrmMutableCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmMutableCollection*, UInt32),
-    release : Proc(IFsrmMutableCollection*, UInt32),
-    get_type_info_count : Proc(IFsrmMutableCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmMutableCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmMutableCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmMutableCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFsrmMutableCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFsrmMutableCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFsrmMutableCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IFsrmMutableCollection*, Win32cr::Storage::FileServerResourceManager::FsrmCollectionState*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IFsrmMutableCollection*, Win32cr::Foundation::HRESULT),
-    wait_for_completion : Proc(IFsrmMutableCollection*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_by_id : Proc(IFsrmMutableCollection*, LibC::GUID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add : Proc(IFsrmMutableCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFsrmMutableCollection*, Int32, Win32cr::Foundation::HRESULT),
-    remove_by_id : Proc(IFsrmMutableCollection*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    clone : Proc(IFsrmMutableCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmMutableCollectionVtable
+    getter query_interface : Proc(IFsrmMutableCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmMutableCollection*, UInt32)
+    getter release : Proc(IFsrmMutableCollection*, UInt32)
+    getter get_type_info_count : Proc(IFsrmMutableCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmMutableCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmMutableCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmMutableCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFsrmMutableCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFsrmMutableCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFsrmMutableCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IFsrmMutableCollection*, Win32cr::Storage::FileServerResourceManager::FsrmCollectionState*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IFsrmMutableCollection*, Win32cr::Foundation::HRESULT)
+    getter wait_for_completion : Proc(IFsrmMutableCollection*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_by_id : Proc(IFsrmMutableCollection*, LibC::GUID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFsrmMutableCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFsrmMutableCollection*, Int32, Win32cr::Foundation::HRESULT)
+    getter remove_by_id : Proc(IFsrmMutableCollection*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IFsrmMutableCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @get_State, @cancel, @wait_for_completion, @get_by_id, @add, @remove, @remove_by_id, @clone)
+    end
+  end
 
   @[Extern]
-  record IFsrmMutableCollection, lpVtbl : IFsrmMutableCollectionVtable* do
+  struct IFsrmMutableCollection
     GUID = LibC::GUID.new(0x1bb617b8_u32, 0x3886_u16, 0x49dc_u16, StaticArray[0xaf_u8, 0x82_u8, 0xa6_u8, 0xc9_u8, 0xf_u8, 0xa3_u8, 0x5d_u8, 0xda_u8])
+    getter lpVtbl : IFsrmMutableCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmMutableCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -688,32 +700,36 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmCommittableCollectionVtable,
-    query_interface : Proc(IFsrmCommittableCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmCommittableCollection*, UInt32),
-    release : Proc(IFsrmCommittableCollection*, UInt32),
-    get_type_info_count : Proc(IFsrmCommittableCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmCommittableCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmCommittableCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmCommittableCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFsrmCommittableCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IFsrmCommittableCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFsrmCommittableCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IFsrmCommittableCollection*, Win32cr::Storage::FileServerResourceManager::FsrmCollectionState*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IFsrmCommittableCollection*, Win32cr::Foundation::HRESULT),
-    wait_for_completion : Proc(IFsrmCommittableCollection*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_by_id : Proc(IFsrmCommittableCollection*, LibC::GUID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    add : Proc(IFsrmCommittableCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFsrmCommittableCollection*, Int32, Win32cr::Foundation::HRESULT),
-    remove_by_id : Proc(IFsrmCommittableCollection*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    clone : Proc(IFsrmCommittableCollection*, Void**, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmCommittableCollection*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmCommittableCollectionVtable
+    getter query_interface : Proc(IFsrmCommittableCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmCommittableCollection*, UInt32)
+    getter release : Proc(IFsrmCommittableCollection*, UInt32)
+    getter get_type_info_count : Proc(IFsrmCommittableCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmCommittableCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmCommittableCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmCommittableCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFsrmCommittableCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IFsrmCommittableCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFsrmCommittableCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IFsrmCommittableCollection*, Win32cr::Storage::FileServerResourceManager::FsrmCollectionState*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IFsrmCommittableCollection*, Win32cr::Foundation::HRESULT)
+    getter wait_for_completion : Proc(IFsrmCommittableCollection*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_by_id : Proc(IFsrmCommittableCollection*, LibC::GUID, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFsrmCommittableCollection*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFsrmCommittableCollection*, Int32, Win32cr::Foundation::HRESULT)
+    getter remove_by_id : Proc(IFsrmCommittableCollection*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IFsrmCommittableCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmCommittableCollection*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @get_State, @cancel, @wait_for_completion, @get_by_id, @add, @remove, @remove_by_id, @clone, @commit)
+    end
+  end
 
   @[Extern]
-  record IFsrmCommittableCollection, lpVtbl : IFsrmCommittableCollectionVtable* do
+  struct IFsrmCommittableCollection
     GUID = LibC::GUID.new(0x96deb3b5_u32, 0x8b91_u16, 0x4a2a_u16, StaticArray[0x9d_u8, 0x93_u8, 0x80_u8, 0xa3_u8, 0x5d_u8, 0x8a_u8, 0xa8_u8, 0x47_u8])
+    getter lpVtbl : IFsrmCommittableCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmCommittableCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -775,25 +791,29 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmActionVtable,
-    query_interface : Proc(IFsrmAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmAction*, UInt32),
-    release : Proc(IFsrmAction*, UInt32),
-    get_type_info_count : Proc(IFsrmAction*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmAction*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_ActionType : Proc(IFsrmAction*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT),
-    get_RunLimitInterval : Proc(IFsrmAction*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RunLimitInterval : Proc(IFsrmAction*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmAction*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmActionVtable
+    getter query_interface : Proc(IFsrmAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmAction*, UInt32)
+    getter release : Proc(IFsrmAction*, UInt32)
+    getter get_type_info_count : Proc(IFsrmAction*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmAction*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmAction*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmAction*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmAction*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_ActionType : Proc(IFsrmAction*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT)
+    getter get_RunLimitInterval : Proc(IFsrmAction*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RunLimitInterval : Proc(IFsrmAction*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmAction*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_ActionType, @get_RunLimitInterval, @put_RunLimitInterval, @delete)
+    end
+  end
 
   @[Extern]
-  record IFsrmAction, lpVtbl : IFsrmActionVtable* do
+  struct IFsrmAction
     GUID = LibC::GUID.new(0x6cd6408a_u32, 0xae60_u16, 0x463b_u16, StaticArray[0x9e_u8, 0xf1_u8, 0xe1_u8, 0x17_u8, 0x53_u8, 0x4d_u8, 0x69_u8, 0xdc_u8])
+    getter lpVtbl : IFsrmActionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmAction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -834,39 +854,43 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmActionEmailVtable,
-    query_interface : Proc(IFsrmActionEmail*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmActionEmail*, UInt32),
-    release : Proc(IFsrmActionEmail*, UInt32),
-    get_type_info_count : Proc(IFsrmActionEmail*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmActionEmail*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmActionEmail*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmActionEmail*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmActionEmail*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_ActionType : Proc(IFsrmActionEmail*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT),
-    get_RunLimitInterval : Proc(IFsrmActionEmail*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RunLimitInterval : Proc(IFsrmActionEmail*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmActionEmail*, Win32cr::Foundation::HRESULT),
-    get_MailFrom : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailFrom : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailReplyTo : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailReplyTo : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailTo : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailTo : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailCc : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailCc : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailBcc : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailBcc : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailSubject : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailSubject : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MessageText : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MessageText : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmActionEmailVtable
+    getter query_interface : Proc(IFsrmActionEmail*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmActionEmail*, UInt32)
+    getter release : Proc(IFsrmActionEmail*, UInt32)
+    getter get_type_info_count : Proc(IFsrmActionEmail*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmActionEmail*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmActionEmail*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmActionEmail*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmActionEmail*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_ActionType : Proc(IFsrmActionEmail*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT)
+    getter get_RunLimitInterval : Proc(IFsrmActionEmail*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RunLimitInterval : Proc(IFsrmActionEmail*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmActionEmail*, Win32cr::Foundation::HRESULT)
+    getter get_MailFrom : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailFrom : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailReplyTo : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailReplyTo : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailTo : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailTo : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailCc : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailCc : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailBcc : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailBcc : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailSubject : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailSubject : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MessageText : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MessageText : Proc(IFsrmActionEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_ActionType, @get_RunLimitInterval, @put_RunLimitInterval, @delete, @get_MailFrom, @put_MailFrom, @get_MailReplyTo, @put_MailReplyTo, @get_MailTo, @put_MailTo, @get_MailCc, @put_MailCc, @get_MailBcc, @put_MailBcc, @get_MailSubject, @put_MailSubject, @get_MessageText, @put_MessageText)
+    end
+  end
 
   @[Extern]
-  record IFsrmActionEmail, lpVtbl : IFsrmActionEmailVtable* do
+  struct IFsrmActionEmail
     GUID = LibC::GUID.new(0xd646567d_u32, 0x26ae_u16, 0x4caa_u16, StaticArray[0x9f_u8, 0x84_u8, 0x4e_u8, 0xa_u8, 0xad_u8, 0x20_u8, 0x7f_u8, 0xca_u8])
+    getter lpVtbl : IFsrmActionEmailVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmActionEmail*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -949,41 +973,45 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmActionEmail2Vtable,
-    query_interface : Proc(IFsrmActionEmail2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmActionEmail2*, UInt32),
-    release : Proc(IFsrmActionEmail2*, UInt32),
-    get_type_info_count : Proc(IFsrmActionEmail2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmActionEmail2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmActionEmail2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmActionEmail2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmActionEmail2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_ActionType : Proc(IFsrmActionEmail2*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT),
-    get_RunLimitInterval : Proc(IFsrmActionEmail2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RunLimitInterval : Proc(IFsrmActionEmail2*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmActionEmail2*, Win32cr::Foundation::HRESULT),
-    get_MailFrom : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailFrom : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailReplyTo : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailReplyTo : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailTo : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailTo : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailCc : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailCc : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailBcc : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailBcc : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailSubject : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailSubject : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MessageText : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MessageText : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AttachmentFileListSize : Proc(IFsrmActionEmail2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AttachmentFileListSize : Proc(IFsrmActionEmail2*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmActionEmail2Vtable
+    getter query_interface : Proc(IFsrmActionEmail2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmActionEmail2*, UInt32)
+    getter release : Proc(IFsrmActionEmail2*, UInt32)
+    getter get_type_info_count : Proc(IFsrmActionEmail2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmActionEmail2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmActionEmail2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmActionEmail2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmActionEmail2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_ActionType : Proc(IFsrmActionEmail2*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT)
+    getter get_RunLimitInterval : Proc(IFsrmActionEmail2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RunLimitInterval : Proc(IFsrmActionEmail2*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmActionEmail2*, Win32cr::Foundation::HRESULT)
+    getter get_MailFrom : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailFrom : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailReplyTo : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailReplyTo : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailTo : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailTo : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailCc : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailCc : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailBcc : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailBcc : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailSubject : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailSubject : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MessageText : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MessageText : Proc(IFsrmActionEmail2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AttachmentFileListSize : Proc(IFsrmActionEmail2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AttachmentFileListSize : Proc(IFsrmActionEmail2*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_ActionType, @get_RunLimitInterval, @put_RunLimitInterval, @delete, @get_MailFrom, @put_MailFrom, @get_MailReplyTo, @put_MailReplyTo, @get_MailTo, @put_MailTo, @get_MailCc, @put_MailCc, @get_MailBcc, @put_MailBcc, @get_MailSubject, @put_MailSubject, @get_MessageText, @put_MessageText, @get_AttachmentFileListSize, @put_AttachmentFileListSize)
+    end
+  end
 
   @[Extern]
-  record IFsrmActionEmail2, lpVtbl : IFsrmActionEmail2Vtable* do
+  struct IFsrmActionEmail2
     GUID = LibC::GUID.new(0x8276702f_u32, 0x2532_u16, 0x4839_u16, StaticArray[0x89_u8, 0xbf_u8, 0x48_u8, 0x72_u8, 0x60_u8, 0x9a_u8, 0x2e_u8, 0xa4_u8])
+    getter lpVtbl : IFsrmActionEmail2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmActionEmail2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1072,29 +1100,33 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmActionReportVtable,
-    query_interface : Proc(IFsrmActionReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmActionReport*, UInt32),
-    release : Proc(IFsrmActionReport*, UInt32),
-    get_type_info_count : Proc(IFsrmActionReport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmActionReport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmActionReport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmActionReport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmActionReport*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_ActionType : Proc(IFsrmActionReport*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT),
-    get_RunLimitInterval : Proc(IFsrmActionReport*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RunLimitInterval : Proc(IFsrmActionReport*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmActionReport*, Win32cr::Foundation::HRESULT),
-    get_ReportTypes : Proc(IFsrmActionReport*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ReportTypes : Proc(IFsrmActionReport*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_MailTo : Proc(IFsrmActionReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailTo : Proc(IFsrmActionReport*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmActionReportVtable
+    getter query_interface : Proc(IFsrmActionReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmActionReport*, UInt32)
+    getter release : Proc(IFsrmActionReport*, UInt32)
+    getter get_type_info_count : Proc(IFsrmActionReport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmActionReport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmActionReport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmActionReport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmActionReport*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_ActionType : Proc(IFsrmActionReport*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT)
+    getter get_RunLimitInterval : Proc(IFsrmActionReport*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RunLimitInterval : Proc(IFsrmActionReport*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmActionReport*, Win32cr::Foundation::HRESULT)
+    getter get_ReportTypes : Proc(IFsrmActionReport*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ReportTypes : Proc(IFsrmActionReport*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_MailTo : Proc(IFsrmActionReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailTo : Proc(IFsrmActionReport*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_ActionType, @get_RunLimitInterval, @put_RunLimitInterval, @delete, @get_ReportTypes, @put_ReportTypes, @get_MailTo, @put_MailTo)
+    end
+  end
 
   @[Extern]
-  record IFsrmActionReport, lpVtbl : IFsrmActionReportVtable* do
+  struct IFsrmActionReport
     GUID = LibC::GUID.new(0x2dbe63c4_u32, 0xb340_u16, 0x48a0_u16, StaticArray[0xa5_u8, 0xb0_u8, 0x15_u8, 0x8e_u8, 0x7_u8, 0xfc_u8, 0x56_u8, 0x7e_u8])
+    getter lpVtbl : IFsrmActionReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmActionReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1147,29 +1179,33 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmActionEventLogVtable,
-    query_interface : Proc(IFsrmActionEventLog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmActionEventLog*, UInt32),
-    release : Proc(IFsrmActionEventLog*, UInt32),
-    get_type_info_count : Proc(IFsrmActionEventLog*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmActionEventLog*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmActionEventLog*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmActionEventLog*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmActionEventLog*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_ActionType : Proc(IFsrmActionEventLog*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT),
-    get_RunLimitInterval : Proc(IFsrmActionEventLog*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RunLimitInterval : Proc(IFsrmActionEventLog*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmActionEventLog*, Win32cr::Foundation::HRESULT),
-    get_EventType : Proc(IFsrmActionEventLog*, Win32cr::Storage::FileServerResourceManager::FsrmEventType*, Win32cr::Foundation::HRESULT),
-    put_EventType : Proc(IFsrmActionEventLog*, Win32cr::Storage::FileServerResourceManager::FsrmEventType, Win32cr::Foundation::HRESULT),
-    get_MessageText : Proc(IFsrmActionEventLog*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MessageText : Proc(IFsrmActionEventLog*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmActionEventLogVtable
+    getter query_interface : Proc(IFsrmActionEventLog*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmActionEventLog*, UInt32)
+    getter release : Proc(IFsrmActionEventLog*, UInt32)
+    getter get_type_info_count : Proc(IFsrmActionEventLog*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmActionEventLog*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmActionEventLog*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmActionEventLog*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmActionEventLog*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_ActionType : Proc(IFsrmActionEventLog*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT)
+    getter get_RunLimitInterval : Proc(IFsrmActionEventLog*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RunLimitInterval : Proc(IFsrmActionEventLog*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmActionEventLog*, Win32cr::Foundation::HRESULT)
+    getter get_EventType : Proc(IFsrmActionEventLog*, Win32cr::Storage::FileServerResourceManager::FsrmEventType*, Win32cr::Foundation::HRESULT)
+    getter put_EventType : Proc(IFsrmActionEventLog*, Win32cr::Storage::FileServerResourceManager::FsrmEventType, Win32cr::Foundation::HRESULT)
+    getter get_MessageText : Proc(IFsrmActionEventLog*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MessageText : Proc(IFsrmActionEventLog*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_ActionType, @get_RunLimitInterval, @put_RunLimitInterval, @delete, @get_EventType, @put_EventType, @get_MessageText, @put_MessageText)
+    end
+  end
 
   @[Extern]
-  record IFsrmActionEventLog, lpVtbl : IFsrmActionEventLogVtable* do
+  struct IFsrmActionEventLog
     GUID = LibC::GUID.new(0x4c8f96c3_u32, 0x5d94_u16, 0x4f37_u16, StaticArray[0xa4_u8, 0xf4_u8, 0xf5_u8, 0x6a_u8, 0xb4_u8, 0x63_u8, 0x54_u8, 0x6f_u8])
+    getter lpVtbl : IFsrmActionEventLogVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmActionEventLog*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1222,39 +1258,43 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmActionCommandVtable,
-    query_interface : Proc(IFsrmActionCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmActionCommand*, UInt32),
-    release : Proc(IFsrmActionCommand*, UInt32),
-    get_type_info_count : Proc(IFsrmActionCommand*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmActionCommand*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmActionCommand*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmActionCommand*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmActionCommand*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_ActionType : Proc(IFsrmActionCommand*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT),
-    get_RunLimitInterval : Proc(IFsrmActionCommand*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RunLimitInterval : Proc(IFsrmActionCommand*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmActionCommand*, Win32cr::Foundation::HRESULT),
-    get_ExecutablePath : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExecutablePath : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Arguments : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Arguments : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Account : Proc(IFsrmActionCommand*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType*, Win32cr::Foundation::HRESULT),
-    put_Account : Proc(IFsrmActionCommand*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType, Win32cr::Foundation::HRESULT),
-    get_WorkingDirectory : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_WorkingDirectory : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MonitorCommand : Proc(IFsrmActionCommand*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MonitorCommand : Proc(IFsrmActionCommand*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_KillTimeOut : Proc(IFsrmActionCommand*, Int32*, Win32cr::Foundation::HRESULT),
-    put_KillTimeOut : Proc(IFsrmActionCommand*, Int32, Win32cr::Foundation::HRESULT),
-    get_LogResult : Proc(IFsrmActionCommand*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_LogResult : Proc(IFsrmActionCommand*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmActionCommandVtable
+    getter query_interface : Proc(IFsrmActionCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmActionCommand*, UInt32)
+    getter release : Proc(IFsrmActionCommand*, UInt32)
+    getter get_type_info_count : Proc(IFsrmActionCommand*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmActionCommand*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmActionCommand*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmActionCommand*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmActionCommand*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_ActionType : Proc(IFsrmActionCommand*, Win32cr::Storage::FileServerResourceManager::FsrmActionType*, Win32cr::Foundation::HRESULT)
+    getter get_RunLimitInterval : Proc(IFsrmActionCommand*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RunLimitInterval : Proc(IFsrmActionCommand*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmActionCommand*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutablePath : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutablePath : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Arguments : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Arguments : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Account : Proc(IFsrmActionCommand*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType*, Win32cr::Foundation::HRESULT)
+    getter put_Account : Proc(IFsrmActionCommand*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType, Win32cr::Foundation::HRESULT)
+    getter get_WorkingDirectory : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_WorkingDirectory : Proc(IFsrmActionCommand*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MonitorCommand : Proc(IFsrmActionCommand*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MonitorCommand : Proc(IFsrmActionCommand*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_KillTimeOut : Proc(IFsrmActionCommand*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_KillTimeOut : Proc(IFsrmActionCommand*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LogResult : Proc(IFsrmActionCommand*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_LogResult : Proc(IFsrmActionCommand*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_ActionType, @get_RunLimitInterval, @put_RunLimitInterval, @delete, @get_ExecutablePath, @put_ExecutablePath, @get_Arguments, @put_Arguments, @get_Account, @put_Account, @get_WorkingDirectory, @put_WorkingDirectory, @get_MonitorCommand, @put_MonitorCommand, @get_KillTimeOut, @put_KillTimeOut, @get_LogResult, @put_LogResult)
+    end
+  end
 
   @[Extern]
-  record IFsrmActionCommand, lpVtbl : IFsrmActionCommandVtable* do
+  struct IFsrmActionCommand
     GUID = LibC::GUID.new(0x12937789_u32, 0xe247_u16, 0x4917_u16, StaticArray[0x9c_u8, 0x20_u8, 0xf3_u8, 0xee_u8, 0x9c_u8, 0x7e_u8, 0xe7_u8, 0x83_u8])
+    getter lpVtbl : IFsrmActionCommandVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmActionCommand*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1337,33 +1377,37 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmSettingVtable,
-    query_interface : Proc(IFsrmSetting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmSetting*, UInt32),
-    release : Proc(IFsrmSetting*, UInt32),
-    get_type_info_count : Proc(IFsrmSetting*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmSetting*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmSetting*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmSetting*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SmtpServer : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SmtpServer : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MailFrom : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailFrom : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AdminEmail : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_AdminEmail : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DisableCommandLine : Proc(IFsrmSetting*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DisableCommandLine : Proc(IFsrmSetting*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableScreeningAudit : Proc(IFsrmSetting*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableScreeningAudit : Proc(IFsrmSetting*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    email_test : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_action_run_limit_interval : Proc(IFsrmSetting*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Int32, Win32cr::Foundation::HRESULT),
-    get_action_run_limit_interval : Proc(IFsrmSetting*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmSettingVtable
+    getter query_interface : Proc(IFsrmSetting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmSetting*, UInt32)
+    getter release : Proc(IFsrmSetting*, UInt32)
+    getter get_type_info_count : Proc(IFsrmSetting*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmSetting*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmSetting*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmSetting*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SmtpServer : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SmtpServer : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MailFrom : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailFrom : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AdminEmail : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AdminEmail : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DisableCommandLine : Proc(IFsrmSetting*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DisableCommandLine : Proc(IFsrmSetting*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableScreeningAudit : Proc(IFsrmSetting*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableScreeningAudit : Proc(IFsrmSetting*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter email_test : Proc(IFsrmSetting*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_action_run_limit_interval : Proc(IFsrmSetting*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Int32, Win32cr::Foundation::HRESULT)
+    getter get_action_run_limit_interval : Proc(IFsrmSetting*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SmtpServer, @put_SmtpServer, @get_MailFrom, @put_MailFrom, @get_AdminEmail, @put_AdminEmail, @get_DisableCommandLine, @put_DisableCommandLine, @get_EnableScreeningAudit, @put_EnableScreeningAudit, @email_test, @set_action_run_limit_interval, @get_action_run_limit_interval)
+    end
+  end
 
   @[Extern]
-  record IFsrmSetting, lpVtbl : IFsrmSettingVtable* do
+  struct IFsrmSetting
     GUID = LibC::GUID.new(0xf411d4fd_u32, 0x14be_u16, 0x4260_u16, StaticArray[0x8c_u8, 0x40_u8, 0x3_u8, 0xb7_u8, 0xc9_u8, 0x5e_u8, 0x60_u8, 0x8a_u8])
+    getter lpVtbl : IFsrmSettingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmSetting*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1428,21 +1472,25 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPathMapperVtable,
-    query_interface : Proc(IFsrmPathMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPathMapper*, UInt32),
-    release : Proc(IFsrmPathMapper*, UInt32),
-    get_type_info_count : Proc(IFsrmPathMapper*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPathMapper*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPathMapper*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPathMapper*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_share_paths_for_local_path : Proc(IFsrmPathMapper*, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPathMapperVtable
+    getter query_interface : Proc(IFsrmPathMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPathMapper*, UInt32)
+    getter release : Proc(IFsrmPathMapper*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPathMapper*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPathMapper*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPathMapper*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPathMapper*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_share_paths_for_local_path : Proc(IFsrmPathMapper*, Win32cr::Foundation::BSTR, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_share_paths_for_local_path)
+    end
+  end
 
   @[Extern]
-  record IFsrmPathMapper, lpVtbl : IFsrmPathMapperVtable* do
+  struct IFsrmPathMapper
     GUID = LibC::GUID.new(0x6f4dbfff_u32, 0x6920_u16, 0x4821_u16, StaticArray[0xa6_u8, 0xc3_u8, 0xb7_u8, 0xe9_u8, 0x4c_u8, 0x1f_u8, 0xd6_u8, 0xc_u8])
+    getter lpVtbl : IFsrmPathMapperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPathMapper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1471,26 +1519,30 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmExportImportVtable,
-    query_interface : Proc(IFsrmExportImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmExportImport*, UInt32),
-    release : Proc(IFsrmExportImport*, UInt32),
-    get_type_info_count : Proc(IFsrmExportImport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmExportImport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmExportImport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmExportImport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    export_file_groups : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    import_file_groups : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    export_file_screen_templates : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    import_file_screen_templates : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    export_quota_templates : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    import_quota_templates : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmExportImportVtable
+    getter query_interface : Proc(IFsrmExportImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmExportImport*, UInt32)
+    getter release : Proc(IFsrmExportImport*, UInt32)
+    getter get_type_info_count : Proc(IFsrmExportImport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmExportImport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmExportImport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmExportImport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter export_file_groups : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter import_file_groups : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter export_file_screen_templates : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter import_file_screen_templates : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter export_quota_templates : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter import_quota_templates : Proc(IFsrmExportImport*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @export_file_groups, @import_file_groups, @export_file_screen_templates, @import_file_screen_templates, @export_quota_templates, @import_quota_templates)
+    end
+  end
 
   @[Extern]
-  record IFsrmExportImport, lpVtbl : IFsrmExportImportVtable* do
+  struct IFsrmExportImport
     GUID = LibC::GUID.new(0xefcb0ab1_u32, 0x16c4_u16, 0x4a79_u16, StaticArray[0x81_u8, 0x2c_u8, 0x72_u8, 0x56_u8, 0x14_u8, 0xc3_u8, 0x30_u8, 0x6b_u8])
+    getter lpVtbl : IFsrmExportImportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmExportImport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1534,22 +1586,26 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmDerivedObjectsResultVtable,
-    query_interface : Proc(IFsrmDerivedObjectsResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmDerivedObjectsResult*, UInt32),
-    release : Proc(IFsrmDerivedObjectsResult*, UInt32),
-    get_type_info_count : Proc(IFsrmDerivedObjectsResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmDerivedObjectsResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmDerivedObjectsResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmDerivedObjectsResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DerivedObjects : Proc(IFsrmDerivedObjectsResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_Results : Proc(IFsrmDerivedObjectsResult*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmDerivedObjectsResultVtable
+    getter query_interface : Proc(IFsrmDerivedObjectsResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmDerivedObjectsResult*, UInt32)
+    getter release : Proc(IFsrmDerivedObjectsResult*, UInt32)
+    getter get_type_info_count : Proc(IFsrmDerivedObjectsResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmDerivedObjectsResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmDerivedObjectsResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmDerivedObjectsResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DerivedObjects : Proc(IFsrmDerivedObjectsResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Results : Proc(IFsrmDerivedObjectsResult*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DerivedObjects, @get_Results)
+    end
+  end
 
   @[Extern]
-  record IFsrmDerivedObjectsResult, lpVtbl : IFsrmDerivedObjectsResultVtable* do
+  struct IFsrmDerivedObjectsResult
     GUID = LibC::GUID.new(0x39322a2d_u32, 0x38ee_u16, 0x4d0d_u16, StaticArray[0x80_u8, 0x95_u8, 0x42_u8, 0x1a_u8, 0x80_u8, 0x84_u8, 0x9a_u8, 0x82_u8])
+    getter lpVtbl : IFsrmDerivedObjectsResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmDerivedObjectsResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1581,21 +1637,25 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmAccessDeniedRemediationClientVtable,
-    query_interface : Proc(IFsrmAccessDeniedRemediationClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmAccessDeniedRemediationClient*, UInt32),
-    release : Proc(IFsrmAccessDeniedRemediationClient*, UInt32),
-    get_type_info_count : Proc(IFsrmAccessDeniedRemediationClient*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmAccessDeniedRemediationClient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmAccessDeniedRemediationClient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmAccessDeniedRemediationClient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    show : Proc(IFsrmAccessDeniedRemediationClient*, LibC::UIntPtrT, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::AdrClientErrorType, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmAccessDeniedRemediationClientVtable
+    getter query_interface : Proc(IFsrmAccessDeniedRemediationClient*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmAccessDeniedRemediationClient*, UInt32)
+    getter release : Proc(IFsrmAccessDeniedRemediationClient*, UInt32)
+    getter get_type_info_count : Proc(IFsrmAccessDeniedRemediationClient*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmAccessDeniedRemediationClient*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmAccessDeniedRemediationClient*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmAccessDeniedRemediationClient*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(IFsrmAccessDeniedRemediationClient*, LibC::UIntPtrT, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::AdrClientErrorType, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @show)
+    end
+  end
 
   @[Extern]
-  record IFsrmAccessDeniedRemediationClient, lpVtbl : IFsrmAccessDeniedRemediationClientVtable* do
+  struct IFsrmAccessDeniedRemediationClient
     GUID = LibC::GUID.new(0x40002314_u32, 0x590b_u16, 0x45a5_u16, StaticArray[0x8e_u8, 0x1b_u8, 0x8c_u8, 0x5_u8, 0xda_u8, 0x52_u8, 0x7e_u8, 0x52_u8])
+    getter lpVtbl : IFsrmAccessDeniedRemediationClientVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmAccessDeniedRemediationClient*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1624,35 +1684,39 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmQuotaBaseVtable,
-    query_interface : Proc(IFsrmQuotaBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmQuotaBase*, UInt32),
-    release : Proc(IFsrmQuotaBase*, UInt32),
-    get_type_info_count : Proc(IFsrmQuotaBase*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmQuotaBase*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmQuotaBase*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmQuotaBase*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmQuotaBase*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmQuotaBase*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmQuotaBase*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmQuotaBase*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmQuotaBase*, Win32cr::Foundation::HRESULT),
-    get_QuotaLimit : Proc(IFsrmQuotaBase*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_QuotaLimit : Proc(IFsrmQuotaBase*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_QuotaFlags : Proc(IFsrmQuotaBase*, Int32*, Win32cr::Foundation::HRESULT),
-    put_QuotaFlags : Proc(IFsrmQuotaBase*, Int32, Win32cr::Foundation::HRESULT),
-    get_Thresholds : Proc(IFsrmQuotaBase*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    add_threshold : Proc(IFsrmQuotaBase*, Int32, Win32cr::Foundation::HRESULT),
-    delete_threshold : Proc(IFsrmQuotaBase*, Int32, Win32cr::Foundation::HRESULT),
-    modify_threshold : Proc(IFsrmQuotaBase*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    create_threshold_action : Proc(IFsrmQuotaBase*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_threshold_actions : Proc(IFsrmQuotaBase*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmQuotaBaseVtable
+    getter query_interface : Proc(IFsrmQuotaBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmQuotaBase*, UInt32)
+    getter release : Proc(IFsrmQuotaBase*, UInt32)
+    getter get_type_info_count : Proc(IFsrmQuotaBase*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmQuotaBase*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmQuotaBase*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmQuotaBase*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmQuotaBase*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmQuotaBase*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmQuotaBase*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmQuotaBase*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmQuotaBase*, Win32cr::Foundation::HRESULT)
+    getter get_QuotaLimit : Proc(IFsrmQuotaBase*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaLimit : Proc(IFsrmQuotaBase*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_QuotaFlags : Proc(IFsrmQuotaBase*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaFlags : Proc(IFsrmQuotaBase*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Thresholds : Proc(IFsrmQuotaBase*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter add_threshold : Proc(IFsrmQuotaBase*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_threshold : Proc(IFsrmQuotaBase*, Int32, Win32cr::Foundation::HRESULT)
+    getter modify_threshold : Proc(IFsrmQuotaBase*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_threshold_action : Proc(IFsrmQuotaBase*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_threshold_actions : Proc(IFsrmQuotaBase*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_QuotaLimit, @put_QuotaLimit, @get_QuotaFlags, @put_QuotaFlags, @get_Thresholds, @add_threshold, @delete_threshold, @modify_threshold, @create_threshold_action, @enum_threshold_actions)
+    end
+  end
 
   @[Extern]
-  record IFsrmQuotaBase, lpVtbl : IFsrmQuotaBaseVtable* do
+  struct IFsrmQuotaBase
     GUID = LibC::GUID.new(0x1568a795_u32, 0x3924_u16, 0x4118_u16, StaticArray[0xb7_u8, 0x4b_u8, 0x68_u8, 0xd8_u8, 0xf0_u8, 0xfa_u8, 0x5d_u8, 0xaf_u8])
+    getter lpVtbl : IFsrmQuotaBaseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmQuotaBase*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1723,41 +1787,45 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmQuotaObjectVtable,
-    query_interface : Proc(IFsrmQuotaObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmQuotaObject*, UInt32),
-    release : Proc(IFsrmQuotaObject*, UInt32),
-    get_type_info_count : Proc(IFsrmQuotaObject*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmQuotaObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmQuotaObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmQuotaObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmQuotaObject*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmQuotaObject*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmQuotaObject*, Win32cr::Foundation::HRESULT),
-    get_QuotaLimit : Proc(IFsrmQuotaObject*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_QuotaLimit : Proc(IFsrmQuotaObject*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_QuotaFlags : Proc(IFsrmQuotaObject*, Int32*, Win32cr::Foundation::HRESULT),
-    put_QuotaFlags : Proc(IFsrmQuotaObject*, Int32, Win32cr::Foundation::HRESULT),
-    get_Thresholds : Proc(IFsrmQuotaObject*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    add_threshold : Proc(IFsrmQuotaObject*, Int32, Win32cr::Foundation::HRESULT),
-    delete_threshold : Proc(IFsrmQuotaObject*, Int32, Win32cr::Foundation::HRESULT),
-    modify_threshold : Proc(IFsrmQuotaObject*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    create_threshold_action : Proc(IFsrmQuotaObject*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_threshold_actions : Proc(IFsrmQuotaObject*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserSid : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserAccount : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SourceTemplateName : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MatchesSourceTemplate : Proc(IFsrmQuotaObject*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    apply_template : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmQuotaObjectVtable
+    getter query_interface : Proc(IFsrmQuotaObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmQuotaObject*, UInt32)
+    getter release : Proc(IFsrmQuotaObject*, UInt32)
+    getter get_type_info_count : Proc(IFsrmQuotaObject*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmQuotaObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmQuotaObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmQuotaObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmQuotaObject*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmQuotaObject*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmQuotaObject*, Win32cr::Foundation::HRESULT)
+    getter get_QuotaLimit : Proc(IFsrmQuotaObject*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaLimit : Proc(IFsrmQuotaObject*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_QuotaFlags : Proc(IFsrmQuotaObject*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaFlags : Proc(IFsrmQuotaObject*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Thresholds : Proc(IFsrmQuotaObject*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter add_threshold : Proc(IFsrmQuotaObject*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_threshold : Proc(IFsrmQuotaObject*, Int32, Win32cr::Foundation::HRESULT)
+    getter modify_threshold : Proc(IFsrmQuotaObject*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_threshold_action : Proc(IFsrmQuotaObject*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_threshold_actions : Proc(IFsrmQuotaObject*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserSid : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserAccount : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SourceTemplateName : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MatchesSourceTemplate : Proc(IFsrmQuotaObject*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter apply_template : Proc(IFsrmQuotaObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_QuotaLimit, @put_QuotaLimit, @get_QuotaFlags, @put_QuotaFlags, @get_Thresholds, @add_threshold, @delete_threshold, @modify_threshold, @create_threshold_action, @enum_threshold_actions, @get_Path, @get_UserSid, @get_UserAccount, @get_SourceTemplateName, @get_MatchesSourceTemplate, @apply_template)
+    end
+  end
 
   @[Extern]
-  record IFsrmQuotaObject, lpVtbl : IFsrmQuotaObjectVtable* do
+  struct IFsrmQuotaObject
     GUID = LibC::GUID.new(0x42dc3511_u32, 0x61d5_u16, 0x48ae_u16, StaticArray[0xb6_u8, 0xdc_u8, 0x59_u8, 0xfc_u8, 0x0_u8, 0xc0_u8, 0xa8_u8, 0xd6_u8])
+    getter lpVtbl : IFsrmQuotaObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmQuotaObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1846,46 +1914,50 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmQuotaVtable,
-    query_interface : Proc(IFsrmQuota*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmQuota*, UInt32),
-    release : Proc(IFsrmQuota*, UInt32),
-    get_type_info_count : Proc(IFsrmQuota*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmQuota*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmQuota*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmQuota*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmQuota*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmQuota*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmQuota*, Win32cr::Foundation::HRESULT),
-    get_QuotaLimit : Proc(IFsrmQuota*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_QuotaLimit : Proc(IFsrmQuota*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_QuotaFlags : Proc(IFsrmQuota*, Int32*, Win32cr::Foundation::HRESULT),
-    put_QuotaFlags : Proc(IFsrmQuota*, Int32, Win32cr::Foundation::HRESULT),
-    get_Thresholds : Proc(IFsrmQuota*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    add_threshold : Proc(IFsrmQuota*, Int32, Win32cr::Foundation::HRESULT),
-    delete_threshold : Proc(IFsrmQuota*, Int32, Win32cr::Foundation::HRESULT),
-    modify_threshold : Proc(IFsrmQuota*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    create_threshold_action : Proc(IFsrmQuota*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_threshold_actions : Proc(IFsrmQuota*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserSid : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserAccount : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SourceTemplateName : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MatchesSourceTemplate : Proc(IFsrmQuota*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    apply_template : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_QuotaUsed : Proc(IFsrmQuota*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_QuotaPeakUsage : Proc(IFsrmQuota*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_QuotaPeakUsageTime : Proc(IFsrmQuota*, Float64*, Win32cr::Foundation::HRESULT),
-    reset_peak_usage : Proc(IFsrmQuota*, Win32cr::Foundation::HRESULT),
-    refresh_usage_properties : Proc(IFsrmQuota*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmQuotaVtable
+    getter query_interface : Proc(IFsrmQuota*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmQuota*, UInt32)
+    getter release : Proc(IFsrmQuota*, UInt32)
+    getter get_type_info_count : Proc(IFsrmQuota*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmQuota*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmQuota*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmQuota*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmQuota*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmQuota*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmQuota*, Win32cr::Foundation::HRESULT)
+    getter get_QuotaLimit : Proc(IFsrmQuota*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaLimit : Proc(IFsrmQuota*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_QuotaFlags : Proc(IFsrmQuota*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaFlags : Proc(IFsrmQuota*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Thresholds : Proc(IFsrmQuota*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter add_threshold : Proc(IFsrmQuota*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_threshold : Proc(IFsrmQuota*, Int32, Win32cr::Foundation::HRESULT)
+    getter modify_threshold : Proc(IFsrmQuota*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_threshold_action : Proc(IFsrmQuota*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_threshold_actions : Proc(IFsrmQuota*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserSid : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserAccount : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SourceTemplateName : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MatchesSourceTemplate : Proc(IFsrmQuota*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter apply_template : Proc(IFsrmQuota*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_QuotaUsed : Proc(IFsrmQuota*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_QuotaPeakUsage : Proc(IFsrmQuota*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_QuotaPeakUsageTime : Proc(IFsrmQuota*, Float64*, Win32cr::Foundation::HRESULT)
+    getter reset_peak_usage : Proc(IFsrmQuota*, Win32cr::Foundation::HRESULT)
+    getter refresh_usage_properties : Proc(IFsrmQuota*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_QuotaLimit, @put_QuotaLimit, @get_QuotaFlags, @put_QuotaFlags, @get_Thresholds, @add_threshold, @delete_threshold, @modify_threshold, @create_threshold_action, @enum_threshold_actions, @get_Path, @get_UserSid, @get_UserAccount, @get_SourceTemplateName, @get_MatchesSourceTemplate, @apply_template, @get_QuotaUsed, @get_QuotaPeakUsage, @get_QuotaPeakUsageTime, @reset_peak_usage, @refresh_usage_properties)
+    end
+  end
 
   @[Extern]
-  record IFsrmQuota, lpVtbl : IFsrmQuotaVtable* do
+  struct IFsrmQuota
     GUID = LibC::GUID.new(0x377f739d_u32, 0x9647_u16, 0x4b8e_u16, StaticArray[0x97_u8, 0xd2_u8, 0x5f_u8, 0xfc_u8, 0xe6_u8, 0xd7_u8, 0x59_u8, 0xcd_u8])
+    getter lpVtbl : IFsrmQuotaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmQuota*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1989,44 +2061,48 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmAutoApplyQuotaVtable,
-    query_interface : Proc(IFsrmAutoApplyQuota*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmAutoApplyQuota*, UInt32),
-    release : Proc(IFsrmAutoApplyQuota*, UInt32),
-    get_type_info_count : Proc(IFsrmAutoApplyQuota*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmAutoApplyQuota*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmAutoApplyQuota*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmAutoApplyQuota*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmAutoApplyQuota*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::HRESULT),
-    get_QuotaLimit : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_QuotaLimit : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_QuotaFlags : Proc(IFsrmAutoApplyQuota*, Int32*, Win32cr::Foundation::HRESULT),
-    put_QuotaFlags : Proc(IFsrmAutoApplyQuota*, Int32, Win32cr::Foundation::HRESULT),
-    get_Thresholds : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    add_threshold : Proc(IFsrmAutoApplyQuota*, Int32, Win32cr::Foundation::HRESULT),
-    delete_threshold : Proc(IFsrmAutoApplyQuota*, Int32, Win32cr::Foundation::HRESULT),
-    modify_threshold : Proc(IFsrmAutoApplyQuota*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    create_threshold_action : Proc(IFsrmAutoApplyQuota*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_threshold_actions : Proc(IFsrmAutoApplyQuota*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserSid : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserAccount : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SourceTemplateName : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MatchesSourceTemplate : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    apply_template : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ExcludeFolders : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ExcludeFolders : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    commit_and_update_derived : Proc(IFsrmAutoApplyQuota*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmAutoApplyQuotaVtable
+    getter query_interface : Proc(IFsrmAutoApplyQuota*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmAutoApplyQuota*, UInt32)
+    getter release : Proc(IFsrmAutoApplyQuota*, UInt32)
+    getter get_type_info_count : Proc(IFsrmAutoApplyQuota*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmAutoApplyQuota*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmAutoApplyQuota*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmAutoApplyQuota*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmAutoApplyQuota*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::HRESULT)
+    getter get_QuotaLimit : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaLimit : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_QuotaFlags : Proc(IFsrmAutoApplyQuota*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaFlags : Proc(IFsrmAutoApplyQuota*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Thresholds : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter add_threshold : Proc(IFsrmAutoApplyQuota*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_threshold : Proc(IFsrmAutoApplyQuota*, Int32, Win32cr::Foundation::HRESULT)
+    getter modify_threshold : Proc(IFsrmAutoApplyQuota*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_threshold_action : Proc(IFsrmAutoApplyQuota*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_threshold_actions : Proc(IFsrmAutoApplyQuota*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserSid : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserAccount : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SourceTemplateName : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MatchesSourceTemplate : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter apply_template : Proc(IFsrmAutoApplyQuota*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ExcludeFolders : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ExcludeFolders : Proc(IFsrmAutoApplyQuota*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter commit_and_update_derived : Proc(IFsrmAutoApplyQuota*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_QuotaLimit, @put_QuotaLimit, @get_QuotaFlags, @put_QuotaFlags, @get_Thresholds, @add_threshold, @delete_threshold, @modify_threshold, @create_threshold_action, @enum_threshold_actions, @get_Path, @get_UserSid, @get_UserAccount, @get_SourceTemplateName, @get_MatchesSourceTemplate, @apply_template, @get_ExcludeFolders, @put_ExcludeFolders, @commit_and_update_derived)
+    end
+  end
 
   @[Extern]
-  record IFsrmAutoApplyQuota, lpVtbl : IFsrmAutoApplyQuotaVtable* do
+  struct IFsrmAutoApplyQuota
     GUID = LibC::GUID.new(0xf82e5729_u32, 0x6aba_u16, 0x4740_u16, StaticArray[0xbf_u8, 0xc7_u8, 0xc7_u8, 0xf5_u8, 0x8f_u8, 0x75_u8, 0xfb_u8, 0x7b_u8])
+    getter lpVtbl : IFsrmAutoApplyQuotaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmAutoApplyQuota*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2124,32 +2200,36 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmQuotaManagerVtable,
-    query_interface : Proc(IFsrmQuotaManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmQuotaManager*, UInt32),
-    release : Proc(IFsrmQuotaManager*, UInt32),
-    get_type_info_count : Proc(IFsrmQuotaManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmQuotaManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmQuotaManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmQuotaManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ActionVariables : Proc(IFsrmQuotaManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_ActionVariableDescriptions : Proc(IFsrmQuotaManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    create_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_auto_apply_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_auto_apply_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_restrictive_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_quotas : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    enum_auto_apply_quotas : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    enum_effective_quotas : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    scan : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    create_quota_collection : Proc(IFsrmQuotaManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmQuotaManagerVtable
+    getter query_interface : Proc(IFsrmQuotaManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmQuotaManager*, UInt32)
+    getter release : Proc(IFsrmQuotaManager*, UInt32)
+    getter get_type_info_count : Proc(IFsrmQuotaManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmQuotaManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmQuotaManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmQuotaManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ActionVariables : Proc(IFsrmQuotaManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_ActionVariableDescriptions : Proc(IFsrmQuotaManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter create_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_auto_apply_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_auto_apply_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_restrictive_quota : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_quotas : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_auto_apply_quotas : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_effective_quotas : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter scan : Proc(IFsrmQuotaManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter create_quota_collection : Proc(IFsrmQuotaManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ActionVariables, @get_ActionVariableDescriptions, @create_quota, @create_auto_apply_quota, @get_quota, @get_auto_apply_quota, @get_restrictive_quota, @enum_quotas, @enum_auto_apply_quotas, @enum_effective_quotas, @scan, @create_quota_collection)
+    end
+  end
 
   @[Extern]
-  record IFsrmQuotaManager, lpVtbl : IFsrmQuotaManagerVtable* do
+  struct IFsrmQuotaManager
     GUID = LibC::GUID.new(0x8bb68c7d_u32, 0x19d8_u16, 0x4ffb_u16, StaticArray[0x80_u8, 0x9e_u8, 0xbe_u8, 0x4f_u8, 0xc1_u8, 0x73_u8, 0x40_u8, 0x14_u8])
+    getter lpVtbl : IFsrmQuotaManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmQuotaManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2211,33 +2291,37 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmQuotaManagerExVtable,
-    query_interface : Proc(IFsrmQuotaManagerEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmQuotaManagerEx*, UInt32),
-    release : Proc(IFsrmQuotaManagerEx*, UInt32),
-    get_type_info_count : Proc(IFsrmQuotaManagerEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmQuotaManagerEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmQuotaManagerEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmQuotaManagerEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ActionVariables : Proc(IFsrmQuotaManagerEx*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_ActionVariableDescriptions : Proc(IFsrmQuotaManagerEx*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    create_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_auto_apply_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_auto_apply_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_restrictive_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_quotas : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    enum_auto_apply_quotas : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    enum_effective_quotas : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    scan : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    create_quota_collection : Proc(IFsrmQuotaManagerEx*, Void**, Win32cr::Foundation::HRESULT),
-    is_affected_by_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmQuotaManagerExVtable
+    getter query_interface : Proc(IFsrmQuotaManagerEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmQuotaManagerEx*, UInt32)
+    getter release : Proc(IFsrmQuotaManagerEx*, UInt32)
+    getter get_type_info_count : Proc(IFsrmQuotaManagerEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmQuotaManagerEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmQuotaManagerEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmQuotaManagerEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ActionVariables : Proc(IFsrmQuotaManagerEx*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_ActionVariableDescriptions : Proc(IFsrmQuotaManagerEx*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter create_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_auto_apply_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_auto_apply_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_restrictive_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_quotas : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_auto_apply_quotas : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_effective_quotas : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter scan : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter create_quota_collection : Proc(IFsrmQuotaManagerEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_affected_by_quota : Proc(IFsrmQuotaManagerEx*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ActionVariables, @get_ActionVariableDescriptions, @create_quota, @create_auto_apply_quota, @get_quota, @get_auto_apply_quota, @get_restrictive_quota, @enum_quotas, @enum_auto_apply_quotas, @enum_effective_quotas, @scan, @create_quota_collection, @is_affected_by_quota)
+    end
+  end
 
   @[Extern]
-  record IFsrmQuotaManagerEx, lpVtbl : IFsrmQuotaManagerExVtable* do
+  struct IFsrmQuotaManagerEx
     GUID = LibC::GUID.new(0x4846cb01_u32, 0xd430_u16, 0x494f_u16, StaticArray[0xab_u8, 0xb4_u8, 0xb1_u8, 0x5_u8, 0x49_u8, 0x99_u8, 0xfb_u8, 0x9_u8])
+    getter lpVtbl : IFsrmQuotaManagerExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmQuotaManagerEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2302,39 +2386,43 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmQuotaTemplateVtable,
-    query_interface : Proc(IFsrmQuotaTemplate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmQuotaTemplate*, UInt32),
-    release : Proc(IFsrmQuotaTemplate*, UInt32),
-    get_type_info_count : Proc(IFsrmQuotaTemplate*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmQuotaTemplate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmQuotaTemplate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmQuotaTemplate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmQuotaTemplate*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::HRESULT),
-    get_QuotaLimit : Proc(IFsrmQuotaTemplate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_QuotaLimit : Proc(IFsrmQuotaTemplate*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_QuotaFlags : Proc(IFsrmQuotaTemplate*, Int32*, Win32cr::Foundation::HRESULT),
-    put_QuotaFlags : Proc(IFsrmQuotaTemplate*, Int32, Win32cr::Foundation::HRESULT),
-    get_Thresholds : Proc(IFsrmQuotaTemplate*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    add_threshold : Proc(IFsrmQuotaTemplate*, Int32, Win32cr::Foundation::HRESULT),
-    delete_threshold : Proc(IFsrmQuotaTemplate*, Int32, Win32cr::Foundation::HRESULT),
-    modify_threshold : Proc(IFsrmQuotaTemplate*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    create_threshold_action : Proc(IFsrmQuotaTemplate*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_threshold_actions : Proc(IFsrmQuotaTemplate*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    copy_template : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    commit_and_update_derived : Proc(IFsrmQuotaTemplate*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmQuotaTemplateVtable
+    getter query_interface : Proc(IFsrmQuotaTemplate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmQuotaTemplate*, UInt32)
+    getter release : Proc(IFsrmQuotaTemplate*, UInt32)
+    getter get_type_info_count : Proc(IFsrmQuotaTemplate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmQuotaTemplate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmQuotaTemplate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmQuotaTemplate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmQuotaTemplate*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::HRESULT)
+    getter get_QuotaLimit : Proc(IFsrmQuotaTemplate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaLimit : Proc(IFsrmQuotaTemplate*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_QuotaFlags : Proc(IFsrmQuotaTemplate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaFlags : Proc(IFsrmQuotaTemplate*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Thresholds : Proc(IFsrmQuotaTemplate*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter add_threshold : Proc(IFsrmQuotaTemplate*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_threshold : Proc(IFsrmQuotaTemplate*, Int32, Win32cr::Foundation::HRESULT)
+    getter modify_threshold : Proc(IFsrmQuotaTemplate*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_threshold_action : Proc(IFsrmQuotaTemplate*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_threshold_actions : Proc(IFsrmQuotaTemplate*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter copy_template : Proc(IFsrmQuotaTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter commit_and_update_derived : Proc(IFsrmQuotaTemplate*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_QuotaLimit, @put_QuotaLimit, @get_QuotaFlags, @put_QuotaFlags, @get_Thresholds, @add_threshold, @delete_threshold, @modify_threshold, @create_threshold_action, @enum_threshold_actions, @get_Name, @put_Name, @copy_template, @commit_and_update_derived)
+    end
+  end
 
   @[Extern]
-  record IFsrmQuotaTemplate, lpVtbl : IFsrmQuotaTemplateVtable* do
+  struct IFsrmQuotaTemplate
     GUID = LibC::GUID.new(0xa2efab31_u32, 0x295e_u16, 0x46bb_u16, StaticArray[0xb9_u8, 0x76_u8, 0xe8_u8, 0x6d_u8, 0x58_u8, 0xb5_u8, 0x2e_u8, 0x8b_u8])
+    getter lpVtbl : IFsrmQuotaTemplateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmQuotaTemplate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2417,41 +2505,45 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmQuotaTemplateImportedVtable,
-    query_interface : Proc(IFsrmQuotaTemplateImported*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmQuotaTemplateImported*, UInt32),
-    release : Proc(IFsrmQuotaTemplateImported*, UInt32),
-    get_type_info_count : Proc(IFsrmQuotaTemplateImported*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmQuotaTemplateImported*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmQuotaTemplateImported*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmQuotaTemplateImported*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmQuotaTemplateImported*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::HRESULT),
-    get_QuotaLimit : Proc(IFsrmQuotaTemplateImported*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_QuotaLimit : Proc(IFsrmQuotaTemplateImported*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_QuotaFlags : Proc(IFsrmQuotaTemplateImported*, Int32*, Win32cr::Foundation::HRESULT),
-    put_QuotaFlags : Proc(IFsrmQuotaTemplateImported*, Int32, Win32cr::Foundation::HRESULT),
-    get_Thresholds : Proc(IFsrmQuotaTemplateImported*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    add_threshold : Proc(IFsrmQuotaTemplateImported*, Int32, Win32cr::Foundation::HRESULT),
-    delete_threshold : Proc(IFsrmQuotaTemplateImported*, Int32, Win32cr::Foundation::HRESULT),
-    modify_threshold : Proc(IFsrmQuotaTemplateImported*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    create_threshold_action : Proc(IFsrmQuotaTemplateImported*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_threshold_actions : Proc(IFsrmQuotaTemplateImported*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    copy_template : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    commit_and_update_derived : Proc(IFsrmQuotaTemplateImported*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT),
-    get_OverwriteOnCommit : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_OverwriteOnCommit : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmQuotaTemplateImportedVtable
+    getter query_interface : Proc(IFsrmQuotaTemplateImported*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmQuotaTemplateImported*, UInt32)
+    getter release : Proc(IFsrmQuotaTemplateImported*, UInt32)
+    getter get_type_info_count : Proc(IFsrmQuotaTemplateImported*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmQuotaTemplateImported*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmQuotaTemplateImported*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmQuotaTemplateImported*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmQuotaTemplateImported*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::HRESULT)
+    getter get_QuotaLimit : Proc(IFsrmQuotaTemplateImported*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaLimit : Proc(IFsrmQuotaTemplateImported*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_QuotaFlags : Proc(IFsrmQuotaTemplateImported*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_QuotaFlags : Proc(IFsrmQuotaTemplateImported*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Thresholds : Proc(IFsrmQuotaTemplateImported*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter add_threshold : Proc(IFsrmQuotaTemplateImported*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_threshold : Proc(IFsrmQuotaTemplateImported*, Int32, Win32cr::Foundation::HRESULT)
+    getter modify_threshold : Proc(IFsrmQuotaTemplateImported*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_threshold_action : Proc(IFsrmQuotaTemplateImported*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_threshold_actions : Proc(IFsrmQuotaTemplateImported*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter copy_template : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter commit_and_update_derived : Proc(IFsrmQuotaTemplateImported*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter get_OverwriteOnCommit : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_OverwriteOnCommit : Proc(IFsrmQuotaTemplateImported*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_QuotaLimit, @put_QuotaLimit, @get_QuotaFlags, @put_QuotaFlags, @get_Thresholds, @add_threshold, @delete_threshold, @modify_threshold, @create_threshold_action, @enum_threshold_actions, @get_Name, @put_Name, @copy_template, @commit_and_update_derived, @get_OverwriteOnCommit, @put_OverwriteOnCommit)
+    end
+  end
 
   @[Extern]
-  record IFsrmQuotaTemplateImported, lpVtbl : IFsrmQuotaTemplateImportedVtable* do
+  struct IFsrmQuotaTemplateImported
     GUID = LibC::GUID.new(0x9a2bf113_u32, 0xa329_u16, 0x44cc_u16, StaticArray[0x80_u8, 0x9a_u8, 0x5c_u8, 0x0_u8, 0xfc_u8, 0xe8_u8, 0xda_u8, 0x40_u8])
+    getter lpVtbl : IFsrmQuotaTemplateImportedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmQuotaTemplateImported*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2540,25 +2632,29 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmQuotaTemplateManagerVtable,
-    query_interface : Proc(IFsrmQuotaTemplateManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmQuotaTemplateManager*, UInt32),
-    release : Proc(IFsrmQuotaTemplateManager*, UInt32),
-    get_type_info_count : Proc(IFsrmQuotaTemplateManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmQuotaTemplateManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmQuotaTemplateManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmQuotaTemplateManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_template : Proc(IFsrmQuotaTemplateManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_template : Proc(IFsrmQuotaTemplateManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_templates : Proc(IFsrmQuotaTemplateManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    export_templates : Proc(IFsrmQuotaTemplateManager*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    import_templates : Proc(IFsrmQuotaTemplateManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmQuotaTemplateManagerVtable
+    getter query_interface : Proc(IFsrmQuotaTemplateManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmQuotaTemplateManager*, UInt32)
+    getter release : Proc(IFsrmQuotaTemplateManager*, UInt32)
+    getter get_type_info_count : Proc(IFsrmQuotaTemplateManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmQuotaTemplateManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmQuotaTemplateManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmQuotaTemplateManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_template : Proc(IFsrmQuotaTemplateManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_template : Proc(IFsrmQuotaTemplateManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_templates : Proc(IFsrmQuotaTemplateManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter export_templates : Proc(IFsrmQuotaTemplateManager*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter import_templates : Proc(IFsrmQuotaTemplateManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_template, @get_template, @enum_templates, @export_templates, @import_templates)
+    end
+  end
 
   @[Extern]
-  record IFsrmQuotaTemplateManager, lpVtbl : IFsrmQuotaTemplateManagerVtable* do
+  struct IFsrmQuotaTemplateManager
     GUID = LibC::GUID.new(0x4173ac41_u32, 0x172d_u16, 0x4d52_u16, StaticArray[0x96_u8, 0x3c_u8, 0xfd_u8, 0xc7_u8, 0xe4_u8, 0x15_u8, 0xf7_u8, 0x17_u8])
+    getter lpVtbl : IFsrmQuotaTemplateManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmQuotaTemplateManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2599,31 +2695,35 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileGroupVtable,
-    query_interface : Proc(IFsrmFileGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileGroup*, UInt32),
-    release : Proc(IFsrmFileGroup*, UInt32),
-    get_type_info_count : Proc(IFsrmFileGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmFileGroup*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmFileGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmFileGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileGroup*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmFileGroup*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmFileGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmFileGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Members : Proc(IFsrmFileGroup*, Void**, Win32cr::Foundation::HRESULT),
-    put_Members : Proc(IFsrmFileGroup*, Void*, Win32cr::Foundation::HRESULT),
-    get_NonMembers : Proc(IFsrmFileGroup*, Void**, Win32cr::Foundation::HRESULT),
-    put_NonMembers : Proc(IFsrmFileGroup*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileGroupVtable
+    getter query_interface : Proc(IFsrmFileGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileGroup*, UInt32)
+    getter release : Proc(IFsrmFileGroup*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmFileGroup*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmFileGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmFileGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileGroup*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmFileGroup*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmFileGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmFileGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Members : Proc(IFsrmFileGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Members : Proc(IFsrmFileGroup*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_NonMembers : Proc(IFsrmFileGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_NonMembers : Proc(IFsrmFileGroup*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Name, @put_Name, @get_Members, @put_Members, @get_NonMembers, @put_NonMembers)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileGroup, lpVtbl : IFsrmFileGroupVtable* do
+  struct IFsrmFileGroup
     GUID = LibC::GUID.new(0x8dd04909_u32, 0xe34_u16, 0x4d55_u16, StaticArray[0xaf_u8, 0xaa_u8, 0x89_u8, 0xe1_u8, 0xf1_u8, 0xa1_u8, 0xbb_u8, 0xb9_u8])
+    getter lpVtbl : IFsrmFileGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2682,33 +2782,37 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileGroupImportedVtable,
-    query_interface : Proc(IFsrmFileGroupImported*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileGroupImported*, UInt32),
-    release : Proc(IFsrmFileGroupImported*, UInt32),
-    get_type_info_count : Proc(IFsrmFileGroupImported*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileGroupImported*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileGroupImported*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileGroupImported*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmFileGroupImported*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Members : Proc(IFsrmFileGroupImported*, Void**, Win32cr::Foundation::HRESULT),
-    put_Members : Proc(IFsrmFileGroupImported*, Void*, Win32cr::Foundation::HRESULT),
-    get_NonMembers : Proc(IFsrmFileGroupImported*, Void**, Win32cr::Foundation::HRESULT),
-    put_NonMembers : Proc(IFsrmFileGroupImported*, Void*, Win32cr::Foundation::HRESULT),
-    get_OverwriteOnCommit : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_OverwriteOnCommit : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileGroupImportedVtable
+    getter query_interface : Proc(IFsrmFileGroupImported*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileGroupImported*, UInt32)
+    getter release : Proc(IFsrmFileGroupImported*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileGroupImported*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileGroupImported*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileGroupImported*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileGroupImported*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmFileGroupImported*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Members : Proc(IFsrmFileGroupImported*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Members : Proc(IFsrmFileGroupImported*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_NonMembers : Proc(IFsrmFileGroupImported*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_NonMembers : Proc(IFsrmFileGroupImported*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_OverwriteOnCommit : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_OverwriteOnCommit : Proc(IFsrmFileGroupImported*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Name, @put_Name, @get_Members, @put_Members, @get_NonMembers, @put_NonMembers, @get_OverwriteOnCommit, @put_OverwriteOnCommit)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileGroupImported, lpVtbl : IFsrmFileGroupImportedVtable* do
+  struct IFsrmFileGroupImported
     GUID = LibC::GUID.new(0xad55f10b_u32, 0x5f11_u16, 0x4be7_u16, StaticArray[0x94_u8, 0xef_u8, 0xd9_u8, 0xee_u8, 0x2e_u8, 0x47_u8, 0xd_u8, 0xed_u8])
+    getter lpVtbl : IFsrmFileGroupImportedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileGroupImported*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2773,25 +2877,29 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileGroupManagerVtable,
-    query_interface : Proc(IFsrmFileGroupManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileGroupManager*, UInt32),
-    release : Proc(IFsrmFileGroupManager*, UInt32),
-    get_type_info_count : Proc(IFsrmFileGroupManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileGroupManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileGroupManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileGroupManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_file_group : Proc(IFsrmFileGroupManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_file_group : Proc(IFsrmFileGroupManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_file_groups : Proc(IFsrmFileGroupManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    export_file_groups : Proc(IFsrmFileGroupManager*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    import_file_groups : Proc(IFsrmFileGroupManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileGroupManagerVtable
+    getter query_interface : Proc(IFsrmFileGroupManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileGroupManager*, UInt32)
+    getter release : Proc(IFsrmFileGroupManager*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileGroupManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileGroupManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileGroupManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileGroupManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_file_group : Proc(IFsrmFileGroupManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_group : Proc(IFsrmFileGroupManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_file_groups : Proc(IFsrmFileGroupManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter export_file_groups : Proc(IFsrmFileGroupManager*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter import_file_groups : Proc(IFsrmFileGroupManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_file_group, @get_file_group, @enum_file_groups, @export_file_groups, @import_file_groups)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileGroupManager, lpVtbl : IFsrmFileGroupManagerVtable* do
+  struct IFsrmFileGroupManager
     GUID = LibC::GUID.new(0x426677d5_u32, 0x18c_u16, 0x485c_u16, StaticArray[0x8a_u8, 0x51_u8, 0x20_u8, 0xb8_u8, 0x6d_u8, 0x0_u8, 0xbd_u8, 0xc4_u8])
+    getter lpVtbl : IFsrmFileGroupManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileGroupManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2832,31 +2940,35 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileScreenBaseVtable,
-    query_interface : Proc(IFsrmFileScreenBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileScreenBase*, UInt32),
-    release : Proc(IFsrmFileScreenBase*, UInt32),
-    get_type_info_count : Proc(IFsrmFileScreenBase*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileScreenBase*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileScreenBase*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileScreenBase*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmFileScreenBase*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmFileScreenBase*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmFileScreenBase*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileScreenBase*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmFileScreenBase*, Win32cr::Foundation::HRESULT),
-    get_BlockedFileGroups : Proc(IFsrmFileScreenBase*, Void**, Win32cr::Foundation::HRESULT),
-    put_BlockedFileGroups : Proc(IFsrmFileScreenBase*, Void*, Win32cr::Foundation::HRESULT),
-    get_FileScreenFlags : Proc(IFsrmFileScreenBase*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FileScreenFlags : Proc(IFsrmFileScreenBase*, Int32, Win32cr::Foundation::HRESULT),
-    create_action : Proc(IFsrmFileScreenBase*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_actions : Proc(IFsrmFileScreenBase*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileScreenBaseVtable
+    getter query_interface : Proc(IFsrmFileScreenBase*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileScreenBase*, UInt32)
+    getter release : Proc(IFsrmFileScreenBase*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileScreenBase*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileScreenBase*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileScreenBase*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileScreenBase*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmFileScreenBase*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmFileScreenBase*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmFileScreenBase*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileScreenBase*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmFileScreenBase*, Win32cr::Foundation::HRESULT)
+    getter get_BlockedFileGroups : Proc(IFsrmFileScreenBase*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BlockedFileGroups : Proc(IFsrmFileScreenBase*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_FileScreenFlags : Proc(IFsrmFileScreenBase*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FileScreenFlags : Proc(IFsrmFileScreenBase*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_action : Proc(IFsrmFileScreenBase*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_actions : Proc(IFsrmFileScreenBase*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_BlockedFileGroups, @put_BlockedFileGroups, @get_FileScreenFlags, @put_FileScreenFlags, @create_action, @enum_actions)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileScreenBase, lpVtbl : IFsrmFileScreenBaseVtable* do
+  struct IFsrmFileScreenBase
     GUID = LibC::GUID.new(0xf3637e80_u32, 0x5b22_u16, 0x4a2b_u16, StaticArray[0xa6_u8, 0x37_u8, 0xbb_u8, 0xb6_u8, 0x42_u8, 0xb4_u8, 0x1c_u8, 0xfc_u8])
+    getter lpVtbl : IFsrmFileScreenBaseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileScreenBase*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2915,37 +3027,41 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileScreenVtable,
-    query_interface : Proc(IFsrmFileScreen*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileScreen*, UInt32),
-    release : Proc(IFsrmFileScreen*, UInt32),
-    get_type_info_count : Proc(IFsrmFileScreen*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileScreen*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileScreen*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileScreen*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmFileScreen*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileScreen*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmFileScreen*, Win32cr::Foundation::HRESULT),
-    get_BlockedFileGroups : Proc(IFsrmFileScreen*, Void**, Win32cr::Foundation::HRESULT),
-    put_BlockedFileGroups : Proc(IFsrmFileScreen*, Void*, Win32cr::Foundation::HRESULT),
-    get_FileScreenFlags : Proc(IFsrmFileScreen*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FileScreenFlags : Proc(IFsrmFileScreen*, Int32, Win32cr::Foundation::HRESULT),
-    create_action : Proc(IFsrmFileScreen*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_actions : Proc(IFsrmFileScreen*, Void**, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SourceTemplateName : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MatchesSourceTemplate : Proc(IFsrmFileScreen*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_UserSid : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserAccount : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    apply_template : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileScreenVtable
+    getter query_interface : Proc(IFsrmFileScreen*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileScreen*, UInt32)
+    getter release : Proc(IFsrmFileScreen*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileScreen*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileScreen*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileScreen*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileScreen*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmFileScreen*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileScreen*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmFileScreen*, Win32cr::Foundation::HRESULT)
+    getter get_BlockedFileGroups : Proc(IFsrmFileScreen*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BlockedFileGroups : Proc(IFsrmFileScreen*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_FileScreenFlags : Proc(IFsrmFileScreen*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FileScreenFlags : Proc(IFsrmFileScreen*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_action : Proc(IFsrmFileScreen*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_actions : Proc(IFsrmFileScreen*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SourceTemplateName : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MatchesSourceTemplate : Proc(IFsrmFileScreen*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_UserSid : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserAccount : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter apply_template : Proc(IFsrmFileScreen*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_BlockedFileGroups, @put_BlockedFileGroups, @get_FileScreenFlags, @put_FileScreenFlags, @create_action, @enum_actions, @get_Path, @get_SourceTemplateName, @get_MatchesSourceTemplate, @get_UserSid, @get_UserAccount, @apply_template)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileScreen, lpVtbl : IFsrmFileScreenVtable* do
+  struct IFsrmFileScreen
     GUID = LibC::GUID.new(0x5f6325d3_u32, 0xce88_u16, 0x4733_u16, StaticArray[0x84_u8, 0xc1_u8, 0x2d_u8, 0x6a_u8, 0xef_u8, 0xc5_u8, 0xea_u8, 0x7_u8])
+    getter lpVtbl : IFsrmFileScreenVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileScreen*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3022,28 +3138,32 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileScreenExceptionVtable,
-    query_interface : Proc(IFsrmFileScreenException*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileScreenException*, UInt32),
-    release : Proc(IFsrmFileScreenException*, UInt32),
-    get_type_info_count : Proc(IFsrmFileScreenException*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileScreenException*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileScreenException*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileScreenException*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmFileScreenException*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmFileScreenException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmFileScreenException*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileScreenException*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmFileScreenException*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IFsrmFileScreenException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AllowedFileGroups : Proc(IFsrmFileScreenException*, Void**, Win32cr::Foundation::HRESULT),
-    put_AllowedFileGroups : Proc(IFsrmFileScreenException*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileScreenExceptionVtable
+    getter query_interface : Proc(IFsrmFileScreenException*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileScreenException*, UInt32)
+    getter release : Proc(IFsrmFileScreenException*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileScreenException*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileScreenException*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileScreenException*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileScreenException*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmFileScreenException*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmFileScreenException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmFileScreenException*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileScreenException*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmFileScreenException*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IFsrmFileScreenException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AllowedFileGroups : Proc(IFsrmFileScreenException*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_AllowedFileGroups : Proc(IFsrmFileScreenException*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Path, @get_AllowedFileGroups, @put_AllowedFileGroups)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileScreenException, lpVtbl : IFsrmFileScreenExceptionVtable* do
+  struct IFsrmFileScreenException
     GUID = LibC::GUID.new(0xbee7ce02_u32, 0xdf77_u16, 0x4515_u16, StaticArray[0x93_u8, 0x89_u8, 0x78_u8, 0xf0_u8, 0x1c_u8, 0x5a_u8, 0xfc_u8, 0x1a_u8])
+    getter lpVtbl : IFsrmFileScreenExceptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileScreenException*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3093,29 +3213,33 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileScreenManagerVtable,
-    query_interface : Proc(IFsrmFileScreenManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileScreenManager*, UInt32),
-    release : Proc(IFsrmFileScreenManager*, UInt32),
-    get_type_info_count : Proc(IFsrmFileScreenManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileScreenManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileScreenManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileScreenManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ActionVariables : Proc(IFsrmFileScreenManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_ActionVariableDescriptions : Proc(IFsrmFileScreenManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    create_file_screen : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_file_screen : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_file_screens : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_file_screen_exception : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_file_screen_exception : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_file_screen_exceptions : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_file_screen_collection : Proc(IFsrmFileScreenManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileScreenManagerVtable
+    getter query_interface : Proc(IFsrmFileScreenManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileScreenManager*, UInt32)
+    getter release : Proc(IFsrmFileScreenManager*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileScreenManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileScreenManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileScreenManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileScreenManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ActionVariables : Proc(IFsrmFileScreenManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_ActionVariableDescriptions : Proc(IFsrmFileScreenManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter create_file_screen : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_screen : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_file_screens : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_file_screen_exception : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_screen_exception : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_file_screen_exceptions : Proc(IFsrmFileScreenManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_file_screen_collection : Proc(IFsrmFileScreenManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ActionVariables, @get_ActionVariableDescriptions, @create_file_screen, @get_file_screen, @enum_file_screens, @create_file_screen_exception, @get_file_screen_exception, @enum_file_screen_exceptions, @create_file_screen_collection)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileScreenManager, lpVtbl : IFsrmFileScreenManagerVtable* do
+  struct IFsrmFileScreenManager
     GUID = LibC::GUID.new(0xff4fa04e_u32, 0x5a94_u16, 0x4bda_u16, StaticArray[0xa3_u8, 0xa0_u8, 0xd5_u8, 0xb4_u8, 0xd3_u8, 0xc5_u8, 0x2e_u8, 0xba_u8])
+    getter lpVtbl : IFsrmFileScreenManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileScreenManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3168,35 +3292,39 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileScreenTemplateVtable,
-    query_interface : Proc(IFsrmFileScreenTemplate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileScreenTemplate*, UInt32),
-    release : Proc(IFsrmFileScreenTemplate*, UInt32),
-    get_type_info_count : Proc(IFsrmFileScreenTemplate*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileScreenTemplate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileScreenTemplate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileScreenTemplate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmFileScreenTemplate*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::HRESULT),
-    get_BlockedFileGroups : Proc(IFsrmFileScreenTemplate*, Void**, Win32cr::Foundation::HRESULT),
-    put_BlockedFileGroups : Proc(IFsrmFileScreenTemplate*, Void*, Win32cr::Foundation::HRESULT),
-    get_FileScreenFlags : Proc(IFsrmFileScreenTemplate*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FileScreenFlags : Proc(IFsrmFileScreenTemplate*, Int32, Win32cr::Foundation::HRESULT),
-    create_action : Proc(IFsrmFileScreenTemplate*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_actions : Proc(IFsrmFileScreenTemplate*, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    copy_template : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    commit_and_update_derived : Proc(IFsrmFileScreenTemplate*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileScreenTemplateVtable
+    getter query_interface : Proc(IFsrmFileScreenTemplate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileScreenTemplate*, UInt32)
+    getter release : Proc(IFsrmFileScreenTemplate*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileScreenTemplate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileScreenTemplate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileScreenTemplate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileScreenTemplate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmFileScreenTemplate*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::HRESULT)
+    getter get_BlockedFileGroups : Proc(IFsrmFileScreenTemplate*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BlockedFileGroups : Proc(IFsrmFileScreenTemplate*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_FileScreenFlags : Proc(IFsrmFileScreenTemplate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FileScreenFlags : Proc(IFsrmFileScreenTemplate*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_action : Proc(IFsrmFileScreenTemplate*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_actions : Proc(IFsrmFileScreenTemplate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter copy_template : Proc(IFsrmFileScreenTemplate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter commit_and_update_derived : Proc(IFsrmFileScreenTemplate*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_BlockedFileGroups, @put_BlockedFileGroups, @get_FileScreenFlags, @put_FileScreenFlags, @create_action, @enum_actions, @get_Name, @put_Name, @copy_template, @commit_and_update_derived)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileScreenTemplate, lpVtbl : IFsrmFileScreenTemplateVtable* do
+  struct IFsrmFileScreenTemplate
     GUID = LibC::GUID.new(0x205bebf8_u32, 0xdd93_u16, 0x452a_u16, StaticArray[0x95_u8, 0xa6_u8, 0x32_u8, 0xb5_u8, 0x66_u8, 0xb3_u8, 0x58_u8, 0x28_u8])
+    getter lpVtbl : IFsrmFileScreenTemplateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileScreenTemplate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3267,37 +3395,41 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileScreenTemplateImportedVtable,
-    query_interface : Proc(IFsrmFileScreenTemplateImported*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileScreenTemplateImported*, UInt32),
-    release : Proc(IFsrmFileScreenTemplateImported*, UInt32),
-    get_type_info_count : Proc(IFsrmFileScreenTemplateImported*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileScreenTemplateImported*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileScreenTemplateImported*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileScreenTemplateImported*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmFileScreenTemplateImported*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::HRESULT),
-    get_BlockedFileGroups : Proc(IFsrmFileScreenTemplateImported*, Void**, Win32cr::Foundation::HRESULT),
-    put_BlockedFileGroups : Proc(IFsrmFileScreenTemplateImported*, Void*, Win32cr::Foundation::HRESULT),
-    get_FileScreenFlags : Proc(IFsrmFileScreenTemplateImported*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FileScreenFlags : Proc(IFsrmFileScreenTemplateImported*, Int32, Win32cr::Foundation::HRESULT),
-    create_action : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_actions : Proc(IFsrmFileScreenTemplateImported*, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    copy_template : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    commit_and_update_derived : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT),
-    get_OverwriteOnCommit : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_OverwriteOnCommit : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileScreenTemplateImportedVtable
+    getter query_interface : Proc(IFsrmFileScreenTemplateImported*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileScreenTemplateImported*, UInt32)
+    getter release : Proc(IFsrmFileScreenTemplateImported*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileScreenTemplateImported*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileScreenTemplateImported*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileScreenTemplateImported*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileScreenTemplateImported*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmFileScreenTemplateImported*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::HRESULT)
+    getter get_BlockedFileGroups : Proc(IFsrmFileScreenTemplateImported*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BlockedFileGroups : Proc(IFsrmFileScreenTemplateImported*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_FileScreenFlags : Proc(IFsrmFileScreenTemplateImported*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FileScreenFlags : Proc(IFsrmFileScreenTemplateImported*, Int32, Win32cr::Foundation::HRESULT)
+    getter create_action : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_actions : Proc(IFsrmFileScreenTemplateImported*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter copy_template : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter commit_and_update_derived : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Storage::FileServerResourceManager::FsrmCommitOptions, Win32cr::Storage::FileServerResourceManager::FsrmTemplateApplyOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter get_OverwriteOnCommit : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_OverwriteOnCommit : Proc(IFsrmFileScreenTemplateImported*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_BlockedFileGroups, @put_BlockedFileGroups, @get_FileScreenFlags, @put_FileScreenFlags, @create_action, @enum_actions, @get_Name, @put_Name, @copy_template, @commit_and_update_derived, @get_OverwriteOnCommit, @put_OverwriteOnCommit)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileScreenTemplateImported, lpVtbl : IFsrmFileScreenTemplateImportedVtable* do
+  struct IFsrmFileScreenTemplateImported
     GUID = LibC::GUID.new(0xe1010359_u32, 0x3e5d_u16, 0x4ecd_u16, StaticArray[0x9f_u8, 0xe4_u8, 0xef_u8, 0x48_u8, 0x62_u8, 0x2f_u8, 0xdf_u8, 0x30_u8])
+    getter lpVtbl : IFsrmFileScreenTemplateImportedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileScreenTemplateImported*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3374,25 +3506,29 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileScreenTemplateManagerVtable,
-    query_interface : Proc(IFsrmFileScreenTemplateManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileScreenTemplateManager*, UInt32),
-    release : Proc(IFsrmFileScreenTemplateManager*, UInt32),
-    get_type_info_count : Proc(IFsrmFileScreenTemplateManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileScreenTemplateManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileScreenTemplateManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileScreenTemplateManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    create_template : Proc(IFsrmFileScreenTemplateManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_template : Proc(IFsrmFileScreenTemplateManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_templates : Proc(IFsrmFileScreenTemplateManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    export_templates : Proc(IFsrmFileScreenTemplateManager*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    import_templates : Proc(IFsrmFileScreenTemplateManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileScreenTemplateManagerVtable
+    getter query_interface : Proc(IFsrmFileScreenTemplateManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileScreenTemplateManager*, UInt32)
+    getter release : Proc(IFsrmFileScreenTemplateManager*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileScreenTemplateManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileScreenTemplateManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileScreenTemplateManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileScreenTemplateManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_template : Proc(IFsrmFileScreenTemplateManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_template : Proc(IFsrmFileScreenTemplateManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_templates : Proc(IFsrmFileScreenTemplateManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter export_templates : Proc(IFsrmFileScreenTemplateManager*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter import_templates : Proc(IFsrmFileScreenTemplateManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @create_template, @get_template, @enum_templates, @export_templates, @import_templates)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileScreenTemplateManager, lpVtbl : IFsrmFileScreenTemplateManagerVtable* do
+  struct IFsrmFileScreenTemplateManager
     GUID = LibC::GUID.new(0xcfe36cba_u32, 0x1949_u16, 0x4e74_u16, StaticArray[0xa1_u8, 0x4f_u8, 0xf1_u8, 0xd5_u8, 0x80_u8, 0xce_u8, 0xaf_u8, 0x13_u8])
+    getter lpVtbl : IFsrmFileScreenTemplateManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileScreenTemplateManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3433,30 +3569,34 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmReportManagerVtable,
-    query_interface : Proc(IFsrmReportManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmReportManager*, UInt32),
-    release : Proc(IFsrmReportManager*, UInt32),
-    get_type_info_count : Proc(IFsrmReportManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmReportManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmReportManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmReportManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_report_jobs : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_report_job : Proc(IFsrmReportManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_report_job : Proc(IFsrmReportManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_output_directory : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_output_directory : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    is_filter_valid_for_report_type : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportType, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_default_filter : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportType, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_default_filter : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportType, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_report_size_limit : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportLimit, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_report_size_limit : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportLimit, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmReportManagerVtable
+    getter query_interface : Proc(IFsrmReportManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmReportManager*, UInt32)
+    getter release : Proc(IFsrmReportManager*, UInt32)
+    getter get_type_info_count : Proc(IFsrmReportManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmReportManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmReportManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmReportManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_report_jobs : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_report_job : Proc(IFsrmReportManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_report_job : Proc(IFsrmReportManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_output_directory : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_output_directory : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter is_filter_valid_for_report_type : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportType, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_default_filter : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportType, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_default_filter : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportType, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_report_size_limit : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportLimit, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_report_size_limit : Proc(IFsrmReportManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportLimit, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @enum_report_jobs, @create_report_job, @get_report_job, @get_output_directory, @set_output_directory, @is_filter_valid_for_report_type, @get_default_filter, @set_default_filter, @get_report_size_limit, @set_report_size_limit)
+    end
+  end
 
   @[Extern]
-  record IFsrmReportManager, lpVtbl : IFsrmReportManagerVtable* do
+  struct IFsrmReportManager
     GUID = LibC::GUID.new(0x27b899fe_u32, 0x6ffa_u16, 0x4481_u16, StaticArray[0xa1_u8, 0x84_u8, 0xd3_u8, 0xda_u8, 0xad_u8, 0xe8_u8, 0xa0_u8, 0x2b_u8])
+    getter lpVtbl : IFsrmReportManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmReportManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3512,42 +3652,46 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmReportJobVtable,
-    query_interface : Proc(IFsrmReportJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmReportJob*, UInt32),
-    release : Proc(IFsrmReportJob*, UInt32),
-    get_type_info_count : Proc(IFsrmReportJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmReportJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmReportJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmReportJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmReportJob*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmReportJob*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmReportJob*, Win32cr::Foundation::HRESULT),
-    get_Task : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Task : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NamespaceRoots : Proc(IFsrmReportJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_NamespaceRoots : Proc(IFsrmReportJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Formats : Proc(IFsrmReportJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Formats : Proc(IFsrmReportJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_MailTo : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailTo : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RunningStatus : Proc(IFsrmReportJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportRunningStatus*, Win32cr::Foundation::HRESULT),
-    get_LastRun : Proc(IFsrmReportJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LastError : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LastGeneratedInDirectory : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enum_reports : Proc(IFsrmReportJob*, Void**, Win32cr::Foundation::HRESULT),
-    create_report : Proc(IFsrmReportJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportType, Void**, Win32cr::Foundation::HRESULT),
-    run : Proc(IFsrmReportJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::HRESULT),
-    wait_for_completion : Proc(IFsrmReportJob*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IFsrmReportJob*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmReportJobVtable
+    getter query_interface : Proc(IFsrmReportJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmReportJob*, UInt32)
+    getter release : Proc(IFsrmReportJob*, UInt32)
+    getter get_type_info_count : Proc(IFsrmReportJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmReportJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmReportJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmReportJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmReportJob*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmReportJob*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmReportJob*, Win32cr::Foundation::HRESULT)
+    getter get_Task : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Task : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NamespaceRoots : Proc(IFsrmReportJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_NamespaceRoots : Proc(IFsrmReportJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Formats : Proc(IFsrmReportJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Formats : Proc(IFsrmReportJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_MailTo : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailTo : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RunningStatus : Proc(IFsrmReportJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportRunningStatus*, Win32cr::Foundation::HRESULT)
+    getter get_LastRun : Proc(IFsrmReportJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LastError : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LastGeneratedInDirectory : Proc(IFsrmReportJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enum_reports : Proc(IFsrmReportJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_report : Proc(IFsrmReportJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportType, Void**, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IFsrmReportJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::HRESULT)
+    getter wait_for_completion : Proc(IFsrmReportJob*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IFsrmReportJob*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Task, @put_Task, @get_NamespaceRoots, @put_NamespaceRoots, @get_Formats, @put_Formats, @get_MailTo, @put_MailTo, @get_RunningStatus, @get_LastRun, @get_LastError, @get_LastGeneratedInDirectory, @enum_reports, @create_report, @run, @wait_for_completion, @cancel)
+    end
+  end
 
   @[Extern]
-  record IFsrmReportJob, lpVtbl : IFsrmReportJobVtable* do
+  struct IFsrmReportJob
     GUID = LibC::GUID.new(0x38e87280_u32, 0x715c_u16, 0x4c7d_u16, StaticArray[0xa2_u8, 0x80_u8, 0xea_u8, 0x16_u8, 0x51_u8, 0xa1_u8, 0x9f_u8, 0xef_u8])
+    getter lpVtbl : IFsrmReportJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmReportJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3639,29 +3783,33 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmReportVtable,
-    query_interface : Proc(IFsrmReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmReport*, UInt32),
-    release : Proc(IFsrmReport*, UInt32),
-    get_type_info_count : Proc(IFsrmReport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmReport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmReport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmReport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IFsrmReport*, Win32cr::Storage::FileServerResourceManager::FsrmReportType*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmReport*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmReport*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LastGeneratedFileNamePrefix : Proc(IFsrmReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_filter : Proc(IFsrmReport*, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_filter : Proc(IFsrmReport*, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmReport*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmReportVtable
+    getter query_interface : Proc(IFsrmReport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmReport*, UInt32)
+    getter release : Proc(IFsrmReport*, UInt32)
+    getter get_type_info_count : Proc(IFsrmReport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmReport*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmReport*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmReport*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IFsrmReport*, Win32cr::Storage::FileServerResourceManager::FsrmReportType*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmReport*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmReport*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LastGeneratedFileNamePrefix : Proc(IFsrmReport*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_filter : Proc(IFsrmReport*, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_filter : Proc(IFsrmReport*, Win32cr::Storage::FileServerResourceManager::FsrmReportFilter, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmReport*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Name, @put_Name, @get_Description, @put_Description, @get_LastGeneratedFileNamePrefix, @get_filter, @set_filter, @delete)
+    end
+  end
 
   @[Extern]
-  record IFsrmReport, lpVtbl : IFsrmReportVtable* do
+  struct IFsrmReport
     GUID = LibC::GUID.new(0xd8cc81d9_u32, 0x46b8_u16, 0x4fa4_u16, StaticArray[0xbf_u8, 0xa5_u8, 0x4a_u8, 0xa9_u8, 0xde_u8, 0xc9_u8, 0xb6_u8, 0x38_u8])
+    getter lpVtbl : IFsrmReportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmReport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3714,24 +3862,28 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmReportSchedulerVtable,
-    query_interface : Proc(IFsrmReportScheduler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmReportScheduler*, UInt32),
-    release : Proc(IFsrmReportScheduler*, UInt32),
-    get_type_info_count : Proc(IFsrmReportScheduler*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmReportScheduler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmReportScheduler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmReportScheduler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    verify_namespaces : Proc(IFsrmReportScheduler*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    create_schedule_task : Proc(IFsrmReportScheduler*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    modify_schedule_task : Proc(IFsrmReportScheduler*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete_schedule_task : Proc(IFsrmReportScheduler*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmReportSchedulerVtable
+    getter query_interface : Proc(IFsrmReportScheduler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmReportScheduler*, UInt32)
+    getter release : Proc(IFsrmReportScheduler*, UInt32)
+    getter get_type_info_count : Proc(IFsrmReportScheduler*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmReportScheduler*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmReportScheduler*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmReportScheduler*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter verify_namespaces : Proc(IFsrmReportScheduler*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter create_schedule_task : Proc(IFsrmReportScheduler*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter modify_schedule_task : Proc(IFsrmReportScheduler*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete_schedule_task : Proc(IFsrmReportScheduler*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @verify_namespaces, @create_schedule_task, @modify_schedule_task, @delete_schedule_task)
+    end
+  end
 
   @[Extern]
-  record IFsrmReportScheduler, lpVtbl : IFsrmReportSchedulerVtable* do
+  struct IFsrmReportScheduler
     GUID = LibC::GUID.new(0x6879caf9_u32, 0x6617_u16, 0x4484_u16, StaticArray[0x87_u8, 0x19_u8, 0x71_u8, 0xc3_u8, 0xd8_u8, 0x64_u8, 0x5f_u8, 0x94_u8])
+    getter lpVtbl : IFsrmReportSchedulerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmReportScheduler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3769,25 +3921,29 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileManagementJobManagerVtable,
-    query_interface : Proc(IFsrmFileManagementJobManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileManagementJobManager*, UInt32),
-    release : Proc(IFsrmFileManagementJobManager*, UInt32),
-    get_type_info_count : Proc(IFsrmFileManagementJobManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileManagementJobManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileManagementJobManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileManagementJobManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ActionVariables : Proc(IFsrmFileManagementJobManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_ActionVariableDescriptions : Proc(IFsrmFileManagementJobManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    enum_file_management_jobs : Proc(IFsrmFileManagementJobManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_file_management_job : Proc(IFsrmFileManagementJobManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_file_management_job : Proc(IFsrmFileManagementJobManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileManagementJobManagerVtable
+    getter query_interface : Proc(IFsrmFileManagementJobManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileManagementJobManager*, UInt32)
+    getter release : Proc(IFsrmFileManagementJobManager*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileManagementJobManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileManagementJobManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileManagementJobManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileManagementJobManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ActionVariables : Proc(IFsrmFileManagementJobManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_ActionVariableDescriptions : Proc(IFsrmFileManagementJobManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter enum_file_management_jobs : Proc(IFsrmFileManagementJobManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_file_management_job : Proc(IFsrmFileManagementJobManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_management_job : Proc(IFsrmFileManagementJobManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ActionVariables, @get_ActionVariableDescriptions, @enum_file_management_jobs, @create_file_management_job, @get_file_management_job)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileManagementJobManager, lpVtbl : IFsrmFileManagementJobManagerVtable* do
+  struct IFsrmFileManagementJobManager
     GUID = LibC::GUID.new(0xee321ecb_u32, 0xd95e_u16, 0x48e9_u16, StaticArray[0x90_u8, 0x7c_u8, 0xc7_u8, 0x68_u8, 0x5a_u8, 0x1_u8, 0x32_u8, 0x35_u8])
+    getter lpVtbl : IFsrmFileManagementJobManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileManagementJobManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3828,74 +3984,78 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileManagementJobVtable,
-    query_interface : Proc(IFsrmFileManagementJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileManagementJob*, UInt32),
-    release : Proc(IFsrmFileManagementJob*, UInt32),
-    get_type_info_count : Proc(IFsrmFileManagementJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileManagementJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileManagementJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileManagementJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmFileManagementJob*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NamespaceRoots : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_NamespaceRoots : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_OperationType : Proc(IFsrmFileManagementJob*, Win32cr::Storage::FileServerResourceManager::FsrmFileManagementType*, Win32cr::Foundation::HRESULT),
-    put_OperationType : Proc(IFsrmFileManagementJob*, Win32cr::Storage::FileServerResourceManager::FsrmFileManagementType, Win32cr::Foundation::HRESULT),
-    get_ExpirationDirectory : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ExpirationDirectory : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CustomAction : Proc(IFsrmFileManagementJob*, Void**, Win32cr::Foundation::HRESULT),
-    get_Notifications : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_Logging : Proc(IFsrmFileManagementJob*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Logging : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT),
-    get_ReportEnabled : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ReportEnabled : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Formats : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Formats : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_MailTo : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MailTo : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DaysSinceFileCreated : Proc(IFsrmFileManagementJob*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DaysSinceFileCreated : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT),
-    get_DaysSinceFileLastAccessed : Proc(IFsrmFileManagementJob*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DaysSinceFileLastAccessed : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT),
-    get_DaysSinceFileLastModified : Proc(IFsrmFileManagementJob*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DaysSinceFileLastModified : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT),
-    get_PropertyConditions : Proc(IFsrmFileManagementJob*, Void**, Win32cr::Foundation::HRESULT),
-    get_FromDate : Proc(IFsrmFileManagementJob*, Float64*, Win32cr::Foundation::HRESULT),
-    put_FromDate : Proc(IFsrmFileManagementJob*, Float64, Win32cr::Foundation::HRESULT),
-    get_Task : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Task : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_RunningStatus : Proc(IFsrmFileManagementJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportRunningStatus*, Win32cr::Foundation::HRESULT),
-    get_LastError : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LastReportPathWithoutExtension : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LastRun : Proc(IFsrmFileManagementJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_FileNamePattern : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FileNamePattern : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    run : Proc(IFsrmFileManagementJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::HRESULT),
-    wait_for_completion : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::HRESULT),
-    add_notification : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT),
-    delete_notification : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT),
-    modify_notification : Proc(IFsrmFileManagementJob*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    create_notification_action : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT),
-    enum_notification_actions : Proc(IFsrmFileManagementJob*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_property_condition : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_custom_action : Proc(IFsrmFileManagementJob*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileManagementJobVtable
+    getter query_interface : Proc(IFsrmFileManagementJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileManagementJob*, UInt32)
+    getter release : Proc(IFsrmFileManagementJob*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileManagementJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileManagementJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileManagementJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileManagementJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmFileManagementJob*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NamespaceRoots : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_NamespaceRoots : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_OperationType : Proc(IFsrmFileManagementJob*, Win32cr::Storage::FileServerResourceManager::FsrmFileManagementType*, Win32cr::Foundation::HRESULT)
+    getter put_OperationType : Proc(IFsrmFileManagementJob*, Win32cr::Storage::FileServerResourceManager::FsrmFileManagementType, Win32cr::Foundation::HRESULT)
+    getter get_ExpirationDirectory : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ExpirationDirectory : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CustomAction : Proc(IFsrmFileManagementJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Notifications : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_Logging : Proc(IFsrmFileManagementJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Logging : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ReportEnabled : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ReportEnabled : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Formats : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Formats : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_MailTo : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MailTo : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DaysSinceFileCreated : Proc(IFsrmFileManagementJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DaysSinceFileCreated : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DaysSinceFileLastAccessed : Proc(IFsrmFileManagementJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DaysSinceFileLastAccessed : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DaysSinceFileLastModified : Proc(IFsrmFileManagementJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DaysSinceFileLastModified : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PropertyConditions : Proc(IFsrmFileManagementJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_FromDate : Proc(IFsrmFileManagementJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_FromDate : Proc(IFsrmFileManagementJob*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Task : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Task : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IFsrmFileManagementJob*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_RunningStatus : Proc(IFsrmFileManagementJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportRunningStatus*, Win32cr::Foundation::HRESULT)
+    getter get_LastError : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LastReportPathWithoutExtension : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LastRun : Proc(IFsrmFileManagementJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_FileNamePattern : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FileNamePattern : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IFsrmFileManagementJob*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::HRESULT)
+    getter wait_for_completion : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::HRESULT)
+    getter add_notification : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_notification : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Foundation::HRESULT)
+    getter modify_notification : Proc(IFsrmFileManagementJob*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_notification_action : Proc(IFsrmFileManagementJob*, Int32, Win32cr::Storage::FileServerResourceManager::FsrmActionType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_notification_actions : Proc(IFsrmFileManagementJob*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_condition : Proc(IFsrmFileManagementJob*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_custom_action : Proc(IFsrmFileManagementJob*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Name, @put_Name, @get_NamespaceRoots, @put_NamespaceRoots, @get_Enabled, @put_Enabled, @get_OperationType, @put_OperationType, @get_ExpirationDirectory, @put_ExpirationDirectory, @get_CustomAction, @get_Notifications, @get_Logging, @put_Logging, @get_ReportEnabled, @put_ReportEnabled, @get_Formats, @put_Formats, @get_MailTo, @put_MailTo, @get_DaysSinceFileCreated, @put_DaysSinceFileCreated, @get_DaysSinceFileLastAccessed, @put_DaysSinceFileLastAccessed, @get_DaysSinceFileLastModified, @put_DaysSinceFileLastModified, @get_PropertyConditions, @get_FromDate, @put_FromDate, @get_Task, @put_Task, @get_Parameters, @put_Parameters, @get_RunningStatus, @get_LastError, @get_LastReportPathWithoutExtension, @get_LastRun, @get_FileNamePattern, @put_FileNamePattern, @run, @wait_for_completion, @cancel, @add_notification, @delete_notification, @modify_notification, @create_notification_action, @enum_notification_actions, @create_property_condition, @create_custom_action)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileManagementJob, lpVtbl : IFsrmFileManagementJobVtable* do
+  struct IFsrmFileManagementJob
     GUID = LibC::GUID.new(0x770687e_u32, 0x9f36_u16, 0x4d6f_u16, StaticArray[0x87_u8, 0x78_u8, 0x59_u8, 0x9d_u8, 0x18_u8, 0x84_u8, 0x61_u8, 0xc9_u8])
+    getter lpVtbl : IFsrmFileManagementJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileManagementJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4083,27 +4243,31 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPropertyConditionVtable,
-    query_interface : Proc(IFsrmPropertyCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPropertyCondition*, UInt32),
-    release : Proc(IFsrmPropertyCondition*, UInt32),
-    get_type_info_count : Proc(IFsrmPropertyCondition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPropertyCondition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPropertyCondition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPropertyCondition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IFsrmPropertyCondition*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyConditionType*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(IFsrmPropertyCondition*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyConditionType, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPropertyConditionVtable
+    getter query_interface : Proc(IFsrmPropertyCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPropertyCondition*, UInt32)
+    getter release : Proc(IFsrmPropertyCondition*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPropertyCondition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPropertyCondition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPropertyCondition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPropertyCondition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IFsrmPropertyCondition*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyConditionType*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(IFsrmPropertyCondition*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyConditionType, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmPropertyCondition*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @put_Name, @get_Type, @put_Type, @get_Value, @put_Value, @delete)
+    end
+  end
 
   @[Extern]
-  record IFsrmPropertyCondition, lpVtbl : IFsrmPropertyConditionVtable* do
+  struct IFsrmPropertyCondition
     GUID = LibC::GUID.new(0x326af66f_u32, 0x2ac0_u16, 0x4f68_u16, StaticArray[0xbf_u8, 0x8c_u8, 0x47_u8, 0x59_u8, 0xf0_u8, 0x54_u8, 0xfa_u8, 0x29_u8])
+    getter lpVtbl : IFsrmPropertyConditionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPropertyCondition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4150,22 +4314,26 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileConditionVtable,
-    query_interface : Proc(IFsrmFileCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileCondition*, UInt32),
-    release : Proc(IFsrmFileCondition*, UInt32),
-    get_type_info_count : Proc(IFsrmFileCondition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileCondition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileCondition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileCondition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IFsrmFileCondition*, Win32cr::Storage::FileServerResourceManager::FsrmFileConditionType*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileCondition*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileConditionVtable
+    getter query_interface : Proc(IFsrmFileCondition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileCondition*, UInt32)
+    getter release : Proc(IFsrmFileCondition*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileCondition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileCondition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileCondition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileCondition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IFsrmFileCondition*, Win32cr::Storage::FileServerResourceManager::FsrmFileConditionType*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileCondition*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @delete)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileCondition, lpVtbl : IFsrmFileConditionVtable* do
+  struct IFsrmFileCondition
     GUID = LibC::GUID.new(0x70684ffc_u32, 0x691a_u16, 0x4a1a_u16, StaticArray[0xb9_u8, 0x22_u8, 0x97_u8, 0x75_u8, 0x2e_u8, 0x13_u8, 0x8c_u8, 0xc1_u8])
+    getter lpVtbl : IFsrmFileConditionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileCondition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4197,32 +4365,36 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmFileConditionPropertyVtable,
-    query_interface : Proc(IFsrmFileConditionProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmFileConditionProperty*, UInt32),
-    release : Proc(IFsrmFileConditionProperty*, UInt32),
-    get_type_info_count : Proc(IFsrmFileConditionProperty*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmFileConditionProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmFileConditionProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmFileConditionProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmFileConditionType*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmFileConditionProperty*, Win32cr::Foundation::HRESULT),
-    get_PropertyName : Proc(IFsrmFileConditionProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PropertyName : Proc(IFsrmFileConditionProperty*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PropertyId : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmFileSystemPropertyId*, Win32cr::Foundation::HRESULT),
-    put_PropertyId : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmFileSystemPropertyId, Win32cr::Foundation::HRESULT),
-    get_Operator : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyConditionType*, Win32cr::Foundation::HRESULT),
-    put_Operator : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyConditionType, Win32cr::Foundation::HRESULT),
-    get_ValueType : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyValueType*, Win32cr::Foundation::HRESULT),
-    put_ValueType : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyValueType, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IFsrmFileConditionProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(IFsrmFileConditionProperty*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmFileConditionPropertyVtable
+    getter query_interface : Proc(IFsrmFileConditionProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmFileConditionProperty*, UInt32)
+    getter release : Proc(IFsrmFileConditionProperty*, UInt32)
+    getter get_type_info_count : Proc(IFsrmFileConditionProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmFileConditionProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmFileConditionProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmFileConditionProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmFileConditionType*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmFileConditionProperty*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyName : Proc(IFsrmFileConditionProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PropertyName : Proc(IFsrmFileConditionProperty*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PropertyId : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmFileSystemPropertyId*, Win32cr::Foundation::HRESULT)
+    getter put_PropertyId : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmFileSystemPropertyId, Win32cr::Foundation::HRESULT)
+    getter get_Operator : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyConditionType*, Win32cr::Foundation::HRESULT)
+    getter put_Operator : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyConditionType, Win32cr::Foundation::HRESULT)
+    getter get_ValueType : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyValueType*, Win32cr::Foundation::HRESULT)
+    getter put_ValueType : Proc(IFsrmFileConditionProperty*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyValueType, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IFsrmFileConditionProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(IFsrmFileConditionProperty*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @delete, @get_PropertyName, @put_PropertyName, @get_PropertyId, @put_PropertyId, @get_Operator, @put_Operator, @get_ValueType, @put_ValueType, @get_Value, @put_Value)
+    end
+  end
 
   @[Extern]
-  record IFsrmFileConditionProperty, lpVtbl : IFsrmFileConditionPropertyVtable* do
+  struct IFsrmFileConditionProperty
     GUID = LibC::GUID.new(0x81926775_u32, 0xb981_u16, 0x4479_u16, StaticArray[0x98_u8, 0x8f_u8, 0xda_u8, 0x17_u8, 0x1d_u8, 0x62_u8, 0x73_u8, 0x60_u8])
+    getter lpVtbl : IFsrmFileConditionPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmFileConditionProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4284,35 +4456,39 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPropertyDefinitionVtable,
-    query_interface : Proc(IFsrmPropertyDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPropertyDefinition*, UInt32),
-    release : Proc(IFsrmPropertyDefinition*, UInt32),
-    get_type_info_count : Proc(IFsrmPropertyDefinition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPropertyDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPropertyDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPropertyDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmPropertyDefinition*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IFsrmPropertyDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyDefinitionType*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(IFsrmPropertyDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyDefinitionType, Win32cr::Foundation::HRESULT),
-    get_PossibleValues : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_PossibleValues : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_ValueDescriptions : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ValueDescriptions : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPropertyDefinitionVtable
+    getter query_interface : Proc(IFsrmPropertyDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPropertyDefinition*, UInt32)
+    getter release : Proc(IFsrmPropertyDefinition*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPropertyDefinition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPropertyDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPropertyDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPropertyDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmPropertyDefinition*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmPropertyDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IFsrmPropertyDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyDefinitionType*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(IFsrmPropertyDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyDefinitionType, Win32cr::Foundation::HRESULT)
+    getter get_PossibleValues : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_PossibleValues : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_ValueDescriptions : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ValueDescriptions : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IFsrmPropertyDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Name, @put_Name, @get_Type, @put_Type, @get_PossibleValues, @put_PossibleValues, @get_ValueDescriptions, @put_ValueDescriptions, @get_Parameters, @put_Parameters)
+    end
+  end
 
   @[Extern]
-  record IFsrmPropertyDefinition, lpVtbl : IFsrmPropertyDefinitionVtable* do
+  struct IFsrmPropertyDefinition
     GUID = LibC::GUID.new(0xede0150f_u32, 0xe9a3_u16, 0x419c_u16, StaticArray[0x87_u8, 0x7c_u8, 0x1_u8, 0xfe_u8, 0x5d_u8, 0x24_u8, 0xc5_u8, 0xd3_u8])
+    getter lpVtbl : IFsrmPropertyDefinitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPropertyDefinition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4383,40 +4559,44 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPropertyDefinition2Vtable,
-    query_interface : Proc(IFsrmPropertyDefinition2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPropertyDefinition2*, UInt32),
-    release : Proc(IFsrmPropertyDefinition2*, UInt32),
-    get_type_info_count : Proc(IFsrmPropertyDefinition2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPropertyDefinition2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPropertyDefinition2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPropertyDefinition2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmPropertyDefinition2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IFsrmPropertyDefinition2*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyDefinitionType*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(IFsrmPropertyDefinition2*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyDefinitionType, Win32cr::Foundation::HRESULT),
-    get_PossibleValues : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_PossibleValues : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_ValueDescriptions : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ValueDescriptions : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_PropertyDefinitionFlags : Proc(IFsrmPropertyDefinition2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AppliesTo : Proc(IFsrmPropertyDefinition2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ValueDefinitions : Proc(IFsrmPropertyDefinition2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPropertyDefinition2Vtable
+    getter query_interface : Proc(IFsrmPropertyDefinition2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPropertyDefinition2*, UInt32)
+    getter release : Proc(IFsrmPropertyDefinition2*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPropertyDefinition2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPropertyDefinition2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPropertyDefinition2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPropertyDefinition2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmPropertyDefinition2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IFsrmPropertyDefinition2*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyDefinitionType*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(IFsrmPropertyDefinition2*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyDefinitionType, Win32cr::Foundation::HRESULT)
+    getter get_PossibleValues : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_PossibleValues : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_ValueDescriptions : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ValueDescriptions : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IFsrmPropertyDefinition2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyDefinitionFlags : Proc(IFsrmPropertyDefinition2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IFsrmPropertyDefinition2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AppliesTo : Proc(IFsrmPropertyDefinition2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ValueDefinitions : Proc(IFsrmPropertyDefinition2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Name, @put_Name, @get_Type, @put_Type, @get_PossibleValues, @put_PossibleValues, @get_ValueDescriptions, @put_ValueDescriptions, @get_Parameters, @put_Parameters, @get_PropertyDefinitionFlags, @get_DisplayName, @put_DisplayName, @get_AppliesTo, @get_ValueDefinitions)
+    end
+  end
 
   @[Extern]
-  record IFsrmPropertyDefinition2, lpVtbl : IFsrmPropertyDefinition2Vtable* do
+  struct IFsrmPropertyDefinition2
     GUID = LibC::GUID.new(0x47782152_u32, 0xd16c_u16, 0x4229_u16, StaticArray[0xb4_u8, 0xe1_u8, 0xd_u8, 0xdf_u8, 0xe3_u8, 0x8_u8, 0xb9_u8, 0xf6_u8])
+    getter lpVtbl : IFsrmPropertyDefinition2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPropertyDefinition2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4502,24 +4682,28 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPropertyDefinitionValueVtable,
-    query_interface : Proc(IFsrmPropertyDefinitionValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPropertyDefinitionValue*, UInt32),
-    release : Proc(IFsrmPropertyDefinitionValue*, UInt32),
-    get_type_info_count : Proc(IFsrmPropertyDefinitionValue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPropertyDefinitionValue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPropertyDefinitionValue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPropertyDefinitionValue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmPropertyDefinitionValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IFsrmPropertyDefinitionValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmPropertyDefinitionValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UniqueID : Proc(IFsrmPropertyDefinitionValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPropertyDefinitionValueVtable
+    getter query_interface : Proc(IFsrmPropertyDefinitionValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPropertyDefinitionValue*, UInt32)
+    getter release : Proc(IFsrmPropertyDefinitionValue*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPropertyDefinitionValue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPropertyDefinitionValue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPropertyDefinitionValue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPropertyDefinitionValue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmPropertyDefinitionValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IFsrmPropertyDefinitionValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmPropertyDefinitionValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UniqueID : Proc(IFsrmPropertyDefinitionValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_DisplayName, @get_Description, @get_UniqueID)
+    end
+  end
 
   @[Extern]
-  record IFsrmPropertyDefinitionValue, lpVtbl : IFsrmPropertyDefinitionValueVtable* do
+  struct IFsrmPropertyDefinitionValue
     GUID = LibC::GUID.new(0xe946d148_u32, 0xbd67_u16, 0x4178_u16, StaticArray[0x8e_u8, 0x22_u8, 0x1c_u8, 0x44_u8, 0x92_u8, 0x5e_u8, 0xd7_u8, 0x10_u8])
+    getter lpVtbl : IFsrmPropertyDefinitionValueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPropertyDefinitionValue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4557,24 +4741,28 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPropertyVtable,
-    query_interface : Proc(IFsrmProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmProperty*, UInt32),
-    release : Proc(IFsrmProperty*, UInt32),
-    get_type_info_count : Proc(IFsrmProperty*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IFsrmProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Sources : Proc(IFsrmProperty*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_PropertyFlags : Proc(IFsrmProperty*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPropertyVtable
+    getter query_interface : Proc(IFsrmProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmProperty*, UInt32)
+    getter release : Proc(IFsrmProperty*, UInt32)
+    getter get_type_info_count : Proc(IFsrmProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IFsrmProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Sources : Proc(IFsrmProperty*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_PropertyFlags : Proc(IFsrmProperty*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Value, @get_Sources, @get_PropertyFlags)
+    end
+  end
 
   @[Extern]
-  record IFsrmProperty, lpVtbl : IFsrmPropertyVtable* do
+  struct IFsrmProperty
     GUID = LibC::GUID.new(0x4a73fee4_u32, 0x4102_u16, 0x4fcc_u16, StaticArray[0x9f_u8, 0xfb_u8, 0x38_u8, 0x61_u8, 0x4f_u8, 0x9e_u8, 0xe7_u8, 0x68_u8])
+    getter lpVtbl : IFsrmPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4612,37 +4800,41 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmRuleVtable,
-    query_interface : Proc(IFsrmRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmRule*, UInt32),
-    release : Proc(IFsrmRule*, UInt32),
-    get_type_info_count : Proc(IFsrmRule*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmRule*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmRule*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmRule*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RuleType : Proc(IFsrmRule*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType*, Win32cr::Foundation::HRESULT),
-    get_ModuleDefinitionName : Proc(IFsrmRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ModuleDefinitionName : Proc(IFsrmRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NamespaceRoots : Proc(IFsrmRule*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_NamespaceRoots : Proc(IFsrmRule*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_RuleFlags : Proc(IFsrmRule*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RuleFlags : Proc(IFsrmRule*, Int32, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IFsrmRule*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IFsrmRule*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_LastModified : Proc(IFsrmRule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmRuleVtable
+    getter query_interface : Proc(IFsrmRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmRule*, UInt32)
+    getter release : Proc(IFsrmRule*, UInt32)
+    getter get_type_info_count : Proc(IFsrmRule*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmRule*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmRule*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmRule*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RuleType : Proc(IFsrmRule*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType*, Win32cr::Foundation::HRESULT)
+    getter get_ModuleDefinitionName : Proc(IFsrmRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ModuleDefinitionName : Proc(IFsrmRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NamespaceRoots : Proc(IFsrmRule*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_NamespaceRoots : Proc(IFsrmRule*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_RuleFlags : Proc(IFsrmRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RuleFlags : Proc(IFsrmRule*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IFsrmRule*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IFsrmRule*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_LastModified : Proc(IFsrmRule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Name, @put_Name, @get_RuleType, @get_ModuleDefinitionName, @put_ModuleDefinitionName, @get_NamespaceRoots, @put_NamespaceRoots, @get_RuleFlags, @put_RuleFlags, @get_Parameters, @put_Parameters, @get_LastModified)
+    end
+  end
 
   @[Extern]
-  record IFsrmRule, lpVtbl : IFsrmRuleVtable* do
+  struct IFsrmRule
     GUID = LibC::GUID.new(0xcb0df960_u32, 0x16f5_u16, 0x4495_u16, StaticArray[0x90_u8, 0x79_u8, 0x3f_u8, 0x93_u8, 0x60_u8, 0xd8_u8, 0x31_u8, 0xdf_u8])
+    getter lpVtbl : IFsrmRuleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmRule*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4719,43 +4911,47 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmClassificationRuleVtable,
-    query_interface : Proc(IFsrmClassificationRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmClassificationRule*, UInt32),
-    release : Proc(IFsrmClassificationRule*, UInt32),
-    get_type_info_count : Proc(IFsrmClassificationRule*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmClassificationRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmClassificationRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmClassificationRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmClassificationRule*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmClassificationRule*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmClassificationRule*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RuleType : Proc(IFsrmClassificationRule*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType*, Win32cr::Foundation::HRESULT),
-    get_ModuleDefinitionName : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ModuleDefinitionName : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NamespaceRoots : Proc(IFsrmClassificationRule*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_NamespaceRoots : Proc(IFsrmClassificationRule*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_RuleFlags : Proc(IFsrmClassificationRule*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RuleFlags : Proc(IFsrmClassificationRule*, Int32, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IFsrmClassificationRule*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IFsrmClassificationRule*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_LastModified : Proc(IFsrmClassificationRule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ExecutionOption : Proc(IFsrmClassificationRule*, Win32cr::Storage::FileServerResourceManager::FsrmExecutionOption*, Win32cr::Foundation::HRESULT),
-    put_ExecutionOption : Proc(IFsrmClassificationRule*, Win32cr::Storage::FileServerResourceManager::FsrmExecutionOption, Win32cr::Foundation::HRESULT),
-    get_PropertyAffected : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PropertyAffected : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmClassificationRuleVtable
+    getter query_interface : Proc(IFsrmClassificationRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmClassificationRule*, UInt32)
+    getter release : Proc(IFsrmClassificationRule*, UInt32)
+    getter get_type_info_count : Proc(IFsrmClassificationRule*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmClassificationRule*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmClassificationRule*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmClassificationRule*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmClassificationRule*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmClassificationRule*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmClassificationRule*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RuleType : Proc(IFsrmClassificationRule*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType*, Win32cr::Foundation::HRESULT)
+    getter get_ModuleDefinitionName : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ModuleDefinitionName : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NamespaceRoots : Proc(IFsrmClassificationRule*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_NamespaceRoots : Proc(IFsrmClassificationRule*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_RuleFlags : Proc(IFsrmClassificationRule*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RuleFlags : Proc(IFsrmClassificationRule*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IFsrmClassificationRule*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IFsrmClassificationRule*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_LastModified : Proc(IFsrmClassificationRule*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ExecutionOption : Proc(IFsrmClassificationRule*, Win32cr::Storage::FileServerResourceManager::FsrmExecutionOption*, Win32cr::Foundation::HRESULT)
+    getter put_ExecutionOption : Proc(IFsrmClassificationRule*, Win32cr::Storage::FileServerResourceManager::FsrmExecutionOption, Win32cr::Foundation::HRESULT)
+    getter get_PropertyAffected : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PropertyAffected : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(IFsrmClassificationRule*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_Name, @put_Name, @get_RuleType, @get_ModuleDefinitionName, @put_ModuleDefinitionName, @get_NamespaceRoots, @put_NamespaceRoots, @get_RuleFlags, @put_RuleFlags, @get_Parameters, @put_Parameters, @get_LastModified, @get_ExecutionOption, @put_ExecutionOption, @get_PropertyAffected, @put_PropertyAffected, @get_Value, @put_Value)
+    end
+  end
 
   @[Extern]
-  record IFsrmClassificationRule, lpVtbl : IFsrmClassificationRuleVtable* do
+  struct IFsrmClassificationRule
     GUID = LibC::GUID.new(0xafc052c2_u32, 0x5315_u16, 0x45ab_u16, StaticArray[0x84_u8, 0x1b_u8, 0xc6_u8, 0xdb_u8, 0xe_u8, 0x12_u8, 0x1_u8, 0x48_u8])
+    getter lpVtbl : IFsrmClassificationRuleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmClassificationRule*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4850,44 +5046,48 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPipelineModuleDefinitionVtable,
-    query_interface : Proc(IFsrmPipelineModuleDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPipelineModuleDefinition*, UInt32),
-    release : Proc(IFsrmPipelineModuleDefinition*, UInt32),
-    get_type_info_count : Proc(IFsrmPipelineModuleDefinition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPipelineModuleDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPipelineModuleDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPipelineModuleDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmPipelineModuleDefinition*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::HRESULT),
-    get_ModuleClsid : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ModuleClsid : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Company : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Company : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ModuleType : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_NeedsFileContent : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_NeedsFileContent : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Account : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType*, Win32cr::Foundation::HRESULT),
-    put_Account : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType, Win32cr::Foundation::HRESULT),
-    get_SupportedExtensions : Proc(IFsrmPipelineModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_SupportedExtensions : Proc(IFsrmPipelineModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IFsrmPipelineModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IFsrmPipelineModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPipelineModuleDefinitionVtable
+    getter query_interface : Proc(IFsrmPipelineModuleDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPipelineModuleDefinition*, UInt32)
+    getter release : Proc(IFsrmPipelineModuleDefinition*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPipelineModuleDefinition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPipelineModuleDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPipelineModuleDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPipelineModuleDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmPipelineModuleDefinition*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::HRESULT)
+    getter get_ModuleClsid : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ModuleClsid : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Company : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Company : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ModuleType : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_NeedsFileContent : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_NeedsFileContent : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Account : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType*, Win32cr::Foundation::HRESULT)
+    getter put_Account : Proc(IFsrmPipelineModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType, Win32cr::Foundation::HRESULT)
+    getter get_SupportedExtensions : Proc(IFsrmPipelineModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_SupportedExtensions : Proc(IFsrmPipelineModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IFsrmPipelineModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IFsrmPipelineModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_ModuleClsid, @put_ModuleClsid, @get_Name, @put_Name, @get_Company, @put_Company, @get_Version, @put_Version, @get_ModuleType, @get_Enabled, @put_Enabled, @get_NeedsFileContent, @put_NeedsFileContent, @get_Account, @put_Account, @get_SupportedExtensions, @put_SupportedExtensions, @get_Parameters, @put_Parameters)
+    end
+  end
 
   @[Extern]
-  record IFsrmPipelineModuleDefinition, lpVtbl : IFsrmPipelineModuleDefinitionVtable* do
+  struct IFsrmPipelineModuleDefinition
     GUID = LibC::GUID.new(0x515c1277_u32, 0x2c81_u16, 0x440e_u16, StaticArray[0x8f_u8, 0xcf_u8, 0x36_u8, 0x79_u8, 0x21_u8, 0xed_u8, 0x4f_u8, 0x59_u8])
+    getter lpVtbl : IFsrmPipelineModuleDefinitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPipelineModuleDefinition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4985,50 +5185,54 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmClassifierModuleDefinitionVtable,
-    query_interface : Proc(IFsrmClassifierModuleDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmClassifierModuleDefinition*, UInt32),
-    release : Proc(IFsrmClassifierModuleDefinition*, UInt32),
-    get_type_info_count : Proc(IFsrmClassifierModuleDefinition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmClassifierModuleDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmClassifierModuleDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmClassifierModuleDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmClassifierModuleDefinition*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::HRESULT),
-    get_ModuleClsid : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ModuleClsid : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Company : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Company : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ModuleType : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_NeedsFileContent : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_NeedsFileContent : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Account : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType*, Win32cr::Foundation::HRESULT),
-    put_Account : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType, Win32cr::Foundation::HRESULT),
-    get_SupportedExtensions : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_SupportedExtensions : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_PropertiesAffected : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_PropertiesAffected : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_PropertiesUsed : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_PropertiesUsed : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_NeedsExplicitValue : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_NeedsExplicitValue : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmClassifierModuleDefinitionVtable
+    getter query_interface : Proc(IFsrmClassifierModuleDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmClassifierModuleDefinition*, UInt32)
+    getter release : Proc(IFsrmClassifierModuleDefinition*, UInt32)
+    getter get_type_info_count : Proc(IFsrmClassifierModuleDefinition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmClassifierModuleDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmClassifierModuleDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmClassifierModuleDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmClassifierModuleDefinition*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::HRESULT)
+    getter get_ModuleClsid : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ModuleClsid : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Company : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Company : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ModuleType : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_NeedsFileContent : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_NeedsFileContent : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Account : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType*, Win32cr::Foundation::HRESULT)
+    getter put_Account : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType, Win32cr::Foundation::HRESULT)
+    getter get_SupportedExtensions : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_SupportedExtensions : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_PropertiesAffected : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_PropertiesAffected : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_PropertiesUsed : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_PropertiesUsed : Proc(IFsrmClassifierModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_NeedsExplicitValue : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_NeedsExplicitValue : Proc(IFsrmClassifierModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_ModuleClsid, @put_ModuleClsid, @get_Name, @put_Name, @get_Company, @put_Company, @get_Version, @put_Version, @get_ModuleType, @get_Enabled, @put_Enabled, @get_NeedsFileContent, @put_NeedsFileContent, @get_Account, @put_Account, @get_SupportedExtensions, @put_SupportedExtensions, @get_Parameters, @put_Parameters, @get_PropertiesAffected, @put_PropertiesAffected, @get_PropertiesUsed, @put_PropertiesUsed, @get_NeedsExplicitValue, @put_NeedsExplicitValue)
+    end
+  end
 
   @[Extern]
-  record IFsrmClassifierModuleDefinition, lpVtbl : IFsrmClassifierModuleDefinitionVtable* do
+  struct IFsrmClassifierModuleDefinition
     GUID = LibC::GUID.new(0xbb36ea26_u32, 0x6318_u16, 0x4b8c_u16, StaticArray[0x85_u8, 0x92_u8, 0xf7_u8, 0x2d_u8, 0xd6_u8, 0x2_u8, 0xe7_u8, 0xa5_u8])
+    getter lpVtbl : IFsrmClassifierModuleDefinitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmClassifierModuleDefinition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5144,50 +5348,54 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmStorageModuleDefinitionVtable,
-    query_interface : Proc(IFsrmStorageModuleDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmStorageModuleDefinition*, UInt32),
-    release : Proc(IFsrmStorageModuleDefinition*, UInt32),
-    get_type_info_count : Proc(IFsrmStorageModuleDefinition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmStorageModuleDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmStorageModuleDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmStorageModuleDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IFsrmStorageModuleDefinition*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::HRESULT),
-    get_ModuleClsid : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ModuleClsid : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Company : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Company : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ModuleType : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType*, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_NeedsFileContent : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_NeedsFileContent : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Account : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType*, Win32cr::Foundation::HRESULT),
-    put_Account : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType, Win32cr::Foundation::HRESULT),
-    get_SupportedExtensions : Proc(IFsrmStorageModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_SupportedExtensions : Proc(IFsrmStorageModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IFsrmStorageModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IFsrmStorageModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Capabilities : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmStorageModuleCaps*, Win32cr::Foundation::HRESULT),
-    put_Capabilities : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmStorageModuleCaps, Win32cr::Foundation::HRESULT),
-    get_StorageType : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmStorageModuleType*, Win32cr::Foundation::HRESULT),
-    put_StorageType : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmStorageModuleType, Win32cr::Foundation::HRESULT),
-    get_UpdatesFileContent : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UpdatesFileContent : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmStorageModuleDefinitionVtable
+    getter query_interface : Proc(IFsrmStorageModuleDefinition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmStorageModuleDefinition*, UInt32)
+    getter release : Proc(IFsrmStorageModuleDefinition*, UInt32)
+    getter get_type_info_count : Proc(IFsrmStorageModuleDefinition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmStorageModuleDefinition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmStorageModuleDefinition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmStorageModuleDefinition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IFsrmStorageModuleDefinition*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::HRESULT)
+    getter get_ModuleClsid : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ModuleClsid : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Company : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Company : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ModuleType : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType*, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_NeedsFileContent : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_NeedsFileContent : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Account : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType*, Win32cr::Foundation::HRESULT)
+    getter put_Account : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmAccountType, Win32cr::Foundation::HRESULT)
+    getter get_SupportedExtensions : Proc(IFsrmStorageModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_SupportedExtensions : Proc(IFsrmStorageModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IFsrmStorageModuleDefinition*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IFsrmStorageModuleDefinition*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Capabilities : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmStorageModuleCaps*, Win32cr::Foundation::HRESULT)
+    getter put_Capabilities : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmStorageModuleCaps, Win32cr::Foundation::HRESULT)
+    getter get_StorageType : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmStorageModuleType*, Win32cr::Foundation::HRESULT)
+    getter put_StorageType : Proc(IFsrmStorageModuleDefinition*, Win32cr::Storage::FileServerResourceManager::FsrmStorageModuleType, Win32cr::Foundation::HRESULT)
+    getter get_UpdatesFileContent : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UpdatesFileContent : Proc(IFsrmStorageModuleDefinition*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Description, @put_Description, @delete, @commit, @get_ModuleClsid, @put_ModuleClsid, @get_Name, @put_Name, @get_Company, @put_Company, @get_Version, @put_Version, @get_ModuleType, @get_Enabled, @put_Enabled, @get_NeedsFileContent, @put_NeedsFileContent, @get_Account, @put_Account, @get_SupportedExtensions, @put_SupportedExtensions, @get_Parameters, @put_Parameters, @get_Capabilities, @put_Capabilities, @get_StorageType, @put_StorageType, @get_UpdatesFileContent, @put_UpdatesFileContent)
+    end
+  end
 
   @[Extern]
-  record IFsrmStorageModuleDefinition, lpVtbl : IFsrmStorageModuleDefinitionVtable* do
+  struct IFsrmStorageModuleDefinition
     GUID = LibC::GUID.new(0x15a81350_u32, 0x497d_u16, 0x4aba_u16, StaticArray[0x80_u8, 0xe9_u8, 0xd4_u8, 0xdb_u8, 0xcc_u8, 0x55_u8, 0x21_u8, 0xfe_u8])
+    getter lpVtbl : IFsrmStorageModuleDefinitionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmStorageModuleDefinition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5303,47 +5511,51 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmClassificationManagerVtable,
-    query_interface : Proc(IFsrmClassificationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmClassificationManager*, UInt32),
-    release : Proc(IFsrmClassificationManager*, UInt32),
-    get_type_info_count : Proc(IFsrmClassificationManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmClassificationManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmClassificationManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmClassificationManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClassificationReportFormats : Proc(IFsrmClassificationManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ClassificationReportFormats : Proc(IFsrmClassificationManager*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Logging : Proc(IFsrmClassificationManager*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Logging : Proc(IFsrmClassificationManager*, Int32, Win32cr::Foundation::HRESULT),
-    get_ClassificationReportMailTo : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClassificationReportMailTo : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ClassificationReportEnabled : Proc(IFsrmClassificationManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ClassificationReportEnabled : Proc(IFsrmClassificationManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ClassificationLastReportPathWithoutExtension : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClassificationLastError : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClassificationRunningStatus : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportRunningStatus*, Win32cr::Foundation::HRESULT),
-    enum_property_definitions : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_property_definition : Proc(IFsrmClassificationManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_definition : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_rules : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_rule : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Void**, Win32cr::Foundation::HRESULT),
-    get_rule : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Void**, Win32cr::Foundation::HRESULT),
-    enum_module_definitions : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_module_definition : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Void**, Win32cr::Foundation::HRESULT),
-    get_module_definition : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Void**, Win32cr::Foundation::HRESULT),
-    run_classification : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    wait_for_classification_completion : Proc(IFsrmClassificationManager*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    cancel_classification : Proc(IFsrmClassificationManager*, Win32cr::Foundation::HRESULT),
-    enum_file_properties : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Void**, Win32cr::Foundation::HRESULT),
-    get_file_property : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Void**, Win32cr::Foundation::HRESULT),
-    set_file_property : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    clear_file_property : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmClassificationManagerVtable
+    getter query_interface : Proc(IFsrmClassificationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmClassificationManager*, UInt32)
+    getter release : Proc(IFsrmClassificationManager*, UInt32)
+    getter get_type_info_count : Proc(IFsrmClassificationManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmClassificationManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmClassificationManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmClassificationManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationReportFormats : Proc(IFsrmClassificationManager*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ClassificationReportFormats : Proc(IFsrmClassificationManager*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Logging : Proc(IFsrmClassificationManager*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Logging : Proc(IFsrmClassificationManager*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationReportMailTo : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClassificationReportMailTo : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationReportEnabled : Proc(IFsrmClassificationManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ClassificationReportEnabled : Proc(IFsrmClassificationManager*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationLastReportPathWithoutExtension : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationLastError : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationRunningStatus : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportRunningStatus*, Win32cr::Foundation::HRESULT)
+    getter enum_property_definitions : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_definition : Proc(IFsrmClassificationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_definition : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_rules : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rule : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rule : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_module_definitions : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_module_definition : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Void**, Win32cr::Foundation::HRESULT)
+    getter get_module_definition : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Void**, Win32cr::Foundation::HRESULT)
+    getter run_classification : Proc(IFsrmClassificationManager*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter wait_for_classification_completion : Proc(IFsrmClassificationManager*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter cancel_classification : Proc(IFsrmClassificationManager*, Win32cr::Foundation::HRESULT)
+    getter enum_file_properties : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_property : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter set_file_property : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter clear_file_property : Proc(IFsrmClassificationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClassificationReportFormats, @put_ClassificationReportFormats, @get_Logging, @put_Logging, @get_ClassificationReportMailTo, @put_ClassificationReportMailTo, @get_ClassificationReportEnabled, @put_ClassificationReportEnabled, @get_ClassificationLastReportPathWithoutExtension, @get_ClassificationLastError, @get_ClassificationRunningStatus, @enum_property_definitions, @create_property_definition, @get_property_definition, @enum_rules, @create_rule, @get_rule, @enum_module_definitions, @create_module_definition, @get_module_definition, @run_classification, @wait_for_classification_completion, @cancel_classification, @enum_file_properties, @get_file_property, @set_file_property, @clear_file_property)
+    end
+  end
 
   @[Extern]
-  record IFsrmClassificationManager, lpVtbl : IFsrmClassificationManagerVtable* do
+  struct IFsrmClassificationManager
     GUID = LibC::GUID.new(0xd2dc89da_u32, 0xee91_u16, 0x48a0_u16, StaticArray[0x85_u8, 0xd8_u8, 0xcc_u8, 0x72_u8, 0xa5_u8, 0x6f_u8, 0x7d_u8, 0x4_u8])
+    getter lpVtbl : IFsrmClassificationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmClassificationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5450,48 +5662,52 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmClassificationManager2Vtable,
-    query_interface : Proc(IFsrmClassificationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmClassificationManager2*, UInt32),
-    release : Proc(IFsrmClassificationManager2*, UInt32),
-    get_type_info_count : Proc(IFsrmClassificationManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmClassificationManager2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmClassificationManager2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmClassificationManager2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClassificationReportFormats : Proc(IFsrmClassificationManager2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    put_ClassificationReportFormats : Proc(IFsrmClassificationManager2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    get_Logging : Proc(IFsrmClassificationManager2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Logging : Proc(IFsrmClassificationManager2*, Int32, Win32cr::Foundation::HRESULT),
-    get_ClassificationReportMailTo : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClassificationReportMailTo : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ClassificationReportEnabled : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ClassificationReportEnabled : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ClassificationLastReportPathWithoutExtension : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClassificationLastError : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ClassificationRunningStatus : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmReportRunningStatus*, Win32cr::Foundation::HRESULT),
-    enum_property_definitions : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_property_definition : Proc(IFsrmClassificationManager2*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_definition : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_rules : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_rule : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Void**, Win32cr::Foundation::HRESULT),
-    get_rule : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Void**, Win32cr::Foundation::HRESULT),
-    enum_module_definitions : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT),
-    create_module_definition : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Void**, Win32cr::Foundation::HRESULT),
-    get_module_definition : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Void**, Win32cr::Foundation::HRESULT),
-    run_classification : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    wait_for_classification_completion : Proc(IFsrmClassificationManager2*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    cancel_classification : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::HRESULT),
-    enum_file_properties : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Void**, Win32cr::Foundation::HRESULT),
-    get_file_property : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Void**, Win32cr::Foundation::HRESULT),
-    set_file_property : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    clear_file_property : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    classify_files : Proc(IFsrmClassificationManager2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmClassificationManager2Vtable
+    getter query_interface : Proc(IFsrmClassificationManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmClassificationManager2*, UInt32)
+    getter release : Proc(IFsrmClassificationManager2*, UInt32)
+    getter get_type_info_count : Proc(IFsrmClassificationManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmClassificationManager2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmClassificationManager2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmClassificationManager2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationReportFormats : Proc(IFsrmClassificationManager2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter put_ClassificationReportFormats : Proc(IFsrmClassificationManager2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter get_Logging : Proc(IFsrmClassificationManager2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Logging : Proc(IFsrmClassificationManager2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationReportMailTo : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClassificationReportMailTo : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationReportEnabled : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ClassificationReportEnabled : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationLastReportPathWithoutExtension : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationLastError : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ClassificationRunningStatus : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmReportRunningStatus*, Win32cr::Foundation::HRESULT)
+    getter enum_property_definitions : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_property_definition : Proc(IFsrmClassificationManager2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_definition : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_rules : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rule : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rule : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmRuleType, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_module_definitions : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Win32cr::Storage::FileServerResourceManager::FsrmEnumOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter create_module_definition : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Void**, Win32cr::Foundation::HRESULT)
+    getter get_module_definition : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmPipelineModuleType, Void**, Win32cr::Foundation::HRESULT)
+    getter run_classification : Proc(IFsrmClassificationManager2*, Win32cr::Storage::FileServerResourceManager::FsrmReportGenerationContext, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter wait_for_classification_completion : Proc(IFsrmClassificationManager2*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter cancel_classification : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::HRESULT)
+    getter enum_file_properties : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_property : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Void**, Win32cr::Foundation::HRESULT)
+    getter set_file_property : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter clear_file_property : Proc(IFsrmClassificationManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter classify_files : Proc(IFsrmClassificationManager2*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Storage::FileServerResourceManager::FsrmGetFilePropertyOptions, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClassificationReportFormats, @put_ClassificationReportFormats, @get_Logging, @put_Logging, @get_ClassificationReportMailTo, @put_ClassificationReportMailTo, @get_ClassificationReportEnabled, @put_ClassificationReportEnabled, @get_ClassificationLastReportPathWithoutExtension, @get_ClassificationLastError, @get_ClassificationRunningStatus, @enum_property_definitions, @create_property_definition, @get_property_definition, @enum_rules, @create_rule, @get_rule, @enum_module_definitions, @create_module_definition, @get_module_definition, @run_classification, @wait_for_classification_completion, @cancel_classification, @enum_file_properties, @get_file_property, @set_file_property, @clear_file_property, @classify_files)
+    end
+  end
 
   @[Extern]
-  record IFsrmClassificationManager2, lpVtbl : IFsrmClassificationManager2Vtable* do
+  struct IFsrmClassificationManager2
     GUID = LibC::GUID.new(0x4c1c9_u32, 0x127e_u16, 0x4765_u16, StaticArray[0xba_u8, 0x7_u8, 0x6a_u8, 0x31_u8, 0x47_u8, 0xbc_u8, 0xa1_u8, 0x12_u8])
+    getter lpVtbl : IFsrmClassificationManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmClassificationManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5601,41 +5817,45 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPropertyBagVtable,
-    query_interface : Proc(IFsrmPropertyBag*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPropertyBag*, UInt32),
-    release : Proc(IFsrmPropertyBag*, UInt32),
-    get_type_info_count : Proc(IFsrmPropertyBag*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPropertyBag*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPropertyBag*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPropertyBag*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RelativePath : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeName : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RelativeNamespaceRoot : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeIndex : Proc(IFsrmPropertyBag*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_FileId : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ParentDirectoryId : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SizeAllocated : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_LastAccessTime : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_LastModificationTime : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Attributes : Proc(IFsrmPropertyBag*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_OwnerSid : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FilePropertyNames : Proc(IFsrmPropertyBag*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_Messages : Proc(IFsrmPropertyBag*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_PropertyBagFlags : Proc(IFsrmPropertyBag*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_file_property : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_file_property : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_message : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_file_stream_interface : Proc(IFsrmPropertyBag*, Win32cr::Storage::FileServerResourceManager::FsrmFileStreamingMode, Win32cr::Storage::FileServerResourceManager::FsrmFileStreamingInterfaceType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPropertyBagVtable
+    getter query_interface : Proc(IFsrmPropertyBag*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPropertyBag*, UInt32)
+    getter release : Proc(IFsrmPropertyBag*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPropertyBag*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPropertyBag*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPropertyBag*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPropertyBag*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RelativePath : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeName : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RelativeNamespaceRoot : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeIndex : Proc(IFsrmPropertyBag*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_FileId : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ParentDirectoryId : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SizeAllocated : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_LastAccessTime : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_LastModificationTime : Proc(IFsrmPropertyBag*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Attributes : Proc(IFsrmPropertyBag*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_OwnerSid : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FilePropertyNames : Proc(IFsrmPropertyBag*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_Messages : Proc(IFsrmPropertyBag*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_PropertyBagFlags : Proc(IFsrmPropertyBag*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_file_property : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_file_property : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_message : Proc(IFsrmPropertyBag*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_file_stream_interface : Proc(IFsrmPropertyBag*, Win32cr::Storage::FileServerResourceManager::FsrmFileStreamingMode, Win32cr::Storage::FileServerResourceManager::FsrmFileStreamingInterfaceType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_RelativePath, @get_VolumeName, @get_RelativeNamespaceRoot, @get_VolumeIndex, @get_FileId, @get_ParentDirectoryId, @get_Size, @get_SizeAllocated, @get_CreationTime, @get_LastAccessTime, @get_LastModificationTime, @get_Attributes, @get_OwnerSid, @get_FilePropertyNames, @get_Messages, @get_PropertyBagFlags, @get_file_property, @set_file_property, @add_message, @get_file_stream_interface)
+    end
+  end
 
   @[Extern]
-  record IFsrmPropertyBag, lpVtbl : IFsrmPropertyBagVtable* do
+  struct IFsrmPropertyBag
     GUID = LibC::GUID.new(0x774589d1_u32, 0xd300_u16, 0x4f7a_u16, StaticArray[0x9a_u8, 0x24_u8, 0xf7_u8, 0xb7_u8, 0x66_u8, 0x80_u8, 0x2_u8, 0x50_u8])
+    getter lpVtbl : IFsrmPropertyBagVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPropertyBag*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5724,43 +5944,47 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPropertyBag2Vtable,
-    query_interface : Proc(IFsrmPropertyBag2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPropertyBag2*, UInt32),
-    release : Proc(IFsrmPropertyBag2*, UInt32),
-    get_type_info_count : Proc(IFsrmPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPropertyBag2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPropertyBag2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPropertyBag2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RelativePath : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeName : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RelativeNamespaceRoot : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VolumeIndex : Proc(IFsrmPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_FileId : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ParentDirectoryId : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SizeAllocated : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_CreationTime : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_LastAccessTime : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_LastModificationTime : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Attributes : Proc(IFsrmPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_OwnerSid : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FilePropertyNames : Proc(IFsrmPropertyBag2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_Messages : Proc(IFsrmPropertyBag2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_PropertyBagFlags : Proc(IFsrmPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_file_property : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_file_property : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_message : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_file_stream_interface : Proc(IFsrmPropertyBag2*, Win32cr::Storage::FileServerResourceManager::FsrmFileStreamingMode, Win32cr::Storage::FileServerResourceManager::FsrmFileStreamingInterfaceType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_field_value : Proc(IFsrmPropertyBag2*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyBagField, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_untrusted_in_file_properties : Proc(IFsrmPropertyBag2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPropertyBag2Vtable
+    getter query_interface : Proc(IFsrmPropertyBag2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPropertyBag2*, UInt32)
+    getter release : Proc(IFsrmPropertyBag2*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPropertyBag2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPropertyBag2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPropertyBag2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RelativePath : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeName : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RelativeNamespaceRoot : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VolumeIndex : Proc(IFsrmPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_FileId : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ParentDirectoryId : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SizeAllocated : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_CreationTime : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_LastAccessTime : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_LastModificationTime : Proc(IFsrmPropertyBag2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Attributes : Proc(IFsrmPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_OwnerSid : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FilePropertyNames : Proc(IFsrmPropertyBag2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_Messages : Proc(IFsrmPropertyBag2*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_PropertyBagFlags : Proc(IFsrmPropertyBag2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_file_property : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_file_property : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_message : Proc(IFsrmPropertyBag2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_file_stream_interface : Proc(IFsrmPropertyBag2*, Win32cr::Storage::FileServerResourceManager::FsrmFileStreamingMode, Win32cr::Storage::FileServerResourceManager::FsrmFileStreamingInterfaceType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_field_value : Proc(IFsrmPropertyBag2*, Win32cr::Storage::FileServerResourceManager::FsrmPropertyBagField, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_untrusted_in_file_properties : Proc(IFsrmPropertyBag2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_RelativePath, @get_VolumeName, @get_RelativeNamespaceRoot, @get_VolumeIndex, @get_FileId, @get_ParentDirectoryId, @get_Size, @get_SizeAllocated, @get_CreationTime, @get_LastAccessTime, @get_LastModificationTime, @get_Attributes, @get_OwnerSid, @get_FilePropertyNames, @get_Messages, @get_PropertyBagFlags, @get_file_property, @set_file_property, @add_message, @get_file_stream_interface, @get_field_value, @get_untrusted_in_file_properties)
+    end
+  end
 
   @[Extern]
-  record IFsrmPropertyBag2, lpVtbl : IFsrmPropertyBag2Vtable* do
+  struct IFsrmPropertyBag2
     GUID = LibC::GUID.new(0xe46bdbd_u32, 0x2402_u16, 0x4fed_u16, StaticArray[0x9c_u8, 0x30_u8, 0x92_u8, 0x66_u8, 0xe6_u8, 0xeb_u8, 0x2c_u8, 0xc9_u8])
+    getter lpVtbl : IFsrmPropertyBag2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPropertyBag2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5855,22 +6079,26 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPipelineModuleImplementationVtable,
-    query_interface : Proc(IFsrmPipelineModuleImplementation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPipelineModuleImplementation*, UInt32),
-    release : Proc(IFsrmPipelineModuleImplementation*, UInt32),
-    get_type_info_count : Proc(IFsrmPipelineModuleImplementation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPipelineModuleImplementation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPipelineModuleImplementation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPipelineModuleImplementation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    on_load : Proc(IFsrmPipelineModuleImplementation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    on_unload : Proc(IFsrmPipelineModuleImplementation*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPipelineModuleImplementationVtable
+    getter query_interface : Proc(IFsrmPipelineModuleImplementation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPipelineModuleImplementation*, UInt32)
+    getter release : Proc(IFsrmPipelineModuleImplementation*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPipelineModuleImplementation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPipelineModuleImplementation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPipelineModuleImplementation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPipelineModuleImplementation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_load : Proc(IFsrmPipelineModuleImplementation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_unload : Proc(IFsrmPipelineModuleImplementation*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @on_load, @on_unload)
+    end
+  end
 
   @[Extern]
-  record IFsrmPipelineModuleImplementation, lpVtbl : IFsrmPipelineModuleImplementationVtable* do
+  struct IFsrmPipelineModuleImplementation
     GUID = LibC::GUID.new(0xb7907906_u32, 0x2b02_u16, 0x4cb5_u16, StaticArray[0x84_u8, 0xa9_u8, 0xfd_u8, 0xf5_u8, 0x46_u8, 0x13_u8, 0xd6_u8, 0xcd_u8])
+    getter lpVtbl : IFsrmPipelineModuleImplementationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPipelineModuleImplementation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5902,28 +6130,32 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmClassifierModuleImplementationVtable,
-    query_interface : Proc(IFsrmClassifierModuleImplementation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmClassifierModuleImplementation*, UInt32),
-    release : Proc(IFsrmClassifierModuleImplementation*, UInt32),
-    get_type_info_count : Proc(IFsrmClassifierModuleImplementation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmClassifierModuleImplementation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmClassifierModuleImplementation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmClassifierModuleImplementation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    on_load : Proc(IFsrmClassifierModuleImplementation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    on_unload : Proc(IFsrmClassifierModuleImplementation*, Win32cr::Foundation::HRESULT),
-    get_LastModified : Proc(IFsrmClassifierModuleImplementation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    use_rules_and_definitions : Proc(IFsrmClassifierModuleImplementation*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_begin_file : Proc(IFsrmClassifierModuleImplementation*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    does_property_value_apply : Proc(IFsrmClassifierModuleImplementation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_property_value_to_apply : Proc(IFsrmClassifierModuleImplementation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT),
-    on_end_file : Proc(IFsrmClassifierModuleImplementation*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmClassifierModuleImplementationVtable
+    getter query_interface : Proc(IFsrmClassifierModuleImplementation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmClassifierModuleImplementation*, UInt32)
+    getter release : Proc(IFsrmClassifierModuleImplementation*, UInt32)
+    getter get_type_info_count : Proc(IFsrmClassifierModuleImplementation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmClassifierModuleImplementation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmClassifierModuleImplementation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmClassifierModuleImplementation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_load : Proc(IFsrmClassifierModuleImplementation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_unload : Proc(IFsrmClassifierModuleImplementation*, Win32cr::Foundation::HRESULT)
+    getter get_LastModified : Proc(IFsrmClassifierModuleImplementation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter use_rules_and_definitions : Proc(IFsrmClassifierModuleImplementation*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_begin_file : Proc(IFsrmClassifierModuleImplementation*, Void*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter does_property_value_apply : Proc(IFsrmClassifierModuleImplementation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_property_value_to_apply : Proc(IFsrmClassifierModuleImplementation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter on_end_file : Proc(IFsrmClassifierModuleImplementation*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @on_load, @on_unload, @get_LastModified, @use_rules_and_definitions, @on_begin_file, @does_property_value_apply, @get_property_value_to_apply, @on_end_file)
+    end
+  end
 
   @[Extern]
-  record IFsrmClassifierModuleImplementation, lpVtbl : IFsrmClassifierModuleImplementationVtable* do
+  struct IFsrmClassifierModuleImplementation
     GUID = LibC::GUID.new(0x4c968fc6_u32, 0x6edb_u16, 0x4051_u16, StaticArray[0x9c_u8, 0x18_u8, 0x73_u8, 0xb7_u8, 0x29_u8, 0x1a_u8, 0xe1_u8, 0x6_u8])
+    getter lpVtbl : IFsrmClassifierModuleImplementationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmClassifierModuleImplementation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5973,25 +6205,29 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmStorageModuleImplementationVtable,
-    query_interface : Proc(IFsrmStorageModuleImplementation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmStorageModuleImplementation*, UInt32),
-    release : Proc(IFsrmStorageModuleImplementation*, UInt32),
-    get_type_info_count : Proc(IFsrmStorageModuleImplementation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmStorageModuleImplementation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmStorageModuleImplementation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmStorageModuleImplementation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    on_load : Proc(IFsrmStorageModuleImplementation*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    on_unload : Proc(IFsrmStorageModuleImplementation*, Win32cr::Foundation::HRESULT),
-    use_definitions : Proc(IFsrmStorageModuleImplementation*, Void*, Win32cr::Foundation::HRESULT),
-    load_properties : Proc(IFsrmStorageModuleImplementation*, Void*, Win32cr::Foundation::HRESULT),
-    save_properties : Proc(IFsrmStorageModuleImplementation*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmStorageModuleImplementationVtable
+    getter query_interface : Proc(IFsrmStorageModuleImplementation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmStorageModuleImplementation*, UInt32)
+    getter release : Proc(IFsrmStorageModuleImplementation*, UInt32)
+    getter get_type_info_count : Proc(IFsrmStorageModuleImplementation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmStorageModuleImplementation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmStorageModuleImplementation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmStorageModuleImplementation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_load : Proc(IFsrmStorageModuleImplementation*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_unload : Proc(IFsrmStorageModuleImplementation*, Win32cr::Foundation::HRESULT)
+    getter use_definitions : Proc(IFsrmStorageModuleImplementation*, Void*, Win32cr::Foundation::HRESULT)
+    getter load_properties : Proc(IFsrmStorageModuleImplementation*, Void*, Win32cr::Foundation::HRESULT)
+    getter save_properties : Proc(IFsrmStorageModuleImplementation*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @on_load, @on_unload, @use_definitions, @load_properties, @save_properties)
+    end
+  end
 
   @[Extern]
-  record IFsrmStorageModuleImplementation, lpVtbl : IFsrmStorageModuleImplementationVtable* do
+  struct IFsrmStorageModuleImplementation
     GUID = LibC::GUID.new(0xaf4a0da_u32, 0x895a_u16, 0x4e50_u16, StaticArray[0x87_u8, 0x12_u8, 0xa9_u8, 0x67_u8, 0x24_u8, 0xbc_u8, 0xec_u8, 0x64_u8])
+    getter lpVtbl : IFsrmStorageModuleImplementationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmStorageModuleImplementation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6032,25 +6268,29 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record IFsrmPipelineModuleConnectorVtable,
-    query_interface : Proc(IFsrmPipelineModuleConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFsrmPipelineModuleConnector*, UInt32),
-    release : Proc(IFsrmPipelineModuleConnector*, UInt32),
-    get_type_info_count : Proc(IFsrmPipelineModuleConnector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFsrmPipelineModuleConnector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFsrmPipelineModuleConnector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFsrmPipelineModuleConnector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ModuleImplementation : Proc(IFsrmPipelineModuleConnector*, Void**, Win32cr::Foundation::HRESULT),
-    get_ModuleName : Proc(IFsrmPipelineModuleConnector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HostingUserAccount : Proc(IFsrmPipelineModuleConnector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HostingProcessPid : Proc(IFsrmPipelineModuleConnector*, Int32*, Win32cr::Foundation::HRESULT),
-    bind : Proc(IFsrmPipelineModuleConnector*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFsrmPipelineModuleConnectorVtable
+    getter query_interface : Proc(IFsrmPipelineModuleConnector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFsrmPipelineModuleConnector*, UInt32)
+    getter release : Proc(IFsrmPipelineModuleConnector*, UInt32)
+    getter get_type_info_count : Proc(IFsrmPipelineModuleConnector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFsrmPipelineModuleConnector*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFsrmPipelineModuleConnector*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFsrmPipelineModuleConnector*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ModuleImplementation : Proc(IFsrmPipelineModuleConnector*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ModuleName : Proc(IFsrmPipelineModuleConnector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HostingUserAccount : Proc(IFsrmPipelineModuleConnector*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HostingProcessPid : Proc(IFsrmPipelineModuleConnector*, Int32*, Win32cr::Foundation::HRESULT)
+    getter bind : Proc(IFsrmPipelineModuleConnector*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ModuleImplementation, @get_ModuleName, @get_HostingUserAccount, @get_HostingProcessPid, @bind)
+    end
+  end
 
   @[Extern]
-  record IFsrmPipelineModuleConnector, lpVtbl : IFsrmPipelineModuleConnectorVtable* do
+  struct IFsrmPipelineModuleConnector
     GUID = LibC::GUID.new(0xc16014f3_u32, 0x9aa1_u16, 0x46b3_u16, StaticArray[0xb0_u8, 0xa7_u8, 0xab_u8, 0x14_u8, 0x6e_u8, 0xb2_u8, 0x5_u8, 0xf2_u8])
+    getter lpVtbl : IFsrmPipelineModuleConnectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFsrmPipelineModuleConnector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6091,20 +6331,24 @@ module Win32cr::Storage::FileServerResourceManager
   end
 
   @[Extern]
-
-  record DIFsrmClassificationEventsVtable,
-    query_interface : Proc(DIFsrmClassificationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(DIFsrmClassificationEvents*, UInt32),
-    release : Proc(DIFsrmClassificationEvents*, UInt32),
-    get_type_info_count : Proc(DIFsrmClassificationEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(DIFsrmClassificationEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(DIFsrmClassificationEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(DIFsrmClassificationEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct DIFsrmClassificationEventsVtable
+    getter query_interface : Proc(DIFsrmClassificationEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(DIFsrmClassificationEvents*, UInt32)
+    getter release : Proc(DIFsrmClassificationEvents*, UInt32)
+    getter get_type_info_count : Proc(DIFsrmClassificationEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(DIFsrmClassificationEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(DIFsrmClassificationEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(DIFsrmClassificationEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record DIFsrmClassificationEvents, lpVtbl : DIFsrmClassificationEventsVtable* do
+  struct DIFsrmClassificationEvents
     GUID = LibC::GUID.new(0x26942db0_u32, 0xdabf_u16, 0x41d8_u16, StaticArray[0xbb_u8, 0xdd_u8, 0xb1_u8, 0x29_u8, 0xa9_u8, 0xf7_u8, 0x4_u8, 0x24_u8])
+    getter lpVtbl : DIFsrmClassificationEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : DIFsrmClassificationEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

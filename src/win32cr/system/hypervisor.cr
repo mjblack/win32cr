@@ -28,7 +28,7 @@ module Win32cr::System::Hypervisor
 
   alias HDV_PCI_DEVICE_INITIALIZE = Proc(Void*, Win32cr::Foundation::HRESULT)
 
-  alias HDV_PCI_DEVICE_TEARDOWN = Proc(Void*, Void)
+  alias HDV_PCI_DEVICE_TEARDOWN = Proc(Void*, Nil)
 
   alias HDV_PCI_DEVICE_SET_CONFIGURATION = Proc(Void*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
 
@@ -36,7 +36,7 @@ module Win32cr::System::Hypervisor
 
   alias HDV_PCI_DEVICE_START = Proc(Void*, Win32cr::Foundation::HRESULT)
 
-  alias HDV_PCI_DEVICE_STOP = Proc(Void*, Void)
+  alias HDV_PCI_DEVICE_STOP = Proc(Void*, Nil)
 
   alias HDV_PCI_READ_CONFIG_SPACE = Proc(Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
 
@@ -46,7 +46,7 @@ module Win32cr::System::Hypervisor
 
   alias HDV_PCI_WRITE_INTERCEPTED_MEMORY = Proc(Void*, Win32cr::System::Hypervisor::HDV_PCI_BAR_SELECTOR, UInt64, UInt64, UInt8*, Win32cr::Foundation::HRESULT)
 
-  alias GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK = Proc(Win32cr::Foundation::PSTR, Void)
+  alias GUEST_SYMBOLS_PROVIDER_DEBUG_INFO_CALLBACK = Proc(Win32cr::Foundation::PSTR, Nil)
 
   alias FOUND_IMAGE_CALLBACK = Proc(Void*, Win32cr::System::Hypervisor::DOS_IMAGE_INFO*, Win32cr::Foundation::BOOL)
 
@@ -81,6 +81,7 @@ module Win32cr::System::Hypervisor
   HV_GUID_VSOCK_TEMPLATE = LibC::GUID.new(0x0_u32, 0xfacb_u16, 0x11e6_u16, StaticArray[0xbd_u8, 0x58_u8, 0x64_u8, 0x0_u8, 0x6a_u8, 0x79_u8, 0x86_u8, 0xd3_u8])
   GUID_DEVINTERFACE_VM_GENCOUNTER = LibC::GUID.new(0x3ff2c92b_u32, 0x6598_u16, 0x4e60_u16, StaticArray[0x8e_u8, 0x1c_u8, 0xc_u8, 0xcf_u8, 0x49_u8, 0x27_u8, 0xe3_u8, 0x19_u8])
 
+  {% if flag?(:aarch64) %}
   enum WHV_REGISTER_NAME
     WHvArm64RegisterX0 = 131072_i32
     WHvArm64RegisterX1 = 131073_i32
@@ -513,10 +514,14 @@ module Win32cr::System::Hypervisor
     WHvRegisterPendingEvent2 = 65544_i32
     WHvRegisterPendingEvent3 = 65545_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_ARM64_PENDING_EVENT_TYPE
     WHvArm64PendingEventException = 0_i32
     WHvArm64PendingEventSyntheticException = 1_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_ARM64_SYNTHETIC_EXCEPTION_TYPE
     WHvArm64SyntheticExceptionTypeSmc = 0_i32
     WHvArm64SyntheticExceptionTypeSecure = 1_i32
@@ -524,6 +529,8 @@ module Win32cr::System::Hypervisor
     WHvArm64SyntheticExceptionTypeVirtualizationFault = 3_i32
     WHvArm64SyntheticExceptionTypeMax = 64_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_CAPABILITY_CODE
     WHvCapabilityCodeHypervisorPresent = 0_i32
     WHvCapabilityCodeFeatures = 1_i32
@@ -542,6 +549,8 @@ module Win32cr::System::Hypervisor
     WHvCapabilityCodeMaxSveVectorLength = 8210_i32
     WHvCapabilityCodeMaxSmeStreamingVectorLength = 8211_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_PARTITION_PROPERTY_CODE
     WHvPartitionPropertyCodeExtendedVmExits = 1_i32
     WHvPartitionPropertyCodeSeparateSecurityDomain = 3_i32
@@ -564,6 +573,8 @@ module Win32cr::System::Hypervisor
     WHvPartitionPropertyCodeArm64IcParameters = 4114_i32
     WHvPartitionPropertyCodeProcessorCount = 8191_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   @[Flags]
   enum WHV_TRANSLATE_GVA_FLAGS
     WHvTranslateGvaFlagNone = 0_i32
@@ -572,16 +583,22 @@ module Win32cr::System::Hypervisor
     WHvTranslateGvaFlagValidateExecute = 4_i32
     WHvTranslateGvaFlagSetPageTableBits = 16_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_CACHE_TYPE
     WHvCacheTypeUncached = 0_i32
     WHvCacheTypeWriteCombining = 1_i32
     WHvCacheTypeWriteThrough = 4_i32
     WHvCacheTypeWriteBack = 6_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_ARM64_IC_EMULATION_MODE
     WHvArm64IcEmulationModeNone = 0_i32
     WHvArm64IcEmulationModeGicV3 = 1_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_RUN_VP_EXIT_REASON
     WHvRunVpExitReasonNone = 0_i32
     WHvRunVpExitReasonUnmappedGpa = -2147483648_i32
@@ -595,20 +612,28 @@ module Win32cr::System::Hypervisor
     WHvRunVpExitReasonHypercall = -2147483568_i32
     WHvRunVpExitReasonCanceled = -1_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_ARM64_RESET_TYPE
     WHvArm64ResetTypePowerOff = 0_i32
     WHvArm64ResetTypeReboot = 1_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_INTERRUPT_TYPE
     WHvArm64InterruptTypeFixed = 0_i32
     WHvArm64InterruptTypeMaximum = 8_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_PROCESSOR_COUNTER_SET
     WHvProcessorCounterSetRuntime = 0_i32
     WHvProcessorCounterSetIntercepts = 1_i32
     WHvProcessorCounterSetEvents = 2_i32
     WHvProcessorCounterSetSyntheticFeatures = 4_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_VIRTUAL_PROCESSOR_STATE_TYPE
     WHvVirtualProcessorStateTypeInterruptControllerState = -2147483648_i32
     WHvVirtualProcessorStateTypeSynicMessagePage = -2147483646_i32
@@ -618,10 +643,14 @@ module Win32cr::System::Hypervisor
     WHvVirtualProcessorStateTypeSveState = -2147483641_i32
     WHvVirtualProcessorStateTypeSmeState = -2147483640_i32
   end
+  {% end %}
+  {% if flag?(:aarch64) %}
   enum WHV_TRIGGER_TYPE
     WHvTriggerTypeSynicEvent = 1_i32
     WHvTriggerTypeDeviceInterrupt = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_REGISTER_NAME
     WHvX64RegisterRax = 0_i32
     WHvX64RegisterRcx = 1_i32
@@ -879,12 +908,16 @@ module Win32cr::System::Hypervisor
     WHvRegisterPendingEvent2 = -2147483641_i32
     WHvRegisterPendingEvent3 = -2147483640_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_X64_PENDING_EVENT_TYPE
     WHvX64PendingEventException = 0_i32
     WHvX64PendingEventExtInt = 5_i32
     WHvX64PendingEventSvmNestedExit = 7_i32
     WHvX64PendingEventVmxNestedExit = 8_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_CAPABILITY_CODE
     WHvCapabilityCodeHypervisorPresent = 0_i32
     WHvCapabilityCodeFeatures = 1_i32
@@ -922,12 +955,16 @@ module Win32cr::System::Hypervisor
     WHvCapabilityCodeVmxTrueExitCtls = 8207_i32
     WHvCapabilityCodeVmxTrueEntryCtls = 8208_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_PROCESSOR_VENDOR
     WHvProcessorVendorAmd = 0_i32
     WHvProcessorVendorIntel = 1_i32
     WHvProcessorVendorHygon = 2_i32
     WHvProcessorVendorArm = 16_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_PARTITION_PROPERTY_CODE
     WHvPartitionPropertyCodeExtendedVmExits = 1_i32
     WHvPartitionPropertyCodeExceptionExitBitmap = 2_i32
@@ -961,6 +998,8 @@ module Win32cr::System::Hypervisor
     WHvPartitionPropertyCodePhysicalAddressWidth = 4113_i32
     WHvPartitionPropertyCodeProcessorCount = 8191_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Flags]
   enum WHV_MAP_GPA_RANGE_FLAGS
     WHvMapGpaRangeFlagNone = 0_i32
@@ -969,6 +1008,8 @@ module Win32cr::System::Hypervisor
     WHvMapGpaRangeFlagExecute = 4_i32
     WHvMapGpaRangeFlagTrackDirtyPages = 8_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   @[Flags]
   enum WHV_TRANSLATE_GVA_FLAGS
     WHvTranslateGvaFlagNone = 0_i32
@@ -980,6 +1021,8 @@ module Win32cr::System::Hypervisor
     WHvTranslateGvaFlagEnforceSmap = 256_i32
     WHvTranslateGvaFlagOverrideSmap = 512_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_TRANSLATE_GVA_RESULT_CODE
     WHvTranslateGvaResultSuccess = 0_i32
     WHvTranslateGvaResultPageNotPresent = 1_i32
@@ -991,11 +1034,15 @@ module Win32cr::System::Hypervisor
     WHvTranslateGvaResultGpaIllegalOverlayAccess = 7_i32
     WHvTranslateGvaResultIntercept = 8_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_MEMORY_ACCESS_TYPE
     WHvMemoryAccessRead = 0_i32
     WHvMemoryAccessWrite = 1_i32
     WHvMemoryAccessExecute = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_CACHE_TYPE
     WHvCacheTypeUncached = 0_i32
     WHvCacheTypeWriteCombining = 1_i32
@@ -1003,16 +1050,22 @@ module Win32cr::System::Hypervisor
     WHvCacheTypeWriteProtected = 5_i32
     WHvCacheTypeWriteBack = 6_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   @[Flags]
   enum WHV_X64_CPUID_RESULT2_FLAGS
     WHvX64CpuidResult2FlagSubleafSpecific = 1_i32
     WHvX64CpuidResult2FlagVpSpecific = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_MSR_ACTION
     WHvMsrActionArchitectureDefault = 0_i32
     WHvMsrActionIgnoreWriteReadZero = 1_i32
     WHvMsrActionExit = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_EXCEPTION_TYPE
     WHvX64ExceptionTypeDivideErrorFault = 0_i32
     WHvX64ExceptionTypeDebugTrapOrFault = 1_i32
@@ -1033,11 +1086,15 @@ module Win32cr::System::Hypervisor
     WHvX64ExceptionTypeSimdFloatingPointFault = 19_i32
     WHvX64ExceptionTypeControlProtectionFault = 21_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_X64_LOCAL_APIC_EMULATION_MODE
     WHvX64LocalApicEmulationModeNone = 0_i32
     WHvX64LocalApicEmulationModeXApic = 1_i32
     WHvX64LocalApicEmulationModeX2Apic = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_RUN_VP_EXIT_REASON
     WHvRunVpExitReasonNone = 0_i32
     WHvRunVpExitReasonMemoryAccess = 1_i32
@@ -1059,18 +1116,26 @@ module Win32cr::System::Hypervisor
     WHvRunVpExitReasonX64ApicWriteTrap = 4103_i32
     WHvRunVpExitReasonCanceled = 8193_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_X64_UNSUPPORTED_FEATURE_CODE
     WHvUnsupportedFeatureIntercept = 1_i32
     WHvUnsupportedFeatureTaskSwitchTss = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_RUN_VP_CANCEL_REASON
     WHvRunVpCancelReasonUser = 0_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_X64_PENDING_INTERRUPTION_TYPE
     WHvX64PendingInterrupt = 0_i32
     WHvX64PendingNmi = 2_i32
     WHvX64PendingException = 3_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_X64_APIC_WRITE_TYPE
     WHvX64ApicWriteTypeLdr = 208_i32
     WHvX64ApicWriteTypeDfr = 224_i32
@@ -1078,6 +1143,8 @@ module Win32cr::System::Hypervisor
     WHvX64ApicWriteTypeLint0 = 848_i32
     WHvX64ApicWriteTypeLint1 = 864_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_INTERRUPT_TYPE
     WHvX64InterruptTypeFixed = 0_i32
     WHvX64InterruptTypeLowestPriority = 1_i32
@@ -1086,17 +1153,25 @@ module Win32cr::System::Hypervisor
     WHvX64InterruptTypeSipi = 6_i32
     WHvX64InterruptTypeLocalInt1 = 9_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_INTERRUPT_DESTINATION_MODE
     WHvX64InterruptDestinationModePhysical = 0_i32
     WHvX64InterruptDestinationModeLogical = 1_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_INTERRUPT_TRIGGER_MODE
     WHvX64InterruptTriggerModeEdge = 0_i32
     WHvX64InterruptTriggerModeLevel = 1_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_PARTITION_COUNTER_SET
     WHvPartitionCounterSetMemory = 0_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_PROCESSOR_COUNTER_SET
     WHvProcessorCounterSetRuntime = 0_i32
     WHvProcessorCounterSetIntercepts = 1_i32
@@ -1104,11 +1179,15 @@ module Win32cr::System::Hypervisor
     WHvProcessorCounterSetApic = 3_i32
     WHvProcessorCounterSetSyntheticFeatures = 4_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_ADVISE_GPA_RANGE_CODE
     WHvAdviseGpaRangeCodePopulate = 0_i32
     WHvAdviseGpaRangeCodePin = 1_i32
     WHvAdviseGpaRangeCodeUnpin = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_VIRTUAL_PROCESSOR_STATE_TYPE
     WHvVirtualProcessorStateTypeSynicMessagePage = 0_i32
     WHvVirtualProcessorStateTypeSynicEventFlagPage = 1_i32
@@ -1117,36 +1196,50 @@ module Win32cr::System::Hypervisor
     WHvVirtualProcessorStateTypeXsaveState = 4097_i32
     WHvVirtualProcessorStateTypeNestedState = 4098_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_NESTED_STATE_TYPE
     WHvNestedStateTypeVmx = 0_i32
     WHvNestedStateTypeSvm = 1_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Flags]
   enum WHV_ALLOCATE_VPCI_RESOURCE_FLAGS
     WHvAllocateVpciResourceFlagNone = 0_i32
     WHvAllocateVpciResourceFlagAllowDirectP2P = 1_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_VPCI_DEVICE_NOTIFICATION_TYPE
     WHvVpciDeviceNotificationUndefined = 0_i32
     WHvVpciDeviceNotificationMmioRemapping = 1_i32
     WHvVpciDeviceNotificationSurpriseRemoval = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Flags]
   enum WHV_CREATE_VPCI_DEVICE_FLAGS
     WHvCreateVpciDeviceFlagNone = 0_i32
     WHvCreateVpciDeviceFlagPhysicallyBacked = 1_i32
     WHvCreateVpciDeviceFlagUseLogicalInterrupts = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_VPCI_DEVICE_PROPERTY_CODE
     WHvVpciDevicePropertyCodeUndefined = 0_i32
     WHvVpciDevicePropertyCodeHardwareIDs = 1_i32
     WHvVpciDevicePropertyCodeProbedBARs = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Flags]
   enum WHV_VPCI_MMIO_RANGE_FLAGS
     WHvVpciMmioRangeFlagReadAccess = 1_i32
     WHvVpciMmioRangeFlagWriteAccess = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_VPCI_DEVICE_REGISTER_SPACE
     WHvVpciConfigSpace = -1_i32
     WHvVpciBar0 = 0_i32
@@ -1156,27 +1249,38 @@ module Win32cr::System::Hypervisor
     WHvVpciBar4 = 4_i32
     WHvVpciBar5 = 5_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Flags]
   enum WHV_VPCI_INTERRUPT_TARGET_FLAGS
     WHvVpciInterruptTargetFlagNone = 0_i32
     WHvVpciInterruptTargetFlagMulticast = 1_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) %}
   enum WHV_TRIGGER_TYPE
     WHvTriggerTypeInterrupt = 0_i32
     WHvTriggerTypeSynicEvent = 1_i32
     WHvTriggerTypeDeviceInterrupt = 2_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_VIRTUAL_PROCESSOR_PROPERTY_CODE
     WHvVirtualProcessorPropertyCodeNumaNode = 0_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_NOTIFICATION_PORT_TYPE
     WHvNotificationPortTypeEvent = 2_i32
     WHvNotificationPortTypeDoorbell = 4_i32
   end
+  {% end %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   enum WHV_NOTIFICATION_PORT_PROPERTY_CODE
     WHvNotificationPortPropertyPreferredTargetVp = 1_i32
     WHvNotificationPortPropertyPreferredTargetDuration = 5_i32
   end
+  {% end %}
   enum HDV_DEVICE_TYPE
     HdvDeviceTypeUndefined = 0_i32
     HdvDeviceTypePCI = 1_i32
@@ -1416,7 +1520,7 @@ module Win32cr::System::Hypervisor
     ARM64_RegisterMax = 158_i32
   end
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ARM64_PENDING_EXCEPTION_EVENT
     property as_uint64 : UInt64[3]
@@ -1440,7 +1544,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ARM64_PENDING_SYNTHETIC_EXCEPTION_EVENT
     property as_uint64 : UInt64[2]
@@ -1463,7 +1567,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ARM64_PENDING_EVENT
     property anonymous1 : Anonymous1_e__Struct_
@@ -1495,7 +1599,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_REGISTER_VALUE
     property reg128 : Win32cr::System::Hypervisor::WHV_UINT128
@@ -1510,7 +1614,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ARM64_PROCESSOR_FEATURES
     property anonymous : Anonymous_e__Struct_
@@ -1529,7 +1633,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ARM64_PROCESSOR_FEATURES1
     property anonymous : Anonymous_e__Struct_
@@ -1548,7 +1652,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_INITIAL_VP_CONTEXT
     property pc : UInt64
@@ -1565,7 +1669,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_CAPABILITY
     property hypervisor_present : Win32cr::Foundation::BOOL
@@ -1590,7 +1694,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_IC_GIC_V3_PARAMETERS
     property gicd_base_address : UInt64
@@ -1605,7 +1709,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_IC_PARAMETERS
     property emulation_mode : Win32cr::System::Hypervisor::WHV_ARM64_IC_EMULATION_MODE
@@ -1625,7 +1729,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_PARTITION_PROPERTY
     property extended_vm_exits : Win32cr::System::Hypervisor::WHV_EXTENDED_VM_EXITS
@@ -1653,7 +1757,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_VP_EXECUTION_STATE
     property as_uint16 : UInt16
@@ -1672,7 +1776,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_INTERCEPT_MESSAGE_HEADER
     property vp_index : UInt32
@@ -1686,7 +1790,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_MEMORY_ACCESS_INFO
     property as_uint8 : UInt8
@@ -1705,7 +1809,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_MEMORY_ACCESS_CONTEXT
     property header : Win32cr::System::Hypervisor::WHV_INTERCEPT_MESSAGE_HEADER
@@ -1723,7 +1827,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_UNRECOVERABLE_EXCEPTION_CONTEXT
     property header : Win32cr::System::Hypervisor::WHV_INTERCEPT_MESSAGE_HEADER
@@ -1732,7 +1836,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_INVALID_VP_REGISTER_CONTEXT
     property vp_index : UInt32
@@ -1742,7 +1846,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_SYNIC_SINT_DELIVERABLE_CONTEXT
     property header : Win32cr::System::Hypervisor::WHV_INTERCEPT_MESSAGE_HEADER
@@ -1754,7 +1858,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_REGISTER_ACCESS_INFO
     property source_value : Win32cr::System::Hypervisor::WHV_REGISTER_VALUE
@@ -1764,7 +1868,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_REGISTER_CONTEXT
     property header : Win32cr::System::Hypervisor::WHV_INTERCEPT_MESSAGE_HEADER
@@ -1787,7 +1891,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_RESET_CONTEXT
     property header : Win32cr::System::Hypervisor::WHV_INTERCEPT_MESSAGE_HEADER
@@ -1798,7 +1902,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_HYPERCALL_CONTEXT
     property header : Win32cr::System::Hypervisor::WHV_INTERCEPT_MESSAGE_HEADER
@@ -1811,7 +1915,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_RUN_VP_EXIT_CONTEXT
     property exit_reason : Win32cr::System::Hypervisor::WHV_RUN_VP_EXIT_REASON
@@ -1840,7 +1944,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_INTERRUPT_CONTROL2
     property as_uint64 : UInt64
@@ -1860,7 +1964,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_INTERRUPT_CONTROL
     property target_partition : UInt64
@@ -1875,7 +1979,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_PROCESSOR_INTERCEPT_COUNTERS
     property other_intercepts : Win32cr::System::Hypervisor::WHV_PROCESSOR_INTERCEPT_COUNTER
@@ -1888,7 +1992,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_INTERRUPT_STATE
     property anonymous : Anonymous_e__Struct_
@@ -1909,7 +2013,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_GLOBAL_INTERRUPT_STATE
     property interrupt_id : UInt32
@@ -1931,7 +2035,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_GLOBAL_INTERRUPT_CONTROLLER_STATE
     property version : UInt8
@@ -1945,7 +2049,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_LOCAL_INTERRUPT_CONTROLLER_STATE
     property version : UInt8
@@ -1964,7 +2068,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_VP_STATE_SVE
     property version : UInt16
@@ -1976,7 +2080,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct WHV_ARM64_VP_STATE_SME
     property version : UInt16
@@ -1988,7 +2092,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_UINT128
     property anonymous : Anonymous_e__Struct_
@@ -2463,7 +2567,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_DELIVERABILITY_NOTIFICATIONS_REGISTER
     property anonymous : Anonymous_e__Struct_
@@ -2482,7 +2586,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_INTERNAL_ACTIVITY_REGISTER
     property anonymous : Anonymous_e__Struct_
@@ -2556,7 +2660,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_CAPABILITY_FEATURES
     property anonymous : Anonymous_e__Struct_
@@ -2575,7 +2679,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_EXTENDED_VM_EXITS
     property anonymous : Anonymous_e__Struct_
@@ -2632,7 +2736,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_PROCESSOR_FEATURES_BANKS
     property banks_count : UInt32
@@ -2663,7 +2767,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_SYNTHETIC_PROCESSOR_FEATURES
     property anonymous : Anonymous_e__Struct_
@@ -2682,7 +2786,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS
     property banks_count : UInt32
@@ -2712,7 +2816,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_INPUT_VTL
     property as_uint8 : UInt8
@@ -2731,7 +2835,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ENABLE_PARTITION_VTL_FLAGS
     property as_uint8 : UInt8
@@ -2750,7 +2854,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_DISABLE_PARTITION_VTL_FLAGS
     property as_uint8 : UInt8
@@ -2795,7 +2899,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_DISABLE_VP_VTL_FLAGS
     property as_uint8 : UInt8
@@ -2871,7 +2975,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_TRANSLATE_GVA_2_FLAGS
     property anonymous : Anonymous_e__Struct_
@@ -2890,7 +2994,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_TRANSLATE_GVA_RESULT
     property result_code : Win32cr::System::Hypervisor::WHV_TRANSLATE_GVA_RESULT_CODE
@@ -2900,7 +3004,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_MEMORY_RANGE_ENTRY
     property guest_address : UInt64
@@ -2910,7 +3014,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ADVISE_GPA_RANGE_POPULATE_FLAGS
     property as_uint32 : UInt32
@@ -2929,7 +3033,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_ADVISE_GPA_RANGE_POPULATE
     property flags : Win32cr::System::Hypervisor::WHV_ADVISE_GPA_RANGE_POPULATE_FLAGS
@@ -2939,7 +3043,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ADVISE_GPA_RANGE
     property populate : Win32cr::System::Hypervisor::WHV_ADVISE_GPA_RANGE_POPULATE
@@ -2948,7 +3052,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_ACCESS_GPA_CONTROLS
     property as_uint64 : UInt64
@@ -2970,7 +3074,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_CAPABILITY_PROCESSOR_FREQUENCY_CAP
     property _bitfield : UInt32
@@ -2983,7 +3087,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_SCHEDULER_FEATURES
     property anonymous : Anonymous_e__Struct_
@@ -3330,7 +3434,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_RUN_VP_CANCELED_CONTEXT
     property cancel_reason : Win32cr::System::Hypervisor::WHV_RUN_VP_CANCEL_REASON
@@ -3483,7 +3587,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_DOORBELL_MATCH_DATA
     property guest_address : UInt64
@@ -3495,7 +3599,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_PARTITION_MEMORY_COUNTERS
     property mapped4_k_page_count : UInt64
@@ -3506,7 +3610,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_PROCESSOR_RUNTIME_COUNTERS
     property total_runtime100ns : UInt64
@@ -3516,7 +3620,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_PROCESSOR_INTERCEPT_COUNTER
     property count : UInt64
@@ -3548,7 +3652,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_PROCESSOR_EVENT_COUNTERS
     property page_fault_count : UInt64
@@ -3572,7 +3676,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_PROCESSOR_SYNTHETIC_FEATURES_COUNTERS
     property synthetic_interrupts_count : UInt64
@@ -3586,7 +3690,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_VTL_PERMISSION_SET
     property as_uint32 : UInt32
@@ -3605,7 +3709,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_NESTED_ENLIGHTENMENTS_CONTROL
     property features : Features_e__Union_
@@ -3653,7 +3757,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_X64_VMX_NESTED_STATE
     property vendor : Win32cr::System::Hypervisor::WHV_NESTED_STATE_TYPE
@@ -3694,7 +3798,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_SVM_VMCB_SELECTOR
     property selector : UInt16
@@ -3706,7 +3810,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_SVM_NESTED_HOST_STATE
     property rip : UInt64
@@ -3730,7 +3834,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_X64_SVM_NESTED_STATE
     property vendor : Win32cr::System::Hypervisor::WHV_NESTED_STATE_TYPE
@@ -3757,7 +3861,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct WHV_X64_NESTED_STATE
     property vmx : Win32cr::System::Hypervisor::WHV_X64_VMX_NESTED_STATE
@@ -3767,7 +3871,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_SYNIC_EVENT_PARAMETERS
     property vp_index : UInt32
@@ -3779,7 +3883,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_SRIOV_RESOURCE_DESCRIPTOR
     property pnp_instance_id : UInt16[200]
@@ -3791,7 +3895,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_VPCI_DEVICE_NOTIFICATION
     property notification_type : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_NOTIFICATION_TYPE
@@ -3811,7 +3915,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_VPCI_HARDWARE_IDS
     property vendor_id : UInt16
@@ -3827,7 +3931,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_VPCI_PROBED_BARS
     property value : UInt32[6]
@@ -3836,7 +3940,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_VPCI_MMIO_MAPPING
     property location : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_REGISTER_SPACE
@@ -3849,7 +3953,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_VPCI_DEVICE_REGISTER
     property location : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_REGISTER_SPACE
@@ -3860,7 +3964,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_VPCI_INTERRUPT_TARGET
     property vector : UInt32
@@ -3872,7 +3976,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_TRIGGER_PARAMETERS
     property trigger_type : Win32cr::System::Hypervisor::WHV_TRIGGER_TYPE
@@ -3906,7 +4010,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_VIRTUAL_PROCESSOR_PROPERTY
     property property_code : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_PROPERTY_CODE
@@ -3927,7 +4031,7 @@ module Win32cr::System::Hypervisor
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WHV_NOTIFICATION_PORT_PARAMETERS
     property notification_port_type : Win32cr::System::Hypervisor::WHV_NOTIFICATION_PORT_TYPE
@@ -4269,7 +4373,7 @@ module Win32cr::System::Hypervisor
     end
   end
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetCapability(capability_code : Win32cr::System::Hypervisor::WHV_CAPABILITY_CODE, capability_buffer : Void*, capability_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetCapability(capability_code, capability_buffer, capability_buffer_size_in_bytes, written_size_in_bytes)
@@ -4277,7 +4381,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreatePartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCreatePartition(partition)
@@ -4285,7 +4389,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetupPartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvSetupPartition(partition)
@@ -4293,7 +4397,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvResetPartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvResetPartition(partition)
@@ -4301,7 +4405,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeletePartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvDeletePartition(partition)
@@ -4309,7 +4413,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetPartitionProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, property_code : Win32cr::System::Hypervisor::WHV_PARTITION_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetPartitionProperty(partition, property_code, property_buffer, property_buffer_size_in_bytes, written_size_in_bytes)
@@ -4317,7 +4421,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetPartitionProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, property_code : Win32cr::System::Hypervisor::WHV_PARTITION_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvSetPartitionProperty(partition, property_code, property_buffer, property_buffer_size_in_bytes)
@@ -4325,7 +4429,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSuspendPartitionTime(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvSuspendPartitionTime(partition)
@@ -4333,7 +4437,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvResumePartitionTime(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvResumePartitionTime(partition)
@@ -4341,7 +4445,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvMapGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, source_address : Void*, guest_address : UInt64, size_in_bytes : UInt64, flags : Win32cr::System::Hypervisor::WHV_MAP_GPA_RANGE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvMapGpaRange(partition, source_address, guest_address, size_in_bytes, flags)
@@ -4349,7 +4453,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvMapGpaRange2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, process : Win32cr::Foundation::HANDLE, source_address : Void*, guest_address : UInt64, size_in_bytes : UInt64, flags : Win32cr::System::Hypervisor::WHV_MAP_GPA_RANGE_FLAGS) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvMapGpaRange2(partition, process, source_address, guest_address, size_in_bytes, flags)
@@ -4357,7 +4461,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUnmapGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, guest_address : UInt64, size_in_bytes : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvUnmapGpaRange(partition, guest_address, size_in_bytes)
@@ -4365,7 +4469,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvTranslateGva(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, gva : UInt64, translate_flags : Win32cr::System::Hypervisor::WHV_TRANSLATE_GVA_FLAGS, translation_result : Win32cr::System::Hypervisor::WHV_TRANSLATE_GVA_RESULT*, gpa : UInt64*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvTranslateGva(partition, vp_index, gva, translate_flags, translation_result, gpa)
@@ -4373,7 +4477,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCreateVirtualProcessor(partition, vp_index, flags)
@@ -4381,7 +4485,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateVirtualProcessor2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, properties : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_PROPERTY*, property_count : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCreateVirtualProcessor2(partition, vp_index, properties, property_count)
@@ -4389,7 +4493,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeleteVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvDeleteVirtualProcessor(partition, vp_index)
@@ -4397,7 +4501,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRunVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, exit_context : Void*, exit_context_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvRunVirtualProcessor(partition, vp_index, exit_context, exit_context_size_in_bytes)
@@ -4405,7 +4509,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCancelRunVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCancelRunVirtualProcessor(partition, vp_index, flags)
@@ -4413,7 +4517,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVirtualProcessorRegisters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, register_names : Win32cr::System::Hypervisor::WHV_REGISTER_NAME*, register_count : UInt32, register_values : Win32cr::System::Hypervisor::WHV_REGISTER_VALUE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetVirtualProcessorRegisters(partition, vp_index, register_names, register_count, register_values)
@@ -4421,7 +4525,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetVirtualProcessorRegisters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, register_names : Win32cr::System::Hypervisor::WHV_REGISTER_NAME*, register_count : UInt32, register_values : Win32cr::System::Hypervisor::WHV_REGISTER_VALUE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvSetVirtualProcessorRegisters(partition, vp_index, register_names, register_count, register_values)
@@ -4445,7 +4549,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRequestInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, interrupt : Win32cr::System::Hypervisor::WHV_INTERRUPT_CONTROL*, interrupt_control_size : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvRequestInterrupt(partition, interrupt, interrupt_control_size)
@@ -4469,7 +4573,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvQueryGpaRangeDirtyBitmap(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, guest_address : UInt64, range_size_in_bytes : UInt64, bitmap : UInt64*, bitmap_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvQueryGpaRangeDirtyBitmap(partition, guest_address, range_size_in_bytes, bitmap, bitmap_size_in_bytes)
@@ -4477,7 +4581,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetPartitionCounters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, counter_set : Win32cr::System::Hypervisor::WHV_PARTITION_COUNTER_SET, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetPartitionCounters(partition, counter_set, buffer, buffer_size_in_bytes, bytes_written)
@@ -4485,7 +4589,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVirtualProcessorCounters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, counter_set : Win32cr::System::Hypervisor::WHV_PROCESSOR_COUNTER_SET, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetVirtualProcessorCounters(partition, vp_index, counter_set, buffer, buffer_size_in_bytes, bytes_written)
@@ -4509,7 +4613,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRegisterPartitionDoorbellEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, match_data : Win32cr::System::Hypervisor::WHV_DOORBELL_MATCH_DATA*, event_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvRegisterPartitionDoorbellEvent(partition, match_data, event_handle)
@@ -4517,7 +4621,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUnregisterPartitionDoorbellEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, match_data : Win32cr::System::Hypervisor::WHV_DOORBELL_MATCH_DATA*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvUnregisterPartitionDoorbellEvent(partition, match_data)
@@ -4525,7 +4629,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvAdviseGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, gpa_ranges : Win32cr::System::Hypervisor::WHV_MEMORY_RANGE_ENTRY*, gpa_ranges_count : UInt32, advice : Win32cr::System::Hypervisor::WHV_ADVISE_GPA_RANGE_CODE, advice_buffer : Void*, advice_buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvAdviseGpaRange(partition, gpa_ranges, gpa_ranges_count, advice, advice_buffer, advice_buffer_size_in_bytes)
@@ -4533,7 +4637,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvReadGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, guest_address : UInt64, controls : Win32cr::System::Hypervisor::WHV_ACCESS_GPA_CONTROLS, data : Void*, data_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvReadGpaRange(partition, vp_index, guest_address, controls, data, data_size_in_bytes)
@@ -4541,7 +4645,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvWriteGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, guest_address : UInt64, controls : Win32cr::System::Hypervisor::WHV_ACCESS_GPA_CONTROLS, data : Void*, data_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvWriteGpaRange(partition, vp_index, guest_address, controls, data, data_size_in_bytes)
@@ -4549,7 +4653,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSignalVirtualProcessorSynicEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, synic_event : Win32cr::System::Hypervisor::WHV_SYNIC_EVENT_PARAMETERS, newly_signaled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvSignalVirtualProcessorSynicEvent(partition, synic_event, newly_signaled)
@@ -4557,7 +4661,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVirtualProcessorState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state_type : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_STATE_TYPE, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetVirtualProcessorState(partition, vp_index, state_type, buffer, buffer_size_in_bytes, bytes_written)
@@ -4565,7 +4669,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetVirtualProcessorState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state_type : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_STATE_TYPE, buffer : Void*, buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvSetVirtualProcessorState(partition, vp_index, state_type, buffer, buffer_size_in_bytes)
@@ -4573,7 +4677,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvAllocateVpciResource(provider_id : LibC::GUID*, flags : Win32cr::System::Hypervisor::WHV_ALLOCATE_VPCI_RESOURCE_FLAGS, resource_descriptor : Void*, resource_descriptor_size_in_bytes : UInt32, vpci_resource : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvAllocateVpciResource(provider_id, flags, resource_descriptor, resource_descriptor_size_in_bytes, vpci_resource)
@@ -4581,7 +4685,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateVpciDevice(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, vpci_resource : Win32cr::Foundation::HANDLE, flags : Win32cr::System::Hypervisor::WHV_CREATE_VPCI_DEVICE_FLAGS, notification_event_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCreateVpciDevice(partition, logical_device_id, vpci_resource, flags, notification_event_handle)
@@ -4589,7 +4693,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeleteVpciDevice(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvDeleteVpciDevice(partition, logical_device_id)
@@ -4597,7 +4701,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVpciDeviceProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, property_code : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetVpciDeviceProperty(partition, logical_device_id, property_code, property_buffer, property_buffer_size_in_bytes, written_size_in_bytes)
@@ -4605,7 +4709,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVpciDeviceNotification(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, notification : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_NOTIFICATION*, notification_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetVpciDeviceNotification(partition, logical_device_id, notification, notification_size_in_bytes)
@@ -4613,7 +4717,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvMapVpciDeviceMmioRanges(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, mapping_count : UInt32*, mappings : Win32cr::System::Hypervisor::WHV_VPCI_MMIO_MAPPING**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvMapVpciDeviceMmioRanges(partition, logical_device_id, mapping_count, mappings)
@@ -4621,7 +4725,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUnmapVpciDeviceMmioRanges(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvUnmapVpciDeviceMmioRanges(partition, logical_device_id)
@@ -4629,7 +4733,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetVpciDevicePowerState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, power_state : Win32cr::System::Power::DEVICE_POWER_STATE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvSetVpciDevicePowerState(partition, logical_device_id, power_state)
@@ -4637,7 +4741,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvReadVpciDeviceRegister(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, register : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_REGISTER*, data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvReadVpciDeviceRegister(partition, logical_device_id, register, data)
@@ -4645,7 +4749,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvWriteVpciDeviceRegister(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, register : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_REGISTER*, data : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvWriteVpciDeviceRegister(partition, logical_device_id, register, data)
@@ -4653,7 +4757,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvMapVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32, message_count : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*, msi_address : UInt64*, msi_data : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvMapVpciDeviceInterrupt(partition, logical_device_id, index, message_count, target, msi_address, msi_data)
@@ -4661,7 +4765,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUnmapVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvUnmapVpciDeviceInterrupt(partition, logical_device_id, index)
@@ -4669,7 +4773,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRetargetVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, msi_address : UInt64, msi_data : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvRetargetVpciDeviceInterrupt(partition, logical_device_id, msi_address, msi_data, target)
@@ -4677,7 +4781,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvRequestVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, msi_address : UInt64, msi_data : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvRequestVpciDeviceInterrupt(partition, logical_device_id, msi_address, msi_data)
@@ -4685,7 +4789,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvGetVpciDeviceInterruptTarget(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32, multi_message_number : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*, target_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvGetVpciDeviceInterruptTarget(partition, logical_device_id, index, multi_message_number, target, target_size_in_bytes, bytes_written)
@@ -4693,7 +4797,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateTrigger(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_TRIGGER_PARAMETERS*, trigger_handle : Void**, event_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCreateTrigger(partition, parameters, trigger_handle, event_handle)
@@ -4701,7 +4805,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvUpdateTriggerParameters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_TRIGGER_PARAMETERS*, trigger_handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvUpdateTriggerParameters(partition, parameters, trigger_handle)
@@ -4709,7 +4813,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeleteTrigger(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, trigger_handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvDeleteTrigger(partition, trigger_handle)
@@ -4717,7 +4821,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCreateNotificationPort(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_NOTIFICATION_PORT_PARAMETERS*, event_handle : Win32cr::Foundation::HANDLE, port_handle : Void**) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCreateNotificationPort(partition, parameters, event_handle, port_handle)
@@ -4725,7 +4829,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvSetNotificationPortProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, port_handle : Void*, property_code : Win32cr::System::Hypervisor::WHV_NOTIFICATION_PORT_PROPERTY_CODE, property_value : UInt64) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvSetNotificationPortProperty(partition, port_handle, property_code, property_value)
@@ -4733,7 +4837,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvDeleteNotificationPort(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, port_handle : Void*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvDeleteNotificationPort(partition, port_handle)
@@ -4741,7 +4845,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvPostVirtualProcessorSynicMessage(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, sint_index : UInt32, message : Void*, message_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvPostVirtualProcessorSynicMessage(partition, vp_index, sint_index, message, message_size_in_bytes)
@@ -4765,7 +4869,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvStartPartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, migration_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvStartPartitionMigration(partition, migration_handle)
@@ -4773,7 +4877,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCancelPartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCancelPartitionMigration(partition)
@@ -4781,7 +4885,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvCompletePartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvCompletePartitionMigration(partition)
@@ -4789,7 +4893,7 @@ module Win32cr::System::Hypervisor
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wHvAcceptPartitionMigration(migration_handle : Win32cr::Foundation::HANDLE, partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
     C.WHvAcceptPartitionMigration(migration_handle, partition)
@@ -5171,102 +5275,102 @@ module Win32cr::System::Hypervisor
   @[Link("vmsavedstatedumpprovider")]
   {% if !flag?(:docs) %}
   lib C
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetCapability(capability_code : Win32cr::System::Hypervisor::WHV_CAPABILITY_CODE, capability_buffer : Void*, capability_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCreatePartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvSetupPartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvResetPartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvDeletePartition(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetPartitionProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, property_code : Win32cr::System::Hypervisor::WHV_PARTITION_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvSetPartitionProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, property_code : Win32cr::System::Hypervisor::WHV_PARTITION_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvSuspendPartitionTime(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvResumePartitionTime(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvMapGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, source_address : Void*, guest_address : UInt64, size_in_bytes : UInt64, flags : Win32cr::System::Hypervisor::WHV_MAP_GPA_RANGE_FLAGS) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvMapGpaRange2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, process : Win32cr::Foundation::HANDLE, source_address : Void*, guest_address : UInt64, size_in_bytes : UInt64, flags : Win32cr::System::Hypervisor::WHV_MAP_GPA_RANGE_FLAGS) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvUnmapGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, guest_address : UInt64, size_in_bytes : UInt64) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvTranslateGva(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, gva : UInt64, translate_flags : Win32cr::System::Hypervisor::WHV_TRANSLATE_GVA_FLAGS, translation_result : Win32cr::System::Hypervisor::WHV_TRANSLATE_GVA_RESULT*, gpa : UInt64*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCreateVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCreateVirtualProcessor2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, properties : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_PROPERTY*, property_count : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvDeleteVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvRunVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, exit_context : Void*, exit_context_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCancelRunVirtualProcessor(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, flags : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetVirtualProcessorRegisters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, register_names : Win32cr::System::Hypervisor::WHV_REGISTER_NAME*, register_count : UInt32, register_values : Win32cr::System::Hypervisor::WHV_REGISTER_VALUE*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvSetVirtualProcessorRegisters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, register_names : Win32cr::System::Hypervisor::WHV_REGISTER_NAME*, register_count : UInt32, register_values : Win32cr::System::Hypervisor::WHV_REGISTER_VALUE*) : Win32cr::Foundation::HRESULT
     {% end %}
@@ -5281,7 +5385,7 @@ module Win32cr::System::Hypervisor
     fun WHvSetVirtualProcessorInterruptControllerState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state : Void*, state_size : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvRequestInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, interrupt : Win32cr::System::Hypervisor::WHV_INTERRUPT_CONTROL*, interrupt_control_size : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
@@ -5296,17 +5400,17 @@ module Win32cr::System::Hypervisor
     fun WHvSetVirtualProcessorXsaveState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, buffer : Void*, buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvQueryGpaRangeDirtyBitmap(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, guest_address : UInt64, range_size_in_bytes : UInt64, bitmap : UInt64*, bitmap_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetPartitionCounters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, counter_set : Win32cr::System::Hypervisor::WHV_PARTITION_COUNTER_SET, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetVirtualProcessorCounters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, counter_set : Win32cr::System::Hypervisor::WHV_PROCESSOR_COUNTER_SET, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
@@ -5321,152 +5425,152 @@ module Win32cr::System::Hypervisor
     fun WHvSetVirtualProcessorInterruptControllerState2(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state : Void*, state_size : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvRegisterPartitionDoorbellEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, match_data : Win32cr::System::Hypervisor::WHV_DOORBELL_MATCH_DATA*, event_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvUnregisterPartitionDoorbellEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, match_data : Win32cr::System::Hypervisor::WHV_DOORBELL_MATCH_DATA*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvAdviseGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, gpa_ranges : Win32cr::System::Hypervisor::WHV_MEMORY_RANGE_ENTRY*, gpa_ranges_count : UInt32, advice : Win32cr::System::Hypervisor::WHV_ADVISE_GPA_RANGE_CODE, advice_buffer : Void*, advice_buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvReadGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, guest_address : UInt64, controls : Win32cr::System::Hypervisor::WHV_ACCESS_GPA_CONTROLS, data : Void*, data_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvWriteGpaRange(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, guest_address : UInt64, controls : Win32cr::System::Hypervisor::WHV_ACCESS_GPA_CONTROLS, data : Void*, data_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvSignalVirtualProcessorSynicEvent(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, synic_event : Win32cr::System::Hypervisor::WHV_SYNIC_EVENT_PARAMETERS, newly_signaled : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetVirtualProcessorState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state_type : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_STATE_TYPE, buffer : Void*, buffer_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvSetVirtualProcessorState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, state_type : Win32cr::System::Hypervisor::WHV_VIRTUAL_PROCESSOR_STATE_TYPE, buffer : Void*, buffer_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvAllocateVpciResource(provider_id : LibC::GUID*, flags : Win32cr::System::Hypervisor::WHV_ALLOCATE_VPCI_RESOURCE_FLAGS, resource_descriptor : Void*, resource_descriptor_size_in_bytes : UInt32, vpci_resource : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCreateVpciDevice(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, vpci_resource : Win32cr::Foundation::HANDLE, flags : Win32cr::System::Hypervisor::WHV_CREATE_VPCI_DEVICE_FLAGS, notification_event_handle : Win32cr::Foundation::HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvDeleteVpciDevice(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetVpciDeviceProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, property_code : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_PROPERTY_CODE, property_buffer : Void*, property_buffer_size_in_bytes : UInt32, written_size_in_bytes : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetVpciDeviceNotification(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, notification : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_NOTIFICATION*, notification_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvMapVpciDeviceMmioRanges(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, mapping_count : UInt32*, mappings : Win32cr::System::Hypervisor::WHV_VPCI_MMIO_MAPPING**) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvUnmapVpciDeviceMmioRanges(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvSetVpciDevicePowerState(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, power_state : Win32cr::System::Power::DEVICE_POWER_STATE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvReadVpciDeviceRegister(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, register : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_REGISTER*, data : Void*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvWriteVpciDeviceRegister(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, register : Win32cr::System::Hypervisor::WHV_VPCI_DEVICE_REGISTER*, data : Void*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvMapVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32, message_count : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*, msi_address : UInt64*, msi_data : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvUnmapVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvRetargetVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, msi_address : UInt64, msi_data : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvRequestVpciDeviceInterrupt(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, msi_address : UInt64, msi_data : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvGetVpciDeviceInterruptTarget(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, logical_device_id : UInt64, index : UInt32, multi_message_number : UInt32, target : Win32cr::System::Hypervisor::WHV_VPCI_INTERRUPT_TARGET*, target_size_in_bytes : UInt32, bytes_written : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCreateTrigger(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_TRIGGER_PARAMETERS*, trigger_handle : Void**, event_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvUpdateTriggerParameters(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_TRIGGER_PARAMETERS*, trigger_handle : Void*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvDeleteTrigger(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, trigger_handle : Void*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCreateNotificationPort(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, parameters : Win32cr::System::Hypervisor::WHV_NOTIFICATION_PORT_PARAMETERS*, event_handle : Win32cr::Foundation::HANDLE, port_handle : Void**) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvSetNotificationPortProperty(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, port_handle : Void*, property_code : Win32cr::System::Hypervisor::WHV_NOTIFICATION_PORT_PROPERTY_CODE, property_value : UInt64) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvDeleteNotificationPort(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, port_handle : Void*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvPostVirtualProcessorSynicMessage(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, vp_index : UInt32, sint_index : UInt32, message : Void*, message_size_in_bytes : UInt32) : Win32cr::Foundation::HRESULT
     {% end %}
@@ -5481,22 +5585,22 @@ module Win32cr::System::Hypervisor
     fun WHvGetInterruptTargetVpSet(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, destination : UInt64, destination_mode : Win32cr::System::Hypervisor::WHV_INTERRUPT_DESTINATION_MODE, target_vps : UInt32*, vp_count : UInt32, target_vp_count : UInt32*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvStartPartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE, migration_handle : Win32cr::Foundation::HANDLE*) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCancelPartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvCompletePartitionMigration(partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE) : Win32cr::Foundation::HRESULT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WHvAcceptPartitionMigration(migration_handle : Win32cr::Foundation::HANDLE, partition : Win32cr::System::Hypervisor::WHV_PARTITION_HANDLE*) : Win32cr::Foundation::HRESULT
     {% end %}

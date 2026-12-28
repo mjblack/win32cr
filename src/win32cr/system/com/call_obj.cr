@@ -70,35 +70,39 @@ module Win32cr::System::Com::CallObj
   end
 
   @[Extern]
-
-  record ICallFrameVtable,
-    query_interface : Proc(ICallFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICallFrame*, UInt32),
-    release : Proc(ICallFrame*, UInt32),
-    get_info : Proc(ICallFrame*, Win32cr::System::Com::CallObj::CALLFRAMEINFO*, Win32cr::Foundation::HRESULT),
-    get_iid_and_method : Proc(ICallFrame*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_names : Proc(ICallFrame*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_stack_location : Proc(ICallFrame*, Void*),
-    set_stack_location : Proc(ICallFrame*, Void*, Void),
-    set_return_value : Proc(ICallFrame*, Win32cr::Foundation::HRESULT, Void),
-    get_return_value : Proc(ICallFrame*, Win32cr::Foundation::HRESULT),
-    get_param_info : Proc(ICallFrame*, UInt32, Win32cr::System::Com::CallObj::CALLFRAMEPARAMINFO*, Win32cr::Foundation::HRESULT),
-    set_param : Proc(ICallFrame*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_param : Proc(ICallFrame*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    copy : Proc(ICallFrame*, Win32cr::System::Com::CallObj::CALLFRAME_COPY, Void*, Void**, Win32cr::Foundation::HRESULT),
-    free : Proc(ICallFrame*, Void*, Void*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    free_param : Proc(ICallFrame*, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    walk_frame : Proc(ICallFrame*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_marshal_size_max : Proc(ICallFrame*, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, Win32cr::System::Com::MSHLFLAGS, UInt32*, Win32cr::Foundation::HRESULT),
-    marshal : Proc(ICallFrame*, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, Win32cr::System::Com::MSHLFLAGS, Void*, UInt32, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    unmarshal : Proc(ICallFrame*, Void*, UInt32, UInt32, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, UInt32*, Win32cr::Foundation::HRESULT),
-    release_marshal_data : Proc(ICallFrame*, Void*, UInt32, UInt32, UInt32, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICallFrame*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ICallFrameVtable
+    getter query_interface : Proc(ICallFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICallFrame*, UInt32)
+    getter release : Proc(ICallFrame*, UInt32)
+    getter get_info : Proc(ICallFrame*, Win32cr::System::Com::CallObj::CALLFRAMEINFO*, Win32cr::Foundation::HRESULT)
+    getter get_iid_and_method : Proc(ICallFrame*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_names : Proc(ICallFrame*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_stack_location : Proc(ICallFrame*, Void*)
+    getter set_stack_location : Proc(ICallFrame*, Void*, Void)
+    getter set_return_value : Proc(ICallFrame*, Win32cr::Foundation::HRESULT, Void)
+    getter get_return_value : Proc(ICallFrame*, Win32cr::Foundation::HRESULT)
+    getter get_param_info : Proc(ICallFrame*, UInt32, Win32cr::System::Com::CallObj::CALLFRAMEPARAMINFO*, Win32cr::Foundation::HRESULT)
+    getter set_param : Proc(ICallFrame*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_param : Proc(ICallFrame*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(ICallFrame*, Win32cr::System::Com::CallObj::CALLFRAME_COPY, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter free : Proc(ICallFrame*, Void*, Void*, Void*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter free_param : Proc(ICallFrame*, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter walk_frame : Proc(ICallFrame*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_marshal_size_max : Proc(ICallFrame*, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, Win32cr::System::Com::MSHLFLAGS, UInt32*, Win32cr::Foundation::HRESULT)
+    getter marshal : Proc(ICallFrame*, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, Win32cr::System::Com::MSHLFLAGS, Void*, UInt32, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unmarshal : Proc(ICallFrame*, Void*, UInt32, UInt32, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter release_marshal_data : Proc(ICallFrame*, Void*, UInt32, UInt32, UInt32, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICallFrame*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_info, @get_iid_and_method, @get_names, @get_stack_location, @set_stack_location, @set_return_value, @get_return_value, @get_param_info, @set_param, @get_param, @copy, @free, @free_param, @walk_frame, @get_marshal_size_max, @marshal, @unmarshal, @release_marshal_data, @invoke)
+    end
+  end
 
   @[Extern]
-  record ICallFrame, lpVtbl : ICallFrameVtable* do
+  struct ICallFrame
     GUID = LibC::GUID.new(0xd573b4b0_u32, 0x894e_u16, 0x11d2_u16, StaticArray[0xb8_u8, 0xb6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x61_u8, 0x8a_u8])
+    getter lpVtbl : ICallFrameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICallFrame*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -169,20 +173,24 @@ module Win32cr::System::Com::CallObj
   end
 
   @[Extern]
-
-  record ICallIndirectVtable,
-    query_interface : Proc(ICallIndirect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICallIndirect*, UInt32),
-    release : Proc(ICallIndirect*, UInt32),
-    call_indirect : Proc(ICallIndirect*, Win32cr::Foundation::HRESULT*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_method_info : Proc(ICallIndirect*, UInt32, Win32cr::System::Com::CallObj::CALLFRAMEINFO*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_stack_size : Proc(ICallIndirect*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_iid : Proc(ICallIndirect*, LibC::GUID*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ICallIndirectVtable
+    getter query_interface : Proc(ICallIndirect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICallIndirect*, UInt32)
+    getter release : Proc(ICallIndirect*, UInt32)
+    getter call_indirect : Proc(ICallIndirect*, Win32cr::Foundation::HRESULT*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_method_info : Proc(ICallIndirect*, UInt32, Win32cr::System::Com::CallObj::CALLFRAMEINFO*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_stack_size : Proc(ICallIndirect*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_iid : Proc(ICallIndirect*, LibC::GUID*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @call_indirect, @get_method_info, @get_stack_size, @get_iid)
+    end
+  end
 
   @[Extern]
-  record ICallIndirect, lpVtbl : ICallIndirectVtable* do
+  struct ICallIndirect
     GUID = LibC::GUID.new(0xd573b4b1_u32, 0x894e_u16, 0x11d2_u16, StaticArray[0xb8_u8, 0xb6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x61_u8, 0x8a_u8])
+    getter lpVtbl : ICallIndirectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICallIndirect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -208,22 +216,26 @@ module Win32cr::System::Com::CallObj
   end
 
   @[Extern]
-
-  record ICallInterceptorVtable,
-    query_interface : Proc(ICallInterceptor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICallInterceptor*, UInt32),
-    release : Proc(ICallInterceptor*, UInt32),
-    call_indirect : Proc(ICallInterceptor*, Win32cr::Foundation::HRESULT*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_method_info : Proc(ICallInterceptor*, UInt32, Win32cr::System::Com::CallObj::CALLFRAMEINFO*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_stack_size : Proc(ICallInterceptor*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_iid : Proc(ICallInterceptor*, LibC::GUID*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    register_sink : Proc(ICallInterceptor*, Void*, Win32cr::Foundation::HRESULT),
-    get_registered_sink : Proc(ICallInterceptor*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICallInterceptorVtable
+    getter query_interface : Proc(ICallInterceptor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICallInterceptor*, UInt32)
+    getter release : Proc(ICallInterceptor*, UInt32)
+    getter call_indirect : Proc(ICallInterceptor*, Win32cr::Foundation::HRESULT*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_method_info : Proc(ICallInterceptor*, UInt32, Win32cr::System::Com::CallObj::CALLFRAMEINFO*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_stack_size : Proc(ICallInterceptor*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_iid : Proc(ICallInterceptor*, LibC::GUID*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter register_sink : Proc(ICallInterceptor*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_registered_sink : Proc(ICallInterceptor*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @call_indirect, @get_method_info, @get_stack_size, @get_iid, @register_sink, @get_registered_sink)
+    end
+  end
 
   @[Extern]
-  record ICallInterceptor, lpVtbl : ICallInterceptorVtable* do
+  struct ICallInterceptor
     GUID = LibC::GUID.new(0x60c7ca75_u32, 0x896d_u16, 0x11d2_u16, StaticArray[0xb8_u8, 0xb6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x61_u8, 0x8a_u8])
+    getter lpVtbl : ICallInterceptorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICallInterceptor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -255,17 +267,21 @@ module Win32cr::System::Com::CallObj
   end
 
   @[Extern]
-
-  record ICallFrameEventsVtable,
-    query_interface : Proc(ICallFrameEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICallFrameEvents*, UInt32),
-    release : Proc(ICallFrameEvents*, UInt32),
-    on_call : Proc(ICallFrameEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ICallFrameEventsVtable
+    getter query_interface : Proc(ICallFrameEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICallFrameEvents*, UInt32)
+    getter release : Proc(ICallFrameEvents*, UInt32)
+    getter on_call : Proc(ICallFrameEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_call)
+    end
+  end
 
   @[Extern]
-  record ICallFrameEvents, lpVtbl : ICallFrameEventsVtable* do
+  struct ICallFrameEvents
     GUID = LibC::GUID.new(0xfd5e0843_u32, 0xfc91_u16, 0x11d0_u16, StaticArray[0x97_u8, 0xd7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x61_u8, 0x8a_u8])
+    getter lpVtbl : ICallFrameEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICallFrameEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -282,18 +298,22 @@ module Win32cr::System::Com::CallObj
   end
 
   @[Extern]
-
-  record ICallUnmarshalVtable,
-    query_interface : Proc(ICallUnmarshal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICallUnmarshal*, UInt32),
-    release : Proc(ICallUnmarshal*, UInt32),
-    unmarshal : Proc(ICallUnmarshal*, UInt32, Void*, UInt32, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    release_marshal_data : Proc(ICallUnmarshal*, UInt32, Void*, UInt32, UInt32, UInt32, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, Win32cr::Foundation::HRESULT)
-
+  struct ICallUnmarshalVtable
+    getter query_interface : Proc(ICallUnmarshal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICallUnmarshal*, UInt32)
+    getter release : Proc(ICallUnmarshal*, UInt32)
+    getter unmarshal : Proc(ICallUnmarshal*, UInt32, Void*, UInt32, Win32cr::Foundation::BOOL, UInt32, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_marshal_data : Proc(ICallUnmarshal*, UInt32, Void*, UInt32, UInt32, UInt32, Win32cr::System::Com::CallObj::CALLFRAME_MARSHALCONTEXT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @unmarshal, @release_marshal_data)
+    end
+  end
 
   @[Extern]
-  record ICallUnmarshal, lpVtbl : ICallUnmarshalVtable* do
+  struct ICallUnmarshal
     GUID = LibC::GUID.new(0x5333b003_u32, 0x2e42_u16, 0x11d2_u16, StaticArray[0xb8_u8, 0x9d_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x61_u8, 0x8a_u8])
+    getter lpVtbl : ICallUnmarshalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICallUnmarshal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -313,17 +333,21 @@ module Win32cr::System::Com::CallObj
   end
 
   @[Extern]
-
-  record ICallFrameWalkerVtable,
-    query_interface : Proc(ICallFrameWalker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICallFrameWalker*, UInt32),
-    release : Proc(ICallFrameWalker*, UInt32),
-    on_walk_interface : Proc(ICallFrameWalker*, LibC::GUID*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ICallFrameWalkerVtable
+    getter query_interface : Proc(ICallFrameWalker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICallFrameWalker*, UInt32)
+    getter release : Proc(ICallFrameWalker*, UInt32)
+    getter on_walk_interface : Proc(ICallFrameWalker*, LibC::GUID*, Void**, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_walk_interface)
+    end
+  end
 
   @[Extern]
-  record ICallFrameWalker, lpVtbl : ICallFrameWalkerVtable* do
+  struct ICallFrameWalker
     GUID = LibC::GUID.new(0x8b23919_u32, 0x392d_u16, 0x11d2_u16, StaticArray[0xb8_u8, 0xa4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x61_u8, 0x8a_u8])
+    getter lpVtbl : ICallFrameWalkerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICallFrameWalker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -340,18 +364,22 @@ module Win32cr::System::Com::CallObj
   end
 
   @[Extern]
-
-  record IInterfaceRelatedVtable,
-    query_interface : Proc(IInterfaceRelated*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInterfaceRelated*, UInt32),
-    release : Proc(IInterfaceRelated*, UInt32),
-    set_iid : Proc(IInterfaceRelated*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_iid : Proc(IInterfaceRelated*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IInterfaceRelatedVtable
+    getter query_interface : Proc(IInterfaceRelated*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInterfaceRelated*, UInt32)
+    getter release : Proc(IInterfaceRelated*, UInt32)
+    getter set_iid : Proc(IInterfaceRelated*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_iid : Proc(IInterfaceRelated*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_iid, @get_iid)
+    end
+  end
 
   @[Extern]
-  record IInterfaceRelated, lpVtbl : IInterfaceRelatedVtable* do
+  struct IInterfaceRelated
     GUID = LibC::GUID.new(0xd1fb5a79_u32, 0x7706_u16, 0x11d1_u16, StaticArray[0xad_u8, 0xba_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc2_u8, 0xad_u8, 0xc0_u8])
+    getter lpVtbl : IInterfaceRelatedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInterfaceRelated*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

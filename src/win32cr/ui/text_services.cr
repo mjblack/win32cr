@@ -887,42 +887,46 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreACPVtable,
-    query_interface : Proc(ITextStoreACP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreACP*, UInt32),
-    release : Proc(ITextStoreACP*, UInt32),
-    advise_sink : Proc(ITextStoreACP*, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    unadvise_sink : Proc(ITextStoreACP*, Void*, Win32cr::Foundation::HRESULT),
-    request_lock : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITextStoreACP*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT),
-    query_insert : Proc(ITextStoreACP*, Int32, Int32, UInt32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITextStoreACP*, UInt32, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ACP*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_selection : Proc(ITextStoreACP*, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ACP*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextStoreACP*, Int32, Int32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::UI::TextServices::TS_RUNINFO*, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITextStoreACP*, UInt32, Int32, Int32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITextStoreACP*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_embedded : Proc(ITextStoreACP*, Int32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    query_insert_embedded : Proc(ITextStoreACP*, LibC::GUID*, Win32cr::System::Com::FORMATETC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    insert_embedded : Proc(ITextStoreACP*, UInt32, Int32, Int32, Void*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    insert_text_at_selection : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Int32*, Int32*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    insert_embedded_at_selection : Proc(ITextStoreACP*, UInt32, Void*, Int32*, Int32*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    request_supported_attrs : Proc(ITextStoreACP*, UInt32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    request_attrs_at_position : Proc(ITextStoreACP*, Int32, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    request_attrs_transitioning_at_position : Proc(ITextStoreACP*, Int32, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    find_next_attr_transition : Proc(ITextStoreACP*, Int32, Int32, UInt32, LibC::GUID*, UInt32, Int32*, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT),
-    retrieve_requested_attrs : Proc(ITextStoreACP*, UInt32, Win32cr::UI::TextServices::TS_ATTRVAL*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_end_acp : Proc(ITextStoreACP*, Int32*, Win32cr::Foundation::HRESULT),
-    get_active_view : Proc(ITextStoreACP*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_acp_from_point : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::POINT*, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    get_text_ext : Proc(ITextStoreACP*, UInt32, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_screen_ext : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_wnd : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreACPVtable
+    getter query_interface : Proc(ITextStoreACP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreACP*, UInt32)
+    getter release : Proc(ITextStoreACP*, UInt32)
+    getter advise_sink : Proc(ITextStoreACP*, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unadvise_sink : Proc(ITextStoreACP*, Void*, Win32cr::Foundation::HRESULT)
+    getter request_lock : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITextStoreACP*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT)
+    getter query_insert : Proc(ITextStoreACP*, Int32, Int32, UInt32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITextStoreACP*, UInt32, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ACP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_selection : Proc(ITextStoreACP*, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ACP*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextStoreACP*, Int32, Int32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::UI::TextServices::TS_RUNINFO*, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITextStoreACP*, UInt32, Int32, Int32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITextStoreACP*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_embedded : Proc(ITextStoreACP*, Int32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_insert_embedded : Proc(ITextStoreACP*, LibC::GUID*, Win32cr::System::Com::FORMATETC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter insert_embedded : Proc(ITextStoreACP*, UInt32, Int32, Int32, Void*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter insert_text_at_selection : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Int32*, Int32*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter insert_embedded_at_selection : Proc(ITextStoreACP*, UInt32, Void*, Int32*, Int32*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter request_supported_attrs : Proc(ITextStoreACP*, UInt32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter request_attrs_at_position : Proc(ITextStoreACP*, Int32, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter request_attrs_transitioning_at_position : Proc(ITextStoreACP*, Int32, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter find_next_attr_transition : Proc(ITextStoreACP*, Int32, Int32, UInt32, LibC::GUID*, UInt32, Int32*, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT)
+    getter retrieve_requested_attrs : Proc(ITextStoreACP*, UInt32, Win32cr::UI::TextServices::TS_ATTRVAL*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_end_acp : Proc(ITextStoreACP*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_active_view : Proc(ITextStoreACP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_acp_from_point : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::POINT*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_text_ext : Proc(ITextStoreACP*, UInt32, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_screen_ext : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_wnd : Proc(ITextStoreACP*, UInt32, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_sink, @unadvise_sink, @request_lock, @get_status, @query_insert, @get_selection, @set_selection, @get_text, @set_text, @get_formatted_text, @get_embedded, @query_insert_embedded, @insert_embedded, @insert_text_at_selection, @insert_embedded_at_selection, @request_supported_attrs, @request_attrs_at_position, @request_attrs_transitioning_at_position, @find_next_attr_transition, @retrieve_requested_attrs, @get_end_acp, @get_active_view, @get_acp_from_point, @get_text_ext, @get_screen_ext, @get_wnd)
+    end
+  end
 
   @[Extern]
-  record ITextStoreACP, lpVtbl : ITextStoreACPVtable* do
+  struct ITextStoreACP
     GUID = LibC::GUID.new(0x28888fe3_u32, 0xc2a0_u16, 0x483a_u16, StaticArray[0xa3_u8, 0xea_u8, 0x8c_u8, 0xb1_u8, 0xce_u8, 0x51_u8, 0xff_u8, 0x3d_u8])
+    getter lpVtbl : ITextStoreACPVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreACP*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1014,41 +1018,45 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreACP2Vtable,
-    query_interface : Proc(ITextStoreACP2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreACP2*, UInt32),
-    release : Proc(ITextStoreACP2*, UInt32),
-    advise_sink : Proc(ITextStoreACP2*, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    unadvise_sink : Proc(ITextStoreACP2*, Void*, Win32cr::Foundation::HRESULT),
-    request_lock : Proc(ITextStoreACP2*, UInt32, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITextStoreACP2*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT),
-    query_insert : Proc(ITextStoreACP2*, Int32, Int32, UInt32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITextStoreACP2*, UInt32, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ACP*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_selection : Proc(ITextStoreACP2*, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ACP*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextStoreACP2*, Int32, Int32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::UI::TextServices::TS_RUNINFO*, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITextStoreACP2*, UInt32, Int32, Int32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITextStoreACP2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_embedded : Proc(ITextStoreACP2*, Int32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    query_insert_embedded : Proc(ITextStoreACP2*, LibC::GUID*, Win32cr::System::Com::FORMATETC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    insert_embedded : Proc(ITextStoreACP2*, UInt32, Int32, Int32, Void*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    insert_text_at_selection : Proc(ITextStoreACP2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Int32*, Int32*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    insert_embedded_at_selection : Proc(ITextStoreACP2*, UInt32, Void*, Int32*, Int32*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    request_supported_attrs : Proc(ITextStoreACP2*, UInt32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    request_attrs_at_position : Proc(ITextStoreACP2*, Int32, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    request_attrs_transitioning_at_position : Proc(ITextStoreACP2*, Int32, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    find_next_attr_transition : Proc(ITextStoreACP2*, Int32, Int32, UInt32, LibC::GUID*, UInt32, Int32*, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT),
-    retrieve_requested_attrs : Proc(ITextStoreACP2*, UInt32, Win32cr::UI::TextServices::TS_ATTRVAL*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_end_acp : Proc(ITextStoreACP2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_active_view : Proc(ITextStoreACP2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_acp_from_point : Proc(ITextStoreACP2*, UInt32, Win32cr::Foundation::POINT*, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    get_text_ext : Proc(ITextStoreACP2*, UInt32, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_screen_ext : Proc(ITextStoreACP2*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreACP2Vtable
+    getter query_interface : Proc(ITextStoreACP2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreACP2*, UInt32)
+    getter release : Proc(ITextStoreACP2*, UInt32)
+    getter advise_sink : Proc(ITextStoreACP2*, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unadvise_sink : Proc(ITextStoreACP2*, Void*, Win32cr::Foundation::HRESULT)
+    getter request_lock : Proc(ITextStoreACP2*, UInt32, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITextStoreACP2*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT)
+    getter query_insert : Proc(ITextStoreACP2*, Int32, Int32, UInt32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITextStoreACP2*, UInt32, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ACP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_selection : Proc(ITextStoreACP2*, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ACP*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextStoreACP2*, Int32, Int32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::UI::TextServices::TS_RUNINFO*, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITextStoreACP2*, UInt32, Int32, Int32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITextStoreACP2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_embedded : Proc(ITextStoreACP2*, Int32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_insert_embedded : Proc(ITextStoreACP2*, LibC::GUID*, Win32cr::System::Com::FORMATETC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter insert_embedded : Proc(ITextStoreACP2*, UInt32, Int32, Int32, Void*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter insert_text_at_selection : Proc(ITextStoreACP2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Int32*, Int32*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter insert_embedded_at_selection : Proc(ITextStoreACP2*, UInt32, Void*, Int32*, Int32*, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter request_supported_attrs : Proc(ITextStoreACP2*, UInt32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter request_attrs_at_position : Proc(ITextStoreACP2*, Int32, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter request_attrs_transitioning_at_position : Proc(ITextStoreACP2*, Int32, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter find_next_attr_transition : Proc(ITextStoreACP2*, Int32, Int32, UInt32, LibC::GUID*, UInt32, Int32*, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT)
+    getter retrieve_requested_attrs : Proc(ITextStoreACP2*, UInt32, Win32cr::UI::TextServices::TS_ATTRVAL*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_end_acp : Proc(ITextStoreACP2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_active_view : Proc(ITextStoreACP2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_acp_from_point : Proc(ITextStoreACP2*, UInt32, Win32cr::Foundation::POINT*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_text_ext : Proc(ITextStoreACP2*, UInt32, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_screen_ext : Proc(ITextStoreACP2*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_sink, @unadvise_sink, @request_lock, @get_status, @query_insert, @get_selection, @set_selection, @get_text, @set_text, @get_formatted_text, @get_embedded, @query_insert_embedded, @insert_embedded, @insert_text_at_selection, @insert_embedded_at_selection, @request_supported_attrs, @request_attrs_at_position, @request_attrs_transitioning_at_position, @find_next_attr_transition, @retrieve_requested_attrs, @get_end_acp, @get_active_view, @get_acp_from_point, @get_text_ext, @get_screen_ext)
+    end
+  end
 
   @[Extern]
-  record ITextStoreACP2, lpVtbl : ITextStoreACP2Vtable* do
+  struct ITextStoreACP2
     GUID = LibC::GUID.new(0xf86ad89f_u32, 0x5fe4_u16, 0x4b8d_u16, StaticArray[0xbb_u8, 0x9f_u8, 0xef_u8, 0x37_u8, 0x97_u8, 0xa8_u8, 0x4f_u8, 0x1f_u8])
+    getter lpVtbl : ITextStoreACP2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreACP2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1137,24 +1145,28 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreACPSinkVtable,
-    query_interface : Proc(ITextStoreACPSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreACPSink*, UInt32),
-    release : Proc(ITextStoreACPSink*, UInt32),
-    on_text_change : Proc(ITextStoreACPSink*, Win32cr::UI::TextServices::TEXT_STORE_TEXT_CHANGE_FLAGS, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    on_selection_change : Proc(ITextStoreACPSink*, Win32cr::Foundation::HRESULT),
-    on_layout_change : Proc(ITextStoreACPSink*, Win32cr::UI::TextServices::TsLayoutCode, UInt32, Win32cr::Foundation::HRESULT),
-    on_status_change : Proc(ITextStoreACPSink*, UInt32, Win32cr::Foundation::HRESULT),
-    on_attrs_change : Proc(ITextStoreACPSink*, Int32, Int32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_lock_granted : Proc(ITextStoreACPSink*, Win32cr::UI::TextServices::TEXT_STORE_LOCK_FLAGS, Win32cr::Foundation::HRESULT),
-    on_start_edit_transaction : Proc(ITextStoreACPSink*, Win32cr::Foundation::HRESULT),
-    on_end_edit_transaction : Proc(ITextStoreACPSink*, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreACPSinkVtable
+    getter query_interface : Proc(ITextStoreACPSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreACPSink*, UInt32)
+    getter release : Proc(ITextStoreACPSink*, UInt32)
+    getter on_text_change : Proc(ITextStoreACPSink*, Win32cr::UI::TextServices::TEXT_STORE_TEXT_CHANGE_FLAGS, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter on_selection_change : Proc(ITextStoreACPSink*, Win32cr::Foundation::HRESULT)
+    getter on_layout_change : Proc(ITextStoreACPSink*, Win32cr::UI::TextServices::TsLayoutCode, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_status_change : Proc(ITextStoreACPSink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_attrs_change : Proc(ITextStoreACPSink*, Int32, Int32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_lock_granted : Proc(ITextStoreACPSink*, Win32cr::UI::TextServices::TEXT_STORE_LOCK_FLAGS, Win32cr::Foundation::HRESULT)
+    getter on_start_edit_transaction : Proc(ITextStoreACPSink*, Win32cr::Foundation::HRESULT)
+    getter on_end_edit_transaction : Proc(ITextStoreACPSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_text_change, @on_selection_change, @on_layout_change, @on_status_change, @on_attrs_change, @on_lock_granted, @on_start_edit_transaction, @on_end_edit_transaction)
+    end
+  end
 
   @[Extern]
-  record ITextStoreACPSink, lpVtbl : ITextStoreACPSinkVtable* do
+  struct ITextStoreACPSink
     GUID = LibC::GUID.new(0x22d44c94_u32, 0xa419_u16, 0x4542_u16, StaticArray[0xa2_u8, 0x72_u8, 0xae_u8, 0x26_u8, 0x9_u8, 0x3e_u8, 0xce_u8, 0xcf_u8])
+    getter lpVtbl : ITextStoreACPSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreACPSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1192,27 +1204,31 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IAnchorVtable,
-    query_interface : Proc(IAnchor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAnchor*, UInt32),
-    release : Proc(IAnchor*, UInt32),
-    set_gravity : Proc(IAnchor*, Win32cr::UI::TextServices::TsGravity, Win32cr::Foundation::HRESULT),
-    get_gravity : Proc(IAnchor*, Win32cr::UI::TextServices::TsGravity*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(IAnchor*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare : Proc(IAnchor*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    shift : Proc(IAnchor*, UInt32, Int32, Int32*, Void*, Win32cr::Foundation::HRESULT),
-    shift_to : Proc(IAnchor*, Void*, Win32cr::Foundation::HRESULT),
-    shift_region : Proc(IAnchor*, UInt32, Win32cr::UI::TextServices::TsShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_change_history_mask : Proc(IAnchor*, UInt32, Win32cr::Foundation::HRESULT),
-    get_change_history : Proc(IAnchor*, Win32cr::UI::TextServices::ANCHOR_CHANGE_HISTORY_FLAGS*, Win32cr::Foundation::HRESULT),
-    clear_change_history : Proc(IAnchor*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IAnchor*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAnchorVtable
+    getter query_interface : Proc(IAnchor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAnchor*, UInt32)
+    getter release : Proc(IAnchor*, UInt32)
+    getter set_gravity : Proc(IAnchor*, Win32cr::UI::TextServices::TsGravity, Win32cr::Foundation::HRESULT)
+    getter get_gravity : Proc(IAnchor*, Win32cr::UI::TextServices::TsGravity*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(IAnchor*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare : Proc(IAnchor*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter shift : Proc(IAnchor*, UInt32, Int32, Int32*, Void*, Win32cr::Foundation::HRESULT)
+    getter shift_to : Proc(IAnchor*, Void*, Win32cr::Foundation::HRESULT)
+    getter shift_region : Proc(IAnchor*, UInt32, Win32cr::UI::TextServices::TsShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_change_history_mask : Proc(IAnchor*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_change_history : Proc(IAnchor*, Win32cr::UI::TextServices::ANCHOR_CHANGE_HISTORY_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter clear_change_history : Proc(IAnchor*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IAnchor*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_gravity, @get_gravity, @is_equal, @compare, @shift, @shift_to, @shift_region, @set_change_history_mask, @get_change_history, @clear_change_history, @clone)
+    end
+  end
 
   @[Extern]
-  record IAnchor, lpVtbl : IAnchorVtable* do
+  struct IAnchor
     GUID = LibC::GUID.new(0xfeb7e34_u32, 0x5a60_u16, 0x4356_u16, StaticArray[0x8e_u8, 0xf7_u8, 0xab_u8, 0xde_u8, 0xc2_u8, 0xff_u8, 0x7c_u8, 0xf8_u8])
+    getter lpVtbl : IAnchorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAnchor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1259,43 +1275,47 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreAnchorVtable,
-    query_interface : Proc(ITextStoreAnchor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreAnchor*, UInt32),
-    release : Proc(ITextStoreAnchor*, UInt32),
-    advise_sink : Proc(ITextStoreAnchor*, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    unadvise_sink : Proc(ITextStoreAnchor*, Void*, Win32cr::Foundation::HRESULT),
-    request_lock : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITextStoreAnchor*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT),
-    query_insert : Proc(ITextStoreAnchor*, Void*, Void*, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITextStoreAnchor*, UInt32, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ANCHOR*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_selection : Proc(ITextStoreAnchor*, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ANCHOR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITextStoreAnchor*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITextStoreAnchor*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITextStoreAnchor*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_embedded : Proc(ITextStoreAnchor*, UInt32, Void*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    insert_embedded : Proc(ITextStoreAnchor*, UInt32, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    request_supported_attrs : Proc(ITextStoreAnchor*, UInt32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    request_attrs_at_position : Proc(ITextStoreAnchor*, Void*, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    request_attrs_transitioning_at_position : Proc(ITextStoreAnchor*, Void*, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    find_next_attr_transition : Proc(ITextStoreAnchor*, Void*, Void*, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT),
-    retrieve_requested_attrs : Proc(ITextStoreAnchor*, UInt32, Win32cr::UI::TextServices::TS_ATTRVAL*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_start : Proc(ITextStoreAnchor*, Void**, Win32cr::Foundation::HRESULT),
-    get_end : Proc(ITextStoreAnchor*, Void**, Win32cr::Foundation::HRESULT),
-    get_active_view : Proc(ITextStoreAnchor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_anchor_from_point : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::POINT*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_text_ext : Proc(ITextStoreAnchor*, UInt32, Void*, Void*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_screen_ext : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_wnd : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    query_insert_embedded : Proc(ITextStoreAnchor*, LibC::GUID*, Win32cr::System::Com::FORMATETC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    insert_text_at_selection : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT),
-    insert_embedded_at_selection : Proc(ITextStoreAnchor*, UInt32, Void*, Void**, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreAnchorVtable
+    getter query_interface : Proc(ITextStoreAnchor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreAnchor*, UInt32)
+    getter release : Proc(ITextStoreAnchor*, UInt32)
+    getter advise_sink : Proc(ITextStoreAnchor*, LibC::GUID*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unadvise_sink : Proc(ITextStoreAnchor*, Void*, Win32cr::Foundation::HRESULT)
+    getter request_lock : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITextStoreAnchor*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT)
+    getter query_insert : Proc(ITextStoreAnchor*, Void*, Void*, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITextStoreAnchor*, UInt32, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ANCHOR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_selection : Proc(ITextStoreAnchor*, UInt32, Win32cr::UI::TextServices::TS_SELECTION_ANCHOR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITextStoreAnchor*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITextStoreAnchor*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITextStoreAnchor*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_embedded : Proc(ITextStoreAnchor*, UInt32, Void*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_embedded : Proc(ITextStoreAnchor*, UInt32, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter request_supported_attrs : Proc(ITextStoreAnchor*, UInt32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter request_attrs_at_position : Proc(ITextStoreAnchor*, Void*, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter request_attrs_transitioning_at_position : Proc(ITextStoreAnchor*, Void*, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter find_next_attr_transition : Proc(ITextStoreAnchor*, Void*, Void*, UInt32, LibC::GUID*, UInt32, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT)
+    getter retrieve_requested_attrs : Proc(ITextStoreAnchor*, UInt32, Win32cr::UI::TextServices::TS_ATTRVAL*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_start : Proc(ITextStoreAnchor*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_end : Proc(ITextStoreAnchor*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_active_view : Proc(ITextStoreAnchor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_anchor_from_point : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::POINT*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text_ext : Proc(ITextStoreAnchor*, UInt32, Void*, Void*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_screen_ext : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_wnd : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter query_insert_embedded : Proc(ITextStoreAnchor*, LibC::GUID*, Win32cr::System::Com::FORMATETC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter insert_text_at_selection : Proc(ITextStoreAnchor*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_embedded_at_selection : Proc(ITextStoreAnchor*, UInt32, Void*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_sink, @unadvise_sink, @request_lock, @get_status, @query_insert, @get_selection, @set_selection, @get_text, @set_text, @get_formatted_text, @get_embedded, @insert_embedded, @request_supported_attrs, @request_attrs_at_position, @request_attrs_transitioning_at_position, @find_next_attr_transition, @retrieve_requested_attrs, @get_start, @get_end, @get_active_view, @get_anchor_from_point, @get_text_ext, @get_screen_ext, @get_wnd, @query_insert_embedded, @insert_text_at_selection, @insert_embedded_at_selection)
+    end
+  end
 
   @[Extern]
-  record ITextStoreAnchor, lpVtbl : ITextStoreAnchorVtable* do
+  struct ITextStoreAnchor
     GUID = LibC::GUID.new(0x9b2077b0_u32, 0x5f18_u16, 0x4dec_u16, StaticArray[0xbe_u8, 0xe9_u8, 0x3c_u8, 0xc7_u8, 0x22_u8, 0xf5_u8, 0xdf_u8, 0xe0_u8])
+    getter lpVtbl : ITextStoreAnchorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreAnchor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1390,24 +1410,28 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreAnchorSinkVtable,
-    query_interface : Proc(ITextStoreAnchorSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreAnchorSink*, UInt32),
-    release : Proc(ITextStoreAnchorSink*, UInt32),
-    on_text_change : Proc(ITextStoreAnchorSink*, Win32cr::UI::TextServices::TEXT_STORE_CHANGE_FLAGS, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_selection_change : Proc(ITextStoreAnchorSink*, Win32cr::Foundation::HRESULT),
-    on_layout_change : Proc(ITextStoreAnchorSink*, Win32cr::UI::TextServices::TsLayoutCode, UInt32, Win32cr::Foundation::HRESULT),
-    on_status_change : Proc(ITextStoreAnchorSink*, UInt32, Win32cr::Foundation::HRESULT),
-    on_attrs_change : Proc(ITextStoreAnchorSink*, Void*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_lock_granted : Proc(ITextStoreAnchorSink*, Win32cr::UI::TextServices::TEXT_STORE_LOCK_FLAGS, Win32cr::Foundation::HRESULT),
-    on_start_edit_transaction : Proc(ITextStoreAnchorSink*, Win32cr::Foundation::HRESULT),
-    on_end_edit_transaction : Proc(ITextStoreAnchorSink*, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreAnchorSinkVtable
+    getter query_interface : Proc(ITextStoreAnchorSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreAnchorSink*, UInt32)
+    getter release : Proc(ITextStoreAnchorSink*, UInt32)
+    getter on_text_change : Proc(ITextStoreAnchorSink*, Win32cr::UI::TextServices::TEXT_STORE_CHANGE_FLAGS, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_selection_change : Proc(ITextStoreAnchorSink*, Win32cr::Foundation::HRESULT)
+    getter on_layout_change : Proc(ITextStoreAnchorSink*, Win32cr::UI::TextServices::TsLayoutCode, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_status_change : Proc(ITextStoreAnchorSink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_attrs_change : Proc(ITextStoreAnchorSink*, Void*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_lock_granted : Proc(ITextStoreAnchorSink*, Win32cr::UI::TextServices::TEXT_STORE_LOCK_FLAGS, Win32cr::Foundation::HRESULT)
+    getter on_start_edit_transaction : Proc(ITextStoreAnchorSink*, Win32cr::Foundation::HRESULT)
+    getter on_end_edit_transaction : Proc(ITextStoreAnchorSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_text_change, @on_selection_change, @on_layout_change, @on_status_change, @on_attrs_change, @on_lock_granted, @on_start_edit_transaction, @on_end_edit_transaction)
+    end
+  end
 
   @[Extern]
-  record ITextStoreAnchorSink, lpVtbl : ITextStoreAnchorSinkVtable* do
+  struct ITextStoreAnchorSink
     GUID = LibC::GUID.new(0xaa80e905_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITextStoreAnchorSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreAnchorSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1445,25 +1469,29 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarMgrVtable,
-    query_interface : Proc(ITfLangBarMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarMgr*, UInt32),
-    release : Proc(ITfLangBarMgr*, UInt32),
-    advise_event_sink : Proc(ITfLangBarMgr*, Void*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise_event_sink : Proc(ITfLangBarMgr*, UInt32, Win32cr::Foundation::HRESULT),
-    get_thread_marshal_interface : Proc(ITfLangBarMgr*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_thread_lang_bar_item_mgr : Proc(ITfLangBarMgr*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_input_processor_profiles : Proc(ITfLangBarMgr*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    restore_last_focus : Proc(ITfLangBarMgr*, UInt32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_modal_input : Proc(ITfLangBarMgr*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    show_floating : Proc(ITfLangBarMgr*, UInt32, Win32cr::Foundation::HRESULT),
-    get_show_floating_status : Proc(ITfLangBarMgr*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarMgrVtable
+    getter query_interface : Proc(ITfLangBarMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarMgr*, UInt32)
+    getter release : Proc(ITfLangBarMgr*, UInt32)
+    getter advise_event_sink : Proc(ITfLangBarMgr*, Void*, Win32cr::Foundation::HWND, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise_event_sink : Proc(ITfLangBarMgr*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_thread_marshal_interface : Proc(ITfLangBarMgr*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_thread_lang_bar_item_mgr : Proc(ITfLangBarMgr*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_input_processor_profiles : Proc(ITfLangBarMgr*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter restore_last_focus : Proc(ITfLangBarMgr*, UInt32*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_modal_input : Proc(ITfLangBarMgr*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter show_floating : Proc(ITfLangBarMgr*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_show_floating_status : Proc(ITfLangBarMgr*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_event_sink, @unadvise_event_sink, @get_thread_marshal_interface, @get_thread_lang_bar_item_mgr, @get_input_processor_profiles, @restore_last_focus, @set_modal_input, @show_floating, @get_show_floating_status)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarMgr, lpVtbl : ITfLangBarMgrVtable* do
+  struct ITfLangBarMgr
     GUID = LibC::GUID.new(0x87955690_u32, 0xe627_u16, 0x11d2_u16, StaticArray[0x8d_u8, 0xdb_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfLangBarMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1504,22 +1532,26 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarEventSinkVtable,
-    query_interface : Proc(ITfLangBarEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarEventSink*, UInt32),
-    release : Proc(ITfLangBarEventSink*, UInt32),
-    on_set_focus : Proc(ITfLangBarEventSink*, UInt32, Win32cr::Foundation::HRESULT),
-    on_thread_terminate : Proc(ITfLangBarEventSink*, UInt32, Win32cr::Foundation::HRESULT),
-    on_thread_item_change : Proc(ITfLangBarEventSink*, UInt32, Win32cr::Foundation::HRESULT),
-    on_modal_input : Proc(ITfLangBarEventSink*, UInt32, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    show_floating : Proc(ITfLangBarEventSink*, UInt32, Win32cr::Foundation::HRESULT),
-    get_item_floating_rect : Proc(ITfLangBarEventSink*, UInt32, LibC::GUID*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarEventSinkVtable
+    getter query_interface : Proc(ITfLangBarEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarEventSink*, UInt32)
+    getter release : Proc(ITfLangBarEventSink*, UInt32)
+    getter on_set_focus : Proc(ITfLangBarEventSink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_thread_terminate : Proc(ITfLangBarEventSink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_thread_item_change : Proc(ITfLangBarEventSink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_modal_input : Proc(ITfLangBarEventSink*, UInt32, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter show_floating : Proc(ITfLangBarEventSink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_item_floating_rect : Proc(ITfLangBarEventSink*, UInt32, LibC::GUID*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_set_focus, @on_thread_terminate, @on_thread_item_change, @on_modal_input, @show_floating, @get_item_floating_rect)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarEventSink, lpVtbl : ITfLangBarEventSinkVtable* do
+  struct ITfLangBarEventSink
     GUID = LibC::GUID.new(0x18a4e900_u32, 0xe0ae_u16, 0x11d2_u16, StaticArray[0xaf_u8, 0xdd_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfLangBarEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1551,17 +1583,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarItemSinkVtable,
-    query_interface : Proc(ITfLangBarItemSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarItemSink*, UInt32),
-    release : Proc(ITfLangBarItemSink*, UInt32),
-    on_update : Proc(ITfLangBarItemSink*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarItemSinkVtable
+    getter query_interface : Proc(ITfLangBarItemSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarItemSink*, UInt32)
+    getter release : Proc(ITfLangBarItemSink*, UInt32)
+    getter on_update : Proc(ITfLangBarItemSink*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_update)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarItemSink, lpVtbl : ITfLangBarItemSinkVtable* do
+  struct ITfLangBarItemSink
     GUID = LibC::GUID.new(0x57dbe1a0_u32, 0xde25_u16, 0x11d2_u16, StaticArray[0xaf_u8, 0xdd_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfLangBarItemSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarItemSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1578,20 +1614,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfLangBarItemsVtable,
-    query_interface : Proc(IEnumTfLangBarItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfLangBarItems*, UInt32),
-    release : Proc(IEnumTfLangBarItems*, UInt32),
-    clone : Proc(IEnumTfLangBarItems*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfLangBarItems*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfLangBarItems*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfLangBarItems*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfLangBarItemsVtable
+    getter query_interface : Proc(IEnumTfLangBarItems*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfLangBarItems*, UInt32)
+    getter release : Proc(IEnumTfLangBarItems*, UInt32)
+    getter clone : Proc(IEnumTfLangBarItems*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfLangBarItems*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfLangBarItems*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfLangBarItems*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfLangBarItems, lpVtbl : IEnumTfLangBarItemsVtable* do
+  struct IEnumTfLangBarItems
     GUID = LibC::GUID.new(0x583f34d0_u32, 0xde25_u16, 0x11d2_u16, StaticArray[0xaf_u8, 0xdd_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : IEnumTfLangBarItemsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfLangBarItems*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1617,28 +1657,32 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarItemMgrVtable,
-    query_interface : Proc(ITfLangBarItemMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarItemMgr*, UInt32),
-    release : Proc(ITfLangBarItemMgr*, UInt32),
-    enum_items : Proc(ITfLangBarItemMgr*, Void**, Win32cr::Foundation::HRESULT),
-    get_item : Proc(ITfLangBarItemMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_item : Proc(ITfLangBarItemMgr*, Void*, Win32cr::Foundation::HRESULT),
-    remove_item : Proc(ITfLangBarItemMgr*, Void*, Win32cr::Foundation::HRESULT),
-    advise_item_sink : Proc(ITfLangBarItemMgr*, Void*, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    unadvise_item_sink : Proc(ITfLangBarItemMgr*, UInt32, Win32cr::Foundation::HRESULT),
-    get_item_floating_rect : Proc(ITfLangBarItemMgr*, UInt32, LibC::GUID*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_items_status : Proc(ITfLangBarItemMgr*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item_num : Proc(ITfLangBarItemMgr*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_items : Proc(ITfLangBarItemMgr*, UInt32, Void**, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    advise_items_sink : Proc(ITfLangBarItemMgr*, UInt32, Void**, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise_items_sink : Proc(ITfLangBarItemMgr*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarItemMgrVtable
+    getter query_interface : Proc(ITfLangBarItemMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarItemMgr*, UInt32)
+    getter release : Proc(ITfLangBarItemMgr*, UInt32)
+    getter enum_items : Proc(ITfLangBarItemMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(ITfLangBarItemMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_item : Proc(ITfLangBarItemMgr*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_item : Proc(ITfLangBarItemMgr*, Void*, Win32cr::Foundation::HRESULT)
+    getter advise_item_sink : Proc(ITfLangBarItemMgr*, Void*, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter unadvise_item_sink : Proc(ITfLangBarItemMgr*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_item_floating_rect : Proc(ITfLangBarItemMgr*, UInt32, LibC::GUID*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_items_status : Proc(ITfLangBarItemMgr*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item_num : Proc(ITfLangBarItemMgr*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_items : Proc(ITfLangBarItemMgr*, UInt32, Void**, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter advise_items_sink : Proc(ITfLangBarItemMgr*, UInt32, Void**, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise_items_sink : Proc(ITfLangBarItemMgr*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_items, @get_item, @add_item, @remove_item, @advise_item_sink, @unadvise_item_sink, @get_item_floating_rect, @get_items_status, @get_item_num, @get_items, @advise_items_sink, @unadvise_items_sink)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarItemMgr, lpVtbl : ITfLangBarItemMgrVtable* do
+  struct ITfLangBarItemMgr
     GUID = LibC::GUID.new(0xba468c55_u32, 0x9956_u16, 0x4fb1_u16, StaticArray[0xa5_u8, 0x9d_u8, 0x52_u8, 0xa7_u8, 0xdd_u8, 0x7c_u8, 0xc6_u8, 0xaa_u8])
+    getter lpVtbl : ITfLangBarItemMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarItemMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1688,20 +1732,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarItemVtable,
-    query_interface : Proc(ITfLangBarItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarItem*, UInt32),
-    release : Proc(ITfLangBarItem*, UInt32),
-    get_info : Proc(ITfLangBarItem*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITfLangBarItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfLangBarItem*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_tooltip_string : Proc(ITfLangBarItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarItemVtable
+    getter query_interface : Proc(ITfLangBarItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarItem*, UInt32)
+    getter release : Proc(ITfLangBarItem*, UInt32)
+    getter get_info : Proc(ITfLangBarItem*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITfLangBarItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfLangBarItem*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_tooltip_string : Proc(ITfLangBarItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_info, @get_status, @show, @get_tooltip_string)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarItem, lpVtbl : ITfLangBarItemVtable* do
+  struct ITfLangBarItem
     GUID = LibC::GUID.new(0x73540d69_u32, 0xedeb_u16, 0x4ee9_u16, StaticArray[0x96_u8, 0xc9_u8, 0x23_u8, 0xaa_u8, 0x30_u8, 0xb2_u8, 0x59_u8, 0x16_u8])
+    getter lpVtbl : ITfLangBarItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1727,18 +1775,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfSystemLangBarItemSinkVtable,
-    query_interface : Proc(ITfSystemLangBarItemSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfSystemLangBarItemSink*, UInt32),
-    release : Proc(ITfSystemLangBarItemSink*, UInt32),
-    init_menu : Proc(ITfSystemLangBarItemSink*, Void*, Win32cr::Foundation::HRESULT),
-    on_menu_select : Proc(ITfSystemLangBarItemSink*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfSystemLangBarItemSinkVtable
+    getter query_interface : Proc(ITfSystemLangBarItemSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfSystemLangBarItemSink*, UInt32)
+    getter release : Proc(ITfSystemLangBarItemSink*, UInt32)
+    getter init_menu : Proc(ITfSystemLangBarItemSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_menu_select : Proc(ITfSystemLangBarItemSink*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init_menu, @on_menu_select)
+    end
+  end
 
   @[Extern]
-  record ITfSystemLangBarItemSink, lpVtbl : ITfSystemLangBarItemSinkVtable* do
+  struct ITfSystemLangBarItemSink
     GUID = LibC::GUID.new(0x1449d9ab_u32, 0x13cf_u16, 0x4687_u16, StaticArray[0xaa_u8, 0x3e_u8, 0x8d_u8, 0x8b_u8, 0x18_u8, 0x57_u8, 0x43_u8, 0x96_u8])
+    getter lpVtbl : ITfSystemLangBarItemSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfSystemLangBarItemSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1758,18 +1810,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfSystemLangBarItemVtable,
-    query_interface : Proc(ITfSystemLangBarItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfSystemLangBarItem*, UInt32),
-    release : Proc(ITfSystemLangBarItem*, UInt32),
-    set_icon : Proc(ITfSystemLangBarItem*, Win32cr::UI::WindowsAndMessaging::HICON, Win32cr::Foundation::HRESULT),
-    set_tooltip_string : Proc(ITfSystemLangBarItem*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfSystemLangBarItemVtable
+    getter query_interface : Proc(ITfSystemLangBarItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfSystemLangBarItem*, UInt32)
+    getter release : Proc(ITfSystemLangBarItem*, UInt32)
+    getter set_icon : Proc(ITfSystemLangBarItem*, Win32cr::UI::WindowsAndMessaging::HICON, Win32cr::Foundation::HRESULT)
+    getter set_tooltip_string : Proc(ITfSystemLangBarItem*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_icon, @set_tooltip_string)
+    end
+  end
 
   @[Extern]
-  record ITfSystemLangBarItem, lpVtbl : ITfSystemLangBarItemVtable* do
+  struct ITfSystemLangBarItem
     GUID = LibC::GUID.new(0x1e13e9ec_u32, 0x6b33_u16, 0x4d4a_u16, StaticArray[0xb5_u8, 0xeb_u8, 0x8a_u8, 0x92_u8, 0xf0_u8, 0x29_u8, 0xf3_u8, 0x56_u8])
+    getter lpVtbl : ITfSystemLangBarItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfSystemLangBarItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1789,18 +1845,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfSystemLangBarItemTextVtable,
-    query_interface : Proc(ITfSystemLangBarItemText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfSystemLangBarItemText*, UInt32),
-    release : Proc(ITfSystemLangBarItemText*, UInt32),
-    set_item_text : Proc(ITfSystemLangBarItemText*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_item_text : Proc(ITfSystemLangBarItemText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITfSystemLangBarItemTextVtable
+    getter query_interface : Proc(ITfSystemLangBarItemText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfSystemLangBarItemText*, UInt32)
+    getter release : Proc(ITfSystemLangBarItemText*, UInt32)
+    getter set_item_text : Proc(ITfSystemLangBarItemText*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_item_text : Proc(ITfSystemLangBarItemText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_item_text, @get_item_text)
+    end
+  end
 
   @[Extern]
-  record ITfSystemLangBarItemText, lpVtbl : ITfSystemLangBarItemTextVtable* do
+  struct ITfSystemLangBarItemText
     GUID = LibC::GUID.new(0x5c4ce0e5_u32, 0xba49_u16, 0x4b52_u16, StaticArray[0xac_u8, 0x6b_u8, 0x3b_u8, 0x39_u8, 0x7b_u8, 0x4f_u8, 0x70_u8, 0x1f_u8])
+    getter lpVtbl : ITfSystemLangBarItemTextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfSystemLangBarItemText*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1820,18 +1880,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfSystemDeviceTypeLangBarItemVtable,
-    query_interface : Proc(ITfSystemDeviceTypeLangBarItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfSystemDeviceTypeLangBarItem*, UInt32),
-    release : Proc(ITfSystemDeviceTypeLangBarItem*, UInt32),
-    set_icon_mode : Proc(ITfSystemDeviceTypeLangBarItem*, Win32cr::UI::TextServices::LANG_BAR_ITEM_ICON_MODE_FLAGS, Win32cr::Foundation::HRESULT),
-    get_icon_mode : Proc(ITfSystemDeviceTypeLangBarItem*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITfSystemDeviceTypeLangBarItemVtable
+    getter query_interface : Proc(ITfSystemDeviceTypeLangBarItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfSystemDeviceTypeLangBarItem*, UInt32)
+    getter release : Proc(ITfSystemDeviceTypeLangBarItem*, UInt32)
+    getter set_icon_mode : Proc(ITfSystemDeviceTypeLangBarItem*, Win32cr::UI::TextServices::LANG_BAR_ITEM_ICON_MODE_FLAGS, Win32cr::Foundation::HRESULT)
+    getter get_icon_mode : Proc(ITfSystemDeviceTypeLangBarItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_icon_mode, @get_icon_mode)
+    end
+  end
 
   @[Extern]
-  record ITfSystemDeviceTypeLangBarItem, lpVtbl : ITfSystemDeviceTypeLangBarItemVtable* do
+  struct ITfSystemDeviceTypeLangBarItem
     GUID = LibC::GUID.new(0x45672eb9_u32, 0x9059_u16, 0x46a2_u16, StaticArray[0x83_u8, 0x8d_u8, 0x45_u8, 0x30_u8, 0x35_u8, 0x5f_u8, 0x6a_u8, 0x77_u8])
+    getter lpVtbl : ITfSystemDeviceTypeLangBarItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfSystemDeviceTypeLangBarItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1851,25 +1915,29 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarItemButtonVtable,
-    query_interface : Proc(ITfLangBarItemButton*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarItemButton*, UInt32),
-    release : Proc(ITfLangBarItemButton*, UInt32),
-    get_info : Proc(ITfLangBarItemButton*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITfLangBarItemButton*, UInt32*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfLangBarItemButton*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_tooltip_string : Proc(ITfLangBarItemButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    on_click : Proc(ITfLangBarItemButton*, Win32cr::UI::TextServices::TfLBIClick, Win32cr::Foundation::POINT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    init_menu : Proc(ITfLangBarItemButton*, Void*, Win32cr::Foundation::HRESULT),
-    on_menu_select : Proc(ITfLangBarItemButton*, UInt32, Win32cr::Foundation::HRESULT),
-    get_icon : Proc(ITfLangBarItemButton*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITfLangBarItemButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarItemButtonVtable
+    getter query_interface : Proc(ITfLangBarItemButton*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarItemButton*, UInt32)
+    getter release : Proc(ITfLangBarItemButton*, UInt32)
+    getter get_info : Proc(ITfLangBarItemButton*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITfLangBarItemButton*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfLangBarItemButton*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_tooltip_string : Proc(ITfLangBarItemButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter on_click : Proc(ITfLangBarItemButton*, Win32cr::UI::TextServices::TfLBIClick, Win32cr::Foundation::POINT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter init_menu : Proc(ITfLangBarItemButton*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_menu_select : Proc(ITfLangBarItemButton*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_icon : Proc(ITfLangBarItemButton*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITfLangBarItemButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_info, @get_status, @show, @get_tooltip_string, @on_click, @init_menu, @on_menu_select, @get_icon, @get_text)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarItemButton, lpVtbl : ITfLangBarItemButtonVtable* do
+  struct ITfLangBarItemButton
     GUID = LibC::GUID.new(0x28c7f1d0_u32, 0xde25_u16, 0x11d2_u16, StaticArray[0xaf_u8, 0xdd_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfLangBarItemButtonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarItemButton*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1910,26 +1978,30 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarItemBitmapButtonVtable,
-    query_interface : Proc(ITfLangBarItemBitmapButton*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarItemBitmapButton*, UInt32),
-    release : Proc(ITfLangBarItemBitmapButton*, UInt32),
-    get_info : Proc(ITfLangBarItemBitmapButton*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITfLangBarItemBitmapButton*, UInt32*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfLangBarItemBitmapButton*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_tooltip_string : Proc(ITfLangBarItemBitmapButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    on_click : Proc(ITfLangBarItemBitmapButton*, Win32cr::UI::TextServices::TfLBIClick, Win32cr::Foundation::POINT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    init_menu : Proc(ITfLangBarItemBitmapButton*, Void*, Win32cr::Foundation::HRESULT),
-    on_menu_select : Proc(ITfLangBarItemBitmapButton*, UInt32, Win32cr::Foundation::HRESULT),
-    get_preferred_size : Proc(ITfLangBarItemBitmapButton*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    draw_bitmap : Proc(ITfLangBarItemBitmapButton*, Int32, Int32, UInt32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(ITfLangBarItemBitmapButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarItemBitmapButtonVtable
+    getter query_interface : Proc(ITfLangBarItemBitmapButton*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarItemBitmapButton*, UInt32)
+    getter release : Proc(ITfLangBarItemBitmapButton*, UInt32)
+    getter get_info : Proc(ITfLangBarItemBitmapButton*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITfLangBarItemBitmapButton*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfLangBarItemBitmapButton*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_tooltip_string : Proc(ITfLangBarItemBitmapButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter on_click : Proc(ITfLangBarItemBitmapButton*, Win32cr::UI::TextServices::TfLBIClick, Win32cr::Foundation::POINT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter init_menu : Proc(ITfLangBarItemBitmapButton*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_menu_select : Proc(ITfLangBarItemBitmapButton*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_preferred_size : Proc(ITfLangBarItemBitmapButton*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter draw_bitmap : Proc(ITfLangBarItemBitmapButton*, Int32, Int32, UInt32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(ITfLangBarItemBitmapButton*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_info, @get_status, @show, @get_tooltip_string, @on_click, @init_menu, @on_menu_select, @get_preferred_size, @draw_bitmap, @get_text)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarItemBitmapButton, lpVtbl : ITfLangBarItemBitmapButtonVtable* do
+  struct ITfLangBarItemBitmapButton
     GUID = LibC::GUID.new(0xa26a0525_u32, 0x3fae_u16, 0x4fa0_u16, StaticArray[0x89_u8, 0xee_u8, 0x88_u8, 0xa9_u8, 0x64_u8, 0xf9_u8, 0xf1_u8, 0xb5_u8])
+    getter lpVtbl : ITfLangBarItemBitmapButtonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarItemBitmapButton*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1973,23 +2045,27 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarItemBitmapVtable,
-    query_interface : Proc(ITfLangBarItemBitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarItemBitmap*, UInt32),
-    release : Proc(ITfLangBarItemBitmap*, UInt32),
-    get_info : Proc(ITfLangBarItemBitmap*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITfLangBarItemBitmap*, UInt32*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfLangBarItemBitmap*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_tooltip_string : Proc(ITfLangBarItemBitmap*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    on_click : Proc(ITfLangBarItemBitmap*, Win32cr::UI::TextServices::TfLBIClick, Win32cr::Foundation::POINT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_preferred_size : Proc(ITfLangBarItemBitmap*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    draw_bitmap : Proc(ITfLangBarItemBitmap*, Int32, Int32, UInt32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarItemBitmapVtable
+    getter query_interface : Proc(ITfLangBarItemBitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarItemBitmap*, UInt32)
+    getter release : Proc(ITfLangBarItemBitmap*, UInt32)
+    getter get_info : Proc(ITfLangBarItemBitmap*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITfLangBarItemBitmap*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfLangBarItemBitmap*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_tooltip_string : Proc(ITfLangBarItemBitmap*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter on_click : Proc(ITfLangBarItemBitmap*, Win32cr::UI::TextServices::TfLBIClick, Win32cr::Foundation::POINT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_preferred_size : Proc(ITfLangBarItemBitmap*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter draw_bitmap : Proc(ITfLangBarItemBitmap*, Int32, Int32, UInt32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_info, @get_status, @show, @get_tooltip_string, @on_click, @get_preferred_size, @draw_bitmap)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarItemBitmap, lpVtbl : ITfLangBarItemBitmapVtable* do
+  struct ITfLangBarItemBitmap
     GUID = LibC::GUID.new(0x73830352_u32, 0xd722_u16, 0x4179_u16, StaticArray[0xad_u8, 0xa5_u8, 0xf0_u8, 0x45_u8, 0xc9_u8, 0x8d_u8, 0xf3_u8, 0x55_u8])
+    getter lpVtbl : ITfLangBarItemBitmapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarItemBitmap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2024,23 +2100,27 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLangBarItemBalloonVtable,
-    query_interface : Proc(ITfLangBarItemBalloon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLangBarItemBalloon*, UInt32),
-    release : Proc(ITfLangBarItemBalloon*, UInt32),
-    get_info : Proc(ITfLangBarItemBalloon*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITfLangBarItemBalloon*, UInt32*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfLangBarItemBalloon*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_tooltip_string : Proc(ITfLangBarItemBalloon*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    on_click : Proc(ITfLangBarItemBalloon*, Win32cr::UI::TextServices::TfLBIClick, Win32cr::Foundation::POINT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_preferred_size : Proc(ITfLangBarItemBalloon*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    get_balloon_info : Proc(ITfLangBarItemBalloon*, Win32cr::UI::TextServices::TF_LBBALLOONINFO*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLangBarItemBalloonVtable
+    getter query_interface : Proc(ITfLangBarItemBalloon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLangBarItemBalloon*, UInt32)
+    getter release : Proc(ITfLangBarItemBalloon*, UInt32)
+    getter get_info : Proc(ITfLangBarItemBalloon*, Win32cr::UI::TextServices::TF_LANGBARITEMINFO*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITfLangBarItemBalloon*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfLangBarItemBalloon*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_tooltip_string : Proc(ITfLangBarItemBalloon*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter on_click : Proc(ITfLangBarItemBalloon*, Win32cr::UI::TextServices::TfLBIClick, Win32cr::Foundation::POINT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_preferred_size : Proc(ITfLangBarItemBalloon*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter get_balloon_info : Proc(ITfLangBarItemBalloon*, Win32cr::UI::TextServices::TF_LBBALLOONINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_info, @get_status, @show, @get_tooltip_string, @on_click, @get_preferred_size, @get_balloon_info)
+    end
+  end
 
   @[Extern]
-  record ITfLangBarItemBalloon, lpVtbl : ITfLangBarItemBalloonVtable* do
+  struct ITfLangBarItemBalloon
     GUID = LibC::GUID.new(0x1c2d285_u32, 0xd3c7_u16, 0x4b7b_u16, StaticArray[0xb5_u8, 0xb5_u8, 0xd9_u8, 0x74_u8, 0x11_u8, 0xd0_u8, 0xc2_u8, 0x83_u8])
+    getter lpVtbl : ITfLangBarItemBalloonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLangBarItemBalloon*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2075,17 +2155,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfMenuVtable,
-    query_interface : Proc(ITfMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfMenu*, UInt32),
-    release : Proc(ITfMenu*, UInt32),
-    add_menu_item : Proc(ITfMenu*, UInt32, UInt32, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfMenuVtable
+    getter query_interface : Proc(ITfMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfMenu*, UInt32)
+    getter release : Proc(ITfMenu*, UInt32)
+    getter add_menu_item : Proc(ITfMenu*, UInt32, UInt32, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_menu_item)
+    end
+  end
 
   @[Extern]
-  record ITfMenu, lpVtbl : ITfMenuVtable* do
+  struct ITfMenu
     GUID = LibC::GUID.new(0x6f8a98e4_u32, 0xaaa0_u16, 0x4f15_u16, StaticArray[0x8c_u8, 0x5b_u8, 0x7_u8, 0xe0_u8, 0xdf_u8, 0xa_u8, 0x3d_u8, 0xd8_u8])
+    getter lpVtbl : ITfMenuVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfMenu*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2102,27 +2186,31 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfThreadMgrVtable,
-    query_interface : Proc(ITfThreadMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfThreadMgr*, UInt32),
-    release : Proc(ITfThreadMgr*, UInt32),
-    activate : Proc(ITfThreadMgr*, UInt32*, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(ITfThreadMgr*, Win32cr::Foundation::HRESULT),
-    create_document_mgr : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT),
-    enum_document_mgrs : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT),
-    get_focus : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT),
-    set_focus : Proc(ITfThreadMgr*, Void*, Win32cr::Foundation::HRESULT),
-    associate_focus : Proc(ITfThreadMgr*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT),
-    is_thread_focus : Proc(ITfThreadMgr*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_provider : Proc(ITfThreadMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_function_providers : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT),
-    get_global_compartment : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfThreadMgrVtable
+    getter query_interface : Proc(ITfThreadMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfThreadMgr*, UInt32)
+    getter release : Proc(ITfThreadMgr*, UInt32)
+    getter activate : Proc(ITfThreadMgr*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(ITfThreadMgr*, Win32cr::Foundation::HRESULT)
+    getter create_document_mgr : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_document_mgrs : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focus : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_focus : Proc(ITfThreadMgr*, Void*, Win32cr::Foundation::HRESULT)
+    getter associate_focus : Proc(ITfThreadMgr*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_thread_focus : Proc(ITfThreadMgr*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_provider : Proc(ITfThreadMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_function_providers : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_global_compartment : Proc(ITfThreadMgr*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @deactivate, @create_document_mgr, @enum_document_mgrs, @get_focus, @set_focus, @associate_focus, @is_thread_focus, @get_function_provider, @enum_function_providers, @get_global_compartment)
+    end
+  end
 
   @[Extern]
-  record ITfThreadMgr, lpVtbl : ITfThreadMgrVtable* do
+  struct ITfThreadMgr
     GUID = LibC::GUID.new(0xaa80e801_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfThreadMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfThreadMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2169,29 +2257,33 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfThreadMgrExVtable,
-    query_interface : Proc(ITfThreadMgrEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfThreadMgrEx*, UInt32),
-    release : Proc(ITfThreadMgrEx*, UInt32),
-    activate : Proc(ITfThreadMgrEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(ITfThreadMgrEx*, Win32cr::Foundation::HRESULT),
-    create_document_mgr : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT),
-    enum_document_mgrs : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_focus : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT),
-    set_focus : Proc(ITfThreadMgrEx*, Void*, Win32cr::Foundation::HRESULT),
-    associate_focus : Proc(ITfThreadMgrEx*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT),
-    is_thread_focus : Proc(ITfThreadMgrEx*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_provider : Proc(ITfThreadMgrEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_function_providers : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_global_compartment : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT),
-    activate_ex : Proc(ITfThreadMgrEx*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_active_flags : Proc(ITfThreadMgrEx*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITfThreadMgrExVtable
+    getter query_interface : Proc(ITfThreadMgrEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfThreadMgrEx*, UInt32)
+    getter release : Proc(ITfThreadMgrEx*, UInt32)
+    getter activate : Proc(ITfThreadMgrEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(ITfThreadMgrEx*, Win32cr::Foundation::HRESULT)
+    getter create_document_mgr : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_document_mgrs : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focus : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_focus : Proc(ITfThreadMgrEx*, Void*, Win32cr::Foundation::HRESULT)
+    getter associate_focus : Proc(ITfThreadMgrEx*, Win32cr::Foundation::HWND, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_thread_focus : Proc(ITfThreadMgrEx*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_provider : Proc(ITfThreadMgrEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_function_providers : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_global_compartment : Proc(ITfThreadMgrEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter activate_ex : Proc(ITfThreadMgrEx*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_active_flags : Proc(ITfThreadMgrEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @deactivate, @create_document_mgr, @enum_document_mgrs, @get_focus, @set_focus, @associate_focus, @is_thread_focus, @get_function_provider, @enum_function_providers, @get_global_compartment, @activate_ex, @get_active_flags)
+    end
+  end
 
   @[Extern]
-  record ITfThreadMgrEx, lpVtbl : ITfThreadMgrExVtable* do
+  struct ITfThreadMgrEx
     GUID = LibC::GUID.new(0x3e90ade3_u32, 0x7594_u16, 0x4cb0_u16, StaticArray[0xbb_u8, 0x58_u8, 0x69_u8, 0x62_u8, 0x8f_u8, 0x5f_u8, 0x45_u8, 0x8c_u8])
+    getter lpVtbl : ITfThreadMgrExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfThreadMgrEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2244,30 +2336,34 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfThreadMgr2Vtable,
-    query_interface : Proc(ITfThreadMgr2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfThreadMgr2*, UInt32),
-    release : Proc(ITfThreadMgr2*, UInt32),
-    activate : Proc(ITfThreadMgr2*, UInt32*, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(ITfThreadMgr2*, Win32cr::Foundation::HRESULT),
-    create_document_mgr : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT),
-    enum_document_mgrs : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT),
-    get_focus : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT),
-    set_focus : Proc(ITfThreadMgr2*, Void*, Win32cr::Foundation::HRESULT),
-    is_thread_focus : Proc(ITfThreadMgr2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_function_provider : Proc(ITfThreadMgr2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_function_providers : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT),
-    get_global_compartment : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT),
-    activate_ex : Proc(ITfThreadMgr2*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_active_flags : Proc(ITfThreadMgr2*, UInt32*, Win32cr::Foundation::HRESULT),
-    suspend_keystroke_handling : Proc(ITfThreadMgr2*, Win32cr::Foundation::HRESULT),
-    resume_keystroke_handling : Proc(ITfThreadMgr2*, Win32cr::Foundation::HRESULT)
-
+  struct ITfThreadMgr2Vtable
+    getter query_interface : Proc(ITfThreadMgr2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfThreadMgr2*, UInt32)
+    getter release : Proc(ITfThreadMgr2*, UInt32)
+    getter activate : Proc(ITfThreadMgr2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(ITfThreadMgr2*, Win32cr::Foundation::HRESULT)
+    getter create_document_mgr : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_document_mgrs : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focus : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_focus : Proc(ITfThreadMgr2*, Void*, Win32cr::Foundation::HRESULT)
+    getter is_thread_focus : Proc(ITfThreadMgr2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_function_provider : Proc(ITfThreadMgr2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_function_providers : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_global_compartment : Proc(ITfThreadMgr2*, Void**, Win32cr::Foundation::HRESULT)
+    getter activate_ex : Proc(ITfThreadMgr2*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_active_flags : Proc(ITfThreadMgr2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter suspend_keystroke_handling : Proc(ITfThreadMgr2*, Win32cr::Foundation::HRESULT)
+    getter resume_keystroke_handling : Proc(ITfThreadMgr2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @deactivate, @create_document_mgr, @enum_document_mgrs, @get_focus, @set_focus, @is_thread_focus, @get_function_provider, @enum_function_providers, @get_global_compartment, @activate_ex, @get_active_flags, @suspend_keystroke_handling, @resume_keystroke_handling)
+    end
+  end
 
   @[Extern]
-  record ITfThreadMgr2, lpVtbl : ITfThreadMgr2Vtable* do
+  struct ITfThreadMgr2
     GUID = LibC::GUID.new(0xab198ef_u32, 0x6477_u16, 0x4ee8_u16, StaticArray[0x88_u8, 0x12_u8, 0x67_u8, 0x80_u8, 0xed_u8, 0xb8_u8, 0x2d_u8, 0x5e_u8])
+    getter lpVtbl : ITfThreadMgr2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfThreadMgr2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2323,21 +2419,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfThreadMgrEventSinkVtable,
-    query_interface : Proc(ITfThreadMgrEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfThreadMgrEventSink*, UInt32),
-    release : Proc(ITfThreadMgrEventSink*, UInt32),
-    on_init_document_mgr : Proc(ITfThreadMgrEventSink*, Void*, Win32cr::Foundation::HRESULT),
-    on_uninit_document_mgr : Proc(ITfThreadMgrEventSink*, Void*, Win32cr::Foundation::HRESULT),
-    on_set_focus : Proc(ITfThreadMgrEventSink*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_push_context : Proc(ITfThreadMgrEventSink*, Void*, Win32cr::Foundation::HRESULT),
-    on_pop_context : Proc(ITfThreadMgrEventSink*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfThreadMgrEventSinkVtable
+    getter query_interface : Proc(ITfThreadMgrEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfThreadMgrEventSink*, UInt32)
+    getter release : Proc(ITfThreadMgrEventSink*, UInt32)
+    getter on_init_document_mgr : Proc(ITfThreadMgrEventSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_uninit_document_mgr : Proc(ITfThreadMgrEventSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_set_focus : Proc(ITfThreadMgrEventSink*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_push_context : Proc(ITfThreadMgrEventSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_pop_context : Proc(ITfThreadMgrEventSink*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_init_document_mgr, @on_uninit_document_mgr, @on_set_focus, @on_push_context, @on_pop_context)
+    end
+  end
 
   @[Extern]
-  record ITfThreadMgrEventSink, lpVtbl : ITfThreadMgrEventSinkVtable* do
+  struct ITfThreadMgrEventSink
     GUID = LibC::GUID.new(0xaa80e80e_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfThreadMgrEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfThreadMgrEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2366,18 +2466,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfConfigureSystemKeystrokeFeedVtable,
-    query_interface : Proc(ITfConfigureSystemKeystrokeFeed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfConfigureSystemKeystrokeFeed*, UInt32),
-    release : Proc(ITfConfigureSystemKeystrokeFeed*, UInt32),
-    disable_system_keystroke_feed : Proc(ITfConfigureSystemKeystrokeFeed*, Win32cr::Foundation::HRESULT),
-    enable_system_keystroke_feed : Proc(ITfConfigureSystemKeystrokeFeed*, Win32cr::Foundation::HRESULT)
-
+  struct ITfConfigureSystemKeystrokeFeedVtable
+    getter query_interface : Proc(ITfConfigureSystemKeystrokeFeed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfConfigureSystemKeystrokeFeed*, UInt32)
+    getter release : Proc(ITfConfigureSystemKeystrokeFeed*, UInt32)
+    getter disable_system_keystroke_feed : Proc(ITfConfigureSystemKeystrokeFeed*, Win32cr::Foundation::HRESULT)
+    getter enable_system_keystroke_feed : Proc(ITfConfigureSystemKeystrokeFeed*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @disable_system_keystroke_feed, @enable_system_keystroke_feed)
+    end
+  end
 
   @[Extern]
-  record ITfConfigureSystemKeystrokeFeed, lpVtbl : ITfConfigureSystemKeystrokeFeedVtable* do
+  struct ITfConfigureSystemKeystrokeFeed
     GUID = LibC::GUID.new(0xd2c969a_u32, 0xbc9c_u16, 0x437c_u16, StaticArray[0x84_u8, 0xee_u8, 0x95_u8, 0x1c_u8, 0x49_u8, 0xb1_u8, 0xa7_u8, 0x64_u8])
+    getter lpVtbl : ITfConfigureSystemKeystrokeFeedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfConfigureSystemKeystrokeFeed*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2397,20 +2501,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfDocumentMgrsVtable,
-    query_interface : Proc(IEnumTfDocumentMgrs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfDocumentMgrs*, UInt32),
-    release : Proc(IEnumTfDocumentMgrs*, UInt32),
-    clone : Proc(IEnumTfDocumentMgrs*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfDocumentMgrs*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfDocumentMgrs*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfDocumentMgrs*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfDocumentMgrsVtable
+    getter query_interface : Proc(IEnumTfDocumentMgrs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfDocumentMgrs*, UInt32)
+    getter release : Proc(IEnumTfDocumentMgrs*, UInt32)
+    getter clone : Proc(IEnumTfDocumentMgrs*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfDocumentMgrs*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfDocumentMgrs*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfDocumentMgrs*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfDocumentMgrs, lpVtbl : IEnumTfDocumentMgrsVtable* do
+  struct IEnumTfDocumentMgrs
     GUID = LibC::GUID.new(0xaa80e808_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : IEnumTfDocumentMgrsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfDocumentMgrs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2436,22 +2544,26 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfDocumentMgrVtable,
-    query_interface : Proc(ITfDocumentMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfDocumentMgr*, UInt32),
-    release : Proc(ITfDocumentMgr*, UInt32),
-    create_context : Proc(ITfDocumentMgr*, UInt32, UInt32, Void*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    push : Proc(ITfDocumentMgr*, Void*, Win32cr::Foundation::HRESULT),
-    pop : Proc(ITfDocumentMgr*, UInt32, Win32cr::Foundation::HRESULT),
-    get_top : Proc(ITfDocumentMgr*, Void**, Win32cr::Foundation::HRESULT),
-    get_base : Proc(ITfDocumentMgr*, Void**, Win32cr::Foundation::HRESULT),
-    enum_contexts : Proc(ITfDocumentMgr*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfDocumentMgrVtable
+    getter query_interface : Proc(ITfDocumentMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfDocumentMgr*, UInt32)
+    getter release : Proc(ITfDocumentMgr*, UInt32)
+    getter create_context : Proc(ITfDocumentMgr*, UInt32, UInt32, Void*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter push : Proc(ITfDocumentMgr*, Void*, Win32cr::Foundation::HRESULT)
+    getter pop : Proc(ITfDocumentMgr*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_top : Proc(ITfDocumentMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_base : Proc(ITfDocumentMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_contexts : Proc(ITfDocumentMgr*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_context, @push, @pop, @get_top, @get_base, @enum_contexts)
+    end
+  end
 
   @[Extern]
-  record ITfDocumentMgr, lpVtbl : ITfDocumentMgrVtable* do
+  struct ITfDocumentMgr
     GUID = LibC::GUID.new(0xaa80e7f4_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfDocumentMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfDocumentMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2483,20 +2595,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfContextsVtable,
-    query_interface : Proc(IEnumTfContexts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfContexts*, UInt32),
-    release : Proc(IEnumTfContexts*, UInt32),
-    clone : Proc(IEnumTfContexts*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfContexts*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfContexts*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfContexts*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfContextsVtable
+    getter query_interface : Proc(IEnumTfContexts*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfContexts*, UInt32)
+    getter release : Proc(IEnumTfContexts*, UInt32)
+    getter clone : Proc(IEnumTfContexts*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfContexts*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfContexts*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfContexts*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfContexts, lpVtbl : IEnumTfContextsVtable* do
+  struct IEnumTfContexts
     GUID = LibC::GUID.new(0x8f1a7ea6_u32, 0x1654_u16, 0x4502_u16, StaticArray[0xa8_u8, 0x6e_u8, 0xb2_u8, 0x90_u8, 0x23_u8, 0x44_u8, 0xd5_u8, 0x7_u8])
+    getter lpVtbl : IEnumTfContextsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfContexts*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2522,18 +2638,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCompositionViewVtable,
-    query_interface : Proc(ITfCompositionView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCompositionView*, UInt32),
-    release : Proc(ITfCompositionView*, UInt32),
-    get_owner_clsid : Proc(ITfCompositionView*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_range : Proc(ITfCompositionView*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfCompositionViewVtable
+    getter query_interface : Proc(ITfCompositionView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCompositionView*, UInt32)
+    getter release : Proc(ITfCompositionView*, UInt32)
+    getter get_owner_clsid : Proc(ITfCompositionView*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_range : Proc(ITfCompositionView*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner_clsid, @get_range)
+    end
+  end
 
   @[Extern]
-  record ITfCompositionView, lpVtbl : ITfCompositionViewVtable* do
+  struct ITfCompositionView
     GUID = LibC::GUID.new(0xd7540241_u32, 0xf9a1_u16, 0x4364_u16, StaticArray[0xbe_u8, 0xfc_u8, 0xdb_u8, 0xcd_u8, 0x2c_u8, 0x43_u8, 0x95_u8, 0xb7_u8])
+    getter lpVtbl : ITfCompositionViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCompositionView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2553,20 +2673,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumITfCompositionViewVtable,
-    query_interface : Proc(IEnumITfCompositionView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumITfCompositionView*, UInt32),
-    release : Proc(IEnumITfCompositionView*, UInt32),
-    clone : Proc(IEnumITfCompositionView*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumITfCompositionView*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumITfCompositionView*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumITfCompositionView*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumITfCompositionViewVtable
+    getter query_interface : Proc(IEnumITfCompositionView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumITfCompositionView*, UInt32)
+    getter release : Proc(IEnumITfCompositionView*, UInt32)
+    getter clone : Proc(IEnumITfCompositionView*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumITfCompositionView*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumITfCompositionView*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumITfCompositionView*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumITfCompositionView, lpVtbl : IEnumITfCompositionViewVtable* do
+  struct IEnumITfCompositionView
     GUID = LibC::GUID.new(0x5efd22ba_u32, 0x7838_u16, 0x46cb_u16, StaticArray[0x88_u8, 0xe2_u8, 0xca_u8, 0xdb_u8, 0x14_u8, 0x12_u8, 0x4f_u8, 0x8f_u8])
+    getter lpVtbl : IEnumITfCompositionViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumITfCompositionView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2592,20 +2716,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCompositionVtable,
-    query_interface : Proc(ITfComposition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfComposition*, UInt32),
-    release : Proc(ITfComposition*, UInt32),
-    get_range : Proc(ITfComposition*, Void**, Win32cr::Foundation::HRESULT),
-    shift_start : Proc(ITfComposition*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    shift_end : Proc(ITfComposition*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    end_composition : Proc(ITfComposition*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfCompositionVtable
+    getter query_interface : Proc(ITfComposition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfComposition*, UInt32)
+    getter release : Proc(ITfComposition*, UInt32)
+    getter get_range : Proc(ITfComposition*, Void**, Win32cr::Foundation::HRESULT)
+    getter shift_start : Proc(ITfComposition*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter shift_end : Proc(ITfComposition*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter end_composition : Proc(ITfComposition*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_range, @shift_start, @shift_end, @end_composition)
+    end
+  end
 
   @[Extern]
-  record ITfComposition, lpVtbl : ITfCompositionVtable* do
+  struct ITfComposition
     GUID = LibC::GUID.new(0x20168d64_u32, 0x5a8f_u16, 0x4a5a_u16, StaticArray[0xb7_u8, 0xbd_u8, 0xcf_u8, 0xa2_u8, 0x9f_u8, 0x4d_u8, 0xf_u8, 0xd9_u8])
+    getter lpVtbl : ITfCompositionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfComposition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2631,17 +2759,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCompositionSinkVtable,
-    query_interface : Proc(ITfCompositionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCompositionSink*, UInt32),
-    release : Proc(ITfCompositionSink*, UInt32),
-    on_composition_terminated : Proc(ITfCompositionSink*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCompositionSinkVtable
+    getter query_interface : Proc(ITfCompositionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCompositionSink*, UInt32)
+    getter release : Proc(ITfCompositionSink*, UInt32)
+    getter on_composition_terminated : Proc(ITfCompositionSink*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_composition_terminated)
+    end
+  end
 
   @[Extern]
-  record ITfCompositionSink, lpVtbl : ITfCompositionSinkVtable* do
+  struct ITfCompositionSink
     GUID = LibC::GUID.new(0xa781718c_u32, 0x579a_u16, 0x4b15_u16, StaticArray[0xa2_u8, 0x80_u8, 0x32_u8, 0xb8_u8, 0x57_u8, 0x7a_u8, 0xcc_u8, 0x5e_u8])
+    getter lpVtbl : ITfCompositionSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCompositionSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2658,20 +2790,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfContextCompositionVtable,
-    query_interface : Proc(ITfContextComposition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfContextComposition*, UInt32),
-    release : Proc(ITfContextComposition*, UInt32),
-    start_composition : Proc(ITfContextComposition*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    enum_compositions : Proc(ITfContextComposition*, Void**, Win32cr::Foundation::HRESULT),
-    find_composition : Proc(ITfContextComposition*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(ITfContextComposition*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfContextCompositionVtable
+    getter query_interface : Proc(ITfContextComposition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfContextComposition*, UInt32)
+    getter release : Proc(ITfContextComposition*, UInt32)
+    getter start_composition : Proc(ITfContextComposition*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_compositions : Proc(ITfContextComposition*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_composition : Proc(ITfContextComposition*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(ITfContextComposition*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_composition, @enum_compositions, @find_composition, @take_ownership)
+    end
+  end
 
   @[Extern]
-  record ITfContextComposition, lpVtbl : ITfContextCompositionVtable* do
+  struct ITfContextComposition
     GUID = LibC::GUID.new(0xd40c8aae_u32, 0xac92_u16, 0x4fc7_u16, StaticArray[0x9a_u8, 0x11_u8, 0xe_u8, 0xe0_u8, 0xe2_u8, 0x3a_u8, 0xa3_u8, 0x9b_u8])
+    getter lpVtbl : ITfContextCompositionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfContextComposition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2697,21 +2833,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfContextOwnerCompositionServicesVtable,
-    query_interface : Proc(ITfContextOwnerCompositionServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfContextOwnerCompositionServices*, UInt32),
-    release : Proc(ITfContextOwnerCompositionServices*, UInt32),
-    start_composition : Proc(ITfContextOwnerCompositionServices*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    enum_compositions : Proc(ITfContextOwnerCompositionServices*, Void**, Win32cr::Foundation::HRESULT),
-    find_composition : Proc(ITfContextOwnerCompositionServices*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    take_ownership : Proc(ITfContextOwnerCompositionServices*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    terminate_composition : Proc(ITfContextOwnerCompositionServices*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfContextOwnerCompositionServicesVtable
+    getter query_interface : Proc(ITfContextOwnerCompositionServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfContextOwnerCompositionServices*, UInt32)
+    getter release : Proc(ITfContextOwnerCompositionServices*, UInt32)
+    getter start_composition : Proc(ITfContextOwnerCompositionServices*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_compositions : Proc(ITfContextOwnerCompositionServices*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_composition : Proc(ITfContextOwnerCompositionServices*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter take_ownership : Proc(ITfContextOwnerCompositionServices*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter terminate_composition : Proc(ITfContextOwnerCompositionServices*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_composition, @enum_compositions, @find_composition, @take_ownership, @terminate_composition)
+    end
+  end
 
   @[Extern]
-  record ITfContextOwnerCompositionServices, lpVtbl : ITfContextOwnerCompositionServicesVtable* do
+  struct ITfContextOwnerCompositionServices
     GUID = LibC::GUID.new(0x86462810_u32, 0x593b_u16, 0x4916_u16, StaticArray[0x97_u8, 0x64_u8, 0x19_u8, 0xc0_u8, 0x8e_u8, 0x9c_u8, 0xe1_u8, 0x10_u8])
+    getter lpVtbl : ITfContextOwnerCompositionServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfContextOwnerCompositionServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2740,19 +2880,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfContextOwnerCompositionSinkVtable,
-    query_interface : Proc(ITfContextOwnerCompositionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfContextOwnerCompositionSink*, UInt32),
-    release : Proc(ITfContextOwnerCompositionSink*, UInt32),
-    on_start_composition : Proc(ITfContextOwnerCompositionSink*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_update_composition : Proc(ITfContextOwnerCompositionSink*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_end_composition : Proc(ITfContextOwnerCompositionSink*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfContextOwnerCompositionSinkVtable
+    getter query_interface : Proc(ITfContextOwnerCompositionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfContextOwnerCompositionSink*, UInt32)
+    getter release : Proc(ITfContextOwnerCompositionSink*, UInt32)
+    getter on_start_composition : Proc(ITfContextOwnerCompositionSink*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_update_composition : Proc(ITfContextOwnerCompositionSink*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_end_composition : Proc(ITfContextOwnerCompositionSink*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_start_composition, @on_update_composition, @on_end_composition)
+    end
+  end
 
   @[Extern]
-  record ITfContextOwnerCompositionSink, lpVtbl : ITfContextOwnerCompositionSinkVtable* do
+  struct ITfContextOwnerCompositionSink
     GUID = LibC::GUID.new(0x5f20aa40_u32, 0xb57a_u16, 0x4f34_u16, StaticArray[0x96_u8, 0xab_u8, 0x35_u8, 0x76_u8, 0xf3_u8, 0x77_u8, 0xcc_u8, 0x79_u8])
+    getter lpVtbl : ITfContextOwnerCompositionSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfContextOwnerCompositionSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2775,20 +2919,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfContextViewVtable,
-    query_interface : Proc(ITfContextView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfContextView*, UInt32),
-    release : Proc(ITfContextView*, UInt32),
-    get_range_from_point : Proc(ITfContextView*, UInt32, Win32cr::Foundation::POINT*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_text_ext : Proc(ITfContextView*, UInt32, Void*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_screen_ext : Proc(ITfContextView*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_wnd : Proc(ITfContextView*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
-
+  struct ITfContextViewVtable
+    getter query_interface : Proc(ITfContextView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfContextView*, UInt32)
+    getter release : Proc(ITfContextView*, UInt32)
+    getter get_range_from_point : Proc(ITfContextView*, UInt32, Win32cr::Foundation::POINT*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text_ext : Proc(ITfContextView*, UInt32, Void*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_screen_ext : Proc(ITfContextView*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_wnd : Proc(ITfContextView*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_range_from_point, @get_text_ext, @get_screen_ext, @get_wnd)
+    end
+  end
 
   @[Extern]
-  record ITfContextView, lpVtbl : ITfContextViewVtable* do
+  struct ITfContextView
     GUID = LibC::GUID.new(0x2433bf8e_u32, 0xf9b_u16, 0x435c_u16, StaticArray[0xba_u8, 0x2c_u8, 0x18_u8, 0x6_u8, 0x11_u8, 0x97_u8, 0x8c_u8, 0x30_u8])
+    getter lpVtbl : ITfContextViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfContextView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2814,20 +2962,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfContextViewsVtable,
-    query_interface : Proc(IEnumTfContextViews*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfContextViews*, UInt32),
-    release : Proc(IEnumTfContextViews*, UInt32),
-    clone : Proc(IEnumTfContextViews*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfContextViews*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfContextViews*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfContextViews*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfContextViewsVtable
+    getter query_interface : Proc(IEnumTfContextViews*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfContextViews*, UInt32)
+    getter release : Proc(IEnumTfContextViews*, UInt32)
+    getter clone : Proc(IEnumTfContextViews*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfContextViews*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfContextViews*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfContextViews*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfContextViews, lpVtbl : IEnumTfContextViewsVtable* do
+  struct IEnumTfContextViews
     GUID = LibC::GUID.new(0xf0c0f8dd_u32, 0xcf38_u16, 0x44e1_u16, StaticArray[0xbb_u8, 0xf_u8, 0x68_u8, 0xcf_u8, 0xd_u8, 0x55_u8, 0x1c_u8, 0x78_u8])
+    getter lpVtbl : IEnumTfContextViewsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfContextViews*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2853,31 +3005,35 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfContextVtable,
-    query_interface : Proc(ITfContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfContext*, UInt32),
-    release : Proc(ITfContext*, UInt32),
-    request_edit_session : Proc(ITfContext*, UInt32, Void*, Win32cr::UI::TextServices::TF_CONTEXT_EDIT_CONTEXT_FLAGS, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    in_write_session : Proc(ITfContext*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITfContext*, UInt32, UInt32, UInt32, Win32cr::UI::TextServices::TF_SELECTION*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_selection : Proc(ITfContext*, UInt32, UInt32, Win32cr::UI::TextServices::TF_SELECTION*, Win32cr::Foundation::HRESULT),
-    get_start : Proc(ITfContext*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_end : Proc(ITfContext*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_active_view : Proc(ITfContext*, Void**, Win32cr::Foundation::HRESULT),
-    enum_views : Proc(ITfContext*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITfContext*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITfContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_app_property : Proc(ITfContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    track_properties : Proc(ITfContext*, LibC::GUID**, UInt32, LibC::GUID**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    enum_properties : Proc(ITfContext*, Void**, Win32cr::Foundation::HRESULT),
-    get_document_mgr : Proc(ITfContext*, Void**, Win32cr::Foundation::HRESULT),
-    create_range_backup : Proc(ITfContext*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfContextVtable
+    getter query_interface : Proc(ITfContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfContext*, UInt32)
+    getter release : Proc(ITfContext*, UInt32)
+    getter request_edit_session : Proc(ITfContext*, UInt32, Void*, Win32cr::UI::TextServices::TF_CONTEXT_EDIT_CONTEXT_FLAGS, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter in_write_session : Proc(ITfContext*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITfContext*, UInt32, UInt32, UInt32, Win32cr::UI::TextServices::TF_SELECTION*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_selection : Proc(ITfContext*, UInt32, UInt32, Win32cr::UI::TextServices::TF_SELECTION*, Win32cr::Foundation::HRESULT)
+    getter get_start : Proc(ITfContext*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_end : Proc(ITfContext*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_active_view : Proc(ITfContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_views : Proc(ITfContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITfContext*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITfContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_app_property : Proc(ITfContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter track_properties : Proc(ITfContext*, LibC::GUID**, UInt32, LibC::GUID**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_properties : Proc(ITfContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_document_mgr : Proc(ITfContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_range_backup : Proc(ITfContext*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @request_edit_session, @in_write_session, @get_selection, @set_selection, @get_start, @get_end, @get_active_view, @enum_views, @get_status, @get_property, @get_app_property, @track_properties, @enum_properties, @get_document_mgr, @create_range_backup)
+    end
+  end
 
   @[Extern]
-  record ITfContext, lpVtbl : ITfContextVtable* do
+  struct ITfContext
     GUID = LibC::GUID.new(0xaa80e7fd_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2936,17 +3092,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfQueryEmbeddedVtable,
-    query_interface : Proc(ITfQueryEmbedded*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfQueryEmbedded*, UInt32),
-    release : Proc(ITfQueryEmbedded*, UInt32),
-    query_insert_embedded : Proc(ITfQueryEmbedded*, LibC::GUID*, Win32cr::System::Com::FORMATETC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfQueryEmbeddedVtable
+    getter query_interface : Proc(ITfQueryEmbedded*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfQueryEmbedded*, UInt32)
+    getter release : Proc(ITfQueryEmbedded*, UInt32)
+    getter query_insert_embedded : Proc(ITfQueryEmbedded*, LibC::GUID*, Win32cr::System::Com::FORMATETC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_insert_embedded)
+    end
+  end
 
   @[Extern]
-  record ITfQueryEmbedded, lpVtbl : ITfQueryEmbeddedVtable* do
+  struct ITfQueryEmbedded
     GUID = LibC::GUID.new(0xfab9bdb_u32, 0xd250_u16, 0x4169_u16, StaticArray[0x84_u8, 0xe5_u8, 0x6b_u8, 0xe1_u8, 0x18_u8, 0xfd_u8, 0xd7_u8, 0xa8_u8])
+    getter lpVtbl : ITfQueryEmbeddedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfQueryEmbedded*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2963,18 +3123,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfInsertAtSelectionVtable,
-    query_interface : Proc(ITfInsertAtSelection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfInsertAtSelection*, UInt32),
-    release : Proc(ITfInsertAtSelection*, UInt32),
-    insert_text_at_selection : Proc(ITfInsertAtSelection*, UInt32, Win32cr::UI::TextServices::INSERT_TEXT_AT_SELECTION_FLAGS, Win32cr::Foundation::PWSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    insert_embedded_at_selection : Proc(ITfInsertAtSelection*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfInsertAtSelectionVtable
+    getter query_interface : Proc(ITfInsertAtSelection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfInsertAtSelection*, UInt32)
+    getter release : Proc(ITfInsertAtSelection*, UInt32)
+    getter insert_text_at_selection : Proc(ITfInsertAtSelection*, UInt32, Win32cr::UI::TextServices::INSERT_TEXT_AT_SELECTION_FLAGS, Win32cr::Foundation::PWSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_embedded_at_selection : Proc(ITfInsertAtSelection*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @insert_text_at_selection, @insert_embedded_at_selection)
+    end
+  end
 
   @[Extern]
-  record ITfInsertAtSelection, lpVtbl : ITfInsertAtSelectionVtable* do
+  struct ITfInsertAtSelection
     GUID = LibC::GUID.new(0x55ce16ba_u32, 0x3014_u16, 0x41c1_u16, StaticArray[0x9c_u8, 0xeb_u8, 0xfa_u8, 0xde_u8, 0x14_u8, 0x46_u8, 0xac_u8, 0x6c_u8])
+    getter lpVtbl : ITfInsertAtSelectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfInsertAtSelection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2994,17 +3158,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCleanupContextSinkVtable,
-    query_interface : Proc(ITfCleanupContextSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCleanupContextSink*, UInt32),
-    release : Proc(ITfCleanupContextSink*, UInt32),
-    on_cleanup_context : Proc(ITfCleanupContextSink*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCleanupContextSinkVtable
+    getter query_interface : Proc(ITfCleanupContextSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCleanupContextSink*, UInt32)
+    getter release : Proc(ITfCleanupContextSink*, UInt32)
+    getter on_cleanup_context : Proc(ITfCleanupContextSink*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_cleanup_context)
+    end
+  end
 
   @[Extern]
-  record ITfCleanupContextSink, lpVtbl : ITfCleanupContextSinkVtable* do
+  struct ITfCleanupContextSink
     GUID = LibC::GUID.new(0x1689689_u32, 0x7acb_u16, 0x4e9b_u16, StaticArray[0xab_u8, 0x7c_u8, 0x7e_u8, 0xa4_u8, 0x6b_u8, 0x12_u8, 0xb5_u8, 0x22_u8])
+    getter lpVtbl : ITfCleanupContextSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCleanupContextSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3021,18 +3189,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCleanupContextDurationSinkVtable,
-    query_interface : Proc(ITfCleanupContextDurationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCleanupContextDurationSink*, UInt32),
-    release : Proc(ITfCleanupContextDurationSink*, UInt32),
-    on_start_cleanup_context : Proc(ITfCleanupContextDurationSink*, Win32cr::Foundation::HRESULT),
-    on_end_cleanup_context : Proc(ITfCleanupContextDurationSink*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCleanupContextDurationSinkVtable
+    getter query_interface : Proc(ITfCleanupContextDurationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCleanupContextDurationSink*, UInt32)
+    getter release : Proc(ITfCleanupContextDurationSink*, UInt32)
+    getter on_start_cleanup_context : Proc(ITfCleanupContextDurationSink*, Win32cr::Foundation::HRESULT)
+    getter on_end_cleanup_context : Proc(ITfCleanupContextDurationSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_start_cleanup_context, @on_end_cleanup_context)
+    end
+  end
 
   @[Extern]
-  record ITfCleanupContextDurationSink, lpVtbl : ITfCleanupContextDurationSinkVtable* do
+  struct ITfCleanupContextDurationSink
     GUID = LibC::GUID.new(0x45c35144_u32, 0x154e_u16, 0x4797_u16, StaticArray[0xbe_u8, 0xd8_u8, 0xd3_u8, 0x3a_u8, 0xe7_u8, 0xbf_u8, 0x87_u8, 0x94_u8])
+    getter lpVtbl : ITfCleanupContextDurationSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCleanupContextDurationSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3052,20 +3224,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfReadOnlyPropertyVtable,
-    query_interface : Proc(ITfReadOnlyProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfReadOnlyProperty*, UInt32),
-    release : Proc(ITfReadOnlyProperty*, UInt32),
-    get_type : Proc(ITfReadOnlyProperty*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    enum_ranges : Proc(ITfReadOnlyProperty*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ITfReadOnlyProperty*, UInt32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_context : Proc(ITfReadOnlyProperty*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfReadOnlyPropertyVtable
+    getter query_interface : Proc(ITfReadOnlyProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfReadOnlyProperty*, UInt32)
+    getter release : Proc(ITfReadOnlyProperty*, UInt32)
+    getter get_type : Proc(ITfReadOnlyProperty*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter enum_ranges : Proc(ITfReadOnlyProperty*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ITfReadOnlyProperty*, UInt32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(ITfReadOnlyProperty*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @enum_ranges, @get_value, @get_context)
+    end
+  end
 
   @[Extern]
-  record ITfReadOnlyProperty, lpVtbl : ITfReadOnlyPropertyVtable* do
+  struct ITfReadOnlyProperty
     GUID = LibC::GUID.new(0x17d49a3d_u32, 0xf8b8_u16, 0x4b2f_u16, StaticArray[0xb2_u8, 0x54_u8, 0x52_u8, 0x31_u8, 0x9d_u8, 0xd6_u8, 0x4c_u8, 0x53_u8])
+    getter lpVtbl : ITfReadOnlyPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfReadOnlyProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3091,20 +3267,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfPropertyValueVtable,
-    query_interface : Proc(IEnumTfPropertyValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfPropertyValue*, UInt32),
-    release : Proc(IEnumTfPropertyValue*, UInt32),
-    clone : Proc(IEnumTfPropertyValue*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfPropertyValue*, UInt32, Win32cr::UI::TextServices::TF_PROPERTYVAL*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfPropertyValue*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfPropertyValue*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfPropertyValueVtable
+    getter query_interface : Proc(IEnumTfPropertyValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfPropertyValue*, UInt32)
+    getter release : Proc(IEnumTfPropertyValue*, UInt32)
+    getter clone : Proc(IEnumTfPropertyValue*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfPropertyValue*, UInt32, Win32cr::UI::TextServices::TF_PROPERTYVAL*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfPropertyValue*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfPropertyValue*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfPropertyValue, lpVtbl : IEnumTfPropertyValueVtable* do
+  struct IEnumTfPropertyValue
     GUID = LibC::GUID.new(0x8ed8981b_u32, 0x7c10_u16, 0x4d7d_u16, StaticArray[0x9f_u8, 0xb3_u8, 0xab_u8, 0x72_u8, 0xe9_u8, 0xc7_u8, 0x5f_u8, 0x72_u8])
+    getter lpVtbl : IEnumTfPropertyValueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfPropertyValue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3130,18 +3310,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfMouseTrackerVtable,
-    query_interface : Proc(ITfMouseTracker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfMouseTracker*, UInt32),
-    release : Proc(ITfMouseTracker*, UInt32),
-    advise_mouse_sink : Proc(ITfMouseTracker*, Void*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise_mouse_sink : Proc(ITfMouseTracker*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfMouseTrackerVtable
+    getter query_interface : Proc(ITfMouseTracker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfMouseTracker*, UInt32)
+    getter release : Proc(ITfMouseTracker*, UInt32)
+    getter advise_mouse_sink : Proc(ITfMouseTracker*, Void*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise_mouse_sink : Proc(ITfMouseTracker*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_mouse_sink, @unadvise_mouse_sink)
+    end
+  end
 
   @[Extern]
-  record ITfMouseTracker, lpVtbl : ITfMouseTrackerVtable* do
+  struct ITfMouseTracker
     GUID = LibC::GUID.new(0x9d146cd_u32, 0xa544_u16, 0x4132_u16, StaticArray[0x92_u8, 0x5b_u8, 0x7a_u8, 0xfa_u8, 0x8e_u8, 0xf3_u8, 0x22_u8, 0xd0_u8])
+    getter lpVtbl : ITfMouseTrackerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfMouseTracker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3161,18 +3345,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfMouseTrackerACPVtable,
-    query_interface : Proc(ITfMouseTrackerACP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfMouseTrackerACP*, UInt32),
-    release : Proc(ITfMouseTrackerACP*, UInt32),
-    advise_mouse_sink : Proc(ITfMouseTrackerACP*, Void*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise_mouse_sink : Proc(ITfMouseTrackerACP*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfMouseTrackerACPVtable
+    getter query_interface : Proc(ITfMouseTrackerACP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfMouseTrackerACP*, UInt32)
+    getter release : Proc(ITfMouseTrackerACP*, UInt32)
+    getter advise_mouse_sink : Proc(ITfMouseTrackerACP*, Void*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise_mouse_sink : Proc(ITfMouseTrackerACP*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_mouse_sink, @unadvise_mouse_sink)
+    end
+  end
 
   @[Extern]
-  record ITfMouseTrackerACP, lpVtbl : ITfMouseTrackerACPVtable* do
+  struct ITfMouseTrackerACP
     GUID = LibC::GUID.new(0x3bdd78e2_u32, 0xc16e_u16, 0x47fd_u16, StaticArray[0xb8_u8, 0x83_u8, 0xce_u8, 0x6f_u8, 0xac_u8, 0xc1_u8, 0xa2_u8, 0x8_u8])
+    getter lpVtbl : ITfMouseTrackerACPVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfMouseTrackerACP*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3192,17 +3380,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfMouseSinkVtable,
-    query_interface : Proc(ITfMouseSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfMouseSink*, UInt32),
-    release : Proc(ITfMouseSink*, UInt32),
-    on_mouse_event : Proc(ITfMouseSink*, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfMouseSinkVtable
+    getter query_interface : Proc(ITfMouseSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfMouseSink*, UInt32)
+    getter release : Proc(ITfMouseSink*, UInt32)
+    getter on_mouse_event : Proc(ITfMouseSink*, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_mouse_event)
+    end
+  end
 
   @[Extern]
-  record ITfMouseSink, lpVtbl : ITfMouseSinkVtable* do
+  struct ITfMouseSink
     GUID = LibC::GUID.new(0xa1adaaa2_u32, 0x3a24_u16, 0x449d_u16, StaticArray[0xac_u8, 0x96_u8, 0x51_u8, 0x83_u8, 0xe7_u8, 0xf5_u8, 0xc2_u8, 0x17_u8])
+    getter lpVtbl : ITfMouseSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfMouseSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3219,18 +3411,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfEditRecordVtable,
-    query_interface : Proc(ITfEditRecord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfEditRecord*, UInt32),
-    release : Proc(ITfEditRecord*, UInt32),
-    get_selection_status : Proc(ITfEditRecord*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_text_and_property_updates : Proc(ITfEditRecord*, Win32cr::UI::TextServices::GET_TEXT_AND_PROPERTY_UPDATES_FLAGS, LibC::GUID**, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfEditRecordVtable
+    getter query_interface : Proc(ITfEditRecord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfEditRecord*, UInt32)
+    getter release : Proc(ITfEditRecord*, UInt32)
+    getter get_selection_status : Proc(ITfEditRecord*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_text_and_property_updates : Proc(ITfEditRecord*, Win32cr::UI::TextServices::GET_TEXT_AND_PROPERTY_UPDATES_FLAGS, LibC::GUID**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selection_status, @get_text_and_property_updates)
+    end
+  end
 
   @[Extern]
-  record ITfEditRecord, lpVtbl : ITfEditRecordVtable* do
+  struct ITfEditRecord
     GUID = LibC::GUID.new(0x42d4d099_u32, 0x7c1a_u16, 0x4a89_u16, StaticArray[0xb8_u8, 0x36_u8, 0x6c_u8, 0x6f_u8, 0x22_u8, 0x16_u8, 0xd_u8, 0xf0_u8])
+    getter lpVtbl : ITfEditRecordVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfEditRecord*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3250,17 +3446,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfTextEditSinkVtable,
-    query_interface : Proc(ITfTextEditSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfTextEditSink*, UInt32),
-    release : Proc(ITfTextEditSink*, UInt32),
-    on_end_edit : Proc(ITfTextEditSink*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfTextEditSinkVtable
+    getter query_interface : Proc(ITfTextEditSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfTextEditSink*, UInt32)
+    getter release : Proc(ITfTextEditSink*, UInt32)
+    getter on_end_edit : Proc(ITfTextEditSink*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_end_edit)
+    end
+  end
 
   @[Extern]
-  record ITfTextEditSink, lpVtbl : ITfTextEditSinkVtable* do
+  struct ITfTextEditSink
     GUID = LibC::GUID.new(0x8127d409_u32, 0xccd3_u16, 0x4683_u16, StaticArray[0x96_u8, 0x7a_u8, 0xb4_u8, 0x3d_u8, 0x5b_u8, 0x48_u8, 0x2b_u8, 0xf7_u8])
+    getter lpVtbl : ITfTextEditSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfTextEditSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3277,17 +3477,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfTextLayoutSinkVtable,
-    query_interface : Proc(ITfTextLayoutSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfTextLayoutSink*, UInt32),
-    release : Proc(ITfTextLayoutSink*, UInt32),
-    on_layout_change : Proc(ITfTextLayoutSink*, Void*, Win32cr::UI::TextServices::TfLayoutCode, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfTextLayoutSinkVtable
+    getter query_interface : Proc(ITfTextLayoutSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfTextLayoutSink*, UInt32)
+    getter release : Proc(ITfTextLayoutSink*, UInt32)
+    getter on_layout_change : Proc(ITfTextLayoutSink*, Void*, Win32cr::UI::TextServices::TfLayoutCode, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_layout_change)
+    end
+  end
 
   @[Extern]
-  record ITfTextLayoutSink, lpVtbl : ITfTextLayoutSinkVtable* do
+  struct ITfTextLayoutSink
     GUID = LibC::GUID.new(0x2af2d06a_u32, 0xdd5b_u16, 0x4927_u16, StaticArray[0xa0_u8, 0xb4_u8, 0x54_u8, 0xf1_u8, 0x9c_u8, 0x91_u8, 0xfa_u8, 0xde_u8])
+    getter lpVtbl : ITfTextLayoutSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfTextLayoutSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3304,17 +3508,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfStatusSinkVtable,
-    query_interface : Proc(ITfStatusSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfStatusSink*, UInt32),
-    release : Proc(ITfStatusSink*, UInt32),
-    on_status_change : Proc(ITfStatusSink*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfStatusSinkVtable
+    getter query_interface : Proc(ITfStatusSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfStatusSink*, UInt32)
+    getter release : Proc(ITfStatusSink*, UInt32)
+    getter on_status_change : Proc(ITfStatusSink*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_status_change)
+    end
+  end
 
   @[Extern]
-  record ITfStatusSink, lpVtbl : ITfStatusSinkVtable* do
+  struct ITfStatusSink
     GUID = LibC::GUID.new(0x6b7d8d73_u32, 0xb267_u16, 0x4f69_u16, StaticArray[0xb3_u8, 0x2e_u8, 0x1c_u8, 0xa3_u8, 0x21_u8, 0xce_u8, 0x4f_u8, 0x45_u8])
+    getter lpVtbl : ITfStatusSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfStatusSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3331,18 +3539,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfEditTransactionSinkVtable,
-    query_interface : Proc(ITfEditTransactionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfEditTransactionSink*, UInt32),
-    release : Proc(ITfEditTransactionSink*, UInt32),
-    on_start_edit_transaction : Proc(ITfEditTransactionSink*, Void*, Win32cr::Foundation::HRESULT),
-    on_end_edit_transaction : Proc(ITfEditTransactionSink*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfEditTransactionSinkVtable
+    getter query_interface : Proc(ITfEditTransactionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfEditTransactionSink*, UInt32)
+    getter release : Proc(ITfEditTransactionSink*, UInt32)
+    getter on_start_edit_transaction : Proc(ITfEditTransactionSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_end_edit_transaction : Proc(ITfEditTransactionSink*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_start_edit_transaction, @on_end_edit_transaction)
+    end
+  end
 
   @[Extern]
-  record ITfEditTransactionSink, lpVtbl : ITfEditTransactionSinkVtable* do
+  struct ITfEditTransactionSink
     GUID = LibC::GUID.new(0x708fbf70_u32, 0xb520_u16, 0x416b_u16, StaticArray[0xb0_u8, 0x6c_u8, 0x2c_u8, 0x41_u8, 0xab_u8, 0x44_u8, 0xf8_u8, 0xba_u8])
+    getter lpVtbl : ITfEditTransactionSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfEditTransactionSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3362,22 +3574,26 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfContextOwnerVtable,
-    query_interface : Proc(ITfContextOwner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfContextOwner*, UInt32),
-    release : Proc(ITfContextOwner*, UInt32),
-    get_acp_from_point : Proc(ITfContextOwner*, Win32cr::Foundation::POINT*, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    get_text_ext : Proc(ITfContextOwner*, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_screen_ext : Proc(ITfContextOwner*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITfContextOwner*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT),
-    get_wnd : Proc(ITfContextOwner*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(ITfContextOwner*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITfContextOwnerVtable
+    getter query_interface : Proc(ITfContextOwner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfContextOwner*, UInt32)
+    getter release : Proc(ITfContextOwner*, UInt32)
+    getter get_acp_from_point : Proc(ITfContextOwner*, Win32cr::Foundation::POINT*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_text_ext : Proc(ITfContextOwner*, Int32, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_screen_ext : Proc(ITfContextOwner*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITfContextOwner*, Win32cr::UI::TextServices::TS_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_wnd : Proc(ITfContextOwner*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(ITfContextOwner*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_acp_from_point, @get_text_ext, @get_screen_ext, @get_status, @get_wnd, @get_attribute)
+    end
+  end
 
   @[Extern]
-  record ITfContextOwner, lpVtbl : ITfContextOwnerVtable* do
+  struct ITfContextOwner
     GUID = LibC::GUID.new(0xaa80e80c_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfContextOwnerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfContextOwner*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3409,23 +3625,27 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfContextOwnerServicesVtable,
-    query_interface : Proc(ITfContextOwnerServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfContextOwnerServices*, UInt32),
-    release : Proc(ITfContextOwnerServices*, UInt32),
-    on_layout_change : Proc(ITfContextOwnerServices*, Win32cr::Foundation::HRESULT),
-    on_status_change : Proc(ITfContextOwnerServices*, UInt32, Win32cr::Foundation::HRESULT),
-    on_attribute_change : Proc(ITfContextOwnerServices*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    serialize : Proc(ITfContextOwnerServices*, Void*, Void*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void*, Win32cr::Foundation::HRESULT),
-    unserialize : Proc(ITfContextOwnerServices*, Void*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    force_load_property : Proc(ITfContextOwnerServices*, Void*, Win32cr::Foundation::HRESULT),
-    create_range : Proc(ITfContextOwnerServices*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfContextOwnerServicesVtable
+    getter query_interface : Proc(ITfContextOwnerServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfContextOwnerServices*, UInt32)
+    getter release : Proc(ITfContextOwnerServices*, UInt32)
+    getter on_layout_change : Proc(ITfContextOwnerServices*, Win32cr::Foundation::HRESULT)
+    getter on_status_change : Proc(ITfContextOwnerServices*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_attribute_change : Proc(ITfContextOwnerServices*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter serialize : Proc(ITfContextOwnerServices*, Void*, Void*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void*, Win32cr::Foundation::HRESULT)
+    getter unserialize : Proc(ITfContextOwnerServices*, Void*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter force_load_property : Proc(ITfContextOwnerServices*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_range : Proc(ITfContextOwnerServices*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_layout_change, @on_status_change, @on_attribute_change, @serialize, @unserialize, @force_load_property, @create_range)
+    end
+  end
 
   @[Extern]
-  record ITfContextOwnerServices, lpVtbl : ITfContextOwnerServicesVtable* do
+  struct ITfContextOwnerServices
     GUID = LibC::GUID.new(0xb23eb630_u32, 0x3e1c_u16, 0x11d3_u16, StaticArray[0xa7_u8, 0x45_u8, 0x0_u8, 0x50_u8, 0x4_u8, 0xa_u8, 0xb4_u8, 0x7_u8])
+    getter lpVtbl : ITfContextOwnerServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfContextOwnerServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3460,20 +3680,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfContextKeyEventSinkVtable,
-    query_interface : Proc(ITfContextKeyEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfContextKeyEventSink*, UInt32),
-    release : Proc(ITfContextKeyEventSink*, UInt32),
-    on_key_down : Proc(ITfContextKeyEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_key_up : Proc(ITfContextKeyEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_test_key_down : Proc(ITfContextKeyEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_test_key_up : Proc(ITfContextKeyEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfContextKeyEventSinkVtable
+    getter query_interface : Proc(ITfContextKeyEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfContextKeyEventSink*, UInt32)
+    getter release : Proc(ITfContextKeyEventSink*, UInt32)
+    getter on_key_down : Proc(ITfContextKeyEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_key_up : Proc(ITfContextKeyEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_test_key_down : Proc(ITfContextKeyEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_test_key_up : Proc(ITfContextKeyEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_key_down, @on_key_up, @on_test_key_down, @on_test_key_up)
+    end
+  end
 
   @[Extern]
-  record ITfContextKeyEventSink, lpVtbl : ITfContextKeyEventSinkVtable* do
+  struct ITfContextKeyEventSink
     GUID = LibC::GUID.new(0x552ba5d_u32, 0xc835_u16, 0x4934_u16, StaticArray[0xbf_u8, 0x50_u8, 0x84_u8, 0x6a_u8, 0xaa_u8, 0x67_u8, 0x43_u8, 0x2f_u8])
+    getter lpVtbl : ITfContextKeyEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfContextKeyEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3499,17 +3723,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfEditSessionVtable,
-    query_interface : Proc(ITfEditSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfEditSession*, UInt32),
-    release : Proc(ITfEditSession*, UInt32),
-    do_edit_session : Proc(ITfEditSession*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfEditSessionVtable
+    getter query_interface : Proc(ITfEditSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfEditSession*, UInt32)
+    getter release : Proc(ITfEditSession*, UInt32)
+    getter do_edit_session : Proc(ITfEditSession*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @do_edit_session)
+    end
+  end
 
   @[Extern]
-  record ITfEditSession, lpVtbl : ITfEditSessionVtable* do
+  struct ITfEditSession
     GUID = LibC::GUID.new(0xaa80e803_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfEditSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfEditSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3526,38 +3754,42 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfRangeVtable,
-    query_interface : Proc(ITfRange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfRange*, UInt32),
-    release : Proc(ITfRange*, UInt32),
-    get_text : Proc(ITfRange*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITfRange*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITfRange*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_embedded : Proc(ITfRange*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    insert_embedded : Proc(ITfRange*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    shift_start : Proc(ITfRange*, UInt32, Int32, Int32*, Win32cr::UI::TextServices::TF_HALTCOND*, Win32cr::Foundation::HRESULT),
-    shift_end : Proc(ITfRange*, UInt32, Int32, Int32*, Win32cr::UI::TextServices::TF_HALTCOND*, Win32cr::Foundation::HRESULT),
-    shift_start_to_range : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT),
-    shift_end_to_range : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT),
-    shift_start_region : Proc(ITfRange*, UInt32, Win32cr::UI::TextServices::TfShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    shift_end_region : Proc(ITfRange*, UInt32, Win32cr::UI::TextServices::TfShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_empty : Proc(ITfRange*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    collapse : Proc(ITfRange*, UInt32, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT),
-    is_equal_start : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_equal_end : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_start : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Int32*, Win32cr::Foundation::HRESULT),
-    compare_end : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Int32*, Win32cr::Foundation::HRESULT),
-    adjust_for_insert : Proc(ITfRange*, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_gravity : Proc(ITfRange*, Win32cr::UI::TextServices::TfGravity*, Win32cr::UI::TextServices::TfGravity*, Win32cr::Foundation::HRESULT),
-    set_gravity : Proc(ITfRange*, UInt32, Win32cr::UI::TextServices::TfGravity, Win32cr::UI::TextServices::TfGravity, Win32cr::Foundation::HRESULT),
-    clone : Proc(ITfRange*, Void**, Win32cr::Foundation::HRESULT),
-    get_context : Proc(ITfRange*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfRangeVtable
+    getter query_interface : Proc(ITfRange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfRange*, UInt32)
+    getter release : Proc(ITfRange*, UInt32)
+    getter get_text : Proc(ITfRange*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITfRange*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITfRange*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_embedded : Proc(ITfRange*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_embedded : Proc(ITfRange*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter shift_start : Proc(ITfRange*, UInt32, Int32, Int32*, Win32cr::UI::TextServices::TF_HALTCOND*, Win32cr::Foundation::HRESULT)
+    getter shift_end : Proc(ITfRange*, UInt32, Int32, Int32*, Win32cr::UI::TextServices::TF_HALTCOND*, Win32cr::Foundation::HRESULT)
+    getter shift_start_to_range : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT)
+    getter shift_end_to_range : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT)
+    getter shift_start_region : Proc(ITfRange*, UInt32, Win32cr::UI::TextServices::TfShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter shift_end_region : Proc(ITfRange*, UInt32, Win32cr::UI::TextServices::TfShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_empty : Proc(ITfRange*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter collapse : Proc(ITfRange*, UInt32, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT)
+    getter is_equal_start : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_equal_end : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_start : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Int32*, Win32cr::Foundation::HRESULT)
+    getter compare_end : Proc(ITfRange*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Int32*, Win32cr::Foundation::HRESULT)
+    getter adjust_for_insert : Proc(ITfRange*, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_gravity : Proc(ITfRange*, Win32cr::UI::TextServices::TfGravity*, Win32cr::UI::TextServices::TfGravity*, Win32cr::Foundation::HRESULT)
+    getter set_gravity : Proc(ITfRange*, UInt32, Win32cr::UI::TextServices::TfGravity, Win32cr::UI::TextServices::TfGravity, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ITfRange*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(ITfRange*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_text, @set_text, @get_formatted_text, @get_embedded, @insert_embedded, @shift_start, @shift_end, @shift_start_to_range, @shift_end_to_range, @shift_start_region, @shift_end_region, @is_empty, @collapse, @is_equal_start, @is_equal_end, @compare_start, @compare_end, @adjust_for_insert, @get_gravity, @set_gravity, @clone, @get_context)
+    end
+  end
 
   @[Extern]
-  record ITfRange, lpVtbl : ITfRangeVtable* do
+  struct ITfRange
     GUID = LibC::GUID.new(0xaa80e7ff_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfRangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfRange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3637,40 +3869,44 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfRangeACPVtable,
-    query_interface : Proc(ITfRangeACP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfRangeACP*, UInt32),
-    release : Proc(ITfRangeACP*, UInt32),
-    get_text : Proc(ITfRangeACP*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_text : Proc(ITfRangeACP*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_formatted_text : Proc(ITfRangeACP*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_embedded : Proc(ITfRangeACP*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    insert_embedded : Proc(ITfRangeACP*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    shift_start : Proc(ITfRangeACP*, UInt32, Int32, Int32*, Win32cr::UI::TextServices::TF_HALTCOND*, Win32cr::Foundation::HRESULT),
-    shift_end : Proc(ITfRangeACP*, UInt32, Int32, Int32*, Win32cr::UI::TextServices::TF_HALTCOND*, Win32cr::Foundation::HRESULT),
-    shift_start_to_range : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT),
-    shift_end_to_range : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT),
-    shift_start_region : Proc(ITfRangeACP*, UInt32, Win32cr::UI::TextServices::TfShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    shift_end_region : Proc(ITfRangeACP*, UInt32, Win32cr::UI::TextServices::TfShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_empty : Proc(ITfRangeACP*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    collapse : Proc(ITfRangeACP*, UInt32, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT),
-    is_equal_start : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_equal_end : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_start : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Int32*, Win32cr::Foundation::HRESULT),
-    compare_end : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Int32*, Win32cr::Foundation::HRESULT),
-    adjust_for_insert : Proc(ITfRangeACP*, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_gravity : Proc(ITfRangeACP*, Win32cr::UI::TextServices::TfGravity*, Win32cr::UI::TextServices::TfGravity*, Win32cr::Foundation::HRESULT),
-    set_gravity : Proc(ITfRangeACP*, UInt32, Win32cr::UI::TextServices::TfGravity, Win32cr::UI::TextServices::TfGravity, Win32cr::Foundation::HRESULT),
-    clone : Proc(ITfRangeACP*, Void**, Win32cr::Foundation::HRESULT),
-    get_context : Proc(ITfRangeACP*, Void**, Win32cr::Foundation::HRESULT),
-    get_extent : Proc(ITfRangeACP*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_extent : Proc(ITfRangeACP*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITfRangeACPVtable
+    getter query_interface : Proc(ITfRangeACP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfRangeACP*, UInt32)
+    getter release : Proc(ITfRangeACP*, UInt32)
+    getter get_text : Proc(ITfRangeACP*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_text : Proc(ITfRangeACP*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_formatted_text : Proc(ITfRangeACP*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_embedded : Proc(ITfRangeACP*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_embedded : Proc(ITfRangeACP*, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter shift_start : Proc(ITfRangeACP*, UInt32, Int32, Int32*, Win32cr::UI::TextServices::TF_HALTCOND*, Win32cr::Foundation::HRESULT)
+    getter shift_end : Proc(ITfRangeACP*, UInt32, Int32, Int32*, Win32cr::UI::TextServices::TF_HALTCOND*, Win32cr::Foundation::HRESULT)
+    getter shift_start_to_range : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT)
+    getter shift_end_to_range : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT)
+    getter shift_start_region : Proc(ITfRangeACP*, UInt32, Win32cr::UI::TextServices::TfShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter shift_end_region : Proc(ITfRangeACP*, UInt32, Win32cr::UI::TextServices::TfShiftDir, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_empty : Proc(ITfRangeACP*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter collapse : Proc(ITfRangeACP*, UInt32, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT)
+    getter is_equal_start : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_equal_end : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_start : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Int32*, Win32cr::Foundation::HRESULT)
+    getter compare_end : Proc(ITfRangeACP*, UInt32, Void*, Win32cr::UI::TextServices::TfAnchor, Int32*, Win32cr::Foundation::HRESULT)
+    getter adjust_for_insert : Proc(ITfRangeACP*, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_gravity : Proc(ITfRangeACP*, Win32cr::UI::TextServices::TfGravity*, Win32cr::UI::TextServices::TfGravity*, Win32cr::Foundation::HRESULT)
+    getter set_gravity : Proc(ITfRangeACP*, UInt32, Win32cr::UI::TextServices::TfGravity, Win32cr::UI::TextServices::TfGravity, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ITfRangeACP*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(ITfRangeACP*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_extent : Proc(ITfRangeACP*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_extent : Proc(ITfRangeACP*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_text, @set_text, @get_formatted_text, @get_embedded, @insert_embedded, @shift_start, @shift_end, @shift_start_to_range, @shift_end_to_range, @shift_start_region, @shift_end_region, @is_empty, @collapse, @is_equal_start, @is_equal_end, @compare_start, @compare_end, @adjust_for_insert, @get_gravity, @set_gravity, @clone, @get_context, @get_extent, @set_extent)
+    end
+  end
 
   @[Extern]
-  record ITfRangeACP, lpVtbl : ITfRangeACPVtable* do
+  struct ITfRangeACP
     GUID = LibC::GUID.new(0x57a6296_u32, 0x29b_u16, 0x4154_u16, StaticArray[0xb7_u8, 0x9a_u8, 0xd_u8, 0x46_u8, 0x1d_u8, 0x4e_u8, 0xa9_u8, 0x4c_u8])
+    getter lpVtbl : ITfRangeACPVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfRangeACP*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3756,20 +3992,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreACPServicesVtable,
-    query_interface : Proc(ITextStoreACPServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreACPServices*, UInt32),
-    release : Proc(ITextStoreACPServices*, UInt32),
-    serialize : Proc(ITextStoreACPServices*, Void*, Void*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void*, Win32cr::Foundation::HRESULT),
-    unserialize : Proc(ITextStoreACPServices*, Void*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    force_load_property : Proc(ITextStoreACPServices*, Void*, Win32cr::Foundation::HRESULT),
-    create_range : Proc(ITextStoreACPServices*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreACPServicesVtable
+    getter query_interface : Proc(ITextStoreACPServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreACPServices*, UInt32)
+    getter release : Proc(ITextStoreACPServices*, UInt32)
+    getter serialize : Proc(ITextStoreACPServices*, Void*, Void*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void*, Win32cr::Foundation::HRESULT)
+    getter unserialize : Proc(ITextStoreACPServices*, Void*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter force_load_property : Proc(ITextStoreACPServices*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_range : Proc(ITextStoreACPServices*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @serialize, @unserialize, @force_load_property, @create_range)
+    end
+  end
 
   @[Extern]
-  record ITextStoreACPServices, lpVtbl : ITextStoreACPServicesVtable* do
+  struct ITextStoreACPServices
     GUID = LibC::GUID.new(0xaa80e901_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITextStoreACPServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreACPServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3795,17 +4035,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfRangeBackupVtable,
-    query_interface : Proc(ITfRangeBackup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfRangeBackup*, UInt32),
-    release : Proc(ITfRangeBackup*, UInt32),
-    restore : Proc(ITfRangeBackup*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfRangeBackupVtable
+    getter query_interface : Proc(ITfRangeBackup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfRangeBackup*, UInt32)
+    getter release : Proc(ITfRangeBackup*, UInt32)
+    getter restore : Proc(ITfRangeBackup*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @restore)
+    end
+  end
 
   @[Extern]
-  record ITfRangeBackup, lpVtbl : ITfRangeBackupVtable* do
+  struct ITfRangeBackup
     GUID = LibC::GUID.new(0x463a506d_u32, 0x6992_u16, 0x49d2_u16, StaticArray[0x9b_u8, 0x88_u8, 0x93_u8, 0xd5_u8, 0x5e_u8, 0x70_u8, 0xbb_u8, 0x16_u8])
+    getter lpVtbl : ITfRangeBackupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfRangeBackup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3822,25 +4066,29 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfPropertyStoreVtable,
-    query_interface : Proc(ITfPropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfPropertyStore*, UInt32),
-    release : Proc(ITfPropertyStore*, UInt32),
-    get_type : Proc(ITfPropertyStore*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_data_type : Proc(ITfPropertyStore*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ITfPropertyStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    on_text_updated : Proc(ITfPropertyStore*, UInt32, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    shrink : Proc(ITfPropertyStore*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    divide : Proc(ITfPropertyStore*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(ITfPropertyStore*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_range_creator : Proc(ITfPropertyStore*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    serialize : Proc(ITfPropertyStore*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITfPropertyStoreVtable
+    getter query_interface : Proc(ITfPropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfPropertyStore*, UInt32)
+    getter release : Proc(ITfPropertyStore*, UInt32)
+    getter get_type : Proc(ITfPropertyStore*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_data_type : Proc(ITfPropertyStore*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ITfPropertyStore*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter on_text_updated : Proc(ITfPropertyStore*, UInt32, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter shrink : Proc(ITfPropertyStore*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter divide : Proc(ITfPropertyStore*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ITfPropertyStore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_range_creator : Proc(ITfPropertyStore*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter serialize : Proc(ITfPropertyStore*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_data_type, @get_data, @on_text_updated, @shrink, @divide, @clone, @get_property_range_creator, @serialize)
+    end
+  end
 
   @[Extern]
-  record ITfPropertyStore, lpVtbl : ITfPropertyStoreVtable* do
+  struct ITfPropertyStore
     GUID = LibC::GUID.new(0x6834b120_u32, 0x88cb_u16, 0x11d2_u16, StaticArray[0xbf_u8, 0x45_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfPropertyStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfPropertyStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3881,20 +4129,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfRangesVtable,
-    query_interface : Proc(IEnumTfRanges*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfRanges*, UInt32),
-    release : Proc(IEnumTfRanges*, UInt32),
-    clone : Proc(IEnumTfRanges*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfRanges*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfRanges*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfRanges*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfRangesVtable
+    getter query_interface : Proc(IEnumTfRanges*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfRanges*, UInt32)
+    getter release : Proc(IEnumTfRanges*, UInt32)
+    getter clone : Proc(IEnumTfRanges*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfRanges*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfRanges*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfRanges*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfRanges, lpVtbl : IEnumTfRangesVtable* do
+  struct IEnumTfRanges
     GUID = LibC::GUID.new(0xf99d3f40_u32, 0x8e32_u16, 0x11d2_u16, StaticArray[0xbf_u8, 0x46_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : IEnumTfRangesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfRanges*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3920,18 +4172,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCreatePropertyStoreVtable,
-    query_interface : Proc(ITfCreatePropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCreatePropertyStore*, UInt32),
-    release : Proc(ITfCreatePropertyStore*, UInt32),
-    is_store_serializable : Proc(ITfCreatePropertyStore*, LibC::GUID*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_property_store : Proc(ITfCreatePropertyStore*, LibC::GUID*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfCreatePropertyStoreVtable
+    getter query_interface : Proc(ITfCreatePropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCreatePropertyStore*, UInt32)
+    getter release : Proc(ITfCreatePropertyStore*, UInt32)
+    getter is_store_serializable : Proc(ITfCreatePropertyStore*, LibC::GUID*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_property_store : Proc(ITfCreatePropertyStore*, LibC::GUID*, Void*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_store_serializable, @create_property_store)
+    end
+  end
 
   @[Extern]
-  record ITfCreatePropertyStore, lpVtbl : ITfCreatePropertyStoreVtable* do
+  struct ITfCreatePropertyStore
     GUID = LibC::GUID.new(0x2463fbf0_u32, 0xb0af_u16, 0x11d2_u16, StaticArray[0xaf_u8, 0xc5_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfCreatePropertyStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCreatePropertyStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3951,17 +4207,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfPersistentPropertyLoaderACPVtable,
-    query_interface : Proc(ITfPersistentPropertyLoaderACP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfPersistentPropertyLoaderACP*, UInt32),
-    release : Proc(ITfPersistentPropertyLoaderACP*, UInt32),
-    load_property : Proc(ITfPersistentPropertyLoaderACP*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfPersistentPropertyLoaderACPVtable
+    getter query_interface : Proc(ITfPersistentPropertyLoaderACP*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfPersistentPropertyLoaderACP*, UInt32)
+    getter release : Proc(ITfPersistentPropertyLoaderACP*, UInt32)
+    getter load_property : Proc(ITfPersistentPropertyLoaderACP*, Win32cr::UI::TextServices::TF_PERSISTENT_PROPERTY_HEADER_ACP*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @load_property)
+    end
+  end
 
   @[Extern]
-  record ITfPersistentPropertyLoaderACP, lpVtbl : ITfPersistentPropertyLoaderACPVtable* do
+  struct ITfPersistentPropertyLoaderACP
     GUID = LibC::GUID.new(0x4ef89150_u32, 0x807_u16, 0x11d3_u16, StaticArray[0x8d_u8, 0xf0_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfPersistentPropertyLoaderACPVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfPersistentPropertyLoaderACP*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3978,24 +4238,28 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfPropertyVtable,
-    query_interface : Proc(ITfProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfProperty*, UInt32),
-    release : Proc(ITfProperty*, UInt32),
-    get_type : Proc(ITfProperty*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    enum_ranges : Proc(ITfProperty*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ITfProperty*, UInt32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_context : Proc(ITfProperty*, Void**, Win32cr::Foundation::HRESULT),
-    find_range : Proc(ITfProperty*, UInt32, Void*, Void**, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT),
-    set_value_store : Proc(ITfProperty*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(ITfProperty*, UInt32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    clear : Proc(ITfProperty*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfPropertyVtable
+    getter query_interface : Proc(ITfProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfProperty*, UInt32)
+    getter release : Proc(ITfProperty*, UInt32)
+    getter get_type : Proc(ITfProperty*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter enum_ranges : Proc(ITfProperty*, UInt32, Void**, Void*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ITfProperty*, UInt32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(ITfProperty*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_range : Proc(ITfProperty*, UInt32, Void*, Void**, Win32cr::UI::TextServices::TfAnchor, Win32cr::Foundation::HRESULT)
+    getter set_value_store : Proc(ITfProperty*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(ITfProperty*, UInt32, Void*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ITfProperty*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @enum_ranges, @get_value, @get_context, @find_range, @set_value_store, @set_value, @clear)
+    end
+  end
 
   @[Extern]
-  record ITfProperty, lpVtbl : ITfPropertyVtable* do
+  struct ITfProperty
     GUID = LibC::GUID.new(0xe2449660_u32, 0x9542_u16, 0x11d2_u16, StaticArray[0xbf_u8, 0x46_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4033,20 +4297,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfPropertiesVtable,
-    query_interface : Proc(IEnumTfProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfProperties*, UInt32),
-    release : Proc(IEnumTfProperties*, UInt32),
-    clone : Proc(IEnumTfProperties*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfProperties*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfProperties*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfProperties*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfPropertiesVtable
+    getter query_interface : Proc(IEnumTfProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfProperties*, UInt32)
+    getter release : Proc(IEnumTfProperties*, UInt32)
+    getter clone : Proc(IEnumTfProperties*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfProperties*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfProperties*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfProperties*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfProperties, lpVtbl : IEnumTfPropertiesVtable* do
+  struct IEnumTfProperties
     GUID = LibC::GUID.new(0x19188cb0_u32, 0xaca9_u16, 0x11d2_u16, StaticArray[0xaf_u8, 0xc5_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : IEnumTfPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4072,18 +4340,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCompartmentVtable,
-    query_interface : Proc(ITfCompartment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCompartment*, UInt32),
-    release : Proc(ITfCompartment*, UInt32),
-    set_value : Proc(ITfCompartment*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ITfCompartment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCompartmentVtable
+    getter query_interface : Proc(ITfCompartment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCompartment*, UInt32)
+    getter release : Proc(ITfCompartment*, UInt32)
+    getter set_value : Proc(ITfCompartment*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ITfCompartment*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_value, @get_value)
+    end
+  end
 
   @[Extern]
-  record ITfCompartment, lpVtbl : ITfCompartmentVtable* do
+  struct ITfCompartment
     GUID = LibC::GUID.new(0xbb08f7a9_u32, 0x607a_u16, 0x4384_u16, StaticArray[0x86_u8, 0x23_u8, 0x5_u8, 0x68_u8, 0x92_u8, 0xb6_u8, 0x43_u8, 0x71_u8])
+    getter lpVtbl : ITfCompartmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCompartment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4103,17 +4375,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCompartmentEventSinkVtable,
-    query_interface : Proc(ITfCompartmentEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCompartmentEventSink*, UInt32),
-    release : Proc(ITfCompartmentEventSink*, UInt32),
-    on_change : Proc(ITfCompartmentEventSink*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCompartmentEventSinkVtable
+    getter query_interface : Proc(ITfCompartmentEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCompartmentEventSink*, UInt32)
+    getter release : Proc(ITfCompartmentEventSink*, UInt32)
+    getter on_change : Proc(ITfCompartmentEventSink*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_change)
+    end
+  end
 
   @[Extern]
-  record ITfCompartmentEventSink, lpVtbl : ITfCompartmentEventSinkVtable* do
+  struct ITfCompartmentEventSink
     GUID = LibC::GUID.new(0x743abd5f_u32, 0xf26d_u16, 0x48df_u16, StaticArray[0x8c_u8, 0xc5_u8, 0x23_u8, 0x84_u8, 0x92_u8, 0x41_u8, 0x9b_u8, 0x64_u8])
+    getter lpVtbl : ITfCompartmentEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCompartmentEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4130,19 +4406,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCompartmentMgrVtable,
-    query_interface : Proc(ITfCompartmentMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCompartmentMgr*, UInt32),
-    release : Proc(ITfCompartmentMgr*, UInt32),
-    get_compartment : Proc(ITfCompartmentMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    clear_compartment : Proc(ITfCompartmentMgr*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    enum_compartments : Proc(ITfCompartmentMgr*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfCompartmentMgrVtable
+    getter query_interface : Proc(ITfCompartmentMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCompartmentMgr*, UInt32)
+    getter release : Proc(ITfCompartmentMgr*, UInt32)
+    getter get_compartment : Proc(ITfCompartmentMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter clear_compartment : Proc(ITfCompartmentMgr*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter enum_compartments : Proc(ITfCompartmentMgr*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_compartment, @clear_compartment, @enum_compartments)
+    end
+  end
 
   @[Extern]
-  record ITfCompartmentMgr, lpVtbl : ITfCompartmentMgrVtable* do
+  struct ITfCompartmentMgr
     GUID = LibC::GUID.new(0x7dcf57ac_u32, 0x18ad_u16, 0x438b_u16, StaticArray[0x82_u8, 0x4d_u8, 0x97_u8, 0x9b_u8, 0xff_u8, 0xb7_u8, 0x4b_u8, 0x7c_u8])
+    getter lpVtbl : ITfCompartmentMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCompartmentMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4165,17 +4445,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFunctionVtable,
-    query_interface : Proc(ITfFunction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFunction*, UInt32),
-    release : Proc(ITfFunction*, UInt32),
-    get_display_name : Proc(ITfFunction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFunctionVtable
+    getter query_interface : Proc(ITfFunction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFunction*, UInt32)
+    getter release : Proc(ITfFunction*, UInt32)
+    getter get_display_name : Proc(ITfFunction*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name)
+    end
+  end
 
   @[Extern]
-  record ITfFunction, lpVtbl : ITfFunctionVtable* do
+  struct ITfFunction
     GUID = LibC::GUID.new(0xdb593490_u32, 0x98f_u16, 0x11d3_u16, StaticArray[0x8d_u8, 0xf0_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfFunctionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFunction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4192,19 +4476,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFunctionProviderVtable,
-    query_interface : Proc(ITfFunctionProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFunctionProvider*, UInt32),
-    release : Proc(ITfFunctionProvider*, UInt32),
-    get_type : Proc(ITfFunctionProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_description : Proc(ITfFunctionProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_function : Proc(ITfFunctionProvider*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfFunctionProviderVtable
+    getter query_interface : Proc(ITfFunctionProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFunctionProvider*, UInt32)
+    getter release : Proc(ITfFunctionProvider*, UInt32)
+    getter get_type : Proc(ITfFunctionProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(ITfFunctionProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_function : Proc(ITfFunctionProvider*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type, @get_description, @get_function)
+    end
+  end
 
   @[Extern]
-  record ITfFunctionProvider, lpVtbl : ITfFunctionProviderVtable* do
+  struct ITfFunctionProvider
     GUID = LibC::GUID.new(0x101d6610_u32, 0x990_u16, 0x11d3_u16, StaticArray[0x8d_u8, 0xf0_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfFunctionProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFunctionProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4227,20 +4515,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfFunctionProvidersVtable,
-    query_interface : Proc(IEnumTfFunctionProviders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfFunctionProviders*, UInt32),
-    release : Proc(IEnumTfFunctionProviders*, UInt32),
-    clone : Proc(IEnumTfFunctionProviders*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfFunctionProviders*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfFunctionProviders*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfFunctionProviders*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfFunctionProvidersVtable
+    getter query_interface : Proc(IEnumTfFunctionProviders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfFunctionProviders*, UInt32)
+    getter release : Proc(IEnumTfFunctionProviders*, UInt32)
+    getter clone : Proc(IEnumTfFunctionProviders*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfFunctionProviders*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfFunctionProviders*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfFunctionProviders*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfFunctionProviders, lpVtbl : IEnumTfFunctionProvidersVtable* do
+  struct IEnumTfFunctionProviders
     GUID = LibC::GUID.new(0xe4b24db0_u32, 0x990_u16, 0x11d3_u16, StaticArray[0x8d_u8, 0xf0_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : IEnumTfFunctionProvidersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfFunctionProviders*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4266,34 +4558,38 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfInputProcessorProfilesVtable,
-    query_interface : Proc(ITfInputProcessorProfiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfInputProcessorProfiles*, UInt32),
-    release : Proc(ITfInputProcessorProfiles*, UInt32),
-    register : Proc(ITfInputProcessorProfiles*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    unregister : Proc(ITfInputProcessorProfiles*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    add_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    remove_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    enum_input_processor_info : Proc(ITfInputProcessorProfiles*, Void**, Win32cr::Foundation::HRESULT),
-    get_default_language_profile : Proc(ITfInputProcessorProfiles*, UInt16, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_default_language_profile : Proc(ITfInputProcessorProfiles*, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    activate_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_active_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_language_profile_description : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_current_language : Proc(ITfInputProcessorProfiles*, UInt16*, Win32cr::Foundation::HRESULT),
-    change_current_language : Proc(ITfInputProcessorProfiles*, UInt16, Win32cr::Foundation::HRESULT),
-    get_language_list : Proc(ITfInputProcessorProfiles*, UInt16**, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_language_profiles : Proc(ITfInputProcessorProfiles*, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    enable_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_enabled_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    enable_language_profile_by_default : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    substitute_keyboard_layout : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT)
-
+  struct ITfInputProcessorProfilesVtable
+    getter query_interface : Proc(ITfInputProcessorProfiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfInputProcessorProfiles*, UInt32)
+    getter release : Proc(ITfInputProcessorProfiles*, UInt32)
+    getter register : Proc(ITfInputProcessorProfiles*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter unregister : Proc(ITfInputProcessorProfiles*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter add_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter enum_input_processor_info : Proc(ITfInputProcessorProfiles*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_language_profile : Proc(ITfInputProcessorProfiles*, UInt16, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_default_language_profile : Proc(ITfInputProcessorProfiles*, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter activate_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_active_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_language_profile_description : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_current_language : Proc(ITfInputProcessorProfiles*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter change_current_language : Proc(ITfInputProcessorProfiles*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_language_list : Proc(ITfInputProcessorProfiles*, UInt16**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_language_profiles : Proc(ITfInputProcessorProfiles*, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_enabled_language_profile : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter enable_language_profile_by_default : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter substitute_keyboard_layout : Proc(ITfInputProcessorProfiles*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register, @unregister, @add_language_profile, @remove_language_profile, @enum_input_processor_info, @get_default_language_profile, @set_default_language_profile, @activate_language_profile, @get_active_language_profile, @get_language_profile_description, @get_current_language, @change_current_language, @get_language_list, @enum_language_profiles, @enable_language_profile, @is_enabled_language_profile, @enable_language_profile_by_default, @substitute_keyboard_layout)
+    end
+  end
 
   @[Extern]
-  record ITfInputProcessorProfiles, lpVtbl : ITfInputProcessorProfilesVtable* do
+  struct ITfInputProcessorProfiles
     GUID = LibC::GUID.new(0x1f02b6c5_u32, 0x7842_u16, 0x4ee6_u16, StaticArray[0x8a_u8, 0xb_u8, 0x9a_u8, 0x24_u8, 0x18_u8, 0x3a_u8, 0x95_u8, 0xca_u8])
+    getter lpVtbl : ITfInputProcessorProfilesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfInputProcessorProfiles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4361,35 +4657,39 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfInputProcessorProfilesExVtable,
-    query_interface : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfInputProcessorProfilesEx*, UInt32),
-    release : Proc(ITfInputProcessorProfilesEx*, UInt32),
-    register : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    unregister : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    add_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    remove_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    enum_input_processor_info : Proc(ITfInputProcessorProfilesEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_default_language_profile : Proc(ITfInputProcessorProfilesEx*, UInt16, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_default_language_profile : Proc(ITfInputProcessorProfilesEx*, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    activate_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_active_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_language_profile_description : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_current_language : Proc(ITfInputProcessorProfilesEx*, UInt16*, Win32cr::Foundation::HRESULT),
-    change_current_language : Proc(ITfInputProcessorProfilesEx*, UInt16, Win32cr::Foundation::HRESULT),
-    get_language_list : Proc(ITfInputProcessorProfilesEx*, UInt16**, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_language_profiles : Proc(ITfInputProcessorProfilesEx*, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    enable_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_enabled_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    enable_language_profile_by_default : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    substitute_keyboard_layout : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT),
-    set_language_profile_display_name : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfInputProcessorProfilesExVtable
+    getter query_interface : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfInputProcessorProfilesEx*, UInt32)
+    getter release : Proc(ITfInputProcessorProfilesEx*, UInt32)
+    getter register : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter unregister : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter add_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter enum_input_processor_info : Proc(ITfInputProcessorProfilesEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_language_profile : Proc(ITfInputProcessorProfilesEx*, UInt16, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_default_language_profile : Proc(ITfInputProcessorProfilesEx*, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter activate_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_active_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_language_profile_description : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_current_language : Proc(ITfInputProcessorProfilesEx*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter change_current_language : Proc(ITfInputProcessorProfilesEx*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_language_list : Proc(ITfInputProcessorProfilesEx*, UInt16**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_language_profiles : Proc(ITfInputProcessorProfilesEx*, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter enable_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_enabled_language_profile : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter enable_language_profile_by_default : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter substitute_keyboard_layout : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::Foundation::HRESULT)
+    getter set_language_profile_display_name : Proc(ITfInputProcessorProfilesEx*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register, @unregister, @add_language_profile, @remove_language_profile, @enum_input_processor_info, @get_default_language_profile, @set_default_language_profile, @activate_language_profile, @get_active_language_profile, @get_language_profile_description, @get_current_language, @change_current_language, @get_language_list, @enum_language_profiles, @enable_language_profile, @is_enabled_language_profile, @enable_language_profile_by_default, @substitute_keyboard_layout, @set_language_profile_display_name)
+    end
+  end
 
   @[Extern]
-  record ITfInputProcessorProfilesEx, lpVtbl : ITfInputProcessorProfilesExVtable* do
+  struct ITfInputProcessorProfilesEx
     GUID = LibC::GUID.new(0x892f230f_u32, 0xfe00_u16, 0x4a41_u16, StaticArray[0xa9_u8, 0x8e_u8, 0xfc_u8, 0xd6_u8, 0xde_u8, 0xd_u8, 0x35_u8, 0xef_u8])
+    getter lpVtbl : ITfInputProcessorProfilesExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfInputProcessorProfilesEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4460,17 +4760,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfInputProcessorProfileSubstituteLayoutVtable,
-    query_interface : Proc(ITfInputProcessorProfileSubstituteLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfInputProcessorProfileSubstituteLayout*, UInt32),
-    release : Proc(ITfInputProcessorProfileSubstituteLayout*, UInt32),
-    get_substitute_keyboard_layout : Proc(ITfInputProcessorProfileSubstituteLayout*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfInputProcessorProfileSubstituteLayoutVtable
+    getter query_interface : Proc(ITfInputProcessorProfileSubstituteLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfInputProcessorProfileSubstituteLayout*, UInt32)
+    getter release : Proc(ITfInputProcessorProfileSubstituteLayout*, UInt32)
+    getter get_substitute_keyboard_layout : Proc(ITfInputProcessorProfileSubstituteLayout*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_substitute_keyboard_layout)
+    end
+  end
 
   @[Extern]
-  record ITfInputProcessorProfileSubstituteLayout, lpVtbl : ITfInputProcessorProfileSubstituteLayoutVtable* do
+  struct ITfInputProcessorProfileSubstituteLayout
     GUID = LibC::GUID.new(0x4fd67194_u32, 0x1002_u16, 0x4513_u16, StaticArray[0xbf_u8, 0xf2_u8, 0xc0_u8, 0xdd_u8, 0xf6_u8, 0x25_u8, 0x85_u8, 0x52_u8])
+    getter lpVtbl : ITfInputProcessorProfileSubstituteLayoutVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfInputProcessorProfileSubstituteLayout*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4487,17 +4791,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfActiveLanguageProfileNotifySinkVtable,
-    query_interface : Proc(ITfActiveLanguageProfileNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfActiveLanguageProfileNotifySink*, UInt32),
-    release : Proc(ITfActiveLanguageProfileNotifySink*, UInt32),
-    on_activated : Proc(ITfActiveLanguageProfileNotifySink*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ITfActiveLanguageProfileNotifySinkVtable
+    getter query_interface : Proc(ITfActiveLanguageProfileNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfActiveLanguageProfileNotifySink*, UInt32)
+    getter release : Proc(ITfActiveLanguageProfileNotifySink*, UInt32)
+    getter on_activated : Proc(ITfActiveLanguageProfileNotifySink*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_activated)
+    end
+  end
 
   @[Extern]
-  record ITfActiveLanguageProfileNotifySink, lpVtbl : ITfActiveLanguageProfileNotifySinkVtable* do
+  struct ITfActiveLanguageProfileNotifySink
     GUID = LibC::GUID.new(0xb246cb75_u32, 0xa93e_u16, 0x4652_u16, StaticArray[0xbf_u8, 0x8c_u8, 0xb3_u8, 0xfe_u8, 0xc_u8, 0xfd_u8, 0x7e_u8, 0x57_u8])
+    getter lpVtbl : ITfActiveLanguageProfileNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfActiveLanguageProfileNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4514,20 +4822,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfLanguageProfilesVtable,
-    query_interface : Proc(IEnumTfLanguageProfiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfLanguageProfiles*, UInt32),
-    release : Proc(IEnumTfLanguageProfiles*, UInt32),
-    clone : Proc(IEnumTfLanguageProfiles*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfLanguageProfiles*, UInt32, Win32cr::UI::TextServices::TF_LANGUAGEPROFILE*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfLanguageProfiles*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfLanguageProfiles*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfLanguageProfilesVtable
+    getter query_interface : Proc(IEnumTfLanguageProfiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfLanguageProfiles*, UInt32)
+    getter release : Proc(IEnumTfLanguageProfiles*, UInt32)
+    getter clone : Proc(IEnumTfLanguageProfiles*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfLanguageProfiles*, UInt32, Win32cr::UI::TextServices::TF_LANGUAGEPROFILE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfLanguageProfiles*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfLanguageProfiles*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfLanguageProfiles, lpVtbl : IEnumTfLanguageProfilesVtable* do
+  struct IEnumTfLanguageProfiles
     GUID = LibC::GUID.new(0x3d61bf11_u32, 0xac5f_u16, 0x42c8_u16, StaticArray[0xa4_u8, 0xcb_u8, 0x93_u8, 0x1b_u8, 0xcc_u8, 0x28_u8, 0xc7_u8, 0x44_u8])
+    getter lpVtbl : IEnumTfLanguageProfilesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfLanguageProfiles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4553,18 +4865,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLanguageProfileNotifySinkVtable,
-    query_interface : Proc(ITfLanguageProfileNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLanguageProfileNotifySink*, UInt32),
-    release : Proc(ITfLanguageProfileNotifySink*, UInt32),
-    on_language_change : Proc(ITfLanguageProfileNotifySink*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_language_changed : Proc(ITfLanguageProfileNotifySink*, Win32cr::Foundation::HRESULT)
-
+  struct ITfLanguageProfileNotifySinkVtable
+    getter query_interface : Proc(ITfLanguageProfileNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLanguageProfileNotifySink*, UInt32)
+    getter release : Proc(ITfLanguageProfileNotifySink*, UInt32)
+    getter on_language_change : Proc(ITfLanguageProfileNotifySink*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_language_changed : Proc(ITfLanguageProfileNotifySink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_language_change, @on_language_changed)
+    end
+  end
 
   @[Extern]
-  record ITfLanguageProfileNotifySink, lpVtbl : ITfLanguageProfileNotifySinkVtable* do
+  struct ITfLanguageProfileNotifySink
     GUID = LibC::GUID.new(0x43c9fe15_u32, 0xf494_u16, 0x4c17_u16, StaticArray[0x9d_u8, 0xe2_u8, 0xb8_u8, 0xa4_u8, 0xac_u8, 0x35_u8, 0xa_u8, 0xa8_u8])
+    getter lpVtbl : ITfLanguageProfileNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLanguageProfileNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4584,24 +4900,28 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfInputProcessorProfileMgrVtable,
-    query_interface : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfInputProcessorProfileMgr*, UInt32),
-    release : Proc(ITfInputProcessorProfileMgr*, UInt32),
-    activate_profile : Proc(ITfInputProcessorProfileMgr*, UInt32, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::HRESULT),
-    deactivate_profile : Proc(ITfInputProcessorProfileMgr*, UInt32, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::HRESULT),
-    get_profile : Proc(ITfInputProcessorProfileMgr*, UInt32, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::TextServices::TF_INPUTPROCESSORPROFILE*, Win32cr::Foundation::HRESULT),
-    enum_profiles : Proc(ITfInputProcessorProfileMgr*, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    release_input_processor : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    register_profile : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::HRESULT),
-    unregister_profile : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, UInt16, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    get_active_profile : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, Win32cr::UI::TextServices::TF_INPUTPROCESSORPROFILE*, Win32cr::Foundation::HRESULT)
-
+  struct ITfInputProcessorProfileMgrVtable
+    getter query_interface : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfInputProcessorProfileMgr*, UInt32)
+    getter release : Proc(ITfInputProcessorProfileMgr*, UInt32)
+    getter activate_profile : Proc(ITfInputProcessorProfileMgr*, UInt32, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::HRESULT)
+    getter deactivate_profile : Proc(ITfInputProcessorProfileMgr*, UInt32, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_profile : Proc(ITfInputProcessorProfileMgr*, UInt32, UInt16, LibC::GUID*, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, Win32cr::UI::TextServices::TF_INPUTPROCESSORPROFILE*, Win32cr::Foundation::HRESULT)
+    getter enum_profiles : Proc(ITfInputProcessorProfileMgr*, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter release_input_processor : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter register_profile : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, UInt16, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::HRESULT)
+    getter unregister_profile : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, UInt16, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_active_profile : Proc(ITfInputProcessorProfileMgr*, LibC::GUID*, Win32cr::UI::TextServices::TF_INPUTPROCESSORPROFILE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate_profile, @deactivate_profile, @get_profile, @enum_profiles, @release_input_processor, @register_profile, @unregister_profile, @get_active_profile)
+    end
+  end
 
   @[Extern]
-  record ITfInputProcessorProfileMgr, lpVtbl : ITfInputProcessorProfileMgrVtable* do
+  struct ITfInputProcessorProfileMgr
     GUID = LibC::GUID.new(0x71c6e74c_u32, 0xf28_u16, 0x11d8_u16, StaticArray[0xa8_u8, 0x2a_u8, 0x0_u8, 0x6_u8, 0x5b_u8, 0x84_u8, 0x43_u8, 0x5c_u8])
+    getter lpVtbl : ITfInputProcessorProfileMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfInputProcessorProfileMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4639,20 +4959,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfInputProcessorProfilesVtable,
-    query_interface : Proc(IEnumTfInputProcessorProfiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfInputProcessorProfiles*, UInt32),
-    release : Proc(IEnumTfInputProcessorProfiles*, UInt32),
-    clone : Proc(IEnumTfInputProcessorProfiles*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfInputProcessorProfiles*, UInt32, Win32cr::UI::TextServices::TF_INPUTPROCESSORPROFILE*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfInputProcessorProfiles*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfInputProcessorProfiles*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfInputProcessorProfilesVtable
+    getter query_interface : Proc(IEnumTfInputProcessorProfiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfInputProcessorProfiles*, UInt32)
+    getter release : Proc(IEnumTfInputProcessorProfiles*, UInt32)
+    getter clone : Proc(IEnumTfInputProcessorProfiles*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfInputProcessorProfiles*, UInt32, Win32cr::UI::TextServices::TF_INPUTPROCESSORPROFILE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfInputProcessorProfiles*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfInputProcessorProfiles*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfInputProcessorProfiles, lpVtbl : IEnumTfInputProcessorProfilesVtable* do
+  struct IEnumTfInputProcessorProfiles
     GUID = LibC::GUID.new(0x71c6e74d_u32, 0xf28_u16, 0x11d8_u16, StaticArray[0xa8_u8, 0x2a_u8, 0x0_u8, 0x6_u8, 0x5b_u8, 0x84_u8, 0x43_u8, 0x5c_u8])
+    getter lpVtbl : IEnumTfInputProcessorProfilesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfInputProcessorProfiles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4678,17 +5002,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfInputProcessorProfileActivationSinkVtable,
-    query_interface : Proc(ITfInputProcessorProfileActivationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfInputProcessorProfileActivationSink*, UInt32),
-    release : Proc(ITfInputProcessorProfileActivationSink*, UInt32),
-    on_activated : Proc(ITfInputProcessorProfileActivationSink*, UInt32, UInt16, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfInputProcessorProfileActivationSinkVtable
+    getter query_interface : Proc(ITfInputProcessorProfileActivationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfInputProcessorProfileActivationSink*, UInt32)
+    getter release : Proc(ITfInputProcessorProfileActivationSink*, UInt32)
+    getter on_activated : Proc(ITfInputProcessorProfileActivationSink*, UInt32, UInt16, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::UI::Input::KeyboardAndMouse::HKL, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_activated)
+    end
+  end
 
   @[Extern]
-  record ITfInputProcessorProfileActivationSink, lpVtbl : ITfInputProcessorProfileActivationSinkVtable* do
+  struct ITfInputProcessorProfileActivationSink
     GUID = LibC::GUID.new(0x71c6e74e_u32, 0xf28_u16, 0x11d8_u16, StaticArray[0xa8_u8, 0x2a_u8, 0x0_u8, 0x6_u8, 0x5b_u8, 0x84_u8, 0x43_u8, 0x5c_u8])
+    getter lpVtbl : ITfInputProcessorProfileActivationSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfInputProcessorProfileActivationSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4705,30 +5033,34 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfKeystrokeMgrVtable,
-    query_interface : Proc(ITfKeystrokeMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfKeystrokeMgr*, UInt32),
-    release : Proc(ITfKeystrokeMgr*, UInt32),
-    advise_key_event_sink : Proc(ITfKeystrokeMgr*, UInt32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    unadvise_key_event_sink : Proc(ITfKeystrokeMgr*, UInt32, Win32cr::Foundation::HRESULT),
-    get_foreground : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    test_key_down : Proc(ITfKeystrokeMgr*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    test_key_up : Proc(ITfKeystrokeMgr*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    key_down : Proc(ITfKeystrokeMgr*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    key_up : Proc(ITfKeystrokeMgr*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_preserved_key : Proc(ITfKeystrokeMgr*, Void*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_preserved_key : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    preserve_key : Proc(ITfKeystrokeMgr*, UInt32, LibC::GUID*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    unpreserve_key : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, Win32cr::Foundation::HRESULT),
-    set_preserved_key_description : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_preserved_key_description : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    simulate_preserved_key : Proc(ITfKeystrokeMgr*, Void*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfKeystrokeMgrVtable
+    getter query_interface : Proc(ITfKeystrokeMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfKeystrokeMgr*, UInt32)
+    getter release : Proc(ITfKeystrokeMgr*, UInt32)
+    getter advise_key_event_sink : Proc(ITfKeystrokeMgr*, UInt32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter unadvise_key_event_sink : Proc(ITfKeystrokeMgr*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_foreground : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter test_key_down : Proc(ITfKeystrokeMgr*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter test_key_up : Proc(ITfKeystrokeMgr*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter key_down : Proc(ITfKeystrokeMgr*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter key_up : Proc(ITfKeystrokeMgr*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_preserved_key : Proc(ITfKeystrokeMgr*, Void*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_preserved_key : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter preserve_key : Proc(ITfKeystrokeMgr*, UInt32, LibC::GUID*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter unpreserve_key : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, Win32cr::Foundation::HRESULT)
+    getter set_preserved_key_description : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_preserved_key_description : Proc(ITfKeystrokeMgr*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter simulate_preserved_key : Proc(ITfKeystrokeMgr*, Void*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_key_event_sink, @unadvise_key_event_sink, @get_foreground, @test_key_down, @test_key_up, @key_down, @key_up, @get_preserved_key, @is_preserved_key, @preserve_key, @unpreserve_key, @set_preserved_key_description, @get_preserved_key_description, @simulate_preserved_key)
+    end
+  end
 
   @[Extern]
-  record ITfKeystrokeMgr, lpVtbl : ITfKeystrokeMgrVtable* do
+  struct ITfKeystrokeMgr
     GUID = LibC::GUID.new(0xaa80e7f0_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfKeystrokeMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfKeystrokeMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4784,22 +5116,26 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfKeyEventSinkVtable,
-    query_interface : Proc(ITfKeyEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfKeyEventSink*, UInt32),
-    release : Proc(ITfKeyEventSink*, UInt32),
-    on_set_focus : Proc(ITfKeyEventSink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    on_test_key_down : Proc(ITfKeyEventSink*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_test_key_up : Proc(ITfKeyEventSink*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_key_down : Proc(ITfKeyEventSink*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_key_up : Proc(ITfKeyEventSink*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_preserved_key : Proc(ITfKeyEventSink*, Void*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfKeyEventSinkVtable
+    getter query_interface : Proc(ITfKeyEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfKeyEventSink*, UInt32)
+    getter release : Proc(ITfKeyEventSink*, UInt32)
+    getter on_set_focus : Proc(ITfKeyEventSink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter on_test_key_down : Proc(ITfKeyEventSink*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_test_key_up : Proc(ITfKeyEventSink*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_key_down : Proc(ITfKeyEventSink*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_key_up : Proc(ITfKeyEventSink*, Void*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_preserved_key : Proc(ITfKeyEventSink*, Void*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_set_focus, @on_test_key_down, @on_test_key_up, @on_key_down, @on_key_up, @on_preserved_key)
+    end
+  end
 
   @[Extern]
-  record ITfKeyEventSink, lpVtbl : ITfKeyEventSinkVtable* do
+  struct ITfKeyEventSink
     GUID = LibC::GUID.new(0xaa80e7f5_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfKeyEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfKeyEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4831,18 +5167,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfKeyTraceEventSinkVtable,
-    query_interface : Proc(ITfKeyTraceEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfKeyTraceEventSink*, UInt32),
-    release : Proc(ITfKeyTraceEventSink*, UInt32),
-    on_key_trace_down : Proc(ITfKeyTraceEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    on_key_trace_up : Proc(ITfKeyTraceEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-
+  struct ITfKeyTraceEventSinkVtable
+    getter query_interface : Proc(ITfKeyTraceEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfKeyTraceEventSink*, UInt32)
+    getter release : Proc(ITfKeyTraceEventSink*, UInt32)
+    getter on_key_trace_down : Proc(ITfKeyTraceEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter on_key_trace_up : Proc(ITfKeyTraceEventSink*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_key_trace_down, @on_key_trace_up)
+    end
+  end
 
   @[Extern]
-  record ITfKeyTraceEventSink, lpVtbl : ITfKeyTraceEventSinkVtable* do
+  struct ITfKeyTraceEventSink
     GUID = LibC::GUID.new(0x1cd4c13b_u32, 0x1c36_u16, 0x4191_u16, StaticArray[0xa7_u8, 0xa_u8, 0x7f_u8, 0x3e_u8, 0x61_u8, 0x1f_u8, 0x36_u8, 0x7d_u8])
+    getter lpVtbl : ITfKeyTraceEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfKeyTraceEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4862,17 +5202,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfPreservedKeyNotifySinkVtable,
-    query_interface : Proc(ITfPreservedKeyNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfPreservedKeyNotifySink*, UInt32),
-    release : Proc(ITfPreservedKeyNotifySink*, UInt32),
-    on_updated : Proc(ITfPreservedKeyNotifySink*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, Win32cr::Foundation::HRESULT)
-
+  struct ITfPreservedKeyNotifySinkVtable
+    getter query_interface : Proc(ITfPreservedKeyNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfPreservedKeyNotifySink*, UInt32)
+    getter release : Proc(ITfPreservedKeyNotifySink*, UInt32)
+    getter on_updated : Proc(ITfPreservedKeyNotifySink*, Win32cr::UI::TextServices::TF_PRESERVEDKEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_updated)
+    end
+  end
 
   @[Extern]
-  record ITfPreservedKeyNotifySink, lpVtbl : ITfPreservedKeyNotifySinkVtable* do
+  struct ITfPreservedKeyNotifySink
     GUID = LibC::GUID.new(0x6f77c993_u32, 0xd2b1_u16, 0x446e_u16, StaticArray[0x85_u8, 0x3e_u8, 0x59_u8, 0x12_u8, 0xef_u8, 0xc8_u8, 0xa2_u8, 0x86_u8])
+    getter lpVtbl : ITfPreservedKeyNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfPreservedKeyNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4889,20 +5233,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfMessagePumpVtable,
-    query_interface : Proc(ITfMessagePump*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfMessagePump*, UInt32),
-    release : Proc(ITfMessagePump*, UInt32),
-    peek_message_a : Proc(ITfMessagePump*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HWND, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_message_a : Proc(ITfMessagePump*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HWND, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    peek_message_w : Proc(ITfMessagePump*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HWND, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_message_w : Proc(ITfMessagePump*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HWND, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfMessagePumpVtable
+    getter query_interface : Proc(ITfMessagePump*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfMessagePump*, UInt32)
+    getter release : Proc(ITfMessagePump*, UInt32)
+    getter peek_message_a : Proc(ITfMessagePump*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HWND, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_message_a : Proc(ITfMessagePump*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HWND, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter peek_message_w : Proc(ITfMessagePump*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HWND, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_message_w : Proc(ITfMessagePump*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HWND, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @peek_message_a, @get_message_a, @peek_message_w, @get_message_w)
+    end
+  end
 
   @[Extern]
-  record ITfMessagePump, lpVtbl : ITfMessagePumpVtable* do
+  struct ITfMessagePump
     GUID = LibC::GUID.new(0x8f1b8ad8_u32, 0xb6b_u16, 0x4874_u16, StaticArray[0x90_u8, 0xc5_u8, 0xbd_u8, 0x76_u8, 0x1_u8, 0x1e_u8, 0x8f_u8, 0x7c_u8])
+    getter lpVtbl : ITfMessagePumpVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfMessagePump*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4928,18 +5276,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfThreadFocusSinkVtable,
-    query_interface : Proc(ITfThreadFocusSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfThreadFocusSink*, UInt32),
-    release : Proc(ITfThreadFocusSink*, UInt32),
-    on_set_thread_focus : Proc(ITfThreadFocusSink*, Win32cr::Foundation::HRESULT),
-    on_kill_thread_focus : Proc(ITfThreadFocusSink*, Win32cr::Foundation::HRESULT)
-
+  struct ITfThreadFocusSinkVtable
+    getter query_interface : Proc(ITfThreadFocusSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfThreadFocusSink*, UInt32)
+    getter release : Proc(ITfThreadFocusSink*, UInt32)
+    getter on_set_thread_focus : Proc(ITfThreadFocusSink*, Win32cr::Foundation::HRESULT)
+    getter on_kill_thread_focus : Proc(ITfThreadFocusSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_set_thread_focus, @on_kill_thread_focus)
+    end
+  end
 
   @[Extern]
-  record ITfThreadFocusSink, lpVtbl : ITfThreadFocusSinkVtable* do
+  struct ITfThreadFocusSink
     GUID = LibC::GUID.new(0xc0f1db0c_u32, 0x3a20_u16, 0x405c_u16, StaticArray[0xa3_u8, 0x3_u8, 0x96_u8, 0xb6_u8, 0x1_u8, 0xa_u8, 0x88_u8, 0x5f_u8])
+    getter lpVtbl : ITfThreadFocusSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfThreadFocusSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4959,18 +5311,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfTextInputProcessorVtable,
-    query_interface : Proc(ITfTextInputProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfTextInputProcessor*, UInt32),
-    release : Proc(ITfTextInputProcessor*, UInt32),
-    activate : Proc(ITfTextInputProcessor*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(ITfTextInputProcessor*, Win32cr::Foundation::HRESULT)
-
+  struct ITfTextInputProcessorVtable
+    getter query_interface : Proc(ITfTextInputProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfTextInputProcessor*, UInt32)
+    getter release : Proc(ITfTextInputProcessor*, UInt32)
+    getter activate : Proc(ITfTextInputProcessor*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(ITfTextInputProcessor*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @deactivate)
+    end
+  end
 
   @[Extern]
-  record ITfTextInputProcessor, lpVtbl : ITfTextInputProcessorVtable* do
+  struct ITfTextInputProcessor
     GUID = LibC::GUID.new(0xaa80e7f7_u32, 0x2021_u16, 0x11d2_u16, StaticArray[0x93_u8, 0xe0_u8, 0x0_u8, 0x60_u8, 0xb0_u8, 0x67_u8, 0xb8_u8, 0x6e_u8])
+    getter lpVtbl : ITfTextInputProcessorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfTextInputProcessor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4990,19 +5346,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfTextInputProcessorExVtable,
-    query_interface : Proc(ITfTextInputProcessorEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfTextInputProcessorEx*, UInt32),
-    release : Proc(ITfTextInputProcessorEx*, UInt32),
-    activate : Proc(ITfTextInputProcessorEx*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(ITfTextInputProcessorEx*, Win32cr::Foundation::HRESULT),
-    activate_ex : Proc(ITfTextInputProcessorEx*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfTextInputProcessorExVtable
+    getter query_interface : Proc(ITfTextInputProcessorEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfTextInputProcessorEx*, UInt32)
+    getter release : Proc(ITfTextInputProcessorEx*, UInt32)
+    getter activate : Proc(ITfTextInputProcessorEx*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(ITfTextInputProcessorEx*, Win32cr::Foundation::HRESULT)
+    getter activate_ex : Proc(ITfTextInputProcessorEx*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate, @deactivate, @activate_ex)
+    end
+  end
 
   @[Extern]
-  record ITfTextInputProcessorEx, lpVtbl : ITfTextInputProcessorExVtable* do
+  struct ITfTextInputProcessorEx
     GUID = LibC::GUID.new(0x6e4e2102_u32, 0xf9cd_u16, 0x433d_u16, StaticArray[0xb4_u8, 0x96_u8, 0x30_u8, 0x3c_u8, 0xe0_u8, 0x3a_u8, 0x65_u8, 0x7_u8])
+    getter lpVtbl : ITfTextInputProcessorExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfTextInputProcessorEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5025,17 +5385,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfClientIdVtable,
-    query_interface : Proc(ITfClientId*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfClientId*, UInt32),
-    release : Proc(ITfClientId*, UInt32),
-    get_client_id : Proc(ITfClientId*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITfClientIdVtable
+    getter query_interface : Proc(ITfClientId*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfClientId*, UInt32)
+    getter release : Proc(ITfClientId*, UInt32)
+    getter get_client_id : Proc(ITfClientId*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_client_id)
+    end
+  end
 
   @[Extern]
-  record ITfClientId, lpVtbl : ITfClientIdVtable* do
+  struct ITfClientId
     GUID = LibC::GUID.new(0xd60a7b49_u32, 0x1b9f_u16, 0x4be2_u16, StaticArray[0xb7_u8, 0x2_u8, 0x47_u8, 0xe9_u8, 0xdc_u8, 0x5_u8, 0xde_u8, 0xc3_u8])
+    getter lpVtbl : ITfClientIdVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfClientId*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5052,21 +5416,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfDisplayAttributeInfoVtable,
-    query_interface : Proc(ITfDisplayAttributeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfDisplayAttributeInfo*, UInt32),
-    release : Proc(ITfDisplayAttributeInfo*, UInt32),
-    get_guid : Proc(ITfDisplayAttributeInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_description : Proc(ITfDisplayAttributeInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_attribute_info : Proc(ITfDisplayAttributeInfo*, Win32cr::UI::TextServices::TF_DISPLAYATTRIBUTE*, Win32cr::Foundation::HRESULT),
-    set_attribute_info : Proc(ITfDisplayAttributeInfo*, Win32cr::UI::TextServices::TF_DISPLAYATTRIBUTE*, Win32cr::Foundation::HRESULT),
-    reset : Proc(ITfDisplayAttributeInfo*, Win32cr::Foundation::HRESULT)
-
+  struct ITfDisplayAttributeInfoVtable
+    getter query_interface : Proc(ITfDisplayAttributeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfDisplayAttributeInfo*, UInt32)
+    getter release : Proc(ITfDisplayAttributeInfo*, UInt32)
+    getter get_guid : Proc(ITfDisplayAttributeInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(ITfDisplayAttributeInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_attribute_info : Proc(ITfDisplayAttributeInfo*, Win32cr::UI::TextServices::TF_DISPLAYATTRIBUTE*, Win32cr::Foundation::HRESULT)
+    getter set_attribute_info : Proc(ITfDisplayAttributeInfo*, Win32cr::UI::TextServices::TF_DISPLAYATTRIBUTE*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(ITfDisplayAttributeInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_guid, @get_description, @get_attribute_info, @set_attribute_info, @reset)
+    end
+  end
 
   @[Extern]
-  record ITfDisplayAttributeInfo, lpVtbl : ITfDisplayAttributeInfoVtable* do
+  struct ITfDisplayAttributeInfo
     GUID = LibC::GUID.new(0x70528852_u32, 0x2f26_u16, 0x4aea_u16, StaticArray[0x8c_u8, 0x96_u8, 0x21_u8, 0x51_u8, 0x50_u8, 0x57_u8, 0x89_u8, 0x32_u8])
+    getter lpVtbl : ITfDisplayAttributeInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfDisplayAttributeInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5095,20 +5463,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfDisplayAttributeInfoVtable,
-    query_interface : Proc(IEnumTfDisplayAttributeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfDisplayAttributeInfo*, UInt32),
-    release : Proc(IEnumTfDisplayAttributeInfo*, UInt32),
-    clone : Proc(IEnumTfDisplayAttributeInfo*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfDisplayAttributeInfo*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfDisplayAttributeInfo*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfDisplayAttributeInfo*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfDisplayAttributeInfoVtable
+    getter query_interface : Proc(IEnumTfDisplayAttributeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfDisplayAttributeInfo*, UInt32)
+    getter release : Proc(IEnumTfDisplayAttributeInfo*, UInt32)
+    getter clone : Proc(IEnumTfDisplayAttributeInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfDisplayAttributeInfo*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfDisplayAttributeInfo*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfDisplayAttributeInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfDisplayAttributeInfo, lpVtbl : IEnumTfDisplayAttributeInfoVtable* do
+  struct IEnumTfDisplayAttributeInfo
     GUID = LibC::GUID.new(0x7cef04d7_u32, 0xcb75_u16, 0x4e80_u16, StaticArray[0xa7_u8, 0xab_u8, 0x5f_u8, 0x5b_u8, 0xc7_u8, 0xd3_u8, 0x32_u8, 0xde_u8])
+    getter lpVtbl : IEnumTfDisplayAttributeInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfDisplayAttributeInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5134,18 +5506,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfDisplayAttributeProviderVtable,
-    query_interface : Proc(ITfDisplayAttributeProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfDisplayAttributeProvider*, UInt32),
-    release : Proc(ITfDisplayAttributeProvider*, UInt32),
-    enum_display_attribute_info : Proc(ITfDisplayAttributeProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_display_attribute_info : Proc(ITfDisplayAttributeProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfDisplayAttributeProviderVtable
+    getter query_interface : Proc(ITfDisplayAttributeProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfDisplayAttributeProvider*, UInt32)
+    getter release : Proc(ITfDisplayAttributeProvider*, UInt32)
+    getter enum_display_attribute_info : Proc(ITfDisplayAttributeProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_display_attribute_info : Proc(ITfDisplayAttributeProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_display_attribute_info, @get_display_attribute_info)
+    end
+  end
 
   @[Extern]
-  record ITfDisplayAttributeProvider, lpVtbl : ITfDisplayAttributeProviderVtable* do
+  struct ITfDisplayAttributeProvider
     GUID = LibC::GUID.new(0xfee47777_u32, 0x163c_u16, 0x4769_u16, StaticArray[0x99_u8, 0x6a_u8, 0x6e_u8, 0x9c_u8, 0x50_u8, 0xad_u8, 0x8f_u8, 0x54_u8])
+    getter lpVtbl : ITfDisplayAttributeProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfDisplayAttributeProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5165,19 +5541,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfDisplayAttributeMgrVtable,
-    query_interface : Proc(ITfDisplayAttributeMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfDisplayAttributeMgr*, UInt32),
-    release : Proc(ITfDisplayAttributeMgr*, UInt32),
-    on_update_info : Proc(ITfDisplayAttributeMgr*, Win32cr::Foundation::HRESULT),
-    enum_display_attribute_info : Proc(ITfDisplayAttributeMgr*, Void**, Win32cr::Foundation::HRESULT),
-    get_display_attribute_info : Proc(ITfDisplayAttributeMgr*, LibC::GUID*, Void**, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ITfDisplayAttributeMgrVtable
+    getter query_interface : Proc(ITfDisplayAttributeMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfDisplayAttributeMgr*, UInt32)
+    getter release : Proc(ITfDisplayAttributeMgr*, UInt32)
+    getter on_update_info : Proc(ITfDisplayAttributeMgr*, Win32cr::Foundation::HRESULT)
+    getter enum_display_attribute_info : Proc(ITfDisplayAttributeMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_display_attribute_info : Proc(ITfDisplayAttributeMgr*, LibC::GUID*, Void**, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_update_info, @enum_display_attribute_info, @get_display_attribute_info)
+    end
+  end
 
   @[Extern]
-  record ITfDisplayAttributeMgr, lpVtbl : ITfDisplayAttributeMgrVtable* do
+  struct ITfDisplayAttributeMgr
     GUID = LibC::GUID.new(0x8ded7393_u32, 0x5db1_u16, 0x475c_u16, StaticArray[0x9e_u8, 0x71_u8, 0xa3_u8, 0x91_u8, 0x11_u8, 0xb0_u8, 0xff_u8, 0x67_u8])
+    getter lpVtbl : ITfDisplayAttributeMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfDisplayAttributeMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5200,17 +5580,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfDisplayAttributeNotifySinkVtable,
-    query_interface : Proc(ITfDisplayAttributeNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfDisplayAttributeNotifySink*, UInt32),
-    release : Proc(ITfDisplayAttributeNotifySink*, UInt32),
-    on_update_info : Proc(ITfDisplayAttributeNotifySink*, Win32cr::Foundation::HRESULT)
-
+  struct ITfDisplayAttributeNotifySinkVtable
+    getter query_interface : Proc(ITfDisplayAttributeNotifySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfDisplayAttributeNotifySink*, UInt32)
+    getter release : Proc(ITfDisplayAttributeNotifySink*, UInt32)
+    getter on_update_info : Proc(ITfDisplayAttributeNotifySink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_update_info)
+    end
+  end
 
   @[Extern]
-  record ITfDisplayAttributeNotifySink, lpVtbl : ITfDisplayAttributeNotifySinkVtable* do
+  struct ITfDisplayAttributeNotifySink
     GUID = LibC::GUID.new(0xad56f402_u32, 0xe162_u16, 0x4f25_u16, StaticArray[0x90_u8, 0x8f_u8, 0x7d_u8, 0x57_u8, 0x7c_u8, 0xf9_u8, 0xbd_u8, 0xa9_u8])
+    getter lpVtbl : ITfDisplayAttributeNotifySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfDisplayAttributeNotifySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5227,30 +5611,34 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCategoryMgrVtable,
-    query_interface : Proc(ITfCategoryMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCategoryMgr*, UInt32),
-    release : Proc(ITfCategoryMgr*, UInt32),
-    register_category : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    unregister_category : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    enum_categories_in_item : Proc(ITfCategoryMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_items_in_category : Proc(ITfCategoryMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    find_closest_category : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, LibC::GUID**, UInt32, Win32cr::Foundation::HRESULT),
-    register_guid_description : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    unregister_guid_description : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_guid_description : Proc(ITfCategoryMgr*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    register_guiddword : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    unregister_guiddword : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_guiddword : Proc(ITfCategoryMgr*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    register_guid : Proc(ITfCategoryMgr*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(ITfCategoryMgr*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_equal_tf_guid_atom : Proc(ITfCategoryMgr*, UInt32, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCategoryMgrVtable
+    getter query_interface : Proc(ITfCategoryMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCategoryMgr*, UInt32)
+    getter release : Proc(ITfCategoryMgr*, UInt32)
+    getter register_category : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter unregister_category : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter enum_categories_in_item : Proc(ITfCategoryMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_items_in_category : Proc(ITfCategoryMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_closest_category : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, LibC::GUID**, UInt32, Win32cr::Foundation::HRESULT)
+    getter register_guid_description : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter unregister_guid_description : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_guid_description : Proc(ITfCategoryMgr*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter register_guiddword : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unregister_guiddword : Proc(ITfCategoryMgr*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_guiddword : Proc(ITfCategoryMgr*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_guid : Proc(ITfCategoryMgr*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(ITfCategoryMgr*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_equal_tf_guid_atom : Proc(ITfCategoryMgr*, UInt32, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_category, @unregister_category, @enum_categories_in_item, @enum_items_in_category, @find_closest_category, @register_guid_description, @unregister_guid_description, @get_guid_description, @register_guiddword, @unregister_guiddword, @get_guiddword, @register_guid, @get_guid, @is_equal_tf_guid_atom)
+    end
+  end
 
   @[Extern]
-  record ITfCategoryMgr, lpVtbl : ITfCategoryMgrVtable* do
+  struct ITfCategoryMgr
     GUID = LibC::GUID.new(0xc3acefb5_u32, 0xf69d_u16, 0x4905_u16, StaticArray[0x93_u8, 0x8f_u8, 0xfc_u8, 0xad_u8, 0xcf_u8, 0x4b_u8, 0xe8_u8, 0x30_u8])
+    getter lpVtbl : ITfCategoryMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCategoryMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5306,18 +5694,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfSourceVtable,
-    query_interface : Proc(ITfSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfSource*, UInt32),
-    release : Proc(ITfSource*, UInt32),
-    advise_sink : Proc(ITfSource*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise_sink : Proc(ITfSource*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfSourceVtable
+    getter query_interface : Proc(ITfSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfSource*, UInt32)
+    getter release : Proc(ITfSource*, UInt32)
+    getter advise_sink : Proc(ITfSource*, LibC::GUID*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise_sink : Proc(ITfSource*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_sink, @unadvise_sink)
+    end
+  end
 
   @[Extern]
-  record ITfSource, lpVtbl : ITfSourceVtable* do
+  struct ITfSource
     GUID = LibC::GUID.new(0x4ea48a35_u32, 0x60ae_u16, 0x446f_u16, StaticArray[0x8f_u8, 0xd6_u8, 0xe6_u8, 0xa8_u8, 0xd8_u8, 0x24_u8, 0x59_u8, 0xf7_u8])
+    getter lpVtbl : ITfSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5337,18 +5729,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfSourceSingleVtable,
-    query_interface : Proc(ITfSourceSingle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfSourceSingle*, UInt32),
-    release : Proc(ITfSourceSingle*, UInt32),
-    advise_single_sink : Proc(ITfSourceSingle*, UInt32, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    unadvise_single_sink : Proc(ITfSourceSingle*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ITfSourceSingleVtable
+    getter query_interface : Proc(ITfSourceSingle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfSourceSingle*, UInt32)
+    getter release : Proc(ITfSourceSingle*, UInt32)
+    getter advise_single_sink : Proc(ITfSourceSingle*, UInt32, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter unadvise_single_sink : Proc(ITfSourceSingle*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_single_sink, @unadvise_single_sink)
+    end
+  end
 
   @[Extern]
-  record ITfSourceSingle, lpVtbl : ITfSourceSingleVtable* do
+  struct ITfSourceSingle
     GUID = LibC::GUID.new(0x73131f9c_u32, 0x56a9_u16, 0x49dd_u16, StaticArray[0xb0_u8, 0xee_u8, 0xd0_u8, 0x46_u8, 0x63_u8, 0x3f_u8, 0x75_u8, 0x28_u8])
+    getter lpVtbl : ITfSourceSingleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfSourceSingle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5368,21 +5764,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfUIElementMgrVtable,
-    query_interface : Proc(ITfUIElementMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfUIElementMgr*, UInt32),
-    release : Proc(ITfUIElementMgr*, UInt32),
-    begin_ui_element : Proc(ITfUIElementMgr*, Void*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Foundation::HRESULT),
-    update_ui_element : Proc(ITfUIElementMgr*, UInt32, Win32cr::Foundation::HRESULT),
-    end_ui_element : Proc(ITfUIElementMgr*, UInt32, Win32cr::Foundation::HRESULT),
-    get_ui_element : Proc(ITfUIElementMgr*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    enum_ui_elements : Proc(ITfUIElementMgr*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfUIElementMgrVtable
+    getter query_interface : Proc(ITfUIElementMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfUIElementMgr*, UInt32)
+    getter release : Proc(ITfUIElementMgr*, UInt32)
+    getter begin_ui_element : Proc(ITfUIElementMgr*, Void*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update_ui_element : Proc(ITfUIElementMgr*, UInt32, Win32cr::Foundation::HRESULT)
+    getter end_ui_element : Proc(ITfUIElementMgr*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_ui_element : Proc(ITfUIElementMgr*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_ui_elements : Proc(ITfUIElementMgr*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_ui_element, @update_ui_element, @end_ui_element, @get_ui_element, @enum_ui_elements)
+    end
+  end
 
   @[Extern]
-  record ITfUIElementMgr, lpVtbl : ITfUIElementMgrVtable* do
+  struct ITfUIElementMgr
     GUID = LibC::GUID.new(0xea1ea135_u32, 0x19df_u16, 0x11d7_u16, StaticArray[0xa6_u8, 0xd2_u8, 0x0_u8, 0x6_u8, 0x5b_u8, 0x84_u8, 0x43_u8, 0x5c_u8])
+    getter lpVtbl : ITfUIElementMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfUIElementMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5411,20 +5811,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfUIElementsVtable,
-    query_interface : Proc(IEnumTfUIElements*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfUIElements*, UInt32),
-    release : Proc(IEnumTfUIElements*, UInt32),
-    clone : Proc(IEnumTfUIElements*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfUIElements*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfUIElements*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfUIElements*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfUIElementsVtable
+    getter query_interface : Proc(IEnumTfUIElements*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfUIElements*, UInt32)
+    getter release : Proc(IEnumTfUIElements*, UInt32)
+    getter clone : Proc(IEnumTfUIElements*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfUIElements*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfUIElements*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfUIElements*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfUIElements, lpVtbl : IEnumTfUIElementsVtable* do
+  struct IEnumTfUIElements
     GUID = LibC::GUID.new(0x887aa91e_u32, 0xacba_u16, 0x4931_u16, StaticArray[0x84_u8, 0xda_u8, 0x3c_u8, 0x52_u8, 0x8_u8, 0xcf_u8, 0x54_u8, 0x3f_u8])
+    getter lpVtbl : IEnumTfUIElementsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfUIElements*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5450,19 +5854,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfUIElementSinkVtable,
-    query_interface : Proc(ITfUIElementSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfUIElementSink*, UInt32),
-    release : Proc(ITfUIElementSink*, UInt32),
-    begin_ui_element : Proc(ITfUIElementSink*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    update_ui_element : Proc(ITfUIElementSink*, UInt32, Win32cr::Foundation::HRESULT),
-    end_ui_element : Proc(ITfUIElementSink*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfUIElementSinkVtable
+    getter query_interface : Proc(ITfUIElementSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfUIElementSink*, UInt32)
+    getter release : Proc(ITfUIElementSink*, UInt32)
+    getter begin_ui_element : Proc(ITfUIElementSink*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter update_ui_element : Proc(ITfUIElementSink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter end_ui_element : Proc(ITfUIElementSink*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_ui_element, @update_ui_element, @end_ui_element)
+    end
+  end
 
   @[Extern]
-  record ITfUIElementSink, lpVtbl : ITfUIElementSinkVtable* do
+  struct ITfUIElementSink
     GUID = LibC::GUID.new(0xea1ea136_u32, 0x19df_u16, 0x11d7_u16, StaticArray[0xa6_u8, 0xd2_u8, 0x0_u8, 0x6_u8, 0x5b_u8, 0x84_u8, 0x43_u8, 0x5c_u8])
+    getter lpVtbl : ITfUIElementSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfUIElementSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5485,20 +5893,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfUIElementVtable,
-    query_interface : Proc(ITfUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfUIElement*, UInt32),
-    release : Proc(ITfUIElement*, UInt32),
-    get_description : Proc(ITfUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(ITfUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_shown : Proc(ITfUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfUIElementVtable
+    getter query_interface : Proc(ITfUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfUIElement*, UInt32)
+    getter release : Proc(ITfUIElement*, UInt32)
+    getter get_description : Proc(ITfUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(ITfUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_shown : Proc(ITfUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_description, @get_guid, @show, @is_shown)
+    end
+  end
 
   @[Extern]
-  record ITfUIElement, lpVtbl : ITfUIElementVtable* do
+  struct ITfUIElement
     GUID = LibC::GUID.new(0xea1ea137_u32, 0x19df_u16, 0x11d7_u16, StaticArray[0xa6_u8, 0xd2_u8, 0x0_u8, 0x6_u8, 0x5b_u8, 0x84_u8, 0x43_u8, 0x5c_u8])
+    getter lpVtbl : ITfUIElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfUIElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5524,28 +5936,32 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCandidateListUIElementVtable,
-    query_interface : Proc(ITfCandidateListUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCandidateListUIElement*, UInt32),
-    release : Proc(ITfCandidateListUIElement*, UInt32),
-    get_description : Proc(ITfCandidateListUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(ITfCandidateListUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfCandidateListUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_shown : Proc(ITfCandidateListUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_updated_flags : Proc(ITfCandidateListUIElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_document_mgr : Proc(ITfCandidateListUIElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ITfCandidateListUIElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITfCandidateListUIElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(ITfCandidateListUIElement*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_page_index : Proc(ITfCandidateListUIElement*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_page_index : Proc(ITfCandidateListUIElement*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_current_page : Proc(ITfCandidateListUIElement*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCandidateListUIElementVtable
+    getter query_interface : Proc(ITfCandidateListUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCandidateListUIElement*, UInt32)
+    getter release : Proc(ITfCandidateListUIElement*, UInt32)
+    getter get_description : Proc(ITfCandidateListUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(ITfCandidateListUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfCandidateListUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_shown : Proc(ITfCandidateListUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_updated_flags : Proc(ITfCandidateListUIElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_document_mgr : Proc(ITfCandidateListUIElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ITfCandidateListUIElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITfCandidateListUIElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(ITfCandidateListUIElement*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_page_index : Proc(ITfCandidateListUIElement*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_page_index : Proc(ITfCandidateListUIElement*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_current_page : Proc(ITfCandidateListUIElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_description, @get_guid, @show, @is_shown, @get_updated_flags, @get_document_mgr, @get_count, @get_selection, @get_string, @get_page_index, @set_page_index, @get_current_page)
+    end
+  end
 
   @[Extern]
-  record ITfCandidateListUIElement, lpVtbl : ITfCandidateListUIElementVtable* do
+  struct ITfCandidateListUIElement
     GUID = LibC::GUID.new(0xea1ea138_u32, 0x19df_u16, 0x11d7_u16, StaticArray[0xa6_u8, 0xd2_u8, 0x0_u8, 0x6_u8, 0x5b_u8, 0x84_u8, 0x43_u8, 0x5c_u8])
+    getter lpVtbl : ITfCandidateListUIElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCandidateListUIElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5595,31 +6011,35 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCandidateListUIElementBehaviorVtable,
-    query_interface : Proc(ITfCandidateListUIElementBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCandidateListUIElementBehavior*, UInt32),
-    release : Proc(ITfCandidateListUIElementBehavior*, UInt32),
-    get_description : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(ITfCandidateListUIElementBehavior*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_shown : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_updated_flags : Proc(ITfCandidateListUIElementBehavior*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_document_mgr : Proc(ITfCandidateListUIElementBehavior*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ITfCandidateListUIElementBehavior*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_selection : Proc(ITfCandidateListUIElementBehavior*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(ITfCandidateListUIElementBehavior*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_page_index : Proc(ITfCandidateListUIElementBehavior*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_page_index : Proc(ITfCandidateListUIElementBehavior*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_current_page : Proc(ITfCandidateListUIElementBehavior*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_selection : Proc(ITfCandidateListUIElementBehavior*, UInt32, Win32cr::Foundation::HRESULT),
-    finalize__ : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::HRESULT),
-    abort : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCandidateListUIElementBehaviorVtable
+    getter query_interface : Proc(ITfCandidateListUIElementBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCandidateListUIElementBehavior*, UInt32)
+    getter release : Proc(ITfCandidateListUIElementBehavior*, UInt32)
+    getter get_description : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(ITfCandidateListUIElementBehavior*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_shown : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_updated_flags : Proc(ITfCandidateListUIElementBehavior*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_document_mgr : Proc(ITfCandidateListUIElementBehavior*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ITfCandidateListUIElementBehavior*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_selection : Proc(ITfCandidateListUIElementBehavior*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(ITfCandidateListUIElementBehavior*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_page_index : Proc(ITfCandidateListUIElementBehavior*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_page_index : Proc(ITfCandidateListUIElementBehavior*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_current_page : Proc(ITfCandidateListUIElementBehavior*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_selection : Proc(ITfCandidateListUIElementBehavior*, UInt32, Win32cr::Foundation::HRESULT)
+    getter finalize__ : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(ITfCandidateListUIElementBehavior*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_description, @get_guid, @show, @is_shown, @get_updated_flags, @get_document_mgr, @get_count, @get_selection, @get_string, @get_page_index, @set_page_index, @get_current_page, @set_selection, @finalize__, @abort)
+    end
+  end
 
   @[Extern]
-  record ITfCandidateListUIElementBehavior, lpVtbl : ITfCandidateListUIElementBehaviorVtable* do
+  struct ITfCandidateListUIElementBehavior
     GUID = LibC::GUID.new(0x85fad185_u32, 0x58ce_u16, 0x497a_u16, StaticArray[0x94_u8, 0x60_u8, 0x35_u8, 0x53_u8, 0x66_u8, 0xb6_u8, 0x4b_u8, 0x9a_u8])
+    getter lpVtbl : ITfCandidateListUIElementBehaviorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCandidateListUIElementBehavior*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5678,26 +6098,30 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfReadingInformationUIElementVtable,
-    query_interface : Proc(ITfReadingInformationUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfReadingInformationUIElement*, UInt32),
-    release : Proc(ITfReadingInformationUIElement*, UInt32),
-    get_description : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(ITfReadingInformationUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_shown : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_updated_flags : Proc(ITfReadingInformationUIElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_context : Proc(ITfReadingInformationUIElement*, Void**, Win32cr::Foundation::HRESULT),
-    get_string : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_max_reading_string_length : Proc(ITfReadingInformationUIElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_error_index : Proc(ITfReadingInformationUIElement*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_vertical_order_preferred : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfReadingInformationUIElementVtable
+    getter query_interface : Proc(ITfReadingInformationUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfReadingInformationUIElement*, UInt32)
+    getter release : Proc(ITfReadingInformationUIElement*, UInt32)
+    getter get_description : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(ITfReadingInformationUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_shown : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_updated_flags : Proc(ITfReadingInformationUIElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(ITfReadingInformationUIElement*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_max_reading_string_length : Proc(ITfReadingInformationUIElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_error_index : Proc(ITfReadingInformationUIElement*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_vertical_order_preferred : Proc(ITfReadingInformationUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_description, @get_guid, @show, @is_shown, @get_updated_flags, @get_context, @get_string, @get_max_reading_string_length, @get_error_index, @is_vertical_order_preferred)
+    end
+  end
 
   @[Extern]
-  record ITfReadingInformationUIElement, lpVtbl : ITfReadingInformationUIElementVtable* do
+  struct ITfReadingInformationUIElement
     GUID = LibC::GUID.new(0xea1ea139_u32, 0x19df_u16, 0x11d7_u16, StaticArray[0xa6_u8, 0xd2_u8, 0x0_u8, 0x6_u8, 0x5b_u8, 0x84_u8, 0x43_u8, 0x5c_u8])
+    getter lpVtbl : ITfReadingInformationUIElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfReadingInformationUIElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5741,21 +6165,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfTransitoryExtensionUIElementVtable,
-    query_interface : Proc(ITfTransitoryExtensionUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfTransitoryExtensionUIElement*, UInt32),
-    release : Proc(ITfTransitoryExtensionUIElement*, UInt32),
-    get_description : Proc(ITfTransitoryExtensionUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(ITfTransitoryExtensionUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfTransitoryExtensionUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_shown : Proc(ITfTransitoryExtensionUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_document_mgr : Proc(ITfTransitoryExtensionUIElement*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfTransitoryExtensionUIElementVtable
+    getter query_interface : Proc(ITfTransitoryExtensionUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfTransitoryExtensionUIElement*, UInt32)
+    getter release : Proc(ITfTransitoryExtensionUIElement*, UInt32)
+    getter get_description : Proc(ITfTransitoryExtensionUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(ITfTransitoryExtensionUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfTransitoryExtensionUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_shown : Proc(ITfTransitoryExtensionUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_document_mgr : Proc(ITfTransitoryExtensionUIElement*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_description, @get_guid, @show, @is_shown, @get_document_mgr)
+    end
+  end
 
   @[Extern]
-  record ITfTransitoryExtensionUIElement, lpVtbl : ITfTransitoryExtensionUIElementVtable* do
+  struct ITfTransitoryExtensionUIElement
     GUID = LibC::GUID.new(0x858f956a_u32, 0x972f_u16, 0x42a2_u16, StaticArray[0xa2_u8, 0xf2_u8, 0x3_u8, 0x21_u8, 0xe1_u8, 0xab_u8, 0xe2_u8, 0x9_u8])
+    getter lpVtbl : ITfTransitoryExtensionUIElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfTransitoryExtensionUIElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5784,17 +6212,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfTransitoryExtensionSinkVtable,
-    query_interface : Proc(ITfTransitoryExtensionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfTransitoryExtensionSink*, UInt32),
-    release : Proc(ITfTransitoryExtensionSink*, UInt32),
-    on_transitory_extension_updated : Proc(ITfTransitoryExtensionSink*, Void*, UInt32, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfTransitoryExtensionSinkVtable
+    getter query_interface : Proc(ITfTransitoryExtensionSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfTransitoryExtensionSink*, UInt32)
+    getter release : Proc(ITfTransitoryExtensionSink*, UInt32)
+    getter on_transitory_extension_updated : Proc(ITfTransitoryExtensionSink*, Void*, UInt32, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_transitory_extension_updated)
+    end
+  end
 
   @[Extern]
-  record ITfTransitoryExtensionSink, lpVtbl : ITfTransitoryExtensionSinkVtable* do
+  struct ITfTransitoryExtensionSink
     GUID = LibC::GUID.new(0xa615096f_u32, 0x1c57_u16, 0x4813_u16, StaticArray[0x8a_u8, 0x15_u8, 0x55_u8, 0xee_u8, 0x6e_u8, 0x5a_u8, 0x83_u8, 0x9c_u8])
+    getter lpVtbl : ITfTransitoryExtensionSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfTransitoryExtensionSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5811,21 +6243,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfToolTipUIElementVtable,
-    query_interface : Proc(ITfToolTipUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfToolTipUIElement*, UInt32),
-    release : Proc(ITfToolTipUIElement*, UInt32),
-    get_description : Proc(ITfToolTipUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(ITfToolTipUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfToolTipUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_shown : Proc(ITfToolTipUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(ITfToolTipUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITfToolTipUIElementVtable
+    getter query_interface : Proc(ITfToolTipUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfToolTipUIElement*, UInt32)
+    getter release : Proc(ITfToolTipUIElement*, UInt32)
+    getter get_description : Proc(ITfToolTipUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(ITfToolTipUIElement*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfToolTipUIElement*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_shown : Proc(ITfToolTipUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(ITfToolTipUIElement*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_description, @get_guid, @show, @is_shown, @get_string)
+    end
+  end
 
   @[Extern]
-  record ITfToolTipUIElement, lpVtbl : ITfToolTipUIElementVtable* do
+  struct ITfToolTipUIElement
     GUID = LibC::GUID.new(0x52b18b5c_u32, 0x555d_u16, 0x46b2_u16, StaticArray[0xb0_u8, 0xa_u8, 0xfa_u8, 0x68_u8, 0x1_u8, 0x44_u8, 0xfb_u8, 0xdb_u8])
+    getter lpVtbl : ITfToolTipUIElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfToolTipUIElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5854,18 +6290,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfReverseConversionListVtable,
-    query_interface : Proc(ITfReverseConversionList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfReverseConversionList*, UInt32),
-    release : Proc(ITfReverseConversionList*, UInt32),
-    get_length : Proc(ITfReverseConversionList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(ITfReverseConversionList*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITfReverseConversionListVtable
+    getter query_interface : Proc(ITfReverseConversionList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfReverseConversionList*, UInt32)
+    getter release : Proc(ITfReverseConversionList*, UInt32)
+    getter get_length : Proc(ITfReverseConversionList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(ITfReverseConversionList*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_length, @get_string)
+    end
+  end
 
   @[Extern]
-  record ITfReverseConversionList, lpVtbl : ITfReverseConversionListVtable* do
+  struct ITfReverseConversionList
     GUID = LibC::GUID.new(0x151d69f0_u32, 0x86f4_u16, 0x4674_u16, StaticArray[0xb7_u8, 0x21_u8, 0x56_u8, 0x91_u8, 0x1e_u8, 0x79_u8, 0x7f_u8, 0x47_u8])
+    getter lpVtbl : ITfReverseConversionListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfReverseConversionList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5885,17 +6325,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfReverseConversionVtable,
-    query_interface : Proc(ITfReverseConversion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfReverseConversion*, UInt32),
-    release : Proc(ITfReverseConversion*, UInt32),
-    do_reverse_conversion : Proc(ITfReverseConversion*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfReverseConversionVtable
+    getter query_interface : Proc(ITfReverseConversion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfReverseConversion*, UInt32)
+    getter release : Proc(ITfReverseConversion*, UInt32)
+    getter do_reverse_conversion : Proc(ITfReverseConversion*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @do_reverse_conversion)
+    end
+  end
 
   @[Extern]
-  record ITfReverseConversion, lpVtbl : ITfReverseConversionVtable* do
+  struct ITfReverseConversion
     GUID = LibC::GUID.new(0xa415e162_u32, 0x157d_u16, 0x417d_u16, StaticArray[0x8a_u8, 0x8c_u8, 0xa_u8, 0xb2_u8, 0x6c_u8, 0x7d_u8, 0x27_u8, 0x81_u8])
+    getter lpVtbl : ITfReverseConversionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfReverseConversion*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5912,17 +6356,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfReverseConversionMgrVtable,
-    query_interface : Proc(ITfReverseConversionMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfReverseConversionMgr*, UInt32),
-    release : Proc(ITfReverseConversionMgr*, UInt32),
-    get_reverse_conversion : Proc(ITfReverseConversionMgr*, UInt16, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfReverseConversionMgrVtable
+    getter query_interface : Proc(ITfReverseConversionMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfReverseConversionMgr*, UInt32)
+    getter release : Proc(ITfReverseConversionMgr*, UInt32)
+    getter get_reverse_conversion : Proc(ITfReverseConversionMgr*, UInt16, LibC::GUID*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_reverse_conversion)
+    end
+  end
 
   @[Extern]
-  record ITfReverseConversionMgr, lpVtbl : ITfReverseConversionMgrVtable* do
+  struct ITfReverseConversionMgr
     GUID = LibC::GUID.new(0xb643c236_u32, 0xc493_u16, 0x41b6_u16, StaticArray[0xab_u8, 0xb3_u8, 0x69_u8, 0x24_u8, 0x12_u8, 0x77_u8, 0x5c_u8, 0xc4_u8])
+    getter lpVtbl : ITfReverseConversionMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfReverseConversionMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5939,18 +6387,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCandidateStringVtable,
-    query_interface : Proc(ITfCandidateString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCandidateString*, UInt32),
-    release : Proc(ITfCandidateString*, UInt32),
-    get_string : Proc(ITfCandidateString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_index : Proc(ITfCandidateString*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ITfCandidateStringVtable
+    getter query_interface : Proc(ITfCandidateString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCandidateString*, UInt32)
+    getter release : Proc(ITfCandidateString*, UInt32)
+    getter get_string : Proc(ITfCandidateString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(ITfCandidateString*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_string, @get_index)
+    end
+  end
 
   @[Extern]
-  record ITfCandidateString, lpVtbl : ITfCandidateStringVtable* do
+  struct ITfCandidateString
     GUID = LibC::GUID.new(0x581f317e_u32, 0xfd9d_u16, 0x443f_u16, StaticArray[0xb9_u8, 0x72_u8, 0xed_u8, 0x0_u8, 0x46_u8, 0x7c_u8, 0x5d_u8, 0x40_u8])
+    getter lpVtbl : ITfCandidateStringVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCandidateString*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5970,20 +6422,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfCandidatesVtable,
-    query_interface : Proc(IEnumTfCandidates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfCandidates*, UInt32),
-    release : Proc(IEnumTfCandidates*, UInt32),
-    clone : Proc(IEnumTfCandidates*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfCandidates*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfCandidates*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfCandidates*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfCandidatesVtable
+    getter query_interface : Proc(IEnumTfCandidates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfCandidates*, UInt32)
+    getter release : Proc(IEnumTfCandidates*, UInt32)
+    getter clone : Proc(IEnumTfCandidates*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfCandidates*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfCandidates*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfCandidates*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfCandidates, lpVtbl : IEnumTfCandidatesVtable* do
+  struct IEnumTfCandidates
     GUID = LibC::GUID.new(0xdefb1926_u32, 0x6c80_u16, 0x4ce8_u16, StaticArray[0x87_u8, 0xd4_u8, 0xd6_u8, 0xb7_u8, 0x2b_u8, 0x81_u8, 0x2b_u8, 0xde_u8])
+    getter lpVtbl : IEnumTfCandidatesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfCandidates*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6009,20 +6465,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfCandidateListVtable,
-    query_interface : Proc(ITfCandidateList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfCandidateList*, UInt32),
-    release : Proc(ITfCandidateList*, UInt32),
-    enum_candidates : Proc(ITfCandidateList*, Void**, Win32cr::Foundation::HRESULT),
-    get_candidate : Proc(ITfCandidateList*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_candidate_num : Proc(ITfCandidateList*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_result : Proc(ITfCandidateList*, UInt32, Win32cr::UI::TextServices::TfCandidateResult, Win32cr::Foundation::HRESULT)
-
+  struct ITfCandidateListVtable
+    getter query_interface : Proc(ITfCandidateList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfCandidateList*, UInt32)
+    getter release : Proc(ITfCandidateList*, UInt32)
+    getter enum_candidates : Proc(ITfCandidateList*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_candidate : Proc(ITfCandidateList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_candidate_num : Proc(ITfCandidateList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_result : Proc(ITfCandidateList*, UInt32, Win32cr::UI::TextServices::TfCandidateResult, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_candidates, @get_candidate, @get_candidate_num, @set_result)
+    end
+  end
 
   @[Extern]
-  record ITfCandidateList, lpVtbl : ITfCandidateListVtable* do
+  struct ITfCandidateList
     GUID = LibC::GUID.new(0xa3ad50fb_u32, 0x9bdb_u16, 0x49e3_u16, StaticArray[0xa8_u8, 0x43_u8, 0x6c_u8, 0x76_u8, 0x52_u8, 0xf_u8, 0xbf_u8, 0x5d_u8])
+    getter lpVtbl : ITfCandidateListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfCandidateList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6048,20 +6508,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnReconversionVtable,
-    query_interface : Proc(ITfFnReconversion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnReconversion*, UInt32),
-    release : Proc(ITfFnReconversion*, UInt32),
-    get_display_name : Proc(ITfFnReconversion*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    query_range : Proc(ITfFnReconversion*, Void*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_reconversion : Proc(ITfFnReconversion*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    reconvert : Proc(ITfFnReconversion*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnReconversionVtable
+    getter query_interface : Proc(ITfFnReconversion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnReconversion*, UInt32)
+    getter release : Proc(ITfFnReconversion*, UInt32)
+    getter get_display_name : Proc(ITfFnReconversion*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter query_range : Proc(ITfFnReconversion*, Void*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_reconversion : Proc(ITfFnReconversion*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter reconvert : Proc(ITfFnReconversion*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @query_range, @get_reconversion, @reconvert)
+    end
+  end
 
   @[Extern]
-  record ITfFnReconversion, lpVtbl : ITfFnReconversionVtable* do
+  struct ITfFnReconversion
     GUID = LibC::GUID.new(0x4cea93c0_u32, 0xa58_u16, 0x11d3_u16, StaticArray[0x8d_u8, 0xf0_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x27_u8, 0x99_u8, 0xb5_u8])
+    getter lpVtbl : ITfFnReconversionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnReconversion*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6087,19 +6551,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnPlayBackVtable,
-    query_interface : Proc(ITfFnPlayBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnPlayBack*, UInt32),
-    release : Proc(ITfFnPlayBack*, UInt32),
-    get_display_name : Proc(ITfFnPlayBack*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    query_range : Proc(ITfFnPlayBack*, Void*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    play : Proc(ITfFnPlayBack*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnPlayBackVtable
+    getter query_interface : Proc(ITfFnPlayBack*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnPlayBack*, UInt32)
+    getter release : Proc(ITfFnPlayBack*, UInt32)
+    getter get_display_name : Proc(ITfFnPlayBack*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter query_range : Proc(ITfFnPlayBack*, Void*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter play : Proc(ITfFnPlayBack*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @query_range, @play)
+    end
+  end
 
   @[Extern]
-  record ITfFnPlayBack, lpVtbl : ITfFnPlayBackVtable* do
+  struct ITfFnPlayBack
     GUID = LibC::GUID.new(0xa3a416a4_u32, 0xf64_u16, 0x11d3_u16, StaticArray[0xb5_u8, 0xb7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x24_u8, 0xa1_u8])
+    getter lpVtbl : ITfFnPlayBackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnPlayBack*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6122,19 +6590,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnLangProfileUtilVtable,
-    query_interface : Proc(ITfFnLangProfileUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnLangProfileUtil*, UInt32),
-    release : Proc(ITfFnLangProfileUtil*, UInt32),
-    get_display_name : Proc(ITfFnLangProfileUtil*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    register_active_profiles : Proc(ITfFnLangProfileUtil*, Win32cr::Foundation::HRESULT),
-    is_profile_available_for_lang : Proc(ITfFnLangProfileUtil*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnLangProfileUtilVtable
+    getter query_interface : Proc(ITfFnLangProfileUtil*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnLangProfileUtil*, UInt32)
+    getter release : Proc(ITfFnLangProfileUtil*, UInt32)
+    getter get_display_name : Proc(ITfFnLangProfileUtil*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter register_active_profiles : Proc(ITfFnLangProfileUtil*, Win32cr::Foundation::HRESULT)
+    getter is_profile_available_for_lang : Proc(ITfFnLangProfileUtil*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @register_active_profiles, @is_profile_available_for_lang)
+    end
+  end
 
   @[Extern]
-  record ITfFnLangProfileUtil, lpVtbl : ITfFnLangProfileUtilVtable* do
+  struct ITfFnLangProfileUtil
     GUID = LibC::GUID.new(0xa87a8574_u32, 0xa6c1_u16, 0x4e15_u16, StaticArray[0x99_u8, 0xf0_u8, 0x3d_u8, 0x39_u8, 0x65_u8, 0xf5_u8, 0x48_u8, 0xeb_u8])
+    getter lpVtbl : ITfFnLangProfileUtilVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnLangProfileUtil*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6157,18 +6629,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnConfigureVtable,
-    query_interface : Proc(ITfFnConfigure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnConfigure*, UInt32),
-    release : Proc(ITfFnConfigure*, UInt32),
-    get_display_name : Proc(ITfFnConfigure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfFnConfigure*, Win32cr::Foundation::HWND, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnConfigureVtable
+    getter query_interface : Proc(ITfFnConfigure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnConfigure*, UInt32)
+    getter release : Proc(ITfFnConfigure*, UInt32)
+    getter get_display_name : Proc(ITfFnConfigure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfFnConfigure*, Win32cr::Foundation::HWND, UInt16, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @show)
+    end
+  end
 
   @[Extern]
-  record ITfFnConfigure, lpVtbl : ITfFnConfigureVtable* do
+  struct ITfFnConfigure
     GUID = LibC::GUID.new(0x88f567c6_u32, 0x1757_u16, 0x49f8_u16, StaticArray[0xa1_u8, 0xb2_u8, 0x89_u8, 0x23_u8, 0x4c_u8, 0x1e_u8, 0xef_u8, 0xf9_u8])
+    getter lpVtbl : ITfFnConfigureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnConfigure*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6188,18 +6664,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnConfigureRegisterWordVtable,
-    query_interface : Proc(ITfFnConfigureRegisterWord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnConfigureRegisterWord*, UInt32),
-    release : Proc(ITfFnConfigureRegisterWord*, UInt32),
-    get_display_name : Proc(ITfFnConfigureRegisterWord*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfFnConfigureRegisterWord*, Win32cr::Foundation::HWND, UInt16, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnConfigureRegisterWordVtable
+    getter query_interface : Proc(ITfFnConfigureRegisterWord*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnConfigureRegisterWord*, UInt32)
+    getter release : Proc(ITfFnConfigureRegisterWord*, UInt32)
+    getter get_display_name : Proc(ITfFnConfigureRegisterWord*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfFnConfigureRegisterWord*, Win32cr::Foundation::HWND, UInt16, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @show)
+    end
+  end
 
   @[Extern]
-  record ITfFnConfigureRegisterWord, lpVtbl : ITfFnConfigureRegisterWordVtable* do
+  struct ITfFnConfigureRegisterWord
     GUID = LibC::GUID.new(0xbb95808a_u32, 0x6d8f_u16, 0x4bca_u16, StaticArray[0x84_u8, 0x0_u8, 0x53_u8, 0x90_u8, 0xb5_u8, 0x86_u8, 0xae_u8, 0xdf_u8])
+    getter lpVtbl : ITfFnConfigureRegisterWordVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnConfigureRegisterWord*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6219,18 +6699,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnConfigureRegisterEudcVtable,
-    query_interface : Proc(ITfFnConfigureRegisterEudc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnConfigureRegisterEudc*, UInt32),
-    release : Proc(ITfFnConfigureRegisterEudc*, UInt32),
-    get_display_name : Proc(ITfFnConfigureRegisterEudc*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfFnConfigureRegisterEudc*, Win32cr::Foundation::HWND, UInt16, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnConfigureRegisterEudcVtable
+    getter query_interface : Proc(ITfFnConfigureRegisterEudc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnConfigureRegisterEudc*, UInt32)
+    getter release : Proc(ITfFnConfigureRegisterEudc*, UInt32)
+    getter get_display_name : Proc(ITfFnConfigureRegisterEudc*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfFnConfigureRegisterEudc*, Win32cr::Foundation::HWND, UInt16, LibC::GUID*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @show)
+    end
+  end
 
   @[Extern]
-  record ITfFnConfigureRegisterEudc, lpVtbl : ITfFnConfigureRegisterEudcVtable* do
+  struct ITfFnConfigureRegisterEudc
     GUID = LibC::GUID.new(0xb5e26ff5_u32, 0xd7ad_u16, 0x4304_u16, StaticArray[0x91_u8, 0x3f_u8, 0x21_u8, 0xa2_u8, 0xed_u8, 0x95_u8, 0xa1_u8, 0xb0_u8])
+    getter lpVtbl : ITfFnConfigureRegisterEudcVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnConfigureRegisterEudc*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6250,18 +6734,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnShowHelpVtable,
-    query_interface : Proc(ITfFnShowHelp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnShowHelp*, UInt32),
-    release : Proc(ITfFnShowHelp*, UInt32),
-    get_display_name : Proc(ITfFnShowHelp*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    show : Proc(ITfFnShowHelp*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnShowHelpVtable
+    getter query_interface : Proc(ITfFnShowHelp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnShowHelp*, UInt32)
+    getter release : Proc(ITfFnShowHelp*, UInt32)
+    getter get_display_name : Proc(ITfFnShowHelp*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(ITfFnShowHelp*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @show)
+    end
+  end
 
   @[Extern]
-  record ITfFnShowHelp, lpVtbl : ITfFnShowHelpVtable* do
+  struct ITfFnShowHelp
     GUID = LibC::GUID.new(0x5ab1d30c_u32, 0x94d_u16, 0x4c29_u16, StaticArray[0x8e_u8, 0xa5_u8, 0xb_u8, 0xf5_u8, 0x9b_u8, 0xe8_u8, 0x7b_u8, 0xf3_u8])
+    getter lpVtbl : ITfFnShowHelpVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnShowHelp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6281,17 +6769,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnBalloonVtable,
-    query_interface : Proc(ITfFnBalloon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnBalloon*, UInt32),
-    release : Proc(ITfFnBalloon*, UInt32),
-    update_balloon : Proc(ITfFnBalloon*, Win32cr::UI::TextServices::TfLBBalloonStyle, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnBalloonVtable
+    getter query_interface : Proc(ITfFnBalloon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnBalloon*, UInt32)
+    getter release : Proc(ITfFnBalloon*, UInt32)
+    getter update_balloon : Proc(ITfFnBalloon*, Win32cr::UI::TextServices::TfLBBalloonStyle, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @update_balloon)
+    end
+  end
 
   @[Extern]
-  record ITfFnBalloon, lpVtbl : ITfFnBalloonVtable* do
+  struct ITfFnBalloon
     GUID = LibC::GUID.new(0x3bab89e4_u32, 0x5fbe_u16, 0x45f4_u16, StaticArray[0xa5_u8, 0xbc_u8, 0xdc_u8, 0xa3_u8, 0x6a_u8, 0xd2_u8, 0x25_u8, 0xa8_u8])
+    getter lpVtbl : ITfFnBalloonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnBalloon*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6308,18 +6800,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnGetSAPIObjectVtable,
-    query_interface : Proc(ITfFnGetSAPIObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnGetSAPIObject*, UInt32),
-    release : Proc(ITfFnGetSAPIObject*, UInt32),
-    get_display_name : Proc(ITfFnGetSAPIObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get : Proc(ITfFnGetSAPIObject*, Win32cr::UI::TextServices::TfSapiObject, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnGetSAPIObjectVtable
+    getter query_interface : Proc(ITfFnGetSAPIObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnGetSAPIObject*, UInt32)
+    getter release : Proc(ITfFnGetSAPIObject*, UInt32)
+    getter get_display_name : Proc(ITfFnGetSAPIObject*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(ITfFnGetSAPIObject*, Win32cr::UI::TextServices::TfSapiObject, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @get)
+    end
+  end
 
   @[Extern]
-  record ITfFnGetSAPIObject, lpVtbl : ITfFnGetSAPIObjectVtable* do
+  struct ITfFnGetSAPIObject
     GUID = LibC::GUID.new(0x5c0ab7ea_u32, 0x167d_u16, 0x4f59_u16, StaticArray[0xbf_u8, 0xb5_u8, 0x46_u8, 0x93_u8, 0x75_u8, 0x5e_u8, 0x90_u8, 0xca_u8])
+    getter lpVtbl : ITfFnGetSAPIObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnGetSAPIObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6339,19 +6835,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnPropertyUIStatusVtable,
-    query_interface : Proc(ITfFnPropertyUIStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnPropertyUIStatus*, UInt32),
-    release : Proc(ITfFnPropertyUIStatus*, UInt32),
-    get_display_name : Proc(ITfFnPropertyUIStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(ITfFnPropertyUIStatus*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_status : Proc(ITfFnPropertyUIStatus*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnPropertyUIStatusVtable
+    getter query_interface : Proc(ITfFnPropertyUIStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnPropertyUIStatus*, UInt32)
+    getter release : Proc(ITfFnPropertyUIStatus*, UInt32)
+    getter get_display_name : Proc(ITfFnPropertyUIStatus*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(ITfFnPropertyUIStatus*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(ITfFnPropertyUIStatus*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @get_status, @set_status)
+    end
+  end
 
   @[Extern]
-  record ITfFnPropertyUIStatus, lpVtbl : ITfFnPropertyUIStatusVtable* do
+  struct ITfFnPropertyUIStatus
     GUID = LibC::GUID.new(0x2338ac6e_u32, 0x2b9d_u16, 0x44c0_u16, StaticArray[0xa7_u8, 0x5e_u8, 0xee_u8, 0x64_u8, 0xf2_u8, 0x56_u8, 0xb3_u8, 0xbd_u8])
+    getter lpVtbl : ITfFnPropertyUIStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnPropertyUIStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6374,20 +6874,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumSpeechCommandsVtable,
-    query_interface : Proc(IEnumSpeechCommands*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumSpeechCommands*, UInt32),
-    release : Proc(IEnumSpeechCommands*, UInt32),
-    clone : Proc(IEnumSpeechCommands*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumSpeechCommands*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumSpeechCommands*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumSpeechCommands*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumSpeechCommandsVtable
+    getter query_interface : Proc(IEnumSpeechCommands*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumSpeechCommands*, UInt32)
+    getter release : Proc(IEnumSpeechCommands*, UInt32)
+    getter clone : Proc(IEnumSpeechCommands*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumSpeechCommands*, UInt32, UInt16**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumSpeechCommands*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumSpeechCommands*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumSpeechCommands, lpVtbl : IEnumSpeechCommandsVtable* do
+  struct IEnumSpeechCommands
     GUID = LibC::GUID.new(0x8c5dac4f_u32, 0x83c_u16, 0x4b85_u16, StaticArray[0xa4_u8, 0xc9_u8, 0x71_u8, 0x74_u8, 0x60_u8, 0x48_u8, 0xad_u8, 0xca_u8])
+    getter lpVtbl : IEnumSpeechCommandsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumSpeechCommands*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6413,18 +6917,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ISpeechCommandProviderVtable,
-    query_interface : Proc(ISpeechCommandProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpeechCommandProvider*, UInt32),
-    release : Proc(ISpeechCommandProvider*, UInt32),
-    enum_speech_commands : Proc(ISpeechCommandProvider*, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    process_command : Proc(ISpeechCommandProvider*, Win32cr::Foundation::PWSTR, UInt32, UInt16, Win32cr::Foundation::HRESULT)
-
+  struct ISpeechCommandProviderVtable
+    getter query_interface : Proc(ISpeechCommandProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpeechCommandProvider*, UInt32)
+    getter release : Proc(ISpeechCommandProvider*, UInt32)
+    getter enum_speech_commands : Proc(ISpeechCommandProvider*, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter process_command : Proc(ISpeechCommandProvider*, Win32cr::Foundation::PWSTR, UInt32, UInt16, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_speech_commands, @process_command)
+    end
+  end
 
   @[Extern]
-  record ISpeechCommandProvider, lpVtbl : ISpeechCommandProviderVtable* do
+  struct ISpeechCommandProvider
     GUID = LibC::GUID.new(0x38e09d4c_u32, 0x586d_u16, 0x435a_u16, StaticArray[0xb5_u8, 0x92_u8, 0xc8_u8, 0xa8_u8, 0x66_u8, 0x91_u8, 0xde_u8, 0xc6_u8])
+    getter lpVtbl : ISpeechCommandProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpeechCommandProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6444,18 +6952,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnCustomSpeechCommandVtable,
-    query_interface : Proc(ITfFnCustomSpeechCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnCustomSpeechCommand*, UInt32),
-    release : Proc(ITfFnCustomSpeechCommand*, UInt32),
-    get_display_name : Proc(ITfFnCustomSpeechCommand*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_speech_command_provider : Proc(ITfFnCustomSpeechCommand*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnCustomSpeechCommandVtable
+    getter query_interface : Proc(ITfFnCustomSpeechCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnCustomSpeechCommand*, UInt32)
+    getter release : Proc(ITfFnCustomSpeechCommand*, UInt32)
+    getter get_display_name : Proc(ITfFnCustomSpeechCommand*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_speech_command_provider : Proc(ITfFnCustomSpeechCommand*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @set_speech_command_provider)
+    end
+  end
 
   @[Extern]
-  record ITfFnCustomSpeechCommand, lpVtbl : ITfFnCustomSpeechCommandVtable* do
+  struct ITfFnCustomSpeechCommand
     GUID = LibC::GUID.new(0xfca6c349_u32, 0xa12f_u16, 0x43a3_u16, StaticArray[0x8d_u8, 0xd6_u8, 0x5a_u8, 0x5a_u8, 0x42_u8, 0x82_u8, 0x57_u8, 0x7b_u8])
+    getter lpVtbl : ITfFnCustomSpeechCommandVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnCustomSpeechCommand*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6475,24 +6987,28 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnLMProcessorVtable,
-    query_interface : Proc(ITfFnLMProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnLMProcessor*, UInt32),
-    release : Proc(ITfFnLMProcessor*, UInt32),
-    get_display_name : Proc(ITfFnLMProcessor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    query_range : Proc(ITfFnLMProcessor*, Void*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    query_lang_id : Proc(ITfFnLMProcessor*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_reconversion : Proc(ITfFnLMProcessor*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    reconvert : Proc(ITfFnLMProcessor*, Void*, Win32cr::Foundation::HRESULT),
-    query_key : Proc(ITfFnLMProcessor*, Win32cr::Foundation::BOOL, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    invoke_key : Proc(ITfFnLMProcessor*, Win32cr::Foundation::BOOL, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    invoke_func : Proc(ITfFnLMProcessor*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnLMProcessorVtable
+    getter query_interface : Proc(ITfFnLMProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnLMProcessor*, UInt32)
+    getter release : Proc(ITfFnLMProcessor*, UInt32)
+    getter get_display_name : Proc(ITfFnLMProcessor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter query_range : Proc(ITfFnLMProcessor*, Void*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter query_lang_id : Proc(ITfFnLMProcessor*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_reconversion : Proc(ITfFnLMProcessor*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter reconvert : Proc(ITfFnLMProcessor*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_key : Proc(ITfFnLMProcessor*, Win32cr::Foundation::BOOL, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter invoke_key : Proc(ITfFnLMProcessor*, Win32cr::Foundation::BOOL, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter invoke_func : Proc(ITfFnLMProcessor*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @query_range, @query_lang_id, @get_reconversion, @reconvert, @query_key, @invoke_key, @invoke_func)
+    end
+  end
 
   @[Extern]
-  record ITfFnLMProcessor, lpVtbl : ITfFnLMProcessorVtable* do
+  struct ITfFnLMProcessor
     GUID = LibC::GUID.new(0x7afbf8e7_u32, 0xac4b_u16, 0x4082_u16, StaticArray[0xb0_u8, 0x58_u8, 0x89_u8, 0x8_u8, 0x99_u8, 0xd3_u8, 0xa0_u8, 0x10_u8])
+    getter lpVtbl : ITfFnLMProcessorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnLMProcessor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6530,25 +7046,29 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnLMInternalVtable,
-    query_interface : Proc(ITfFnLMInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnLMInternal*, UInt32),
-    release : Proc(ITfFnLMInternal*, UInt32),
-    get_display_name : Proc(ITfFnLMInternal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    query_range : Proc(ITfFnLMInternal*, Void*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    query_lang_id : Proc(ITfFnLMInternal*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_reconversion : Proc(ITfFnLMInternal*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    reconvert : Proc(ITfFnLMInternal*, Void*, Win32cr::Foundation::HRESULT),
-    query_key : Proc(ITfFnLMInternal*, Win32cr::Foundation::BOOL, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    invoke_key : Proc(ITfFnLMInternal*, Win32cr::Foundation::BOOL, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    invoke_func : Proc(ITfFnLMInternal*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    process_lattice : Proc(ITfFnLMInternal*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnLMInternalVtable
+    getter query_interface : Proc(ITfFnLMInternal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnLMInternal*, UInt32)
+    getter release : Proc(ITfFnLMInternal*, UInt32)
+    getter get_display_name : Proc(ITfFnLMInternal*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter query_range : Proc(ITfFnLMInternal*, Void*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter query_lang_id : Proc(ITfFnLMInternal*, UInt16, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_reconversion : Proc(ITfFnLMInternal*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter reconvert : Proc(ITfFnLMInternal*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_key : Proc(ITfFnLMInternal*, Win32cr::Foundation::BOOL, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter invoke_key : Proc(ITfFnLMInternal*, Win32cr::Foundation::BOOL, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter invoke_func : Proc(ITfFnLMInternal*, Void*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter process_lattice : Proc(ITfFnLMInternal*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @query_range, @query_lang_id, @get_reconversion, @reconvert, @query_key, @invoke_key, @invoke_func, @process_lattice)
+    end
+  end
 
   @[Extern]
-  record ITfFnLMInternal, lpVtbl : ITfFnLMInternalVtable* do
+  struct ITfFnLMInternal
     GUID = LibC::GUID.new(0x4b825b1_u32, 0xac9a_u16, 0x4f7b_u16, StaticArray[0xb5_u8, 0xad_u8, 0xc7_u8, 0x16_u8, 0x8f_u8, 0x1e_u8, 0xe4_u8, 0x45_u8])
+    getter lpVtbl : ITfFnLMInternalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnLMInternal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6589,20 +7109,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IEnumTfLatticeElementsVtable,
-    query_interface : Proc(IEnumTfLatticeElements*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumTfLatticeElements*, UInt32),
-    release : Proc(IEnumTfLatticeElements*, UInt32),
-    clone : Proc(IEnumTfLatticeElements*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumTfLatticeElements*, UInt32, Win32cr::UI::TextServices::TF_LMLATTELEMENT*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumTfLatticeElements*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumTfLatticeElements*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumTfLatticeElementsVtable
+    getter query_interface : Proc(IEnumTfLatticeElements*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumTfLatticeElements*, UInt32)
+    getter release : Proc(IEnumTfLatticeElements*, UInt32)
+    getter clone : Proc(IEnumTfLatticeElements*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumTfLatticeElements*, UInt32, Win32cr::UI::TextServices::TF_LMLATTELEMENT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumTfLatticeElements*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumTfLatticeElements*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumTfLatticeElements, lpVtbl : IEnumTfLatticeElementsVtable* do
+  struct IEnumTfLatticeElements
     GUID = LibC::GUID.new(0x56988052_u32, 0x47da_u16, 0x4a05_u16, StaticArray[0x91_u8, 0x1a_u8, 0xe3_u8, 0xd9_u8, 0x41_u8, 0xf1_u8, 0x71_u8, 0x45_u8])
+    getter lpVtbl : IEnumTfLatticeElementsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumTfLatticeElements*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6628,18 +7152,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfLMLatticeVtable,
-    query_interface : Proc(ITfLMLattice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfLMLattice*, UInt32),
-    release : Proc(ITfLMLattice*, UInt32),
-    query_type : Proc(ITfLMLattice*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    enum_lattice_elements : Proc(ITfLMLattice*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfLMLatticeVtable
+    getter query_interface : Proc(ITfLMLattice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfLMLattice*, UInt32)
+    getter release : Proc(ITfLMLattice*, UInt32)
+    getter query_type : Proc(ITfLMLattice*, LibC::GUID*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter enum_lattice_elements : Proc(ITfLMLattice*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_type, @enum_lattice_elements)
+    end
+  end
 
   @[Extern]
-  record ITfLMLattice, lpVtbl : ITfLMLatticeVtable* do
+  struct ITfLMLattice
     GUID = LibC::GUID.new(0xd4236675_u32, 0xa5bf_u16, 0x4570_u16, StaticArray[0x9d_u8, 0x42_u8, 0x5d_u8, 0x6d_u8, 0x7b_u8, 0x2_u8, 0xd5_u8, 0x9b_u8])
+    getter lpVtbl : ITfLMLatticeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfLMLattice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6659,19 +7187,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnAdviseTextVtable,
-    query_interface : Proc(ITfFnAdviseText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnAdviseText*, UInt32),
-    release : Proc(ITfFnAdviseText*, UInt32),
-    get_display_name : Proc(ITfFnAdviseText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    on_text_update : Proc(ITfFnAdviseText*, Void*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    on_lattice_update : Proc(ITfFnAdviseText*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnAdviseTextVtable
+    getter query_interface : Proc(ITfFnAdviseText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnAdviseText*, UInt32)
+    getter release : Proc(ITfFnAdviseText*, UInt32)
+    getter get_display_name : Proc(ITfFnAdviseText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter on_text_update : Proc(ITfFnAdviseText*, Void*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter on_lattice_update : Proc(ITfFnAdviseText*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @on_text_update, @on_lattice_update)
+    end
+  end
 
   @[Extern]
-  record ITfFnAdviseText, lpVtbl : ITfFnAdviseTextVtable* do
+  struct ITfFnAdviseText
     GUID = LibC::GUID.new(0x3527268b_u32, 0x7d53_u16, 0x4dd9_u16, StaticArray[0x92_u8, 0xb7_u8, 0x72_u8, 0x96_u8, 0xae_u8, 0x46_u8, 0x12_u8, 0x49_u8])
+    getter lpVtbl : ITfFnAdviseTextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnAdviseText*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6694,19 +7226,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnSearchCandidateProviderVtable,
-    query_interface : Proc(ITfFnSearchCandidateProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnSearchCandidateProvider*, UInt32),
-    release : Proc(ITfFnSearchCandidateProvider*, UInt32),
-    get_display_name : Proc(ITfFnSearchCandidateProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_search_candidates : Proc(ITfFnSearchCandidateProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_result : Proc(ITfFnSearchCandidateProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnSearchCandidateProviderVtable
+    getter query_interface : Proc(ITfFnSearchCandidateProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnSearchCandidateProvider*, UInt32)
+    getter release : Proc(ITfFnSearchCandidateProvider*, UInt32)
+    getter get_display_name : Proc(ITfFnSearchCandidateProvider*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_search_candidates : Proc(ITfFnSearchCandidateProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_result : Proc(ITfFnSearchCandidateProvider*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @get_search_candidates, @set_result)
+    end
+  end
 
   @[Extern]
-  record ITfFnSearchCandidateProvider, lpVtbl : ITfFnSearchCandidateProviderVtable* do
+  struct ITfFnSearchCandidateProvider
     GUID = LibC::GUID.new(0x87a2ad8f_u32, 0xf27b_u16, 0x4920_u16, StaticArray[0x85_u8, 0x1_u8, 0x67_u8, 0x60_u8, 0x22_u8, 0x80_u8, 0x17_u8, 0x5d_u8])
+    getter lpVtbl : ITfFnSearchCandidateProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnSearchCandidateProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6729,21 +7265,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfIntegratableCandidateListUIElementVtable,
-    query_interface : Proc(ITfIntegratableCandidateListUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfIntegratableCandidateListUIElement*, UInt32),
-    release : Proc(ITfIntegratableCandidateListUIElement*, UInt32),
-    set_integration_style : Proc(ITfIntegratableCandidateListUIElement*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_selection_style : Proc(ITfIntegratableCandidateListUIElement*, Win32cr::UI::TextServices::TfIntegratableCandidateListSelectionStyle*, Win32cr::Foundation::HRESULT),
-    on_key_down : Proc(ITfIntegratableCandidateListUIElement*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    show_candidate_numbers : Proc(ITfIntegratableCandidateListUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    finalize_exact_composition_string : Proc(ITfIntegratableCandidateListUIElement*, Win32cr::Foundation::HRESULT)
-
+  struct ITfIntegratableCandidateListUIElementVtable
+    getter query_interface : Proc(ITfIntegratableCandidateListUIElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfIntegratableCandidateListUIElement*, UInt32)
+    getter release : Proc(ITfIntegratableCandidateListUIElement*, UInt32)
+    getter set_integration_style : Proc(ITfIntegratableCandidateListUIElement*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_selection_style : Proc(ITfIntegratableCandidateListUIElement*, Win32cr::UI::TextServices::TfIntegratableCandidateListSelectionStyle*, Win32cr::Foundation::HRESULT)
+    getter on_key_down : Proc(ITfIntegratableCandidateListUIElement*, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter show_candidate_numbers : Proc(ITfIntegratableCandidateListUIElement*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter finalize_exact_composition_string : Proc(ITfIntegratableCandidateListUIElement*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_integration_style, @get_selection_style, @on_key_down, @show_candidate_numbers, @finalize_exact_composition_string)
+    end
+  end
 
   @[Extern]
-  record ITfIntegratableCandidateListUIElement, lpVtbl : ITfIntegratableCandidateListUIElementVtable* do
+  struct ITfIntegratableCandidateListUIElement
     GUID = LibC::GUID.new(0xc7a6f54f_u32, 0xb180_u16, 0x416f_u16, StaticArray[0xb2_u8, 0xbf_u8, 0x7b_u8, 0xf2_u8, 0xe4_u8, 0x68_u8, 0x3d_u8, 0x7b_u8])
+    getter lpVtbl : ITfIntegratableCandidateListUIElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfIntegratableCandidateListUIElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6772,18 +7312,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnGetPreferredTouchKeyboardLayoutVtable,
-    query_interface : Proc(ITfFnGetPreferredTouchKeyboardLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnGetPreferredTouchKeyboardLayout*, UInt32),
-    release : Proc(ITfFnGetPreferredTouchKeyboardLayout*, UInt32),
-    get_display_name : Proc(ITfFnGetPreferredTouchKeyboardLayout*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_layout : Proc(ITfFnGetPreferredTouchKeyboardLayout*, Win32cr::UI::TextServices::TKBLayoutType*, UInt16*, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnGetPreferredTouchKeyboardLayoutVtable
+    getter query_interface : Proc(ITfFnGetPreferredTouchKeyboardLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnGetPreferredTouchKeyboardLayout*, UInt32)
+    getter release : Proc(ITfFnGetPreferredTouchKeyboardLayout*, UInt32)
+    getter get_display_name : Proc(ITfFnGetPreferredTouchKeyboardLayout*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_layout : Proc(ITfFnGetPreferredTouchKeyboardLayout*, Win32cr::UI::TextServices::TKBLayoutType*, UInt16*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @get_layout)
+    end
+  end
 
   @[Extern]
-  record ITfFnGetPreferredTouchKeyboardLayout, lpVtbl : ITfFnGetPreferredTouchKeyboardLayoutVtable* do
+  struct ITfFnGetPreferredTouchKeyboardLayout
     GUID = LibC::GUID.new(0x5f309a41_u32, 0x590a_u16, 0x4acc_u16, StaticArray[0xa9_u8, 0x7f_u8, 0xd8_u8, 0xef_u8, 0xff_u8, 0x13_u8, 0xfd_u8, 0xfc_u8])
+    getter lpVtbl : ITfFnGetPreferredTouchKeyboardLayoutVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnGetPreferredTouchKeyboardLayout*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6803,18 +7347,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfFnGetLinguisticAlternatesVtable,
-    query_interface : Proc(ITfFnGetLinguisticAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfFnGetLinguisticAlternates*, UInt32),
-    release : Proc(ITfFnGetLinguisticAlternates*, UInt32),
-    get_display_name : Proc(ITfFnGetLinguisticAlternates*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_alternates : Proc(ITfFnGetLinguisticAlternates*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfFnGetLinguisticAlternatesVtable
+    getter query_interface : Proc(ITfFnGetLinguisticAlternates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfFnGetLinguisticAlternates*, UInt32)
+    getter release : Proc(ITfFnGetLinguisticAlternates*, UInt32)
+    getter get_display_name : Proc(ITfFnGetLinguisticAlternates*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_alternates : Proc(ITfFnGetLinguisticAlternates*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @get_alternates)
+    end
+  end
 
   @[Extern]
-  record ITfFnGetLinguisticAlternates, lpVtbl : ITfFnGetLinguisticAlternatesVtable* do
+  struct ITfFnGetLinguisticAlternates
     GUID = LibC::GUID.new(0xea163ce2_u32, 0x7a65_u16, 0x4506_u16, StaticArray[0x82_u8, 0xa3_u8, 0xc5_u8, 0x28_u8, 0x21_u8, 0x5d_u8, 0xa6_u8, 0x4e_u8])
+    getter lpVtbl : ITfFnGetLinguisticAlternatesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfFnGetLinguisticAlternates*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6834,22 +7382,26 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IUIManagerEventSinkVtable,
-    query_interface : Proc(IUIManagerEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIManagerEventSink*, UInt32),
-    release : Proc(IUIManagerEventSink*, UInt32),
-    on_window_opening : Proc(IUIManagerEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_window_opened : Proc(IUIManagerEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_window_updating : Proc(IUIManagerEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_window_updated : Proc(IUIManagerEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_window_closing : Proc(IUIManagerEventSink*, Win32cr::Foundation::HRESULT),
-    on_window_closed : Proc(IUIManagerEventSink*, Win32cr::Foundation::HRESULT)
-
+  struct IUIManagerEventSinkVtable
+    getter query_interface : Proc(IUIManagerEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIManagerEventSink*, UInt32)
+    getter release : Proc(IUIManagerEventSink*, UInt32)
+    getter on_window_opening : Proc(IUIManagerEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_window_opened : Proc(IUIManagerEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_window_updating : Proc(IUIManagerEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_window_updated : Proc(IUIManagerEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_window_closing : Proc(IUIManagerEventSink*, Win32cr::Foundation::HRESULT)
+    getter on_window_closed : Proc(IUIManagerEventSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_window_opening, @on_window_opened, @on_window_updating, @on_window_updated, @on_window_closing, @on_window_closed)
+    end
+  end
 
   @[Extern]
-  record IUIManagerEventSink, lpVtbl : IUIManagerEventSinkVtable* do
+  struct IUIManagerEventSink
     GUID = LibC::GUID.new(0xcd91d690_u32, 0xa7e8_u16, 0x4265_u16, StaticArray[0x9b_u8, 0x38_u8, 0x8b_u8, 0xb3_u8, 0xbb_u8, 0xab_u8, 0xa7_u8, 0xde_u8])
+    getter lpVtbl : IUIManagerEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIManagerEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6881,21 +7433,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfInputScopeVtable,
-    query_interface : Proc(ITfInputScope*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfInputScope*, UInt32),
-    release : Proc(ITfInputScope*, UInt32),
-    get_input_scopes : Proc(ITfInputScope*, Win32cr::UI::TextServices::InputScope**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_phrase : Proc(ITfInputScope*, Win32cr::Foundation::BSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_regular_expression : Proc(ITfInputScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_srgs : Proc(ITfInputScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(ITfInputScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITfInputScopeVtable
+    getter query_interface : Proc(ITfInputScope*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfInputScope*, UInt32)
+    getter release : Proc(ITfInputScope*, UInt32)
+    getter get_input_scopes : Proc(ITfInputScope*, Win32cr::UI::TextServices::InputScope**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_phrase : Proc(ITfInputScope*, Win32cr::Foundation::BSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_regular_expression : Proc(ITfInputScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_srgs : Proc(ITfInputScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(ITfInputScope*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_scopes, @get_phrase, @get_regular_expression, @get_srgs, @get_xml)
+    end
+  end
 
   @[Extern]
-  record ITfInputScope, lpVtbl : ITfInputScopeVtable* do
+  struct ITfInputScope
     GUID = LibC::GUID.new(0xfde1eaee_u32, 0x6924_u16, 0x4cdf_u16, StaticArray[0x91_u8, 0xe7_u8, 0xda_u8, 0x38_u8, 0xcf_u8, 0xf5_u8, 0x55_u8, 0x9d_u8])
+    getter lpVtbl : ITfInputScopeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfInputScope*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6924,22 +7480,26 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfInputScope2Vtable,
-    query_interface : Proc(ITfInputScope2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfInputScope2*, UInt32),
-    release : Proc(ITfInputScope2*, UInt32),
-    get_input_scopes : Proc(ITfInputScope2*, Win32cr::UI::TextServices::InputScope**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_phrase : Proc(ITfInputScope2*, Win32cr::Foundation::BSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_regular_expression : Proc(ITfInputScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_srgs : Proc(ITfInputScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_xml : Proc(ITfInputScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    enum_word_list : Proc(ITfInputScope2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITfInputScope2Vtable
+    getter query_interface : Proc(ITfInputScope2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfInputScope2*, UInt32)
+    getter release : Proc(ITfInputScope2*, UInt32)
+    getter get_input_scopes : Proc(ITfInputScope2*, Win32cr::UI::TextServices::InputScope**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_phrase : Proc(ITfInputScope2*, Win32cr::Foundation::BSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_regular_expression : Proc(ITfInputScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_srgs : Proc(ITfInputScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_xml : Proc(ITfInputScope2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter enum_word_list : Proc(ITfInputScope2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_scopes, @get_phrase, @get_regular_expression, @get_srgs, @get_xml, @enum_word_list)
+    end
+  end
 
   @[Extern]
-  record ITfInputScope2, lpVtbl : ITfInputScope2Vtable* do
+  struct ITfInputScope2
     GUID = LibC::GUID.new(0x5731eaa0_u32, 0x6bc2_u16, 0x4681_u16, StaticArray[0xa5_u8, 0x32_u8, 0x92_u8, 0xfb_u8, 0xb7_u8, 0x4d_u8, 0x7c_u8, 0x41_u8])
+    getter lpVtbl : ITfInputScope2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfInputScope2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6971,18 +7531,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfMSAAControlVtable,
-    query_interface : Proc(ITfMSAAControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfMSAAControl*, UInt32),
-    release : Proc(ITfMSAAControl*, UInt32),
-    system_enable_msaa : Proc(ITfMSAAControl*, Win32cr::Foundation::HRESULT),
-    system_disable_msaa : Proc(ITfMSAAControl*, Win32cr::Foundation::HRESULT)
-
+  struct ITfMSAAControlVtable
+    getter query_interface : Proc(ITfMSAAControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfMSAAControl*, UInt32)
+    getter release : Proc(ITfMSAAControl*, UInt32)
+    getter system_enable_msaa : Proc(ITfMSAAControl*, Win32cr::Foundation::HRESULT)
+    getter system_disable_msaa : Proc(ITfMSAAControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @system_enable_msaa, @system_disable_msaa)
+    end
+  end
 
   @[Extern]
-  record ITfMSAAControl, lpVtbl : ITfMSAAControlVtable* do
+  struct ITfMSAAControl
     GUID = LibC::GUID.new(0xb5f8fb3b_u32, 0x393f_u16, 0x4f7c_u16, StaticArray[0x84_u8, 0xcb_u8, 0x50_u8, 0x49_u8, 0x24_u8, 0xc2_u8, 0x70_u8, 0x5a_u8])
+    getter lpVtbl : ITfMSAAControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfMSAAControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7002,17 +7566,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IInternalDocWrapVtable,
-    query_interface : Proc(IInternalDocWrap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternalDocWrap*, UInt32),
-    release : Proc(IInternalDocWrap*, UInt32),
-    notify_revoke : Proc(IInternalDocWrap*, Win32cr::Foundation::HRESULT)
-
+  struct IInternalDocWrapVtable
+    getter query_interface : Proc(IInternalDocWrap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternalDocWrap*, UInt32)
+    getter release : Proc(IInternalDocWrap*, UInt32)
+    getter notify_revoke : Proc(IInternalDocWrap*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify_revoke)
+    end
+  end
 
   @[Extern]
-  record IInternalDocWrap, lpVtbl : IInternalDocWrapVtable* do
+  struct IInternalDocWrap
     GUID = LibC::GUID.new(0xe1aa6466_u32, 0x9db4_u16, 0x40ba_u16, StaticArray[0xbe_u8, 0x3_u8, 0x77_u8, 0xc3_u8, 0x8e_u8, 0x8e_u8, 0x60_u8, 0xb2_u8])
+    getter lpVtbl : IInternalDocWrapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternalDocWrap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7029,17 +7597,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreACPExVtable,
-    query_interface : Proc(ITextStoreACPEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreACPEx*, UInt32),
-    release : Proc(ITextStoreACPEx*, UInt32),
-    scroll_to_rect : Proc(ITextStoreACPEx*, Int32, Int32, Win32cr::Foundation::RECT, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreACPExVtable
+    getter query_interface : Proc(ITextStoreACPEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreACPEx*, UInt32)
+    getter release : Proc(ITextStoreACPEx*, UInt32)
+    getter scroll_to_rect : Proc(ITextStoreACPEx*, Int32, Int32, Win32cr::Foundation::RECT, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @scroll_to_rect)
+    end
+  end
 
   @[Extern]
-  record ITextStoreACPEx, lpVtbl : ITextStoreACPExVtable* do
+  struct ITextStoreACPEx
     GUID = LibC::GUID.new(0xa2de3bc2_u32, 0x3d8e_u16, 0x11d3_u16, StaticArray[0x81_u8, 0xa9_u8, 0xf7_u8, 0x53_u8, 0xfb_u8, 0xe6_u8, 0x1a_u8, 0x0_u8])
+    getter lpVtbl : ITextStoreACPExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreACPEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7056,17 +7628,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreAnchorExVtable,
-    query_interface : Proc(ITextStoreAnchorEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreAnchorEx*, UInt32),
-    release : Proc(ITextStoreAnchorEx*, UInt32),
-    scroll_to_rect : Proc(ITextStoreAnchorEx*, Void*, Void*, Win32cr::Foundation::RECT, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreAnchorExVtable
+    getter query_interface : Proc(ITextStoreAnchorEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreAnchorEx*, UInt32)
+    getter release : Proc(ITextStoreAnchorEx*, UInt32)
+    getter scroll_to_rect : Proc(ITextStoreAnchorEx*, Void*, Void*, Win32cr::Foundation::RECT, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @scroll_to_rect)
+    end
+  end
 
   @[Extern]
-  record ITextStoreAnchorEx, lpVtbl : ITextStoreAnchorExVtable* do
+  struct ITextStoreAnchorEx
     GUID = LibC::GUID.new(0xa2de3bc1_u32, 0x3d8e_u16, 0x11d3_u16, StaticArray[0x81_u8, 0xa9_u8, 0xf7_u8, 0x53_u8, 0xfb_u8, 0xe6_u8, 0x1a_u8, 0x0_u8])
+    getter lpVtbl : ITextStoreAnchorExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreAnchorEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7083,25 +7659,29 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreACPSinkExVtable,
-    query_interface : Proc(ITextStoreACPSinkEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreACPSinkEx*, UInt32),
-    release : Proc(ITextStoreACPSinkEx*, UInt32),
-    on_text_change : Proc(ITextStoreACPSinkEx*, Win32cr::UI::TextServices::TEXT_STORE_TEXT_CHANGE_FLAGS, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT),
-    on_selection_change : Proc(ITextStoreACPSinkEx*, Win32cr::Foundation::HRESULT),
-    on_layout_change : Proc(ITextStoreACPSinkEx*, Win32cr::UI::TextServices::TsLayoutCode, UInt32, Win32cr::Foundation::HRESULT),
-    on_status_change : Proc(ITextStoreACPSinkEx*, UInt32, Win32cr::Foundation::HRESULT),
-    on_attrs_change : Proc(ITextStoreACPSinkEx*, Int32, Int32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_lock_granted : Proc(ITextStoreACPSinkEx*, Win32cr::UI::TextServices::TEXT_STORE_LOCK_FLAGS, Win32cr::Foundation::HRESULT),
-    on_start_edit_transaction : Proc(ITextStoreACPSinkEx*, Win32cr::Foundation::HRESULT),
-    on_end_edit_transaction : Proc(ITextStoreACPSinkEx*, Win32cr::Foundation::HRESULT),
-    on_disconnect : Proc(ITextStoreACPSinkEx*, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreACPSinkExVtable
+    getter query_interface : Proc(ITextStoreACPSinkEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreACPSinkEx*, UInt32)
+    getter release : Proc(ITextStoreACPSinkEx*, UInt32)
+    getter on_text_change : Proc(ITextStoreACPSinkEx*, Win32cr::UI::TextServices::TEXT_STORE_TEXT_CHANGE_FLAGS, Win32cr::UI::TextServices::TS_TEXTCHANGE*, Win32cr::Foundation::HRESULT)
+    getter on_selection_change : Proc(ITextStoreACPSinkEx*, Win32cr::Foundation::HRESULT)
+    getter on_layout_change : Proc(ITextStoreACPSinkEx*, Win32cr::UI::TextServices::TsLayoutCode, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_status_change : Proc(ITextStoreACPSinkEx*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_attrs_change : Proc(ITextStoreACPSinkEx*, Int32, Int32, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_lock_granted : Proc(ITextStoreACPSinkEx*, Win32cr::UI::TextServices::TEXT_STORE_LOCK_FLAGS, Win32cr::Foundation::HRESULT)
+    getter on_start_edit_transaction : Proc(ITextStoreACPSinkEx*, Win32cr::Foundation::HRESULT)
+    getter on_end_edit_transaction : Proc(ITextStoreACPSinkEx*, Win32cr::Foundation::HRESULT)
+    getter on_disconnect : Proc(ITextStoreACPSinkEx*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_text_change, @on_selection_change, @on_layout_change, @on_status_change, @on_attrs_change, @on_lock_granted, @on_start_edit_transaction, @on_end_edit_transaction, @on_disconnect)
+    end
+  end
 
   @[Extern]
-  record ITextStoreACPSinkEx, lpVtbl : ITextStoreACPSinkExVtable* do
+  struct ITextStoreACPSinkEx
     GUID = LibC::GUID.new(0x2bdf9464_u32, 0x41e2_u16, 0x43e3_u16, StaticArray[0x95_u8, 0xc_u8, 0xa6_u8, 0x86_u8, 0x5b_u8, 0xa2_u8, 0x5c_u8, 0xd4_u8])
+    getter lpVtbl : ITextStoreACPSinkExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreACPSinkEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7142,25 +7722,29 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITextStoreSinkAnchorExVtable,
-    query_interface : Proc(ITextStoreSinkAnchorEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITextStoreSinkAnchorEx*, UInt32),
-    release : Proc(ITextStoreSinkAnchorEx*, UInt32),
-    on_text_change : Proc(ITextStoreSinkAnchorEx*, Win32cr::UI::TextServices::TEXT_STORE_CHANGE_FLAGS, Void*, Void*, Win32cr::Foundation::HRESULT),
-    on_selection_change : Proc(ITextStoreSinkAnchorEx*, Win32cr::Foundation::HRESULT),
-    on_layout_change : Proc(ITextStoreSinkAnchorEx*, Win32cr::UI::TextServices::TsLayoutCode, UInt32, Win32cr::Foundation::HRESULT),
-    on_status_change : Proc(ITextStoreSinkAnchorEx*, UInt32, Win32cr::Foundation::HRESULT),
-    on_attrs_change : Proc(ITextStoreSinkAnchorEx*, Void*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_lock_granted : Proc(ITextStoreSinkAnchorEx*, Win32cr::UI::TextServices::TEXT_STORE_LOCK_FLAGS, Win32cr::Foundation::HRESULT),
-    on_start_edit_transaction : Proc(ITextStoreSinkAnchorEx*, Win32cr::Foundation::HRESULT),
-    on_end_edit_transaction : Proc(ITextStoreSinkAnchorEx*, Win32cr::Foundation::HRESULT),
-    on_disconnect : Proc(ITextStoreSinkAnchorEx*, Win32cr::Foundation::HRESULT)
-
+  struct ITextStoreSinkAnchorExVtable
+    getter query_interface : Proc(ITextStoreSinkAnchorEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITextStoreSinkAnchorEx*, UInt32)
+    getter release : Proc(ITextStoreSinkAnchorEx*, UInt32)
+    getter on_text_change : Proc(ITextStoreSinkAnchorEx*, Win32cr::UI::TextServices::TEXT_STORE_CHANGE_FLAGS, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_selection_change : Proc(ITextStoreSinkAnchorEx*, Win32cr::Foundation::HRESULT)
+    getter on_layout_change : Proc(ITextStoreSinkAnchorEx*, Win32cr::UI::TextServices::TsLayoutCode, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_status_change : Proc(ITextStoreSinkAnchorEx*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_attrs_change : Proc(ITextStoreSinkAnchorEx*, Void*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_lock_granted : Proc(ITextStoreSinkAnchorEx*, Win32cr::UI::TextServices::TEXT_STORE_LOCK_FLAGS, Win32cr::Foundation::HRESULT)
+    getter on_start_edit_transaction : Proc(ITextStoreSinkAnchorEx*, Win32cr::Foundation::HRESULT)
+    getter on_end_edit_transaction : Proc(ITextStoreSinkAnchorEx*, Win32cr::Foundation::HRESULT)
+    getter on_disconnect : Proc(ITextStoreSinkAnchorEx*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_text_change, @on_selection_change, @on_layout_change, @on_status_change, @on_attrs_change, @on_lock_granted, @on_start_edit_transaction, @on_end_edit_transaction, @on_disconnect)
+    end
+  end
 
   @[Extern]
-  record ITextStoreSinkAnchorEx, lpVtbl : ITextStoreSinkAnchorExVtable* do
+  struct ITextStoreSinkAnchorEx
     GUID = LibC::GUID.new(0x25642426_u32, 0x28d_u16, 0x4474_u16, StaticArray[0x97_u8, 0x7b_u8, 0x11_u8, 0x1b_u8, 0xb1_u8, 0x14_u8, 0xfe_u8, 0x3e_u8])
+    getter lpVtbl : ITextStoreSinkAnchorExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITextStoreSinkAnchorEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7201,21 +7785,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IAccDictionaryVtable,
-    query_interface : Proc(IAccDictionary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccDictionary*, UInt32),
-    release : Proc(IAccDictionary*, UInt32),
-    get_localized_string : Proc(IAccDictionary*, LibC::GUID*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_parent_term : Proc(IAccDictionary*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_mnemonic_string : Proc(IAccDictionary*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    lookup_mnemonic_term : Proc(IAccDictionary*, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    convert_value_to_string : Proc(IAccDictionary*, LibC::GUID*, UInt32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAccDictionaryVtable
+    getter query_interface : Proc(IAccDictionary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccDictionary*, UInt32)
+    getter release : Proc(IAccDictionary*, UInt32)
+    getter get_localized_string : Proc(IAccDictionary*, LibC::GUID*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_parent_term : Proc(IAccDictionary*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_mnemonic_string : Proc(IAccDictionary*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter lookup_mnemonic_term : Proc(IAccDictionary*, Win32cr::Foundation::BSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter convert_value_to_string : Proc(IAccDictionary*, LibC::GUID*, UInt32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_localized_string, @get_parent_term, @get_mnemonic_string, @lookup_mnemonic_term, @convert_value_to_string)
+    end
+  end
 
   @[Extern]
-  record IAccDictionary, lpVtbl : IAccDictionaryVtable* do
+  struct IAccDictionary
     GUID = LibC::GUID.new(0x1dc4cb5f_u32, 0xd737_u16, 0x474d_u16, StaticArray[0xad_u8, 0xe9_u8, 0x5c_u8, 0xcf_u8, 0xc9_u8, 0xbc_u8, 0x1c_u8, 0xc9_u8])
+    getter lpVtbl : IAccDictionaryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccDictionary*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7244,21 +7832,25 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IVersionInfoVtable,
-    query_interface : Proc(IVersionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVersionInfo*, UInt32),
-    release : Proc(IVersionInfo*, UInt32),
-    get_subcomponent_count : Proc(IVersionInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_implementation_id : Proc(IVersionInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_build_version : Proc(IVersionInfo*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_component_description : Proc(IVersionInfo*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_instance_description : Proc(IVersionInfo*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVersionInfoVtable
+    getter query_interface : Proc(IVersionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVersionInfo*, UInt32)
+    getter release : Proc(IVersionInfo*, UInt32)
+    getter get_subcomponent_count : Proc(IVersionInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_implementation_id : Proc(IVersionInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_build_version : Proc(IVersionInfo*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_component_description : Proc(IVersionInfo*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_instance_description : Proc(IVersionInfo*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_subcomponent_count, @get_implementation_id, @get_build_version, @get_component_description, @get_instance_description)
+    end
+  end
 
   @[Extern]
-  record IVersionInfo, lpVtbl : IVersionInfoVtable* do
+  struct IVersionInfo
     GUID = LibC::GUID.new(0x401518ec_u32, 0xdb00_u16, 0x4611_u16, StaticArray[0x9b_u8, 0x29_u8, 0x2a_u8, 0xe_u8, 0x4b_u8, 0x9a_u8, 0xfa_u8, 0x85_u8])
+    getter lpVtbl : IVersionInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVersionInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7287,17 +7879,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ICoCreateLocallyVtable,
-    query_interface : Proc(ICoCreateLocally*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICoCreateLocally*, UInt32),
-    release : Proc(ICoCreateLocally*, UInt32),
-    co_create_locally : Proc(ICoCreateLocally*, LibC::GUID*, UInt32, LibC::GUID*, Void**, LibC::GUID*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ICoCreateLocallyVtable
+    getter query_interface : Proc(ICoCreateLocally*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICoCreateLocally*, UInt32)
+    getter release : Proc(ICoCreateLocally*, UInt32)
+    getter co_create_locally : Proc(ICoCreateLocally*, LibC::GUID*, UInt32, LibC::GUID*, Void**, LibC::GUID*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @co_create_locally)
+    end
+  end
 
   @[Extern]
-  record ICoCreateLocally, lpVtbl : ICoCreateLocallyVtable* do
+  struct ICoCreateLocally
     GUID = LibC::GUID.new(0x3de00aa_u32, 0xf272_u16, 0x41e3_u16, StaticArray[0x99_u8, 0xcb_u8, 0x3_u8, 0xc5_u8, 0xe8_u8, 0x11_u8, 0x4e_u8, 0xa0_u8])
+    getter lpVtbl : ICoCreateLocallyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICoCreateLocally*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7314,17 +7910,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ICoCreatedLocallyVtable,
-    query_interface : Proc(ICoCreatedLocally*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICoCreatedLocally*, UInt32),
-    release : Proc(ICoCreatedLocally*, UInt32),
-    local_init : Proc(ICoCreatedLocally*, Void*, LibC::GUID*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ICoCreatedLocallyVtable
+    getter query_interface : Proc(ICoCreatedLocally*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICoCreatedLocally*, UInt32)
+    getter release : Proc(ICoCreatedLocally*, UInt32)
+    getter local_init : Proc(ICoCreatedLocally*, Void*, LibC::GUID*, Void*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @local_init)
+    end
+  end
 
   @[Extern]
-  record ICoCreatedLocally, lpVtbl : ICoCreatedLocallyVtable* do
+  struct ICoCreatedLocally
     GUID = LibC::GUID.new(0xa53eb6c_u32, 0x1908_u16, 0x4742_u16, StaticArray[0x8c_u8, 0xff_u8, 0x2c_u8, 0xee_u8, 0x2e_u8, 0x93_u8, 0xf9_u8, 0x4c_u8])
+    getter lpVtbl : ICoCreatedLocallyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICoCreatedLocally*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7341,23 +7941,27 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IAccStoreVtable,
-    query_interface : Proc(IAccStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccStore*, UInt32),
-    release : Proc(IAccStore*, UInt32),
-    register : Proc(IAccStore*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    unregister : Proc(IAccStore*, Void*, Win32cr::Foundation::HRESULT),
-    get_documents : Proc(IAccStore*, Void**, Win32cr::Foundation::HRESULT),
-    lookup_by_hwnd : Proc(IAccStore*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    lookup_by_point : Proc(IAccStore*, Win32cr::Foundation::POINT, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    on_document_focus : Proc(IAccStore*, Void*, Win32cr::Foundation::HRESULT),
-    get_focused : Proc(IAccStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAccStoreVtable
+    getter query_interface : Proc(IAccStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccStore*, UInt32)
+    getter release : Proc(IAccStore*, UInt32)
+    getter register : Proc(IAccStore*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter unregister : Proc(IAccStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_documents : Proc(IAccStore*, Void**, Win32cr::Foundation::HRESULT)
+    getter lookup_by_hwnd : Proc(IAccStore*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter lookup_by_point : Proc(IAccStore*, Win32cr::Foundation::POINT, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter on_document_focus : Proc(IAccStore*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_focused : Proc(IAccStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register, @unregister, @get_documents, @lookup_by_hwnd, @lookup_by_point, @on_document_focus, @get_focused)
+    end
+  end
 
   @[Extern]
-  record IAccStore, lpVtbl : IAccStoreVtable* do
+  struct IAccStore
     GUID = LibC::GUID.new(0xe2cd4a63_u32, 0x2b72_u16, 0x4d48_u16, StaticArray[0xb7_u8, 0x39_u8, 0x95_u8, 0xe4_u8, 0x76_u8, 0x51_u8, 0x95_u8, 0xba_u8])
+    getter lpVtbl : IAccStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7392,19 +7996,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IAccServerDocMgrVtable,
-    query_interface : Proc(IAccServerDocMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccServerDocMgr*, UInt32),
-    release : Proc(IAccServerDocMgr*, UInt32),
-    new_document : Proc(IAccServerDocMgr*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    revoke_document : Proc(IAccServerDocMgr*, Void*, Win32cr::Foundation::HRESULT),
-    on_document_focus : Proc(IAccServerDocMgr*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAccServerDocMgrVtable
+    getter query_interface : Proc(IAccServerDocMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccServerDocMgr*, UInt32)
+    getter release : Proc(IAccServerDocMgr*, UInt32)
+    getter new_document : Proc(IAccServerDocMgr*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter revoke_document : Proc(IAccServerDocMgr*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_document_focus : Proc(IAccServerDocMgr*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @new_document, @revoke_document, @on_document_focus)
+    end
+  end
 
   @[Extern]
-  record IAccServerDocMgr, lpVtbl : IAccServerDocMgrVtable* do
+  struct IAccServerDocMgr
     GUID = LibC::GUID.new(0xad7c73cf_u32, 0x6dd5_u16, 0x4855_u16, StaticArray[0xab_u8, 0xc2_u8, 0xb0_u8, 0x4b_u8, 0xad_u8, 0x5b_u8, 0x91_u8, 0x53_u8])
+    getter lpVtbl : IAccServerDocMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccServerDocMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7427,20 +8035,24 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IAccClientDocMgrVtable,
-    query_interface : Proc(IAccClientDocMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccClientDocMgr*, UInt32),
-    release : Proc(IAccClientDocMgr*, UInt32),
-    get_documents : Proc(IAccClientDocMgr*, Void**, Win32cr::Foundation::HRESULT),
-    lookup_by_hwnd : Proc(IAccClientDocMgr*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    lookup_by_point : Proc(IAccClientDocMgr*, Win32cr::Foundation::POINT, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_focused : Proc(IAccClientDocMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAccClientDocMgrVtable
+    getter query_interface : Proc(IAccClientDocMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccClientDocMgr*, UInt32)
+    getter release : Proc(IAccClientDocMgr*, UInt32)
+    getter get_documents : Proc(IAccClientDocMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter lookup_by_hwnd : Proc(IAccClientDocMgr*, Win32cr::Foundation::HWND, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter lookup_by_point : Proc(IAccClientDocMgr*, Win32cr::Foundation::POINT, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_focused : Proc(IAccClientDocMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_documents, @lookup_by_hwnd, @lookup_by_point, @get_focused)
+    end
+  end
 
   @[Extern]
-  record IAccClientDocMgr, lpVtbl : IAccClientDocMgrVtable* do
+  struct IAccClientDocMgr
     GUID = LibC::GUID.new(0x4c896039_u32, 0x7b6d_u16, 0x49e6_u16, StaticArray[0xa8_u8, 0xc1_u8, 0x45_u8, 0x11_u8, 0x6a_u8, 0x98_u8, 0x29_u8, 0x2b_u8])
+    getter lpVtbl : IAccClientDocMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccClientDocMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7466,18 +8078,22 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IDocWrapVtable,
-    query_interface : Proc(IDocWrap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDocWrap*, UInt32),
-    release : Proc(IDocWrap*, UInt32),
-    set_doc : Proc(IDocWrap*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_wrapped_doc : Proc(IDocWrap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDocWrapVtable
+    getter query_interface : Proc(IDocWrap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDocWrap*, UInt32)
+    getter release : Proc(IDocWrap*, UInt32)
+    getter set_doc : Proc(IDocWrap*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_wrapped_doc : Proc(IDocWrap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_doc, @get_wrapped_doc)
+    end
+  end
 
   @[Extern]
-  record IDocWrap, lpVtbl : IDocWrapVtable* do
+  struct IDocWrap
     GUID = LibC::GUID.new(0xdcd285fe_u32, 0xbe0_u16, 0x43bd_u16, StaticArray[0x99_u8, 0xc9_u8, 0xaa_u8, 0xae_u8, 0xc5_u8, 0x13_u8, 0xc5_u8, 0x55_u8])
+    getter lpVtbl : IDocWrapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDocWrap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7497,17 +8113,21 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record IClonableWrapperVtable,
-    query_interface : Proc(IClonableWrapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IClonableWrapper*, UInt32),
-    release : Proc(IClonableWrapper*, UInt32),
-    clone_new_wrapper : Proc(IClonableWrapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IClonableWrapperVtable
+    getter query_interface : Proc(IClonableWrapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IClonableWrapper*, UInt32)
+    getter release : Proc(IClonableWrapper*, UInt32)
+    getter clone_new_wrapper : Proc(IClonableWrapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone_new_wrapper)
+    end
+  end
 
   @[Extern]
-  record IClonableWrapper, lpVtbl : IClonableWrapperVtable* do
+  struct IClonableWrapper
     GUID = LibC::GUID.new(0xb33e75ff_u32, 0xe84c_u16, 0x4dca_u16, StaticArray[0xa2_u8, 0x5c_u8, 0x33_u8, 0xb8_u8, 0xdc_u8, 0x0_u8, 0x33_u8, 0x74_u8])
+    getter lpVtbl : IClonableWrapperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IClonableWrapper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7524,19 +8144,23 @@ module Win32cr::UI::TextServices
   end
 
   @[Extern]
-
-  record ITfSpeechUIServerVtable,
-    query_interface : Proc(ITfSpeechUIServer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITfSpeechUIServer*, UInt32),
-    release : Proc(ITfSpeechUIServer*, UInt32),
-    initialize__ : Proc(ITfSpeechUIServer*, Win32cr::Foundation::HRESULT),
-    show_ui : Proc(ITfSpeechUIServer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    update_balloon : Proc(ITfSpeechUIServer*, Win32cr::UI::TextServices::TfLBBalloonStyle, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITfSpeechUIServerVtable
+    getter query_interface : Proc(ITfSpeechUIServer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITfSpeechUIServer*, UInt32)
+    getter release : Proc(ITfSpeechUIServer*, UInt32)
+    getter initialize__ : Proc(ITfSpeechUIServer*, Win32cr::Foundation::HRESULT)
+    getter show_ui : Proc(ITfSpeechUIServer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter update_balloon : Proc(ITfSpeechUIServer*, Win32cr::UI::TextServices::TfLBBalloonStyle, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @show_ui, @update_balloon)
+    end
+  end
 
   @[Extern]
-  record ITfSpeechUIServer, lpVtbl : ITfSpeechUIServerVtable* do
+  struct ITfSpeechUIServer
     GUID = LibC::GUID.new(0x90e9a944_u32, 0x9244_u16, 0x489f_u16, StaticArray[0xa7_u8, 0x8f_u8, 0xde_u8, 0x67_u8, 0xaf_u8, 0xc0_u8, 0x13_u8, 0xa7_u8])
+    getter lpVtbl : ITfSpeechUIServerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITfSpeechUIServer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

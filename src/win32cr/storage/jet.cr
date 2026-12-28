@@ -1027,7 +1027,7 @@ module Win32cr::Storage::Jet
     JET_IndexCheckingMax = 3_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct JET_INDEXID
     property cbStruct : UInt32
@@ -1037,7 +1037,7 @@ module Win32cr::Storage::Jet
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct JET_OBJECTINFO
     property cbStruct : UInt32
@@ -1053,7 +1053,7 @@ module Win32cr::Storage::Jet
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct JET_RECPOS2
     property cbStruct : UInt32
@@ -1067,7 +1067,7 @@ module Win32cr::Storage::Jet
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct JET_THREADSTATS2
     property cbStruct : UInt32
@@ -1085,7 +1085,7 @@ module Win32cr::Storage::Jet
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct JET_COMMIT_ID
     property signLog : Win32cr::Storage::Jet::JET_SIGNATURE
@@ -1096,7 +1096,7 @@ module Win32cr::Storage::Jet
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct JET_RECSIZE
     property cbData : UInt64
@@ -1112,7 +1112,7 @@ module Win32cr::Storage::Jet
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct JET_RECSIZE2
     property cbData : UInt64

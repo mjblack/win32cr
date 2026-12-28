@@ -106,18 +106,22 @@ module Win32cr::Storage::FileHistory
   end
 
   @[Extern]
-
-  record IFhTargetVtable,
-    query_interface : Proc(IFhTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFhTarget*, UInt32),
-    release : Proc(IFhTarget*, UInt32),
-    get_string_property : Proc(IFhTarget*, Win32cr::Storage::FileHistory::FH_TARGET_PROPERTY_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_numerical_property : Proc(IFhTarget*, Win32cr::Storage::FileHistory::FH_TARGET_PROPERTY_TYPE, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IFhTargetVtable
+    getter query_interface : Proc(IFhTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFhTarget*, UInt32)
+    getter release : Proc(IFhTarget*, UInt32)
+    getter get_string_property : Proc(IFhTarget*, Win32cr::Storage::FileHistory::FH_TARGET_PROPERTY_TYPE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_numerical_property : Proc(IFhTarget*, Win32cr::Storage::FileHistory::FH_TARGET_PROPERTY_TYPE, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_string_property, @get_numerical_property)
+    end
+  end
 
   @[Extern]
-  record IFhTarget, lpVtbl : IFhTargetVtable* do
+  struct IFhTarget
     GUID = LibC::GUID.new(0xd87965fd_u32, 0x2bad_u16, 0x4657_u16, StaticArray[0xbd_u8, 0x3b_u8, 0x95_u8, 0x67_u8, 0xeb_u8, 0x30_u8, 0xc_u8, 0xed_u8])
+    getter lpVtbl : IFhTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFhTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -137,18 +141,22 @@ module Win32cr::Storage::FileHistory
   end
 
   @[Extern]
-
-  record IFhScopeIteratorVtable,
-    query_interface : Proc(IFhScopeIterator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFhScopeIterator*, UInt32),
-    release : Proc(IFhScopeIterator*, UInt32),
-    move_to_next_item : Proc(IFhScopeIterator*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IFhScopeIterator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IFhScopeIteratorVtable
+    getter query_interface : Proc(IFhScopeIterator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFhScopeIterator*, UInt32)
+    getter release : Proc(IFhScopeIterator*, UInt32)
+    getter move_to_next_item : Proc(IFhScopeIterator*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IFhScopeIterator*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_to_next_item, @get_item)
+    end
+  end
 
   @[Extern]
-  record IFhScopeIterator, lpVtbl : IFhScopeIteratorVtable* do
+  struct IFhScopeIterator
     GUID = LibC::GUID.new(0x3197abce_u32, 0x532a_u16, 0x44c6_u16, StaticArray[0x86_u8, 0x15_u8, 0xf3_u8, 0x66_u8, 0x65_u8, 0x66_u8, 0xa7_u8, 0x20_u8])
+    getter lpVtbl : IFhScopeIteratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFhScopeIterator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -168,30 +176,34 @@ module Win32cr::Storage::FileHistory
   end
 
   @[Extern]
-
-  record IFhConfigMgrVtable,
-    query_interface : Proc(IFhConfigMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFhConfigMgr*, UInt32),
-    release : Proc(IFhConfigMgr*, UInt32),
-    load_configuration : Proc(IFhConfigMgr*, Win32cr::Foundation::HRESULT),
-    create_default_configuration : Proc(IFhConfigMgr*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    save_configuration : Proc(IFhConfigMgr*, Win32cr::Foundation::HRESULT),
-    add_remove_exclude_rule : Proc(IFhConfigMgr*, Win32cr::Foundation::BOOL, Win32cr::Storage::FileHistory::FH_PROTECTED_ITEM_CATEGORY, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_include_exclude_rules : Proc(IFhConfigMgr*, Win32cr::Foundation::BOOL, Win32cr::Storage::FileHistory::FH_PROTECTED_ITEM_CATEGORY, Void**, Win32cr::Foundation::HRESULT),
-    get_local_policy : Proc(IFhConfigMgr*, Win32cr::Storage::FileHistory::FH_LOCAL_POLICY_TYPE, UInt64*, Win32cr::Foundation::HRESULT),
-    set_local_policy : Proc(IFhConfigMgr*, Win32cr::Storage::FileHistory::FH_LOCAL_POLICY_TYPE, UInt64, Win32cr::Foundation::HRESULT),
-    get_backup_status : Proc(IFhConfigMgr*, Win32cr::Storage::FileHistory::FH_BACKUP_STATUS*, Win32cr::Foundation::HRESULT),
-    set_backup_status : Proc(IFhConfigMgr*, Win32cr::Storage::FileHistory::FH_BACKUP_STATUS, Win32cr::Foundation::HRESULT),
-    get_default_target : Proc(IFhConfigMgr*, Void**, Win32cr::Foundation::HRESULT),
-    validate_target : Proc(IFhConfigMgr*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileHistory::FH_DEVICE_VALIDATION_RESULT*, Win32cr::Foundation::HRESULT),
-    provision_and_set_new_target : Proc(IFhConfigMgr*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    change_default_target_recommendation : Proc(IFhConfigMgr*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    query_protection_status : Proc(IFhConfigMgr*, UInt32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IFhConfigMgrVtable
+    getter query_interface : Proc(IFhConfigMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFhConfigMgr*, UInt32)
+    getter release : Proc(IFhConfigMgr*, UInt32)
+    getter load_configuration : Proc(IFhConfigMgr*, Win32cr::Foundation::HRESULT)
+    getter create_default_configuration : Proc(IFhConfigMgr*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter save_configuration : Proc(IFhConfigMgr*, Win32cr::Foundation::HRESULT)
+    getter add_remove_exclude_rule : Proc(IFhConfigMgr*, Win32cr::Foundation::BOOL, Win32cr::Storage::FileHistory::FH_PROTECTED_ITEM_CATEGORY, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_include_exclude_rules : Proc(IFhConfigMgr*, Win32cr::Foundation::BOOL, Win32cr::Storage::FileHistory::FH_PROTECTED_ITEM_CATEGORY, Void**, Win32cr::Foundation::HRESULT)
+    getter get_local_policy : Proc(IFhConfigMgr*, Win32cr::Storage::FileHistory::FH_LOCAL_POLICY_TYPE, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_local_policy : Proc(IFhConfigMgr*, Win32cr::Storage::FileHistory::FH_LOCAL_POLICY_TYPE, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_backup_status : Proc(IFhConfigMgr*, Win32cr::Storage::FileHistory::FH_BACKUP_STATUS*, Win32cr::Foundation::HRESULT)
+    getter set_backup_status : Proc(IFhConfigMgr*, Win32cr::Storage::FileHistory::FH_BACKUP_STATUS, Win32cr::Foundation::HRESULT)
+    getter get_default_target : Proc(IFhConfigMgr*, Void**, Win32cr::Foundation::HRESULT)
+    getter validate_target : Proc(IFhConfigMgr*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileHistory::FH_DEVICE_VALIDATION_RESULT*, Win32cr::Foundation::HRESULT)
+    getter provision_and_set_new_target : Proc(IFhConfigMgr*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter change_default_target_recommendation : Proc(IFhConfigMgr*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter query_protection_status : Proc(IFhConfigMgr*, UInt32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @load_configuration, @create_default_configuration, @save_configuration, @add_remove_exclude_rule, @get_include_exclude_rules, @get_local_policy, @set_local_policy, @get_backup_status, @set_backup_status, @get_default_target, @validate_target, @provision_and_set_new_target, @change_default_target_recommendation, @query_protection_status)
+    end
+  end
 
   @[Extern]
-  record IFhConfigMgr, lpVtbl : IFhConfigMgrVtable* do
+  struct IFhConfigMgr
     GUID = LibC::GUID.new(0x6a5fea5b_u32, 0xbf8f_u16, 0x4ee5_u16, StaticArray[0xb8_u8, 0xc3_u8, 0x44_u8, 0xd8_u8, 0xa0_u8, 0xd7_u8, 0x33_u8, 0x1c_u8])
+    getter lpVtbl : IFhConfigMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFhConfigMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -247,21 +259,25 @@ module Win32cr::Storage::FileHistory
   end
 
   @[Extern]
-
-  record IFhReassociationVtable,
-    query_interface : Proc(IFhReassociation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFhReassociation*, UInt32),
-    release : Proc(IFhReassociation*, UInt32),
-    validate_target : Proc(IFhReassociation*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileHistory::FH_DEVICE_VALIDATION_RESULT*, Win32cr::Foundation::HRESULT),
-    scan_target_for_configurations : Proc(IFhReassociation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_configuration_details : Proc(IFhReassociation*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    select_configuration : Proc(IFhReassociation*, UInt32, Win32cr::Foundation::HRESULT),
-    perform_reassociation : Proc(IFhReassociation*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IFhReassociationVtable
+    getter query_interface : Proc(IFhReassociation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFhReassociation*, UInt32)
+    getter release : Proc(IFhReassociation*, UInt32)
+    getter validate_target : Proc(IFhReassociation*, Win32cr::Foundation::BSTR, Win32cr::Storage::FileHistory::FH_DEVICE_VALIDATION_RESULT*, Win32cr::Foundation::HRESULT)
+    getter scan_target_for_configurations : Proc(IFhReassociation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_configuration_details : Proc(IFhReassociation*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter select_configuration : Proc(IFhReassociation*, UInt32, Win32cr::Foundation::HRESULT)
+    getter perform_reassociation : Proc(IFhReassociation*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @validate_target, @scan_target_for_configurations, @get_configuration_details, @select_configuration, @perform_reassociation)
+    end
+  end
 
   @[Extern]
-  record IFhReassociation, lpVtbl : IFhReassociationVtable* do
+  struct IFhReassociation
     GUID = LibC::GUID.new(0x6544a28a_u32, 0xf68d_u16, 0x47ac_u16, StaticArray[0x91_u8, 0xef_u8, 0x16_u8, 0xb2_u8, 0xb3_u8, 0x6a_u8, 0xa3_u8, 0xee_u8])
+    getter lpVtbl : IFhReassociationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFhReassociation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

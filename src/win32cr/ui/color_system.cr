@@ -631,27 +631,31 @@ module Win32cr::UI::ColorSystem
   end
 
   @[Extern]
-
-  record IDeviceModelPlugInVtable,
-    query_interface : Proc(IDeviceModelPlugIn*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDeviceModelPlugIn*, UInt32),
-    release : Proc(IDeviceModelPlugIn*, UInt32),
-    initialize__ : Proc(IDeviceModelPlugIn*, Win32cr::Foundation::BSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_num_channels : Proc(IDeviceModelPlugIn*, UInt32*, Win32cr::Foundation::HRESULT),
-    device_to_colorimetric_colors : Proc(IDeviceModelPlugIn*, UInt32, UInt32, Float32*, Win32cr::UI::ColorSystem::XYZColorF*, Win32cr::Foundation::HRESULT),
-    colorimetric_to_device_colors : Proc(IDeviceModelPlugIn*, UInt32, UInt32, Win32cr::UI::ColorSystem::XYZColorF*, Float32*, Win32cr::Foundation::HRESULT),
-    colorimetric_to_device_colors_with_black : Proc(IDeviceModelPlugIn*, UInt32, UInt32, Win32cr::UI::ColorSystem::XYZColorF*, Win32cr::UI::ColorSystem::BlackInformation*, Float32*, Win32cr::Foundation::HRESULT),
-    set_transform_device_model_info : Proc(IDeviceModelPlugIn*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    get_primary_samples : Proc(IDeviceModelPlugIn*, Win32cr::UI::ColorSystem::PrimaryXYZColors*, Win32cr::Foundation::HRESULT),
-    get_gamut_boundary_mesh_size : Proc(IDeviceModelPlugIn*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_gamut_boundary_mesh : Proc(IDeviceModelPlugIn*, UInt32, UInt32, UInt32, Float32*, Win32cr::UI::ColorSystem::GamutShellTriangle*, Win32cr::Foundation::HRESULT),
-    get_neutral_axis_size : Proc(IDeviceModelPlugIn*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_neutral_axis : Proc(IDeviceModelPlugIn*, UInt32, Win32cr::UI::ColorSystem::XYZColorF*, Win32cr::Foundation::HRESULT)
-
+  struct IDeviceModelPlugInVtable
+    getter query_interface : Proc(IDeviceModelPlugIn*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDeviceModelPlugIn*, UInt32)
+    getter release : Proc(IDeviceModelPlugIn*, UInt32)
+    getter initialize__ : Proc(IDeviceModelPlugIn*, Win32cr::Foundation::BSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_num_channels : Proc(IDeviceModelPlugIn*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter device_to_colorimetric_colors : Proc(IDeviceModelPlugIn*, UInt32, UInt32, Float32*, Win32cr::UI::ColorSystem::XYZColorF*, Win32cr::Foundation::HRESULT)
+    getter colorimetric_to_device_colors : Proc(IDeviceModelPlugIn*, UInt32, UInt32, Win32cr::UI::ColorSystem::XYZColorF*, Float32*, Win32cr::Foundation::HRESULT)
+    getter colorimetric_to_device_colors_with_black : Proc(IDeviceModelPlugIn*, UInt32, UInt32, Win32cr::UI::ColorSystem::XYZColorF*, Win32cr::UI::ColorSystem::BlackInformation*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_transform_device_model_info : Proc(IDeviceModelPlugIn*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_primary_samples : Proc(IDeviceModelPlugIn*, Win32cr::UI::ColorSystem::PrimaryXYZColors*, Win32cr::Foundation::HRESULT)
+    getter get_gamut_boundary_mesh_size : Proc(IDeviceModelPlugIn*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_gamut_boundary_mesh : Proc(IDeviceModelPlugIn*, UInt32, UInt32, UInt32, Float32*, Win32cr::UI::ColorSystem::GamutShellTriangle*, Win32cr::Foundation::HRESULT)
+    getter get_neutral_axis_size : Proc(IDeviceModelPlugIn*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_neutral_axis : Proc(IDeviceModelPlugIn*, UInt32, Win32cr::UI::ColorSystem::XYZColorF*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_num_channels, @device_to_colorimetric_colors, @colorimetric_to_device_colors, @colorimetric_to_device_colors_with_black, @set_transform_device_model_info, @get_primary_samples, @get_gamut_boundary_mesh_size, @get_gamut_boundary_mesh, @get_neutral_axis_size, @get_neutral_axis)
+    end
+  end
 
   @[Extern]
-  record IDeviceModelPlugIn, lpVtbl : IDeviceModelPlugInVtable* do
+  struct IDeviceModelPlugIn
     GUID = LibC::GUID.new(0x1cd63475_u32, 0x7c4_u16, 0x46fe_u16, StaticArray[0xa9_u8, 0x3_u8, 0xd6_u8, 0x55_u8, 0x31_u8, 0x6d_u8, 0x11_u8, 0xfd_u8])
+    getter lpVtbl : IDeviceModelPlugInVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDeviceModelPlugIn*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -698,18 +702,22 @@ module Win32cr::UI::ColorSystem
   end
 
   @[Extern]
-
-  record IGamutMapModelPlugInVtable,
-    query_interface : Proc(IGamutMapModelPlugIn*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGamutMapModelPlugIn*, UInt32),
-    release : Proc(IGamutMapModelPlugIn*, UInt32),
-    initialize__ : Proc(IGamutMapModelPlugIn*, Win32cr::Foundation::BSTR, Void*, Void*, Win32cr::UI::ColorSystem::GamutBoundaryDescription*, Win32cr::UI::ColorSystem::GamutBoundaryDescription*, Win32cr::Foundation::HRESULT),
-    source_to_destination_appearance_colors : Proc(IGamutMapModelPlugIn*, UInt32, Win32cr::UI::ColorSystem::JChColorF*, Win32cr::UI::ColorSystem::JChColorF*, Win32cr::Foundation::HRESULT)
-
+  struct IGamutMapModelPlugInVtable
+    getter query_interface : Proc(IGamutMapModelPlugIn*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGamutMapModelPlugIn*, UInt32)
+    getter release : Proc(IGamutMapModelPlugIn*, UInt32)
+    getter initialize__ : Proc(IGamutMapModelPlugIn*, Win32cr::Foundation::BSTR, Void*, Void*, Win32cr::UI::ColorSystem::GamutBoundaryDescription*, Win32cr::UI::ColorSystem::GamutBoundaryDescription*, Win32cr::Foundation::HRESULT)
+    getter source_to_destination_appearance_colors : Proc(IGamutMapModelPlugIn*, UInt32, Win32cr::UI::ColorSystem::JChColorF*, Win32cr::UI::ColorSystem::JChColorF*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @source_to_destination_appearance_colors)
+    end
+  end
 
   @[Extern]
-  record IGamutMapModelPlugIn, lpVtbl : IGamutMapModelPlugInVtable* do
+  struct IGamutMapModelPlugIn
     GUID = LibC::GUID.new(0x2dd80115_u32, 0xad1e_u16, 0x41f6_u16, StaticArray[0xa2_u8, 0x19_u8, 0xa4_u8, 0xf4_u8, 0xb5_u8, 0x83_u8, 0xd1_u8, 0xf9_u8])
+    getter lpVtbl : IGamutMapModelPlugInVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGamutMapModelPlugIn*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

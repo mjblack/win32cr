@@ -14,17 +14,21 @@ module Win32cr::UI::Notifications
   end
 
   @[Extern]
-
-  record INotificationActivationCallbackVtable,
-    query_interface : Proc(INotificationActivationCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INotificationActivationCallback*, UInt32),
-    release : Proc(INotificationActivationCallback*, UInt32),
-    activate : Proc(INotificationActivationCallback*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::UI::Notifications::NOTIFICATION_USER_INPUT_DATA*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct INotificationActivationCallbackVtable
+    getter query_interface : Proc(INotificationActivationCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INotificationActivationCallback*, UInt32)
+    getter release : Proc(INotificationActivationCallback*, UInt32)
+    getter activate : Proc(INotificationActivationCallback*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::UI::Notifications::NOTIFICATION_USER_INPUT_DATA*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activate)
+    end
+  end
 
   @[Extern]
-  record INotificationActivationCallback, lpVtbl : INotificationActivationCallbackVtable* do
+  struct INotificationActivationCallback
     GUID = LibC::GUID.new(0x53e31837_u32, 0x6600_u16, 0x4a81_u16, StaticArray[0x93_u8, 0x95_u8, 0x75_u8, 0xcf_u8, 0xfe_u8, 0x74_u8, 0x6f_u8, 0x94_u8])
+    getter lpVtbl : INotificationActivationCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INotificationActivationCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

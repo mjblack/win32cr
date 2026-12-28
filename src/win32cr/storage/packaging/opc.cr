@@ -168,44 +168,48 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcUriVtable,
-    query_interface : Proc(IOpcUri*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcUri*, UInt32),
-    release : Proc(IOpcUri*, UInt32),
-    get_property_bstr : Proc(IOpcUri*, Win32cr::System::Com::Uri_PROPERTY, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_length : Proc(IOpcUri*, Win32cr::System::Com::Uri_PROPERTY, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_dword : Proc(IOpcUri*, Win32cr::System::Com::Uri_PROPERTY, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    has_property : Proc(IOpcUri*, Win32cr::System::Com::Uri_PROPERTY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_absolute_uri : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_authority : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_display_uri : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_domain : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_extension : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fragment : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_host : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_password : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_path_and_query : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_query : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_raw_uri : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_scheme_name : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_user_info : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_user_name : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_host_type : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_port : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_scheme : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_zone : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(IOpcUri*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_relationships_part_uri : Proc(IOpcUri*, Void**, Win32cr::Foundation::HRESULT),
-    get_relative_uri : Proc(IOpcUri*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    combine_part_uri : Proc(IOpcUri*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcUriVtable
+    getter query_interface : Proc(IOpcUri*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcUri*, UInt32)
+    getter release : Proc(IOpcUri*, UInt32)
+    getter get_property_bstr : Proc(IOpcUri*, Win32cr::System::Com::Uri_PROPERTY, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_length : Proc(IOpcUri*, Win32cr::System::Com::Uri_PROPERTY, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_dword : Proc(IOpcUri*, Win32cr::System::Com::Uri_PROPERTY, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter has_property : Proc(IOpcUri*, Win32cr::System::Com::Uri_PROPERTY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_absolute_uri : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_authority : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_display_uri : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_domain : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_extension : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fragment : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_host : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_password : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_path_and_query : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_query : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_raw_uri : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_scheme_name : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_user_info : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_user_name : Proc(IOpcUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_host_type : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_port : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_scheme : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_zone : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IOpcUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(IOpcUri*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_relationships_part_uri : Proc(IOpcUri*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_relative_uri : Proc(IOpcUri*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter combine_part_uri : Proc(IOpcUri*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_bstr, @get_property_length, @get_property_dword, @has_property, @get_absolute_uri, @get_authority, @get_display_uri, @get_domain, @get_extension, @get_fragment, @get_host, @get_password, @get_path, @get_path_and_query, @get_query, @get_raw_uri, @get_scheme_name, @get_user_info, @get_user_name, @get_host_type, @get_port, @get_scheme, @get_zone, @get_properties, @is_equal, @get_relationships_part_uri, @get_relative_uri, @combine_part_uri)
+    end
+  end
 
   @[Extern]
-  record IOpcUri, lpVtbl : IOpcUriVtable* do
+  struct IOpcUri
     GUID = LibC::GUID.new(0xbc9c1b9b_u32, 0xd62c_u16, 0x49eb_u16, StaticArray[0xae_u8, 0xf0_u8, 0x3b_u8, 0x4e_u8, 0xb_u8, 0x28_u8, 0xeb_u8, 0xed_u8])
+    getter lpVtbl : IOpcUriVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcUri*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -303,47 +307,51 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcPartUriVtable,
-    query_interface : Proc(IOpcPartUri*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcPartUri*, UInt32),
-    release : Proc(IOpcPartUri*, UInt32),
-    get_property_bstr : Proc(IOpcPartUri*, Win32cr::System::Com::Uri_PROPERTY, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_length : Proc(IOpcPartUri*, Win32cr::System::Com::Uri_PROPERTY, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_dword : Proc(IOpcPartUri*, Win32cr::System::Com::Uri_PROPERTY, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    has_property : Proc(IOpcPartUri*, Win32cr::System::Com::Uri_PROPERTY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_absolute_uri : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_authority : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_display_uri : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_domain : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_extension : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_fragment : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_host : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_password : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_path_and_query : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_query : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_raw_uri : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_scheme_name : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_user_info : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_user_name : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_host_type : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_port : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_scheme : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_zone : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(IOpcPartUri*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_relationships_part_uri : Proc(IOpcPartUri*, Void**, Win32cr::Foundation::HRESULT),
-    get_relative_uri : Proc(IOpcPartUri*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    combine_part_uri : Proc(IOpcPartUri*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    compare_part_uri : Proc(IOpcPartUri*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    get_source_uri : Proc(IOpcPartUri*, Void**, Win32cr::Foundation::HRESULT),
-    is_relationships_part_uri : Proc(IOpcPartUri*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcPartUriVtable
+    getter query_interface : Proc(IOpcPartUri*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcPartUri*, UInt32)
+    getter release : Proc(IOpcPartUri*, UInt32)
+    getter get_property_bstr : Proc(IOpcPartUri*, Win32cr::System::Com::Uri_PROPERTY, Win32cr::Foundation::BSTR*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_length : Proc(IOpcPartUri*, Win32cr::System::Com::Uri_PROPERTY, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_dword : Proc(IOpcPartUri*, Win32cr::System::Com::Uri_PROPERTY, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter has_property : Proc(IOpcPartUri*, Win32cr::System::Com::Uri_PROPERTY, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_absolute_uri : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_authority : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_display_uri : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_domain : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_extension : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fragment : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_host : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_password : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_path_and_query : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_query : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_raw_uri : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_scheme_name : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_user_info : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_user_name : Proc(IOpcPartUri*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_host_type : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_port : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_scheme : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_zone : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IOpcPartUri*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(IOpcPartUri*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_relationships_part_uri : Proc(IOpcPartUri*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_relative_uri : Proc(IOpcPartUri*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter combine_part_uri : Proc(IOpcPartUri*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter compare_part_uri : Proc(IOpcPartUri*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_source_uri : Proc(IOpcPartUri*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_relationships_part_uri : Proc(IOpcPartUri*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_bstr, @get_property_length, @get_property_dword, @has_property, @get_absolute_uri, @get_authority, @get_display_uri, @get_domain, @get_extension, @get_fragment, @get_host, @get_password, @get_path, @get_path_and_query, @get_query, @get_raw_uri, @get_scheme_name, @get_user_info, @get_user_name, @get_host_type, @get_port, @get_scheme, @get_zone, @get_properties, @is_equal, @get_relationships_part_uri, @get_relative_uri, @combine_part_uri, @compare_part_uri, @get_source_uri, @is_relationships_part_uri)
+    end
+  end
 
   @[Extern]
-  record IOpcPartUri, lpVtbl : IOpcPartUriVtable* do
+  struct IOpcPartUri
     GUID = LibC::GUID.new(0x7d3babe7_u32, 0x88b2_u16, 0x46ba_u16, StaticArray[0x85_u8, 0xcb_u8, 0x42_u8, 0x3_u8, 0xcb_u8, 0x1_u8, 0x6c_u8, 0x87_u8])
+    getter lpVtbl : IOpcPartUriVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcPartUri*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -450,18 +458,22 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcPackageVtable,
-    query_interface : Proc(IOpcPackage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcPackage*, UInt32),
-    release : Proc(IOpcPackage*, UInt32),
-    get_part_set : Proc(IOpcPackage*, Void**, Win32cr::Foundation::HRESULT),
-    get_relationship_set : Proc(IOpcPackage*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcPackageVtable
+    getter query_interface : Proc(IOpcPackage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcPackage*, UInt32)
+    getter release : Proc(IOpcPackage*, UInt32)
+    getter get_part_set : Proc(IOpcPackage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_relationship_set : Proc(IOpcPackage*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_set, @get_relationship_set)
+    end
+  end
 
   @[Extern]
-  record IOpcPackage, lpVtbl : IOpcPackageVtable* do
+  struct IOpcPackage
     GUID = LibC::GUID.new(0x42195949_u32, 0x3b79_u16, 0x4fc8_u16, StaticArray[0x89_u8, 0xc6_u8, 0xfc_u8, 0x7f_u8, 0xb9_u8, 0x79_u8, 0xee_u8, 0x70_u8])
+    getter lpVtbl : IOpcPackageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcPackage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -481,21 +493,25 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcPartVtable,
-    query_interface : Proc(IOpcPart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcPart*, UInt32),
-    release : Proc(IOpcPart*, UInt32),
-    get_relationship_set : Proc(IOpcPart*, Void**, Win32cr::Foundation::HRESULT),
-    get_content_stream : Proc(IOpcPart*, Void**, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IOpcPart*, Void**, Win32cr::Foundation::HRESULT),
-    get_content_type : Proc(IOpcPart*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_compression_options : Proc(IOpcPart*, Win32cr::Storage::Packaging::Opc::OPC_COMPRESSION_OPTIONS*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcPartVtable
+    getter query_interface : Proc(IOpcPart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcPart*, UInt32)
+    getter release : Proc(IOpcPart*, UInt32)
+    getter get_relationship_set : Proc(IOpcPart*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_content_stream : Proc(IOpcPart*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IOpcPart*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_content_type : Proc(IOpcPart*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_compression_options : Proc(IOpcPart*, Win32cr::Storage::Packaging::Opc::OPC_COMPRESSION_OPTIONS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_relationship_set, @get_content_stream, @get_name, @get_content_type, @get_compression_options)
+    end
+  end
 
   @[Extern]
-  record IOpcPart, lpVtbl : IOpcPartVtable* do
+  struct IOpcPart
     GUID = LibC::GUID.new(0x42195949_u32, 0x3b79_u16, 0x4fc8_u16, StaticArray[0x89_u8, 0xc6_u8, 0xfc_u8, 0x7f_u8, 0xb9_u8, 0x79_u8, 0xee_u8, 0x71_u8])
+    getter lpVtbl : IOpcPartVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcPart*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -524,21 +540,25 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcRelationshipVtable,
-    query_interface : Proc(IOpcRelationship*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcRelationship*, UInt32),
-    release : Proc(IOpcRelationship*, UInt32),
-    get_id : Proc(IOpcRelationship*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_relationship_type : Proc(IOpcRelationship*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_source_uri : Proc(IOpcRelationship*, Void**, Win32cr::Foundation::HRESULT),
-    get_target_uri : Proc(IOpcRelationship*, Void**, Win32cr::Foundation::HRESULT),
-    get_target_mode : Proc(IOpcRelationship*, Win32cr::Storage::Packaging::Opc::OPC_URI_TARGET_MODE*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcRelationshipVtable
+    getter query_interface : Proc(IOpcRelationship*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcRelationship*, UInt32)
+    getter release : Proc(IOpcRelationship*, UInt32)
+    getter get_id : Proc(IOpcRelationship*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_relationship_type : Proc(IOpcRelationship*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_source_uri : Proc(IOpcRelationship*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_target_uri : Proc(IOpcRelationship*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_target_mode : Proc(IOpcRelationship*, Win32cr::Storage::Packaging::Opc::OPC_URI_TARGET_MODE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @get_relationship_type, @get_source_uri, @get_target_uri, @get_target_mode)
+    end
+  end
 
   @[Extern]
-  record IOpcRelationship, lpVtbl : IOpcRelationshipVtable* do
+  struct IOpcRelationship
     GUID = LibC::GUID.new(0x42195949_u32, 0x3b79_u16, 0x4fc8_u16, StaticArray[0x89_u8, 0xc6_u8, 0xfc_u8, 0x7f_u8, 0xb9_u8, 0x79_u8, 0xee_u8, 0x72_u8])
+    getter lpVtbl : IOpcRelationshipVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcRelationship*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -567,21 +587,25 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcPartSetVtable,
-    query_interface : Proc(IOpcPartSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcPartSet*, UInt32),
-    release : Proc(IOpcPartSet*, UInt32),
-    get_part : Proc(IOpcPartSet*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_part : Proc(IOpcPartSet*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_COMPRESSION_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    delete_part : Proc(IOpcPartSet*, Void*, Win32cr::Foundation::HRESULT),
-    part_exists : Proc(IOpcPartSet*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IOpcPartSet*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcPartSetVtable
+    getter query_interface : Proc(IOpcPartSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcPartSet*, UInt32)
+    getter release : Proc(IOpcPartSet*, UInt32)
+    getter get_part : Proc(IOpcPartSet*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_part : Proc(IOpcPartSet*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_COMPRESSION_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_part : Proc(IOpcPartSet*, Void*, Win32cr::Foundation::HRESULT)
+    getter part_exists : Proc(IOpcPartSet*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IOpcPartSet*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part, @create_part, @delete_part, @part_exists, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpcPartSet, lpVtbl : IOpcPartSetVtable* do
+  struct IOpcPartSet
     GUID = LibC::GUID.new(0x42195949_u32, 0x3b79_u16, 0x4fc8_u16, StaticArray[0x89_u8, 0xc6_u8, 0xfc_u8, 0x7f_u8, 0xb9_u8, 0x79_u8, 0xee_u8, 0x73_u8])
+    getter lpVtbl : IOpcPartSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcPartSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -610,23 +634,27 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcRelationshipSetVtable,
-    query_interface : Proc(IOpcRelationshipSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcRelationshipSet*, UInt32),
-    release : Proc(IOpcRelationshipSet*, UInt32),
-    get_relationship : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_relationship : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Storage::Packaging::Opc::OPC_URI_TARGET_MODE, Void**, Win32cr::Foundation::HRESULT),
-    delete_relationship : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    relationship_exists : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IOpcRelationshipSet*, Void**, Win32cr::Foundation::HRESULT),
-    get_enumerator_for_type : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_relationships_content_stream : Proc(IOpcRelationshipSet*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcRelationshipSetVtable
+    getter query_interface : Proc(IOpcRelationshipSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcRelationshipSet*, UInt32)
+    getter release : Proc(IOpcRelationshipSet*, UInt32)
+    getter get_relationship : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_relationship : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Storage::Packaging::Opc::OPC_URI_TARGET_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_relationship : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter relationship_exists : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IOpcRelationshipSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_enumerator_for_type : Proc(IOpcRelationshipSet*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_relationships_content_stream : Proc(IOpcRelationshipSet*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_relationship, @create_relationship, @delete_relationship, @relationship_exists, @get_enumerator, @get_enumerator_for_type, @get_relationships_content_stream)
+    end
+  end
 
   @[Extern]
-  record IOpcRelationshipSet, lpVtbl : IOpcRelationshipSetVtable* do
+  struct IOpcRelationshipSet
     GUID = LibC::GUID.new(0x42195949_u32, 0x3b79_u16, 0x4fc8_u16, StaticArray[0x89_u8, 0xc6_u8, 0xfc_u8, 0x7f_u8, 0xb9_u8, 0x79_u8, 0xee_u8, 0x74_u8])
+    getter lpVtbl : IOpcRelationshipSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcRelationshipSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -661,20 +689,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcPartEnumeratorVtable,
-    query_interface : Proc(IOpcPartEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcPartEnumerator*, UInt32),
-    release : Proc(IOpcPartEnumerator*, UInt32),
-    move_next : Proc(IOpcPartEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcPartEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcPartEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcPartEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcPartEnumeratorVtable
+    getter query_interface : Proc(IOpcPartEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcPartEnumerator*, UInt32)
+    getter release : Proc(IOpcPartEnumerator*, UInt32)
+    getter move_next : Proc(IOpcPartEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcPartEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcPartEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcPartEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcPartEnumerator, lpVtbl : IOpcPartEnumeratorVtable* do
+  struct IOpcPartEnumerator
     GUID = LibC::GUID.new(0x42195949_u32, 0x3b79_u16, 0x4fc8_u16, StaticArray[0x89_u8, 0xc6_u8, 0xfc_u8, 0x7f_u8, 0xb9_u8, 0x79_u8, 0xee_u8, 0x75_u8])
+    getter lpVtbl : IOpcPartEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcPartEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -700,20 +732,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcRelationshipEnumeratorVtable,
-    query_interface : Proc(IOpcRelationshipEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcRelationshipEnumerator*, UInt32),
-    release : Proc(IOpcRelationshipEnumerator*, UInt32),
-    move_next : Proc(IOpcRelationshipEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcRelationshipEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcRelationshipEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcRelationshipEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcRelationshipEnumeratorVtable
+    getter query_interface : Proc(IOpcRelationshipEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcRelationshipEnumerator*, UInt32)
+    getter release : Proc(IOpcRelationshipEnumerator*, UInt32)
+    getter move_next : Proc(IOpcRelationshipEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcRelationshipEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcRelationshipEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcRelationshipEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcRelationshipEnumerator, lpVtbl : IOpcRelationshipEnumeratorVtable* do
+  struct IOpcRelationshipEnumerator
     GUID = LibC::GUID.new(0x42195949_u32, 0x3b79_u16, 0x4fc8_u16, StaticArray[0x89_u8, 0xc6_u8, 0xfc_u8, 0x7f_u8, 0xb9_u8, 0x79_u8, 0xee_u8, 0x76_u8])
+    getter lpVtbl : IOpcRelationshipEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcRelationshipEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -739,21 +775,25 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignaturePartReferenceVtable,
-    query_interface : Proc(IOpcSignaturePartReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignaturePartReference*, UInt32),
-    release : Proc(IOpcSignaturePartReference*, UInt32),
-    get_part_name : Proc(IOpcSignaturePartReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_content_type : Proc(IOpcSignaturePartReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_digest_method : Proc(IOpcSignaturePartReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_digest_value : Proc(IOpcSignaturePartReference*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_transform_method : Proc(IOpcSignaturePartReference*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignaturePartReferenceVtable
+    getter query_interface : Proc(IOpcSignaturePartReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignaturePartReference*, UInt32)
+    getter release : Proc(IOpcSignaturePartReference*, UInt32)
+    getter get_part_name : Proc(IOpcSignaturePartReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_content_type : Proc(IOpcSignaturePartReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_digest_method : Proc(IOpcSignaturePartReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_digest_value : Proc(IOpcSignaturePartReference*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_transform_method : Proc(IOpcSignaturePartReference*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @get_content_type, @get_digest_method, @get_digest_value, @get_transform_method)
+    end
+  end
 
   @[Extern]
-  record IOpcSignaturePartReference, lpVtbl : IOpcSignaturePartReferenceVtable* do
+  struct IOpcSignaturePartReference
     GUID = LibC::GUID.new(0xe24231ca_u32, 0x59f4_u16, 0x484e_u16, StaticArray[0xb6_u8, 0x4b_u8, 0x36_u8, 0xee_u8, 0xda_u8, 0x36_u8, 0x7_u8, 0x2c_u8])
+    getter lpVtbl : IOpcSignaturePartReferenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignaturePartReference*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -782,22 +822,26 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureRelationshipReferenceVtable,
-    query_interface : Proc(IOpcSignatureRelationshipReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureRelationshipReference*, UInt32),
-    release : Proc(IOpcSignatureRelationshipReference*, UInt32),
-    get_source_uri : Proc(IOpcSignatureRelationshipReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_digest_method : Proc(IOpcSignatureRelationshipReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_digest_value : Proc(IOpcSignatureRelationshipReference*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_transform_method : Proc(IOpcSignatureRelationshipReference*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD*, Win32cr::Foundation::HRESULT),
-    get_relationship_signing_option : Proc(IOpcSignatureRelationshipReference*, Win32cr::Storage::Packaging::Opc::OPC_RELATIONSHIPS_SIGNING_OPTION*, Win32cr::Foundation::HRESULT),
-    get_relationship_selector_enumerator : Proc(IOpcSignatureRelationshipReference*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureRelationshipReferenceVtable
+    getter query_interface : Proc(IOpcSignatureRelationshipReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureRelationshipReference*, UInt32)
+    getter release : Proc(IOpcSignatureRelationshipReference*, UInt32)
+    getter get_source_uri : Proc(IOpcSignatureRelationshipReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_digest_method : Proc(IOpcSignatureRelationshipReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_digest_value : Proc(IOpcSignatureRelationshipReference*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_transform_method : Proc(IOpcSignatureRelationshipReference*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD*, Win32cr::Foundation::HRESULT)
+    getter get_relationship_signing_option : Proc(IOpcSignatureRelationshipReference*, Win32cr::Storage::Packaging::Opc::OPC_RELATIONSHIPS_SIGNING_OPTION*, Win32cr::Foundation::HRESULT)
+    getter get_relationship_selector_enumerator : Proc(IOpcSignatureRelationshipReference*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_source_uri, @get_digest_method, @get_digest_value, @get_transform_method, @get_relationship_signing_option, @get_relationship_selector_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureRelationshipReference, lpVtbl : IOpcSignatureRelationshipReferenceVtable* do
+  struct IOpcSignatureRelationshipReference
     GUID = LibC::GUID.new(0x57babac6_u32, 0x9d4a_u16, 0x4e50_u16, StaticArray[0x8b_u8, 0x86_u8, 0xe5_u8, 0xd4_u8, 0x5_u8, 0x1e_u8, 0xae_u8, 0x7c_u8])
+    getter lpVtbl : IOpcSignatureRelationshipReferenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureRelationshipReference*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -829,18 +873,22 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcRelationshipSelectorVtable,
-    query_interface : Proc(IOpcRelationshipSelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcRelationshipSelector*, UInt32),
-    release : Proc(IOpcRelationshipSelector*, UInt32),
-    get_selector_type : Proc(IOpcRelationshipSelector*, Win32cr::Storage::Packaging::Opc::OPC_RELATIONSHIP_SELECTOR*, Win32cr::Foundation::HRESULT),
-    get_selection_criterion : Proc(IOpcRelationshipSelector*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcRelationshipSelectorVtable
+    getter query_interface : Proc(IOpcRelationshipSelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcRelationshipSelector*, UInt32)
+    getter release : Proc(IOpcRelationshipSelector*, UInt32)
+    getter get_selector_type : Proc(IOpcRelationshipSelector*, Win32cr::Storage::Packaging::Opc::OPC_RELATIONSHIP_SELECTOR*, Win32cr::Foundation::HRESULT)
+    getter get_selection_criterion : Proc(IOpcRelationshipSelector*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_selector_type, @get_selection_criterion)
+    end
+  end
 
   @[Extern]
-  record IOpcRelationshipSelector, lpVtbl : IOpcRelationshipSelectorVtable* do
+  struct IOpcRelationshipSelector
     GUID = LibC::GUID.new(0xf8f26c7f_u32, 0xb28f_u16, 0x4899_u16, StaticArray[0x84_u8, 0xc8_u8, 0x5d_u8, 0x56_u8, 0x39_u8, 0xed_u8, 0xe7_u8, 0x5f_u8])
+    getter lpVtbl : IOpcRelationshipSelectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcRelationshipSelector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -860,22 +908,26 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureReferenceVtable,
-    query_interface : Proc(IOpcSignatureReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureReference*, UInt32),
-    release : Proc(IOpcSignatureReference*, UInt32),
-    get_id : Proc(IOpcSignatureReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_uri : Proc(IOpcSignatureReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IOpcSignatureReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_transform_method : Proc(IOpcSignatureReference*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD*, Win32cr::Foundation::HRESULT),
-    get_digest_method : Proc(IOpcSignatureReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_digest_value : Proc(IOpcSignatureReference*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureReferenceVtable
+    getter query_interface : Proc(IOpcSignatureReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureReference*, UInt32)
+    getter release : Proc(IOpcSignatureReference*, UInt32)
+    getter get_id : Proc(IOpcSignatureReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_uri : Proc(IOpcSignatureReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IOpcSignatureReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_transform_method : Proc(IOpcSignatureReference*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD*, Win32cr::Foundation::HRESULT)
+    getter get_digest_method : Proc(IOpcSignatureReference*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_digest_value : Proc(IOpcSignatureReference*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @get_uri, @get_type, @get_transform_method, @get_digest_method, @get_digest_value)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureReference, lpVtbl : IOpcSignatureReferenceVtable* do
+  struct IOpcSignatureReference
     GUID = LibC::GUID.new(0x1b47005e_u32, 0x3011_u16, 0x4edc_u16, StaticArray[0xbe_u8, 0x6f_u8, 0xf_u8, 0x65_u8, 0xe5_u8, 0xab_u8, 0x3_u8, 0x42_u8])
+    getter lpVtbl : IOpcSignatureReferenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureReference*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -907,17 +959,21 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureCustomObjectVtable,
-    query_interface : Proc(IOpcSignatureCustomObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureCustomObject*, UInt32),
-    release : Proc(IOpcSignatureCustomObject*, UInt32),
-    get_xml : Proc(IOpcSignatureCustomObject*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureCustomObjectVtable
+    getter query_interface : Proc(IOpcSignatureCustomObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureCustomObject*, UInt32)
+    getter release : Proc(IOpcSignatureCustomObject*, UInt32)
+    getter get_xml : Proc(IOpcSignatureCustomObject*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_xml)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureCustomObject, lpVtbl : IOpcSignatureCustomObjectVtable* do
+  struct IOpcSignatureCustomObject
     GUID = LibC::GUID.new(0x5d77a19e_u32, 0x62c1_u16, 0x44e7_u16, StaticArray[0xbe_u8, 0xcd_u8, 0x45_u8, 0xda_u8, 0x5a_u8, 0xe5_u8, 0x1a_u8, 0x56_u8])
+    getter lpVtbl : IOpcSignatureCustomObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureCustomObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -934,31 +990,35 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcDigitalSignatureVtable,
-    query_interface : Proc(IOpcDigitalSignature*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcDigitalSignature*, UInt32),
-    release : Proc(IOpcDigitalSignature*, UInt32),
-    get_namespaces : Proc(IOpcDigitalSignature*, Win32cr::Foundation::PWSTR**, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_signature_id : Proc(IOpcDigitalSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_signature_part_name : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_signature_method : Proc(IOpcDigitalSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_canonicalization_method : Proc(IOpcDigitalSignature*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD*, Win32cr::Foundation::HRESULT),
-    get_signature_value : Proc(IOpcDigitalSignature*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_signature_part_reference_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_signature_relationship_reference_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_signing_time : Proc(IOpcDigitalSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_time_format : Proc(IOpcDigitalSignature*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT*, Win32cr::Foundation::HRESULT),
-    get_package_object_reference : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_certificate_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_custom_reference_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_custom_object_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_signature_xml : Proc(IOpcDigitalSignature*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcDigitalSignatureVtable
+    getter query_interface : Proc(IOpcDigitalSignature*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcDigitalSignature*, UInt32)
+    getter release : Proc(IOpcDigitalSignature*, UInt32)
+    getter get_namespaces : Proc(IOpcDigitalSignature*, Win32cr::Foundation::PWSTR**, Win32cr::Foundation::PWSTR**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_signature_id : Proc(IOpcDigitalSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_signature_part_name : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signature_method : Proc(IOpcDigitalSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_canonicalization_method : Proc(IOpcDigitalSignature*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD*, Win32cr::Foundation::HRESULT)
+    getter get_signature_value : Proc(IOpcDigitalSignature*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_signature_part_reference_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signature_relationship_reference_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signing_time : Proc(IOpcDigitalSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_time_format : Proc(IOpcDigitalSignature*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_package_object_reference : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_certificate_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_custom_reference_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_custom_object_enumerator : Proc(IOpcDigitalSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signature_xml : Proc(IOpcDigitalSignature*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_namespaces, @get_signature_id, @get_signature_part_name, @get_signature_method, @get_canonicalization_method, @get_signature_value, @get_signature_part_reference_enumerator, @get_signature_relationship_reference_enumerator, @get_signing_time, @get_time_format, @get_package_object_reference, @get_certificate_enumerator, @get_custom_reference_enumerator, @get_custom_object_enumerator, @get_signature_xml)
+    end
+  end
 
   @[Extern]
-  record IOpcDigitalSignature, lpVtbl : IOpcDigitalSignatureVtable* do
+  struct IOpcDigitalSignature
     GUID = LibC::GUID.new(0x52ab21dd_u32, 0x1cd0_u16, 0x4949_u16, StaticArray[0xbc_u8, 0x80_u8, 0xc_u8, 0x12_u8, 0x32_u8, 0xd0_u8, 0xc_u8, 0xb4_u8])
+    getter lpVtbl : IOpcDigitalSignatureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcDigitalSignature*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1017,33 +1077,37 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSigningOptionsVtable,
-    query_interface : Proc(IOpcSigningOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSigningOptions*, UInt32),
-    release : Proc(IOpcSigningOptions*, UInt32),
-    get_signature_id : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_signature_id : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_signature_method : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_signature_method : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_default_digest_method : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_default_digest_method : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_certificate_embedding_option : Proc(IOpcSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_CERTIFICATE_EMBEDDING_OPTION*, Win32cr::Foundation::HRESULT),
-    set_certificate_embedding_option : Proc(IOpcSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_CERTIFICATE_EMBEDDING_OPTION, Win32cr::Foundation::HRESULT),
-    get_time_format : Proc(IOpcSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT*, Win32cr::Foundation::HRESULT),
-    set_time_format : Proc(IOpcSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT, Win32cr::Foundation::HRESULT),
-    get_signature_part_reference_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_signature_relationship_reference_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_custom_object_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_custom_reference_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_certificate_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_signature_part_name : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    set_signature_part_name : Proc(IOpcSigningOptions*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSigningOptionsVtable
+    getter query_interface : Proc(IOpcSigningOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSigningOptions*, UInt32)
+    getter release : Proc(IOpcSigningOptions*, UInt32)
+    getter get_signature_id : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_signature_id : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_signature_method : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_signature_method : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_default_digest_method : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_default_digest_method : Proc(IOpcSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_certificate_embedding_option : Proc(IOpcSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_CERTIFICATE_EMBEDDING_OPTION*, Win32cr::Foundation::HRESULT)
+    getter set_certificate_embedding_option : Proc(IOpcSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_CERTIFICATE_EMBEDDING_OPTION, Win32cr::Foundation::HRESULT)
+    getter get_time_format : Proc(IOpcSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT*, Win32cr::Foundation::HRESULT)
+    getter set_time_format : Proc(IOpcSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT, Win32cr::Foundation::HRESULT)
+    getter get_signature_part_reference_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signature_relationship_reference_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_custom_object_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_custom_reference_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_certificate_set : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signature_part_name : Proc(IOpcSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_signature_part_name : Proc(IOpcSigningOptions*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_signature_id, @set_signature_id, @get_signature_method, @set_signature_method, @get_default_digest_method, @set_default_digest_method, @get_certificate_embedding_option, @set_certificate_embedding_option, @get_time_format, @set_time_format, @get_signature_part_reference_set, @get_signature_relationship_reference_set, @get_custom_object_set, @get_custom_reference_set, @get_certificate_set, @get_signature_part_name, @set_signature_part_name)
+    end
+  end
 
   @[Extern]
-  record IOpcSigningOptions, lpVtbl : IOpcSigningOptionsVtable* do
+  struct IOpcSigningOptions
     GUID = LibC::GUID.new(0x50d2d6a5_u32, 0x7aeb_u16, 0x46c0_u16, StaticArray[0xb2_u8, 0x41_u8, 0x43_u8, 0xab_u8, 0xe_u8, 0x9b_u8, 0x40_u8, 0x7e_u8])
+    getter lpVtbl : IOpcSigningOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSigningOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1108,24 +1172,28 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcDigitalSignatureManagerVtable,
-    query_interface : Proc(IOpcDigitalSignatureManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcDigitalSignatureManager*, UInt32),
-    release : Proc(IOpcDigitalSignatureManager*, UInt32),
-    get_signature_origin_part_name : Proc(IOpcDigitalSignatureManager*, Void**, Win32cr::Foundation::HRESULT),
-    set_signature_origin_part_name : Proc(IOpcDigitalSignatureManager*, Void*, Win32cr::Foundation::HRESULT),
-    get_signature_enumerator : Proc(IOpcDigitalSignatureManager*, Void**, Win32cr::Foundation::HRESULT),
-    remove_signature : Proc(IOpcDigitalSignatureManager*, Void*, Win32cr::Foundation::HRESULT),
-    create_signing_options : Proc(IOpcDigitalSignatureManager*, Void**, Win32cr::Foundation::HRESULT),
-    validate : Proc(IOpcDigitalSignatureManager*, Void*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_VALIDATION_RESULT*, Win32cr::Foundation::HRESULT),
-    sign : Proc(IOpcDigitalSignatureManager*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    replace_signature_xml : Proc(IOpcDigitalSignatureManager*, Void*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcDigitalSignatureManagerVtable
+    getter query_interface : Proc(IOpcDigitalSignatureManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcDigitalSignatureManager*, UInt32)
+    getter release : Proc(IOpcDigitalSignatureManager*, UInt32)
+    getter get_signature_origin_part_name : Proc(IOpcDigitalSignatureManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_signature_origin_part_name : Proc(IOpcDigitalSignatureManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_signature_enumerator : Proc(IOpcDigitalSignatureManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_signature : Proc(IOpcDigitalSignatureManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_signing_options : Proc(IOpcDigitalSignatureManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(IOpcDigitalSignatureManager*, Void*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_VALIDATION_RESULT*, Win32cr::Foundation::HRESULT)
+    getter sign : Proc(IOpcDigitalSignatureManager*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter replace_signature_xml : Proc(IOpcDigitalSignatureManager*, Void*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_signature_origin_part_name, @set_signature_origin_part_name, @get_signature_enumerator, @remove_signature, @create_signing_options, @validate, @sign, @replace_signature_xml)
+    end
+  end
 
   @[Extern]
-  record IOpcDigitalSignatureManager, lpVtbl : IOpcDigitalSignatureManagerVtable* do
+  struct IOpcDigitalSignatureManager
     GUID = LibC::GUID.new(0xd5e62a0b_u32, 0x696d_u16, 0x462f_u16, StaticArray[0x94_u8, 0xdf_u8, 0x72_u8, 0xe3_u8, 0x3c_u8, 0xef_u8, 0x26_u8, 0x59_u8])
+    getter lpVtbl : IOpcDigitalSignatureManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcDigitalSignatureManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1163,20 +1231,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignaturePartReferenceEnumeratorVtable,
-    query_interface : Proc(IOpcSignaturePartReferenceEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignaturePartReferenceEnumerator*, UInt32),
-    release : Proc(IOpcSignaturePartReferenceEnumerator*, UInt32),
-    move_next : Proc(IOpcSignaturePartReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcSignaturePartReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcSignaturePartReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcSignaturePartReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignaturePartReferenceEnumeratorVtable
+    getter query_interface : Proc(IOpcSignaturePartReferenceEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignaturePartReferenceEnumerator*, UInt32)
+    getter release : Proc(IOpcSignaturePartReferenceEnumerator*, UInt32)
+    getter move_next : Proc(IOpcSignaturePartReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcSignaturePartReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcSignaturePartReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcSignaturePartReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcSignaturePartReferenceEnumerator, lpVtbl : IOpcSignaturePartReferenceEnumeratorVtable* do
+  struct IOpcSignaturePartReferenceEnumerator
     GUID = LibC::GUID.new(0x80eb1561_u32, 0x8c77_u16, 0x49cf_u16, StaticArray[0x82_u8, 0x66_u8, 0x45_u8, 0x9b_u8, 0x35_u8, 0x6e_u8, 0xe9_u8, 0x9a_u8])
+    getter lpVtbl : IOpcSignaturePartReferenceEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignaturePartReferenceEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1202,20 +1274,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureRelationshipReferenceEnumeratorVtable,
-    query_interface : Proc(IOpcSignatureRelationshipReferenceEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureRelationshipReferenceEnumerator*, UInt32),
-    release : Proc(IOpcSignatureRelationshipReferenceEnumerator*, UInt32),
-    move_next : Proc(IOpcSignatureRelationshipReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcSignatureRelationshipReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcSignatureRelationshipReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcSignatureRelationshipReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureRelationshipReferenceEnumeratorVtable
+    getter query_interface : Proc(IOpcSignatureRelationshipReferenceEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureRelationshipReferenceEnumerator*, UInt32)
+    getter release : Proc(IOpcSignatureRelationshipReferenceEnumerator*, UInt32)
+    getter move_next : Proc(IOpcSignatureRelationshipReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcSignatureRelationshipReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcSignatureRelationshipReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcSignatureRelationshipReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureRelationshipReferenceEnumerator, lpVtbl : IOpcSignatureRelationshipReferenceEnumeratorVtable* do
+  struct IOpcSignatureRelationshipReferenceEnumerator
     GUID = LibC::GUID.new(0x773ba3e4_u32, 0xf021_u16, 0x48e4_u16, StaticArray[0xaa_u8, 0x4_u8, 0x98_u8, 0x16_u8, 0xdb_u8, 0x5d_u8, 0x34_u8, 0x95_u8])
+    getter lpVtbl : IOpcSignatureRelationshipReferenceEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureRelationshipReferenceEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1241,20 +1317,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcRelationshipSelectorEnumeratorVtable,
-    query_interface : Proc(IOpcRelationshipSelectorEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcRelationshipSelectorEnumerator*, UInt32),
-    release : Proc(IOpcRelationshipSelectorEnumerator*, UInt32),
-    move_next : Proc(IOpcRelationshipSelectorEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcRelationshipSelectorEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcRelationshipSelectorEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcRelationshipSelectorEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcRelationshipSelectorEnumeratorVtable
+    getter query_interface : Proc(IOpcRelationshipSelectorEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcRelationshipSelectorEnumerator*, UInt32)
+    getter release : Proc(IOpcRelationshipSelectorEnumerator*, UInt32)
+    getter move_next : Proc(IOpcRelationshipSelectorEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcRelationshipSelectorEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcRelationshipSelectorEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcRelationshipSelectorEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcRelationshipSelectorEnumerator, lpVtbl : IOpcRelationshipSelectorEnumeratorVtable* do
+  struct IOpcRelationshipSelectorEnumerator
     GUID = LibC::GUID.new(0x5e50a181_u32, 0xa91b_u16, 0x48ac_u16, StaticArray[0x88_u8, 0xd2_u8, 0xbc_u8, 0xa3_u8, 0xd8_u8, 0xf8_u8, 0xc0_u8, 0xb1_u8])
+    getter lpVtbl : IOpcRelationshipSelectorEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcRelationshipSelectorEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1280,20 +1360,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureReferenceEnumeratorVtable,
-    query_interface : Proc(IOpcSignatureReferenceEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureReferenceEnumerator*, UInt32),
-    release : Proc(IOpcSignatureReferenceEnumerator*, UInt32),
-    move_next : Proc(IOpcSignatureReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcSignatureReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcSignatureReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcSignatureReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureReferenceEnumeratorVtable
+    getter query_interface : Proc(IOpcSignatureReferenceEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureReferenceEnumerator*, UInt32)
+    getter release : Proc(IOpcSignatureReferenceEnumerator*, UInt32)
+    getter move_next : Proc(IOpcSignatureReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcSignatureReferenceEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcSignatureReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcSignatureReferenceEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureReferenceEnumerator, lpVtbl : IOpcSignatureReferenceEnumeratorVtable* do
+  struct IOpcSignatureReferenceEnumerator
     GUID = LibC::GUID.new(0xcfa59a45_u32, 0x28b1_u16, 0x4868_u16, StaticArray[0x96_u8, 0x9e_u8, 0xfa_u8, 0x80_u8, 0x97_u8, 0xfd_u8, 0xc1_u8, 0x2a_u8])
+    getter lpVtbl : IOpcSignatureReferenceEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureReferenceEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1319,20 +1403,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureCustomObjectEnumeratorVtable,
-    query_interface : Proc(IOpcSignatureCustomObjectEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureCustomObjectEnumerator*, UInt32),
-    release : Proc(IOpcSignatureCustomObjectEnumerator*, UInt32),
-    move_next : Proc(IOpcSignatureCustomObjectEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcSignatureCustomObjectEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcSignatureCustomObjectEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcSignatureCustomObjectEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureCustomObjectEnumeratorVtable
+    getter query_interface : Proc(IOpcSignatureCustomObjectEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureCustomObjectEnumerator*, UInt32)
+    getter release : Proc(IOpcSignatureCustomObjectEnumerator*, UInt32)
+    getter move_next : Proc(IOpcSignatureCustomObjectEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcSignatureCustomObjectEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcSignatureCustomObjectEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcSignatureCustomObjectEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureCustomObjectEnumerator, lpVtbl : IOpcSignatureCustomObjectEnumeratorVtable* do
+  struct IOpcSignatureCustomObjectEnumerator
     GUID = LibC::GUID.new(0x5ee4fe1d_u32, 0xe1b0_u16, 0x4683_u16, StaticArray[0x80_u8, 0x79_u8, 0x7e_u8, 0xa0_u8, 0xfc_u8, 0xf8_u8, 0xb_u8, 0x4c_u8])
+    getter lpVtbl : IOpcSignatureCustomObjectEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureCustomObjectEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1358,20 +1446,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcCertificateEnumeratorVtable,
-    query_interface : Proc(IOpcCertificateEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcCertificateEnumerator*, UInt32),
-    release : Proc(IOpcCertificateEnumerator*, UInt32),
-    move_next : Proc(IOpcCertificateEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcCertificateEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcCertificateEnumerator*, Win32cr::Security::Cryptography::CERT_CONTEXT**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcCertificateEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcCertificateEnumeratorVtable
+    getter query_interface : Proc(IOpcCertificateEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcCertificateEnumerator*, UInt32)
+    getter release : Proc(IOpcCertificateEnumerator*, UInt32)
+    getter move_next : Proc(IOpcCertificateEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcCertificateEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcCertificateEnumerator*, Win32cr::Security::Cryptography::CERT_CONTEXT**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcCertificateEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcCertificateEnumerator, lpVtbl : IOpcCertificateEnumeratorVtable* do
+  struct IOpcCertificateEnumerator
     GUID = LibC::GUID.new(0x85131937_u32, 0x8f24_u16, 0x421f_u16, StaticArray[0xb4_u8, 0x39_u8, 0x59_u8, 0xab_u8, 0x24_u8, 0xd1_u8, 0x40_u8, 0xb8_u8])
+    getter lpVtbl : IOpcCertificateEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcCertificateEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1397,20 +1489,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcDigitalSignatureEnumeratorVtable,
-    query_interface : Proc(IOpcDigitalSignatureEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcDigitalSignatureEnumerator*, UInt32),
-    release : Proc(IOpcDigitalSignatureEnumerator*, UInt32),
-    move_next : Proc(IOpcDigitalSignatureEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_previous : Proc(IOpcDigitalSignatureEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IOpcDigitalSignatureEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IOpcDigitalSignatureEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcDigitalSignatureEnumeratorVtable
+    getter query_interface : Proc(IOpcDigitalSignatureEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcDigitalSignatureEnumerator*, UInt32)
+    getter release : Proc(IOpcDigitalSignatureEnumerator*, UInt32)
+    getter move_next : Proc(IOpcDigitalSignatureEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_previous : Proc(IOpcDigitalSignatureEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IOpcDigitalSignatureEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IOpcDigitalSignatureEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @move_next, @move_previous, @get_current, @clone)
+    end
+  end
 
   @[Extern]
-  record IOpcDigitalSignatureEnumerator, lpVtbl : IOpcDigitalSignatureEnumeratorVtable* do
+  struct IOpcDigitalSignatureEnumerator
     GUID = LibC::GUID.new(0x967b6882_u32, 0xba3_u16, 0x4358_u16, StaticArray[0xb9_u8, 0xe7_u8, 0xb6_u8, 0x4c_u8, 0x75_u8, 0x6_u8, 0x3c_u8, 0x5e_u8])
+    getter lpVtbl : IOpcDigitalSignatureEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcDigitalSignatureEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1436,19 +1532,23 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignaturePartReferenceSetVtable,
-    query_interface : Proc(IOpcSignaturePartReferenceSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignaturePartReferenceSet*, UInt32),
-    release : Proc(IOpcSignaturePartReferenceSet*, UInt32),
-    create : Proc(IOpcSignaturePartReferenceSet*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IOpcSignaturePartReferenceSet*, Void*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IOpcSignaturePartReferenceSet*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignaturePartReferenceSetVtable
+    getter query_interface : Proc(IOpcSignaturePartReferenceSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignaturePartReferenceSet*, UInt32)
+    getter release : Proc(IOpcSignaturePartReferenceSet*, UInt32)
+    getter create : Proc(IOpcSignaturePartReferenceSet*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IOpcSignaturePartReferenceSet*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IOpcSignaturePartReferenceSet*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @delete, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpcSignaturePartReferenceSet, lpVtbl : IOpcSignaturePartReferenceSetVtable* do
+  struct IOpcSignaturePartReferenceSet
     GUID = LibC::GUID.new(0x6c9fe28c_u32, 0xecd9_u16, 0x4b22_u16, StaticArray[0x9d_u8, 0x36_u8, 0x7f_u8, 0xdd_u8, 0xe6_u8, 0x70_u8, 0xfe_u8, 0xc0_u8])
+    getter lpVtbl : IOpcSignaturePartReferenceSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignaturePartReferenceSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1471,20 +1571,24 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureRelationshipReferenceSetVtable,
-    query_interface : Proc(IOpcSignatureRelationshipReferenceSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureRelationshipReferenceSet*, UInt32),
-    release : Proc(IOpcSignatureRelationshipReferenceSet*, UInt32),
-    create : Proc(IOpcSignatureRelationshipReferenceSet*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_RELATIONSHIPS_SIGNING_OPTION, Void*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD, Void**, Win32cr::Foundation::HRESULT),
-    create_relationship_selector_set : Proc(IOpcSignatureRelationshipReferenceSet*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IOpcSignatureRelationshipReferenceSet*, Void*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IOpcSignatureRelationshipReferenceSet*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureRelationshipReferenceSetVtable
+    getter query_interface : Proc(IOpcSignatureRelationshipReferenceSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureRelationshipReferenceSet*, UInt32)
+    getter release : Proc(IOpcSignatureRelationshipReferenceSet*, UInt32)
+    getter create : Proc(IOpcSignatureRelationshipReferenceSet*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_RELATIONSHIPS_SIGNING_OPTION, Void*, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD, Void**, Win32cr::Foundation::HRESULT)
+    getter create_relationship_selector_set : Proc(IOpcSignatureRelationshipReferenceSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IOpcSignatureRelationshipReferenceSet*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IOpcSignatureRelationshipReferenceSet*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @create_relationship_selector_set, @delete, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureRelationshipReferenceSet, lpVtbl : IOpcSignatureRelationshipReferenceSetVtable* do
+  struct IOpcSignatureRelationshipReferenceSet
     GUID = LibC::GUID.new(0x9f863ca5_u32, 0x3631_u16, 0x404c_u16, StaticArray[0x82_u8, 0x8d_u8, 0x80_u8, 0x7e_u8, 0x7_u8, 0x15_u8, 0x6_u8, 0x9b_u8])
+    getter lpVtbl : IOpcSignatureRelationshipReferenceSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureRelationshipReferenceSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1510,19 +1614,23 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcRelationshipSelectorSetVtable,
-    query_interface : Proc(IOpcRelationshipSelectorSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcRelationshipSelectorSet*, UInt32),
-    release : Proc(IOpcRelationshipSelectorSet*, UInt32),
-    create : Proc(IOpcRelationshipSelectorSet*, Win32cr::Storage::Packaging::Opc::OPC_RELATIONSHIP_SELECTOR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IOpcRelationshipSelectorSet*, Void*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IOpcRelationshipSelectorSet*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcRelationshipSelectorSetVtable
+    getter query_interface : Proc(IOpcRelationshipSelectorSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcRelationshipSelectorSet*, UInt32)
+    getter release : Proc(IOpcRelationshipSelectorSet*, UInt32)
+    getter create : Proc(IOpcRelationshipSelectorSet*, Win32cr::Storage::Packaging::Opc::OPC_RELATIONSHIP_SELECTOR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IOpcRelationshipSelectorSet*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IOpcRelationshipSelectorSet*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @delete, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpcRelationshipSelectorSet, lpVtbl : IOpcRelationshipSelectorSetVtable* do
+  struct IOpcRelationshipSelectorSet
     GUID = LibC::GUID.new(0x6e34c269_u32, 0xa4d3_u16, 0x47c0_u16, StaticArray[0xb5_u8, 0xc4_u8, 0x87_u8, 0xff_u8, 0x2b_u8, 0x3b_u8, 0x61_u8, 0x36_u8])
+    getter lpVtbl : IOpcRelationshipSelectorSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcRelationshipSelectorSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1545,19 +1653,23 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureReferenceSetVtable,
-    query_interface : Proc(IOpcSignatureReferenceSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureReferenceSet*, UInt32),
-    release : Proc(IOpcSignatureReferenceSet*, UInt32),
-    create : Proc(IOpcSignatureReferenceSet*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IOpcSignatureReferenceSet*, Void*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IOpcSignatureReferenceSet*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureReferenceSetVtable
+    getter query_interface : Proc(IOpcSignatureReferenceSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureReferenceSet*, UInt32)
+    getter release : Proc(IOpcSignatureReferenceSet*, UInt32)
+    getter create : Proc(IOpcSignatureReferenceSet*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_CANONICALIZATION_METHOD, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IOpcSignatureReferenceSet*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IOpcSignatureReferenceSet*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @delete, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureReferenceSet, lpVtbl : IOpcSignatureReferenceSetVtable* do
+  struct IOpcSignatureReferenceSet
     GUID = LibC::GUID.new(0xf3b02d31_u32, 0xab12_u16, 0x42dd_u16, StaticArray[0x9e_u8, 0x2f_u8, 0x2b_u8, 0x16_u8, 0x76_u8, 0x1c_u8, 0x3c_u8, 0x1e_u8])
+    getter lpVtbl : IOpcSignatureReferenceSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureReferenceSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1580,19 +1692,23 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcSignatureCustomObjectSetVtable,
-    query_interface : Proc(IOpcSignatureCustomObjectSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcSignatureCustomObjectSet*, UInt32),
-    release : Proc(IOpcSignatureCustomObjectSet*, UInt32),
-    create : Proc(IOpcSignatureCustomObjectSet*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IOpcSignatureCustomObjectSet*, Void*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IOpcSignatureCustomObjectSet*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcSignatureCustomObjectSetVtable
+    getter query_interface : Proc(IOpcSignatureCustomObjectSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcSignatureCustomObjectSet*, UInt32)
+    getter release : Proc(IOpcSignatureCustomObjectSet*, UInt32)
+    getter create : Proc(IOpcSignatureCustomObjectSet*, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IOpcSignatureCustomObjectSet*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IOpcSignatureCustomObjectSet*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create, @delete, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpcSignatureCustomObjectSet, lpVtbl : IOpcSignatureCustomObjectSetVtable* do
+  struct IOpcSignatureCustomObjectSet
     GUID = LibC::GUID.new(0x8f792ac5_u32, 0x7947_u16, 0x4e11_u16, StaticArray[0xbc_u8, 0x3d_u8, 0x26_u8, 0x59_u8, 0xff_u8, 0x4_u8, 0x6a_u8, 0xe1_u8])
+    getter lpVtbl : IOpcSignatureCustomObjectSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcSignatureCustomObjectSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1615,19 +1731,23 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcCertificateSetVtable,
-    query_interface : Proc(IOpcCertificateSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcCertificateSet*, UInt32),
-    release : Proc(IOpcCertificateSet*, UInt32),
-    add : Proc(IOpcCertificateSet*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IOpcCertificateSet*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(IOpcCertificateSet*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcCertificateSetVtable
+    getter query_interface : Proc(IOpcCertificateSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcCertificateSet*, UInt32)
+    getter release : Proc(IOpcCertificateSet*, UInt32)
+    getter add : Proc(IOpcCertificateSet*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IOpcCertificateSet*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(IOpcCertificateSet*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @remove, @get_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpcCertificateSet, lpVtbl : IOpcCertificateSetVtable* do
+  struct IOpcCertificateSet
     GUID = LibC::GUID.new(0x56ea4325_u32, 0x8e2d_u16, 0x4167_u16, StaticArray[0xb1_u8, 0xa4_u8, 0xe4_u8, 0x86_u8, 0xd2_u8, 0x4c_u8, 0x8f_u8, 0xa7_u8])
+    getter lpVtbl : IOpcCertificateSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcCertificateSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1650,23 +1770,27 @@ module Win32cr::Storage::Packaging::Opc
   end
 
   @[Extern]
-
-  record IOpcFactoryVtable,
-    query_interface : Proc(IOpcFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpcFactory*, UInt32),
-    release : Proc(IOpcFactory*, UInt32),
-    create_package_root_uri : Proc(IOpcFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_part_uri : Proc(IOpcFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_stream_on_file : Proc(IOpcFactory*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_STREAM_IO_MODE, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_package : Proc(IOpcFactory*, Void**, Win32cr::Foundation::HRESULT),
-    read_package_from_stream : Proc(IOpcFactory*, Void*, Win32cr::Storage::Packaging::Opc::OPC_READ_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    write_package_to_stream : Proc(IOpcFactory*, Void*, Win32cr::Storage::Packaging::Opc::OPC_WRITE_FLAGS, Void*, Win32cr::Foundation::HRESULT),
-    create_digital_signature_manager : Proc(IOpcFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpcFactoryVtable
+    getter query_interface : Proc(IOpcFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpcFactory*, UInt32)
+    getter release : Proc(IOpcFactory*, UInt32)
+    getter create_package_root_uri : Proc(IOpcFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_part_uri : Proc(IOpcFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stream_on_file : Proc(IOpcFactory*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Opc::OPC_STREAM_IO_MODE, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package : Proc(IOpcFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter read_package_from_stream : Proc(IOpcFactory*, Void*, Win32cr::Storage::Packaging::Opc::OPC_READ_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter write_package_to_stream : Proc(IOpcFactory*, Void*, Win32cr::Storage::Packaging::Opc::OPC_WRITE_FLAGS, Void*, Win32cr::Foundation::HRESULT)
+    getter create_digital_signature_manager : Proc(IOpcFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_package_root_uri, @create_part_uri, @create_stream_on_file, @create_package, @read_package_from_stream, @write_package_to_stream, @create_digital_signature_manager)
+    end
+  end
 
   @[Extern]
-  record IOpcFactory, lpVtbl : IOpcFactoryVtable* do
+  struct IOpcFactory
     GUID = LibC::GUID.new(0x6d0b4446_u32, 0xcd73_u16, 0x4ab3_u16, StaticArray[0x94_u8, 0xf4_u8, 0x8c_u8, 0xcd_u8, 0xf6_u8, 0x11_u8, 0x61_u8, 0x54_u8])
+    getter lpVtbl : IOpcFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpcFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

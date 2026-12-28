@@ -9,20 +9,24 @@ module Win32cr::System::WinRT::Media
 
 
   @[Extern]
-
-  record IAudioFrameNativeVtable,
-    query_interface : Proc(IAudioFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioFrameNative*, UInt32),
-    release : Proc(IAudioFrameNative*, UInt32),
-    get_iids : Proc(IAudioFrameNative*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IAudioFrameNative*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IAudioFrameNative*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IAudioFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioFrameNativeVtable
+    getter query_interface : Proc(IAudioFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioFrameNative*, UInt32)
+    getter release : Proc(IAudioFrameNative*, UInt32)
+    getter get_iids : Proc(IAudioFrameNative*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IAudioFrameNative*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IAudioFrameNative*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IAudioFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @get_data)
+    end
+  end
 
   @[Extern]
-  record IAudioFrameNative, lpVtbl : IAudioFrameNativeVtable* do
+  struct IAudioFrameNative
     GUID = LibC::GUID.new(0x20be1e2e_u32, 0x930f_u16, 0x4746_u16, StaticArray[0x93_u8, 0x35_u8, 0x3c_u8, 0x33_u8, 0x2f_u8, 0x25_u8, 0x50_u8, 0x93_u8])
+    getter lpVtbl : IAudioFrameNativeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioFrameNative*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -48,21 +52,25 @@ module Win32cr::System::WinRT::Media
   end
 
   @[Extern]
-
-  record IVideoFrameNativeVtable,
-    query_interface : Proc(IVideoFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVideoFrameNative*, UInt32),
-    release : Proc(IVideoFrameNative*, UInt32),
-    get_iids : Proc(IVideoFrameNative*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IVideoFrameNative*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IVideoFrameNative*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IVideoFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IVideoFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVideoFrameNativeVtable
+    getter query_interface : Proc(IVideoFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVideoFrameNative*, UInt32)
+    getter release : Proc(IVideoFrameNative*, UInt32)
+    getter get_iids : Proc(IVideoFrameNative*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IVideoFrameNative*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IVideoFrameNative*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IVideoFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IVideoFrameNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @get_data, @get_device)
+    end
+  end
 
   @[Extern]
-  record IVideoFrameNative, lpVtbl : IVideoFrameNativeVtable* do
+  struct IVideoFrameNative
     GUID = LibC::GUID.new(0x26ba702b_u32, 0x314a_u16, 0x4620_u16, StaticArray[0xaa_u8, 0xf6_u8, 0x7a_u8, 0x51_u8, 0xaa_u8, 0x58_u8, 0xfa_u8, 0x18_u8])
+    getter lpVtbl : IVideoFrameNativeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVideoFrameNative*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -91,20 +99,24 @@ module Win32cr::System::WinRT::Media
   end
 
   @[Extern]
-
-  record IAudioFrameNativeFactoryVtable,
-    query_interface : Proc(IAudioFrameNativeFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioFrameNativeFactory*, UInt32),
-    release : Proc(IAudioFrameNativeFactory*, UInt32),
-    get_iids : Proc(IAudioFrameNativeFactory*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IAudioFrameNativeFactory*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IAudioFrameNativeFactory*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    create_from_mf_sample : Proc(IAudioFrameNativeFactory*, Void*, Win32cr::Foundation::BOOL, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioFrameNativeFactoryVtable
+    getter query_interface : Proc(IAudioFrameNativeFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioFrameNativeFactory*, UInt32)
+    getter release : Proc(IAudioFrameNativeFactory*, UInt32)
+    getter get_iids : Proc(IAudioFrameNativeFactory*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IAudioFrameNativeFactory*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IAudioFrameNativeFactory*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter create_from_mf_sample : Proc(IAudioFrameNativeFactory*, Void*, Win32cr::Foundation::BOOL, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @create_from_mf_sample)
+    end
+  end
 
   @[Extern]
-  record IAudioFrameNativeFactory, lpVtbl : IAudioFrameNativeFactoryVtable* do
+  struct IAudioFrameNativeFactory
     GUID = LibC::GUID.new(0x7bd67cf8_u32, 0xbf7d_u16, 0x43e6_u16, StaticArray[0xaf_u8, 0x8d_u8, 0xb1_u8, 0x70_u8, 0xee_u8, 0xc_u8, 0x1_u8, 0x10_u8])
+    getter lpVtbl : IAudioFrameNativeFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioFrameNativeFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -130,20 +142,24 @@ module Win32cr::System::WinRT::Media
   end
 
   @[Extern]
-
-  record IVideoFrameNativeFactoryVtable,
-    query_interface : Proc(IVideoFrameNativeFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVideoFrameNativeFactory*, UInt32),
-    release : Proc(IVideoFrameNativeFactory*, UInt32),
-    get_iids : Proc(IVideoFrameNativeFactory*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(IVideoFrameNativeFactory*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(IVideoFrameNativeFactory*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    create_from_mf_sample : Proc(IVideoFrameNativeFactory*, Void*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::MediaFoundation::MFVideoArea*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVideoFrameNativeFactoryVtable
+    getter query_interface : Proc(IVideoFrameNativeFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVideoFrameNativeFactory*, UInt32)
+    getter release : Proc(IVideoFrameNativeFactory*, UInt32)
+    getter get_iids : Proc(IVideoFrameNativeFactory*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(IVideoFrameNativeFactory*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(IVideoFrameNativeFactory*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter create_from_mf_sample : Proc(IVideoFrameNativeFactory*, Void*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::MediaFoundation::MFVideoArea*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @create_from_mf_sample)
+    end
+  end
 
   @[Extern]
-  record IVideoFrameNativeFactory, lpVtbl : IVideoFrameNativeFactoryVtable* do
+  struct IVideoFrameNativeFactory
     GUID = LibC::GUID.new(0x69e3693e_u32, 0x8e1e_u16, 0x4e63_u16, StaticArray[0xac_u8, 0x4c_u8, 0x7f_u8, 0xdc_u8, 0x21_u8, 0xd9_u8, 0x73_u8, 0x1d_u8])
+    getter lpVtbl : IVideoFrameNativeFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVideoFrameNativeFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

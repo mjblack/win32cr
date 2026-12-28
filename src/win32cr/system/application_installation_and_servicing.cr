@@ -2008,23 +2008,27 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IValidateVtable,
-    query_interface : Proc(IValidate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IValidate*, UInt32),
-    release : Proc(IValidate*, UInt32),
-    open_database : Proc(IValidate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    open_cub : Proc(IValidate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    close_database : Proc(IValidate*, Win32cr::Foundation::HRESULT),
-    close_cub : Proc(IValidate*, Win32cr::Foundation::HRESULT),
-    set_display : Proc(IValidate*, Win32cr::System::ApplicationInstallationAndServicing::LPDISPLAYVAL, Void*, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IValidate*, Win32cr::System::ApplicationInstallationAndServicing::LPEVALCOMCALLBACK, Void*, Win32cr::Foundation::HRESULT),
-    validate : Proc(IValidate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IValidateVtable
+    getter query_interface : Proc(IValidate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IValidate*, UInt32)
+    getter release : Proc(IValidate*, UInt32)
+    getter open_database : Proc(IValidate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter open_cub : Proc(IValidate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter close_database : Proc(IValidate*, Win32cr::Foundation::HRESULT)
+    getter close_cub : Proc(IValidate*, Win32cr::Foundation::HRESULT)
+    getter set_display : Proc(IValidate*, Win32cr::System::ApplicationInstallationAndServicing::LPDISPLAYVAL, Void*, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IValidate*, Win32cr::System::ApplicationInstallationAndServicing::LPEVALCOMCALLBACK, Void*, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(IValidate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open_database, @open_cub, @close_database, @close_cub, @set_display, @set_status, @validate)
+    end
+  end
 
   @[Extern]
-  record IValidate, lpVtbl : IValidateVtable* do
+  struct IValidate
     GUID = LibC::GUID.new(0xe482e5c6_u32, 0xe31e_u16, 0x4143_u16, StaticArray[0xa2_u8, 0xe6_u8, 0xdb_u8, 0xc3_u8, 0xd8_u8, 0xe4_u8, 0xb8_u8, 0xd3_u8])
+    getter lpVtbl : IValidateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IValidate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2059,20 +2063,24 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IEnumMsmStringVtable,
-    query_interface : Proc(IEnumMsmString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumMsmString*, UInt32),
-    release : Proc(IEnumMsmString*, UInt32),
-    next__ : Proc(IEnumMsmString*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumMsmString*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumMsmString*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumMsmString*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumMsmStringVtable
+    getter query_interface : Proc(IEnumMsmString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumMsmString*, UInt32)
+    getter release : Proc(IEnumMsmString*, UInt32)
+    getter next__ : Proc(IEnumMsmString*, UInt32, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumMsmString*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumMsmString*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumMsmString*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumMsmString, lpVtbl : IEnumMsmStringVtable* do
+  struct IEnumMsmString
     GUID = LibC::GUID.new(0xadda826_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IEnumMsmStringVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumMsmString*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2098,23 +2106,27 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IMsmStringsVtable,
-    query_interface : Proc(IMsmStrings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMsmStrings*, UInt32),
-    release : Proc(IMsmStrings*, UInt32),
-    get_type_info_count : Proc(IMsmStrings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMsmStrings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMsmStrings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMsmStrings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IMsmStrings*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IMsmStrings*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IMsmStrings*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMsmStringsVtable
+    getter query_interface : Proc(IMsmStrings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMsmStrings*, UInt32)
+    getter release : Proc(IMsmStrings*, UInt32)
+    getter get_type_info_count : Proc(IMsmStrings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMsmStrings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMsmStrings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMsmStrings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IMsmStrings*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IMsmStrings*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IMsmStrings*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IMsmStrings, lpVtbl : IMsmStringsVtable* do
+  struct IMsmStrings
     GUID = LibC::GUID.new(0xadda827_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IMsmStringsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMsmStrings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2149,27 +2161,31 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IMsmErrorVtable,
-    query_interface : Proc(IMsmError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMsmError*, UInt32),
-    release : Proc(IMsmError*, UInt32),
-    get_type_info_count : Proc(IMsmError*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMsmError*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMsmError*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMsmError*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IMsmError*, Win32cr::System::ApplicationInstallationAndServicing::Msmerrortype*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IMsmError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Language : Proc(IMsmError*, Int16*, Win32cr::Foundation::HRESULT),
-    get_DatabaseTable : Proc(IMsmError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DatabaseKeys : Proc(IMsmError*, Void**, Win32cr::Foundation::HRESULT),
-    get_ModuleTable : Proc(IMsmError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ModuleKeys : Proc(IMsmError*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMsmErrorVtable
+    getter query_interface : Proc(IMsmError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMsmError*, UInt32)
+    getter release : Proc(IMsmError*, UInt32)
+    getter get_type_info_count : Proc(IMsmError*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMsmError*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMsmError*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMsmError*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IMsmError*, Win32cr::System::ApplicationInstallationAndServicing::Msmerrortype*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IMsmError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Language : Proc(IMsmError*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_DatabaseTable : Proc(IMsmError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DatabaseKeys : Proc(IMsmError*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ModuleTable : Proc(IMsmError*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ModuleKeys : Proc(IMsmError*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Path, @get_Language, @get_DatabaseTable, @get_DatabaseKeys, @get_ModuleTable, @get_ModuleKeys)
+    end
+  end
 
   @[Extern]
-  record IMsmError, lpVtbl : IMsmErrorVtable* do
+  struct IMsmError
     GUID = LibC::GUID.new(0xadda828_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IMsmErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMsmError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2216,20 +2232,24 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IEnumMsmErrorVtable,
-    query_interface : Proc(IEnumMsmError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumMsmError*, UInt32),
-    release : Proc(IEnumMsmError*, UInt32),
-    next__ : Proc(IEnumMsmError*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumMsmError*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumMsmError*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumMsmError*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumMsmErrorVtable
+    getter query_interface : Proc(IEnumMsmError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumMsmError*, UInt32)
+    getter release : Proc(IEnumMsmError*, UInt32)
+    getter next__ : Proc(IEnumMsmError*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumMsmError*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumMsmError*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumMsmError*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumMsmError, lpVtbl : IEnumMsmErrorVtable* do
+  struct IEnumMsmError
     GUID = LibC::GUID.new(0xadda829_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IEnumMsmErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumMsmError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2255,23 +2275,27 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IMsmErrorsVtable,
-    query_interface : Proc(IMsmErrors*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMsmErrors*, UInt32),
-    release : Proc(IMsmErrors*, UInt32),
-    get_type_info_count : Proc(IMsmErrors*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMsmErrors*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMsmErrors*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMsmErrors*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IMsmErrors*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IMsmErrors*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IMsmErrors*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMsmErrorsVtable
+    getter query_interface : Proc(IMsmErrors*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMsmErrors*, UInt32)
+    getter release : Proc(IMsmErrors*, UInt32)
+    getter get_type_info_count : Proc(IMsmErrors*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMsmErrors*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMsmErrors*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMsmErrors*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IMsmErrors*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IMsmErrors*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IMsmErrors*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IMsmErrors, lpVtbl : IMsmErrorsVtable* do
+  struct IMsmErrors
     GUID = LibC::GUID.new(0xadda82a_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IMsmErrorsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMsmErrors*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2306,23 +2330,27 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IMsmDependencyVtable,
-    query_interface : Proc(IMsmDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMsmDependency*, UInt32),
-    release : Proc(IMsmDependency*, UInt32),
-    get_type_info_count : Proc(IMsmDependency*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMsmDependency*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMsmDependency*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMsmDependency*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Module : Proc(IMsmDependency*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Language : Proc(IMsmDependency*, Int16*, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IMsmDependency*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IMsmDependencyVtable
+    getter query_interface : Proc(IMsmDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMsmDependency*, UInt32)
+    getter release : Proc(IMsmDependency*, UInt32)
+    getter get_type_info_count : Proc(IMsmDependency*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMsmDependency*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMsmDependency*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMsmDependency*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Module : Proc(IMsmDependency*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Language : Proc(IMsmDependency*, Int16*, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IMsmDependency*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Module, @get_Language, @get_Version)
+    end
+  end
 
   @[Extern]
-  record IMsmDependency, lpVtbl : IMsmDependencyVtable* do
+  struct IMsmDependency
     GUID = LibC::GUID.new(0xadda82b_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IMsmDependencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMsmDependency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2357,20 +2385,24 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IEnumMsmDependencyVtable,
-    query_interface : Proc(IEnumMsmDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumMsmDependency*, UInt32),
-    release : Proc(IEnumMsmDependency*, UInt32),
-    next__ : Proc(IEnumMsmDependency*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumMsmDependency*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumMsmDependency*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumMsmDependency*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumMsmDependencyVtable
+    getter query_interface : Proc(IEnumMsmDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumMsmDependency*, UInt32)
+    getter release : Proc(IEnumMsmDependency*, UInt32)
+    getter next__ : Proc(IEnumMsmDependency*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumMsmDependency*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumMsmDependency*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumMsmDependency*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumMsmDependency, lpVtbl : IEnumMsmDependencyVtable* do
+  struct IEnumMsmDependency
     GUID = LibC::GUID.new(0xadda82c_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IEnumMsmDependencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumMsmDependency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2396,23 +2428,27 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IMsmDependenciesVtable,
-    query_interface : Proc(IMsmDependencies*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMsmDependencies*, UInt32),
-    release : Proc(IMsmDependencies*, UInt32),
-    get_type_info_count : Proc(IMsmDependencies*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMsmDependencies*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMsmDependencies*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMsmDependencies*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IMsmDependencies*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IMsmDependencies*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IMsmDependencies*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMsmDependenciesVtable
+    getter query_interface : Proc(IMsmDependencies*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMsmDependencies*, UInt32)
+    getter release : Proc(IMsmDependencies*, UInt32)
+    getter get_type_info_count : Proc(IMsmDependencies*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMsmDependencies*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMsmDependencies*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMsmDependencies*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IMsmDependencies*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IMsmDependencies*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IMsmDependencies*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get_Count, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IMsmDependencies, lpVtbl : IMsmDependenciesVtable* do
+  struct IMsmDependencies
     GUID = LibC::GUID.new(0xadda82d_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IMsmDependenciesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMsmDependencies*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2447,33 +2483,37 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IMsmMergeVtable,
-    query_interface : Proc(IMsmMerge*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMsmMerge*, UInt32),
-    release : Proc(IMsmMerge*, UInt32),
-    get_type_info_count : Proc(IMsmMerge*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMsmMerge*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMsmMerge*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMsmMerge*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open_database : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    open_module : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Int16, Win32cr::Foundation::HRESULT),
-    close_database : Proc(IMsmMerge*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    close_module : Proc(IMsmMerge*, Win32cr::Foundation::HRESULT),
-    open_log : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    close_log : Proc(IMsmMerge*, Win32cr::Foundation::HRESULT),
-    log : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Errors : Proc(IMsmMerge*, Void**, Win32cr::Foundation::HRESULT),
-    get_Dependencies : Proc(IMsmMerge*, Void**, Win32cr::Foundation::HRESULT),
-    merge : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    connect : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    extract_cab : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    extract_files : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMsmMergeVtable
+    getter query_interface : Proc(IMsmMerge*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMsmMerge*, UInt32)
+    getter release : Proc(IMsmMerge*, UInt32)
+    getter get_type_info_count : Proc(IMsmMerge*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMsmMerge*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMsmMerge*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMsmMerge*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_database : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter open_module : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Int16, Win32cr::Foundation::HRESULT)
+    getter close_database : Proc(IMsmMerge*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter close_module : Proc(IMsmMerge*, Win32cr::Foundation::HRESULT)
+    getter open_log : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter close_log : Proc(IMsmMerge*, Win32cr::Foundation::HRESULT)
+    getter log : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Errors : Proc(IMsmMerge*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Dependencies : Proc(IMsmMerge*, Void**, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter extract_cab : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter extract_files : Proc(IMsmMerge*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open_database, @open_module, @close_database, @close_module, @open_log, @close_log, @log, @get_Errors, @get_Dependencies, @merge, @connect, @extract_cab, @extract_files)
+    end
+  end
 
   @[Extern]
-  record IMsmMerge, lpVtbl : IMsmMergeVtable* do
+  struct IMsmMerge
     GUID = LibC::GUID.new(0xadda82e_u32, 0x2c26_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x65_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xaf_u8, 0x11_u8, 0xa6_u8])
+    getter lpVtbl : IMsmMergeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMsmMerge*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2538,21 +2578,25 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IMsmGetFilesVtable,
-    query_interface : Proc(IMsmGetFiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMsmGetFiles*, UInt32),
-    release : Proc(IMsmGetFiles*, UInt32),
-    get_type_info_count : Proc(IMsmGetFiles*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMsmGetFiles*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMsmGetFiles*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMsmGetFiles*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ModuleFiles : Proc(IMsmGetFiles*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMsmGetFilesVtable
+    getter query_interface : Proc(IMsmGetFiles*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMsmGetFiles*, UInt32)
+    getter release : Proc(IMsmGetFiles*, UInt32)
+    getter get_type_info_count : Proc(IMsmGetFiles*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMsmGetFiles*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMsmGetFiles*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMsmGetFiles*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ModuleFiles : Proc(IMsmGetFiles*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ModuleFiles)
+    end
+  end
 
   @[Extern]
-  record IMsmGetFiles, lpVtbl : IMsmGetFilesVtable* do
+  struct IMsmGetFiles
     GUID = LibC::GUID.new(0x7041ae26_u32, 0x2d78_u16, 0x11d2_u16, StaticArray[0x88_u8, 0x8a_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x81_u8, 0xb0_u8, 0x15_u8])
+    getter lpVtbl : IMsmGetFilesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMsmGetFiles*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2581,25 +2625,29 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IAssemblyNameVtable,
-    query_interface : Proc(IAssemblyName*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAssemblyName*, UInt32),
-    release : Proc(IAssemblyName*, UInt32),
-    set_property : Proc(IAssemblyName*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IAssemblyName*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    finalize__ : Proc(IAssemblyName*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IAssemblyName*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    reserved : Proc(IAssemblyName*, LibC::GUID*, Void*, Void*, Win32cr::Foundation::PWSTR, Int64, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IAssemblyName*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IAssemblyName*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_equal : Proc(IAssemblyName*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    clone : Proc(IAssemblyName*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAssemblyNameVtable
+    getter query_interface : Proc(IAssemblyName*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAssemblyName*, UInt32)
+    getter release : Proc(IAssemblyName*, UInt32)
+    getter set_property : Proc(IAssemblyName*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IAssemblyName*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter finalize__ : Proc(IAssemblyName*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IAssemblyName*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reserved : Proc(IAssemblyName*, LibC::GUID*, Void*, Void*, Win32cr::Foundation::PWSTR, Int64, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IAssemblyName*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IAssemblyName*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_equal : Proc(IAssemblyName*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IAssemblyName*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_property, @get_property, @finalize__, @get_display_name, @reserved, @get_name, @get_version, @is_equal, @clone)
+    end
+  end
 
   @[Extern]
-  record IAssemblyName, lpVtbl : IAssemblyNameVtable* do
+  struct IAssemblyName
     GUID = LibC::GUID.new(0xcd193bc0_u32, 0xb4bc_u16, 0x11d2_u16, StaticArray[0x98_u8, 0x33_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1d_u8, 0x2e_u8])
+    getter lpVtbl : IAssemblyNameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAssemblyName*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2640,19 +2688,23 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IAssemblyCacheItemVtable,
-    query_interface : Proc(IAssemblyCacheItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAssemblyCacheItem*, UInt32),
-    release : Proc(IAssemblyCacheItem*, UInt32),
-    create_stream : Proc(IAssemblyCacheItem*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void**, UInt64*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IAssemblyCacheItem*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    abort_item : Proc(IAssemblyCacheItem*, Win32cr::Foundation::HRESULT)
-
+  struct IAssemblyCacheItemVtable
+    getter query_interface : Proc(IAssemblyCacheItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAssemblyCacheItem*, UInt32)
+    getter release : Proc(IAssemblyCacheItem*, UInt32)
+    getter create_stream : Proc(IAssemblyCacheItem*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void**, UInt64*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IAssemblyCacheItem*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter abort_item : Proc(IAssemblyCacheItem*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_stream, @commit, @abort_item)
+    end
+  end
 
   @[Extern]
-  record IAssemblyCacheItem, lpVtbl : IAssemblyCacheItemVtable* do
+  struct IAssemblyCacheItem
     GUID = LibC::GUID.new(0x9e3aaeb4_u32, 0xd1cd_u16, 0x11d2_u16, StaticArray[0xba_u8, 0xb9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xce_u8, 0xae_u8])
+    getter lpVtbl : IAssemblyCacheItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAssemblyCacheItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2675,21 +2727,25 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IAssemblyCacheVtable,
-    query_interface : Proc(IAssemblyCache*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAssemblyCache*, UInt32),
-    release : Proc(IAssemblyCache*, UInt32),
-    uninstall_assembly : Proc(IAssemblyCache*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::ApplicationInstallationAndServicing::FUSION_INSTALL_REFERENCE*, Win32cr::System::ApplicationInstallationAndServicing::IASSEMBLYCACHE_UNINSTALL_DISPOSITION*, Win32cr::Foundation::HRESULT),
-    query_assembly_info : Proc(IAssemblyCache*, Win32cr::System::ApplicationInstallationAndServicing::QUERYASMINFO_FLAGS, Win32cr::Foundation::PWSTR, Win32cr::System::ApplicationInstallationAndServicing::ASSEMBLY_INFO*, Win32cr::Foundation::HRESULT),
-    create_assembly_cache_item : Proc(IAssemblyCache*, UInt32, Void*, Void**, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    reserved : Proc(IAssemblyCache*, Void**, Win32cr::Foundation::HRESULT),
-    install_assembly : Proc(IAssemblyCache*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::ApplicationInstallationAndServicing::FUSION_INSTALL_REFERENCE*, Win32cr::Foundation::HRESULT)
-
+  struct IAssemblyCacheVtable
+    getter query_interface : Proc(IAssemblyCache*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAssemblyCache*, UInt32)
+    getter release : Proc(IAssemblyCache*, UInt32)
+    getter uninstall_assembly : Proc(IAssemblyCache*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::ApplicationInstallationAndServicing::FUSION_INSTALL_REFERENCE*, Win32cr::System::ApplicationInstallationAndServicing::IASSEMBLYCACHE_UNINSTALL_DISPOSITION*, Win32cr::Foundation::HRESULT)
+    getter query_assembly_info : Proc(IAssemblyCache*, Win32cr::System::ApplicationInstallationAndServicing::QUERYASMINFO_FLAGS, Win32cr::Foundation::PWSTR, Win32cr::System::ApplicationInstallationAndServicing::ASSEMBLY_INFO*, Win32cr::Foundation::HRESULT)
+    getter create_assembly_cache_item : Proc(IAssemblyCache*, UInt32, Void*, Void**, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter reserved : Proc(IAssemblyCache*, Void**, Win32cr::Foundation::HRESULT)
+    getter install_assembly : Proc(IAssemblyCache*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::ApplicationInstallationAndServicing::FUSION_INSTALL_REFERENCE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @uninstall_assembly, @query_assembly_info, @create_assembly_cache_item, @reserved, @install_assembly)
+    end
+  end
 
   @[Extern]
-  record IAssemblyCache, lpVtbl : IAssemblyCacheVtable* do
+  struct IAssemblyCache
     GUID = LibC::GUID.new(0xe707dcde_u32, 0xd1cd_u16, 0x11d2_u16, StaticArray[0xba_u8, 0xb9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xce_u8, 0xae_u8])
+    getter lpVtbl : IAssemblyCacheVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAssemblyCache*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2718,71 +2774,75 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMApplicationInfoVtable,
-    query_interface : Proc(IPMApplicationInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMApplicationInfo*, UInt32),
-    release : Proc(IPMApplicationInfo*, UInt32),
-    get_ProductID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_InstanceID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_OfferID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_DefaultTask : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AppTitle : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IconPath : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_NotificationState : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_AppInstallType : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APPLICATION_INSTALL_TYPE*, Win32cr::Foundation::HRESULT),
-    get_State : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APPLICATION_STATE*, Win32cr::Foundation::HRESULT),
-    get_IsRevoked : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_UpdateAvailable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_InstallDate : Proc(IPMApplicationInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsThemable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsTrial : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_InstallPath : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DataRoot : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Genre : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APP_GENRE*, Win32cr::Foundation::HRESULT),
-    get_Publisher : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Author : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InvocationInfo : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AppPlatMajorVersion : Proc(IPMApplicationInfo*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_AppPlatMinorVersion : Proc(IPMApplicationInfo*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_PublisherID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_IsMultiCore : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_SID : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AppPlatMajorVersionLightUp : Proc(IPMApplicationInfo*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_AppPlatMinorVersionLightUp : Proc(IPMApplicationInfo*, UInt8*, Win32cr::Foundation::HRESULT),
-    set_UpdateAvailable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_NotificationState : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_IconPath : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_UninstallableState : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_IsPinableOnKidZone : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsOriginallyPreInstalled : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsInstallOnSD : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsOptoutOnSD : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsOptoutBackupRestore : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_EnterpriseDisabled : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_EnterpriseUninstallable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_EnterpriseDisabled : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_EnterpriseUninstallable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsVisibleOnAppList : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsInboxApp : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_StorageID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_StartAppBlob : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTAPPBLOB*, Win32cr::Foundation::HRESULT),
-    get_IsMovable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAppEnumerationHubFilter : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE*, Win32cr::Foundation::HRESULT),
-    get_ModifiedDate : Proc(IPMApplicationInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_IsOriginallyRestored : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ShouldDeferMdilBind : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsFullyPreInstall : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_IsMdilMaintenanceNeeded : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_Title : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IPMApplicationInfoVtable
+    getter query_interface : Proc(IPMApplicationInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMApplicationInfo*, UInt32)
+    getter release : Proc(IPMApplicationInfo*, UInt32)
+    getter get_ProductID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_InstanceID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_OfferID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultTask : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AppTitle : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IconPath : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_NotificationState : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_AppInstallType : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APPLICATION_INSTALL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_State : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APPLICATION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_IsRevoked : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_UpdateAvailable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_InstallDate : Proc(IPMApplicationInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsThemable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsTrial : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_InstallPath : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DataRoot : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Genre : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APP_GENRE*, Win32cr::Foundation::HRESULT)
+    getter get_Publisher : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Author : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InvocationInfo : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AppPlatMajorVersion : Proc(IPMApplicationInfo*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_AppPlatMinorVersion : Proc(IPMApplicationInfo*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_PublisherID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_IsMultiCore : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SID : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AppPlatMajorVersionLightUp : Proc(IPMApplicationInfo*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_AppPlatMinorVersionLightUp : Proc(IPMApplicationInfo*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_UpdateAvailable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_NotificationState : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_IconPath : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_UninstallableState : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsPinableOnKidZone : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsOriginallyPreInstalled : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsInstallOnSD : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsOptoutOnSD : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsOptoutBackupRestore : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_EnterpriseDisabled : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_EnterpriseUninstallable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnterpriseDisabled : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EnterpriseUninstallable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsVisibleOnAppList : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsInboxApp : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_StorageID : Proc(IPMApplicationInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_StartAppBlob : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTAPPBLOB*, Win32cr::Foundation::HRESULT)
+    getter get_IsMovable : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAppEnumerationHubFilter : Proc(IPMApplicationInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_ModifiedDate : Proc(IPMApplicationInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_IsOriginallyRestored : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ShouldDeferMdilBind : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsFullyPreInstall : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_IsMdilMaintenanceNeeded : Proc(IPMApplicationInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_Title : Proc(IPMApplicationInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProductID, @get_InstanceID, @get_OfferID, @get_DefaultTask, @get_AppTitle, @get_IconPath, @get_NotificationState, @get_AppInstallType, @get_State, @get_IsRevoked, @get_UpdateAvailable, @get_InstallDate, @get_IsUninstallable, @get_IsThemable, @get_IsTrial, @get_InstallPath, @get_DataRoot, @get_Genre, @get_Publisher, @get_Author, @get_Description, @get_Version, @get_InvocationInfo, @get_AppPlatMajorVersion, @get_AppPlatMinorVersion, @get_PublisherID, @get_IsMultiCore, @get_SID, @get_AppPlatMajorVersionLightUp, @get_AppPlatMinorVersionLightUp, @set_UpdateAvailable, @set_NotificationState, @set_IconPath, @set_UninstallableState, @get_IsPinableOnKidZone, @get_IsOriginallyPreInstalled, @get_IsInstallOnSD, @get_IsOptoutOnSD, @get_IsOptoutBackupRestore, @set_EnterpriseDisabled, @set_EnterpriseUninstallable, @get_EnterpriseDisabled, @get_EnterpriseUninstallable, @get_IsVisibleOnAppList, @get_IsInboxApp, @get_StorageID, @get_StartAppBlob, @get_IsMovable, @get_DeploymentAppEnumerationHubFilter, @get_ModifiedDate, @get_IsOriginallyRestored, @get_ShouldDeferMdilBind, @get_IsFullyPreInstall, @set_IsMdilMaintenanceNeeded, @set_Title)
+    end
+  end
 
   @[Extern]
-  record IPMApplicationInfo, lpVtbl : IPMApplicationInfoVtable* do
+  struct IPMApplicationInfo
     GUID = LibC::GUID.new(0x50afb58a_u32, 0x438c_u16, 0x4088_u16, StaticArray[0x97_u8, 0x89_u8, 0xf8_u8, 0xc4_u8, 0x89_u8, 0x98_u8, 0x29_u8, 0xc7_u8])
+    getter lpVtbl : IPMApplicationInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMApplicationInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2961,19 +3021,23 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMTilePropertyInfoVtable,
-    query_interface : Proc(IPMTilePropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMTilePropertyInfo*, UInt32),
-    release : Proc(IPMTilePropertyInfo*, UInt32),
-    get_PropertyID : Proc(IPMTilePropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PropertyValue : Proc(IPMTilePropertyInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_Property : Proc(IPMTilePropertyInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IPMTilePropertyInfoVtable
+    getter query_interface : Proc(IPMTilePropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMTilePropertyInfo*, UInt32)
+    getter release : Proc(IPMTilePropertyInfo*, UInt32)
+    getter get_PropertyID : Proc(IPMTilePropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyValue : Proc(IPMTilePropertyInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_Property : Proc(IPMTilePropertyInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PropertyID, @get_PropertyValue, @set_Property)
+    end
+  end
 
   @[Extern]
-  record IPMTilePropertyInfo, lpVtbl : IPMTilePropertyInfoVtable* do
+  struct IPMTilePropertyInfo
     GUID = LibC::GUID.new(0x6c2b8017_u32, 0x1efa_u16, 0x42a7_u16, StaticArray[0x86_u8, 0xc0_u8, 0x6d_u8, 0x4b_u8, 0x64_u8, 0xb_u8, 0xf5_u8, 0x28_u8])
+    getter lpVtbl : IPMTilePropertyInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMTilePropertyInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2996,17 +3060,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMTilePropertyEnumeratorVtable,
-    query_interface : Proc(IPMTilePropertyEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMTilePropertyEnumerator*, UInt32),
-    release : Proc(IPMTilePropertyEnumerator*, UInt32),
-    get_Next : Proc(IPMTilePropertyEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPMTilePropertyEnumeratorVtable
+    getter query_interface : Proc(IPMTilePropertyEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMTilePropertyEnumerator*, UInt32)
+    getter release : Proc(IPMTilePropertyEnumerator*, UInt32)
+    getter get_Next : Proc(IPMTilePropertyEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Next)
+    end
+  end
 
   @[Extern]
-  record IPMTilePropertyEnumerator, lpVtbl : IPMTilePropertyEnumeratorVtable* do
+  struct IPMTilePropertyEnumerator
     GUID = LibC::GUID.new(0xcc4cd629_u32, 0x9047_u16, 0x4250_u16, StaticArray[0xaa_u8, 0xc8_u8, 0x93_u8, 0xe_u8, 0x47_u8, 0x81_u8, 0x24_u8, 0x21_u8])
+    getter lpVtbl : IPMTilePropertyEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMTilePropertyEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3023,40 +3091,44 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMTileInfoVtable,
-    query_interface : Proc(IPMTileInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMTileInfo*, UInt32),
-    release : Proc(IPMTileInfo*, UInt32),
-    get_ProductID : Proc(IPMTileInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_TileID : Proc(IPMTileInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TemplateType : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::TILE_TEMPLATE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_HubPinnedState : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_HubPosition : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsNotified : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDefault : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_TaskID : Proc(IPMTileInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TileType : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTTILE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_IsThemable : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_PropertyById : Proc(IPMTileInfo*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_InvocationInfo : Proc(IPMTileInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PropertyEnum : Proc(IPMTileInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_HubTileSize : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_SIZE*, Win32cr::Foundation::HRESULT),
-    set_HubPosition : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, UInt32, Win32cr::Foundation::HRESULT),
-    set_NotifiedState : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_HubPinnedState : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_HubTileSize : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_SIZE, Win32cr::Foundation::HRESULT),
-    set_InvocationInfo : Proc(IPMTileInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartTileBlob : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTTILEBLOB*, Win32cr::Foundation::HRESULT),
-    get_IsRestoring : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsAutoRestoreDisabled : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_IsRestoring : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_IsAutoRestoreDisabled : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IPMTileInfoVtable
+    getter query_interface : Proc(IPMTileInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMTileInfo*, UInt32)
+    getter release : Proc(IPMTileInfo*, UInt32)
+    getter get_ProductID : Proc(IPMTileInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_TileID : Proc(IPMTileInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TemplateType : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::TILE_TEMPLATE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_HubPinnedState : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_HubPosition : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsNotified : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDefault : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TaskID : Proc(IPMTileInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TileType : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTTILE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_IsThemable : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyById : Proc(IPMTileInfo*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InvocationInfo : Proc(IPMTileInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyEnum : Proc(IPMTileInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_HubTileSize : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_SIZE*, Win32cr::Foundation::HRESULT)
+    getter set_HubPosition : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_NotifiedState : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_HubPinnedState : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_HubTileSize : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_HUBTYPE, Win32cr::System::ApplicationInstallationAndServicing::PM_TILE_SIZE, Win32cr::Foundation::HRESULT)
+    getter set_InvocationInfo : Proc(IPMTileInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartTileBlob : Proc(IPMTileInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTTILEBLOB*, Win32cr::Foundation::HRESULT)
+    getter get_IsRestoring : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsAutoRestoreDisabled : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_IsRestoring : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_IsAutoRestoreDisabled : Proc(IPMTileInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProductID, @get_TileID, @get_TemplateType, @get_HubPinnedState, @get_HubPosition, @get_IsNotified, @get_IsDefault, @get_TaskID, @get_TileType, @get_IsThemable, @get_PropertyById, @get_InvocationInfo, @get_PropertyEnum, @get_HubTileSize, @set_HubPosition, @set_NotifiedState, @set_HubPinnedState, @set_HubTileSize, @set_InvocationInfo, @get_StartTileBlob, @get_IsRestoring, @get_IsAutoRestoreDisabled, @set_IsRestoring, @set_IsAutoRestoreDisabled)
+    end
+  end
 
   @[Extern]
-  record IPMTileInfo, lpVtbl : IPMTileInfoVtable* do
+  struct IPMTileInfo
     GUID = LibC::GUID.new(0xd1604833_u32, 0x2b08_u16, 0x4001_u16, StaticArray[0x82_u8, 0xcd_u8, 0x18_u8, 0x3a_u8, 0xd7_u8, 0x34_u8, 0xf7_u8, 0x52_u8])
+    getter lpVtbl : IPMTileInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMTileInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3142,17 +3214,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMTileInfoEnumeratorVtable,
-    query_interface : Proc(IPMTileInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMTileInfoEnumerator*, UInt32),
-    release : Proc(IPMTileInfoEnumerator*, UInt32),
-    get_Next : Proc(IPMTileInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPMTileInfoEnumeratorVtable
+    getter query_interface : Proc(IPMTileInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMTileInfoEnumerator*, UInt32)
+    getter release : Proc(IPMTileInfoEnumerator*, UInt32)
+    getter get_Next : Proc(IPMTileInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Next)
+    end
+  end
 
   @[Extern]
-  record IPMTileInfoEnumerator, lpVtbl : IPMTileInfoEnumeratorVtable* do
+  struct IPMTileInfoEnumerator
     GUID = LibC::GUID.new(0xded83065_u32, 0xe462_u16, 0x4b2c_u16, StaticArray[0xac_u8, 0xb5_u8, 0xe3_u8, 0x9c_u8, 0xea_u8, 0x61_u8, 0xc8_u8, 0x74_u8])
+    getter lpVtbl : IPMTileInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMTileInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3169,17 +3245,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMApplicationInfoEnumeratorVtable,
-    query_interface : Proc(IPMApplicationInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMApplicationInfoEnumerator*, UInt32),
-    release : Proc(IPMApplicationInfoEnumerator*, UInt32),
-    get_Next : Proc(IPMApplicationInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPMApplicationInfoEnumeratorVtable
+    getter query_interface : Proc(IPMApplicationInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMApplicationInfoEnumerator*, UInt32)
+    getter release : Proc(IPMApplicationInfoEnumerator*, UInt32)
+    getter get_Next : Proc(IPMApplicationInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Next)
+    end
+  end
 
   @[Extern]
-  record IPMApplicationInfoEnumerator, lpVtbl : IPMApplicationInfoEnumeratorVtable* do
+  struct IPMApplicationInfoEnumerator
     GUID = LibC::GUID.new(0xec42a96_u32, 0x4d46_u16, 0x4dc6_u16, StaticArray[0xa3_u8, 0xd9_u8, 0xa7_u8, 0xac_u8, 0xaa_u8, 0xc0_u8, 0xf5_u8, 0xfa_u8])
+    getter lpVtbl : IPMApplicationInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMApplicationInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3196,40 +3276,44 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMLiveTileJobInfoVtable,
-    query_interface : Proc(IPMLiveTileJobInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMLiveTileJobInfo*, UInt32),
-    release : Proc(IPMLiveTileJobInfo*, UInt32),
-    get_ProductID : Proc(IPMLiveTileJobInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_TileID : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_NextSchedule : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    set_NextSchedule : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT),
-    get_StartSchedule : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    set_StartSchedule : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT),
-    get_IntervalDuration : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_IntervalDuration : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_RunForever : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_RunForever : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_MaxRunCount : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_MaxRunCount : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_RunCount : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_RunCount : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_RecurrenceType : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_RecurrenceType : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_TileXML : Proc(IPMLiveTileJobInfo*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_TileXML : Proc(IPMLiveTileJobInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_UrlXML : Proc(IPMLiveTileJobInfo*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_UrlXML : Proc(IPMLiveTileJobInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_AttemptCount : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_AttemptCount : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_DownloadState : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_DownloadState : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IPMLiveTileJobInfoVtable
+    getter query_interface : Proc(IPMLiveTileJobInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMLiveTileJobInfo*, UInt32)
+    getter release : Proc(IPMLiveTileJobInfo*, UInt32)
+    getter get_ProductID : Proc(IPMLiveTileJobInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_TileID : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_NextSchedule : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter set_NextSchedule : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT)
+    getter get_StartSchedule : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter set_StartSchedule : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT)
+    getter get_IntervalDuration : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_IntervalDuration : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_RunForever : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_RunForever : Proc(IPMLiveTileJobInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MaxRunCount : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_MaxRunCount : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_RunCount : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_RunCount : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_RecurrenceType : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_RecurrenceType : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_TileXML : Proc(IPMLiveTileJobInfo*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_TileXML : Proc(IPMLiveTileJobInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_UrlXML : Proc(IPMLiveTileJobInfo*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_UrlXML : Proc(IPMLiveTileJobInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_AttemptCount : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_AttemptCount : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_DownloadState : Proc(IPMLiveTileJobInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_DownloadState : Proc(IPMLiveTileJobInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProductID, @get_TileID, @get_NextSchedule, @set_NextSchedule, @get_StartSchedule, @set_StartSchedule, @get_IntervalDuration, @set_IntervalDuration, @get_RunForever, @set_RunForever, @get_MaxRunCount, @set_MaxRunCount, @get_RunCount, @set_RunCount, @get_RecurrenceType, @set_RecurrenceType, @get_TileXML, @set_TileXML, @get_UrlXML, @set_UrlXML, @get_AttemptCount, @set_AttemptCount, @get_DownloadState, @set_DownloadState)
+    end
+  end
 
   @[Extern]
-  record IPMLiveTileJobInfo, lpVtbl : IPMLiveTileJobInfoVtable* do
+  struct IPMLiveTileJobInfo
     GUID = LibC::GUID.new(0x6009a81f_u32, 0x4710_u16, 0x4697_u16, StaticArray[0xb5_u8, 0xf6_u8, 0x22_u8, 0x8_u8, 0xf6_u8, 0x5_u8, 0x7b_u8, 0x8e_u8])
+    getter lpVtbl : IPMLiveTileJobInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMLiveTileJobInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3315,17 +3399,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMLiveTileJobInfoEnumeratorVtable,
-    query_interface : Proc(IPMLiveTileJobInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMLiveTileJobInfoEnumerator*, UInt32),
-    release : Proc(IPMLiveTileJobInfoEnumerator*, UInt32),
-    get_Next : Proc(IPMLiveTileJobInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPMLiveTileJobInfoEnumeratorVtable
+    getter query_interface : Proc(IPMLiveTileJobInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMLiveTileJobInfoEnumerator*, UInt32)
+    getter release : Proc(IPMLiveTileJobInfoEnumerator*, UInt32)
+    getter get_Next : Proc(IPMLiveTileJobInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Next)
+    end
+  end
 
   @[Extern]
-  record IPMLiveTileJobInfoEnumerator, lpVtbl : IPMLiveTileJobInfoEnumeratorVtable* do
+  struct IPMLiveTileJobInfoEnumerator
     GUID = LibC::GUID.new(0xbc042582_u32, 0x9415_u16, 0x4f36_u16, StaticArray[0x9f_u8, 0x99_u8, 0x6_u8, 0xf1_u8, 0x4_u8, 0xc0_u8, 0x7c_u8, 0x3_u8])
+    getter lpVtbl : IPMLiveTileJobInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMLiveTileJobInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3342,51 +3430,55 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMDeploymentManagerVtable,
-    query_interface : Proc(IPMDeploymentManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMDeploymentManager*, UInt32),
-    release : Proc(IPMDeploymentManager*, UInt32),
-    report_download_begin : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    report_download_progress : Proc(IPMDeploymentManager*, LibC::GUID, UInt16, Win32cr::Foundation::HRESULT),
-    report_download_complete : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    begin_install : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_INSTALLINFO*, Win32cr::Foundation::HRESULT),
-    begin_update : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_UPDATEINFO*, Win32cr::Foundation::HRESULT),
-    begin_deploy_package : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_INSTALLINFO*, Win32cr::Foundation::HRESULT),
-    begin_update_deployed_package_legacy : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_UPDATEINFO_LEGACY*, Win32cr::Foundation::HRESULT),
-    begin_uninstall : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    begin_enterprise_app_install : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_INSTALLINFO*, Win32cr::Foundation::HRESULT),
-    begin_enterprise_app_update : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_UPDATEINFO*, Win32cr::Foundation::HRESULT),
-    begin_update_license : Proc(IPMDeploymentManager*, LibC::GUID, LibC::GUID, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_license_challenge : Proc(IPMDeploymentManager*, Win32cr::Foundation::BSTR, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_license_challenge_by_product_id : Proc(IPMDeploymentManager*, LibC::GUID, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_license_challenge_by_product_id2 : Proc(IPMDeploymentManager*, LibC::GUID, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    revoke_license : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    rebind_mdil_binaries : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    rebind_all_mdil_binaries : Proc(IPMDeploymentManager*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT),
-    regenerate_xbf : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT),
-    generate_xbf_for_current_locale : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    begin_provision : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    begin_deprovision : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    reindex_sqlce_databases : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    set_applications_need_maintenance : Proc(IPMDeploymentManager*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    update_chamber_profile : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    enterprise_policy_is_application_allowed : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    begin_update_deployed_package : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_UPDATEINFO*, Win32cr::Foundation::HRESULT),
-    report_restore_cancelled : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    resolve_resource_string : Proc(IPMDeploymentManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    update_capabilities_for_modern_apps : Proc(IPMDeploymentManager*, Win32cr::Foundation::HRESULT),
-    report_download_status_update : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    begin_uninstall_with_options : Proc(IPMDeploymentManager*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT),
-    bind_deferred_mdil_binaries : Proc(IPMDeploymentManager*, Win32cr::Foundation::HRESULT),
-    generate_xaml_lightup_xbf_for_current_locale : Proc(IPMDeploymentManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_license_for_appx : Proc(IPMDeploymentManager*, LibC::GUID, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    fix_junctions_for_apps_on_sd_card : Proc(IPMDeploymentManager*, Win32cr::Foundation::HRESULT)
-
+  struct IPMDeploymentManagerVtable
+    getter query_interface : Proc(IPMDeploymentManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMDeploymentManager*, UInt32)
+    getter release : Proc(IPMDeploymentManager*, UInt32)
+    getter report_download_begin : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter report_download_progress : Proc(IPMDeploymentManager*, LibC::GUID, UInt16, Win32cr::Foundation::HRESULT)
+    getter report_download_complete : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter begin_install : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_INSTALLINFO*, Win32cr::Foundation::HRESULT)
+    getter begin_update : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_UPDATEINFO*, Win32cr::Foundation::HRESULT)
+    getter begin_deploy_package : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_INSTALLINFO*, Win32cr::Foundation::HRESULT)
+    getter begin_update_deployed_package_legacy : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_UPDATEINFO_LEGACY*, Win32cr::Foundation::HRESULT)
+    getter begin_uninstall : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter begin_enterprise_app_install : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_INSTALLINFO*, Win32cr::Foundation::HRESULT)
+    getter begin_enterprise_app_update : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_UPDATEINFO*, Win32cr::Foundation::HRESULT)
+    getter begin_update_license : Proc(IPMDeploymentManager*, LibC::GUID, LibC::GUID, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_license_challenge : Proc(IPMDeploymentManager*, Win32cr::Foundation::BSTR, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_license_challenge_by_product_id : Proc(IPMDeploymentManager*, LibC::GUID, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_license_challenge_by_product_id2 : Proc(IPMDeploymentManager*, LibC::GUID, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter revoke_license : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter rebind_mdil_binaries : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter rebind_all_mdil_binaries : Proc(IPMDeploymentManager*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter regenerate_xbf : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    getter generate_xbf_for_current_locale : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter begin_provision : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter begin_deprovision : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter reindex_sqlce_databases : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter set_applications_need_maintenance : Proc(IPMDeploymentManager*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update_chamber_profile : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter enterprise_policy_is_application_allowed : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter begin_update_deployed_package : Proc(IPMDeploymentManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_UPDATEINFO*, Win32cr::Foundation::HRESULT)
+    getter report_restore_cancelled : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter resolve_resource_string : Proc(IPMDeploymentManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter update_capabilities_for_modern_apps : Proc(IPMDeploymentManager*, Win32cr::Foundation::HRESULT)
+    getter report_download_status_update : Proc(IPMDeploymentManager*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter begin_uninstall_with_options : Proc(IPMDeploymentManager*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_deferred_mdil_binaries : Proc(IPMDeploymentManager*, Win32cr::Foundation::HRESULT)
+    getter generate_xaml_lightup_xbf_for_current_locale : Proc(IPMDeploymentManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_license_for_appx : Proc(IPMDeploymentManager*, LibC::GUID, UInt8*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fix_junctions_for_apps_on_sd_card : Proc(IPMDeploymentManager*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @report_download_begin, @report_download_progress, @report_download_complete, @begin_install, @begin_update, @begin_deploy_package, @begin_update_deployed_package_legacy, @begin_uninstall, @begin_enterprise_app_install, @begin_enterprise_app_update, @begin_update_license, @get_license_challenge, @get_license_challenge_by_product_id, @get_license_challenge_by_product_id2, @revoke_license, @rebind_mdil_binaries, @rebind_all_mdil_binaries, @regenerate_xbf, @generate_xbf_for_current_locale, @begin_provision, @begin_deprovision, @reindex_sqlce_databases, @set_applications_need_maintenance, @update_chamber_profile, @enterprise_policy_is_application_allowed, @begin_update_deployed_package, @report_restore_cancelled, @resolve_resource_string, @update_capabilities_for_modern_apps, @report_download_status_update, @begin_uninstall_with_options, @bind_deferred_mdil_binaries, @generate_xaml_lightup_xbf_for_current_locale, @add_license_for_appx, @fix_junctions_for_apps_on_sd_card)
+    end
+  end
 
   @[Extern]
-  record IPMDeploymentManager, lpVtbl : IPMDeploymentManagerVtable* do
+  struct IPMDeploymentManager
     GUID = LibC::GUID.new(0x35f785fa_u32, 0x1979_u16, 0x4a8b_u16, StaticArray[0xbc_u8, 0x8f_u8, 0xfd_u8, 0x70_u8, 0xeb_u8, 0xd_u8, 0x15_u8, 0x44_u8])
+    getter lpVtbl : IPMDeploymentManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMDeploymentManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3505,34 +3597,38 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMEnumerationManagerVtable,
-    query_interface : Proc(IPMEnumerationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMEnumerationManager*, UInt32),
-    release : Proc(IPMEnumerationManager*, UInt32),
-    get_AllApplications : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT),
-    get_AllTiles : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT),
-    get_AllTasks : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT),
-    get_AllExtensions : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT),
-    get_AllBackgroundServiceAgents : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT),
-    get_AllBackgroundWorkers : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT),
-    get_ApplicationInfo : Proc(IPMEnumerationManager*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    get_TileInfo : Proc(IPMEnumerationManager*, LibC::GUID, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_TaskInfo : Proc(IPMEnumerationManager*, LibC::GUID, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_TaskInfoEx : Proc(IPMEnumerationManager*, LibC::GUID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_BackgroundServiceAgentInfo : Proc(IPMEnumerationManager*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_AllLiveTileJobs : Proc(IPMEnumerationManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_LiveTileJob : Proc(IPMEnumerationManager*, LibC::GUID, Win32cr::Foundation::BSTR, Win32cr::System::ApplicationInstallationAndServicing::PM_LIVETILE_RECURRENCE_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_ApplicationInfoExternal : Proc(IPMEnumerationManager*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    get_FileHandlerGenericLogo : Proc(IPMEnumerationManager*, Win32cr::Foundation::BSTR, Win32cr::System::ApplicationInstallationAndServicing::PM_LOGO_SIZE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ApplicationInfoFromAccessClaims : Proc(IPMEnumerationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_StartTileEnumeratorBlob : Proc(IPMEnumerationManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, UInt32*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTTILEBLOB**, Win32cr::Foundation::HRESULT),
-    get_StartAppEnumeratorBlob : Proc(IPMEnumerationManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, UInt32*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTAPPBLOB**, Win32cr::Foundation::HRESULT)
-
+  struct IPMEnumerationManagerVtable
+    getter query_interface : Proc(IPMEnumerationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMEnumerationManager*, UInt32)
+    getter release : Proc(IPMEnumerationManager*, UInt32)
+    getter get_AllApplications : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT)
+    getter get_AllTiles : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT)
+    getter get_AllTasks : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT)
+    getter get_AllExtensions : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT)
+    getter get_AllBackgroundServiceAgents : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT)
+    getter get_AllBackgroundWorkers : Proc(IPMEnumerationManager*, Void**, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationInfo : Proc(IPMEnumerationManager*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TileInfo : Proc(IPMEnumerationManager*, LibC::GUID, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TaskInfo : Proc(IPMEnumerationManager*, LibC::GUID, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_TaskInfoEx : Proc(IPMEnumerationManager*, LibC::GUID, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_BackgroundServiceAgentInfo : Proc(IPMEnumerationManager*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AllLiveTileJobs : Proc(IPMEnumerationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LiveTileJob : Proc(IPMEnumerationManager*, LibC::GUID, Win32cr::Foundation::BSTR, Win32cr::System::ApplicationInstallationAndServicing::PM_LIVETILE_RECURRENCE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationInfoExternal : Proc(IPMEnumerationManager*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_FileHandlerGenericLogo : Proc(IPMEnumerationManager*, Win32cr::Foundation::BSTR, Win32cr::System::ApplicationInstallationAndServicing::PM_LOGO_SIZE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationInfoFromAccessClaims : Proc(IPMEnumerationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_StartTileEnumeratorBlob : Proc(IPMEnumerationManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, UInt32*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTTILEBLOB**, Win32cr::Foundation::HRESULT)
+    getter get_StartAppEnumeratorBlob : Proc(IPMEnumerationManager*, Win32cr::System::ApplicationInstallationAndServicing::PM_ENUM_FILTER, UInt32*, Win32cr::System::ApplicationInstallationAndServicing::PM_STARTAPPBLOB**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AllApplications, @get_AllTiles, @get_AllTasks, @get_AllExtensions, @get_AllBackgroundServiceAgents, @get_AllBackgroundWorkers, @get_ApplicationInfo, @get_TileInfo, @get_TaskInfo, @get_TaskInfoEx, @get_BackgroundServiceAgentInfo, @get_AllLiveTileJobs, @get_LiveTileJob, @get_ApplicationInfoExternal, @get_FileHandlerGenericLogo, @get_ApplicationInfoFromAccessClaims, @get_StartTileEnumeratorBlob, @get_StartAppEnumeratorBlob)
+    end
+  end
 
   @[Extern]
-  record IPMEnumerationManager, lpVtbl : IPMEnumerationManagerVtable* do
+  struct IPMEnumerationManager
     GUID = LibC::GUID.new(0x698d57c2_u32, 0x292d_u16, 0x4cf3_u16, StaticArray[0xb7_u8, 0x3c_u8, 0xd9_u8, 0x5a_u8, 0x69_u8, 0x22_u8, 0xed_u8, 0x9a_u8])
+    getter lpVtbl : IPMEnumerationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMEnumerationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3600,37 +3696,41 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMTaskInfoVtable,
-    query_interface : Proc(IPMTaskInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMTaskInfo*, UInt32),
-    release : Proc(IPMTaskInfo*, UInt32),
-    get_ProductID : Proc(IPMTaskInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_TaskID : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_NavigationPage : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TaskTransition : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TASK_TRANSITION*, Win32cr::Foundation::HRESULT),
-    get_RuntimeType : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PACKMAN_RUNTIME*, Win32cr::Foundation::HRESULT),
-    get_ActivationPolicy : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_ACTIVATION_POLICY*, Win32cr::Foundation::HRESULT),
-    get_TaskType : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TASK_TYPE*, Win32cr::Foundation::HRESULT),
-    get_InvocationInfo : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ImagePath : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ImageParams : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InstallRootFolder : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DataRootFolder : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsSingleInstanceHost : Proc(IPMTaskInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsInteropEnabled : Proc(IPMTaskInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_ApplicationState : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APPLICATION_STATE*, Win32cr::Foundation::HRESULT),
-    get_InstallType : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APPLICATION_INSTALL_TYPE*, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IPMTaskInfo*, UInt8*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_BitsPerPixel : Proc(IPMTaskInfo*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_SuppressesDehydration : Proc(IPMTaskInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_BackgroundExecutionAbilities : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsOptedForExtendedMem : Proc(IPMTaskInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IPMTaskInfoVtable
+    getter query_interface : Proc(IPMTaskInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMTaskInfo*, UInt32)
+    getter release : Proc(IPMTaskInfo*, UInt32)
+    getter get_ProductID : Proc(IPMTaskInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_TaskID : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_NavigationPage : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TaskTransition : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TASK_TRANSITION*, Win32cr::Foundation::HRESULT)
+    getter get_RuntimeType : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PACKMAN_RUNTIME*, Win32cr::Foundation::HRESULT)
+    getter get_ActivationPolicy : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_ACTIVATION_POLICY*, Win32cr::Foundation::HRESULT)
+    getter get_TaskType : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_TASK_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_InvocationInfo : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ImagePath : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ImageParams : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InstallRootFolder : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DataRootFolder : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsSingleInstanceHost : Proc(IPMTaskInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsInteropEnabled : Proc(IPMTaskInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationState : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APPLICATION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_InstallType : Proc(IPMTaskInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_APPLICATION_INSTALL_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IPMTaskInfo*, UInt8*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_BitsPerPixel : Proc(IPMTaskInfo*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_SuppressesDehydration : Proc(IPMTaskInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BackgroundExecutionAbilities : Proc(IPMTaskInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsOptedForExtendedMem : Proc(IPMTaskInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProductID, @get_TaskID, @get_NavigationPage, @get_TaskTransition, @get_RuntimeType, @get_ActivationPolicy, @get_TaskType, @get_InvocationInfo, @get_ImagePath, @get_ImageParams, @get_InstallRootFolder, @get_DataRootFolder, @get_IsSingleInstanceHost, @get_IsInteropEnabled, @get_ApplicationState, @get_InstallType, @get_Version, @get_BitsPerPixel, @get_SuppressesDehydration, @get_BackgroundExecutionAbilities, @get_IsOptedForExtendedMem)
+    end
+  end
 
   @[Extern]
-  record IPMTaskInfo, lpVtbl : IPMTaskInfoVtable* do
+  struct IPMTaskInfo
     GUID = LibC::GUID.new(0xbf1d8c33_u32, 0x1bf5_u16, 0x4ee0_u16, StaticArray[0xb5_u8, 0x49_u8, 0x6b_u8, 0x9d_u8, 0xd3_u8, 0x83_u8, 0x49_u8, 0x42_u8])
+    getter lpVtbl : IPMTaskInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMTaskInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3707,17 +3807,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMTaskInfoEnumeratorVtable,
-    query_interface : Proc(IPMTaskInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMTaskInfoEnumerator*, UInt32),
-    release : Proc(IPMTaskInfoEnumerator*, UInt32),
-    get_Next : Proc(IPMTaskInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPMTaskInfoEnumeratorVtable
+    getter query_interface : Proc(IPMTaskInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMTaskInfoEnumerator*, UInt32)
+    getter release : Proc(IPMTaskInfoEnumerator*, UInt32)
+    getter get_Next : Proc(IPMTaskInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Next)
+    end
+  end
 
   @[Extern]
-  record IPMTaskInfoEnumerator, lpVtbl : IPMTaskInfoEnumeratorVtable* do
+  struct IPMTaskInfoEnumerator
     GUID = LibC::GUID.new(0x630b0f8_u32, 0xbbc_u16, 0x4821_u16, StaticArray[0xbe_u8, 0x74_u8, 0xc7_u8, 0x99_u8, 0x51_u8, 0x66_u8, 0xed_u8, 0x2a_u8])
+    getter lpVtbl : IPMTaskInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMTaskInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3734,22 +3838,26 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionInfoVtable,
-    query_interface : Proc(IPMExtensionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionInfo*, UInt32),
-    release : Proc(IPMExtensionInfo*, UInt32),
-    get_SupplierPID : Proc(IPMExtensionInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_SupplierTaskID : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IconPath : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ExtraFile : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InvocationInfo : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionInfoVtable
+    getter query_interface : Proc(IPMExtensionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionInfo*, UInt32)
+    getter release : Proc(IPMExtensionInfo*, UInt32)
+    getter get_SupplierPID : Proc(IPMExtensionInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_SupplierTaskID : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IconPath : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ExtraFile : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InvocationInfo : Proc(IPMExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SupplierPID, @get_SupplierTaskID, @get_Title, @get_IconPath, @get_ExtraFile, @get_InvocationInfo)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionInfo, lpVtbl : IPMExtensionInfoVtable* do
+  struct IPMExtensionInfo
     GUID = LibC::GUID.new(0x49acde79_u32, 0x9788_u16, 0x4d0a_u16, StaticArray[0x8a_u8, 0xa0_u8, 0x17_u8, 0x46_u8, 0xaf_u8, 0xdb_u8, 0x9e_u8, 0x9d_u8])
+    getter lpVtbl : IPMExtensionInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3781,23 +3889,27 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionFileExtensionInfoVtable,
-    query_interface : Proc(IPMExtensionFileExtensionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionFileExtensionInfo*, UInt32),
-    release : Proc(IPMExtensionFileExtensionInfo*, UInt32),
-    get_Name : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Logo : Proc(IPMExtensionFileExtensionInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_LOGO_SIZE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ContentType : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_FileType : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InvocationInfo : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AllFileTypes : Proc(IPMExtensionFileExtensionInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionFileExtensionInfoVtable
+    getter query_interface : Proc(IPMExtensionFileExtensionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionFileExtensionInfo*, UInt32)
+    getter release : Proc(IPMExtensionFileExtensionInfo*, UInt32)
+    getter get_Name : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Logo : Proc(IPMExtensionFileExtensionInfo*, Win32cr::System::ApplicationInstallationAndServicing::PM_LOGO_SIZE, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ContentType : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_FileType : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InvocationInfo : Proc(IPMExtensionFileExtensionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AllFileTypes : Proc(IPMExtensionFileExtensionInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Name, @get_DisplayName, @get_Logo, @get_ContentType, @get_FileType, @get_InvocationInfo, @get_AllFileTypes)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionFileExtensionInfo, lpVtbl : IPMExtensionFileExtensionInfoVtable* do
+  struct IPMExtensionFileExtensionInfo
     GUID = LibC::GUID.new(0x6b87cb6c_u32, 0xb88_u16, 0x4989_u16, StaticArray[0xa4_u8, 0xec_u8, 0x3_u8, 0x37_u8, 0x14_u8, 0xf7_u8, 0x10_u8, 0xd4_u8])
+    getter lpVtbl : IPMExtensionFileExtensionInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionFileExtensionInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3832,18 +3944,22 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionProtocolInfoVtable,
-    query_interface : Proc(IPMExtensionProtocolInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionProtocolInfo*, UInt32),
-    release : Proc(IPMExtensionProtocolInfo*, UInt32),
-    get_Protocol : Proc(IPMExtensionProtocolInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InvocationInfo : Proc(IPMExtensionProtocolInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionProtocolInfoVtable
+    getter query_interface : Proc(IPMExtensionProtocolInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionProtocolInfo*, UInt32)
+    getter release : Proc(IPMExtensionProtocolInfo*, UInt32)
+    getter get_Protocol : Proc(IPMExtensionProtocolInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InvocationInfo : Proc(IPMExtensionProtocolInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Protocol, @get_InvocationInfo)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionProtocolInfo, lpVtbl : IPMExtensionProtocolInfoVtable* do
+  struct IPMExtensionProtocolInfo
     GUID = LibC::GUID.new(0x1e3fa036_u32, 0x51eb_u16, 0x4453_u16, StaticArray[0xba_u8, 0xff_u8, 0xb8_u8, 0xd8_u8, 0xe4_u8, 0xb4_u8, 0x6c_u8, 0x8e_u8])
+    getter lpVtbl : IPMExtensionProtocolInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionProtocolInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3863,19 +3979,23 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionShareTargetInfoVtable,
-    query_interface : Proc(IPMExtensionShareTargetInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionShareTargetInfo*, UInt32),
-    release : Proc(IPMExtensionShareTargetInfo*, UInt32),
-    get_AllFileTypes : Proc(IPMExtensionShareTargetInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT),
-    get_AllDataFormats : Proc(IPMExtensionShareTargetInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT),
-    get_SupportsAllFileTypes : Proc(IPMExtensionShareTargetInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionShareTargetInfoVtable
+    getter query_interface : Proc(IPMExtensionShareTargetInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionShareTargetInfo*, UInt32)
+    getter release : Proc(IPMExtensionShareTargetInfo*, UInt32)
+    getter get_AllFileTypes : Proc(IPMExtensionShareTargetInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT)
+    getter get_AllDataFormats : Proc(IPMExtensionShareTargetInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT)
+    getter get_SupportsAllFileTypes : Proc(IPMExtensionShareTargetInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AllFileTypes, @get_AllDataFormats, @get_SupportsAllFileTypes)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionShareTargetInfo, lpVtbl : IPMExtensionShareTargetInfoVtable* do
+  struct IPMExtensionShareTargetInfo
     GUID = LibC::GUID.new(0x5471f48b_u32, 0xc65c_u16, 0x4656_u16, StaticArray[0x8c_u8, 0x70_u8, 0x24_u8, 0x2e_u8, 0x31_u8, 0x19_u8, 0x5f_u8, 0xea_u8])
+    getter lpVtbl : IPMExtensionShareTargetInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionShareTargetInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3898,17 +4018,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionContractInfoVtable,
-    query_interface : Proc(IPMExtensionContractInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionContractInfo*, UInt32),
-    release : Proc(IPMExtensionContractInfo*, UInt32),
-    get_InvocationInfo : Proc(IPMExtensionContractInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionContractInfoVtable
+    getter query_interface : Proc(IPMExtensionContractInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionContractInfo*, UInt32)
+    getter release : Proc(IPMExtensionContractInfo*, UInt32)
+    getter get_InvocationInfo : Proc(IPMExtensionContractInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_InvocationInfo)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionContractInfo, lpVtbl : IPMExtensionContractInfoVtable* do
+  struct IPMExtensionContractInfo
     GUID = LibC::GUID.new(0xe5666373_u32, 0x7ba1_u16, 0x467c_u16, StaticArray[0xb8_u8, 0x19_u8, 0xb1_u8, 0x75_u8, 0xdb_u8, 0x1c_u8, 0x29_u8, 0x5b_u8])
+    getter lpVtbl : IPMExtensionContractInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionContractInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3925,18 +4049,22 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionFileOpenPickerInfoVtable,
-    query_interface : Proc(IPMExtensionFileOpenPickerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionFileOpenPickerInfo*, UInt32),
-    release : Proc(IPMExtensionFileOpenPickerInfo*, UInt32),
-    get_AllFileTypes : Proc(IPMExtensionFileOpenPickerInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT),
-    get_SupportsAllFileTypes : Proc(IPMExtensionFileOpenPickerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionFileOpenPickerInfoVtable
+    getter query_interface : Proc(IPMExtensionFileOpenPickerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionFileOpenPickerInfo*, UInt32)
+    getter release : Proc(IPMExtensionFileOpenPickerInfo*, UInt32)
+    getter get_AllFileTypes : Proc(IPMExtensionFileOpenPickerInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT)
+    getter get_SupportsAllFileTypes : Proc(IPMExtensionFileOpenPickerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AllFileTypes, @get_SupportsAllFileTypes)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionFileOpenPickerInfo, lpVtbl : IPMExtensionFileOpenPickerInfoVtable* do
+  struct IPMExtensionFileOpenPickerInfo
     GUID = LibC::GUID.new(0x6dc91d25_u32, 0x9606_u16, 0x420c_u16, StaticArray[0x9a_u8, 0x78_u8, 0xe0_u8, 0x34_u8, 0xa3_u8, 0x41_u8, 0x83_u8, 0x45_u8])
+    getter lpVtbl : IPMExtensionFileOpenPickerInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionFileOpenPickerInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3956,18 +4084,22 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionFileSavePickerInfoVtable,
-    query_interface : Proc(IPMExtensionFileSavePickerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionFileSavePickerInfo*, UInt32),
-    release : Proc(IPMExtensionFileSavePickerInfo*, UInt32),
-    get_AllFileTypes : Proc(IPMExtensionFileSavePickerInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT),
-    get_SupportsAllFileTypes : Proc(IPMExtensionFileSavePickerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionFileSavePickerInfoVtable
+    getter query_interface : Proc(IPMExtensionFileSavePickerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionFileSavePickerInfo*, UInt32)
+    getter release : Proc(IPMExtensionFileSavePickerInfo*, UInt32)
+    getter get_AllFileTypes : Proc(IPMExtensionFileSavePickerInfo*, UInt32*, Win32cr::Foundation::BSTR**, Win32cr::Foundation::HRESULT)
+    getter get_SupportsAllFileTypes : Proc(IPMExtensionFileSavePickerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AllFileTypes, @get_SupportsAllFileTypes)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionFileSavePickerInfo, lpVtbl : IPMExtensionFileSavePickerInfoVtable* do
+  struct IPMExtensionFileSavePickerInfo
     GUID = LibC::GUID.new(0x38005cba_u32, 0xf81a_u16, 0x493e_u16, StaticArray[0xa0_u8, 0xf8_u8, 0x92_u8, 0x2c_u8, 0x86_u8, 0x80_u8, 0xda_u8, 0x43_u8])
+    getter lpVtbl : IPMExtensionFileSavePickerInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionFileSavePickerInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3987,17 +4119,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionCachedFileUpdaterInfoVtable,
-    query_interface : Proc(IPMExtensionCachedFileUpdaterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionCachedFileUpdaterInfo*, UInt32),
-    release : Proc(IPMExtensionCachedFileUpdaterInfo*, UInt32),
-    get_SupportsUpdates : Proc(IPMExtensionCachedFileUpdaterInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionCachedFileUpdaterInfoVtable
+    getter query_interface : Proc(IPMExtensionCachedFileUpdaterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionCachedFileUpdaterInfo*, UInt32)
+    getter release : Proc(IPMExtensionCachedFileUpdaterInfo*, UInt32)
+    getter get_SupportsUpdates : Proc(IPMExtensionCachedFileUpdaterInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SupportsUpdates)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionCachedFileUpdaterInfo, lpVtbl : IPMExtensionCachedFileUpdaterInfoVtable* do
+  struct IPMExtensionCachedFileUpdaterInfo
     GUID = LibC::GUID.new(0xe2d77509_u32, 0x4e58_u16, 0x4ba9_u16, StaticArray[0xaf_u8, 0x7e_u8, 0xb6_u8, 0x42_u8, 0xe3_u8, 0x70_u8, 0xe1_u8, 0xb0_u8])
+    getter lpVtbl : IPMExtensionCachedFileUpdaterInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionCachedFileUpdaterInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4014,17 +4150,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMExtensionInfoEnumeratorVtable,
-    query_interface : Proc(IPMExtensionInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMExtensionInfoEnumerator*, UInt32),
-    release : Proc(IPMExtensionInfoEnumerator*, UInt32),
-    get_Next : Proc(IPMExtensionInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPMExtensionInfoEnumeratorVtable
+    getter query_interface : Proc(IPMExtensionInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMExtensionInfoEnumerator*, UInt32)
+    getter release : Proc(IPMExtensionInfoEnumerator*, UInt32)
+    getter get_Next : Proc(IPMExtensionInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Next)
+    end
+  end
 
   @[Extern]
-  record IPMExtensionInfoEnumerator, lpVtbl : IPMExtensionInfoEnumeratorVtable* do
+  struct IPMExtensionInfoEnumerator
     GUID = LibC::GUID.new(0x403b9e82_u32, 0x1171_u16, 0x4573_u16, StaticArray[0x8e_u8, 0x6f_u8, 0x6f_u8, 0x33_u8, 0xf3_u8, 0x9b_u8, 0x83_u8, 0xdd_u8])
+    getter lpVtbl : IPMExtensionInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMExtensionInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4041,30 +4181,34 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMBackgroundServiceAgentInfoVtable,
-    query_interface : Proc(IPMBackgroundServiceAgentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMBackgroundServiceAgentInfo*, UInt32),
-    release : Proc(IPMBackgroundServiceAgentInfo*, UInt32),
-    get_ProductID : Proc(IPMBackgroundServiceAgentInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_TaskID : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BSAID : Proc(IPMBackgroundServiceAgentInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BGSpecifier : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BGName : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BGSource : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BGType : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsPeriodic : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsScheduled : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsScheduleAllowed : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsLaunchOnBoot : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_IsScheduled : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_IsScheduleAllowed : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IPMBackgroundServiceAgentInfoVtable
+    getter query_interface : Proc(IPMBackgroundServiceAgentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMBackgroundServiceAgentInfo*, UInt32)
+    getter release : Proc(IPMBackgroundServiceAgentInfo*, UInt32)
+    getter get_ProductID : Proc(IPMBackgroundServiceAgentInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_TaskID : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BSAID : Proc(IPMBackgroundServiceAgentInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BGSpecifier : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BGName : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BGSource : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BGType : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsPeriodic : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsScheduled : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsScheduleAllowed : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsLaunchOnBoot : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_IsScheduled : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_IsScheduleAllowed : Proc(IPMBackgroundServiceAgentInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProductID, @get_TaskID, @get_BSAID, @get_BGSpecifier, @get_BGName, @get_BGSource, @get_BGType, @get_IsPeriodic, @get_IsScheduled, @get_IsScheduleAllowed, @get_Description, @get_IsLaunchOnBoot, @set_IsScheduled, @set_IsScheduleAllowed)
+    end
+  end
 
   @[Extern]
-  record IPMBackgroundServiceAgentInfo, lpVtbl : IPMBackgroundServiceAgentInfoVtable* do
+  struct IPMBackgroundServiceAgentInfo
     GUID = LibC::GUID.new(0x3a8b46da_u32, 0x928c_u16, 0x4879_u16, StaticArray[0x99_u8, 0x8c_u8, 0x9_u8, 0xdc_u8, 0x96_u8, 0xf3_u8, 0xd4_u8, 0x90_u8])
+    getter lpVtbl : IPMBackgroundServiceAgentInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMBackgroundServiceAgentInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4120,22 +4264,26 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMBackgroundWorkerInfoVtable,
-    query_interface : Proc(IPMBackgroundWorkerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMBackgroundWorkerInfo*, UInt32),
-    release : Proc(IPMBackgroundWorkerInfo*, UInt32),
-    get_ProductID : Proc(IPMBackgroundWorkerInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_TaskID : Proc(IPMBackgroundWorkerInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BGName : Proc(IPMBackgroundWorkerInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MaxStartupLatency : Proc(IPMBackgroundWorkerInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ExpectedRuntime : Proc(IPMBackgroundWorkerInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsBootWorker : Proc(IPMBackgroundWorkerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IPMBackgroundWorkerInfoVtable
+    getter query_interface : Proc(IPMBackgroundWorkerInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMBackgroundWorkerInfo*, UInt32)
+    getter release : Proc(IPMBackgroundWorkerInfo*, UInt32)
+    getter get_ProductID : Proc(IPMBackgroundWorkerInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_TaskID : Proc(IPMBackgroundWorkerInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BGName : Proc(IPMBackgroundWorkerInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MaxStartupLatency : Proc(IPMBackgroundWorkerInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ExpectedRuntime : Proc(IPMBackgroundWorkerInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsBootWorker : Proc(IPMBackgroundWorkerInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ProductID, @get_TaskID, @get_BGName, @get_MaxStartupLatency, @get_ExpectedRuntime, @get_IsBootWorker)
+    end
+  end
 
   @[Extern]
-  record IPMBackgroundWorkerInfo, lpVtbl : IPMBackgroundWorkerInfoVtable* do
+  struct IPMBackgroundWorkerInfo
     GUID = LibC::GUID.new(0x7dd4531b_u32, 0xd3bf_u16, 0x4b6b_u16, StaticArray[0x94_u8, 0xf3_u8, 0x69_u8, 0xc0_u8, 0x98_u8, 0xb1_u8, 0x49_u8, 0x7d_u8])
+    getter lpVtbl : IPMBackgroundWorkerInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMBackgroundWorkerInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4167,17 +4315,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMBackgroundServiceAgentInfoEnumeratorVtable,
-    query_interface : Proc(IPMBackgroundServiceAgentInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMBackgroundServiceAgentInfoEnumerator*, UInt32),
-    release : Proc(IPMBackgroundServiceAgentInfoEnumerator*, UInt32),
-    get_Next : Proc(IPMBackgroundServiceAgentInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPMBackgroundServiceAgentInfoEnumeratorVtable
+    getter query_interface : Proc(IPMBackgroundServiceAgentInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMBackgroundServiceAgentInfoEnumerator*, UInt32)
+    getter release : Proc(IPMBackgroundServiceAgentInfoEnumerator*, UInt32)
+    getter get_Next : Proc(IPMBackgroundServiceAgentInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Next)
+    end
+  end
 
   @[Extern]
-  record IPMBackgroundServiceAgentInfoEnumerator, lpVtbl : IPMBackgroundServiceAgentInfoEnumeratorVtable* do
+  struct IPMBackgroundServiceAgentInfoEnumerator
     GUID = LibC::GUID.new(0x18eb2072_u32, 0xab56_u16, 0x43b3_u16, StaticArray[0x87_u8, 0x2c_u8, 0xbe_u8, 0xaf_u8, 0xb7_u8, 0xa6_u8, 0xb3_u8, 0x91_u8])
+    getter lpVtbl : IPMBackgroundServiceAgentInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMBackgroundServiceAgentInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4194,17 +4346,21 @@ module Win32cr::System::ApplicationInstallationAndServicing
   end
 
   @[Extern]
-
-  record IPMBackgroundWorkerInfoEnumeratorVtable,
-    query_interface : Proc(IPMBackgroundWorkerInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPMBackgroundWorkerInfoEnumerator*, UInt32),
-    release : Proc(IPMBackgroundWorkerInfoEnumerator*, UInt32),
-    get_Next : Proc(IPMBackgroundWorkerInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPMBackgroundWorkerInfoEnumeratorVtable
+    getter query_interface : Proc(IPMBackgroundWorkerInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPMBackgroundWorkerInfoEnumerator*, UInt32)
+    getter release : Proc(IPMBackgroundWorkerInfoEnumerator*, UInt32)
+    getter get_Next : Proc(IPMBackgroundWorkerInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Next)
+    end
+  end
 
   @[Extern]
-  record IPMBackgroundWorkerInfoEnumerator, lpVtbl : IPMBackgroundWorkerInfoEnumeratorVtable* do
+  struct IPMBackgroundWorkerInfoEnumerator
     GUID = LibC::GUID.new(0x87f479f8_u32, 0x90d8_u16, 0x4ec7_u16, StaticArray[0x92_u8, 0xb9_u8, 0x72_u8, 0x78_u8, 0x7e_u8, 0x2f_u8, 0x63_u8, 0x6b_u8])
+    getter lpVtbl : IPMBackgroundWorkerInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPMBackgroundWorkerInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

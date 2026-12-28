@@ -4949,7 +4949,7 @@ module Win32cr::UI::Controls
     FEEDBACK_MAX = -1_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct TBBUTTON
     property iBitmap : Int32
@@ -7866,45 +7866,49 @@ module Win32cr::UI::Controls
   end
 
   @[Extern]
-
-  record IImageListVtable,
-    query_interface : Proc(IImageList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImageList*, UInt32),
-    release : Proc(IImageList*, UInt32),
-    add : Proc(IImageList*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Int32*, Win32cr::Foundation::HRESULT),
-    replace_icon : Proc(IImageList*, Int32, Win32cr::UI::WindowsAndMessaging::HICON, Int32*, Win32cr::Foundation::HRESULT),
-    set_overlay_image : Proc(IImageList*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    replace : Proc(IImageList*, Int32, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::HRESULT),
-    add_masked : Proc(IImageList*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::COLORREF, Int32*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IImageList*, Win32cr::UI::Controls::IMAGELISTDRAWPARAMS*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IImageList*, Int32, Win32cr::Foundation::HRESULT),
-    get_icon : Proc(IImageList*, Int32, UInt32, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT),
-    get_image_info : Proc(IImageList*, Int32, Win32cr::UI::Controls::IMAGEINFO*, Win32cr::Foundation::HRESULT),
-    copy : Proc(IImageList*, Int32, Void*, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    merge : Proc(IImageList*, Int32, Void*, Int32, Int32, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IImageList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_image_rect : Proc(IImageList*, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_icon_size : Proc(IImageList*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_icon_size : Proc(IImageList*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_image_count : Proc(IImageList*, Int32*, Win32cr::Foundation::HRESULT),
-    set_image_count : Proc(IImageList*, UInt32, Win32cr::Foundation::HRESULT),
-    set_bk_color : Proc(IImageList*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT),
-    get_bk_color : Proc(IImageList*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT),
-    begin_drag : Proc(IImageList*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    end_drag : Proc(IImageList*, Win32cr::Foundation::HRESULT),
-    drag_enter : Proc(IImageList*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::HRESULT),
-    drag_leave : Proc(IImageList*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    drag_move : Proc(IImageList*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_drag_cursor_image : Proc(IImageList*, Void*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    drag_show_nolock : Proc(IImageList*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_drag_image : Proc(IImageList*, Win32cr::Foundation::POINT*, Win32cr::Foundation::POINT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_item_flags : Proc(IImageList*, Int32, Win32cr::UI::Controls::IMAGE_LIST_ITEM_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_overlay_image : Proc(IImageList*, Int32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IImageListVtable
+    getter query_interface : Proc(IImageList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImageList*, UInt32)
+    getter release : Proc(IImageList*, UInt32)
+    getter add : Proc(IImageList*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Int32*, Win32cr::Foundation::HRESULT)
+    getter replace_icon : Proc(IImageList*, Int32, Win32cr::UI::WindowsAndMessaging::HICON, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_image : Proc(IImageList*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter replace : Proc(IImageList*, Int32, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::HRESULT)
+    getter add_masked : Proc(IImageList*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::COLORREF, Int32*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IImageList*, Win32cr::UI::Controls::IMAGELISTDRAWPARAMS*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IImageList*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_icon : Proc(IImageList*, Int32, UInt32, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
+    getter get_image_info : Proc(IImageList*, Int32, Win32cr::UI::Controls::IMAGEINFO*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(IImageList*, Int32, Void*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IImageList*, Int32, Void*, Int32, Int32, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IImageList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_image_rect : Proc(IImageList*, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_icon_size : Proc(IImageList*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_icon_size : Proc(IImageList*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_image_count : Proc(IImageList*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_image_count : Proc(IImageList*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_bk_color : Proc(IImageList*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    getter get_bk_color : Proc(IImageList*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    getter begin_drag : Proc(IImageList*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter end_drag : Proc(IImageList*, Win32cr::Foundation::HRESULT)
+    getter drag_enter : Proc(IImageList*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter drag_leave : Proc(IImageList*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter drag_move : Proc(IImageList*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_drag_cursor_image : Proc(IImageList*, Void*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter drag_show_nolock : Proc(IImageList*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_drag_image : Proc(IImageList*, Win32cr::Foundation::POINT*, Win32cr::Foundation::POINT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item_flags : Proc(IImageList*, Int32, Win32cr::UI::Controls::IMAGE_LIST_ITEM_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_overlay_image : Proc(IImageList*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @replace_icon, @set_overlay_image, @replace, @add_masked, @draw, @remove, @get_icon, @get_image_info, @copy, @merge, @clone, @get_image_rect, @get_icon_size, @set_icon_size, @get_image_count, @set_image_count, @set_bk_color, @get_bk_color, @begin_drag, @end_drag, @drag_enter, @drag_leave, @drag_move, @set_drag_cursor_image, @drag_show_nolock, @get_drag_image, @get_item_flags, @get_overlay_image)
+    end
+  end
 
   @[Extern]
-  record IImageList, lpVtbl : IImageListVtable* do
+  struct IImageList
     GUID = LibC::GUID.new(0x46eb5926_u32, 0x582e_u16, 0x4017_u16, StaticArray[0x9f_u8, 0xdf_u8, 0xe8_u8, 0x99_u8, 0x8d_u8, 0xaa_u8, 0x9_u8, 0x50_u8])
+    getter lpVtbl : IImageListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImageList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8005,57 +8009,61 @@ module Win32cr::UI::Controls
   end
 
   @[Extern]
-
-  record IImageList2Vtable,
-    query_interface : Proc(IImageList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImageList2*, UInt32),
-    release : Proc(IImageList2*, UInt32),
-    add : Proc(IImageList2*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Int32*, Win32cr::Foundation::HRESULT),
-    replace_icon : Proc(IImageList2*, Int32, Win32cr::UI::WindowsAndMessaging::HICON, Int32*, Win32cr::Foundation::HRESULT),
-    set_overlay_image : Proc(IImageList2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    replace : Proc(IImageList2*, Int32, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::HRESULT),
-    add_masked : Proc(IImageList2*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::COLORREF, Int32*, Win32cr::Foundation::HRESULT),
-    draw : Proc(IImageList2*, Win32cr::UI::Controls::IMAGELISTDRAWPARAMS*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IImageList2*, Int32, Win32cr::Foundation::HRESULT),
-    get_icon : Proc(IImageList2*, Int32, UInt32, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT),
-    get_image_info : Proc(IImageList2*, Int32, Win32cr::UI::Controls::IMAGEINFO*, Win32cr::Foundation::HRESULT),
-    copy : Proc(IImageList2*, Int32, Void*, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    merge : Proc(IImageList2*, Int32, Void*, Int32, Int32, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IImageList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_image_rect : Proc(IImageList2*, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_icon_size : Proc(IImageList2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_icon_size : Proc(IImageList2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_image_count : Proc(IImageList2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_image_count : Proc(IImageList2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_bk_color : Proc(IImageList2*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT),
-    get_bk_color : Proc(IImageList2*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT),
-    begin_drag : Proc(IImageList2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    end_drag : Proc(IImageList2*, Win32cr::Foundation::HRESULT),
-    drag_enter : Proc(IImageList2*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::HRESULT),
-    drag_leave : Proc(IImageList2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    drag_move : Proc(IImageList2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_drag_cursor_image : Proc(IImageList2*, Void*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    drag_show_nolock : Proc(IImageList2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_drag_image : Proc(IImageList2*, Win32cr::Foundation::POINT*, Win32cr::Foundation::POINT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_item_flags : Proc(IImageList2*, Int32, Win32cr::UI::Controls::IMAGE_LIST_ITEM_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_overlay_image : Proc(IImageList2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    resize : Proc(IImageList2*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_original_size : Proc(IImageList2*, Int32, UInt32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_original_size : Proc(IImageList2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    set_callback : Proc(IImageList2*, Void*, Win32cr::Foundation::HRESULT),
-    get_callback : Proc(IImageList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    force_image_present : Proc(IImageList2*, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    discard_images : Proc(IImageList2*, Int32, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    preload_images : Proc(IImageList2*, Win32cr::UI::Controls::IMAGELISTDRAWPARAMS*, Win32cr::Foundation::HRESULT),
-    get_statistics : Proc(IImageList2*, Win32cr::UI::Controls::IMAGELISTSTATS*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IImageList2*, Int32, Int32, Win32cr::UI::Controls::IMAGELIST_CREATION_FLAGS, Int32, Int32, Win32cr::Foundation::HRESULT),
-    replace2 : Proc(IImageList2*, Int32, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    replace_from_image_list : Proc(IImageList2*, Int32, Void*, Int32, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IImageList2Vtable
+    getter query_interface : Proc(IImageList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImageList2*, UInt32)
+    getter release : Proc(IImageList2*, UInt32)
+    getter add : Proc(IImageList2*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Int32*, Win32cr::Foundation::HRESULT)
+    getter replace_icon : Proc(IImageList2*, Int32, Win32cr::UI::WindowsAndMessaging::HICON, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_image : Proc(IImageList2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter replace : Proc(IImageList2*, Int32, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::HRESULT)
+    getter add_masked : Proc(IImageList2*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Foundation::COLORREF, Int32*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(IImageList2*, Win32cr::UI::Controls::IMAGELISTDRAWPARAMS*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IImageList2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_icon : Proc(IImageList2*, Int32, UInt32, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
+    getter get_image_info : Proc(IImageList2*, Int32, Win32cr::UI::Controls::IMAGEINFO*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(IImageList2*, Int32, Void*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IImageList2*, Int32, Void*, Int32, Int32, Int32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IImageList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_image_rect : Proc(IImageList2*, Int32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_icon_size : Proc(IImageList2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_icon_size : Proc(IImageList2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_image_count : Proc(IImageList2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_image_count : Proc(IImageList2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_bk_color : Proc(IImageList2*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    getter get_bk_color : Proc(IImageList2*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    getter begin_drag : Proc(IImageList2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter end_drag : Proc(IImageList2*, Win32cr::Foundation::HRESULT)
+    getter drag_enter : Proc(IImageList2*, Win32cr::Foundation::HWND, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter drag_leave : Proc(IImageList2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter drag_move : Proc(IImageList2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_drag_cursor_image : Proc(IImageList2*, Void*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter drag_show_nolock : Proc(IImageList2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_drag_image : Proc(IImageList2*, Win32cr::Foundation::POINT*, Win32cr::Foundation::POINT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item_flags : Proc(IImageList2*, Int32, Win32cr::UI::Controls::IMAGE_LIST_ITEM_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_overlay_image : Proc(IImageList2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(IImageList2*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_original_size : Proc(IImageList2*, Int32, UInt32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_original_size : Proc(IImageList2*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter set_callback : Proc(IImageList2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_callback : Proc(IImageList2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter force_image_present : Proc(IImageList2*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter discard_images : Proc(IImageList2*, Int32, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter preload_images : Proc(IImageList2*, Win32cr::UI::Controls::IMAGELISTDRAWPARAMS*, Win32cr::Foundation::HRESULT)
+    getter get_statistics : Proc(IImageList2*, Win32cr::UI::Controls::IMAGELISTSTATS*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IImageList2*, Int32, Int32, Win32cr::UI::Controls::IMAGELIST_CREATION_FLAGS, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter replace2 : Proc(IImageList2*, Int32, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::Graphics::Gdi::HBITMAP, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter replace_from_image_list : Proc(IImageList2*, Int32, Void*, Int32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @replace_icon, @set_overlay_image, @replace, @add_masked, @draw, @remove, @get_icon, @get_image_info, @copy, @merge, @clone, @get_image_rect, @get_icon_size, @set_icon_size, @get_image_count, @set_image_count, @set_bk_color, @get_bk_color, @begin_drag, @end_drag, @drag_enter, @drag_leave, @drag_move, @set_drag_cursor_image, @drag_show_nolock, @get_drag_image, @get_item_flags, @get_overlay_image, @resize, @get_original_size, @set_original_size, @set_callback, @get_callback, @force_image_present, @discard_images, @preload_images, @get_statistics, @initialize__, @replace2, @replace_from_image_list)
+    end
+  end
 
   @[Extern]
-  record IImageList2, lpVtbl : IImageList2Vtable* do
+  struct IImageList2
     GUID = LibC::GUID.new(0x192b9d83_u32, 0x50fc_u16, 0x457b_u16, StaticArray[0x90_u8, 0xa0_u8, 0x2b_u8, 0x82_u8, 0xa8_u8, 0xb5_u8, 0xda_u8, 0xe1_u8])
+    getter lpVtbl : IImageList2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImageList2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

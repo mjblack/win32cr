@@ -474,18 +474,22 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMShareableVtable,
-    query_interface : Proc(IXpsOMShareable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMShareable*, UInt32),
-    release : Proc(IXpsOMShareable*, UInt32),
-    get_owner : Proc(IXpsOMShareable*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMShareable*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMShareableVtable
+    getter query_interface : Proc(IXpsOMShareable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMShareable*, UInt32)
+    getter release : Proc(IXpsOMShareable*, UInt32)
+    getter get_owner : Proc(IXpsOMShareable*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMShareable*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type)
+    end
+  end
 
   @[Extern]
-  record IXpsOMShareable, lpVtbl : IXpsOMShareableVtable* do
+  struct IXpsOMShareable
     GUID = LibC::GUID.new(0x7137398f_u32, 0x2fc1_u16, 0x454d_u16, StaticArray[0x8c_u8, 0x6a_u8, 0x2c_u8, 0x31_u8, 0x15_u8, 0xa1_u8, 0x6e_u8, 0xce_u8])
+    getter lpVtbl : IXpsOMShareableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMShareable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -505,43 +509,47 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMVisualVtable,
-    query_interface : Proc(IXpsOMVisual*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMVisual*, UInt32),
-    release : Proc(IXpsOMVisual*, UInt32),
-    get_owner : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMVisual*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMVisual*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_clip_geometry : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT),
-    get_clip_geometry_local : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT),
-    set_clip_geometry_local : Proc(IXpsOMVisual*, Void*, Win32cr::Foundation::HRESULT),
-    get_clip_geometry_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_clip_geometry_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMVisual*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMVisual*, Float32, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush_local : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT),
-    set_opacity_mask_brush_local : Proc(IXpsOMVisual*, Void*, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_opacity_mask_brush_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_is_hyperlink_target : Proc(IXpsOMVisual*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_hyperlink_target : Proc(IXpsOMVisual*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_hyperlink_navigate_uri : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT),
-    set_hyperlink_navigate_uri : Proc(IXpsOMVisual*, Void*, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_language : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMVisualVtable
+    getter query_interface : Proc(IXpsOMVisual*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMVisual*, UInt32)
+    getter release : Proc(IXpsOMVisual*, UInt32)
+    getter get_owner : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMVisual*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry_local : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_clip_geometry_local : Proc(IXpsOMVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_clip_geometry_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMVisual*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMVisual*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush_local : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mask_brush_local : Proc(IXpsOMVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mask_brush_lookup : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_is_hyperlink_target : Proc(IXpsOMVisual*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_hyperlink_target : Proc(IXpsOMVisual*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_hyperlink_navigate_uri : Proc(IXpsOMVisual*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_hyperlink_navigate_uri : Proc(IXpsOMVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_language : Proc(IXpsOMVisual*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_clip_geometry, @get_clip_geometry_local, @set_clip_geometry_local, @get_clip_geometry_lookup, @set_clip_geometry_lookup, @get_opacity, @set_opacity, @get_opacity_mask_brush, @get_opacity_mask_brush_local, @set_opacity_mask_brush_local, @get_opacity_mask_brush_lookup, @set_opacity_mask_brush_lookup, @get_name, @set_name, @get_is_hyperlink_target, @set_is_hyperlink_target, @get_hyperlink_navigate_uri, @set_hyperlink_navigate_uri, @get_language, @set_language)
+    end
+  end
 
   @[Extern]
-  record IXpsOMVisual, lpVtbl : IXpsOMVisualVtable* do
+  struct IXpsOMVisual
     GUID = LibC::GUID.new(0xbc3e7333_u32, 0xfb0b_u16, 0x4af3_u16, StaticArray[0xa8_u8, 0x19_u8, 0xb_u8, 0x4e_u8, 0xaa_u8, 0xd0_u8, 0xd2_u8, 0xfd_u8])
+    getter lpVtbl : IXpsOMVisualVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMVisual*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -636,18 +644,22 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPartVtable,
-    query_interface : Proc(IXpsOMPart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPart*, UInt32),
-    release : Proc(IXpsOMPart*, UInt32),
-    get_part_name : Proc(IXpsOMPart*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMPart*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPartVtable
+    getter query_interface : Proc(IXpsOMPart*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPart*, UInt32)
+    getter release : Proc(IXpsOMPart*, UInt32)
+    getter get_part_name : Proc(IXpsOMPart*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMPart*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPart, lpVtbl : IXpsOMPartVtable* do
+  struct IXpsOMPart
     GUID = LibC::GUID.new(0x74eb2f0b_u32, 0xa91e_u16, 0x4486_u16, StaticArray[0xaf_u8, 0xac_u8, 0xf_u8, 0xab_u8, 0xec_u8, 0xa3_u8, 0xdf_u8, 0xc6_u8])
+    getter lpVtbl : IXpsOMPartVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPart*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -667,34 +679,38 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMGlyphsEditorVtable,
-    query_interface : Proc(IXpsOMGlyphsEditor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMGlyphsEditor*, UInt32),
-    release : Proc(IXpsOMGlyphsEditor*, UInt32),
-    apply_edits : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::HRESULT),
-    get_unicode_string : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_unicode_string : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_glyph_index_count : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Storage::Xps::XPS_GLYPH_INDEX*, Win32cr::Foundation::HRESULT),
-    set_glyph_indices : Proc(IXpsOMGlyphsEditor*, UInt32, Win32cr::Storage::Xps::XPS_GLYPH_INDEX*, Win32cr::Foundation::HRESULT),
-    get_glyph_mapping_count : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_glyph_mappings : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Storage::Xps::XPS_GLYPH_MAPPING*, Win32cr::Foundation::HRESULT),
-    set_glyph_mappings : Proc(IXpsOMGlyphsEditor*, UInt32, Win32cr::Storage::Xps::XPS_GLYPH_MAPPING*, Win32cr::Foundation::HRESULT),
-    get_prohibited_caret_stop_count : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_prohibited_caret_stops : Proc(IXpsOMGlyphsEditor*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_prohibited_caret_stops : Proc(IXpsOMGlyphsEditor*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_bidi_level : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_bidi_level : Proc(IXpsOMGlyphsEditor*, UInt32, Win32cr::Foundation::HRESULT),
-    get_is_sideways : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_sideways : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_device_font_name : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_device_font_name : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMGlyphsEditorVtable
+    getter query_interface : Proc(IXpsOMGlyphsEditor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMGlyphsEditor*, UInt32)
+    getter release : Proc(IXpsOMGlyphsEditor*, UInt32)
+    getter apply_edits : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::HRESULT)
+    getter get_unicode_string : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_unicode_string : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_glyph_index_count : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Storage::Xps::XPS_GLYPH_INDEX*, Win32cr::Foundation::HRESULT)
+    getter set_glyph_indices : Proc(IXpsOMGlyphsEditor*, UInt32, Win32cr::Storage::Xps::XPS_GLYPH_INDEX*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_mapping_count : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_mappings : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Storage::Xps::XPS_GLYPH_MAPPING*, Win32cr::Foundation::HRESULT)
+    getter set_glyph_mappings : Proc(IXpsOMGlyphsEditor*, UInt32, Win32cr::Storage::Xps::XPS_GLYPH_MAPPING*, Win32cr::Foundation::HRESULT)
+    getter get_prohibited_caret_stop_count : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_prohibited_caret_stops : Proc(IXpsOMGlyphsEditor*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_prohibited_caret_stops : Proc(IXpsOMGlyphsEditor*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_bidi_level : Proc(IXpsOMGlyphsEditor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_bidi_level : Proc(IXpsOMGlyphsEditor*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_is_sideways : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_sideways : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_device_font_name : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_device_font_name : Proc(IXpsOMGlyphsEditor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @apply_edits, @get_unicode_string, @set_unicode_string, @get_glyph_index_count, @get_glyph_indices, @set_glyph_indices, @get_glyph_mapping_count, @get_glyph_mappings, @set_glyph_mappings, @get_prohibited_caret_stop_count, @get_prohibited_caret_stops, @set_prohibited_caret_stops, @get_bidi_level, @set_bidi_level, @get_is_sideways, @set_is_sideways, @get_device_font_name, @set_device_font_name)
+    end
+  end
 
   @[Extern]
-  record IXpsOMGlyphsEditor, lpVtbl : IXpsOMGlyphsEditorVtable* do
+  struct IXpsOMGlyphsEditor
     GUID = LibC::GUID.new(0xa5ab8616_u32, 0x5b16_u16, 0x4b9f_u16, StaticArray[0x96_u8, 0x29_u8, 0x89_u8, 0xb3_u8, 0x23_u8, 0xed_u8, 0x79_u8, 0x9_u8])
+    getter lpVtbl : IXpsOMGlyphsEditorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMGlyphsEditor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -762,70 +778,74 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMGlyphsVtable,
-    query_interface : Proc(IXpsOMGlyphs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMGlyphs*, UInt32),
-    release : Proc(IXpsOMGlyphs*, UInt32),
-    get_owner : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_clip_geometry : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    get_clip_geometry_local : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    set_clip_geometry_local : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT),
-    get_clip_geometry_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_clip_geometry_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMGlyphs*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMGlyphs*, Float32, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush_local : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    set_opacity_mask_brush_local : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_opacity_mask_brush_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_is_hyperlink_target : Proc(IXpsOMGlyphs*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_hyperlink_target : Proc(IXpsOMGlyphs*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_hyperlink_navigate_uri : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    set_hyperlink_navigate_uri : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_language : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_unicode_string : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_glyph_index_count : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_glyph_indices : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Storage::Xps::XPS_GLYPH_INDEX*, Win32cr::Foundation::HRESULT),
-    get_glyph_mapping_count : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_glyph_mappings : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Storage::Xps::XPS_GLYPH_MAPPING*, Win32cr::Foundation::HRESULT),
-    get_prohibited_caret_stop_count : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_prohibited_caret_stops : Proc(IXpsOMGlyphs*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_bidi_level : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_is_sideways : Proc(IXpsOMGlyphs*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_device_font_name : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_style_simulations : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_STYLE_SIMULATION*, Win32cr::Foundation::HRESULT),
-    set_style_simulations : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_STYLE_SIMULATION, Win32cr::Foundation::HRESULT),
-    get_origin : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    set_origin : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    get_font_rendering_em_size : Proc(IXpsOMGlyphs*, Float32*, Win32cr::Foundation::HRESULT),
-    set_font_rendering_em_size : Proc(IXpsOMGlyphs*, Float32, Win32cr::Foundation::HRESULT),
-    get_font_resource : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    set_font_resource : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT),
-    get_font_face_index : Proc(IXpsOMGlyphs*, Int16*, Win32cr::Foundation::HRESULT),
-    set_font_face_index : Proc(IXpsOMGlyphs*, Int16, Win32cr::Foundation::HRESULT),
-    get_fill_brush : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    get_fill_brush_local : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    set_fill_brush_local : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT),
-    get_fill_brush_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_fill_brush_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_glyphs_editor : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMGlyphsVtable
+    getter query_interface : Proc(IXpsOMGlyphs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMGlyphs*, UInt32)
+    getter release : Proc(IXpsOMGlyphs*, UInt32)
+    getter get_owner : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry_local : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_clip_geometry_local : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_clip_geometry_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMGlyphs*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMGlyphs*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush_local : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mask_brush_local : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mask_brush_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_is_hyperlink_target : Proc(IXpsOMGlyphs*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_hyperlink_target : Proc(IXpsOMGlyphs*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_hyperlink_navigate_uri : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_hyperlink_navigate_uri : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_language : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_unicode_string : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_index_count : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_indices : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Storage::Xps::XPS_GLYPH_INDEX*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_mapping_count : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_mappings : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Storage::Xps::XPS_GLYPH_MAPPING*, Win32cr::Foundation::HRESULT)
+    getter get_prohibited_caret_stop_count : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_prohibited_caret_stops : Proc(IXpsOMGlyphs*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_bidi_level : Proc(IXpsOMGlyphs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_is_sideways : Proc(IXpsOMGlyphs*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_device_font_name : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_style_simulations : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_STYLE_SIMULATION*, Win32cr::Foundation::HRESULT)
+    getter set_style_simulations : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_STYLE_SIMULATION, Win32cr::Foundation::HRESULT)
+    getter get_origin : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter set_origin : Proc(IXpsOMGlyphs*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter get_font_rendering_em_size : Proc(IXpsOMGlyphs*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_font_rendering_em_size : Proc(IXpsOMGlyphs*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_font_resource : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_font_resource : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_font_face_index : Proc(IXpsOMGlyphs*, Int16*, Win32cr::Foundation::HRESULT)
+    getter set_font_face_index : Proc(IXpsOMGlyphs*, Int16, Win32cr::Foundation::HRESULT)
+    getter get_fill_brush : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_fill_brush_local : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fill_brush_local : Proc(IXpsOMGlyphs*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fill_brush_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_fill_brush_lookup : Proc(IXpsOMGlyphs*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_glyphs_editor : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMGlyphs*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_clip_geometry, @get_clip_geometry_local, @set_clip_geometry_local, @get_clip_geometry_lookup, @set_clip_geometry_lookup, @get_opacity, @set_opacity, @get_opacity_mask_brush, @get_opacity_mask_brush_local, @set_opacity_mask_brush_local, @get_opacity_mask_brush_lookup, @set_opacity_mask_brush_lookup, @get_name, @set_name, @get_is_hyperlink_target, @set_is_hyperlink_target, @get_hyperlink_navigate_uri, @set_hyperlink_navigate_uri, @get_language, @set_language, @get_unicode_string, @get_glyph_index_count, @get_glyph_indices, @get_glyph_mapping_count, @get_glyph_mappings, @get_prohibited_caret_stop_count, @get_prohibited_caret_stops, @get_bidi_level, @get_is_sideways, @get_device_font_name, @get_style_simulations, @set_style_simulations, @get_origin, @set_origin, @get_font_rendering_em_size, @set_font_rendering_em_size, @get_font_resource, @set_font_resource, @get_font_face_index, @set_font_face_index, @get_fill_brush, @get_fill_brush_local, @set_fill_brush_local, @get_fill_brush_lookup, @set_fill_brush_lookup, @get_glyphs_editor, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMGlyphs, lpVtbl : IXpsOMGlyphsVtable* do
+  struct IXpsOMGlyphs
     GUID = LibC::GUID.new(0x819b3199_u32, 0xa5a_u16, 0x4b64_u16, StaticArray[0xbe_u8, 0xc7_u8, 0xa9_u8, 0xe1_u8, 0x7e_u8, 0x78_u8, 0xd_u8, 0xe2_u8])
+    getter lpVtbl : IXpsOMGlyphsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMGlyphs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1001,22 +1021,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMDashCollectionVtable,
-    query_interface : Proc(IXpsOMDashCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMDashCollection*, UInt32),
-    release : Proc(IXpsOMDashCollection*, UInt32),
-    get_count : Proc(IXpsOMDashCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMDashCollection*, UInt32, Win32cr::Storage::Xps::XPS_DASH*, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMDashCollection*, UInt32, Win32cr::Storage::Xps::XPS_DASH*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMDashCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMDashCollection*, UInt32, Win32cr::Storage::Xps::XPS_DASH*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMDashCollection*, Win32cr::Storage::Xps::XPS_DASH*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMDashCollectionVtable
+    getter query_interface : Proc(IXpsOMDashCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMDashCollection*, UInt32)
+    getter release : Proc(IXpsOMDashCollection*, UInt32)
+    getter get_count : Proc(IXpsOMDashCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMDashCollection*, UInt32, Win32cr::Storage::Xps::XPS_DASH*, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMDashCollection*, UInt32, Win32cr::Storage::Xps::XPS_DASH*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMDashCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMDashCollection*, UInt32, Win32cr::Storage::Xps::XPS_DASH*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMDashCollection*, Win32cr::Storage::Xps::XPS_DASH*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append)
+    end
+  end
 
   @[Extern]
-  record IXpsOMDashCollection, lpVtbl : IXpsOMDashCollectionVtable* do
+  struct IXpsOMDashCollection
     GUID = LibC::GUID.new(0x81613f4_u32, 0x74eb_u16, 0x48f2_u16, StaticArray[0x83_u8, 0xb3_u8, 0x37_u8, 0xa9_u8, 0xce_u8, 0x2d_u8, 0x7d_u8, 0xc6_u8])
+    getter lpVtbl : IXpsOMDashCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMDashCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1048,21 +1072,25 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMMatrixTransformVtable,
-    query_interface : Proc(IXpsOMMatrixTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMMatrixTransform*, UInt32),
-    release : Proc(IXpsOMMatrixTransform*, UInt32),
-    get_owner : Proc(IXpsOMMatrixTransform*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMMatrixTransform*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_matrix : Proc(IXpsOMMatrixTransform*, Win32cr::Storage::Xps::XPS_MATRIX*, Win32cr::Foundation::HRESULT),
-    set_matrix : Proc(IXpsOMMatrixTransform*, Win32cr::Storage::Xps::XPS_MATRIX*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMMatrixTransform*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMMatrixTransformVtable
+    getter query_interface : Proc(IXpsOMMatrixTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMMatrixTransform*, UInt32)
+    getter release : Proc(IXpsOMMatrixTransform*, UInt32)
+    getter get_owner : Proc(IXpsOMMatrixTransform*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMMatrixTransform*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_matrix : Proc(IXpsOMMatrixTransform*, Win32cr::Storage::Xps::XPS_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter set_matrix : Proc(IXpsOMMatrixTransform*, Win32cr::Storage::Xps::XPS_MATRIX*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMMatrixTransform*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_matrix, @set_matrix, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMMatrixTransform, lpVtbl : IXpsOMMatrixTransformVtable* do
+  struct IXpsOMMatrixTransform
     GUID = LibC::GUID.new(0xb77330ff_u32, 0xbb37_u16, 0x4501_u16, StaticArray[0xa9_u8, 0x3e_u8, 0xf1_u8, 0xb1_u8, 0xe5_u8, 0xb_u8, 0xfc_u8, 0x46_u8])
+    getter lpVtbl : IXpsOMMatrixTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMMatrixTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1091,27 +1119,31 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMGeometryVtable,
-    query_interface : Proc(IXpsOMGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMGeometry*, UInt32),
-    release : Proc(IXpsOMGeometry*, UInt32),
-    get_owner : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMGeometry*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_figures : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT),
-    get_fill_rule : Proc(IXpsOMGeometry*, Win32cr::Storage::Xps::XPS_FILL_RULE*, Win32cr::Foundation::HRESULT),
-    set_fill_rule : Proc(IXpsOMGeometry*, Win32cr::Storage::Xps::XPS_FILL_RULE, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMGeometry*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMGeometry*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMGeometry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMGeometryVtable
+    getter query_interface : Proc(IXpsOMGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMGeometry*, UInt32)
+    getter release : Proc(IXpsOMGeometry*, UInt32)
+    getter get_owner : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMGeometry*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_figures : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_fill_rule : Proc(IXpsOMGeometry*, Win32cr::Storage::Xps::XPS_FILL_RULE*, Win32cr::Foundation::HRESULT)
+    getter set_fill_rule : Proc(IXpsOMGeometry*, Win32cr::Storage::Xps::XPS_FILL_RULE, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMGeometry*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMGeometry*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMGeometry*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMGeometry*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_figures, @get_fill_rule, @set_fill_rule, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMGeometry, lpVtbl : IXpsOMGeometryVtable* do
+  struct IXpsOMGeometry
     GUID = LibC::GUID.new(0x64fcf3d7_u32, 0x4d58_u16, 0x44ba_u16, StaticArray[0xad_u8, 0x73_u8, 0xa1_u8, 0x3a_u8, 0xf6_u8, 0x49_u8, 0x20_u8, 0x72_u8])
+    getter lpVtbl : IXpsOMGeometryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMGeometry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1158,31 +1190,35 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMGeometryFigureVtable,
-    query_interface : Proc(IXpsOMGeometryFigure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMGeometryFigure*, UInt32),
-    release : Proc(IXpsOMGeometryFigure*, UInt32),
-    get_owner : Proc(IXpsOMGeometryFigure*, Void**, Win32cr::Foundation::HRESULT),
-    get_segment_data : Proc(IXpsOMGeometryFigure*, UInt32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_segment_types : Proc(IXpsOMGeometryFigure*, UInt32*, Win32cr::Storage::Xps::XPS_SEGMENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_segment_strokes : Proc(IXpsOMGeometryFigure*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_segments : Proc(IXpsOMGeometryFigure*, UInt32, UInt32, Win32cr::Storage::Xps::XPS_SEGMENT_TYPE*, Float32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_start_point : Proc(IXpsOMGeometryFigure*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    set_start_point : Proc(IXpsOMGeometryFigure*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    get_is_closed : Proc(IXpsOMGeometryFigure*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_closed : Proc(IXpsOMGeometryFigure*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_is_filled : Proc(IXpsOMGeometryFigure*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_filled : Proc(IXpsOMGeometryFigure*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_segment_count : Proc(IXpsOMGeometryFigure*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_segment_data_count : Proc(IXpsOMGeometryFigure*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_segment_stroke_pattern : Proc(IXpsOMGeometryFigure*, Win32cr::Storage::Xps::XPS_SEGMENT_STROKE_PATTERN*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMGeometryFigure*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMGeometryFigureVtable
+    getter query_interface : Proc(IXpsOMGeometryFigure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMGeometryFigure*, UInt32)
+    getter release : Proc(IXpsOMGeometryFigure*, UInt32)
+    getter get_owner : Proc(IXpsOMGeometryFigure*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_segment_data : Proc(IXpsOMGeometryFigure*, UInt32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_segment_types : Proc(IXpsOMGeometryFigure*, UInt32*, Win32cr::Storage::Xps::XPS_SEGMENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_segment_strokes : Proc(IXpsOMGeometryFigure*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_segments : Proc(IXpsOMGeometryFigure*, UInt32, UInt32, Win32cr::Storage::Xps::XPS_SEGMENT_TYPE*, Float32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_start_point : Proc(IXpsOMGeometryFigure*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter set_start_point : Proc(IXpsOMGeometryFigure*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter get_is_closed : Proc(IXpsOMGeometryFigure*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_closed : Proc(IXpsOMGeometryFigure*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_is_filled : Proc(IXpsOMGeometryFigure*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_filled : Proc(IXpsOMGeometryFigure*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_segment_count : Proc(IXpsOMGeometryFigure*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_segment_data_count : Proc(IXpsOMGeometryFigure*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_segment_stroke_pattern : Proc(IXpsOMGeometryFigure*, Win32cr::Storage::Xps::XPS_SEGMENT_STROKE_PATTERN*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMGeometryFigure*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_segment_data, @get_segment_types, @get_segment_strokes, @set_segments, @get_start_point, @set_start_point, @get_is_closed, @set_is_closed, @get_is_filled, @set_is_filled, @get_segment_count, @get_segment_data_count, @get_segment_stroke_pattern, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMGeometryFigure, lpVtbl : IXpsOMGeometryFigureVtable* do
+  struct IXpsOMGeometryFigure
     GUID = LibC::GUID.new(0xd410dc83_u32, 0x908c_u16, 0x443e_u16, StaticArray[0x89_u8, 0x47_u8, 0xb1_u8, 0x79_u8, 0x5d_u8, 0x3c_u8, 0x16_u8, 0x5a_u8])
+    getter lpVtbl : IXpsOMGeometryFigureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMGeometryFigure*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1241,22 +1277,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMGeometryFigureCollectionVtable,
-    query_interface : Proc(IXpsOMGeometryFigureCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMGeometryFigureCollection*, UInt32),
-    release : Proc(IXpsOMGeometryFigureCollection*, UInt32),
-    get_count : Proc(IXpsOMGeometryFigureCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMGeometryFigureCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMGeometryFigureCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMGeometryFigureCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMGeometryFigureCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMGeometryFigureCollection*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMGeometryFigureCollectionVtable
+    getter query_interface : Proc(IXpsOMGeometryFigureCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMGeometryFigureCollection*, UInt32)
+    getter release : Proc(IXpsOMGeometryFigureCollection*, UInt32)
+    getter get_count : Proc(IXpsOMGeometryFigureCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMGeometryFigureCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMGeometryFigureCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMGeometryFigureCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMGeometryFigureCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMGeometryFigureCollection*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append)
+    end
+  end
 
   @[Extern]
-  record IXpsOMGeometryFigureCollection, lpVtbl : IXpsOMGeometryFigureCollectionVtable* do
+  struct IXpsOMGeometryFigureCollection
     GUID = LibC::GUID.new(0xfd48c3f3_u32, 0xa58e_u16, 0x4b5a_u16, StaticArray[0x88_u8, 0x26_u8, 0x1d_u8, 0xe5_u8, 0x4a_u8, 0xbe_u8, 0x72_u8, 0xb2_u8])
+    getter lpVtbl : IXpsOMGeometryFigureCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMGeometryFigureCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1288,80 +1328,84 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPathVtable,
-    query_interface : Proc(IXpsOMPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPath*, UInt32),
-    release : Proc(IXpsOMPath*, UInt32),
-    get_owner : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_clip_geometry : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_clip_geometry_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    set_clip_geometry_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT),
-    get_clip_geometry_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_clip_geometry_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMPath*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMPath*, Float32, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    set_opacity_mask_brush_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_opacity_mask_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_is_hyperlink_target : Proc(IXpsOMPath*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_hyperlink_target : Proc(IXpsOMPath*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_hyperlink_navigate_uri : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    set_hyperlink_navigate_uri : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_language : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_geometry : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_geometry_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    set_geometry_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT),
-    get_geometry_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_geometry_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_accessibility_short_description : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_accessibility_short_description : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_accessibility_long_description : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_accessibility_long_description : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_snaps_to_pixels : Proc(IXpsOMPath*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_snaps_to_pixels : Proc(IXpsOMPath*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_stroke_brush : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_stroke_brush_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    set_stroke_brush_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT),
-    get_stroke_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_stroke_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_stroke_dashes : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_stroke_dash_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_DASH_CAP*, Win32cr::Foundation::HRESULT),
-    set_stroke_dash_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_DASH_CAP, Win32cr::Foundation::HRESULT),
-    get_stroke_dash_offset : Proc(IXpsOMPath*, Float32*, Win32cr::Foundation::HRESULT),
-    set_stroke_dash_offset : Proc(IXpsOMPath*, Float32, Win32cr::Foundation::HRESULT),
-    get_stroke_start_line_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_CAP*, Win32cr::Foundation::HRESULT),
-    set_stroke_start_line_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_CAP, Win32cr::Foundation::HRESULT),
-    get_stroke_end_line_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_CAP*, Win32cr::Foundation::HRESULT),
-    set_stroke_end_line_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_CAP, Win32cr::Foundation::HRESULT),
-    get_stroke_line_join : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_JOIN*, Win32cr::Foundation::HRESULT),
-    set_stroke_line_join : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_JOIN, Win32cr::Foundation::HRESULT),
-    get_stroke_miter_limit : Proc(IXpsOMPath*, Float32*, Win32cr::Foundation::HRESULT),
-    set_stroke_miter_limit : Proc(IXpsOMPath*, Float32, Win32cr::Foundation::HRESULT),
-    get_stroke_thickness : Proc(IXpsOMPath*, Float32*, Win32cr::Foundation::HRESULT),
-    set_stroke_thickness : Proc(IXpsOMPath*, Float32, Win32cr::Foundation::HRESULT),
-    get_fill_brush : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_fill_brush_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT),
-    set_fill_brush_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT),
-    get_fill_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_fill_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPathVtable
+    getter query_interface : Proc(IXpsOMPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPath*, UInt32)
+    getter release : Proc(IXpsOMPath*, UInt32)
+    getter get_owner : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_clip_geometry_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_clip_geometry_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMPath*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMPath*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mask_brush_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mask_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_is_hyperlink_target : Proc(IXpsOMPath*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_hyperlink_target : Proc(IXpsOMPath*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_hyperlink_navigate_uri : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_hyperlink_navigate_uri : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_language : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_geometry : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_geometry_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_geometry_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_geometry_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_geometry_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_accessibility_short_description : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_accessibility_short_description : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_accessibility_long_description : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_accessibility_long_description : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_snaps_to_pixels : Proc(IXpsOMPath*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_snaps_to_pixels : Proc(IXpsOMPath*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_stroke_brush : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stroke_brush_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_stroke_brush_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_stroke_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_stroke_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_stroke_dashes : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stroke_dash_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_DASH_CAP*, Win32cr::Foundation::HRESULT)
+    getter set_stroke_dash_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_DASH_CAP, Win32cr::Foundation::HRESULT)
+    getter get_stroke_dash_offset : Proc(IXpsOMPath*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_stroke_dash_offset : Proc(IXpsOMPath*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_stroke_start_line_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_CAP*, Win32cr::Foundation::HRESULT)
+    getter set_stroke_start_line_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_CAP, Win32cr::Foundation::HRESULT)
+    getter get_stroke_end_line_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_CAP*, Win32cr::Foundation::HRESULT)
+    getter set_stroke_end_line_cap : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_CAP, Win32cr::Foundation::HRESULT)
+    getter get_stroke_line_join : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_JOIN*, Win32cr::Foundation::HRESULT)
+    getter set_stroke_line_join : Proc(IXpsOMPath*, Win32cr::Storage::Xps::XPS_LINE_JOIN, Win32cr::Foundation::HRESULT)
+    getter get_stroke_miter_limit : Proc(IXpsOMPath*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_stroke_miter_limit : Proc(IXpsOMPath*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_stroke_thickness : Proc(IXpsOMPath*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_stroke_thickness : Proc(IXpsOMPath*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_fill_brush : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_fill_brush_local : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_fill_brush_local : Proc(IXpsOMPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fill_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_fill_brush_lookup : Proc(IXpsOMPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMPath*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_clip_geometry, @get_clip_geometry_local, @set_clip_geometry_local, @get_clip_geometry_lookup, @set_clip_geometry_lookup, @get_opacity, @set_opacity, @get_opacity_mask_brush, @get_opacity_mask_brush_local, @set_opacity_mask_brush_local, @get_opacity_mask_brush_lookup, @set_opacity_mask_brush_lookup, @get_name, @set_name, @get_is_hyperlink_target, @set_is_hyperlink_target, @get_hyperlink_navigate_uri, @set_hyperlink_navigate_uri, @get_language, @set_language, @get_geometry, @get_geometry_local, @set_geometry_local, @get_geometry_lookup, @set_geometry_lookup, @get_accessibility_short_description, @set_accessibility_short_description, @get_accessibility_long_description, @set_accessibility_long_description, @get_snaps_to_pixels, @set_snaps_to_pixels, @get_stroke_brush, @get_stroke_brush_local, @set_stroke_brush_local, @get_stroke_brush_lookup, @set_stroke_brush_lookup, @get_stroke_dashes, @get_stroke_dash_cap, @set_stroke_dash_cap, @get_stroke_dash_offset, @set_stroke_dash_offset, @get_stroke_start_line_cap, @set_stroke_start_line_cap, @get_stroke_end_line_cap, @set_stroke_end_line_cap, @get_stroke_line_join, @set_stroke_line_join, @get_stroke_miter_limit, @set_stroke_miter_limit, @get_stroke_thickness, @set_stroke_thickness, @get_fill_brush, @get_fill_brush_local, @set_fill_brush_local, @get_fill_brush_lookup, @set_fill_brush_lookup, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPath, lpVtbl : IXpsOMPathVtable* do
+  struct IXpsOMPath
     GUID = LibC::GUID.new(0x37d38bb6_u32, 0x3ee9_u16, 0x4110_u16, StaticArray[0x93_u8, 0x12_u8, 0x14_u8, 0xb1_u8, 0x94_u8, 0x16_u8, 0x33_u8, 0x37_u8])
+    getter lpVtbl : IXpsOMPathVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPath*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1567,20 +1611,24 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMBrushVtable,
-    query_interface : Proc(IXpsOMBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMBrush*, UInt32),
-    release : Proc(IXpsOMBrush*, UInt32),
-    get_owner : Proc(IXpsOMBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMBrush*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMBrush*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMBrushVtable
+    getter query_interface : Proc(IXpsOMBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMBrush*, UInt32)
+    getter release : Proc(IXpsOMBrush*, UInt32)
+    getter get_owner : Proc(IXpsOMBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMBrush*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMBrush*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_opacity, @set_opacity)
+    end
+  end
 
   @[Extern]
-  record IXpsOMBrush, lpVtbl : IXpsOMBrushVtable* do
+  struct IXpsOMBrush
     GUID = LibC::GUID.new(0x56a3f80c_u32, 0xea4c_u16, 0x4187_u16, StaticArray[0xa5_u8, 0x7b_u8, 0xa2_u8, 0xa4_u8, 0x73_u8, 0xb2_u8, 0xb4_u8, 0x2b_u8])
+    getter lpVtbl : IXpsOMBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1606,22 +1654,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMGradientStopCollectionVtable,
-    query_interface : Proc(IXpsOMGradientStopCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMGradientStopCollection*, UInt32),
-    release : Proc(IXpsOMGradientStopCollection*, UInt32),
-    get_count : Proc(IXpsOMGradientStopCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMGradientStopCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMGradientStopCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMGradientStopCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMGradientStopCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMGradientStopCollection*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMGradientStopCollectionVtable
+    getter query_interface : Proc(IXpsOMGradientStopCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMGradientStopCollection*, UInt32)
+    getter release : Proc(IXpsOMGradientStopCollection*, UInt32)
+    getter get_count : Proc(IXpsOMGradientStopCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMGradientStopCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMGradientStopCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMGradientStopCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMGradientStopCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMGradientStopCollection*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append)
+    end
+  end
 
   @[Extern]
-  record IXpsOMGradientStopCollection, lpVtbl : IXpsOMGradientStopCollectionVtable* do
+  struct IXpsOMGradientStopCollection
     GUID = LibC::GUID.new(0xc9174c3a_u32, 0x3cd3_u16, 0x4319_u16, StaticArray[0xbd_u8, 0xa4_u8, 0x11_u8, 0xa3_u8, 0x93_u8, 0x92_u8, 0xce_u8, 0xef_u8])
+    getter lpVtbl : IXpsOMGradientStopCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMGradientStopCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1653,23 +1705,27 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMSolidColorBrushVtable,
-    query_interface : Proc(IXpsOMSolidColorBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMSolidColorBrush*, UInt32),
-    release : Proc(IXpsOMSolidColorBrush*, UInt32),
-    get_owner : Proc(IXpsOMSolidColorBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMSolidColorBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMSolidColorBrush*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMSolidColorBrush*, Float32, Win32cr::Foundation::HRESULT),
-    get_color : Proc(IXpsOMSolidColorBrush*, Win32cr::Storage::Xps::XPS_COLOR*, Void**, Win32cr::Foundation::HRESULT),
-    set_color : Proc(IXpsOMSolidColorBrush*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMSolidColorBrush*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMSolidColorBrushVtable
+    getter query_interface : Proc(IXpsOMSolidColorBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMSolidColorBrush*, UInt32)
+    getter release : Proc(IXpsOMSolidColorBrush*, UInt32)
+    getter get_owner : Proc(IXpsOMSolidColorBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMSolidColorBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMSolidColorBrush*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMSolidColorBrush*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_color : Proc(IXpsOMSolidColorBrush*, Win32cr::Storage::Xps::XPS_COLOR*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_color : Proc(IXpsOMSolidColorBrush*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMSolidColorBrush*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_opacity, @set_opacity, @get_color, @set_color, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMSolidColorBrush, lpVtbl : IXpsOMSolidColorBrushVtable* do
+  struct IXpsOMSolidColorBrush
     GUID = LibC::GUID.new(0xa06f9f05_u32, 0x3be9_u16, 0x4763_u16, StaticArray[0x98_u8, 0xa8_u8, 0x9_u8, 0x4f_u8, 0xc6_u8, 0x72_u8, 0xe4_u8, 0x88_u8])
+    getter lpVtbl : IXpsOMSolidColorBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMSolidColorBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1704,31 +1760,35 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMTileBrushVtable,
-    query_interface : Proc(IXpsOMTileBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMTileBrush*, UInt32),
-    release : Proc(IXpsOMTileBrush*, UInt32),
-    get_owner : Proc(IXpsOMTileBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMTileBrush*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMTileBrush*, Float32, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMTileBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMTileBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMTileBrush*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMTileBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMTileBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_viewbox : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_viewbox : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_viewport : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_viewport : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_tile_mode : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE*, Win32cr::Foundation::HRESULT),
-    set_tile_mode : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMTileBrushVtable
+    getter query_interface : Proc(IXpsOMTileBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMTileBrush*, UInt32)
+    getter release : Proc(IXpsOMTileBrush*, UInt32)
+    getter get_owner : Proc(IXpsOMTileBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMTileBrush*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMTileBrush*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMTileBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMTileBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMTileBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMTileBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMTileBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_viewbox : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_viewbox : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_viewport : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_viewport : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_tile_mode : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE*, Win32cr::Foundation::HRESULT)
+    getter set_tile_mode : Proc(IXpsOMTileBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_opacity, @set_opacity, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_viewbox, @set_viewbox, @get_viewport, @set_viewport, @get_tile_mode, @set_tile_mode)
+    end
+  end
 
   @[Extern]
-  record IXpsOMTileBrush, lpVtbl : IXpsOMTileBrushVtable* do
+  struct IXpsOMTileBrush
     GUID = LibC::GUID.new(0xfc2328d_u32, 0xd722_u16, 0x4a54_u16, StaticArray[0xb2_u8, 0xec_u8, 0xbe_u8, 0x90_u8, 0x21_u8, 0x8a_u8, 0x78_u8, 0x9e_u8])
+    getter lpVtbl : IXpsOMTileBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMTileBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1787,37 +1847,41 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMVisualBrushVtable,
-    query_interface : Proc(IXpsOMVisualBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMVisualBrush*, UInt32),
-    release : Proc(IXpsOMVisualBrush*, UInt32),
-    get_owner : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMVisualBrush*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMVisualBrush*, Float32, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMVisualBrush*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMVisualBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMVisualBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_viewbox : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_viewbox : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_viewport : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_viewport : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_tile_mode : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE*, Win32cr::Foundation::HRESULT),
-    set_tile_mode : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE, Win32cr::Foundation::HRESULT),
-    get_visual : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_visual_local : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_visual_local : Proc(IXpsOMVisualBrush*, Void*, Win32cr::Foundation::HRESULT),
-    get_visual_lookup : Proc(IXpsOMVisualBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_visual_lookup : Proc(IXpsOMVisualBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMVisualBrushVtable
+    getter query_interface : Proc(IXpsOMVisualBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMVisualBrush*, UInt32)
+    getter release : Proc(IXpsOMVisualBrush*, UInt32)
+    getter get_owner : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMVisualBrush*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMVisualBrush*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMVisualBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMVisualBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMVisualBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_viewbox : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_viewbox : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_viewport : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_viewport : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_tile_mode : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE*, Win32cr::Foundation::HRESULT)
+    getter set_tile_mode : Proc(IXpsOMVisualBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE, Win32cr::Foundation::HRESULT)
+    getter get_visual : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_visual_local : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_visual_local : Proc(IXpsOMVisualBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_visual_lookup : Proc(IXpsOMVisualBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_visual_lookup : Proc(IXpsOMVisualBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMVisualBrush*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_opacity, @set_opacity, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_viewbox, @set_viewbox, @get_viewport, @set_viewport, @get_tile_mode, @set_tile_mode, @get_visual, @get_visual_local, @set_visual_local, @get_visual_lookup, @set_visual_lookup, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMVisualBrush, lpVtbl : IXpsOMVisualBrushVtable* do
+  struct IXpsOMVisualBrush
     GUID = LibC::GUID.new(0x97e294af_u32, 0x5b37_u16, 0x46b4_u16, StaticArray[0x80_u8, 0x57_u8, 0x87_u8, 0x4d_u8, 0x2f_u8, 0x64_u8, 0x11_u8, 0x9b_u8])
+    getter lpVtbl : IXpsOMVisualBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMVisualBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1894,36 +1958,40 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMImageBrushVtable,
-    query_interface : Proc(IXpsOMImageBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMImageBrush*, UInt32),
-    release : Proc(IXpsOMImageBrush*, UInt32),
-    get_owner : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMImageBrush*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMImageBrush*, Float32, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMImageBrush*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMImageBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMImageBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_viewbox : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_viewbox : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_viewport : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_viewport : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_tile_mode : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE*, Win32cr::Foundation::HRESULT),
-    set_tile_mode : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE, Win32cr::Foundation::HRESULT),
-    get_image_resource : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_image_resource : Proc(IXpsOMImageBrush*, Void*, Win32cr::Foundation::HRESULT),
-    get_color_profile_resource : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_color_profile_resource : Proc(IXpsOMImageBrush*, Void*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMImageBrushVtable
+    getter query_interface : Proc(IXpsOMImageBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMImageBrush*, UInt32)
+    getter release : Proc(IXpsOMImageBrush*, UInt32)
+    getter get_owner : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMImageBrush*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMImageBrush*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMImageBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMImageBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMImageBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_viewbox : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_viewbox : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_viewport : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_viewport : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_tile_mode : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE*, Win32cr::Foundation::HRESULT)
+    getter set_tile_mode : Proc(IXpsOMImageBrush*, Win32cr::Storage::Xps::XPS_TILE_MODE, Win32cr::Foundation::HRESULT)
+    getter get_image_resource : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_image_resource : Proc(IXpsOMImageBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_color_profile_resource : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_color_profile_resource : Proc(IXpsOMImageBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMImageBrush*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_opacity, @set_opacity, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_viewbox, @set_viewbox, @get_viewport, @set_viewport, @get_tile_mode, @set_tile_mode, @get_image_resource, @set_image_resource, @get_color_profile_resource, @set_color_profile_resource, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMImageBrush, lpVtbl : IXpsOMImageBrushVtable* do
+  struct IXpsOMImageBrush
     GUID = LibC::GUID.new(0x3df0b466_u32, 0xd382_u16, 0x49ef_u16, StaticArray[0x85_u8, 0x50_u8, 0xdd_u8, 0x94_u8, 0xc8_u8, 0x2_u8, 0x42_u8, 0xe4_u8])
+    getter lpVtbl : IXpsOMImageBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMImageBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1997,22 +2065,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMGradientStopVtable,
-    query_interface : Proc(IXpsOMGradientStop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMGradientStop*, UInt32),
-    release : Proc(IXpsOMGradientStop*, UInt32),
-    get_owner : Proc(IXpsOMGradientStop*, Void**, Win32cr::Foundation::HRESULT),
-    get_offset : Proc(IXpsOMGradientStop*, Float32*, Win32cr::Foundation::HRESULT),
-    set_offset : Proc(IXpsOMGradientStop*, Float32, Win32cr::Foundation::HRESULT),
-    get_color : Proc(IXpsOMGradientStop*, Win32cr::Storage::Xps::XPS_COLOR*, Void**, Win32cr::Foundation::HRESULT),
-    set_color : Proc(IXpsOMGradientStop*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMGradientStop*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMGradientStopVtable
+    getter query_interface : Proc(IXpsOMGradientStop*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMGradientStop*, UInt32)
+    getter release : Proc(IXpsOMGradientStop*, UInt32)
+    getter get_owner : Proc(IXpsOMGradientStop*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_offset : Proc(IXpsOMGradientStop*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_offset : Proc(IXpsOMGradientStop*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_color : Proc(IXpsOMGradientStop*, Win32cr::Storage::Xps::XPS_COLOR*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_color : Proc(IXpsOMGradientStop*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMGradientStop*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_offset, @set_offset, @get_color, @set_color, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMGradientStop, lpVtbl : IXpsOMGradientStopVtable* do
+  struct IXpsOMGradientStop
     GUID = LibC::GUID.new(0x5cf4f5cc_u32, 0x3969_u16, 0x49b5_u16, StaticArray[0xa7_u8, 0xa_u8, 0x55_u8, 0x50_u8, 0xb6_u8, 0x18_u8, 0xfe_u8, 0x49_u8])
+    getter lpVtbl : IXpsOMGradientStopVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMGradientStop*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2044,30 +2116,34 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMGradientBrushVtable,
-    query_interface : Proc(IXpsOMGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMGradientBrush*, UInt32),
-    release : Proc(IXpsOMGradientBrush*, UInt32),
-    get_owner : Proc(IXpsOMGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMGradientBrush*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMGradientBrush*, Float32, Win32cr::Foundation::HRESULT),
-    get_gradient_stops : Proc(IXpsOMGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMGradientBrush*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMGradientBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMGradientBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_spread_method : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD*, Win32cr::Foundation::HRESULT),
-    set_spread_method : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD, Win32cr::Foundation::HRESULT),
-    get_color_interpolation_mode : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION*, Win32cr::Foundation::HRESULT),
-    set_color_interpolation_mode : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMGradientBrushVtable
+    getter query_interface : Proc(IXpsOMGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMGradientBrush*, UInt32)
+    getter release : Proc(IXpsOMGradientBrush*, UInt32)
+    getter get_owner : Proc(IXpsOMGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMGradientBrush*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMGradientBrush*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_gradient_stops : Proc(IXpsOMGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMGradientBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMGradientBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMGradientBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_spread_method : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD*, Win32cr::Foundation::HRESULT)
+    getter set_spread_method : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD, Win32cr::Foundation::HRESULT)
+    getter get_color_interpolation_mode : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION*, Win32cr::Foundation::HRESULT)
+    getter set_color_interpolation_mode : Proc(IXpsOMGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_opacity, @set_opacity, @get_gradient_stops, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_spread_method, @set_spread_method, @get_color_interpolation_mode, @set_color_interpolation_mode)
+    end
+  end
 
   @[Extern]
-  record IXpsOMGradientBrush, lpVtbl : IXpsOMGradientBrushVtable* do
+  struct IXpsOMGradientBrush
     GUID = LibC::GUID.new(0xedb59622_u32, 0x61a2_u16, 0x42c3_u16, StaticArray[0xba_u8, 0xce_u8, 0xac_u8, 0xf2_u8, 0x28_u8, 0x6c_u8, 0x6_u8, 0xbf_u8])
+    getter lpVtbl : IXpsOMGradientBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMGradientBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2123,35 +2199,39 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMLinearGradientBrushVtable,
-    query_interface : Proc(IXpsOMLinearGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMLinearGradientBrush*, UInt32),
-    release : Proc(IXpsOMLinearGradientBrush*, UInt32),
-    get_owner : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMLinearGradientBrush*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMLinearGradientBrush*, Float32, Win32cr::Foundation::HRESULT),
-    get_gradient_stops : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMLinearGradientBrush*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMLinearGradientBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMLinearGradientBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_spread_method : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD*, Win32cr::Foundation::HRESULT),
-    set_spread_method : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD, Win32cr::Foundation::HRESULT),
-    get_color_interpolation_mode : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION*, Win32cr::Foundation::HRESULT),
-    set_color_interpolation_mode : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION, Win32cr::Foundation::HRESULT),
-    get_start_point : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    set_start_point : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    get_end_point : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    set_end_point : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMLinearGradientBrushVtable
+    getter query_interface : Proc(IXpsOMLinearGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMLinearGradientBrush*, UInt32)
+    getter release : Proc(IXpsOMLinearGradientBrush*, UInt32)
+    getter get_owner : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMLinearGradientBrush*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMLinearGradientBrush*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_gradient_stops : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMLinearGradientBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMLinearGradientBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMLinearGradientBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_spread_method : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD*, Win32cr::Foundation::HRESULT)
+    getter set_spread_method : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD, Win32cr::Foundation::HRESULT)
+    getter get_color_interpolation_mode : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION*, Win32cr::Foundation::HRESULT)
+    getter set_color_interpolation_mode : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION, Win32cr::Foundation::HRESULT)
+    getter get_start_point : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter set_start_point : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter get_end_point : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter set_end_point : Proc(IXpsOMLinearGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMLinearGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_opacity, @set_opacity, @get_gradient_stops, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_spread_method, @set_spread_method, @get_color_interpolation_mode, @set_color_interpolation_mode, @get_start_point, @set_start_point, @get_end_point, @set_end_point, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMLinearGradientBrush, lpVtbl : IXpsOMLinearGradientBrushVtable* do
+  struct IXpsOMLinearGradientBrush
     GUID = LibC::GUID.new(0x5e279f_u32, 0xc30d_u16, 0x40ff_u16, StaticArray[0x93_u8, 0xec_u8, 0x19_u8, 0x50_u8, 0xd3_u8, 0xc5_u8, 0x28_u8, 0xdb_u8])
+    getter lpVtbl : IXpsOMLinearGradientBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMLinearGradientBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2222,37 +2302,41 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMRadialGradientBrushVtable,
-    query_interface : Proc(IXpsOMRadialGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMRadialGradientBrush*, UInt32),
-    release : Proc(IXpsOMRadialGradientBrush*, UInt32),
-    get_owner : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMRadialGradientBrush*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMRadialGradientBrush*, Float32, Win32cr::Foundation::HRESULT),
-    get_gradient_stops : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMRadialGradientBrush*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMRadialGradientBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMRadialGradientBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_spread_method : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD*, Win32cr::Foundation::HRESULT),
-    set_spread_method : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD, Win32cr::Foundation::HRESULT),
-    get_color_interpolation_mode : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION*, Win32cr::Foundation::HRESULT),
-    set_color_interpolation_mode : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION, Win32cr::Foundation::HRESULT),
-    get_center : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    set_center : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    get_radii_sizes : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT),
-    set_radii_sizes : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT),
-    get_gradient_origin : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    set_gradient_origin : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMRadialGradientBrushVtable
+    getter query_interface : Proc(IXpsOMRadialGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMRadialGradientBrush*, UInt32)
+    getter release : Proc(IXpsOMRadialGradientBrush*, UInt32)
+    getter get_owner : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMRadialGradientBrush*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMRadialGradientBrush*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_gradient_stops : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMRadialGradientBrush*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMRadialGradientBrush*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMRadialGradientBrush*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_spread_method : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD*, Win32cr::Foundation::HRESULT)
+    getter set_spread_method : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_SPREAD_METHOD, Win32cr::Foundation::HRESULT)
+    getter get_color_interpolation_mode : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION*, Win32cr::Foundation::HRESULT)
+    getter set_color_interpolation_mode : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_COLOR_INTERPOLATION, Win32cr::Foundation::HRESULT)
+    getter get_center : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter set_center : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter get_radii_sizes : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT)
+    getter set_radii_sizes : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT)
+    getter get_gradient_origin : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter set_gradient_origin : Proc(IXpsOMRadialGradientBrush*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMRadialGradientBrush*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_opacity, @set_opacity, @get_gradient_stops, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_spread_method, @set_spread_method, @get_color_interpolation_mode, @set_color_interpolation_mode, @get_center, @set_center, @get_radii_sizes, @set_radii_sizes, @get_gradient_origin, @set_gradient_origin, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMRadialGradientBrush, lpVtbl : IXpsOMRadialGradientBrushVtable* do
+  struct IXpsOMRadialGradientBrush
     GUID = LibC::GUID.new(0x75f207e5_u32, 0x8bf_u16, 0x413c_u16, StaticArray[0x96_u8, 0xb1_u8, 0xb8_u8, 0x2b_u8, 0x40_u8, 0x64_u8, 0x17_u8, 0x6b_u8])
+    getter lpVtbl : IXpsOMRadialGradientBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMRadialGradientBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2329,18 +2413,22 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMResourceVtable,
-    query_interface : Proc(IXpsOMResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMResource*, UInt32),
-    release : Proc(IXpsOMResource*, UInt32),
-    get_part_name : Proc(IXpsOMResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMResource*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMResourceVtable
+    getter query_interface : Proc(IXpsOMResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMResource*, UInt32)
+    getter release : Proc(IXpsOMResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMResource*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name)
+    end
+  end
 
   @[Extern]
-  record IXpsOMResource, lpVtbl : IXpsOMResourceVtable* do
+  struct IXpsOMResource
     GUID = LibC::GUID.new(0xda2ac0a2_u32, 0x73a2_u16, 0x4975_u16, StaticArray[0xad_u8, 0x14_u8, 0x74_u8, 0x9_u8, 0x7c_u8, 0x3f_u8, 0xf3_u8, 0xa5_u8])
+    getter lpVtbl : IXpsOMResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2360,20 +2448,24 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPartResourcesVtable,
-    query_interface : Proc(IXpsOMPartResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPartResources*, UInt32),
-    release : Proc(IXpsOMPartResources*, UInt32),
-    get_font_resources : Proc(IXpsOMPartResources*, Void**, Win32cr::Foundation::HRESULT),
-    get_image_resources : Proc(IXpsOMPartResources*, Void**, Win32cr::Foundation::HRESULT),
-    get_color_profile_resources : Proc(IXpsOMPartResources*, Void**, Win32cr::Foundation::HRESULT),
-    get_remote_dictionary_resources : Proc(IXpsOMPartResources*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPartResourcesVtable
+    getter query_interface : Proc(IXpsOMPartResources*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPartResources*, UInt32)
+    getter release : Proc(IXpsOMPartResources*, UInt32)
+    getter get_font_resources : Proc(IXpsOMPartResources*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_image_resources : Proc(IXpsOMPartResources*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_color_profile_resources : Proc(IXpsOMPartResources*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_remote_dictionary_resources : Proc(IXpsOMPartResources*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_font_resources, @get_image_resources, @get_color_profile_resources, @get_remote_dictionary_resources)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPartResources, lpVtbl : IXpsOMPartResourcesVtable* do
+  struct IXpsOMPartResources
     GUID = LibC::GUID.new(0xf4cf7729_u32, 0x4864_u16, 0x4275_u16, StaticArray[0x99_u8, 0xb3_u8, 0xa8_u8, 0x71_u8, 0x71_u8, 0x63_u8, 0xec_u8, 0xaf_u8])
+    getter lpVtbl : IXpsOMPartResourcesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPartResources*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2399,26 +2491,30 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMDictionaryVtable,
-    query_interface : Proc(IXpsOMDictionary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMDictionary*, UInt32),
-    release : Proc(IXpsOMDictionary*, UInt32),
-    get_owner : Proc(IXpsOMDictionary*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IXpsOMDictionary*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMDictionary*, UInt32, Win32cr::Foundation::PWSTR*, Void**, Win32cr::Foundation::HRESULT),
-    get_by_key : Proc(IXpsOMDictionary*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IXpsOMDictionary*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMDictionary*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMDictionary*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMDictionary*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMDictionary*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMDictionary*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMDictionaryVtable
+    getter query_interface : Proc(IXpsOMDictionary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMDictionary*, UInt32)
+    getter release : Proc(IXpsOMDictionary*, UInt32)
+    getter get_owner : Proc(IXpsOMDictionary*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IXpsOMDictionary*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMDictionary*, UInt32, Win32cr::Foundation::PWSTR*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_by_key : Proc(IXpsOMDictionary*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IXpsOMDictionary*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMDictionary*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMDictionary*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMDictionary*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMDictionary*, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMDictionary*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_count, @get_at, @get_by_key, @get_index, @append, @insert_at, @remove_at, @set_at, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMDictionary, lpVtbl : IXpsOMDictionaryVtable* do
+  struct IXpsOMDictionary
     GUID = LibC::GUID.new(0x897c86b8_u32, 0x8eaf_u16, 0x4ae3_u16, StaticArray[0xbd_u8, 0xde_u8, 0x56_u8, 0x41_u8, 0x9f_u8, 0xcf_u8, 0x42_u8, 0x36_u8])
+    getter lpVtbl : IXpsOMDictionaryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMDictionary*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2462,21 +2558,25 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMFontResourceVtable,
-    query_interface : Proc(IXpsOMFontResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMFontResource*, UInt32),
-    release : Proc(IXpsOMFontResource*, UInt32),
-    get_part_name : Proc(IXpsOMFontResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMFontResource*, Void*, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IXpsOMFontResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IXpsOMFontResource*, Void*, Win32cr::Storage::Xps::XPS_FONT_EMBEDDING, Void*, Win32cr::Foundation::HRESULT),
-    get_embedding_option : Proc(IXpsOMFontResource*, Win32cr::Storage::Xps::XPS_FONT_EMBEDDING*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMFontResourceVtable
+    getter query_interface : Proc(IXpsOMFontResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMFontResource*, UInt32)
+    getter release : Proc(IXpsOMFontResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMFontResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMFontResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IXpsOMFontResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IXpsOMFontResource*, Void*, Win32cr::Storage::Xps::XPS_FONT_EMBEDDING, Void*, Win32cr::Foundation::HRESULT)
+    getter get_embedding_option : Proc(IXpsOMFontResource*, Win32cr::Storage::Xps::XPS_FONT_EMBEDDING*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_stream, @set_content, @get_embedding_option)
+    end
+  end
 
   @[Extern]
-  record IXpsOMFontResource, lpVtbl : IXpsOMFontResourceVtable* do
+  struct IXpsOMFontResource
     GUID = LibC::GUID.new(0xa8c45708_u32, 0x47d9_u16, 0x4af4_u16, StaticArray[0x8d_u8, 0x20_u8, 0x33_u8, 0xb4_u8, 0x8c_u8, 0x9b_u8, 0x84_u8, 0x85_u8])
+    getter lpVtbl : IXpsOMFontResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMFontResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2505,23 +2605,27 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMFontResourceCollectionVtable,
-    query_interface : Proc(IXpsOMFontResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMFontResourceCollection*, UInt32),
-    release : Proc(IXpsOMFontResourceCollection*, UInt32),
-    get_count : Proc(IXpsOMFontResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMFontResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMFontResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMFontResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMFontResourceCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMFontResourceCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    get_by_part_name : Proc(IXpsOMFontResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMFontResourceCollectionVtable
+    getter query_interface : Proc(IXpsOMFontResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMFontResourceCollection*, UInt32)
+    getter release : Proc(IXpsOMFontResourceCollection*, UInt32)
+    getter get_count : Proc(IXpsOMFontResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMFontResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMFontResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMFontResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMFontResourceCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMFontResourceCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_by_part_name : Proc(IXpsOMFontResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @set_at, @insert_at, @append, @remove_at, @get_by_part_name)
+    end
+  end
 
   @[Extern]
-  record IXpsOMFontResourceCollection, lpVtbl : IXpsOMFontResourceCollectionVtable* do
+  struct IXpsOMFontResourceCollection
     GUID = LibC::GUID.new(0x70b4a6bb_u32, 0x88d4_u16, 0x4fa8_u16, StaticArray[0xaa_u8, 0xf9_u8, 0x6d_u8, 0x9c_u8, 0x59_u8, 0x6f_u8, 0xdb_u8, 0xad_u8])
+    getter lpVtbl : IXpsOMFontResourceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMFontResourceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2556,21 +2660,25 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMImageResourceVtable,
-    query_interface : Proc(IXpsOMImageResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMImageResource*, UInt32),
-    release : Proc(IXpsOMImageResource*, UInt32),
-    get_part_name : Proc(IXpsOMImageResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMImageResource*, Void*, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IXpsOMImageResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IXpsOMImageResource*, Void*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE, Void*, Win32cr::Foundation::HRESULT),
-    get_image_type : Proc(IXpsOMImageResource*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMImageResourceVtable
+    getter query_interface : Proc(IXpsOMImageResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMImageResource*, UInt32)
+    getter release : Proc(IXpsOMImageResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMImageResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMImageResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IXpsOMImageResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IXpsOMImageResource*, Void*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE, Void*, Win32cr::Foundation::HRESULT)
+    getter get_image_type : Proc(IXpsOMImageResource*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_stream, @set_content, @get_image_type)
+    end
+  end
 
   @[Extern]
-  record IXpsOMImageResource, lpVtbl : IXpsOMImageResourceVtable* do
+  struct IXpsOMImageResource
     GUID = LibC::GUID.new(0x3db8417d_u32, 0xae50_u16, 0x485e_u16, StaticArray[0x9a_u8, 0x44_u8, 0xd7_u8, 0x75_u8, 0x8f_u8, 0x78_u8, 0xa2_u8, 0x3f_u8])
+    getter lpVtbl : IXpsOMImageResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMImageResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2599,23 +2707,27 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMImageResourceCollectionVtable,
-    query_interface : Proc(IXpsOMImageResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMImageResourceCollection*, UInt32),
-    release : Proc(IXpsOMImageResourceCollection*, UInt32),
-    get_count : Proc(IXpsOMImageResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMImageResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMImageResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMImageResourceCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMImageResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMImageResourceCollection*, Void*, Win32cr::Foundation::HRESULT),
-    get_by_part_name : Proc(IXpsOMImageResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMImageResourceCollectionVtable
+    getter query_interface : Proc(IXpsOMImageResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMImageResourceCollection*, UInt32)
+    getter release : Proc(IXpsOMImageResourceCollection*, UInt32)
+    getter get_count : Proc(IXpsOMImageResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMImageResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMImageResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMImageResourceCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMImageResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMImageResourceCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_by_part_name : Proc(IXpsOMImageResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append, @get_by_part_name)
+    end
+  end
 
   @[Extern]
-  record IXpsOMImageResourceCollection, lpVtbl : IXpsOMImageResourceCollectionVtable* do
+  struct IXpsOMImageResourceCollection
     GUID = LibC::GUID.new(0x7a4a1a71_u32, 0x9cde_u16, 0x4b71_u16, StaticArray[0xb3_u8, 0x3f_u8, 0x62_u8, 0xde_u8, 0x84_u8, 0x3e_u8, 0xab_u8, 0xfe_u8])
+    getter lpVtbl : IXpsOMImageResourceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMImageResourceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2650,20 +2762,24 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMColorProfileResourceVtable,
-    query_interface : Proc(IXpsOMColorProfileResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMColorProfileResource*, UInt32),
-    release : Proc(IXpsOMColorProfileResource*, UInt32),
-    get_part_name : Proc(IXpsOMColorProfileResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMColorProfileResource*, Void*, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IXpsOMColorProfileResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IXpsOMColorProfileResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMColorProfileResourceVtable
+    getter query_interface : Proc(IXpsOMColorProfileResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMColorProfileResource*, UInt32)
+    getter release : Proc(IXpsOMColorProfileResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMColorProfileResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMColorProfileResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IXpsOMColorProfileResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IXpsOMColorProfileResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_stream, @set_content)
+    end
+  end
 
   @[Extern]
-  record IXpsOMColorProfileResource, lpVtbl : IXpsOMColorProfileResourceVtable* do
+  struct IXpsOMColorProfileResource
     GUID = LibC::GUID.new(0x67bd7d69_u32, 0x1eef_u16, 0x4bb1_u16, StaticArray[0xb5_u8, 0xe7_u8, 0x6f_u8, 0x4f_u8, 0x87_u8, 0xbe_u8, 0x8a_u8, 0xbe_u8])
+    getter lpVtbl : IXpsOMColorProfileResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMColorProfileResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2689,23 +2805,27 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMColorProfileResourceCollectionVtable,
-    query_interface : Proc(IXpsOMColorProfileResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMColorProfileResourceCollection*, UInt32),
-    release : Proc(IXpsOMColorProfileResourceCollection*, UInt32),
-    get_count : Proc(IXpsOMColorProfileResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMColorProfileResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMColorProfileResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMColorProfileResourceCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMColorProfileResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMColorProfileResourceCollection*, Void*, Win32cr::Foundation::HRESULT),
-    get_by_part_name : Proc(IXpsOMColorProfileResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMColorProfileResourceCollectionVtable
+    getter query_interface : Proc(IXpsOMColorProfileResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMColorProfileResourceCollection*, UInt32)
+    getter release : Proc(IXpsOMColorProfileResourceCollection*, UInt32)
+    getter get_count : Proc(IXpsOMColorProfileResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMColorProfileResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMColorProfileResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMColorProfileResourceCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMColorProfileResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMColorProfileResourceCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_by_part_name : Proc(IXpsOMColorProfileResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append, @get_by_part_name)
+    end
+  end
 
   @[Extern]
-  record IXpsOMColorProfileResourceCollection, lpVtbl : IXpsOMColorProfileResourceCollectionVtable* do
+  struct IXpsOMColorProfileResourceCollection
     GUID = LibC::GUID.new(0x12759630_u32, 0x5fba_u16, 0x4283_u16, StaticArray[0x8f_u8, 0x7d_u8, 0xcc_u8, 0xa8_u8, 0x49_u8, 0x80_u8, 0x9e_u8, 0xdb_u8])
+    getter lpVtbl : IXpsOMColorProfileResourceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMColorProfileResourceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2740,20 +2860,24 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPrintTicketResourceVtable,
-    query_interface : Proc(IXpsOMPrintTicketResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPrintTicketResource*, UInt32),
-    release : Proc(IXpsOMPrintTicketResource*, UInt32),
-    get_part_name : Proc(IXpsOMPrintTicketResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMPrintTicketResource*, Void*, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IXpsOMPrintTicketResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IXpsOMPrintTicketResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPrintTicketResourceVtable
+    getter query_interface : Proc(IXpsOMPrintTicketResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPrintTicketResource*, UInt32)
+    getter release : Proc(IXpsOMPrintTicketResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMPrintTicketResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMPrintTicketResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IXpsOMPrintTicketResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IXpsOMPrintTicketResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_stream, @set_content)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPrintTicketResource, lpVtbl : IXpsOMPrintTicketResourceVtable* do
+  struct IXpsOMPrintTicketResource
     GUID = LibC::GUID.new(0xe7ff32d2_u32, 0x34aa_u16, 0x499b_u16, StaticArray[0xbb_u8, 0xe9_u8, 0x9c_u8, 0xd4_u8, 0xee_u8, 0x6c_u8, 0x59_u8, 0xf7_u8])
+    getter lpVtbl : IXpsOMPrintTicketResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPrintTicketResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2779,20 +2903,24 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMRemoteDictionaryResourceVtable,
-    query_interface : Proc(IXpsOMRemoteDictionaryResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMRemoteDictionaryResource*, UInt32),
-    release : Proc(IXpsOMRemoteDictionaryResource*, UInt32),
-    get_part_name : Proc(IXpsOMRemoteDictionaryResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMRemoteDictionaryResource*, Void*, Win32cr::Foundation::HRESULT),
-    get_dictionary : Proc(IXpsOMRemoteDictionaryResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_dictionary : Proc(IXpsOMRemoteDictionaryResource*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMRemoteDictionaryResourceVtable
+    getter query_interface : Proc(IXpsOMRemoteDictionaryResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMRemoteDictionaryResource*, UInt32)
+    getter release : Proc(IXpsOMRemoteDictionaryResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMRemoteDictionaryResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMRemoteDictionaryResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dictionary : Proc(IXpsOMRemoteDictionaryResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_dictionary : Proc(IXpsOMRemoteDictionaryResource*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_dictionary, @set_dictionary)
+    end
+  end
 
   @[Extern]
-  record IXpsOMRemoteDictionaryResource, lpVtbl : IXpsOMRemoteDictionaryResourceVtable* do
+  struct IXpsOMRemoteDictionaryResource
     GUID = LibC::GUID.new(0xc9bd7cd4_u32, 0xe16a_u16, 0x4bf8_u16, StaticArray[0x8c_u8, 0x84_u8, 0xc9_u8, 0x50_u8, 0xaf_u8, 0x7a_u8, 0x30_u8, 0x61_u8])
+    getter lpVtbl : IXpsOMRemoteDictionaryResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMRemoteDictionaryResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2818,23 +2946,27 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMRemoteDictionaryResourceCollectionVtable,
-    query_interface : Proc(IXpsOMRemoteDictionaryResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32),
-    release : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32),
-    get_count : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMRemoteDictionaryResourceCollection*, Void*, Win32cr::Foundation::HRESULT),
-    get_by_part_name : Proc(IXpsOMRemoteDictionaryResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMRemoteDictionaryResourceCollectionVtable
+    getter query_interface : Proc(IXpsOMRemoteDictionaryResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32)
+    getter release : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32)
+    getter get_count : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMRemoteDictionaryResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMRemoteDictionaryResourceCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_by_part_name : Proc(IXpsOMRemoteDictionaryResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append, @get_by_part_name)
+    end
+  end
 
   @[Extern]
-  record IXpsOMRemoteDictionaryResourceCollection, lpVtbl : IXpsOMRemoteDictionaryResourceCollectionVtable* do
+  struct IXpsOMRemoteDictionaryResourceCollection
     GUID = LibC::GUID.new(0x5c38db61_u32, 0x7fec_u16, 0x464a_u16, StaticArray[0x87_u8, 0xbd_u8, 0x41_u8, 0xe3_u8, 0xbe_u8, 0xf0_u8, 0x18_u8, 0xbe_u8])
+    getter lpVtbl : IXpsOMRemoteDictionaryResourceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMRemoteDictionaryResourceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2869,23 +3001,27 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMSignatureBlockResourceCollectionVtable,
-    query_interface : Proc(IXpsOMSignatureBlockResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32),
-    release : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32),
-    get_count : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMSignatureBlockResourceCollection*, Void*, Win32cr::Foundation::HRESULT),
-    get_by_part_name : Proc(IXpsOMSignatureBlockResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMSignatureBlockResourceCollectionVtable
+    getter query_interface : Proc(IXpsOMSignatureBlockResourceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32)
+    getter release : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32)
+    getter get_count : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMSignatureBlockResourceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMSignatureBlockResourceCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_by_part_name : Proc(IXpsOMSignatureBlockResourceCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append, @get_by_part_name)
+    end
+  end
 
   @[Extern]
-  record IXpsOMSignatureBlockResourceCollection, lpVtbl : IXpsOMSignatureBlockResourceCollectionVtable* do
+  struct IXpsOMSignatureBlockResourceCollection
     GUID = LibC::GUID.new(0xab8f5d8e_u32, 0x351b_u16, 0x4d33_u16, StaticArray[0xaa_u8, 0xed_u8, 0xfa_u8, 0x56_u8, 0xf0_u8, 0x2_u8, 0x29_u8, 0x31_u8])
+    getter lpVtbl : IXpsOMSignatureBlockResourceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMSignatureBlockResourceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2920,21 +3056,25 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMDocumentStructureResourceVtable,
-    query_interface : Proc(IXpsOMDocumentStructureResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMDocumentStructureResource*, UInt32),
-    release : Proc(IXpsOMDocumentStructureResource*, UInt32),
-    get_part_name : Proc(IXpsOMDocumentStructureResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMDocumentStructureResource*, Void*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IXpsOMDocumentStructureResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IXpsOMDocumentStructureResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IXpsOMDocumentStructureResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMDocumentStructureResourceVtable
+    getter query_interface : Proc(IXpsOMDocumentStructureResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMDocumentStructureResource*, UInt32)
+    getter release : Proc(IXpsOMDocumentStructureResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMDocumentStructureResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMDocumentStructureResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IXpsOMDocumentStructureResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IXpsOMDocumentStructureResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IXpsOMDocumentStructureResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_owner, @get_stream, @set_content)
+    end
+  end
 
   @[Extern]
-  record IXpsOMDocumentStructureResource, lpVtbl : IXpsOMDocumentStructureResourceVtable* do
+  struct IXpsOMDocumentStructureResource
     GUID = LibC::GUID.new(0x85febc8a_u32, 0x6b63_u16, 0x48a9_u16, StaticArray[0xaf_u8, 0x7_u8, 0x70_u8, 0x64_u8, 0xe4_u8, 0xec_u8, 0xff_u8, 0x30_u8])
+    getter lpVtbl : IXpsOMDocumentStructureResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMDocumentStructureResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2963,21 +3103,25 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMStoryFragmentsResourceVtable,
-    query_interface : Proc(IXpsOMStoryFragmentsResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMStoryFragmentsResource*, UInt32),
-    release : Proc(IXpsOMStoryFragmentsResource*, UInt32),
-    get_part_name : Proc(IXpsOMStoryFragmentsResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMStoryFragmentsResource*, Void*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IXpsOMStoryFragmentsResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IXpsOMStoryFragmentsResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IXpsOMStoryFragmentsResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMStoryFragmentsResourceVtable
+    getter query_interface : Proc(IXpsOMStoryFragmentsResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMStoryFragmentsResource*, UInt32)
+    getter release : Proc(IXpsOMStoryFragmentsResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMStoryFragmentsResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMStoryFragmentsResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IXpsOMStoryFragmentsResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IXpsOMStoryFragmentsResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IXpsOMStoryFragmentsResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_owner, @get_stream, @set_content)
+    end
+  end
 
   @[Extern]
-  record IXpsOMStoryFragmentsResource, lpVtbl : IXpsOMStoryFragmentsResourceVtable* do
+  struct IXpsOMStoryFragmentsResource
     GUID = LibC::GUID.new(0xc2b3ca09_u32, 0x473_u16, 0x4282_u16, StaticArray[0x87_u8, 0xae_u8, 0x17_u8, 0x80_u8, 0x86_u8, 0x32_u8, 0x23_u8, 0xf0_u8])
+    getter lpVtbl : IXpsOMStoryFragmentsResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMStoryFragmentsResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3006,21 +3150,25 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMSignatureBlockResourceVtable,
-    query_interface : Proc(IXpsOMSignatureBlockResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMSignatureBlockResource*, UInt32),
-    release : Proc(IXpsOMSignatureBlockResource*, UInt32),
-    get_part_name : Proc(IXpsOMSignatureBlockResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMSignatureBlockResource*, Void*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IXpsOMSignatureBlockResource*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IXpsOMSignatureBlockResource*, Void**, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IXpsOMSignatureBlockResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMSignatureBlockResourceVtable
+    getter query_interface : Proc(IXpsOMSignatureBlockResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMSignatureBlockResource*, UInt32)
+    getter release : Proc(IXpsOMSignatureBlockResource*, UInt32)
+    getter get_part_name : Proc(IXpsOMSignatureBlockResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMSignatureBlockResource*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IXpsOMSignatureBlockResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IXpsOMSignatureBlockResource*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IXpsOMSignatureBlockResource*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_owner, @get_stream, @set_content)
+    end
+  end
 
   @[Extern]
-  record IXpsOMSignatureBlockResource, lpVtbl : IXpsOMSignatureBlockResourceVtable* do
+  struct IXpsOMSignatureBlockResource
     GUID = LibC::GUID.new(0x4776ad35_u32, 0x2e04_u16, 0x4357_u16, StaticArray[0x87_u8, 0x43_u8, 0xeb_u8, 0xf6_u8, 0xc1_u8, 0x71_u8, 0xa9_u8, 0x5_u8])
+    getter lpVtbl : IXpsOMSignatureBlockResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMSignatureBlockResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3049,22 +3197,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMVisualCollectionVtable,
-    query_interface : Proc(IXpsOMVisualCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMVisualCollection*, UInt32),
-    release : Proc(IXpsOMVisualCollection*, UInt32),
-    get_count : Proc(IXpsOMVisualCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMVisualCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMVisualCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMVisualCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMVisualCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMVisualCollection*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMVisualCollectionVtable
+    getter query_interface : Proc(IXpsOMVisualCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMVisualCollection*, UInt32)
+    getter release : Proc(IXpsOMVisualCollection*, UInt32)
+    getter get_count : Proc(IXpsOMVisualCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMVisualCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMVisualCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMVisualCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMVisualCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMVisualCollection*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append)
+    end
+  end
 
   @[Extern]
-  record IXpsOMVisualCollection, lpVtbl : IXpsOMVisualCollectionVtable* do
+  struct IXpsOMVisualCollection
     GUID = LibC::GUID.new(0x94d8abde_u32, 0xab91_u16, 0x46a8_u16, StaticArray[0x82_u8, 0xb7_u8, 0xf5_u8, 0xb0_u8, 0x5e_u8, 0xf0_u8, 0x1a_u8, 0x96_u8])
+    getter lpVtbl : IXpsOMVisualCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMVisualCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3096,56 +3248,60 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMCanvasVtable,
-    query_interface : Proc(IXpsOMCanvas*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMCanvas*, UInt32),
-    release : Proc(IXpsOMCanvas*, UInt32),
-    get_owner : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IXpsOMCanvas*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_transform : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    get_transform_local : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    set_transform_local : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT),
-    get_transform_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transform_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_clip_geometry : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    get_clip_geometry_local : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    set_clip_geometry_local : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT),
-    get_clip_geometry_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_clip_geometry_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_opacity : Proc(IXpsOMCanvas*, Float32*, Win32cr::Foundation::HRESULT),
-    set_opacity : Proc(IXpsOMCanvas*, Float32, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush_local : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    set_opacity_mask_brush_local : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT),
-    get_opacity_mask_brush_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_opacity_mask_brush_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_is_hyperlink_target : Proc(IXpsOMCanvas*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_hyperlink_target : Proc(IXpsOMCanvas*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_hyperlink_navigate_uri : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    set_hyperlink_navigate_uri : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_language : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_visuals : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    get_use_aliased_edge_mode : Proc(IXpsOMCanvas*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_use_aliased_edge_mode : Proc(IXpsOMCanvas*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_accessibility_short_description : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_accessibility_short_description : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_accessibility_long_description : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_accessibility_long_description : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_dictionary : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    get_dictionary_local : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    set_dictionary_local : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT),
-    get_dictionary_resource : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT),
-    set_dictionary_resource : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMCanvasVtable
+    getter query_interface : Proc(IXpsOMCanvas*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMCanvas*, UInt32)
+    getter release : Proc(IXpsOMCanvas*, UInt32)
+    getter get_owner : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IXpsOMCanvas*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_transform : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_transform_local : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_transform_local : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_transform_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transform_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry_local : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_clip_geometry_local : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_clip_geometry_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_clip_geometry_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_opacity : Proc(IXpsOMCanvas*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_opacity : Proc(IXpsOMCanvas*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush_local : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mask_brush_local : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_opacity_mask_brush_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mask_brush_lookup : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_is_hyperlink_target : Proc(IXpsOMCanvas*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_hyperlink_target : Proc(IXpsOMCanvas*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_hyperlink_navigate_uri : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_hyperlink_navigate_uri : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_language : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_visuals : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_use_aliased_edge_mode : Proc(IXpsOMCanvas*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_use_aliased_edge_mode : Proc(IXpsOMCanvas*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_accessibility_short_description : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_accessibility_short_description : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_accessibility_long_description : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_accessibility_long_description : Proc(IXpsOMCanvas*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_dictionary : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_local : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_dictionary_local : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_resource : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_dictionary_resource : Proc(IXpsOMCanvas*, Void*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMCanvas*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_type, @get_transform, @get_transform_local, @set_transform_local, @get_transform_lookup, @set_transform_lookup, @get_clip_geometry, @get_clip_geometry_local, @set_clip_geometry_local, @get_clip_geometry_lookup, @set_clip_geometry_lookup, @get_opacity, @set_opacity, @get_opacity_mask_brush, @get_opacity_mask_brush_local, @set_opacity_mask_brush_local, @get_opacity_mask_brush_lookup, @set_opacity_mask_brush_lookup, @get_name, @set_name, @get_is_hyperlink_target, @set_is_hyperlink_target, @get_hyperlink_navigate_uri, @set_hyperlink_navigate_uri, @get_language, @set_language, @get_visuals, @get_use_aliased_edge_mode, @set_use_aliased_edge_mode, @get_accessibility_short_description, @set_accessibility_short_description, @get_accessibility_long_description, @set_accessibility_long_description, @get_dictionary, @get_dictionary_local, @set_dictionary_local, @get_dictionary_resource, @set_dictionary_resource, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMCanvas, lpVtbl : IXpsOMCanvasVtable* do
+  struct IXpsOMCanvas
     GUID = LibC::GUID.new(0x221d1452_u32, 0x331e_u16, 0x47c6_u16, StaticArray[0x87_u8, 0xe9_u8, 0x6c_u8, 0xce_u8, 0xfb_u8, 0x9b_u8, 0x5b_u8, 0xa3_u8])
+    getter lpVtbl : IXpsOMCanvasVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMCanvas*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3279,40 +3435,44 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPageVtable,
-    query_interface : Proc(IXpsOMPage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPage*, UInt32),
-    release : Proc(IXpsOMPage*, UInt32),
-    get_part_name : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMPage*, Void*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT),
-    get_visuals : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT),
-    get_page_dimensions : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT),
-    set_page_dimensions : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT),
-    get_content_box : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_content_box : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_bleed_box : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_bleed_box : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IXpsOMPage*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_language : Proc(IXpsOMPage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXpsOMPage*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IXpsOMPage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_is_hyperlink_target : Proc(IXpsOMPage*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_hyperlink_target : Proc(IXpsOMPage*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_dictionary : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT),
-    get_dictionary_local : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT),
-    set_dictionary_local : Proc(IXpsOMPage*, Void*, Win32cr::Foundation::HRESULT),
-    get_dictionary_resource : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT),
-    set_dictionary_resource : Proc(IXpsOMPage*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(IXpsOMPage*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    generate_unused_lookup_key : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPageVtable
+    getter query_interface : Proc(IXpsOMPage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPage*, UInt32)
+    getter release : Proc(IXpsOMPage*, UInt32)
+    getter get_part_name : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMPage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_visuals : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_page_dimensions : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT)
+    getter set_page_dimensions : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT)
+    getter get_content_box : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_content_box : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_bleed_box : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_bleed_box : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IXpsOMPage*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_language : Proc(IXpsOMPage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXpsOMPage*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IXpsOMPage*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_is_hyperlink_target : Proc(IXpsOMPage*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_hyperlink_target : Proc(IXpsOMPage*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_dictionary : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_local : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_dictionary_local : Proc(IXpsOMPage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_resource : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_dictionary_resource : Proc(IXpsOMPage*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IXpsOMPage*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter generate_unused_lookup_key : Proc(IXpsOMPage*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMPage*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_owner, @get_visuals, @get_page_dimensions, @set_page_dimensions, @get_content_box, @set_content_box, @get_bleed_box, @set_bleed_box, @get_language, @set_language, @get_name, @set_name, @get_is_hyperlink_target, @set_is_hyperlink_target, @get_dictionary, @get_dictionary_local, @set_dictionary_local, @get_dictionary_resource, @set_dictionary_resource, @write, @generate_unused_lookup_key, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPage, lpVtbl : IXpsOMPageVtable* do
+  struct IXpsOMPage
     GUID = LibC::GUID.new(0xd3e18888_u32, 0xf120_u16, 0x4fee_u16, StaticArray[0x8c_u8, 0x68_u8, 0x35_u8, 0x29_u8, 0x6e_u8, 0xae_u8, 0x91_u8, 0xd4_u8])
+    getter lpVtbl : IXpsOMPageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3398,33 +3558,37 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPageReferenceVtable,
-    query_interface : Proc(IXpsOMPageReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPageReference*, UInt32),
-    release : Proc(IXpsOMPageReference*, UInt32),
-    get_owner : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT),
-    get_page : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT),
-    set_page : Proc(IXpsOMPageReference*, Void*, Win32cr::Foundation::HRESULT),
-    discard_page : Proc(IXpsOMPageReference*, Win32cr::Foundation::HRESULT),
-    is_page_loaded : Proc(IXpsOMPageReference*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_advisory_page_dimensions : Proc(IXpsOMPageReference*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT),
-    set_advisory_page_dimensions : Proc(IXpsOMPageReference*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT),
-    get_story_fragments_resource : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT),
-    set_story_fragments_resource : Proc(IXpsOMPageReference*, Void*, Win32cr::Foundation::HRESULT),
-    get_print_ticket_resource : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT),
-    set_print_ticket_resource : Proc(IXpsOMPageReference*, Void*, Win32cr::Foundation::HRESULT),
-    get_thumbnail_resource : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT),
-    set_thumbnail_resource : Proc(IXpsOMPageReference*, Void*, Win32cr::Foundation::HRESULT),
-    collect_link_targets : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT),
-    collect_part_resources : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT),
-    has_restricted_fonts : Proc(IXpsOMPageReference*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPageReferenceVtable
+    getter query_interface : Proc(IXpsOMPageReference*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPageReference*, UInt32)
+    getter release : Proc(IXpsOMPageReference*, UInt32)
+    getter get_owner : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_page : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_page : Proc(IXpsOMPageReference*, Void*, Win32cr::Foundation::HRESULT)
+    getter discard_page : Proc(IXpsOMPageReference*, Win32cr::Foundation::HRESULT)
+    getter is_page_loaded : Proc(IXpsOMPageReference*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_advisory_page_dimensions : Proc(IXpsOMPageReference*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT)
+    getter set_advisory_page_dimensions : Proc(IXpsOMPageReference*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT)
+    getter get_story_fragments_resource : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_story_fragments_resource : Proc(IXpsOMPageReference*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_print_ticket_resource : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_print_ticket_resource : Proc(IXpsOMPageReference*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_thumbnail_resource : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_thumbnail_resource : Proc(IXpsOMPageReference*, Void*, Win32cr::Foundation::HRESULT)
+    getter collect_link_targets : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter collect_part_resources : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
+    getter has_restricted_fonts : Proc(IXpsOMPageReference*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMPageReference*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_owner, @get_page, @set_page, @discard_page, @is_page_loaded, @get_advisory_page_dimensions, @set_advisory_page_dimensions, @get_story_fragments_resource, @set_story_fragments_resource, @get_print_ticket_resource, @set_print_ticket_resource, @get_thumbnail_resource, @set_thumbnail_resource, @collect_link_targets, @collect_part_resources, @has_restricted_fonts, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPageReference, lpVtbl : IXpsOMPageReferenceVtable* do
+  struct IXpsOMPageReference
     GUID = LibC::GUID.new(0xed360180_u32, 0x6f92_u16, 0x4998_u16, StaticArray[0x89_u8, 0xd_u8, 0x2f_u8, 0x20_u8, 0x85_u8, 0x31_u8, 0xa0_u8, 0xa0_u8])
+    getter lpVtbl : IXpsOMPageReferenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPageReference*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3489,22 +3653,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPageReferenceCollectionVtable,
-    query_interface : Proc(IXpsOMPageReferenceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPageReferenceCollection*, UInt32),
-    release : Proc(IXpsOMPageReferenceCollection*, UInt32),
-    get_count : Proc(IXpsOMPageReferenceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMPageReferenceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMPageReferenceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMPageReferenceCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMPageReferenceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMPageReferenceCollection*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPageReferenceCollectionVtable
+    getter query_interface : Proc(IXpsOMPageReferenceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPageReferenceCollection*, UInt32)
+    getter release : Proc(IXpsOMPageReferenceCollection*, UInt32)
+    getter get_count : Proc(IXpsOMPageReferenceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMPageReferenceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMPageReferenceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMPageReferenceCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMPageReferenceCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMPageReferenceCollection*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPageReferenceCollection, lpVtbl : IXpsOMPageReferenceCollectionVtable* do
+  struct IXpsOMPageReferenceCollection
     GUID = LibC::GUID.new(0xca16ba4d_u32, 0xe7b9_u16, 0x45c5_u16, StaticArray[0x95_u8, 0x8b_u8, 0xf9_u8, 0x80_u8, 0x22_u8, 0x47_u8, 0x37_u8, 0x45_u8])
+    getter lpVtbl : IXpsOMPageReferenceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPageReferenceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3536,26 +3704,30 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMDocumentVtable,
-    query_interface : Proc(IXpsOMDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMDocument*, UInt32),
-    release : Proc(IXpsOMDocument*, UInt32),
-    get_part_name : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMDocument*, Void*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_page_references : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    get_print_ticket_resource : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    set_print_ticket_resource : Proc(IXpsOMDocument*, Void*, Win32cr::Foundation::HRESULT),
-    get_document_structure_resource : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    set_document_structure_resource : Proc(IXpsOMDocument*, Void*, Win32cr::Foundation::HRESULT),
-    get_signature_block_resources : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMDocumentVtable
+    getter query_interface : Proc(IXpsOMDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMDocument*, UInt32)
+    getter release : Proc(IXpsOMDocument*, UInt32)
+    getter get_part_name : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMDocument*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_page_references : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_print_ticket_resource : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_print_ticket_resource : Proc(IXpsOMDocument*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_document_structure_resource : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_document_structure_resource : Proc(IXpsOMDocument*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_signature_block_resources : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMDocument*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_owner, @get_page_references, @get_print_ticket_resource, @set_print_ticket_resource, @get_document_structure_resource, @set_document_structure_resource, @get_signature_block_resources, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMDocument, lpVtbl : IXpsOMDocumentVtable* do
+  struct IXpsOMDocument
     GUID = LibC::GUID.new(0x2c2c94cb_u32, 0xac5f_u16, 0x4254_u16, StaticArray[0x8e_u8, 0xe9_u8, 0x23_u8, 0x94_u8, 0x83_u8, 0x9_u8, 0xd9_u8, 0xf0_u8])
+    getter lpVtbl : IXpsOMDocumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMDocument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3599,22 +3771,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMDocumentCollectionVtable,
-    query_interface : Proc(IXpsOMDocumentCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMDocumentCollection*, UInt32),
-    release : Proc(IXpsOMDocumentCollection*, UInt32),
-    get_count : Proc(IXpsOMDocumentCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMDocumentCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMDocumentCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMDocumentCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMDocumentCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMDocumentCollection*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMDocumentCollectionVtable
+    getter query_interface : Proc(IXpsOMDocumentCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMDocumentCollection*, UInt32)
+    getter release : Proc(IXpsOMDocumentCollection*, UInt32)
+    getter get_count : Proc(IXpsOMDocumentCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMDocumentCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMDocumentCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMDocumentCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMDocumentCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMDocumentCollection*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append)
+    end
+  end
 
   @[Extern]
-  record IXpsOMDocumentCollection, lpVtbl : IXpsOMDocumentCollectionVtable* do
+  struct IXpsOMDocumentCollection
     GUID = LibC::GUID.new(0xd1c87f0d_u32, 0xe947_u16, 0x4754_u16, StaticArray[0x8a_u8, 0x25_u8, 0x97_u8, 0x14_u8, 0x78_u8, 0xf7_u8, 0xe8_u8, 0x3e_u8])
+    getter lpVtbl : IXpsOMDocumentCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMDocumentCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3646,22 +3822,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMDocumentSequenceVtable,
-    query_interface : Proc(IXpsOMDocumentSequence*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMDocumentSequence*, UInt32),
-    release : Proc(IXpsOMDocumentSequence*, UInt32),
-    get_part_name : Proc(IXpsOMDocumentSequence*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMDocumentSequence*, Void*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IXpsOMDocumentSequence*, Void**, Win32cr::Foundation::HRESULT),
-    get_documents : Proc(IXpsOMDocumentSequence*, Void**, Win32cr::Foundation::HRESULT),
-    get_print_ticket_resource : Proc(IXpsOMDocumentSequence*, Void**, Win32cr::Foundation::HRESULT),
-    set_print_ticket_resource : Proc(IXpsOMDocumentSequence*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMDocumentSequenceVtable
+    getter query_interface : Proc(IXpsOMDocumentSequence*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMDocumentSequence*, UInt32)
+    getter release : Proc(IXpsOMDocumentSequence*, UInt32)
+    getter get_part_name : Proc(IXpsOMDocumentSequence*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMDocumentSequence*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IXpsOMDocumentSequence*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_documents : Proc(IXpsOMDocumentSequence*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_print_ticket_resource : Proc(IXpsOMDocumentSequence*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_print_ticket_resource : Proc(IXpsOMDocumentSequence*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_owner, @get_documents, @get_print_ticket_resource, @set_print_ticket_resource)
+    end
+  end
 
   @[Extern]
-  record IXpsOMDocumentSequence, lpVtbl : IXpsOMDocumentSequenceVtable* do
+  struct IXpsOMDocumentSequence
     GUID = LibC::GUID.new(0x56492eb4_u32, 0xd8d5_u16, 0x425e_u16, StaticArray[0x82_u8, 0x56_u8, 0x4c_u8, 0x2b_u8, 0x64_u8, 0xad_u8, 0x2_u8, 0x64_u8])
+    getter lpVtbl : IXpsOMDocumentSequenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMDocumentSequence*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3693,52 +3873,56 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMCorePropertiesVtable,
-    query_interface : Proc(IXpsOMCoreProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMCoreProperties*, UInt32),
-    release : Proc(IXpsOMCoreProperties*, UInt32),
-    get_part_name : Proc(IXpsOMCoreProperties*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMCoreProperties*, Void*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IXpsOMCoreProperties*, Void**, Win32cr::Foundation::HRESULT),
-    get_category : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_category : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_content_status : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_content_status : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_content_type : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_content_type : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_created : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    set_created : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_creator : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_creator : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_identifier : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_identifier : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_keywords : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_keywords : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_language : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_last_modified_by : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_last_modified_by : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_last_printed : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    set_last_printed : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_modified : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    set_modified : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    get_revision : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_revision : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_subject : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_subject : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_title : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_title : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_version : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMCoreProperties*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMCorePropertiesVtable
+    getter query_interface : Proc(IXpsOMCoreProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMCoreProperties*, UInt32)
+    getter release : Proc(IXpsOMCoreProperties*, UInt32)
+    getter get_part_name : Proc(IXpsOMCoreProperties*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMCoreProperties*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IXpsOMCoreProperties*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_category : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_category : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_content_status : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_content_status : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_content_type : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_content_type : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_created : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter set_created : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_creator : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_creator : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_identifier : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_identifier : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_keywords : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_keywords : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_language : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_last_modified_by : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_last_modified_by : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_last_printed : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter set_last_printed : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_modified : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter set_modified : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter get_revision : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_revision : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_subject : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_subject : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_title : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_title : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_version : Proc(IXpsOMCoreProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMCoreProperties*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_owner, @get_category, @set_category, @get_content_status, @set_content_status, @get_content_type, @set_content_type, @get_created, @set_created, @get_creator, @set_creator, @get_description, @set_description, @get_identifier, @set_identifier, @get_keywords, @set_keywords, @get_language, @set_language, @get_last_modified_by, @set_last_modified_by, @get_last_printed, @set_last_printed, @get_modified, @set_modified, @get_revision, @set_revision, @get_subject, @set_subject, @get_title, @set_title, @get_version, @set_version, @clone)
+    end
+  end
 
   @[Extern]
-  record IXpsOMCoreProperties, lpVtbl : IXpsOMCorePropertiesVtable* do
+  struct IXpsOMCoreProperties
     GUID = LibC::GUID.new(0x3340fe8f_u32, 0x4027_u16, 0x4aa1_u16, StaticArray[0x8f_u8, 0x5f_u8, 0xd3_u8, 0x5a_u8, 0xe4_u8, 0x5f_u8, 0xe5_u8, 0x97_u8])
+    getter lpVtbl : IXpsOMCorePropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMCoreProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3860,26 +4044,30 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPackageVtable,
-    query_interface : Proc(IXpsOMPackage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPackage*, UInt32),
-    release : Proc(IXpsOMPackage*, UInt32),
-    get_document_sequence : Proc(IXpsOMPackage*, Void**, Win32cr::Foundation::HRESULT),
-    set_document_sequence : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::HRESULT),
-    get_core_properties : Proc(IXpsOMPackage*, Void**, Win32cr::Foundation::HRESULT),
-    set_core_properties : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::HRESULT),
-    get_discard_control_part_name : Proc(IXpsOMPackage*, Void**, Win32cr::Foundation::HRESULT),
-    set_discard_control_part_name : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::HRESULT),
-    get_thumbnail_resource : Proc(IXpsOMPackage*, Void**, Win32cr::Foundation::HRESULT),
-    set_thumbnail_resource : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::HRESULT),
-    write_to_file : Proc(IXpsOMPackage*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    write_to_stream : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPackageVtable
+    getter query_interface : Proc(IXpsOMPackage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPackage*, UInt32)
+    getter release : Proc(IXpsOMPackage*, UInt32)
+    getter get_document_sequence : Proc(IXpsOMPackage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_document_sequence : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_core_properties : Proc(IXpsOMPackage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_core_properties : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_discard_control_part_name : Proc(IXpsOMPackage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_discard_control_part_name : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_thumbnail_resource : Proc(IXpsOMPackage*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_thumbnail_resource : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::HRESULT)
+    getter write_to_file : Proc(IXpsOMPackage*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter write_to_stream : Proc(IXpsOMPackage*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_document_sequence, @set_document_sequence, @get_core_properties, @set_core_properties, @get_discard_control_part_name, @set_discard_control_part_name, @get_thumbnail_resource, @set_thumbnail_resource, @write_to_file, @write_to_stream)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPackage, lpVtbl : IXpsOMPackageVtable* do
+  struct IXpsOMPackage
     GUID = LibC::GUID.new(0x18c3df65_u32, 0x81e1_u16, 0x4674_u16, StaticArray[0x91_u8, 0xdc_u8, 0xfc_u8, 0x45_u8, 0x2f_u8, 0x5a_u8, 0x41_u8, 0x6f_u8])
+    getter lpVtbl : IXpsOMPackageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPackage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3923,53 +4111,57 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMObjectFactoryVtable,
-    query_interface : Proc(IXpsOMObjectFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMObjectFactory*, UInt32),
-    release : Proc(IXpsOMObjectFactory*, UInt32),
-    create_package : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_package_from_file : Proc(IXpsOMObjectFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_package_from_stream : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_story_fragments_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_document_structure_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_signature_block_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_remote_dictionary_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_remote_dictionary_resource_from_stream : Proc(IXpsOMObjectFactory*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_part_resources : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_document_sequence : Proc(IXpsOMObjectFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_document : Proc(IXpsOMObjectFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_page_reference : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_SIZE*, Void**, Win32cr::Foundation::HRESULT),
-    create_page : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_page_from_stream : Proc(IXpsOMObjectFactory*, Void*, Void*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_canvas : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_glyphs : Proc(IXpsOMObjectFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_path : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_figure : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_MATRIX*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_profile_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Storage::Xps::XPS_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_visual_brush : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Storage::Xps::XPS_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_resource : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_print_ticket_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Storage::Xps::XPS_FONT_EMBEDDING, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(IXpsOMObjectFactory*, Void*, Void*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(IXpsOMObjectFactory*, Void*, Void*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_SIZE*, Void**, Win32cr::Foundation::HRESULT),
-    create_core_properties : Proc(IXpsOMObjectFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_dictionary : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_part_uri_collection : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_package_writer_on_file : Proc(IXpsOMObjectFactory*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_package_writer_on_stream : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_part_uri : Proc(IXpsOMObjectFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_read_only_stream_on_file : Proc(IXpsOMObjectFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMObjectFactoryVtable
+    getter query_interface : Proc(IXpsOMObjectFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMObjectFactory*, UInt32)
+    getter release : Proc(IXpsOMObjectFactory*, UInt32)
+    getter create_package : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_from_file : Proc(IXpsOMObjectFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_from_stream : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_story_fragments_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_document_structure_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_signature_block_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_remote_dictionary_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_remote_dictionary_resource_from_stream : Proc(IXpsOMObjectFactory*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_part_resources : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_document_sequence : Proc(IXpsOMObjectFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_document : Proc(IXpsOMObjectFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_page_reference : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_SIZE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_page : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_page_from_stream : Proc(IXpsOMObjectFactory*, Void*, Void*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_canvas : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyphs : Proc(IXpsOMObjectFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_figure : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_MATRIX*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_profile_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Storage::Xps::XPS_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_visual_brush : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Storage::Xps::XPS_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_resource : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_ticket_resource : Proc(IXpsOMObjectFactory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Storage::Xps::XPS_FONT_EMBEDDING, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop : Proc(IXpsOMObjectFactory*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(IXpsOMObjectFactory*, Void*, Void*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(IXpsOMObjectFactory*, Void*, Void*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_SIZE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_core_properties : Proc(IXpsOMObjectFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dictionary : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_part_uri_collection : Proc(IXpsOMObjectFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_writer_on_file : Proc(IXpsOMObjectFactory*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_writer_on_stream : Proc(IXpsOMObjectFactory*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_part_uri : Proc(IXpsOMObjectFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_read_only_stream_on_file : Proc(IXpsOMObjectFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_package, @create_package_from_file, @create_package_from_stream, @create_story_fragments_resource, @create_document_structure_resource, @create_signature_block_resource, @create_remote_dictionary_resource, @create_remote_dictionary_resource_from_stream, @create_part_resources, @create_document_sequence, @create_document, @create_page_reference, @create_page, @create_page_from_stream, @create_canvas, @create_glyphs, @create_path, @create_geometry, @create_geometry_figure, @create_matrix_transform, @create_solid_color_brush, @create_color_profile_resource, @create_image_brush, @create_visual_brush, @create_image_resource, @create_print_ticket_resource, @create_font_resource, @create_gradient_stop, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_core_properties, @create_dictionary, @create_part_uri_collection, @create_package_writer_on_file, @create_package_writer_on_stream, @create_part_uri, @create_read_only_stream_on_file)
+    end
+  end
 
   @[Extern]
-  record IXpsOMObjectFactory, lpVtbl : IXpsOMObjectFactoryVtable* do
+  struct IXpsOMObjectFactory
     GUID = LibC::GUID.new(0xf9b2a685_u32, 0xa50d_u16, 0x4fc2_u16, StaticArray[0xb7_u8, 0x64_u8, 0xb5_u8, 0x6e_u8, 0x9_u8, 0x3e_u8, 0xa0_u8, 0xca_u8])
+    getter lpVtbl : IXpsOMObjectFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMObjectFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4094,18 +4286,22 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMNameCollectionVtable,
-    query_interface : Proc(IXpsOMNameCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMNameCollection*, UInt32),
-    release : Proc(IXpsOMNameCollection*, UInt32),
-    get_count : Proc(IXpsOMNameCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMNameCollection*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMNameCollectionVtable
+    getter query_interface : Proc(IXpsOMNameCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMNameCollection*, UInt32)
+    getter release : Proc(IXpsOMNameCollection*, UInt32)
+    getter get_count : Proc(IXpsOMNameCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMNameCollection*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at)
+    end
+  end
 
   @[Extern]
-  record IXpsOMNameCollection, lpVtbl : IXpsOMNameCollectionVtable* do
+  struct IXpsOMNameCollection
     GUID = LibC::GUID.new(0x4bddf8ec_u32, 0xc915_u16, 0x421b_u16, StaticArray[0xa1_u8, 0x66_u8, 0xd1_u8, 0x73_u8, 0xd2_u8, 0x56_u8, 0x53_u8, 0xd2_u8])
+    getter lpVtbl : IXpsOMNameCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMNameCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4125,22 +4321,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPartUriCollectionVtable,
-    query_interface : Proc(IXpsOMPartUriCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPartUriCollection*, UInt32),
-    release : Proc(IXpsOMPartUriCollection*, UInt32),
-    get_count : Proc(IXpsOMPartUriCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsOMPartUriCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IXpsOMPartUriCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsOMPartUriCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    set_at : Proc(IXpsOMPartUriCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IXpsOMPartUriCollection*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPartUriCollectionVtable
+    getter query_interface : Proc(IXpsOMPartUriCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPartUriCollection*, UInt32)
+    getter release : Proc(IXpsOMPartUriCollection*, UInt32)
+    getter get_count : Proc(IXpsOMPartUriCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsOMPartUriCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IXpsOMPartUriCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsOMPartUriCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_at : Proc(IXpsOMPartUriCollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IXpsOMPartUriCollection*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @remove_at, @set_at, @append)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPartUriCollection, lpVtbl : IXpsOMPartUriCollectionVtable* do
+  struct IXpsOMPartUriCollection
     GUID = LibC::GUID.new(0x57c650d4_u32, 0x67c_u16, 0x4893_u16, StaticArray[0x8c_u8, 0x33_u8, 0xf6_u8, 0x2a_u8, 0x6_u8, 0x33_u8, 0x73_u8, 0xf_u8])
+    getter lpVtbl : IXpsOMPartUriCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPartUriCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4172,21 +4372,25 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPackageWriterVtable,
-    query_interface : Proc(IXpsOMPackageWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPackageWriter*, UInt32),
-    release : Proc(IXpsOMPackageWriter*, UInt32),
-    start_new_document : Proc(IXpsOMPackageWriter*, Void*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_page : Proc(IXpsOMPackageWriter*, Void*, Win32cr::Storage::Xps::XPS_SIZE*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_resource : Proc(IXpsOMPackageWriter*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IXpsOMPackageWriter*, Win32cr::Foundation::HRESULT),
-    is_closed : Proc(IXpsOMPackageWriter*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPackageWriterVtable
+    getter query_interface : Proc(IXpsOMPackageWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPackageWriter*, UInt32)
+    getter release : Proc(IXpsOMPackageWriter*, UInt32)
+    getter start_new_document : Proc(IXpsOMPackageWriter*, Void*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_page : Proc(IXpsOMPackageWriter*, Void*, Win32cr::Storage::Xps::XPS_SIZE*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_resource : Proc(IXpsOMPackageWriter*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IXpsOMPackageWriter*, Win32cr::Foundation::HRESULT)
+    getter is_closed : Proc(IXpsOMPackageWriter*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_new_document, @add_page, @add_resource, @close, @is_closed)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPackageWriter, lpVtbl : IXpsOMPackageWriterVtable* do
+  struct IXpsOMPackageWriter
     GUID = LibC::GUID.new(0x4e2aa182_u32, 0xa443_u16, 0x42c6_u16, StaticArray[0xb4_u8, 0x1b_u8, 0x4f_u8, 0x8e_u8, 0x9d_u8, 0xe7_u8, 0x3f_u8, 0xf9_u8])
+    getter lpVtbl : IXpsOMPackageWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPackageWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4215,17 +4419,21 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPackageTargetVtable,
-    query_interface : Proc(IXpsOMPackageTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPackageTarget*, UInt32),
-    release : Proc(IXpsOMPackageTarget*, UInt32),
-    create_xps_om_package_writer : Proc(IXpsOMPackageTarget*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPackageTargetVtable
+    getter query_interface : Proc(IXpsOMPackageTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPackageTarget*, UInt32)
+    getter release : Proc(IXpsOMPackageTarget*, UInt32)
+    getter create_xps_om_package_writer : Proc(IXpsOMPackageTarget*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_xps_om_package_writer)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPackageTarget, lpVtbl : IXpsOMPackageTargetVtable* do
+  struct IXpsOMPackageTarget
     GUID = LibC::GUID.new(0x219a9db0_u32, 0x4959_u16, 0x47d0_u16, StaticArray[0x80_u8, 0x34_u8, 0xb1_u8, 0xce_u8, 0x84_u8, 0xf4_u8, 0x1a_u8, 0x4d_u8])
+    getter lpVtbl : IXpsOMPackageTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPackageTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4242,17 +4450,21 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMThumbnailGeneratorVtable,
-    query_interface : Proc(IXpsOMThumbnailGenerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMThumbnailGenerator*, UInt32),
-    release : Proc(IXpsOMThumbnailGenerator*, UInt32),
-    generate_thumbnail : Proc(IXpsOMThumbnailGenerator*, Void*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE, Win32cr::Storage::Xps::XPS_THUMBNAIL_SIZE, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMThumbnailGeneratorVtable
+    getter query_interface : Proc(IXpsOMThumbnailGenerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMThumbnailGenerator*, UInt32)
+    getter release : Proc(IXpsOMThumbnailGenerator*, UInt32)
+    getter generate_thumbnail : Proc(IXpsOMThumbnailGenerator*, Void*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE, Win32cr::Storage::Xps::XPS_THUMBNAIL_SIZE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @generate_thumbnail)
+    end
+  end
 
   @[Extern]
-  record IXpsOMThumbnailGenerator, lpVtbl : IXpsOMThumbnailGeneratorVtable* do
+  struct IXpsOMThumbnailGenerator
     GUID = LibC::GUID.new(0x15b873d5_u32, 0x1971_u16, 0x41e8_u16, StaticArray[0x83_u8, 0xa3_u8, 0x65_u8, 0x78_u8, 0x40_u8, 0x30_u8, 0x64_u8, 0xc7_u8])
+    getter lpVtbl : IXpsOMThumbnailGeneratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMThumbnailGenerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4269,65 +4481,69 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMObjectFactory1Vtable,
-    query_interface : Proc(IXpsOMObjectFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMObjectFactory1*, UInt32),
-    release : Proc(IXpsOMObjectFactory1*, UInt32),
-    create_package : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_package_from_file : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_package_from_stream : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_story_fragments_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_document_structure_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_signature_block_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_remote_dictionary_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_remote_dictionary_resource_from_stream : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_part_resources : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_document_sequence : Proc(IXpsOMObjectFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_document : Proc(IXpsOMObjectFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_page_reference : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_SIZE*, Void**, Win32cr::Foundation::HRESULT),
-    create_page : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_page_from_stream : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_canvas : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_glyphs : Proc(IXpsOMObjectFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_path : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_figure : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_MATRIX*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_profile_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Storage::Xps::XPS_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_visual_brush : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Storage::Xps::XPS_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_resource : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_print_ticket_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_font_resource : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Storage::Xps::XPS_FONT_EMBEDDING, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(IXpsOMObjectFactory1*, Void*, Void*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(IXpsOMObjectFactory1*, Void*, Void*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_SIZE*, Void**, Win32cr::Foundation::HRESULT),
-    create_core_properties : Proc(IXpsOMObjectFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_dictionary : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_part_uri_collection : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_package_writer_on_file : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_package_writer_on_stream : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_part_uri : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_read_only_stream_on_file : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_document_type_from_file : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_document_type_from_stream : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT),
-    convert_hd_photo_to_jpeg_xr : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::HRESULT),
-    convert_jpeg_xr_to_hd_photo : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::HRESULT),
-    create_package_writer_on_file1 : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_package_writer_on_stream1 : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_package1 : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_package_from_stream1 : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_package_from_file1 : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_page1 : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_page_from_stream1 : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_remote_dictionary_resource_from_stream1 : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMObjectFactory1Vtable
+    getter query_interface : Proc(IXpsOMObjectFactory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMObjectFactory1*, UInt32)
+    getter release : Proc(IXpsOMObjectFactory1*, UInt32)
+    getter create_package : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_from_file : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_from_stream : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_story_fragments_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_document_structure_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_signature_block_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_remote_dictionary_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_remote_dictionary_resource_from_stream : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_part_resources : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_document_sequence : Proc(IXpsOMObjectFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_document : Proc(IXpsOMObjectFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_page_reference : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_SIZE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_page : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_page_from_stream : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_canvas : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_glyphs : Proc(IXpsOMObjectFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_figure : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_MATRIX*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_profile_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Storage::Xps::XPS_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_visual_brush : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Storage::Xps::XPS_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_resource : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Storage::Xps::XPS_IMAGE_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_ticket_resource : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_font_resource : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Storage::Xps::XPS_FONT_EMBEDDING, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_COLOR*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(IXpsOMObjectFactory1*, Void*, Void*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(IXpsOMObjectFactory1*, Void*, Void*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_POINT*, Win32cr::Storage::Xps::XPS_SIZE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_core_properties : Proc(IXpsOMObjectFactory1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dictionary : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_part_uri_collection : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_writer_on_file : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_writer_on_stream : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_part_uri : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_read_only_stream_on_file : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_document_type_from_file : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_document_type_from_stream : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter convert_hd_photo_to_jpeg_xr : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::HRESULT)
+    getter convert_jpeg_xr_to_hd_photo : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_package_writer_on_file1 : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_writer_on_stream1 : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_INTERLEAVING, Void*, Void*, Void*, Void*, Void*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package1 : Proc(IXpsOMObjectFactory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_from_stream1 : Proc(IXpsOMObjectFactory1*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_from_file1 : Proc(IXpsOMObjectFactory1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_page1 : Proc(IXpsOMObjectFactory1*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::PWSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_page_from_stream1 : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_remote_dictionary_resource_from_stream1 : Proc(IXpsOMObjectFactory1*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_package, @create_package_from_file, @create_package_from_stream, @create_story_fragments_resource, @create_document_structure_resource, @create_signature_block_resource, @create_remote_dictionary_resource, @create_remote_dictionary_resource_from_stream, @create_part_resources, @create_document_sequence, @create_document, @create_page_reference, @create_page, @create_page_from_stream, @create_canvas, @create_glyphs, @create_path, @create_geometry, @create_geometry_figure, @create_matrix_transform, @create_solid_color_brush, @create_color_profile_resource, @create_image_brush, @create_visual_brush, @create_image_resource, @create_print_ticket_resource, @create_font_resource, @create_gradient_stop, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_core_properties, @create_dictionary, @create_part_uri_collection, @create_package_writer_on_file, @create_package_writer_on_stream, @create_part_uri, @create_read_only_stream_on_file, @get_document_type_from_file, @get_document_type_from_stream, @convert_hd_photo_to_jpeg_xr, @convert_jpeg_xr_to_hd_photo, @create_package_writer_on_file1, @create_package_writer_on_stream1, @create_package1, @create_package_from_stream1, @create_package_from_file1, @create_page1, @create_page_from_stream1, @create_remote_dictionary_resource_from_stream1)
+    end
+  end
 
   @[Extern]
-  record IXpsOMObjectFactory1, lpVtbl : IXpsOMObjectFactory1Vtable* do
+  struct IXpsOMObjectFactory1
     GUID = LibC::GUID.new(0xa91b617_u32, 0xd612_u16, 0x4181_u16, StaticArray[0xbf_u8, 0x7c_u8, 0xbe_u8, 0x58_u8, 0x24_u8, 0xe9_u8, 0xcc_u8, 0x8f_u8])
+    getter lpVtbl : IXpsOMObjectFactory1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMObjectFactory1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4488,29 +4704,33 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPackage1Vtable,
-    query_interface : Proc(IXpsOMPackage1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPackage1*, UInt32),
-    release : Proc(IXpsOMPackage1*, UInt32),
-    get_document_sequence : Proc(IXpsOMPackage1*, Void**, Win32cr::Foundation::HRESULT),
-    set_document_sequence : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::HRESULT),
-    get_core_properties : Proc(IXpsOMPackage1*, Void**, Win32cr::Foundation::HRESULT),
-    set_core_properties : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::HRESULT),
-    get_discard_control_part_name : Proc(IXpsOMPackage1*, Void**, Win32cr::Foundation::HRESULT),
-    set_discard_control_part_name : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::HRESULT),
-    get_thumbnail_resource : Proc(IXpsOMPackage1*, Void**, Win32cr::Foundation::HRESULT),
-    set_thumbnail_resource : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::HRESULT),
-    write_to_file : Proc(IXpsOMPackage1*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    write_to_stream : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_document_type : Proc(IXpsOMPackage1*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT),
-    write_to_file1 : Proc(IXpsOMPackage1*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Win32cr::Foundation::HRESULT),
-    write_to_stream1 : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPackage1Vtable
+    getter query_interface : Proc(IXpsOMPackage1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPackage1*, UInt32)
+    getter release : Proc(IXpsOMPackage1*, UInt32)
+    getter get_document_sequence : Proc(IXpsOMPackage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_document_sequence : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_core_properties : Proc(IXpsOMPackage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_core_properties : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_discard_control_part_name : Proc(IXpsOMPackage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_discard_control_part_name : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_thumbnail_resource : Proc(IXpsOMPackage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_thumbnail_resource : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::HRESULT)
+    getter write_to_file : Proc(IXpsOMPackage1*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter write_to_stream : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_document_type : Proc(IXpsOMPackage1*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter write_to_file1 : Proc(IXpsOMPackage1*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Win32cr::Foundation::HRESULT)
+    getter write_to_stream1 : Proc(IXpsOMPackage1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_document_sequence, @set_document_sequence, @get_core_properties, @set_core_properties, @get_discard_control_part_name, @set_discard_control_part_name, @get_thumbnail_resource, @set_thumbnail_resource, @write_to_file, @write_to_stream, @get_document_type, @write_to_file1, @write_to_stream1)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPackage1, lpVtbl : IXpsOMPackage1Vtable* do
+  struct IXpsOMPackage1
     GUID = LibC::GUID.new(0x95a9435e_u32, 0x12bb_u16, 0x461b_u16, StaticArray[0x8e_u8, 0x7f_u8, 0xc6_u8, 0xad_u8, 0xb0_u8, 0x4c_u8, 0xd9_u8, 0x6a_u8])
+    getter lpVtbl : IXpsOMPackage1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPackage1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4563,42 +4783,46 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPage1Vtable,
-    query_interface : Proc(IXpsOMPage1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPage1*, UInt32),
-    release : Proc(IXpsOMPage1*, UInt32),
-    get_part_name : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT),
-    get_visuals : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT),
-    get_page_dimensions : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT),
-    set_page_dimensions : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT),
-    get_content_box : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_content_box : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_bleed_box : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    set_bleed_box : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT),
-    get_language : Proc(IXpsOMPage1*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_language : Proc(IXpsOMPage1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IXpsOMPage1*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IXpsOMPage1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_is_hyperlink_target : Proc(IXpsOMPage1*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_hyperlink_target : Proc(IXpsOMPage1*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_dictionary : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT),
-    get_dictionary_local : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT),
-    set_dictionary_local : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::HRESULT),
-    get_dictionary_resource : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT),
-    set_dictionary_resource : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    generate_unused_lookup_key : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT),
-    get_document_type : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT),
-    write1 : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPage1Vtable
+    getter query_interface : Proc(IXpsOMPage1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPage1*, UInt32)
+    getter release : Proc(IXpsOMPage1*, UInt32)
+    getter get_part_name : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_visuals : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_page_dimensions : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT)
+    getter set_page_dimensions : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_SIZE*, Win32cr::Foundation::HRESULT)
+    getter get_content_box : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_content_box : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_bleed_box : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter set_bleed_box : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_RECT*, Win32cr::Foundation::HRESULT)
+    getter get_language : Proc(IXpsOMPage1*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_language : Proc(IXpsOMPage1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IXpsOMPage1*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IXpsOMPage1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_is_hyperlink_target : Proc(IXpsOMPage1*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_hyperlink_target : Proc(IXpsOMPage1*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_dictionary : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_local : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_dictionary_local : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dictionary_resource : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_dictionary_resource : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter generate_unused_lookup_key : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_OBJECT_TYPE, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IXpsOMPage1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_document_type : Proc(IXpsOMPage1*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter write1 : Proc(IXpsOMPage1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_owner, @get_visuals, @get_page_dimensions, @set_page_dimensions, @get_content_box, @set_content_box, @get_bleed_box, @set_bleed_box, @get_language, @set_language, @get_name, @set_name, @get_is_hyperlink_target, @set_is_hyperlink_target, @get_dictionary, @get_dictionary_local, @set_dictionary_local, @get_dictionary_resource, @set_dictionary_resource, @write, @generate_unused_lookup_key, @clone, @get_document_type, @write1)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPage1, lpVtbl : IXpsOMPage1Vtable* do
+  struct IXpsOMPage1
     GUID = LibC::GUID.new(0x305b60ef_u32, 0x6892_u16, 0x4dda_u16, StaticArray[0x9c_u8, 0xbb_u8, 0x3a_u8, 0xa6_u8, 0x59_u8, 0x74_u8, 0x50_u8, 0x8a_u8])
+    getter lpVtbl : IXpsOMPage1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPage1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4690,19 +4914,23 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsDocumentPackageTargetVtable,
-    query_interface : Proc(IXpsDocumentPackageTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsDocumentPackageTarget*, UInt32),
-    release : Proc(IXpsDocumentPackageTarget*, UInt32),
-    get_xps_om_package_writer : Proc(IXpsDocumentPackageTarget*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_xps_om_factory : Proc(IXpsDocumentPackageTarget*, Void**, Win32cr::Foundation::HRESULT),
-    get_xps_type : Proc(IXpsDocumentPackageTarget*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsDocumentPackageTargetVtable
+    getter query_interface : Proc(IXpsDocumentPackageTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsDocumentPackageTarget*, UInt32)
+    getter release : Proc(IXpsDocumentPackageTarget*, UInt32)
+    getter get_xps_om_package_writer : Proc(IXpsDocumentPackageTarget*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_xps_om_factory : Proc(IXpsDocumentPackageTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_xps_type : Proc(IXpsDocumentPackageTarget*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_xps_om_package_writer, @get_xps_om_factory, @get_xps_type)
+    end
+  end
 
   @[Extern]
-  record IXpsDocumentPackageTarget, lpVtbl : IXpsDocumentPackageTargetVtable* do
+  struct IXpsDocumentPackageTarget
     GUID = LibC::GUID.new(0x3b0b6d38_u32, 0x53ad_u16, 0x41da_u16, StaticArray[0xb2_u8, 0x12_u8, 0xd3_u8, 0x76_u8, 0x37_u8, 0xa6_u8, 0x71_u8, 0x4e_u8])
+    getter lpVtbl : IXpsDocumentPackageTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsDocumentPackageTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4725,22 +4953,26 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMRemoteDictionaryResource1Vtable,
-    query_interface : Proc(IXpsOMRemoteDictionaryResource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMRemoteDictionaryResource1*, UInt32),
-    release : Proc(IXpsOMRemoteDictionaryResource1*, UInt32),
-    get_part_name : Proc(IXpsOMRemoteDictionaryResource1*, Void**, Win32cr::Foundation::HRESULT),
-    set_part_name : Proc(IXpsOMRemoteDictionaryResource1*, Void*, Win32cr::Foundation::HRESULT),
-    get_dictionary : Proc(IXpsOMRemoteDictionaryResource1*, Void**, Win32cr::Foundation::HRESULT),
-    set_dictionary : Proc(IXpsOMRemoteDictionaryResource1*, Void*, Win32cr::Foundation::HRESULT),
-    get_document_type : Proc(IXpsOMRemoteDictionaryResource1*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT),
-    write1 : Proc(IXpsOMRemoteDictionaryResource1*, Void*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMRemoteDictionaryResource1Vtable
+    getter query_interface : Proc(IXpsOMRemoteDictionaryResource1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMRemoteDictionaryResource1*, UInt32)
+    getter release : Proc(IXpsOMRemoteDictionaryResource1*, UInt32)
+    getter get_part_name : Proc(IXpsOMRemoteDictionaryResource1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_part_name : Proc(IXpsOMRemoteDictionaryResource1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_dictionary : Proc(IXpsOMRemoteDictionaryResource1*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_dictionary : Proc(IXpsOMRemoteDictionaryResource1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_document_type : Proc(IXpsOMRemoteDictionaryResource1*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter write1 : Proc(IXpsOMRemoteDictionaryResource1*, Void*, Win32cr::Storage::Xps::XPS_DOCUMENT_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_part_name, @set_part_name, @get_dictionary, @set_dictionary, @get_document_type, @write1)
+    end
+  end
 
   @[Extern]
-  record IXpsOMRemoteDictionaryResource1, lpVtbl : IXpsOMRemoteDictionaryResource1Vtable* do
+  struct IXpsOMRemoteDictionaryResource1
     GUID = LibC::GUID.new(0xbf8fc1d4_u32, 0x9d46_u16, 0x4141_u16, StaticArray[0xba_u8, 0x5f_u8, 0x94_u8, 0xbb_u8, 0x92_u8, 0x50_u8, 0xd0_u8, 0x41_u8])
+    getter lpVtbl : IXpsOMRemoteDictionaryResource1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMRemoteDictionaryResource1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4772,23 +5004,27 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsOMPackageWriter3DVtable,
-    query_interface : Proc(IXpsOMPackageWriter3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsOMPackageWriter3D*, UInt32),
-    release : Proc(IXpsOMPackageWriter3D*, UInt32),
-    start_new_document : Proc(IXpsOMPackageWriter3D*, Void*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_page : Proc(IXpsOMPackageWriter3D*, Void*, Win32cr::Storage::Xps::XPS_SIZE*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    add_resource : Proc(IXpsOMPackageWriter3D*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IXpsOMPackageWriter3D*, Win32cr::Foundation::HRESULT),
-    is_closed : Proc(IXpsOMPackageWriter3D*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    add_model_texture : Proc(IXpsOMPackageWriter3D*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    set_model_print_ticket : Proc(IXpsOMPackageWriter3D*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsOMPackageWriter3DVtable
+    getter query_interface : Proc(IXpsOMPackageWriter3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsOMPackageWriter3D*, UInt32)
+    getter release : Proc(IXpsOMPackageWriter3D*, UInt32)
+    getter start_new_document : Proc(IXpsOMPackageWriter3D*, Void*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_page : Proc(IXpsOMPackageWriter3D*, Void*, Win32cr::Storage::Xps::XPS_SIZE*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_resource : Proc(IXpsOMPackageWriter3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IXpsOMPackageWriter3D*, Win32cr::Foundation::HRESULT)
+    getter is_closed : Proc(IXpsOMPackageWriter3D*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter add_model_texture : Proc(IXpsOMPackageWriter3D*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_model_print_ticket : Proc(IXpsOMPackageWriter3D*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_new_document, @add_page, @add_resource, @close, @is_closed, @add_model_texture, @set_model_print_ticket)
+    end
+  end
 
   @[Extern]
-  record IXpsOMPackageWriter3D, lpVtbl : IXpsOMPackageWriter3DVtable* do
+  struct IXpsOMPackageWriter3D
     GUID = LibC::GUID.new(0xe8a45033_u32, 0x640e_u16, 0x43fa_u16, StaticArray[0x9b_u8, 0xdf_u8, 0xfd_u8, 0xde_u8, 0xaa_u8, 0x31_u8, 0xc6_u8, 0xa0_u8])
+    getter lpVtbl : IXpsOMPackageWriter3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsOMPackageWriter3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4823,18 +5059,22 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsDocumentPackageTarget3DVtable,
-    query_interface : Proc(IXpsDocumentPackageTarget3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsDocumentPackageTarget3D*, UInt32),
-    release : Proc(IXpsDocumentPackageTarget3D*, UInt32),
-    get_xps_om_package_writer3_d : Proc(IXpsDocumentPackageTarget3D*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_xps_om_factory : Proc(IXpsDocumentPackageTarget3D*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsDocumentPackageTarget3DVtable
+    getter query_interface : Proc(IXpsDocumentPackageTarget3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsDocumentPackageTarget3D*, UInt32)
+    getter release : Proc(IXpsDocumentPackageTarget3D*, UInt32)
+    getter get_xps_om_package_writer3_d : Proc(IXpsDocumentPackageTarget3D*, Void*, Void*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_xps_om_factory : Proc(IXpsDocumentPackageTarget3D*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_xps_om_package_writer3_d, @get_xps_om_factory)
+    end
+  end
 
   @[Extern]
-  record IXpsDocumentPackageTarget3D, lpVtbl : IXpsDocumentPackageTarget3DVtable* do
+  struct IXpsDocumentPackageTarget3D
     GUID = LibC::GUID.new(0x60ba71b8_u32, 0x3101_u16, 0x4984_u16, StaticArray[0x91_u8, 0x99_u8, 0xf4_u8, 0xea_u8, 0x77_u8, 0x5f_u8, 0xf0_u8, 0x1d_u8])
+    getter lpVtbl : IXpsDocumentPackageTarget3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsDocumentPackageTarget3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4854,33 +5094,37 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsSigningOptionsVtable,
-    query_interface : Proc(IXpsSigningOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsSigningOptions*, UInt32),
-    release : Proc(IXpsSigningOptions*, UInt32),
-    get_signature_id : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_signature_id : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_signature_method : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_signature_method : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_digest_method : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_digest_method : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_signature_part_name : Proc(IXpsSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    set_signature_part_name : Proc(IXpsSigningOptions*, Void*, Win32cr::Foundation::HRESULT),
-    get_policy : Proc(IXpsSigningOptions*, Win32cr::Storage::Xps::XPS_SIGN_POLICY*, Win32cr::Foundation::HRESULT),
-    set_policy : Proc(IXpsSigningOptions*, Win32cr::Storage::Xps::XPS_SIGN_POLICY, Win32cr::Foundation::HRESULT),
-    get_signing_time_format : Proc(IXpsSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT*, Win32cr::Foundation::HRESULT),
-    set_signing_time_format : Proc(IXpsSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT, Win32cr::Foundation::HRESULT),
-    get_custom_objects : Proc(IXpsSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_custom_references : Proc(IXpsSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_certificate_set : Proc(IXpsSigningOptions*, Void**, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(IXpsSigningOptions*, Win32cr::Storage::Xps::XPS_SIGN_FLAGS*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(IXpsSigningOptions*, Win32cr::Storage::Xps::XPS_SIGN_FLAGS, Win32cr::Foundation::HRESULT)
-
+  struct IXpsSigningOptionsVtable
+    getter query_interface : Proc(IXpsSigningOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsSigningOptions*, UInt32)
+    getter release : Proc(IXpsSigningOptions*, UInt32)
+    getter get_signature_id : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_signature_id : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_signature_method : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_signature_method : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_digest_method : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_digest_method : Proc(IXpsSigningOptions*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_signature_part_name : Proc(IXpsSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_signature_part_name : Proc(IXpsSigningOptions*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_policy : Proc(IXpsSigningOptions*, Win32cr::Storage::Xps::XPS_SIGN_POLICY*, Win32cr::Foundation::HRESULT)
+    getter set_policy : Proc(IXpsSigningOptions*, Win32cr::Storage::Xps::XPS_SIGN_POLICY, Win32cr::Foundation::HRESULT)
+    getter get_signing_time_format : Proc(IXpsSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT*, Win32cr::Foundation::HRESULT)
+    getter set_signing_time_format : Proc(IXpsSigningOptions*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT, Win32cr::Foundation::HRESULT)
+    getter get_custom_objects : Proc(IXpsSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_custom_references : Proc(IXpsSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_certificate_set : Proc(IXpsSigningOptions*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(IXpsSigningOptions*, Win32cr::Storage::Xps::XPS_SIGN_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(IXpsSigningOptions*, Win32cr::Storage::Xps::XPS_SIGN_FLAGS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_signature_id, @set_signature_id, @get_signature_method, @set_signature_method, @get_digest_method, @set_digest_method, @get_signature_part_name, @set_signature_part_name, @get_policy, @set_policy, @get_signing_time_format, @set_signing_time_format, @get_custom_objects, @get_custom_references, @get_certificate_set, @get_flags, @set_flags)
+    end
+  end
 
   @[Extern]
-  record IXpsSigningOptions, lpVtbl : IXpsSigningOptionsVtable* do
+  struct IXpsSigningOptions
     GUID = LibC::GUID.new(0x7718eae4_u32, 0x3215_u16, 0x49be_u16, StaticArray[0xaf_u8, 0x5b_u8, 0x59_u8, 0x4f_u8, 0xef_u8, 0x7f_u8, 0xcf_u8, 0xa6_u8])
+    getter lpVtbl : IXpsSigningOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsSigningOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4945,19 +5189,23 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsSignatureCollectionVtable,
-    query_interface : Proc(IXpsSignatureCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsSignatureCollection*, UInt32),
-    release : Proc(IXpsSignatureCollection*, UInt32),
-    get_count : Proc(IXpsSignatureCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsSignatureCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsSignatureCollection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IXpsSignatureCollectionVtable
+    getter query_interface : Proc(IXpsSignatureCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsSignatureCollection*, UInt32)
+    getter release : Proc(IXpsSignatureCollection*, UInt32)
+    getter get_count : Proc(IXpsSignatureCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsSignatureCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsSignatureCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @remove_at)
+    end
+  end
 
   @[Extern]
-  record IXpsSignatureCollection, lpVtbl : IXpsSignatureCollectionVtable* do
+  struct IXpsSignatureCollection
     GUID = LibC::GUID.new(0xa2d1d95d_u32, 0xadd2_u16, 0x4dff_u16, StaticArray[0xab_u8, 0x27_u8, 0x6b_u8, 0x9c_u8, 0x64_u8, 0x5f_u8, 0xf3_u8, 0x22_u8])
+    getter lpVtbl : IXpsSignatureCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsSignatureCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4980,28 +5228,32 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsSignatureVtable,
-    query_interface : Proc(IXpsSignature*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsSignature*, UInt32),
-    release : Proc(IXpsSignature*, UInt32),
-    get_signature_id : Proc(IXpsSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_signature_value : Proc(IXpsSignature*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_certificate_enumerator : Proc(IXpsSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_signing_time : Proc(IXpsSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_signing_time_format : Proc(IXpsSignature*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT*, Win32cr::Foundation::HRESULT),
-    get_signature_part_name : Proc(IXpsSignature*, Void**, Win32cr::Foundation::HRESULT),
-    verify : Proc(IXpsSignature*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Storage::Xps::XPS_SIGNATURE_STATUS*, Win32cr::Foundation::HRESULT),
-    get_policy : Proc(IXpsSignature*, Win32cr::Storage::Xps::XPS_SIGN_POLICY*, Win32cr::Foundation::HRESULT),
-    get_custom_object_enumerator : Proc(IXpsSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_custom_reference_enumerator : Proc(IXpsSignature*, Void**, Win32cr::Foundation::HRESULT),
-    get_signature_xml : Proc(IXpsSignature*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_signature_xml : Proc(IXpsSignature*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IXpsSignatureVtable
+    getter query_interface : Proc(IXpsSignature*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsSignature*, UInt32)
+    getter release : Proc(IXpsSignature*, UInt32)
+    getter get_signature_id : Proc(IXpsSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_signature_value : Proc(IXpsSignature*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_certificate_enumerator : Proc(IXpsSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signing_time : Proc(IXpsSignature*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_signing_time_format : Proc(IXpsSignature*, Win32cr::Storage::Packaging::Opc::OPC_SIGNATURE_TIME_FORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_signature_part_name : Proc(IXpsSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter verify : Proc(IXpsSignature*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Win32cr::Storage::Xps::XPS_SIGNATURE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_policy : Proc(IXpsSignature*, Win32cr::Storage::Xps::XPS_SIGN_POLICY*, Win32cr::Foundation::HRESULT)
+    getter get_custom_object_enumerator : Proc(IXpsSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_custom_reference_enumerator : Proc(IXpsSignature*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signature_xml : Proc(IXpsSignature*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_signature_xml : Proc(IXpsSignature*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_signature_id, @get_signature_value, @get_certificate_enumerator, @get_signing_time, @get_signing_time_format, @get_signature_part_name, @verify, @get_policy, @get_custom_object_enumerator, @get_custom_reference_enumerator, @get_signature_xml, @set_signature_xml)
+    end
+  end
 
   @[Extern]
-  record IXpsSignature, lpVtbl : IXpsSignatureVtable* do
+  struct IXpsSignature
     GUID = LibC::GUID.new(0x6ae4c93e_u32, 0x1ade_u16, 0x42fb_u16, StaticArray[0x89_u8, 0x8b_u8, 0x3a_u8, 0x56_u8, 0x58_u8, 0x28_u8, 0x48_u8, 0x57_u8])
+    getter lpVtbl : IXpsSignatureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsSignature*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5051,19 +5303,23 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsSignatureBlockCollectionVtable,
-    query_interface : Proc(IXpsSignatureBlockCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsSignatureBlockCollection*, UInt32),
-    release : Proc(IXpsSignatureBlockCollection*, UInt32),
-    get_count : Proc(IXpsSignatureBlockCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsSignatureBlockCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsSignatureBlockCollection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IXpsSignatureBlockCollectionVtable
+    getter query_interface : Proc(IXpsSignatureBlockCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsSignatureBlockCollection*, UInt32)
+    getter release : Proc(IXpsSignatureBlockCollection*, UInt32)
+    getter get_count : Proc(IXpsSignatureBlockCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsSignatureBlockCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsSignatureBlockCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @remove_at)
+    end
+  end
 
   @[Extern]
-  record IXpsSignatureBlockCollection, lpVtbl : IXpsSignatureBlockCollectionVtable* do
+  struct IXpsSignatureBlockCollection
     GUID = LibC::GUID.new(0x23397050_u32, 0xfe99_u16, 0x467a_u16, StaticArray[0x8d_u8, 0xce_u8, 0x92_u8, 0x37_u8, 0xf0_u8, 0x74_u8, 0xff_u8, 0xe4_u8])
+    getter lpVtbl : IXpsSignatureBlockCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsSignatureBlockCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5086,21 +5342,25 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsSignatureBlockVtable,
-    query_interface : Proc(IXpsSignatureBlock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsSignatureBlock*, UInt32),
-    release : Proc(IXpsSignatureBlock*, UInt32),
-    get_requests : Proc(IXpsSignatureBlock*, Void**, Win32cr::Foundation::HRESULT),
-    get_part_name : Proc(IXpsSignatureBlock*, Void**, Win32cr::Foundation::HRESULT),
-    get_document_index : Proc(IXpsSignatureBlock*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_document_name : Proc(IXpsSignatureBlock*, Void**, Win32cr::Foundation::HRESULT),
-    create_request : Proc(IXpsSignatureBlock*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsSignatureBlockVtable
+    getter query_interface : Proc(IXpsSignatureBlock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsSignatureBlock*, UInt32)
+    getter release : Proc(IXpsSignatureBlock*, UInt32)
+    getter get_requests : Proc(IXpsSignatureBlock*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_part_name : Proc(IXpsSignatureBlock*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_document_index : Proc(IXpsSignatureBlock*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_document_name : Proc(IXpsSignatureBlock*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_request : Proc(IXpsSignatureBlock*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_requests, @get_part_name, @get_document_index, @get_document_name, @create_request)
+    end
+  end
 
   @[Extern]
-  record IXpsSignatureBlock, lpVtbl : IXpsSignatureBlockVtable* do
+  struct IXpsSignatureBlock
     GUID = LibC::GUID.new(0x151fac09_u32, 0xb97_u16, 0x4ac6_u16, StaticArray[0xa3_u8, 0x23_u8, 0x5e_u8, 0x42_u8, 0x97_u8, 0xd4_u8, 0x32_u8, 0x2b_u8])
+    getter lpVtbl : IXpsSignatureBlockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsSignatureBlock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5129,19 +5389,23 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsSignatureRequestCollectionVtable,
-    query_interface : Proc(IXpsSignatureRequestCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsSignatureRequestCollection*, UInt32),
-    release : Proc(IXpsSignatureRequestCollection*, UInt32),
-    get_count : Proc(IXpsSignatureRequestCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IXpsSignatureRequestCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IXpsSignatureRequestCollection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IXpsSignatureRequestCollectionVtable
+    getter query_interface : Proc(IXpsSignatureRequestCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsSignatureRequestCollection*, UInt32)
+    getter release : Proc(IXpsSignatureRequestCollection*, UInt32)
+    getter get_count : Proc(IXpsSignatureRequestCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IXpsSignatureRequestCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IXpsSignatureRequestCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @remove_at)
+    end
+  end
 
   @[Extern]
-  record IXpsSignatureRequestCollection, lpVtbl : IXpsSignatureRequestCollectionVtable* do
+  struct IXpsSignatureRequestCollection
     GUID = LibC::GUID.new(0xf0253e68_u32, 0x9f19_u16, 0x412e_u16, StaticArray[0x9b_u8, 0x4f_u8, 0x54_u8, 0xd3_u8, 0xb0_u8, 0xac_u8, 0x6c_u8, 0xd9_u8])
+    getter lpVtbl : IXpsSignatureRequestCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsSignatureRequestCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5164,28 +5428,32 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsSignatureRequestVtable,
-    query_interface : Proc(IXpsSignatureRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsSignatureRequest*, UInt32),
-    release : Proc(IXpsSignatureRequest*, UInt32),
-    get_intent : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_intent : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_requested_signer : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_requested_signer : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_request_sign_by_date : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_request_sign_by_date : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_signing_locale : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_signing_locale : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_spot_location : Proc(IXpsSignatureRequest*, Int32*, Void**, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    set_spot_location : Proc(IXpsSignatureRequest*, Int32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    get_request_id : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_signature : Proc(IXpsSignatureRequest*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXpsSignatureRequestVtable
+    getter query_interface : Proc(IXpsSignatureRequest*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsSignatureRequest*, UInt32)
+    getter release : Proc(IXpsSignatureRequest*, UInt32)
+    getter get_intent : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_intent : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_requested_signer : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_requested_signer : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_request_sign_by_date : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_request_sign_by_date : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_signing_locale : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_signing_locale : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_spot_location : Proc(IXpsSignatureRequest*, Int32*, Void**, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_spot_location : Proc(IXpsSignatureRequest*, Int32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_request_id : Proc(IXpsSignatureRequest*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_signature : Proc(IXpsSignatureRequest*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_intent, @set_intent, @get_requested_signer, @set_requested_signer, @get_request_sign_by_date, @set_request_sign_by_date, @get_signing_locale, @set_signing_locale, @get_spot_location, @set_spot_location, @get_request_id, @get_signature)
+    end
+  end
 
   @[Extern]
-  record IXpsSignatureRequest, lpVtbl : IXpsSignatureRequestVtable* do
+  struct IXpsSignatureRequest
     GUID = LibC::GUID.new(0xac58950b_u32, 0x7208_u16, 0x4b2d_u16, StaticArray[0xb2_u8, 0xc4_u8, 0x95_u8, 0x10_u8, 0x83_u8, 0xd3_u8, 0xb8_u8, 0xeb_u8])
+    getter lpVtbl : IXpsSignatureRequestVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsSignatureRequest*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5235,27 +5503,31 @@ module Win32cr::Storage::Xps
   end
 
   @[Extern]
-
-  record IXpsSignatureManagerVtable,
-    query_interface : Proc(IXpsSignatureManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXpsSignatureManager*, UInt32),
-    release : Proc(IXpsSignatureManager*, UInt32),
-    load_package_file : Proc(IXpsSignatureManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    load_package_stream : Proc(IXpsSignatureManager*, Void*, Win32cr::Foundation::HRESULT),
-    sign : Proc(IXpsSignatureManager*, Void*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Void**, Win32cr::Foundation::HRESULT),
-    get_signature_origin_part_name : Proc(IXpsSignatureManager*, Void**, Win32cr::Foundation::HRESULT),
-    set_signature_origin_part_name : Proc(IXpsSignatureManager*, Void*, Win32cr::Foundation::HRESULT),
-    get_signatures : Proc(IXpsSignatureManager*, Void**, Win32cr::Foundation::HRESULT),
-    add_signature_block : Proc(IXpsSignatureManager*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_signature_blocks : Proc(IXpsSignatureManager*, Void**, Win32cr::Foundation::HRESULT),
-    create_signing_options : Proc(IXpsSignatureManager*, Void**, Win32cr::Foundation::HRESULT),
-    save_package_to_file : Proc(IXpsSignatureManager*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::HRESULT),
-    save_package_to_stream : Proc(IXpsSignatureManager*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IXpsSignatureManagerVtable
+    getter query_interface : Proc(IXpsSignatureManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXpsSignatureManager*, UInt32)
+    getter release : Proc(IXpsSignatureManager*, UInt32)
+    getter load_package_file : Proc(IXpsSignatureManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter load_package_stream : Proc(IXpsSignatureManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter sign : Proc(IXpsSignatureManager*, Void*, Win32cr::Security::Cryptography::CERT_CONTEXT*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signature_origin_part_name : Proc(IXpsSignatureManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_signature_origin_part_name : Proc(IXpsSignatureManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_signatures : Proc(IXpsSignatureManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_signature_block : Proc(IXpsSignatureManager*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_signature_blocks : Proc(IXpsSignatureManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_signing_options : Proc(IXpsSignatureManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter save_package_to_file : Proc(IXpsSignatureManager*, Win32cr::Foundation::PWSTR, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_package_to_stream : Proc(IXpsSignatureManager*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @load_package_file, @load_package_stream, @sign, @get_signature_origin_part_name, @set_signature_origin_part_name, @get_signatures, @add_signature_block, @get_signature_blocks, @create_signing_options, @save_package_to_file, @save_package_to_stream)
+    end
+  end
 
   @[Extern]
-  record IXpsSignatureManager, lpVtbl : IXpsSignatureManagerVtable* do
+  struct IXpsSignatureManager
     GUID = LibC::GUID.new(0xd3e8d338_u32, 0xfdc4_u16, 0x4afc_u16, StaticArray[0x80_u8, 0xb5_u8, 0xd5_u8, 0x32_u8, 0xa1_u8, 0x78_u8, 0x2e_u8, 0xe1_u8])
+    getter lpVtbl : IXpsSignatureManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXpsSignatureManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

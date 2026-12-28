@@ -1597,17 +1597,21 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ResourceVtable,
-    query_interface : Proc(ID2D1Resource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Resource*, UInt32),
-    release : Proc(ID2D1Resource*, UInt32),
-    get_factory : Proc(ID2D1Resource*, Void**, Void)
-
+  struct ID2D1ResourceVtable
+    getter query_interface : Proc(ID2D1Resource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Resource*, UInt32)
+    getter release : Proc(ID2D1Resource*, UInt32)
+    getter get_factory : Proc(ID2D1Resource*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory)
+    end
+  end
 
   @[Extern]
-  record ID2D1Resource, lpVtbl : ID2D1ResourceVtable* do
+  struct ID2D1Resource
     GUID = LibC::GUID.new(0x2cd90691_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1ResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Resource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1624,17 +1628,21 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ImageVtable,
-    query_interface : Proc(ID2D1Image*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Image*, UInt32),
-    release : Proc(ID2D1Image*, UInt32),
-    get_factory : Proc(ID2D1Image*, Void**, Void)
-
+  struct ID2D1ImageVtable
+    getter query_interface : Proc(ID2D1Image*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Image*, UInt32)
+    getter release : Proc(ID2D1Image*, UInt32)
+    getter get_factory : Proc(ID2D1Image*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory)
+    end
+  end
 
   @[Extern]
-  record ID2D1Image, lpVtbl : ID2D1ImageVtable* do
+  struct ID2D1Image
     GUID = LibC::GUID.new(0x65019f75_u32, 0x8da2_u16, 0x497c_u16, StaticArray[0xb3_u8, 0x2c_u8, 0xdf_u8, 0xa3_u8, 0x4e_u8, 0x48_u8, 0xed_u8, 0xe6_u8])
+    getter lpVtbl : ID2D1ImageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Image*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1651,24 +1659,28 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1BitmapVtable,
-    query_interface : Proc(ID2D1Bitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Bitmap*, UInt32),
-    release : Proc(ID2D1Bitmap*, UInt32),
-    get_factory : Proc(ID2D1Bitmap*, Void**, Void),
-    get_size : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_pixel_format : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    get_dpi : Proc(ID2D1Bitmap*, Float32*, Float32*, Void),
-    copy_from_bitmap : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT),
-    copy_from_render_target : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT),
-    copy_from_memory : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1BitmapVtable
+    getter query_interface : Proc(ID2D1Bitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Bitmap*, UInt32)
+    getter release : Proc(ID2D1Bitmap*, UInt32)
+    getter get_factory : Proc(ID2D1Bitmap*, Void**, Void)
+    getter get_size : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_pixel_format : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter get_dpi : Proc(ID2D1Bitmap*, Float32*, Float32*, Void)
+    getter copy_from_bitmap : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT)
+    getter copy_from_render_target : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT)
+    getter copy_from_memory : Proc(ID2D1Bitmap*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_size, @get_pixel_size, @get_pixel_format, @get_dpi, @copy_from_bitmap, @copy_from_render_target, @copy_from_memory)
+    end
+  end
 
   @[Extern]
-  record ID2D1Bitmap, lpVtbl : ID2D1BitmapVtable* do
+  struct ID2D1Bitmap
     GUID = LibC::GUID.new(0xa2296057_u32, 0xea42_u16, 0x4099_u16, StaticArray[0x98_u8, 0x3b_u8, 0x53_u8, 0x9f_u8, 0xb6_u8, 0x50_u8, 0x54_u8, 0x26_u8])
+    getter lpVtbl : ID2D1BitmapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Bitmap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1706,21 +1718,25 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GradientStopCollectionVtable,
-    query_interface : Proc(ID2D1GradientStopCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GradientStopCollection*, UInt32),
-    release : Proc(ID2D1GradientStopCollection*, UInt32),
-    get_factory : Proc(ID2D1GradientStopCollection*, Void**, Void),
-    get_gradient_stop_count : Proc(ID2D1GradientStopCollection*, UInt32),
-    get_gradient_stops : Proc(ID2D1GradientStopCollection*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Void),
-    get_color_interpolation_gamma : Proc(ID2D1GradientStopCollection*, Win32cr::Graphics::Direct2D::D2D1_GAMMA),
-    get_extend_mode : Proc(ID2D1GradientStopCollection*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
-
+  struct ID2D1GradientStopCollectionVtable
+    getter query_interface : Proc(ID2D1GradientStopCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GradientStopCollection*, UInt32)
+    getter release : Proc(ID2D1GradientStopCollection*, UInt32)
+    getter get_factory : Proc(ID2D1GradientStopCollection*, Void**, Void)
+    getter get_gradient_stop_count : Proc(ID2D1GradientStopCollection*, UInt32)
+    getter get_gradient_stops : Proc(ID2D1GradientStopCollection*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Void)
+    getter get_color_interpolation_gamma : Proc(ID2D1GradientStopCollection*, Win32cr::Graphics::Direct2D::D2D1_GAMMA)
+    getter get_extend_mode : Proc(ID2D1GradientStopCollection*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_gradient_stop_count, @get_gradient_stops, @get_color_interpolation_gamma, @get_extend_mode)
+    end
+  end
 
   @[Extern]
-  record ID2D1GradientStopCollection, lpVtbl : ID2D1GradientStopCollectionVtable* do
+  struct ID2D1GradientStopCollection
     GUID = LibC::GUID.new(0x2cd906a7_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1GradientStopCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GradientStopCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1749,21 +1765,25 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1BrushVtable,
-    query_interface : Proc(ID2D1Brush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Brush*, UInt32),
-    release : Proc(ID2D1Brush*, UInt32),
-    get_factory : Proc(ID2D1Brush*, Void**, Void),
-    set_opacity : Proc(ID2D1Brush*, Float32, Void),
-    set_transform : Proc(ID2D1Brush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_opacity : Proc(ID2D1Brush*, Float32),
-    get_transform : Proc(ID2D1Brush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
-
+  struct ID2D1BrushVtable
+    getter query_interface : Proc(ID2D1Brush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Brush*, UInt32)
+    getter release : Proc(ID2D1Brush*, UInt32)
+    getter get_factory : Proc(ID2D1Brush*, Void**, Void)
+    getter set_opacity : Proc(ID2D1Brush*, Float32, Void)
+    getter set_transform : Proc(ID2D1Brush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_opacity : Proc(ID2D1Brush*, Float32)
+    getter get_transform : Proc(ID2D1Brush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_opacity, @set_transform, @get_opacity, @get_transform)
+    end
+  end
 
   @[Extern]
-  record ID2D1Brush, lpVtbl : ID2D1BrushVtable* do
+  struct ID2D1Brush
     GUID = LibC::GUID.new(0x2cd906a8_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1BrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Brush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1792,29 +1812,33 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1BitmapBrushVtable,
-    query_interface : Proc(ID2D1BitmapBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1BitmapBrush*, UInt32),
-    release : Proc(ID2D1BitmapBrush*, UInt32),
-    get_factory : Proc(ID2D1BitmapBrush*, Void**, Void),
-    set_opacity : Proc(ID2D1BitmapBrush*, Float32, Void),
-    set_transform : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_opacity : Proc(ID2D1BitmapBrush*, Float32),
-    get_transform : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_extend_mode_x : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void),
-    set_extend_mode_y : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void),
-    set_interpolation_mode : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Void),
-    set_bitmap : Proc(ID2D1BitmapBrush*, Void*, Void),
-    get_extend_mode_x : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE),
-    get_extend_mode_y : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE),
-    get_interpolation_mode : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE),
-    get_bitmap : Proc(ID2D1BitmapBrush*, Void**, Void)
-
+  struct ID2D1BitmapBrushVtable
+    getter query_interface : Proc(ID2D1BitmapBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1BitmapBrush*, UInt32)
+    getter release : Proc(ID2D1BitmapBrush*, UInt32)
+    getter get_factory : Proc(ID2D1BitmapBrush*, Void**, Void)
+    getter set_opacity : Proc(ID2D1BitmapBrush*, Float32, Void)
+    getter set_transform : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_opacity : Proc(ID2D1BitmapBrush*, Float32)
+    getter get_transform : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_extend_mode_x : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void)
+    getter set_extend_mode_y : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void)
+    getter set_interpolation_mode : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Void)
+    getter set_bitmap : Proc(ID2D1BitmapBrush*, Void*, Void)
+    getter get_extend_mode_x : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    getter get_extend_mode_y : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    getter get_interpolation_mode : Proc(ID2D1BitmapBrush*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE)
+    getter get_bitmap : Proc(ID2D1BitmapBrush*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_opacity, @set_transform, @get_opacity, @get_transform, @set_extend_mode_x, @set_extend_mode_y, @set_interpolation_mode, @set_bitmap, @get_extend_mode_x, @get_extend_mode_y, @get_interpolation_mode, @get_bitmap)
+    end
+  end
 
   @[Extern]
-  record ID2D1BitmapBrush, lpVtbl : ID2D1BitmapBrushVtable* do
+  struct ID2D1BitmapBrush
     GUID = LibC::GUID.new(0x2cd906aa_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1BitmapBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1BitmapBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1867,23 +1891,27 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SolidColorBrushVtable,
-    query_interface : Proc(ID2D1SolidColorBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SolidColorBrush*, UInt32),
-    release : Proc(ID2D1SolidColorBrush*, UInt32),
-    get_factory : Proc(ID2D1SolidColorBrush*, Void**, Void),
-    set_opacity : Proc(ID2D1SolidColorBrush*, Float32, Void),
-    set_transform : Proc(ID2D1SolidColorBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_opacity : Proc(ID2D1SolidColorBrush*, Float32),
-    get_transform : Proc(ID2D1SolidColorBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_color : Proc(ID2D1SolidColorBrush*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    get_color : Proc(ID2D1SolidColorBrush*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F)
-
+  struct ID2D1SolidColorBrushVtable
+    getter query_interface : Proc(ID2D1SolidColorBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SolidColorBrush*, UInt32)
+    getter release : Proc(ID2D1SolidColorBrush*, UInt32)
+    getter get_factory : Proc(ID2D1SolidColorBrush*, Void**, Void)
+    getter set_opacity : Proc(ID2D1SolidColorBrush*, Float32, Void)
+    getter set_transform : Proc(ID2D1SolidColorBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_opacity : Proc(ID2D1SolidColorBrush*, Float32)
+    getter get_transform : Proc(ID2D1SolidColorBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_color : Proc(ID2D1SolidColorBrush*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter get_color : Proc(ID2D1SolidColorBrush*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_opacity, @set_transform, @get_opacity, @get_transform, @set_color, @get_color)
+    end
+  end
 
   @[Extern]
-  record ID2D1SolidColorBrush, lpVtbl : ID2D1SolidColorBrushVtable* do
+  struct ID2D1SolidColorBrush
     GUID = LibC::GUID.new(0x2cd906a9_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1SolidColorBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SolidColorBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1918,26 +1946,30 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1LinearGradientBrushVtable,
-    query_interface : Proc(ID2D1LinearGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1LinearGradientBrush*, UInt32),
-    release : Proc(ID2D1LinearGradientBrush*, UInt32),
-    get_factory : Proc(ID2D1LinearGradientBrush*, Void**, Void),
-    set_opacity : Proc(ID2D1LinearGradientBrush*, Float32, Void),
-    set_transform : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_opacity : Proc(ID2D1LinearGradientBrush*, Float32),
-    get_transform : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_start_point : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void),
-    set_end_point : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void),
-    get_start_point : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F),
-    get_end_point : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F),
-    get_gradient_stop_collection : Proc(ID2D1LinearGradientBrush*, Void**, Void)
-
+  struct ID2D1LinearGradientBrushVtable
+    getter query_interface : Proc(ID2D1LinearGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1LinearGradientBrush*, UInt32)
+    getter release : Proc(ID2D1LinearGradientBrush*, UInt32)
+    getter get_factory : Proc(ID2D1LinearGradientBrush*, Void**, Void)
+    getter set_opacity : Proc(ID2D1LinearGradientBrush*, Float32, Void)
+    getter set_transform : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_opacity : Proc(ID2D1LinearGradientBrush*, Float32)
+    getter get_transform : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_start_point : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void)
+    getter set_end_point : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void)
+    getter get_start_point : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F)
+    getter get_end_point : Proc(ID2D1LinearGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F)
+    getter get_gradient_stop_collection : Proc(ID2D1LinearGradientBrush*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_opacity, @set_transform, @get_opacity, @get_transform, @set_start_point, @set_end_point, @get_start_point, @get_end_point, @get_gradient_stop_collection)
+    end
+  end
 
   @[Extern]
-  record ID2D1LinearGradientBrush, lpVtbl : ID2D1LinearGradientBrushVtable* do
+  struct ID2D1LinearGradientBrush
     GUID = LibC::GUID.new(0x2cd906ab_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1LinearGradientBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1LinearGradientBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1981,30 +2013,34 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1RadialGradientBrushVtable,
-    query_interface : Proc(ID2D1RadialGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1RadialGradientBrush*, UInt32),
-    release : Proc(ID2D1RadialGradientBrush*, UInt32),
-    get_factory : Proc(ID2D1RadialGradientBrush*, Void**, Void),
-    set_opacity : Proc(ID2D1RadialGradientBrush*, Float32, Void),
-    set_transform : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_opacity : Proc(ID2D1RadialGradientBrush*, Float32),
-    get_transform : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_center : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void),
-    set_gradient_origin_offset : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void),
-    set_radius_x : Proc(ID2D1RadialGradientBrush*, Float32, Void),
-    set_radius_y : Proc(ID2D1RadialGradientBrush*, Float32, Void),
-    get_center : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F),
-    get_gradient_origin_offset : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F),
-    get_radius_x : Proc(ID2D1RadialGradientBrush*, Float32),
-    get_radius_y : Proc(ID2D1RadialGradientBrush*, Float32),
-    get_gradient_stop_collection : Proc(ID2D1RadialGradientBrush*, Void**, Void)
-
+  struct ID2D1RadialGradientBrushVtable
+    getter query_interface : Proc(ID2D1RadialGradientBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1RadialGradientBrush*, UInt32)
+    getter release : Proc(ID2D1RadialGradientBrush*, UInt32)
+    getter get_factory : Proc(ID2D1RadialGradientBrush*, Void**, Void)
+    getter set_opacity : Proc(ID2D1RadialGradientBrush*, Float32, Void)
+    getter set_transform : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_opacity : Proc(ID2D1RadialGradientBrush*, Float32)
+    getter get_transform : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_center : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void)
+    getter set_gradient_origin_offset : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void)
+    getter set_radius_x : Proc(ID2D1RadialGradientBrush*, Float32, Void)
+    getter set_radius_y : Proc(ID2D1RadialGradientBrush*, Float32, Void)
+    getter get_center : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F)
+    getter get_gradient_origin_offset : Proc(ID2D1RadialGradientBrush*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F)
+    getter get_radius_x : Proc(ID2D1RadialGradientBrush*, Float32)
+    getter get_radius_y : Proc(ID2D1RadialGradientBrush*, Float32)
+    getter get_gradient_stop_collection : Proc(ID2D1RadialGradientBrush*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_opacity, @set_transform, @get_opacity, @get_transform, @set_center, @set_gradient_origin_offset, @set_radius_x, @set_radius_y, @get_center, @get_gradient_origin_offset, @get_radius_x, @get_radius_y, @get_gradient_stop_collection)
+    end
+  end
 
   @[Extern]
-  record ID2D1RadialGradientBrush, lpVtbl : ID2D1RadialGradientBrushVtable* do
+  struct ID2D1RadialGradientBrush
     GUID = LibC::GUID.new(0x2cd906ac_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1RadialGradientBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1RadialGradientBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2060,26 +2096,30 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1StrokeStyleVtable,
-    query_interface : Proc(ID2D1StrokeStyle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1StrokeStyle*, UInt32),
-    release : Proc(ID2D1StrokeStyle*, UInt32),
-    get_factory : Proc(ID2D1StrokeStyle*, Void**, Void),
-    get_start_cap : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE),
-    get_end_cap : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE),
-    get_dash_cap : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE),
-    get_miter_limit : Proc(ID2D1StrokeStyle*, Float32),
-    get_line_join : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_LINE_JOIN),
-    get_dash_offset : Proc(ID2D1StrokeStyle*, Float32),
-    get_dash_style : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_DASH_STYLE),
-    get_dashes_count : Proc(ID2D1StrokeStyle*, UInt32),
-    get_dashes : Proc(ID2D1StrokeStyle*, Float32*, UInt32, Void)
-
+  struct ID2D1StrokeStyleVtable
+    getter query_interface : Proc(ID2D1StrokeStyle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1StrokeStyle*, UInt32)
+    getter release : Proc(ID2D1StrokeStyle*, UInt32)
+    getter get_factory : Proc(ID2D1StrokeStyle*, Void**, Void)
+    getter get_start_cap : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE)
+    getter get_end_cap : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE)
+    getter get_dash_cap : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE)
+    getter get_miter_limit : Proc(ID2D1StrokeStyle*, Float32)
+    getter get_line_join : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_LINE_JOIN)
+    getter get_dash_offset : Proc(ID2D1StrokeStyle*, Float32)
+    getter get_dash_style : Proc(ID2D1StrokeStyle*, Win32cr::Graphics::Direct2D::D2D1_DASH_STYLE)
+    getter get_dashes_count : Proc(ID2D1StrokeStyle*, UInt32)
+    getter get_dashes : Proc(ID2D1StrokeStyle*, Float32*, UInt32, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_start_cap, @get_end_cap, @get_dash_cap, @get_miter_limit, @get_line_join, @get_dash_offset, @get_dash_style, @get_dashes_count, @get_dashes)
+    end
+  end
 
   @[Extern]
-  record ID2D1StrokeStyle, lpVtbl : ID2D1StrokeStyleVtable* do
+  struct ID2D1StrokeStyle
     GUID = LibC::GUID.new(0x2cd9069d_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1StrokeStyleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1StrokeStyle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2123,30 +2163,34 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GeometryVtable,
-    query_interface : Proc(ID2D1Geometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Geometry*, UInt32),
-    release : Proc(ID2D1Geometry*, UInt32),
-    get_factory : Proc(ID2D1Geometry*, Void**, Void),
-    get_bounds : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_widened_bounds : Proc(ID2D1Geometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    stroke_contains_point : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_contains_point : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_with_geometry : Proc(ID2D1Geometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT),
-    simplify : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    tessellate : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    combine_with_geometry : Proc(ID2D1Geometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    outline : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    compute_area : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_length : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_point_at_length : Proc(ID2D1Geometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    widen : Proc(ID2D1Geometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1GeometryVtable
+    getter query_interface : Proc(ID2D1Geometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Geometry*, UInt32)
+    getter release : Proc(ID2D1Geometry*, UInt32)
+    getter get_factory : Proc(ID2D1Geometry*, Void**, Void)
+    getter get_bounds : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_widened_bounds : Proc(ID2D1Geometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter stroke_contains_point : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_contains_point : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_with_geometry : Proc(ID2D1Geometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT)
+    getter simplify : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter tessellate : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter combine_with_geometry : Proc(ID2D1Geometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter outline : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter compute_area : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_length : Proc(ID2D1Geometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_at_length : Proc(ID2D1Geometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter widen : Proc(ID2D1Geometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_bounds, @get_widened_bounds, @stroke_contains_point, @fill_contains_point, @compare_with_geometry, @simplify, @tessellate, @combine_with_geometry, @outline, @compute_area, @compute_length, @compute_point_at_length, @widen)
+    end
+  end
 
   @[Extern]
-  record ID2D1Geometry, lpVtbl : ID2D1GeometryVtable* do
+  struct ID2D1Geometry
     GUID = LibC::GUID.new(0x2cd906a1_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1GeometryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Geometry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2202,31 +2246,35 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1RectangleGeometryVtable,
-    query_interface : Proc(ID2D1RectangleGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1RectangleGeometry*, UInt32),
-    release : Proc(ID2D1RectangleGeometry*, UInt32),
-    get_factory : Proc(ID2D1RectangleGeometry*, Void**, Void),
-    get_bounds : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_widened_bounds : Proc(ID2D1RectangleGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    stroke_contains_point : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_contains_point : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_with_geometry : Proc(ID2D1RectangleGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT),
-    simplify : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    tessellate : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    combine_with_geometry : Proc(ID2D1RectangleGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    outline : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    compute_area : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_length : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_point_at_length : Proc(ID2D1RectangleGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    widen : Proc(ID2D1RectangleGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    get_rect : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
-
+  struct ID2D1RectangleGeometryVtable
+    getter query_interface : Proc(ID2D1RectangleGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1RectangleGeometry*, UInt32)
+    getter release : Proc(ID2D1RectangleGeometry*, UInt32)
+    getter get_factory : Proc(ID2D1RectangleGeometry*, Void**, Void)
+    getter get_bounds : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_widened_bounds : Proc(ID2D1RectangleGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter stroke_contains_point : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_contains_point : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_with_geometry : Proc(ID2D1RectangleGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT)
+    getter simplify : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter tessellate : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter combine_with_geometry : Proc(ID2D1RectangleGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter outline : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter compute_area : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_length : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_at_length : Proc(ID2D1RectangleGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter widen : Proc(ID2D1RectangleGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_rect : Proc(ID2D1RectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_bounds, @get_widened_bounds, @stroke_contains_point, @fill_contains_point, @compare_with_geometry, @simplify, @tessellate, @combine_with_geometry, @outline, @compute_area, @compute_length, @compute_point_at_length, @widen, @get_rect)
+    end
+  end
 
   @[Extern]
-  record ID2D1RectangleGeometry, lpVtbl : ID2D1RectangleGeometryVtable* do
+  struct ID2D1RectangleGeometry
     GUID = LibC::GUID.new(0x2cd906a2_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1RectangleGeometryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1RectangleGeometry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2285,31 +2333,35 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1RoundedRectangleGeometryVtable,
-    query_interface : Proc(ID2D1RoundedRectangleGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1RoundedRectangleGeometry*, UInt32),
-    release : Proc(ID2D1RoundedRectangleGeometry*, UInt32),
-    get_factory : Proc(ID2D1RoundedRectangleGeometry*, Void**, Void),
-    get_bounds : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_widened_bounds : Proc(ID2D1RoundedRectangleGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    stroke_contains_point : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_contains_point : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_with_geometry : Proc(ID2D1RoundedRectangleGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT),
-    simplify : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    tessellate : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    combine_with_geometry : Proc(ID2D1RoundedRectangleGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    outline : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    compute_area : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_length : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_point_at_length : Proc(ID2D1RoundedRectangleGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    widen : Proc(ID2D1RoundedRectangleGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    get_rounded_rect : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void)
-
+  struct ID2D1RoundedRectangleGeometryVtable
+    getter query_interface : Proc(ID2D1RoundedRectangleGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1RoundedRectangleGeometry*, UInt32)
+    getter release : Proc(ID2D1RoundedRectangleGeometry*, UInt32)
+    getter get_factory : Proc(ID2D1RoundedRectangleGeometry*, Void**, Void)
+    getter get_bounds : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_widened_bounds : Proc(ID2D1RoundedRectangleGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter stroke_contains_point : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_contains_point : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_with_geometry : Proc(ID2D1RoundedRectangleGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT)
+    getter simplify : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter tessellate : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter combine_with_geometry : Proc(ID2D1RoundedRectangleGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter outline : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter compute_area : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_length : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_at_length : Proc(ID2D1RoundedRectangleGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter widen : Proc(ID2D1RoundedRectangleGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_rounded_rect : Proc(ID2D1RoundedRectangleGeometry*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_bounds, @get_widened_bounds, @stroke_contains_point, @fill_contains_point, @compare_with_geometry, @simplify, @tessellate, @combine_with_geometry, @outline, @compute_area, @compute_length, @compute_point_at_length, @widen, @get_rounded_rect)
+    end
+  end
 
   @[Extern]
-  record ID2D1RoundedRectangleGeometry, lpVtbl : ID2D1RoundedRectangleGeometryVtable* do
+  struct ID2D1RoundedRectangleGeometry
     GUID = LibC::GUID.new(0x2cd906a3_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1RoundedRectangleGeometryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1RoundedRectangleGeometry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2368,31 +2420,35 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1EllipseGeometryVtable,
-    query_interface : Proc(ID2D1EllipseGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1EllipseGeometry*, UInt32),
-    release : Proc(ID2D1EllipseGeometry*, UInt32),
-    get_factory : Proc(ID2D1EllipseGeometry*, Void**, Void),
-    get_bounds : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_widened_bounds : Proc(ID2D1EllipseGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    stroke_contains_point : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_contains_point : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_with_geometry : Proc(ID2D1EllipseGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT),
-    simplify : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    tessellate : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    combine_with_geometry : Proc(ID2D1EllipseGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    outline : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    compute_area : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_length : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_point_at_length : Proc(ID2D1EllipseGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    widen : Proc(ID2D1EllipseGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    get_ellipse : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void)
-
+  struct ID2D1EllipseGeometryVtable
+    getter query_interface : Proc(ID2D1EllipseGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1EllipseGeometry*, UInt32)
+    getter release : Proc(ID2D1EllipseGeometry*, UInt32)
+    getter get_factory : Proc(ID2D1EllipseGeometry*, Void**, Void)
+    getter get_bounds : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_widened_bounds : Proc(ID2D1EllipseGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter stroke_contains_point : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_contains_point : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_with_geometry : Proc(ID2D1EllipseGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT)
+    getter simplify : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter tessellate : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter combine_with_geometry : Proc(ID2D1EllipseGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter outline : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter compute_area : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_length : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_at_length : Proc(ID2D1EllipseGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter widen : Proc(ID2D1EllipseGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ellipse : Proc(ID2D1EllipseGeometry*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_bounds, @get_widened_bounds, @stroke_contains_point, @fill_contains_point, @compare_with_geometry, @simplify, @tessellate, @combine_with_geometry, @outline, @compute_area, @compute_length, @compute_point_at_length, @widen, @get_ellipse)
+    end
+  end
 
   @[Extern]
-  record ID2D1EllipseGeometry, lpVtbl : ID2D1EllipseGeometryVtable* do
+  struct ID2D1EllipseGeometry
     GUID = LibC::GUID.new(0x2cd906a4_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1EllipseGeometryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1EllipseGeometry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2451,33 +2507,37 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GeometryGroupVtable,
-    query_interface : Proc(ID2D1GeometryGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GeometryGroup*, UInt32),
-    release : Proc(ID2D1GeometryGroup*, UInt32),
-    get_factory : Proc(ID2D1GeometryGroup*, Void**, Void),
-    get_bounds : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_widened_bounds : Proc(ID2D1GeometryGroup*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    stroke_contains_point : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_contains_point : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_with_geometry : Proc(ID2D1GeometryGroup*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT),
-    simplify : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    tessellate : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    combine_with_geometry : Proc(ID2D1GeometryGroup*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    outline : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    compute_area : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_length : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_point_at_length : Proc(ID2D1GeometryGroup*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    widen : Proc(ID2D1GeometryGroup*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    get_fill_mode : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE),
-    get_source_geometry_count : Proc(ID2D1GeometryGroup*, UInt32),
-    get_source_geometries : Proc(ID2D1GeometryGroup*, Void**, UInt32, Void)
-
+  struct ID2D1GeometryGroupVtable
+    getter query_interface : Proc(ID2D1GeometryGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GeometryGroup*, UInt32)
+    getter release : Proc(ID2D1GeometryGroup*, UInt32)
+    getter get_factory : Proc(ID2D1GeometryGroup*, Void**, Void)
+    getter get_bounds : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_widened_bounds : Proc(ID2D1GeometryGroup*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter stroke_contains_point : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_contains_point : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_with_geometry : Proc(ID2D1GeometryGroup*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT)
+    getter simplify : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter tessellate : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter combine_with_geometry : Proc(ID2D1GeometryGroup*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter outline : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter compute_area : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_length : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_at_length : Proc(ID2D1GeometryGroup*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter widen : Proc(ID2D1GeometryGroup*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fill_mode : Proc(ID2D1GeometryGroup*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE)
+    getter get_source_geometry_count : Proc(ID2D1GeometryGroup*, UInt32)
+    getter get_source_geometries : Proc(ID2D1GeometryGroup*, Void**, UInt32, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_bounds, @get_widened_bounds, @stroke_contains_point, @fill_contains_point, @compare_with_geometry, @simplify, @tessellate, @combine_with_geometry, @outline, @compute_area, @compute_length, @compute_point_at_length, @widen, @get_fill_mode, @get_source_geometry_count, @get_source_geometries)
+    end
+  end
 
   @[Extern]
-  record ID2D1GeometryGroup, lpVtbl : ID2D1GeometryGroupVtable* do
+  struct ID2D1GeometryGroup
     GUID = LibC::GUID.new(0x2cd906a6_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1GeometryGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GeometryGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2542,32 +2602,36 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1TransformedGeometryVtable,
-    query_interface : Proc(ID2D1TransformedGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1TransformedGeometry*, UInt32),
-    release : Proc(ID2D1TransformedGeometry*, UInt32),
-    get_factory : Proc(ID2D1TransformedGeometry*, Void**, Void),
-    get_bounds : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_widened_bounds : Proc(ID2D1TransformedGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    stroke_contains_point : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_contains_point : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_with_geometry : Proc(ID2D1TransformedGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT),
-    simplify : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    tessellate : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    combine_with_geometry : Proc(ID2D1TransformedGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    outline : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    compute_area : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_length : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_point_at_length : Proc(ID2D1TransformedGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    widen : Proc(ID2D1TransformedGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    get_source_geometry : Proc(ID2D1TransformedGeometry*, Void**, Void),
-    get_transform : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
-
+  struct ID2D1TransformedGeometryVtable
+    getter query_interface : Proc(ID2D1TransformedGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1TransformedGeometry*, UInt32)
+    getter release : Proc(ID2D1TransformedGeometry*, UInt32)
+    getter get_factory : Proc(ID2D1TransformedGeometry*, Void**, Void)
+    getter get_bounds : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_widened_bounds : Proc(ID2D1TransformedGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter stroke_contains_point : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_contains_point : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_with_geometry : Proc(ID2D1TransformedGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT)
+    getter simplify : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter tessellate : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter combine_with_geometry : Proc(ID2D1TransformedGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter outline : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter compute_area : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_length : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_at_length : Proc(ID2D1TransformedGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter widen : Proc(ID2D1TransformedGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_source_geometry : Proc(ID2D1TransformedGeometry*, Void**, Void)
+    getter get_transform : Proc(ID2D1TransformedGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_bounds, @get_widened_bounds, @stroke_contains_point, @fill_contains_point, @compare_with_geometry, @simplify, @tessellate, @combine_with_geometry, @outline, @compute_area, @compute_length, @compute_point_at_length, @widen, @get_source_geometry, @get_transform)
+    end
+  end
 
   @[Extern]
-  record ID2D1TransformedGeometry, lpVtbl : ID2D1TransformedGeometryVtable* do
+  struct ID2D1TransformedGeometry
     GUID = LibC::GUID.new(0x2cd906bb_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1TransformedGeometryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1TransformedGeometry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2629,28 +2693,32 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GeometrySinkVtable,
-    query_interface : Proc(ID2D1GeometrySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GeometrySink*, UInt32),
-    release : Proc(ID2D1GeometrySink*, UInt32),
-    set_fill_mode : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void),
-    set_segment_flags : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_PATH_SEGMENT, Void),
-    begin_figure : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D1_FIGURE_BEGIN, Void),
-    add_lines : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, Void),
-    add_beziers : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_BEZIER_SEGMENT*, UInt32, Void),
-    end_figure : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_FIGURE_END, Void),
-    close : Proc(ID2D1GeometrySink*, Win32cr::Foundation::HRESULT),
-    add_line : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void),
-    add_bezier : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_BEZIER_SEGMENT*, Void),
-    add_quadratic_bezier : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::D2D1_QUADRATIC_BEZIER_SEGMENT*, Void),
-    add_quadratic_beziers : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::D2D1_QUADRATIC_BEZIER_SEGMENT*, UInt32, Void),
-    add_arc : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::D2D1_ARC_SEGMENT*, Void)
-
+  struct ID2D1GeometrySinkVtable
+    getter query_interface : Proc(ID2D1GeometrySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GeometrySink*, UInt32)
+    getter release : Proc(ID2D1GeometrySink*, UInt32)
+    getter set_fill_mode : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void)
+    getter set_segment_flags : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_PATH_SEGMENT, Void)
+    getter begin_figure : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D1_FIGURE_BEGIN, Void)
+    getter add_lines : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, Void)
+    getter add_beziers : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_BEZIER_SEGMENT*, UInt32, Void)
+    getter end_figure : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_FIGURE_END, Void)
+    getter close : Proc(ID2D1GeometrySink*, Win32cr::Foundation::HRESULT)
+    getter add_line : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void)
+    getter add_bezier : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::Common::D2D1_BEZIER_SEGMENT*, Void)
+    getter add_quadratic_bezier : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::D2D1_QUADRATIC_BEZIER_SEGMENT*, Void)
+    getter add_quadratic_beziers : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::D2D1_QUADRATIC_BEZIER_SEGMENT*, UInt32, Void)
+    getter add_arc : Proc(ID2D1GeometrySink*, Win32cr::Graphics::Direct2D::D2D1_ARC_SEGMENT*, Void)
+    def initialize(@query_interface, @add_ref, @release, @set_fill_mode, @set_segment_flags, @begin_figure, @add_lines, @add_beziers, @end_figure, @close, @add_line, @add_bezier, @add_quadratic_bezier, @add_quadratic_beziers, @add_arc)
+    end
+  end
 
   @[Extern]
-  record ID2D1GeometrySink, lpVtbl : ID2D1GeometrySinkVtable* do
+  struct ID2D1GeometrySink
     GUID = LibC::GUID.new(0x2cd9069f_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1GeometrySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GeometrySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2700,18 +2768,22 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1TessellationSinkVtable,
-    query_interface : Proc(ID2D1TessellationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1TessellationSink*, UInt32),
-    release : Proc(ID2D1TessellationSink*, UInt32),
-    add_triangles : Proc(ID2D1TessellationSink*, Win32cr::Graphics::Direct2D::D2D1_TRIANGLE*, UInt32, Void),
-    close : Proc(ID2D1TessellationSink*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1TessellationSinkVtable
+    getter query_interface : Proc(ID2D1TessellationSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1TessellationSink*, UInt32)
+    getter release : Proc(ID2D1TessellationSink*, UInt32)
+    getter add_triangles : Proc(ID2D1TessellationSink*, Win32cr::Graphics::Direct2D::D2D1_TRIANGLE*, UInt32, Void)
+    getter close : Proc(ID2D1TessellationSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_triangles, @close)
+    end
+  end
 
   @[Extern]
-  record ID2D1TessellationSink, lpVtbl : ID2D1TessellationSinkVtable* do
+  struct ID2D1TessellationSink
     GUID = LibC::GUID.new(0x2cd906c1_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1TessellationSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1TessellationSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2731,34 +2803,38 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1PathGeometryVtable,
-    query_interface : Proc(ID2D1PathGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1PathGeometry*, UInt32),
-    release : Proc(ID2D1PathGeometry*, UInt32),
-    get_factory : Proc(ID2D1PathGeometry*, Void**, Void),
-    get_bounds : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_widened_bounds : Proc(ID2D1PathGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    stroke_contains_point : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_contains_point : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_with_geometry : Proc(ID2D1PathGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT),
-    simplify : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    tessellate : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    combine_with_geometry : Proc(ID2D1PathGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    outline : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    compute_area : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_length : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_point_at_length : Proc(ID2D1PathGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    widen : Proc(ID2D1PathGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    open : Proc(ID2D1PathGeometry*, Void**, Win32cr::Foundation::HRESULT),
-    stream : Proc(ID2D1PathGeometry*, Void*, Win32cr::Foundation::HRESULT),
-    get_segment_count : Proc(ID2D1PathGeometry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_figure_count : Proc(ID2D1PathGeometry*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1PathGeometryVtable
+    getter query_interface : Proc(ID2D1PathGeometry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1PathGeometry*, UInt32)
+    getter release : Proc(ID2D1PathGeometry*, UInt32)
+    getter get_factory : Proc(ID2D1PathGeometry*, Void**, Void)
+    getter get_bounds : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_widened_bounds : Proc(ID2D1PathGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter stroke_contains_point : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_contains_point : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_with_geometry : Proc(ID2D1PathGeometry*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT)
+    getter simplify : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter tessellate : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter combine_with_geometry : Proc(ID2D1PathGeometry*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter outline : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter compute_area : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_length : Proc(ID2D1PathGeometry*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_at_length : Proc(ID2D1PathGeometry*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter widen : Proc(ID2D1PathGeometry*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(ID2D1PathGeometry*, Void**, Win32cr::Foundation::HRESULT)
+    getter stream : Proc(ID2D1PathGeometry*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_segment_count : Proc(ID2D1PathGeometry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_figure_count : Proc(ID2D1PathGeometry*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_bounds, @get_widened_bounds, @stroke_contains_point, @fill_contains_point, @compare_with_geometry, @simplify, @tessellate, @combine_with_geometry, @outline, @compute_area, @compute_length, @compute_point_at_length, @widen, @open, @stream, @get_segment_count, @get_figure_count)
+    end
+  end
 
   @[Extern]
-  record ID2D1PathGeometry, lpVtbl : ID2D1PathGeometryVtable* do
+  struct ID2D1PathGeometry
     GUID = LibC::GUID.new(0x2cd906a5_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1PathGeometryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1PathGeometry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2826,18 +2902,22 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1MeshVtable,
-    query_interface : Proc(ID2D1Mesh*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Mesh*, UInt32),
-    release : Proc(ID2D1Mesh*, UInt32),
-    get_factory : Proc(ID2D1Mesh*, Void**, Void),
-    open : Proc(ID2D1Mesh*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1MeshVtable
+    getter query_interface : Proc(ID2D1Mesh*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Mesh*, UInt32)
+    getter release : Proc(ID2D1Mesh*, UInt32)
+    getter get_factory : Proc(ID2D1Mesh*, Void**, Void)
+    getter open : Proc(ID2D1Mesh*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @open)
+    end
+  end
 
   @[Extern]
-  record ID2D1Mesh, lpVtbl : ID2D1MeshVtable* do
+  struct ID2D1Mesh
     GUID = LibC::GUID.new(0x2cd906c2_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1MeshVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Mesh*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2857,18 +2937,22 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1LayerVtable,
-    query_interface : Proc(ID2D1Layer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Layer*, UInt32),
-    release : Proc(ID2D1Layer*, UInt32),
-    get_factory : Proc(ID2D1Layer*, Void**, Void),
-    get_size : Proc(ID2D1Layer*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
-
+  struct ID2D1LayerVtable
+    getter query_interface : Proc(ID2D1Layer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Layer*, UInt32)
+    getter release : Proc(ID2D1Layer*, UInt32)
+    getter get_factory : Proc(ID2D1Layer*, Void**, Void)
+    getter get_size : Proc(ID2D1Layer*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_size)
+    end
+  end
 
   @[Extern]
-  record ID2D1Layer, lpVtbl : ID2D1LayerVtable* do
+  struct ID2D1Layer
     GUID = LibC::GUID.new(0x2cd9069b_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1LayerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Layer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2888,21 +2972,25 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DrawingStateBlockVtable,
-    query_interface : Proc(ID2D1DrawingStateBlock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DrawingStateBlock*, UInt32),
-    release : Proc(ID2D1DrawingStateBlock*, UInt32),
-    get_factory : Proc(ID2D1DrawingStateBlock*, Void**, Void),
-    get_description : Proc(ID2D1DrawingStateBlock*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void),
-    set_description : Proc(ID2D1DrawingStateBlock*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void),
-    set_text_rendering_params : Proc(ID2D1DrawingStateBlock*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DrawingStateBlock*, Void**, Void)
-
+  struct ID2D1DrawingStateBlockVtable
+    getter query_interface : Proc(ID2D1DrawingStateBlock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DrawingStateBlock*, UInt32)
+    getter release : Proc(ID2D1DrawingStateBlock*, UInt32)
+    getter get_factory : Proc(ID2D1DrawingStateBlock*, Void**, Void)
+    getter get_description : Proc(ID2D1DrawingStateBlock*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void)
+    getter set_description : Proc(ID2D1DrawingStateBlock*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void)
+    getter set_text_rendering_params : Proc(ID2D1DrawingStateBlock*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DrawingStateBlock*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_description, @set_description, @set_text_rendering_params, @get_text_rendering_params)
+    end
+  end
 
   @[Extern]
-  record ID2D1DrawingStateBlock, lpVtbl : ID2D1DrawingStateBlockVtable* do
+  struct ID2D1DrawingStateBlock
     GUID = LibC::GUID.new(0x28506e39_u32, 0xebf6_u16, 0x46a1_u16, StaticArray[0xbb_u8, 0x47_u8, 0xfd_u8, 0x85_u8, 0x56_u8, 0x5a_u8, 0xb9_u8, 0x57_u8])
+    getter lpVtbl : ID2D1DrawingStateBlockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DrawingStateBlock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2931,70 +3019,74 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1RenderTargetVtable,
-    query_interface : Proc(ID2D1RenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1RenderTarget*, UInt32),
-    release : Proc(ID2D1RenderTarget*, UInt32),
-    get_factory : Proc(ID2D1RenderTarget*, Void**, Void),
-    create_bitmap : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap : Proc(ID2D1RenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1RenderTarget*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush : Proc(ID2D1RenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1RenderTarget*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1RenderTarget*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1RenderTarget*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1RenderTarget*, Void*, Void*, Void),
-    fill_opacity_mask : Proc(ID2D1RenderTarget*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap : Proc(ID2D1RenderTarget*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text : Proc(ID2D1RenderTarget*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1RenderTarget*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1RenderTarget*, Void**, Void),
-    set_tags : Proc(ID2D1RenderTarget*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1RenderTarget*, UInt64*, UInt64*, Void),
-    push_layer : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1RenderTarget*, Void),
-    flush : Proc(ID2D1RenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1RenderTarget*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1RenderTarget*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1RenderTarget*, Void),
-    clear : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1RenderTarget*, Void),
-    end_draw : Proc(ID2D1RenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1RenderTarget*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1RenderTarget*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1RenderTarget*, UInt32),
-    is_supported : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
-
+  struct ID2D1RenderTargetVtable
+    getter query_interface : Proc(ID2D1RenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1RenderTarget*, UInt32)
+    getter release : Proc(ID2D1RenderTarget*, UInt32)
+    getter get_factory : Proc(ID2D1RenderTarget*, Void**, Void)
+    getter create_bitmap : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap : Proc(ID2D1RenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1RenderTarget*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush : Proc(ID2D1RenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1RenderTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1RenderTarget*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1RenderTarget*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1RenderTarget*, Void*, Void*, Void)
+    getter fill_opacity_mask : Proc(ID2D1RenderTarget*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap : Proc(ID2D1RenderTarget*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text : Proc(ID2D1RenderTarget*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1RenderTarget*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1RenderTarget*, Void**, Void)
+    getter set_tags : Proc(ID2D1RenderTarget*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1RenderTarget*, UInt64*, UInt64*, Void)
+    getter push_layer : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1RenderTarget*, Void)
+    getter flush : Proc(ID2D1RenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1RenderTarget*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1RenderTarget*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1RenderTarget*, Void)
+    getter clear : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1RenderTarget*, Void)
+    getter end_draw : Proc(ID2D1RenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1RenderTarget*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1RenderTarget*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1RenderTarget*, UInt32)
+    getter is_supported : Proc(ID2D1RenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap, @create_bitmap_from_wic_bitmap, @create_shared_bitmap, @create_bitmap_brush, @create_solid_color_brush, @create_gradient_stop_collection, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask, @draw_bitmap, @draw_text, @draw_text_layout, @draw_glyph_run, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported)
+    end
+  end
 
   @[Extern]
-  record ID2D1RenderTarget, lpVtbl : ID2D1RenderTargetVtable* do
+  struct ID2D1RenderTarget
     GUID = LibC::GUID.new(0x2cd90694_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1RenderTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1RenderTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3170,71 +3262,75 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1BitmapRenderTargetVtable,
-    query_interface : Proc(ID2D1BitmapRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1BitmapRenderTarget*, UInt32),
-    release : Proc(ID2D1BitmapRenderTarget*, UInt32),
-    get_factory : Proc(ID2D1BitmapRenderTarget*, Void**, Void),
-    create_bitmap : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap : Proc(ID2D1BitmapRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1BitmapRenderTarget*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush : Proc(ID2D1BitmapRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1BitmapRenderTarget*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1BitmapRenderTarget*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1BitmapRenderTarget*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1BitmapRenderTarget*, Void*, Void*, Void),
-    fill_opacity_mask : Proc(ID2D1BitmapRenderTarget*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap : Proc(ID2D1BitmapRenderTarget*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text : Proc(ID2D1BitmapRenderTarget*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1BitmapRenderTarget*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1BitmapRenderTarget*, Void**, Void),
-    set_tags : Proc(ID2D1BitmapRenderTarget*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1BitmapRenderTarget*, UInt64*, UInt64*, Void),
-    push_layer : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1BitmapRenderTarget*, Void),
-    flush : Proc(ID2D1BitmapRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1BitmapRenderTarget*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1BitmapRenderTarget*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1BitmapRenderTarget*, Void),
-    clear : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1BitmapRenderTarget*, Void),
-    end_draw : Proc(ID2D1BitmapRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1BitmapRenderTarget*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1BitmapRenderTarget*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1BitmapRenderTarget*, UInt32),
-    is_supported : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    get_bitmap : Proc(ID2D1BitmapRenderTarget*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1BitmapRenderTargetVtable
+    getter query_interface : Proc(ID2D1BitmapRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1BitmapRenderTarget*, UInt32)
+    getter release : Proc(ID2D1BitmapRenderTarget*, UInt32)
+    getter get_factory : Proc(ID2D1BitmapRenderTarget*, Void**, Void)
+    getter create_bitmap : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap : Proc(ID2D1BitmapRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1BitmapRenderTarget*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush : Proc(ID2D1BitmapRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1BitmapRenderTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1BitmapRenderTarget*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1BitmapRenderTarget*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1BitmapRenderTarget*, Void*, Void*, Void)
+    getter fill_opacity_mask : Proc(ID2D1BitmapRenderTarget*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap : Proc(ID2D1BitmapRenderTarget*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text : Proc(ID2D1BitmapRenderTarget*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1BitmapRenderTarget*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1BitmapRenderTarget*, Void**, Void)
+    getter set_tags : Proc(ID2D1BitmapRenderTarget*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1BitmapRenderTarget*, UInt64*, UInt64*, Void)
+    getter push_layer : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1BitmapRenderTarget*, Void)
+    getter flush : Proc(ID2D1BitmapRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1BitmapRenderTarget*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1BitmapRenderTarget*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1BitmapRenderTarget*, Void)
+    getter clear : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1BitmapRenderTarget*, Void)
+    getter end_draw : Proc(ID2D1BitmapRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1BitmapRenderTarget*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1BitmapRenderTarget*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1BitmapRenderTarget*, UInt32)
+    getter is_supported : Proc(ID2D1BitmapRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter get_bitmap : Proc(ID2D1BitmapRenderTarget*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap, @create_bitmap_from_wic_bitmap, @create_shared_bitmap, @create_bitmap_brush, @create_solid_color_brush, @create_gradient_stop_collection, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask, @draw_bitmap, @draw_text, @draw_text_layout, @draw_glyph_run, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @get_bitmap)
+    end
+  end
 
   @[Extern]
-  record ID2D1BitmapRenderTarget, lpVtbl : ID2D1BitmapRenderTargetVtable* do
+  struct ID2D1BitmapRenderTarget
     GUID = LibC::GUID.new(0x2cd90695_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1BitmapRenderTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1BitmapRenderTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3413,73 +3509,77 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1HwndRenderTargetVtable,
-    query_interface : Proc(ID2D1HwndRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1HwndRenderTarget*, UInt32),
-    release : Proc(ID2D1HwndRenderTarget*, UInt32),
-    get_factory : Proc(ID2D1HwndRenderTarget*, Void**, Void),
-    create_bitmap : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap : Proc(ID2D1HwndRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1HwndRenderTarget*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush : Proc(ID2D1HwndRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1HwndRenderTarget*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1HwndRenderTarget*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1HwndRenderTarget*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1HwndRenderTarget*, Void*, Void*, Void),
-    fill_opacity_mask : Proc(ID2D1HwndRenderTarget*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap : Proc(ID2D1HwndRenderTarget*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text : Proc(ID2D1HwndRenderTarget*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1HwndRenderTarget*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1HwndRenderTarget*, Void**, Void),
-    set_tags : Proc(ID2D1HwndRenderTarget*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1HwndRenderTarget*, UInt64*, UInt64*, Void),
-    push_layer : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1HwndRenderTarget*, Void),
-    flush : Proc(ID2D1HwndRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1HwndRenderTarget*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1HwndRenderTarget*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1HwndRenderTarget*, Void),
-    clear : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1HwndRenderTarget*, Void),
-    end_draw : Proc(ID2D1HwndRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1HwndRenderTarget*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1HwndRenderTarget*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1HwndRenderTarget*, UInt32),
-    is_supported : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    check_window_state : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_WINDOW_STATE),
-    resize : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Foundation::HRESULT),
-    get_hwnd : Proc(ID2D1HwndRenderTarget*, Win32cr::Foundation::HWND)
-
+  struct ID2D1HwndRenderTargetVtable
+    getter query_interface : Proc(ID2D1HwndRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1HwndRenderTarget*, UInt32)
+    getter release : Proc(ID2D1HwndRenderTarget*, UInt32)
+    getter get_factory : Proc(ID2D1HwndRenderTarget*, Void**, Void)
+    getter create_bitmap : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap : Proc(ID2D1HwndRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1HwndRenderTarget*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush : Proc(ID2D1HwndRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1HwndRenderTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1HwndRenderTarget*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1HwndRenderTarget*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1HwndRenderTarget*, Void*, Void*, Void)
+    getter fill_opacity_mask : Proc(ID2D1HwndRenderTarget*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap : Proc(ID2D1HwndRenderTarget*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text : Proc(ID2D1HwndRenderTarget*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1HwndRenderTarget*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1HwndRenderTarget*, Void**, Void)
+    getter set_tags : Proc(ID2D1HwndRenderTarget*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1HwndRenderTarget*, UInt64*, UInt64*, Void)
+    getter push_layer : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1HwndRenderTarget*, Void)
+    getter flush : Proc(ID2D1HwndRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1HwndRenderTarget*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1HwndRenderTarget*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1HwndRenderTarget*, Void)
+    getter clear : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1HwndRenderTarget*, Void)
+    getter end_draw : Proc(ID2D1HwndRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1HwndRenderTarget*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1HwndRenderTarget*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1HwndRenderTarget*, UInt32)
+    getter is_supported : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter check_window_state : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_WINDOW_STATE)
+    getter resize : Proc(ID2D1HwndRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Foundation::HRESULT)
+    getter get_hwnd : Proc(ID2D1HwndRenderTarget*, Win32cr::Foundation::HWND)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap, @create_bitmap_from_wic_bitmap, @create_shared_bitmap, @create_bitmap_brush, @create_solid_color_brush, @create_gradient_stop_collection, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask, @draw_bitmap, @draw_text, @draw_text_layout, @draw_glyph_run, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @check_window_state, @resize, @get_hwnd)
+    end
+  end
 
   @[Extern]
-  record ID2D1HwndRenderTarget, lpVtbl : ID2D1HwndRenderTargetVtable* do
+  struct ID2D1HwndRenderTarget
     GUID = LibC::GUID.new(0x2cd90698_u32, 0x12e2_u16, 0x11dc_u16, StaticArray[0x9f_u8, 0xed_u8, 0x0_u8, 0x11_u8, 0x43_u8, 0xa0_u8, 0x55_u8, 0xf9_u8])
+    getter lpVtbl : ID2D1HwndRenderTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1HwndRenderTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3664,18 +3764,22 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GdiInteropRenderTargetVtable,
-    query_interface : Proc(ID2D1GdiInteropRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GdiInteropRenderTarget*, UInt32),
-    release : Proc(ID2D1GdiInteropRenderTarget*, UInt32),
-    get_dc : Proc(ID2D1GdiInteropRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_DC_INITIALIZE_MODE, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT),
-    release_dc : Proc(ID2D1GdiInteropRenderTarget*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1GdiInteropRenderTargetVtable
+    getter query_interface : Proc(ID2D1GdiInteropRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GdiInteropRenderTarget*, UInt32)
+    getter release : Proc(ID2D1GdiInteropRenderTarget*, UInt32)
+    getter get_dc : Proc(ID2D1GdiInteropRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_DC_INITIALIZE_MODE, Win32cr::Graphics::Gdi::HDC*, Win32cr::Foundation::HRESULT)
+    getter release_dc : Proc(ID2D1GdiInteropRenderTarget*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dc, @release_dc)
+    end
+  end
 
   @[Extern]
-  record ID2D1GdiInteropRenderTarget, lpVtbl : ID2D1GdiInteropRenderTargetVtable* do
+  struct ID2D1GdiInteropRenderTarget
     GUID = LibC::GUID.new(0xe0db51c3_u32, 0x6f77_u16, 0x4bae_u16, StaticArray[0xb3_u8, 0xd5_u8, 0xe4_u8, 0x75_u8, 0x9_u8, 0xb3_u8, 0x58_u8, 0x38_u8])
+    getter lpVtbl : ID2D1GdiInteropRenderTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GdiInteropRenderTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3695,71 +3799,75 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DCRenderTargetVtable,
-    query_interface : Proc(ID2D1DCRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DCRenderTarget*, UInt32),
-    release : Proc(ID2D1DCRenderTarget*, UInt32),
-    get_factory : Proc(ID2D1DCRenderTarget*, Void**, Void),
-    create_bitmap : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap : Proc(ID2D1DCRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DCRenderTarget*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush : Proc(ID2D1DCRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DCRenderTarget*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DCRenderTarget*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DCRenderTarget*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DCRenderTarget*, Void*, Void*, Void),
-    fill_opacity_mask : Proc(ID2D1DCRenderTarget*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap : Proc(ID2D1DCRenderTarget*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text : Proc(ID2D1DCRenderTarget*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DCRenderTarget*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DCRenderTarget*, Void**, Void),
-    set_tags : Proc(ID2D1DCRenderTarget*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DCRenderTarget*, UInt64*, UInt64*, Void),
-    push_layer : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DCRenderTarget*, Void),
-    flush : Proc(ID2D1DCRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DCRenderTarget*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DCRenderTarget*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DCRenderTarget*, Void),
-    clear : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DCRenderTarget*, Void),
-    end_draw : Proc(ID2D1DCRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DCRenderTarget*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DCRenderTarget*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DCRenderTarget*, UInt32),
-    is_supported : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    bind_dc : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1DCRenderTargetVtable
+    getter query_interface : Proc(ID2D1DCRenderTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DCRenderTarget*, UInt32)
+    getter release : Proc(ID2D1DCRenderTarget*, UInt32)
+    getter get_factory : Proc(ID2D1DCRenderTarget*, Void**, Void)
+    getter create_bitmap : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap : Proc(ID2D1DCRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DCRenderTarget*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush : Proc(ID2D1DCRenderTarget*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DCRenderTarget*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DCRenderTarget*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DCRenderTarget*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DCRenderTarget*, Void*, Void*, Void)
+    getter fill_opacity_mask : Proc(ID2D1DCRenderTarget*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap : Proc(ID2D1DCRenderTarget*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text : Proc(ID2D1DCRenderTarget*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DCRenderTarget*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DCRenderTarget*, Void**, Void)
+    getter set_tags : Proc(ID2D1DCRenderTarget*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DCRenderTarget*, UInt64*, UInt64*, Void)
+    getter push_layer : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DCRenderTarget*, Void)
+    getter flush : Proc(ID2D1DCRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DCRenderTarget*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DCRenderTarget*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DCRenderTarget*, Void)
+    getter clear : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DCRenderTarget*, Void)
+    getter end_draw : Proc(ID2D1DCRenderTarget*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DCRenderTarget*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DCRenderTarget*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DCRenderTarget*, UInt32)
+    getter is_supported : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter bind_dc : Proc(ID2D1DCRenderTarget*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap, @create_bitmap_from_wic_bitmap, @create_shared_bitmap, @create_bitmap_brush, @create_solid_color_brush, @create_gradient_stop_collection, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask, @draw_bitmap, @draw_text, @draw_text_layout, @draw_glyph_run, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @bind_dc)
+    end
+  end
 
   @[Extern]
-  record ID2D1DCRenderTarget, lpVtbl : ID2D1DCRenderTargetVtable* do
+  struct ID2D1DCRenderTarget
     GUID = LibC::GUID.new(0x1c51bc64_u32, 0xde61_u16, 0x46fd_u16, StaticArray[0x98_u8, 0x99_u8, 0x63_u8, 0xa5_u8, 0xd8_u8, 0xf0_u8, 0x39_u8, 0x50_u8])
+    getter lpVtbl : ID2D1DCRenderTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DCRenderTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3938,30 +4046,34 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1FactoryVtable,
-    query_interface : Proc(ID2D1Factory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory*, UInt32),
-    release : Proc(ID2D1Factory*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry : Proc(ID2D1Factory*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1FactoryVtable
+    getter query_interface : Proc(ID2D1Factory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory*, UInt32)
+    getter release : Proc(ID2D1Factory*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry : Proc(ID2D1Factory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry, @create_stroke_style, @create_drawing_state_block, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory, lpVtbl : ID2D1FactoryVtable* do
+  struct ID2D1Factory
     GUID = LibC::GUID.new(0x6152247_u32, 0x6f50_u16, 0x465a_u16, StaticArray[0x92_u8, 0x45_u8, 0x11_u8, 0x8b_u8, 0xfd_u8, 0x3b_u8, 0x60_u8, 0x7_u8])
+    getter lpVtbl : ID2D1FactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4017,17 +4129,21 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GdiMetafileSinkVtable,
-    query_interface : Proc(ID2D1GdiMetafileSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GdiMetafileSink*, UInt32),
-    release : Proc(ID2D1GdiMetafileSink*, UInt32),
-    process_record : Proc(ID2D1GdiMetafileSink*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1GdiMetafileSinkVtable
+    getter query_interface : Proc(ID2D1GdiMetafileSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GdiMetafileSink*, UInt32)
+    getter release : Proc(ID2D1GdiMetafileSink*, UInt32)
+    getter process_record : Proc(ID2D1GdiMetafileSink*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @process_record)
+    end
+  end
 
   @[Extern]
-  record ID2D1GdiMetafileSink, lpVtbl : ID2D1GdiMetafileSinkVtable* do
+  struct ID2D1GdiMetafileSink
     GUID = LibC::GUID.new(0x82237326_u32, 0x8111_u16, 0x4f7c_u16, StaticArray[0xbc_u8, 0xf4_u8, 0xb5_u8, 0xc1_u8, 0x17_u8, 0x55_u8, 0x64_u8, 0xfe_u8])
+    getter lpVtbl : ID2D1GdiMetafileSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GdiMetafileSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4044,19 +4160,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GdiMetafileVtable,
-    query_interface : Proc(ID2D1GdiMetafile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GdiMetafile*, UInt32),
-    release : Proc(ID2D1GdiMetafile*, UInt32),
-    get_factory : Proc(ID2D1GdiMetafile*, Void**, Void),
-    stream : Proc(ID2D1GdiMetafile*, Void*, Win32cr::Foundation::HRESULT),
-    get_bounds : Proc(ID2D1GdiMetafile*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1GdiMetafileVtable
+    getter query_interface : Proc(ID2D1GdiMetafile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GdiMetafile*, UInt32)
+    getter release : Proc(ID2D1GdiMetafile*, UInt32)
+    getter get_factory : Proc(ID2D1GdiMetafile*, Void**, Void)
+    getter stream : Proc(ID2D1GdiMetafile*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_bounds : Proc(ID2D1GdiMetafile*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @stream, @get_bounds)
+    end
+  end
 
   @[Extern]
-  record ID2D1GdiMetafile, lpVtbl : ID2D1GdiMetafileVtable* do
+  struct ID2D1GdiMetafile
     GUID = LibC::GUID.new(0x2f543dc3_u32, 0xcfc1_u16, 0x4211_u16, StaticArray[0x86_u8, 0x4f_u8, 0xcf_u8, 0xd9_u8, 0x1c_u8, 0x6f_u8, 0x33_u8, 0x95_u8])
+    getter lpVtbl : ID2D1GdiMetafileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GdiMetafile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4079,41 +4199,45 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1CommandSinkVtable,
-    query_interface : Proc(ID2D1CommandSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1CommandSink*, UInt32),
-    release : Proc(ID2D1CommandSink*, UInt32),
-    begin_draw : Proc(ID2D1CommandSink*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ID2D1CommandSink*, Win32cr::Foundation::HRESULT),
-    set_antialias_mode : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_tags : Proc(ID2D1CommandSink*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    set_text_antialias_mode : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_text_rendering_params : Proc(ID2D1CommandSink*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    set_unit_mode : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT),
-    clear : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_geometry : Proc(ID2D1CommandSink*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_rectangle : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_bitmap : Proc(ID2D1CommandSink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT),
-    draw_image : Proc(ID2D1CommandSink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile : Proc(ID2D1CommandSink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    fill_mesh : Proc(ID2D1CommandSink*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask : Proc(ID2D1CommandSink*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    fill_geometry : Proc(ID2D1CommandSink*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_rectangle : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT),
-    push_axis_aligned_clip : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    push_layer : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT),
-    pop_axis_aligned_clip : Proc(ID2D1CommandSink*, Win32cr::Foundation::HRESULT),
-    pop_layer : Proc(ID2D1CommandSink*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1CommandSinkVtable
+    getter query_interface : Proc(ID2D1CommandSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1CommandSink*, UInt32)
+    getter release : Proc(ID2D1CommandSink*, UInt32)
+    getter begin_draw : Proc(ID2D1CommandSink*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ID2D1CommandSink*, Win32cr::Foundation::HRESULT)
+    getter set_antialias_mode : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_tags : Proc(ID2D1CommandSink*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_text_antialias_mode : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_text_rendering_params : Proc(ID2D1CommandSink*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter set_unit_mode : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_geometry : Proc(ID2D1CommandSink*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_rectangle : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_bitmap : Proc(ID2D1CommandSink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT)
+    getter draw_image : Proc(ID2D1CommandSink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile : Proc(ID2D1CommandSink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter fill_mesh : Proc(ID2D1CommandSink*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask : Proc(ID2D1CommandSink*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter fill_geometry : Proc(ID2D1CommandSink*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_rectangle : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT)
+    getter push_axis_aligned_clip : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter push_layer : Proc(ID2D1CommandSink*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT)
+    getter pop_axis_aligned_clip : Proc(ID2D1CommandSink*, Win32cr::Foundation::HRESULT)
+    getter pop_layer : Proc(ID2D1CommandSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @set_antialias_mode, @set_tags, @set_text_antialias_mode, @set_text_rendering_params, @set_transform, @set_primitive_blend, @set_unit_mode, @clear, @draw_glyph_run, @draw_line, @draw_geometry, @draw_rectangle, @draw_bitmap, @draw_image, @draw_gdi_metafile, @fill_mesh, @fill_opacity_mask, @fill_geometry, @fill_rectangle, @push_axis_aligned_clip, @push_layer, @pop_axis_aligned_clip, @pop_layer)
+    end
+  end
 
   @[Extern]
-  record ID2D1CommandSink, lpVtbl : ID2D1CommandSinkVtable* do
+  struct ID2D1CommandSink
     GUID = LibC::GUID.new(0x54d7898a_u32, 0xa061_u16, 0x40a7_u16, StaticArray[0xbe_u8, 0xc7_u8, 0xe4_u8, 0x65_u8, 0xbc_u8, 0xba_u8, 0x2c_u8, 0x4f_u8])
+    getter lpVtbl : ID2D1CommandSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1CommandSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4202,19 +4326,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1CommandListVtable,
-    query_interface : Proc(ID2D1CommandList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1CommandList*, UInt32),
-    release : Proc(ID2D1CommandList*, UInt32),
-    get_factory : Proc(ID2D1CommandList*, Void**, Void),
-    stream : Proc(ID2D1CommandList*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(ID2D1CommandList*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1CommandListVtable
+    getter query_interface : Proc(ID2D1CommandList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1CommandList*, UInt32)
+    getter release : Proc(ID2D1CommandList*, UInt32)
+    getter get_factory : Proc(ID2D1CommandList*, Void**, Void)
+    getter stream : Proc(ID2D1CommandList*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ID2D1CommandList*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @stream, @close)
+    end
+  end
 
   @[Extern]
-  record ID2D1CommandList, lpVtbl : ID2D1CommandListVtable* do
+  struct ID2D1CommandList
     GUID = LibC::GUID.new(0xb4f34a19_u32, 0x2383_u16, 0x4d76_u16, StaticArray[0x94_u8, 0xf6_u8, 0xec_u8, 0x34_u8, 0x36_u8, 0x57_u8, 0xc3_u8, 0xdc_u8])
+    getter lpVtbl : ID2D1CommandListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1CommandList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4237,18 +4365,22 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1PrintControlVtable,
-    query_interface : Proc(ID2D1PrintControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1PrintControl*, UInt32),
-    release : Proc(ID2D1PrintControl*, UInt32),
-    add_page : Proc(ID2D1PrintControl*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Void*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    close : Proc(ID2D1PrintControl*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1PrintControlVtable
+    getter query_interface : Proc(ID2D1PrintControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1PrintControl*, UInt32)
+    getter release : Proc(ID2D1PrintControl*, UInt32)
+    getter add_page : Proc(ID2D1PrintControl*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Void*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ID2D1PrintControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_page, @close)
+    end
+  end
 
   @[Extern]
-  record ID2D1PrintControl, lpVtbl : ID2D1PrintControlVtable* do
+  struct ID2D1PrintControl
     GUID = LibC::GUID.new(0x2c1d867d_u32, 0xc290_u16, 0x41c8_u16, StaticArray[0xae_u8, 0x7e_u8, 0x34_u8, 0xa9_u8, 0x87_u8, 0x2_u8, 0xe9_u8, 0xa5_u8])
+    getter lpVtbl : ID2D1PrintControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1PrintControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4268,31 +4400,35 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ImageBrushVtable,
-    query_interface : Proc(ID2D1ImageBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ImageBrush*, UInt32),
-    release : Proc(ID2D1ImageBrush*, UInt32),
-    get_factory : Proc(ID2D1ImageBrush*, Void**, Void),
-    set_opacity : Proc(ID2D1ImageBrush*, Float32, Void),
-    set_transform : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_opacity : Proc(ID2D1ImageBrush*, Float32),
-    get_transform : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_image : Proc(ID2D1ImageBrush*, Void*, Void),
-    set_extend_mode_x : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void),
-    set_extend_mode_y : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void),
-    set_interpolation_mode : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Void),
-    set_source_rectangle : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    get_image : Proc(ID2D1ImageBrush*, Void**, Void),
-    get_extend_mode_x : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE),
-    get_extend_mode_y : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE),
-    get_interpolation_mode : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE),
-    get_source_rectangle : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
-
+  struct ID2D1ImageBrushVtable
+    getter query_interface : Proc(ID2D1ImageBrush*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ImageBrush*, UInt32)
+    getter release : Proc(ID2D1ImageBrush*, UInt32)
+    getter get_factory : Proc(ID2D1ImageBrush*, Void**, Void)
+    getter set_opacity : Proc(ID2D1ImageBrush*, Float32, Void)
+    getter set_transform : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_opacity : Proc(ID2D1ImageBrush*, Float32)
+    getter get_transform : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_image : Proc(ID2D1ImageBrush*, Void*, Void)
+    getter set_extend_mode_x : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void)
+    getter set_extend_mode_y : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void)
+    getter set_interpolation_mode : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Void)
+    getter set_source_rectangle : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter get_image : Proc(ID2D1ImageBrush*, Void**, Void)
+    getter get_extend_mode_x : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    getter get_extend_mode_y : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    getter get_interpolation_mode : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE)
+    getter get_source_rectangle : Proc(ID2D1ImageBrush*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_opacity, @set_transform, @get_opacity, @get_transform, @set_image, @set_extend_mode_x, @set_extend_mode_y, @set_interpolation_mode, @set_source_rectangle, @get_image, @get_extend_mode_x, @get_extend_mode_y, @get_interpolation_mode, @get_source_rectangle)
+    end
+  end
 
   @[Extern]
-  record ID2D1ImageBrush, lpVtbl : ID2D1ImageBrushVtable* do
+  struct ID2D1ImageBrush
     GUID = LibC::GUID.new(0xfe9e984d_u32, 0x3f95_u16, 0x407c_u16, StaticArray[0xb5_u8, 0xdb_u8, 0xcb_u8, 0x94_u8, 0xd4_u8, 0xe8_u8, 0xf8_u8, 0x7c_u8])
+    getter lpVtbl : ID2D1ImageBrushVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ImageBrush*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4351,31 +4487,35 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1BitmapBrush1Vtable,
-    query_interface : Proc(ID2D1BitmapBrush1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1BitmapBrush1*, UInt32),
-    release : Proc(ID2D1BitmapBrush1*, UInt32),
-    get_factory : Proc(ID2D1BitmapBrush1*, Void**, Void),
-    set_opacity : Proc(ID2D1BitmapBrush1*, Float32, Void),
-    set_transform : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_opacity : Proc(ID2D1BitmapBrush1*, Float32),
-    get_transform : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_extend_mode_x : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void),
-    set_extend_mode_y : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void),
-    set_interpolation_mode : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Void),
-    set_bitmap : Proc(ID2D1BitmapBrush1*, Void*, Void),
-    get_extend_mode_x : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE),
-    get_extend_mode_y : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE),
-    get_interpolation_mode : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE),
-    get_bitmap : Proc(ID2D1BitmapBrush1*, Void**, Void),
-    set_interpolation_mode1 : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Void),
-    get_interpolation_mode1 : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE)
-
+  struct ID2D1BitmapBrush1Vtable
+    getter query_interface : Proc(ID2D1BitmapBrush1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1BitmapBrush1*, UInt32)
+    getter release : Proc(ID2D1BitmapBrush1*, UInt32)
+    getter get_factory : Proc(ID2D1BitmapBrush1*, Void**, Void)
+    getter set_opacity : Proc(ID2D1BitmapBrush1*, Float32, Void)
+    getter set_transform : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_opacity : Proc(ID2D1BitmapBrush1*, Float32)
+    getter get_transform : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_extend_mode_x : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void)
+    getter set_extend_mode_y : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void)
+    getter set_interpolation_mode : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Void)
+    getter set_bitmap : Proc(ID2D1BitmapBrush1*, Void*, Void)
+    getter get_extend_mode_x : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    getter get_extend_mode_y : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    getter get_interpolation_mode : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE)
+    getter get_bitmap : Proc(ID2D1BitmapBrush1*, Void**, Void)
+    getter set_interpolation_mode1 : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Void)
+    getter get_interpolation_mode1 : Proc(ID2D1BitmapBrush1*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_opacity, @set_transform, @get_opacity, @get_transform, @set_extend_mode_x, @set_extend_mode_y, @set_interpolation_mode, @set_bitmap, @get_extend_mode_x, @get_extend_mode_y, @get_interpolation_mode, @get_bitmap, @set_interpolation_mode1, @get_interpolation_mode1)
+    end
+  end
 
   @[Extern]
-  record ID2D1BitmapBrush1, lpVtbl : ID2D1BitmapBrush1Vtable* do
+  struct ID2D1BitmapBrush1
     GUID = LibC::GUID.new(0x41343a53_u32, 0xe41a_u16, 0x49a2_u16, StaticArray[0x91_u8, 0xcd_u8, 0x21_u8, 0x79_u8, 0x3b_u8, 0xbb_u8, 0x62_u8, 0xe5_u8])
+    getter lpVtbl : ID2D1BitmapBrush1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1BitmapBrush1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4434,27 +4574,31 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1StrokeStyle1Vtable,
-    query_interface : Proc(ID2D1StrokeStyle1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1StrokeStyle1*, UInt32),
-    release : Proc(ID2D1StrokeStyle1*, UInt32),
-    get_factory : Proc(ID2D1StrokeStyle1*, Void**, Void),
-    get_start_cap : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE),
-    get_end_cap : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE),
-    get_dash_cap : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE),
-    get_miter_limit : Proc(ID2D1StrokeStyle1*, Float32),
-    get_line_join : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_LINE_JOIN),
-    get_dash_offset : Proc(ID2D1StrokeStyle1*, Float32),
-    get_dash_style : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_DASH_STYLE),
-    get_dashes_count : Proc(ID2D1StrokeStyle1*, UInt32),
-    get_dashes : Proc(ID2D1StrokeStyle1*, Float32*, UInt32, Void),
-    get_stroke_transform_type : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_STROKE_TRANSFORM_TYPE)
-
+  struct ID2D1StrokeStyle1Vtable
+    getter query_interface : Proc(ID2D1StrokeStyle1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1StrokeStyle1*, UInt32)
+    getter release : Proc(ID2D1StrokeStyle1*, UInt32)
+    getter get_factory : Proc(ID2D1StrokeStyle1*, Void**, Void)
+    getter get_start_cap : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE)
+    getter get_end_cap : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE)
+    getter get_dash_cap : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_CAP_STYLE)
+    getter get_miter_limit : Proc(ID2D1StrokeStyle1*, Float32)
+    getter get_line_join : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_LINE_JOIN)
+    getter get_dash_offset : Proc(ID2D1StrokeStyle1*, Float32)
+    getter get_dash_style : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_DASH_STYLE)
+    getter get_dashes_count : Proc(ID2D1StrokeStyle1*, UInt32)
+    getter get_dashes : Proc(ID2D1StrokeStyle1*, Float32*, UInt32, Void)
+    getter get_stroke_transform_type : Proc(ID2D1StrokeStyle1*, Win32cr::Graphics::Direct2D::D2D1_STROKE_TRANSFORM_TYPE)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_start_cap, @get_end_cap, @get_dash_cap, @get_miter_limit, @get_line_join, @get_dash_offset, @get_dash_style, @get_dashes_count, @get_dashes, @get_stroke_transform_type)
+    end
+  end
 
   @[Extern]
-  record ID2D1StrokeStyle1, lpVtbl : ID2D1StrokeStyle1Vtable* do
+  struct ID2D1StrokeStyle1
     GUID = LibC::GUID.new(0x10a72a66_u32, 0xe91c_u16, 0x43f4_u16, StaticArray[0x99_u8, 0x3f_u8, 0xdd_u8, 0xf4_u8, 0xb8_u8, 0x2b_u8, 0xb_u8, 0x4a_u8])
+    getter lpVtbl : ID2D1StrokeStyle1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1StrokeStyle1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4501,35 +4645,39 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1PathGeometry1Vtable,
-    query_interface : Proc(ID2D1PathGeometry1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1PathGeometry1*, UInt32),
-    release : Proc(ID2D1PathGeometry1*, UInt32),
-    get_factory : Proc(ID2D1PathGeometry1*, Void**, Void),
-    get_bounds : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_widened_bounds : Proc(ID2D1PathGeometry1*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    stroke_contains_point : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_contains_point : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    compare_with_geometry : Proc(ID2D1PathGeometry1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT),
-    simplify : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    tessellate : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    combine_with_geometry : Proc(ID2D1PathGeometry1*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    outline : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    compute_area : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_length : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT),
-    compute_point_at_length : Proc(ID2D1PathGeometry1*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    widen : Proc(ID2D1PathGeometry1*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    open : Proc(ID2D1PathGeometry1*, Void**, Win32cr::Foundation::HRESULT),
-    stream : Proc(ID2D1PathGeometry1*, Void*, Win32cr::Foundation::HRESULT),
-    get_segment_count : Proc(ID2D1PathGeometry1*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_figure_count : Proc(ID2D1PathGeometry1*, UInt32*, Win32cr::Foundation::HRESULT),
-    compute_point_and_segment_at_length : Proc(ID2D1PathGeometry1*, Float32, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_POINT_DESCRIPTION*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1PathGeometry1Vtable
+    getter query_interface : Proc(ID2D1PathGeometry1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1PathGeometry1*, UInt32)
+    getter release : Proc(ID2D1PathGeometry1*, UInt32)
+    getter get_factory : Proc(ID2D1PathGeometry1*, Void**, Void)
+    getter get_bounds : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_widened_bounds : Proc(ID2D1PathGeometry1*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter stroke_contains_point : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_contains_point : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter compare_with_geometry : Proc(ID2D1PathGeometry1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_RELATION*, Win32cr::Foundation::HRESULT)
+    getter simplify : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::D2D1_GEOMETRY_SIMPLIFICATION_OPTION, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter tessellate : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter combine_with_geometry : Proc(ID2D1PathGeometry1*, Void*, Win32cr::Graphics::Direct2D::D2D1_COMBINE_MODE, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter outline : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter compute_area : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_length : Proc(ID2D1PathGeometry1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_at_length : Proc(ID2D1PathGeometry1*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter widen : Proc(ID2D1PathGeometry1*, Float32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(ID2D1PathGeometry1*, Void**, Win32cr::Foundation::HRESULT)
+    getter stream : Proc(ID2D1PathGeometry1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_segment_count : Proc(ID2D1PathGeometry1*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_figure_count : Proc(ID2D1PathGeometry1*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter compute_point_and_segment_at_length : Proc(ID2D1PathGeometry1*, Float32, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_POINT_DESCRIPTION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_bounds, @get_widened_bounds, @stroke_contains_point, @fill_contains_point, @compare_with_geometry, @simplify, @tessellate, @combine_with_geometry, @outline, @compute_area, @compute_length, @compute_point_at_length, @widen, @open, @stream, @get_segment_count, @get_figure_count, @compute_point_and_segment_at_length)
+    end
+  end
 
   @[Extern]
-  record ID2D1PathGeometry1, lpVtbl : ID2D1PathGeometry1Vtable* do
+  struct ID2D1PathGeometry1
     GUID = LibC::GUID.new(0x62baa2d2_u32, 0xab54_u16, 0x41b7_u16, StaticArray[0xb8_u8, 0x72_u8, 0x78_u8, 0x7e_u8, 0x1_u8, 0x6_u8, 0xa4_u8, 0x21_u8])
+    getter lpVtbl : ID2D1PathGeometry1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1PathGeometry1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4600,27 +4748,31 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1PropertiesVtable,
-    query_interface : Proc(ID2D1Properties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Properties*, UInt32),
-    release : Proc(ID2D1Properties*, UInt32),
-    get_property_count : Proc(ID2D1Properties*, UInt32),
-    get_property_name : Proc(ID2D1Properties*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_name_length : Proc(ID2D1Properties*, UInt32, UInt32),
-    get_type : Proc(ID2D1Properties*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE),
-    get_property_index : Proc(ID2D1Properties*, Win32cr::Foundation::PWSTR, UInt32),
-    set_value_by_name : Proc(ID2D1Properties*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_value : Proc(ID2D1Properties*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_value_by_name : Proc(ID2D1Properties*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ID2D1Properties*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_value_size : Proc(ID2D1Properties*, UInt32, UInt32),
-    get_sub_properties : Proc(ID2D1Properties*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1PropertiesVtable
+    getter query_interface : Proc(ID2D1Properties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Properties*, UInt32)
+    getter release : Proc(ID2D1Properties*, UInt32)
+    getter get_property_count : Proc(ID2D1Properties*, UInt32)
+    getter get_property_name : Proc(ID2D1Properties*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_name_length : Proc(ID2D1Properties*, UInt32, UInt32)
+    getter get_type : Proc(ID2D1Properties*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE)
+    getter get_property_index : Proc(ID2D1Properties*, Win32cr::Foundation::PWSTR, UInt32)
+    getter set_value_by_name : Proc(ID2D1Properties*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(ID2D1Properties*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_value_by_name : Proc(ID2D1Properties*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ID2D1Properties*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_value_size : Proc(ID2D1Properties*, UInt32, UInt32)
+    getter get_sub_properties : Proc(ID2D1Properties*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_count, @get_property_name, @get_property_name_length, @get_type, @get_property_index, @set_value_by_name, @set_value, @get_value_by_name, @get_value, @get_value_size, @get_sub_properties)
+    end
+  end
 
   @[Extern]
-  record ID2D1Properties, lpVtbl : ID2D1PropertiesVtable* do
+  struct ID2D1Properties
     GUID = LibC::GUID.new(0x483473d7_u32, 0xcd46_u16, 0x4f9d_u16, StaticArray[0x9d_u8, 0x3a_u8, 0x31_u8, 0x12_u8, 0xaa_u8, 0x80_u8, 0x15_u8, 0x9d_u8])
+    getter lpVtbl : ID2D1PropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Properties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4667,32 +4819,36 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1EffectVtable,
-    query_interface : Proc(ID2D1Effect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Effect*, UInt32),
-    release : Proc(ID2D1Effect*, UInt32),
-    get_property_count : Proc(ID2D1Effect*, UInt32),
-    get_property_name : Proc(ID2D1Effect*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_name_length : Proc(ID2D1Effect*, UInt32, UInt32),
-    get_type : Proc(ID2D1Effect*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE),
-    get_property_index : Proc(ID2D1Effect*, Win32cr::Foundation::PWSTR, UInt32),
-    set_value_by_name : Proc(ID2D1Effect*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_value : Proc(ID2D1Effect*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_value_by_name : Proc(ID2D1Effect*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ID2D1Effect*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_value_size : Proc(ID2D1Effect*, UInt32, UInt32),
-    get_sub_properties : Proc(ID2D1Effect*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_input : Proc(ID2D1Effect*, UInt32, Void*, Win32cr::Foundation::BOOL, Void),
-    set_input_count : Proc(ID2D1Effect*, UInt32, Win32cr::Foundation::HRESULT),
-    get_input : Proc(ID2D1Effect*, UInt32, Void**, Void),
-    get_input_count : Proc(ID2D1Effect*, UInt32),
-    get_output : Proc(ID2D1Effect*, Void**, Void)
-
+  struct ID2D1EffectVtable
+    getter query_interface : Proc(ID2D1Effect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Effect*, UInt32)
+    getter release : Proc(ID2D1Effect*, UInt32)
+    getter get_property_count : Proc(ID2D1Effect*, UInt32)
+    getter get_property_name : Proc(ID2D1Effect*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_name_length : Proc(ID2D1Effect*, UInt32, UInt32)
+    getter get_type : Proc(ID2D1Effect*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE)
+    getter get_property_index : Proc(ID2D1Effect*, Win32cr::Foundation::PWSTR, UInt32)
+    getter set_value_by_name : Proc(ID2D1Effect*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(ID2D1Effect*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_value_by_name : Proc(ID2D1Effect*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ID2D1Effect*, UInt32, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_TYPE, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_value_size : Proc(ID2D1Effect*, UInt32, UInt32)
+    getter get_sub_properties : Proc(ID2D1Effect*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_input : Proc(ID2D1Effect*, UInt32, Void*, Win32cr::Foundation::BOOL, Void)
+    getter set_input_count : Proc(ID2D1Effect*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_input : Proc(ID2D1Effect*, UInt32, Void**, Void)
+    getter get_input_count : Proc(ID2D1Effect*, UInt32)
+    getter get_output : Proc(ID2D1Effect*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_property_count, @get_property_name, @get_property_name_length, @get_type, @get_property_index, @set_value_by_name, @set_value, @get_value_by_name, @get_value, @get_value_size, @get_sub_properties, @set_input, @set_input_count, @get_input, @get_input_count, @get_output)
+    end
+  end
 
   @[Extern]
-  record ID2D1Effect, lpVtbl : ID2D1EffectVtable* do
+  struct ID2D1Effect
     GUID = LibC::GUID.new(0x28211a43_u32, 0x7d89_u16, 0x476f_u16, StaticArray[0x81_u8, 0x81_u8, 0x2d_u8, 0x61_u8, 0x59_u8, 0xb2_u8, 0x20_u8, 0xad_u8])
+    getter lpVtbl : ID2D1EffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Effect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4754,29 +4910,33 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Bitmap1Vtable,
-    query_interface : Proc(ID2D1Bitmap1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Bitmap1*, UInt32),
-    release : Proc(ID2D1Bitmap1*, UInt32),
-    get_factory : Proc(ID2D1Bitmap1*, Void**, Void),
-    get_size : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_pixel_format : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    get_dpi : Proc(ID2D1Bitmap1*, Float32*, Float32*, Void),
-    copy_from_bitmap : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT),
-    copy_from_render_target : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT),
-    copy_from_memory : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_color_context : Proc(ID2D1Bitmap1*, Void**, Void),
-    get_options : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_OPTIONS),
-    get_surface : Proc(ID2D1Bitmap1*, Void**, Win32cr::Foundation::HRESULT),
-    map : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::D2D1_MAP_OPTIONS, Win32cr::Graphics::Direct2D::D2D1_MAPPED_RECT*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID2D1Bitmap1*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Bitmap1Vtable
+    getter query_interface : Proc(ID2D1Bitmap1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Bitmap1*, UInt32)
+    getter release : Proc(ID2D1Bitmap1*, UInt32)
+    getter get_factory : Proc(ID2D1Bitmap1*, Void**, Void)
+    getter get_size : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_pixel_format : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter get_dpi : Proc(ID2D1Bitmap1*, Float32*, Float32*, Void)
+    getter copy_from_bitmap : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT)
+    getter copy_from_render_target : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT)
+    getter copy_from_memory : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_color_context : Proc(ID2D1Bitmap1*, Void**, Void)
+    getter get_options : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_OPTIONS)
+    getter get_surface : Proc(ID2D1Bitmap1*, Void**, Win32cr::Foundation::HRESULT)
+    getter map : Proc(ID2D1Bitmap1*, Win32cr::Graphics::Direct2D::D2D1_MAP_OPTIONS, Win32cr::Graphics::Direct2D::D2D1_MAPPED_RECT*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID2D1Bitmap1*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_size, @get_pixel_size, @get_pixel_format, @get_dpi, @copy_from_bitmap, @copy_from_render_target, @copy_from_memory, @get_color_context, @get_options, @get_surface, @map, @unmap)
+    end
+  end
 
   @[Extern]
-  record ID2D1Bitmap1, lpVtbl : ID2D1Bitmap1Vtable* do
+  struct ID2D1Bitmap1
     GUID = LibC::GUID.new(0xa898a84c_u32, 0x3873_u16, 0x4588_u16, StaticArray[0xb0_u8, 0x8b_u8, 0xeb_u8, 0xbf_u8, 0x97_u8, 0x8d_u8, 0xf0_u8, 0x41_u8])
+    getter lpVtbl : ID2D1Bitmap1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Bitmap1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4829,20 +4989,24 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ColorContextVtable,
-    query_interface : Proc(ID2D1ColorContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ColorContext*, UInt32),
-    release : Proc(ID2D1ColorContext*, UInt32),
-    get_factory : Proc(ID2D1ColorContext*, Void**, Void),
-    get_color_space : Proc(ID2D1ColorContext*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE),
-    get_profile_size : Proc(ID2D1ColorContext*, UInt32),
-    get_profile : Proc(ID2D1ColorContext*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1ColorContextVtable
+    getter query_interface : Proc(ID2D1ColorContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ColorContext*, UInt32)
+    getter release : Proc(ID2D1ColorContext*, UInt32)
+    getter get_factory : Proc(ID2D1ColorContext*, Void**, Void)
+    getter get_color_space : Proc(ID2D1ColorContext*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE)
+    getter get_profile_size : Proc(ID2D1ColorContext*, UInt32)
+    getter get_profile : Proc(ID2D1ColorContext*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_color_space, @get_profile_size, @get_profile)
+    end
+  end
 
   @[Extern]
-  record ID2D1ColorContext, lpVtbl : ID2D1ColorContextVtable* do
+  struct ID2D1ColorContext
     GUID = LibC::GUID.new(0x1c4820bb_u32, 0x5771_u16, 0x4518_u16, StaticArray[0xa5_u8, 0x81_u8, 0x2f_u8, 0xe4_u8, 0xdd_u8, 0xe_u8, 0xc6_u8, 0x57_u8])
+    getter lpVtbl : ID2D1ColorContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ColorContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4868,26 +5032,30 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GradientStopCollection1Vtable,
-    query_interface : Proc(ID2D1GradientStopCollection1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GradientStopCollection1*, UInt32),
-    release : Proc(ID2D1GradientStopCollection1*, UInt32),
-    get_factory : Proc(ID2D1GradientStopCollection1*, Void**, Void),
-    get_gradient_stop_count : Proc(ID2D1GradientStopCollection1*, UInt32),
-    get_gradient_stops : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Void),
-    get_color_interpolation_gamma : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_GAMMA),
-    get_extend_mode : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE),
-    get_gradient_stops1 : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Void),
-    get_pre_interpolation_space : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE),
-    get_post_interpolation_space : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE),
-    get_buffer_precision : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION),
-    get_color_interpolation_mode : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE)
-
+  struct ID2D1GradientStopCollection1Vtable
+    getter query_interface : Proc(ID2D1GradientStopCollection1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GradientStopCollection1*, UInt32)
+    getter release : Proc(ID2D1GradientStopCollection1*, UInt32)
+    getter get_factory : Proc(ID2D1GradientStopCollection1*, Void**, Void)
+    getter get_gradient_stop_count : Proc(ID2D1GradientStopCollection1*, UInt32)
+    getter get_gradient_stops : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Void)
+    getter get_color_interpolation_gamma : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_GAMMA)
+    getter get_extend_mode : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    getter get_gradient_stops1 : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Void)
+    getter get_pre_interpolation_space : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE)
+    getter get_post_interpolation_space : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE)
+    getter get_buffer_precision : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION)
+    getter get_color_interpolation_mode : Proc(ID2D1GradientStopCollection1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_gradient_stop_count, @get_gradient_stops, @get_color_interpolation_gamma, @get_extend_mode, @get_gradient_stops1, @get_pre_interpolation_space, @get_post_interpolation_space, @get_buffer_precision, @get_color_interpolation_mode)
+    end
+  end
 
   @[Extern]
-  record ID2D1GradientStopCollection1, lpVtbl : ID2D1GradientStopCollection1Vtable* do
+  struct ID2D1GradientStopCollection1
     GUID = LibC::GUID.new(0xae1572f4_u32, 0x5dd0_u16, 0x4777_u16, StaticArray[0x99_u8, 0x8b_u8, 0x92_u8, 0x79_u8, 0x47_u8, 0x2a_u8, 0xe6_u8, 0x3b_u8])
+    getter lpVtbl : ID2D1GradientStopCollection1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GradientStopCollection1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4931,23 +5099,27 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DrawingStateBlock1Vtable,
-    query_interface : Proc(ID2D1DrawingStateBlock1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DrawingStateBlock1*, UInt32),
-    release : Proc(ID2D1DrawingStateBlock1*, UInt32),
-    get_factory : Proc(ID2D1DrawingStateBlock1*, Void**, Void),
-    get_description_1 : Proc(ID2D1DrawingStateBlock1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void),
-    set_description_1 : Proc(ID2D1DrawingStateBlock1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void),
-    set_text_rendering_params : Proc(ID2D1DrawingStateBlock1*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DrawingStateBlock1*, Void**, Void),
-    get_description_2 : Proc(ID2D1DrawingStateBlock1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void),
-    set_description_2 : Proc(ID2D1DrawingStateBlock1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void)
-
+  struct ID2D1DrawingStateBlock1Vtable
+    getter query_interface : Proc(ID2D1DrawingStateBlock1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DrawingStateBlock1*, UInt32)
+    getter release : Proc(ID2D1DrawingStateBlock1*, UInt32)
+    getter get_factory : Proc(ID2D1DrawingStateBlock1*, Void**, Void)
+    getter get_description_1 : Proc(ID2D1DrawingStateBlock1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void)
+    getter set_description_1 : Proc(ID2D1DrawingStateBlock1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void)
+    getter set_text_rendering_params : Proc(ID2D1DrawingStateBlock1*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DrawingStateBlock1*, Void**, Void)
+    getter get_description_2 : Proc(ID2D1DrawingStateBlock1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void)
+    getter set_description_2 : Proc(ID2D1DrawingStateBlock1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_description_1, @set_description_1, @set_text_rendering_params, @get_text_rendering_params, @get_description_2, @set_description_2)
+    end
+  end
 
   @[Extern]
-  record ID2D1DrawingStateBlock1, lpVtbl : ID2D1DrawingStateBlock1Vtable* do
+  struct ID2D1DrawingStateBlock1
     GUID = LibC::GUID.new(0x689f1f85_u32, 0xc72e_u16, 0x4e33_u16, StaticArray[0x8f_u8, 0x19_u8, 0x85_u8, 0x75_u8, 0x4e_u8, 0xfd_u8, 0x5a_u8, 0xce_u8])
+    getter lpVtbl : ID2D1DrawingStateBlock1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DrawingStateBlock1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4982,105 +5154,109 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceContextVtable,
-    query_interface : Proc(ID2D1DeviceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DeviceContext*, UInt32),
-    release : Proc(ID2D1DeviceContext*, UInt32),
-    get_factory : Proc(ID2D1DeviceContext*, Void**, Void),
-    create_bitmap_1 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DeviceContext*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_1 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DeviceContext*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DeviceContext*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DeviceContext*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DeviceContext*, Void*, Void*, Void),
-    fill_opacity_mask_1 : Proc(ID2D1DeviceContext*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap_1 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text : Proc(ID2D1DeviceContext*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run_1 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DeviceContext*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DeviceContext*, Void**, Void),
-    set_tags : Proc(ID2D1DeviceContext*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DeviceContext*, UInt64*, UInt64*, Void),
-    push_layer_1 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DeviceContext*, Void),
-    flush : Proc(ID2D1DeviceContext*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DeviceContext*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DeviceContext*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DeviceContext*, Void),
-    clear : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DeviceContext*, Void),
-    end_draw : Proc(ID2D1DeviceContext*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DeviceContext*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DeviceContext*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DeviceContext*, UInt32),
-    is_supported : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    create_bitmap_2 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1DeviceContext*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect : Proc(ID2D1DeviceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_2 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_list : Proc(ID2D1DeviceContext*, Void**, Win32cr::Foundation::HRESULT),
-    is_dxgi_format_supported : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL),
-    is_buffer_precision_supported : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    get_image_local_bounds : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_image_world_bounds : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_glyph_run_world_bounds : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID2D1DeviceContext*, Void**, Void),
-    set_target : Proc(ID2D1DeviceContext*, Void*, Void),
-    get_target : Proc(ID2D1DeviceContext*, Void**, Void),
-    set_rendering_controls : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    get_rendering_controls : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    set_primitive_blend : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void),
-    get_primitive_blend : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND),
-    set_unit_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void),
-    get_unit_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE),
-    draw_glyph_run_2 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_image : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void),
-    draw_gdi_metafile : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void),
-    draw_bitmap_2 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void),
-    push_layer_2 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void),
-    invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangles : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_required_input_rectangles : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask_2 : Proc(ID2D1DeviceContext*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
-
+  struct ID2D1DeviceContextVtable
+    getter query_interface : Proc(ID2D1DeviceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DeviceContext*, UInt32)
+    getter release : Proc(ID2D1DeviceContext*, UInt32)
+    getter get_factory : Proc(ID2D1DeviceContext*, Void**, Void)
+    getter create_bitmap_1 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DeviceContext*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_1 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DeviceContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DeviceContext*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DeviceContext*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DeviceContext*, Void*, Void*, Void)
+    getter fill_opacity_mask_1 : Proc(ID2D1DeviceContext*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap_1 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text : Proc(ID2D1DeviceContext*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run_1 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DeviceContext*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DeviceContext*, Void**, Void)
+    getter set_tags : Proc(ID2D1DeviceContext*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DeviceContext*, UInt64*, UInt64*, Void)
+    getter push_layer_1 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DeviceContext*, Void)
+    getter flush : Proc(ID2D1DeviceContext*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DeviceContext*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DeviceContext*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DeviceContext*, Void)
+    getter clear : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DeviceContext*, Void)
+    getter end_draw : Proc(ID2D1DeviceContext*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DeviceContext*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DeviceContext*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DeviceContext*, UInt32)
+    getter is_supported : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter create_bitmap_2 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1DeviceContext*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect : Proc(ID2D1DeviceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_2 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_list : Proc(ID2D1DeviceContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_dxgi_format_supported : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL)
+    getter is_buffer_precision_supported : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter get_image_local_bounds : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_image_world_bounds : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_run_world_bounds : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID2D1DeviceContext*, Void**, Void)
+    getter set_target : Proc(ID2D1DeviceContext*, Void*, Void)
+    getter get_target : Proc(ID2D1DeviceContext*, Void**, Void)
+    getter set_rendering_controls : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter get_rendering_controls : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter set_primitive_blend : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void)
+    getter get_primitive_blend : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND)
+    getter set_unit_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void)
+    getter get_unit_mode : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE)
+    getter draw_glyph_run_2 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_image : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void)
+    getter draw_gdi_metafile : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void)
+    getter draw_bitmap_2 : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void)
+    getter push_layer_2 : Proc(ID2D1DeviceContext*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void)
+    getter invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangles : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_required_input_rectangles : Proc(ID2D1DeviceContext*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask_2 : Proc(ID2D1DeviceContext*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap_1, @create_bitmap_from_wic_bitmap_1, @create_shared_bitmap, @create_bitmap_brush_1, @create_solid_color_brush, @create_gradient_stop_collection_1, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask_1, @draw_bitmap_1, @draw_text, @draw_text_layout, @draw_glyph_run_1, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer_1, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @create_bitmap_2, @create_bitmap_from_wic_bitmap_2, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @create_bitmap_from_dxgi_surface, @create_effect, @create_gradient_stop_collection_2, @create_image_brush, @create_bitmap_brush_2, @create_command_list, @is_dxgi_format_supported, @is_buffer_precision_supported, @get_image_local_bounds, @get_image_world_bounds, @get_glyph_run_world_bounds, @get_device, @set_target, @get_target, @set_rendering_controls, @get_rendering_controls, @set_primitive_blend, @get_primitive_blend, @set_unit_mode, @get_unit_mode, @draw_glyph_run_2, @draw_image, @draw_gdi_metafile, @draw_bitmap_2, @push_layer_2, @invalidate_effect_input_rectangle, @get_effect_invalid_rectangle_count, @get_effect_invalid_rectangles, @get_effect_required_input_rectangles, @fill_opacity_mask_2)
+    end
+  end
 
   @[Extern]
-  record ID2D1DeviceContext, lpVtbl : ID2D1DeviceContextVtable* do
+  struct ID2D1DeviceContext
     GUID = LibC::GUID.new(0xe8f7fe7a_u32, 0x191c_u16, 0x466d_u16, StaticArray[0xad_u8, 0x95_u8, 0x97_u8, 0x56_u8, 0x78_u8, 0xbd_u8, 0xa9_u8, 0x98_u8])
+    getter lpVtbl : ID2D1DeviceContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DeviceContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5361,22 +5537,26 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceVtable,
-    query_interface : Proc(ID2D1Device*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Device*, UInt32),
-    release : Proc(ID2D1Device*, UInt32),
-    get_factory : Proc(ID2D1Device*, Void**, Void),
-    create_device_context : Proc(ID2D1Device*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_print_control : Proc(ID2D1Device*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_texture_memory : Proc(ID2D1Device*, UInt64, Void),
-    get_maximum_texture_memory : Proc(ID2D1Device*, UInt64),
-    clear_resources : Proc(ID2D1Device*, UInt32, Void)
-
+  struct ID2D1DeviceVtable
+    getter query_interface : Proc(ID2D1Device*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Device*, UInt32)
+    getter release : Proc(ID2D1Device*, UInt32)
+    getter get_factory : Proc(ID2D1Device*, Void**, Void)
+    getter create_device_context : Proc(ID2D1Device*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_control : Proc(ID2D1Device*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_texture_memory : Proc(ID2D1Device*, UInt64, Void)
+    getter get_maximum_texture_memory : Proc(ID2D1Device*, UInt64)
+    getter clear_resources : Proc(ID2D1Device*, UInt32, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_device_context, @create_print_control, @set_maximum_texture_memory, @get_maximum_texture_memory, @clear_resources)
+    end
+  end
 
   @[Extern]
-  record ID2D1Device, lpVtbl : ID2D1DeviceVtable* do
+  struct ID2D1Device
     GUID = LibC::GUID.new(0x47dd575d_u32, 0xac05_u16, 0x4cdd_u16, StaticArray[0x80_u8, 0x49_u8, 0x9b_u8, 0x2_u8, 0xcd_u8, 0x16_u8, 0xf4_u8, 0x4c_u8])
+    getter lpVtbl : ID2D1DeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Device*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5408,40 +5588,44 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Factory1Vtable,
-    query_interface : Proc(ID2D1Factory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory1*, UInt32),
-    release : Proc(ID2D1Factory1*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory1*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory1*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_1 : Proc(ID2D1Factory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_1 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_1 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory1*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory1*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_device : Proc(ID2D1Factory1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_2 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_2 : Proc(ID2D1Factory1*, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_2 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_metafile : Proc(ID2D1Factory1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_effect_from_stream : Proc(ID2D1Factory1*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    register_effect_from_string : Proc(ID2D1Factory1*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    unregister_effect : Proc(ID2D1Factory1*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_registered_effects : Proc(ID2D1Factory1*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_properties : Proc(ID2D1Factory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Factory1Vtable
+    getter query_interface : Proc(ID2D1Factory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory1*, UInt32)
+    getter release : Proc(ID2D1Factory1*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory1*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory1*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_1 : Proc(ID2D1Factory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_1 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_1 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory1*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory1*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device : Proc(ID2D1Factory1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_2 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_2 : Proc(ID2D1Factory1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_2 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_metafile : Proc(ID2D1Factory1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory1*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory1*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter unregister_effect : Proc(ID2D1Factory1*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_registered_effects : Proc(ID2D1Factory1*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_properties : Proc(ID2D1Factory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry_1, @create_stroke_style_1, @create_drawing_state_block_1, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target, @create_device, @create_stroke_style_2, @create_path_geometry_2, @create_drawing_state_block_2, @create_gdi_metafile, @register_effect_from_stream, @register_effect_from_string, @unregister_effect, @get_registered_effects, @get_effect_properties)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory1, lpVtbl : ID2D1Factory1Vtable* do
+  struct ID2D1Factory1
     GUID = LibC::GUID.new(0xbb12d362_u32, 0xdaee_u16, 0x4b9a_u16, StaticArray[0xaa_u8, 0x1d_u8, 0x14_u8, 0xba_u8, 0x40_u8, 0x1c_u8, 0xfa_u8, 0x1f_u8])
+    getter lpVtbl : ID2D1Factory1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5527,19 +5711,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1MultithreadVtable,
-    query_interface : Proc(ID2D1Multithread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Multithread*, UInt32),
-    release : Proc(ID2D1Multithread*, UInt32),
-    get_multithread_protected : Proc(ID2D1Multithread*, Win32cr::Foundation::BOOL),
-    enter : Proc(ID2D1Multithread*, Void),
-    leave : Proc(ID2D1Multithread*, Void)
-
+  struct ID2D1MultithreadVtable
+    getter query_interface : Proc(ID2D1Multithread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Multithread*, UInt32)
+    getter release : Proc(ID2D1Multithread*, UInt32)
+    getter get_multithread_protected : Proc(ID2D1Multithread*, Win32cr::Foundation::BOOL)
+    getter enter : Proc(ID2D1Multithread*, Void)
+    getter leave : Proc(ID2D1Multithread*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_multithread_protected, @enter, @leave)
+    end
+  end
 
   @[Extern]
-  record ID2D1Multithread, lpVtbl : ID2D1MultithreadVtable* do
+  struct ID2D1Multithread
     GUID = LibC::GUID.new(0x31e6e7bc_u32, 0xe0ff_u16, 0x4d46_u16, StaticArray[0x8c_u8, 0x64_u8, 0xa0_u8, 0xa8_u8, 0xc4_u8, 0x1c_u8, 0x15_u8, 0xd3_u8])
+    getter lpVtbl : ID2D1MultithreadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Multithread*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5562,18 +5750,22 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1VertexBufferVtable,
-    query_interface : Proc(ID2D1VertexBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1VertexBuffer*, UInt32),
-    release : Proc(ID2D1VertexBuffer*, UInt32),
-    map : Proc(ID2D1VertexBuffer*, UInt8**, UInt32, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID2D1VertexBuffer*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1VertexBufferVtable
+    getter query_interface : Proc(ID2D1VertexBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1VertexBuffer*, UInt32)
+    getter release : Proc(ID2D1VertexBuffer*, UInt32)
+    getter map : Proc(ID2D1VertexBuffer*, UInt8**, UInt32, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID2D1VertexBuffer*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @map, @unmap)
+    end
+  end
 
   @[Extern]
-  record ID2D1VertexBuffer, lpVtbl : ID2D1VertexBufferVtable* do
+  struct ID2D1VertexBuffer
     GUID = LibC::GUID.new(0x9b8b1336_u32, 0xa5_u16, 0x4668_u16, StaticArray[0x92_u8, 0xb7_u8, 0xce_u8, 0xd5_u8, 0xd8_u8, 0xbf_u8, 0x9b_u8, 0x7b_u8])
+    getter lpVtbl : ID2D1VertexBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1VertexBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5593,17 +5785,21 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ResourceTextureVtable,
-    query_interface : Proc(ID2D1ResourceTexture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ResourceTexture*, UInt32),
-    release : Proc(ID2D1ResourceTexture*, UInt32),
-    update : Proc(ID2D1ResourceTexture*, UInt32*, UInt32*, UInt32*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1ResourceTextureVtable
+    getter query_interface : Proc(ID2D1ResourceTexture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ResourceTexture*, UInt32)
+    getter release : Proc(ID2D1ResourceTexture*, UInt32)
+    getter update : Proc(ID2D1ResourceTexture*, UInt32*, UInt32*, UInt32*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @update)
+    end
+  end
 
   @[Extern]
-  record ID2D1ResourceTexture, lpVtbl : ID2D1ResourceTextureVtable* do
+  struct ID2D1ResourceTexture
     GUID = LibC::GUID.new(0x688d15c3_u32, 0x2b0_u16, 0x438d_u16, StaticArray[0xb1_u8, 0x3a_u8, 0xd1_u8, 0xb4_u8, 0x4c_u8, 0x32_u8, 0xc3_u8, 0x9a_u8])
+    getter lpVtbl : ID2D1ResourceTextureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ResourceTexture*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5620,20 +5816,24 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1RenderInfoVtable,
-    query_interface : Proc(ID2D1RenderInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1RenderInfo*, UInt32),
-    release : Proc(ID2D1RenderInfo*, UInt32),
-    set_input_description : Proc(ID2D1RenderInfo*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INPUT_DESCRIPTION, Win32cr::Foundation::HRESULT),
-    set_output_buffer : Proc(ID2D1RenderInfo*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT),
-    set_cached : Proc(ID2D1RenderInfo*, Win32cr::Foundation::BOOL, Void),
-    set_instruction_count_hint : Proc(ID2D1RenderInfo*, UInt32, Void)
-
+  struct ID2D1RenderInfoVtable
+    getter query_interface : Proc(ID2D1RenderInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1RenderInfo*, UInt32)
+    getter release : Proc(ID2D1RenderInfo*, UInt32)
+    getter set_input_description : Proc(ID2D1RenderInfo*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INPUT_DESCRIPTION, Win32cr::Foundation::HRESULT)
+    getter set_output_buffer : Proc(ID2D1RenderInfo*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT)
+    getter set_cached : Proc(ID2D1RenderInfo*, Win32cr::Foundation::BOOL, Void)
+    getter set_instruction_count_hint : Proc(ID2D1RenderInfo*, UInt32, Void)
+    def initialize(@query_interface, @add_ref, @release, @set_input_description, @set_output_buffer, @set_cached, @set_instruction_count_hint)
+    end
+  end
 
   @[Extern]
-  record ID2D1RenderInfo, lpVtbl : ID2D1RenderInfoVtable* do
+  struct ID2D1RenderInfo
     GUID = LibC::GUID.new(0x519ae1bd_u32, 0xd19a_u16, 0x420d_u16, StaticArray[0xb8_u8, 0x49_u8, 0x36_u8, 0x4f_u8, 0x59_u8, 0x47_u8, 0x76_u8, 0xb7_u8])
+    getter lpVtbl : ID2D1RenderInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1RenderInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5659,25 +5859,29 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DrawInfoVtable,
-    query_interface : Proc(ID2D1DrawInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DrawInfo*, UInt32),
-    release : Proc(ID2D1DrawInfo*, UInt32),
-    set_input_description : Proc(ID2D1DrawInfo*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INPUT_DESCRIPTION, Win32cr::Foundation::HRESULT),
-    set_output_buffer : Proc(ID2D1DrawInfo*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT),
-    set_cached : Proc(ID2D1DrawInfo*, Win32cr::Foundation::BOOL, Void),
-    set_instruction_count_hint : Proc(ID2D1DrawInfo*, UInt32, Void),
-    set_pixel_shader_constant_buffer : Proc(ID2D1DrawInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_resource_texture : Proc(ID2D1DrawInfo*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_vertex_shader_constant_buffer : Proc(ID2D1DrawInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_pixel_shader : Proc(ID2D1DrawInfo*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_PIXEL_OPTIONS, Win32cr::Foundation::HRESULT),
-    set_vertex_processing : Proc(ID2D1DrawInfo*, Void*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_OPTIONS, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_RANGE*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1DrawInfoVtable
+    getter query_interface : Proc(ID2D1DrawInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DrawInfo*, UInt32)
+    getter release : Proc(ID2D1DrawInfo*, UInt32)
+    getter set_input_description : Proc(ID2D1DrawInfo*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INPUT_DESCRIPTION, Win32cr::Foundation::HRESULT)
+    getter set_output_buffer : Proc(ID2D1DrawInfo*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT)
+    getter set_cached : Proc(ID2D1DrawInfo*, Win32cr::Foundation::BOOL, Void)
+    getter set_instruction_count_hint : Proc(ID2D1DrawInfo*, UInt32, Void)
+    getter set_pixel_shader_constant_buffer : Proc(ID2D1DrawInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_resource_texture : Proc(ID2D1DrawInfo*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_vertex_shader_constant_buffer : Proc(ID2D1DrawInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_pixel_shader : Proc(ID2D1DrawInfo*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_PIXEL_OPTIONS, Win32cr::Foundation::HRESULT)
+    getter set_vertex_processing : Proc(ID2D1DrawInfo*, Void*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_OPTIONS, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_RANGE*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input_description, @set_output_buffer, @set_cached, @set_instruction_count_hint, @set_pixel_shader_constant_buffer, @set_resource_texture, @set_vertex_shader_constant_buffer, @set_pixel_shader, @set_vertex_processing)
+    end
+  end
 
   @[Extern]
-  record ID2D1DrawInfo, lpVtbl : ID2D1DrawInfoVtable* do
+  struct ID2D1DrawInfo
     GUID = LibC::GUID.new(0x693ce632_u32, 0x7f2f_u16, 0x45de_u16, StaticArray[0x93_u8, 0xfe_u8, 0x18_u8, 0xd8_u8, 0x8b_u8, 0x37_u8, 0xaa_u8, 0x21_u8])
+    getter lpVtbl : ID2D1DrawInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DrawInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5718,23 +5922,27 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ComputeInfoVtable,
-    query_interface : Proc(ID2D1ComputeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ComputeInfo*, UInt32),
-    release : Proc(ID2D1ComputeInfo*, UInt32),
-    set_input_description : Proc(ID2D1ComputeInfo*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INPUT_DESCRIPTION, Win32cr::Foundation::HRESULT),
-    set_output_buffer : Proc(ID2D1ComputeInfo*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT),
-    set_cached : Proc(ID2D1ComputeInfo*, Win32cr::Foundation::BOOL, Void),
-    set_instruction_count_hint : Proc(ID2D1ComputeInfo*, UInt32, Void),
-    set_compute_shader_constant_buffer : Proc(ID2D1ComputeInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    set_compute_shader : Proc(ID2D1ComputeInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_resource_texture : Proc(ID2D1ComputeInfo*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1ComputeInfoVtable
+    getter query_interface : Proc(ID2D1ComputeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ComputeInfo*, UInt32)
+    getter release : Proc(ID2D1ComputeInfo*, UInt32)
+    getter set_input_description : Proc(ID2D1ComputeInfo*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INPUT_DESCRIPTION, Win32cr::Foundation::HRESULT)
+    getter set_output_buffer : Proc(ID2D1ComputeInfo*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT)
+    getter set_cached : Proc(ID2D1ComputeInfo*, Win32cr::Foundation::BOOL, Void)
+    getter set_instruction_count_hint : Proc(ID2D1ComputeInfo*, UInt32, Void)
+    getter set_compute_shader_constant_buffer : Proc(ID2D1ComputeInfo*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_compute_shader : Proc(ID2D1ComputeInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_resource_texture : Proc(ID2D1ComputeInfo*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input_description, @set_output_buffer, @set_cached, @set_instruction_count_hint, @set_compute_shader_constant_buffer, @set_compute_shader, @set_resource_texture)
+    end
+  end
 
   @[Extern]
-  record ID2D1ComputeInfo, lpVtbl : ID2D1ComputeInfoVtable* do
+  struct ID2D1ComputeInfo
     GUID = LibC::GUID.new(0x5598b14b_u32, 0x9fd7_u16, 0x48b7_u16, StaticArray[0x9b_u8, 0xdb_u8, 0x8f_u8, 0x9_u8, 0x64_u8, 0xeb_u8, 0x38_u8, 0xbc_u8])
+    getter lpVtbl : ID2D1ComputeInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ComputeInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5769,17 +5977,21 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1TransformNodeVtable,
-    query_interface : Proc(ID2D1TransformNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1TransformNode*, UInt32),
-    release : Proc(ID2D1TransformNode*, UInt32),
-    get_input_count : Proc(ID2D1TransformNode*, UInt32)
-
+  struct ID2D1TransformNodeVtable
+    getter query_interface : Proc(ID2D1TransformNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1TransformNode*, UInt32)
+    getter release : Proc(ID2D1TransformNode*, UInt32)
+    getter get_input_count : Proc(ID2D1TransformNode*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count)
+    end
+  end
 
   @[Extern]
-  record ID2D1TransformNode, lpVtbl : ID2D1TransformNodeVtable* do
+  struct ID2D1TransformNode
     GUID = LibC::GUID.new(0xb2efe1e7_u32, 0x729f_u16, 0x4102_u16, StaticArray[0x94_u8, 0x9f_u8, 0x50_u8, 0x5f_u8, 0xa2_u8, 0x1b_u8, 0xf6_u8, 0x66_u8])
+    getter lpVtbl : ID2D1TransformNodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1TransformNode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5796,25 +6008,29 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1TransformGraphVtable,
-    query_interface : Proc(ID2D1TransformGraph*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1TransformGraph*, UInt32),
-    release : Proc(ID2D1TransformGraph*, UInt32),
-    get_input_count : Proc(ID2D1TransformGraph*, UInt32),
-    set_single_transform_node : Proc(ID2D1TransformGraph*, Void*, Win32cr::Foundation::HRESULT),
-    add_node : Proc(ID2D1TransformGraph*, Void*, Win32cr::Foundation::HRESULT),
-    remove_node : Proc(ID2D1TransformGraph*, Void*, Win32cr::Foundation::HRESULT),
-    set_output_node : Proc(ID2D1TransformGraph*, Void*, Win32cr::Foundation::HRESULT),
-    connect_node : Proc(ID2D1TransformGraph*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    connect_to_effect_input : Proc(ID2D1TransformGraph*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    clear : Proc(ID2D1TransformGraph*, Void),
-    set_passthrough_graph : Proc(ID2D1TransformGraph*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1TransformGraphVtable
+    getter query_interface : Proc(ID2D1TransformGraph*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1TransformGraph*, UInt32)
+    getter release : Proc(ID2D1TransformGraph*, UInt32)
+    getter get_input_count : Proc(ID2D1TransformGraph*, UInt32)
+    getter set_single_transform_node : Proc(ID2D1TransformGraph*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_node : Proc(ID2D1TransformGraph*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_node : Proc(ID2D1TransformGraph*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_output_node : Proc(ID2D1TransformGraph*, Void*, Win32cr::Foundation::HRESULT)
+    getter connect_node : Proc(ID2D1TransformGraph*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter connect_to_effect_input : Proc(ID2D1TransformGraph*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ID2D1TransformGraph*, Void)
+    getter set_passthrough_graph : Proc(ID2D1TransformGraph*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @set_single_transform_node, @add_node, @remove_node, @set_output_node, @connect_node, @connect_to_effect_input, @clear, @set_passthrough_graph)
+    end
+  end
 
   @[Extern]
-  record ID2D1TransformGraph, lpVtbl : ID2D1TransformGraphVtable* do
+  struct ID2D1TransformGraph
     GUID = LibC::GUID.new(0x13d29038_u32, 0xc3e6_u16, 0x4034_u16, StaticArray[0x90_u8, 0x81_u8, 0x13_u8, 0xb5_u8, 0x3a_u8, 0x41_u8, 0x79_u8, 0x92_u8])
+    getter lpVtbl : ID2D1TransformGraphVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1TransformGraph*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5855,20 +6071,24 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1TransformVtable,
-    query_interface : Proc(ID2D1Transform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Transform*, UInt32),
-    release : Proc(ID2D1Transform*, UInt32),
-    get_input_count : Proc(ID2D1Transform*, UInt32),
-    map_output_rect_to_input_rects : Proc(ID2D1Transform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    map_input_rects_to_output_rect : Proc(ID2D1Transform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    map_invalid_rect : Proc(ID2D1Transform*, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1TransformVtable
+    getter query_interface : Proc(ID2D1Transform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Transform*, UInt32)
+    getter release : Proc(ID2D1Transform*, UInt32)
+    getter get_input_count : Proc(ID2D1Transform*, UInt32)
+    getter map_output_rect_to_input_rects : Proc(ID2D1Transform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter map_input_rects_to_output_rect : Proc(ID2D1Transform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter map_invalid_rect : Proc(ID2D1Transform*, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @map_output_rect_to_input_rects, @map_input_rects_to_output_rect, @map_invalid_rect)
+    end
+  end
 
   @[Extern]
-  record ID2D1Transform, lpVtbl : ID2D1TransformVtable* do
+  struct ID2D1Transform
     GUID = LibC::GUID.new(0xef1a287d_u32, 0x342a_u16, 0x4f76_u16, StaticArray[0x8f_u8, 0xdb_u8, 0xda_u8, 0xd_u8, 0x6e_u8, 0xa9_u8, 0xf9_u8, 0x2b_u8])
+    getter lpVtbl : ID2D1TransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Transform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5894,21 +6114,25 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DrawTransformVtable,
-    query_interface : Proc(ID2D1DrawTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DrawTransform*, UInt32),
-    release : Proc(ID2D1DrawTransform*, UInt32),
-    get_input_count : Proc(ID2D1DrawTransform*, UInt32),
-    map_output_rect_to_input_rects : Proc(ID2D1DrawTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    map_input_rects_to_output_rect : Proc(ID2D1DrawTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    map_invalid_rect : Proc(ID2D1DrawTransform*, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_draw_info : Proc(ID2D1DrawTransform*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1DrawTransformVtable
+    getter query_interface : Proc(ID2D1DrawTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DrawTransform*, UInt32)
+    getter release : Proc(ID2D1DrawTransform*, UInt32)
+    getter get_input_count : Proc(ID2D1DrawTransform*, UInt32)
+    getter map_output_rect_to_input_rects : Proc(ID2D1DrawTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter map_input_rects_to_output_rect : Proc(ID2D1DrawTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter map_invalid_rect : Proc(ID2D1DrawTransform*, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_draw_info : Proc(ID2D1DrawTransform*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @map_output_rect_to_input_rects, @map_input_rects_to_output_rect, @map_invalid_rect, @set_draw_info)
+    end
+  end
 
   @[Extern]
-  record ID2D1DrawTransform, lpVtbl : ID2D1DrawTransformVtable* do
+  struct ID2D1DrawTransform
     GUID = LibC::GUID.new(0x36bfdcb6_u32, 0x9739_u16, 0x435d_u16, StaticArray[0xa3_u8, 0xd_u8, 0xa6_u8, 0x53_u8, 0xbe_u8, 0xff_u8, 0x6a_u8, 0x6f_u8])
+    getter lpVtbl : ID2D1DrawTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DrawTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5937,22 +6161,26 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ComputeTransformVtable,
-    query_interface : Proc(ID2D1ComputeTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ComputeTransform*, UInt32),
-    release : Proc(ID2D1ComputeTransform*, UInt32),
-    get_input_count : Proc(ID2D1ComputeTransform*, UInt32),
-    map_output_rect_to_input_rects : Proc(ID2D1ComputeTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    map_input_rects_to_output_rect : Proc(ID2D1ComputeTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    map_invalid_rect : Proc(ID2D1ComputeTransform*, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_compute_info : Proc(ID2D1ComputeTransform*, Void*, Win32cr::Foundation::HRESULT),
-    calculate_threadgroups : Proc(ID2D1ComputeTransform*, Win32cr::Foundation::RECT*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1ComputeTransformVtable
+    getter query_interface : Proc(ID2D1ComputeTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ComputeTransform*, UInt32)
+    getter release : Proc(ID2D1ComputeTransform*, UInt32)
+    getter get_input_count : Proc(ID2D1ComputeTransform*, UInt32)
+    getter map_output_rect_to_input_rects : Proc(ID2D1ComputeTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter map_input_rects_to_output_rect : Proc(ID2D1ComputeTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter map_invalid_rect : Proc(ID2D1ComputeTransform*, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_compute_info : Proc(ID2D1ComputeTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter calculate_threadgroups : Proc(ID2D1ComputeTransform*, Win32cr::Foundation::RECT*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @map_output_rect_to_input_rects, @map_input_rects_to_output_rect, @map_invalid_rect, @set_compute_info, @calculate_threadgroups)
+    end
+  end
 
   @[Extern]
-  record ID2D1ComputeTransform, lpVtbl : ID2D1ComputeTransformVtable* do
+  struct ID2D1ComputeTransform
     GUID = LibC::GUID.new(0xd85573c_u32, 0x1e3_u16, 0x4f7d_u16, StaticArray[0xbf_u8, 0xd9_u8, 0xd_u8, 0x60_u8, 0x60_u8, 0x8b_u8, 0xf3_u8, 0xc3_u8])
+    getter lpVtbl : ID2D1ComputeTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ComputeTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5984,17 +6212,21 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1AnalysisTransformVtable,
-    query_interface : Proc(ID2D1AnalysisTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1AnalysisTransform*, UInt32),
-    release : Proc(ID2D1AnalysisTransform*, UInt32),
-    process_analysis_results : Proc(ID2D1AnalysisTransform*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1AnalysisTransformVtable
+    getter query_interface : Proc(ID2D1AnalysisTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1AnalysisTransform*, UInt32)
+    getter release : Proc(ID2D1AnalysisTransform*, UInt32)
+    getter process_analysis_results : Proc(ID2D1AnalysisTransform*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @process_analysis_results)
+    end
+  end
 
   @[Extern]
-  record ID2D1AnalysisTransform, lpVtbl : ID2D1AnalysisTransformVtable* do
+  struct ID2D1AnalysisTransform
     GUID = LibC::GUID.new(0x359dc30_u32, 0x95e6_u16, 0x4568_u16, StaticArray[0x90_u8, 0x55_u8, 0x27_u8, 0x72_u8, 0xd_u8, 0x13_u8, 0xe_u8, 0x93_u8])
+    getter lpVtbl : ID2D1AnalysisTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1AnalysisTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6011,22 +6243,26 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SourceTransformVtable,
-    query_interface : Proc(ID2D1SourceTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SourceTransform*, UInt32),
-    release : Proc(ID2D1SourceTransform*, UInt32),
-    get_input_count : Proc(ID2D1SourceTransform*, UInt32),
-    map_output_rect_to_input_rects : Proc(ID2D1SourceTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT),
-    map_input_rects_to_output_rect : Proc(ID2D1SourceTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    map_invalid_rect : Proc(ID2D1SourceTransform*, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_render_info : Proc(ID2D1SourceTransform*, Void*, Win32cr::Foundation::HRESULT),
-    draw : Proc(ID2D1SourceTransform*, Void*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1SourceTransformVtable
+    getter query_interface : Proc(ID2D1SourceTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SourceTransform*, UInt32)
+    getter release : Proc(ID2D1SourceTransform*, UInt32)
+    getter get_input_count : Proc(ID2D1SourceTransform*, UInt32)
+    getter map_output_rect_to_input_rects : Proc(ID2D1SourceTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter map_input_rects_to_output_rect : Proc(ID2D1SourceTransform*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter map_invalid_rect : Proc(ID2D1SourceTransform*, UInt32, Win32cr::Foundation::RECT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_render_info : Proc(ID2D1SourceTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw : Proc(ID2D1SourceTransform*, Void*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2U, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @map_output_rect_to_input_rects, @map_input_rects_to_output_rect, @map_invalid_rect, @set_render_info, @draw)
+    end
+  end
 
   @[Extern]
-  record ID2D1SourceTransform, lpVtbl : ID2D1SourceTransformVtable* do
+  struct ID2D1SourceTransform
     GUID = LibC::GUID.new(0xdb1800dd_u32, 0xc34_u16, 0x4cf9_u16, StaticArray[0xbe_u8, 0x90_u8, 0x31_u8, 0xcc_u8, 0xa_u8, 0x56_u8, 0x53_u8, 0xe1_u8])
+    getter lpVtbl : ID2D1SourceTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SourceTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6058,19 +6294,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ConcreteTransformVtable,
-    query_interface : Proc(ID2D1ConcreteTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ConcreteTransform*, UInt32),
-    release : Proc(ID2D1ConcreteTransform*, UInt32),
-    get_input_count : Proc(ID2D1ConcreteTransform*, UInt32),
-    set_output_buffer : Proc(ID2D1ConcreteTransform*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT),
-    set_cached : Proc(ID2D1ConcreteTransform*, Win32cr::Foundation::BOOL, Void)
-
+  struct ID2D1ConcreteTransformVtable
+    getter query_interface : Proc(ID2D1ConcreteTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ConcreteTransform*, UInt32)
+    getter release : Proc(ID2D1ConcreteTransform*, UInt32)
+    getter get_input_count : Proc(ID2D1ConcreteTransform*, UInt32)
+    getter set_output_buffer : Proc(ID2D1ConcreteTransform*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT)
+    getter set_cached : Proc(ID2D1ConcreteTransform*, Win32cr::Foundation::BOOL, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @set_output_buffer, @set_cached)
+    end
+  end
 
   @[Extern]
-  record ID2D1ConcreteTransform, lpVtbl : ID2D1ConcreteTransformVtable* do
+  struct ID2D1ConcreteTransform
     GUID = LibC::GUID.new(0x1a799d8a_u32, 0x69f7_u16, 0x4e4c_u16, StaticArray[0x9f_u8, 0xed_u8, 0x43_u8, 0x7c_u8, 0xcc_u8, 0x66_u8, 0x84_u8, 0xcc_u8])
+    getter lpVtbl : ID2D1ConcreteTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ConcreteTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6093,21 +6333,25 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1BlendTransformVtable,
-    query_interface : Proc(ID2D1BlendTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1BlendTransform*, UInt32),
-    release : Proc(ID2D1BlendTransform*, UInt32),
-    get_input_count : Proc(ID2D1BlendTransform*, UInt32),
-    set_output_buffer : Proc(ID2D1BlendTransform*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT),
-    set_cached : Proc(ID2D1BlendTransform*, Win32cr::Foundation::BOOL, Void),
-    set_description : Proc(ID2D1BlendTransform*, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void),
-    get_description : Proc(ID2D1BlendTransform*, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void)
-
+  struct ID2D1BlendTransformVtable
+    getter query_interface : Proc(ID2D1BlendTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1BlendTransform*, UInt32)
+    getter release : Proc(ID2D1BlendTransform*, UInt32)
+    getter get_input_count : Proc(ID2D1BlendTransform*, UInt32)
+    getter set_output_buffer : Proc(ID2D1BlendTransform*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT)
+    getter set_cached : Proc(ID2D1BlendTransform*, Win32cr::Foundation::BOOL, Void)
+    getter set_description : Proc(ID2D1BlendTransform*, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void)
+    getter get_description : Proc(ID2D1BlendTransform*, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @set_output_buffer, @set_cached, @set_description, @get_description)
+    end
+  end
 
   @[Extern]
-  record ID2D1BlendTransform, lpVtbl : ID2D1BlendTransformVtable* do
+  struct ID2D1BlendTransform
     GUID = LibC::GUID.new(0x63ac0b32_u32, 0xba44_u16, 0x450f_u16, StaticArray[0x88_u8, 0x6_u8, 0x7f_u8, 0x4c_u8, 0xa1_u8, 0xff_u8, 0x2f_u8, 0x1b_u8])
+    getter lpVtbl : ID2D1BlendTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1BlendTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6136,23 +6380,27 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1BorderTransformVtable,
-    query_interface : Proc(ID2D1BorderTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1BorderTransform*, UInt32),
-    release : Proc(ID2D1BorderTransform*, UInt32),
-    get_input_count : Proc(ID2D1BorderTransform*, UInt32),
-    set_output_buffer : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT),
-    set_cached : Proc(ID2D1BorderTransform*, Win32cr::Foundation::BOOL, Void),
-    set_extend_mode_x : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void),
-    set_extend_mode_y : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void),
-    get_extend_mode_x : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE),
-    get_extend_mode_y : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
-
+  struct ID2D1BorderTransformVtable
+    getter query_interface : Proc(ID2D1BorderTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1BorderTransform*, UInt32)
+    getter release : Proc(ID2D1BorderTransform*, UInt32)
+    getter get_input_count : Proc(ID2D1BorderTransform*, UInt32)
+    getter set_output_buffer : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_CHANNEL_DEPTH, Win32cr::Foundation::HRESULT)
+    getter set_cached : Proc(ID2D1BorderTransform*, Win32cr::Foundation::BOOL, Void)
+    getter set_extend_mode_x : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void)
+    getter set_extend_mode_y : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void)
+    getter get_extend_mode_x : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    getter get_extend_mode_y : Proc(ID2D1BorderTransform*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @set_output_buffer, @set_cached, @set_extend_mode_x, @set_extend_mode_y, @get_extend_mode_x, @get_extend_mode_y)
+    end
+  end
 
   @[Extern]
-  record ID2D1BorderTransform, lpVtbl : ID2D1BorderTransformVtable* do
+  struct ID2D1BorderTransform
     GUID = LibC::GUID.new(0x4998735c_u32, 0x3a19_u16, 0x473c_u16, StaticArray[0x97_u8, 0x81_u8, 0x65_u8, 0x68_u8, 0x47_u8, 0xe3_u8, 0xa3_u8, 0x47_u8])
+    getter lpVtbl : ID2D1BorderTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1BorderTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6187,19 +6435,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1OffsetTransformVtable,
-    query_interface : Proc(ID2D1OffsetTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1OffsetTransform*, UInt32),
-    release : Proc(ID2D1OffsetTransform*, UInt32),
-    get_input_count : Proc(ID2D1OffsetTransform*, UInt32),
-    set_offset : Proc(ID2D1OffsetTransform*, Win32cr::Foundation::POINT, Void),
-    get_offset : Proc(ID2D1OffsetTransform*, Win32cr::Foundation::POINT)
-
+  struct ID2D1OffsetTransformVtable
+    getter query_interface : Proc(ID2D1OffsetTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1OffsetTransform*, UInt32)
+    getter release : Proc(ID2D1OffsetTransform*, UInt32)
+    getter get_input_count : Proc(ID2D1OffsetTransform*, UInt32)
+    getter set_offset : Proc(ID2D1OffsetTransform*, Win32cr::Foundation::POINT, Void)
+    getter get_offset : Proc(ID2D1OffsetTransform*, Win32cr::Foundation::POINT)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @set_offset, @get_offset)
+    end
+  end
 
   @[Extern]
-  record ID2D1OffsetTransform, lpVtbl : ID2D1OffsetTransformVtable* do
+  struct ID2D1OffsetTransform
     GUID = LibC::GUID.new(0x3fe6adea_u32, 0x7643_u16, 0x4f53_u16, StaticArray[0xbd_u8, 0x14_u8, 0xa0_u8, 0xce_u8, 0x63_u8, 0xf2_u8, 0x40_u8, 0x42_u8])
+    getter lpVtbl : ID2D1OffsetTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1OffsetTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6222,19 +6474,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1BoundsAdjustmentTransformVtable,
-    query_interface : Proc(ID2D1BoundsAdjustmentTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1BoundsAdjustmentTransform*, UInt32),
-    release : Proc(ID2D1BoundsAdjustmentTransform*, UInt32),
-    get_input_count : Proc(ID2D1BoundsAdjustmentTransform*, UInt32),
-    set_output_bounds : Proc(ID2D1BoundsAdjustmentTransform*, Win32cr::Foundation::RECT*, Void),
-    get_output_bounds : Proc(ID2D1BoundsAdjustmentTransform*, Win32cr::Foundation::RECT*, Void)
-
+  struct ID2D1BoundsAdjustmentTransformVtable
+    getter query_interface : Proc(ID2D1BoundsAdjustmentTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1BoundsAdjustmentTransform*, UInt32)
+    getter release : Proc(ID2D1BoundsAdjustmentTransform*, UInt32)
+    getter get_input_count : Proc(ID2D1BoundsAdjustmentTransform*, UInt32)
+    getter set_output_bounds : Proc(ID2D1BoundsAdjustmentTransform*, Win32cr::Foundation::RECT*, Void)
+    getter get_output_bounds : Proc(ID2D1BoundsAdjustmentTransform*, Win32cr::Foundation::RECT*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_input_count, @set_output_bounds, @get_output_bounds)
+    end
+  end
 
   @[Extern]
-  record ID2D1BoundsAdjustmentTransform, lpVtbl : ID2D1BoundsAdjustmentTransformVtable* do
+  struct ID2D1BoundsAdjustmentTransform
     GUID = LibC::GUID.new(0x90f732e2_u32, 0x5092_u16, 0x4606_u16, StaticArray[0xa8_u8, 0x19_u8, 0x86_u8, 0x51_u8, 0x97_u8, 0xb_u8, 0xac_u8, 0xcd_u8])
+    getter lpVtbl : ID2D1BoundsAdjustmentTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1BoundsAdjustmentTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6257,19 +6513,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1EffectImplVtable,
-    query_interface : Proc(ID2D1EffectImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1EffectImpl*, UInt32),
-    release : Proc(ID2D1EffectImpl*, UInt32),
-    initialize__ : Proc(ID2D1EffectImpl*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    prepare_for_render : Proc(ID2D1EffectImpl*, Win32cr::Graphics::Direct2D::D2D1_CHANGE_TYPE, Win32cr::Foundation::HRESULT),
-    set_graph : Proc(ID2D1EffectImpl*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1EffectImplVtable
+    getter query_interface : Proc(ID2D1EffectImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1EffectImpl*, UInt32)
+    getter release : Proc(ID2D1EffectImpl*, UInt32)
+    getter initialize__ : Proc(ID2D1EffectImpl*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter prepare_for_render : Proc(ID2D1EffectImpl*, Win32cr::Graphics::Direct2D::D2D1_CHANGE_TYPE, Win32cr::Foundation::HRESULT)
+    getter set_graph : Proc(ID2D1EffectImpl*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @prepare_for_render, @set_graph)
+    end
+  end
 
   @[Extern]
-  record ID2D1EffectImpl, lpVtbl : ID2D1EffectImplVtable* do
+  struct ID2D1EffectImpl
     GUID = LibC::GUID.new(0xa248fd3f_u32, 0x3e6c_u16, 0x4e63_u16, StaticArray[0x9f_u8, 0x3_u8, 0x7f_u8, 0x68_u8, 0xec_u8, 0xc9_u8, 0x1d_u8, 0xb9_u8])
+    getter lpVtbl : ID2D1EffectImplVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1EffectImpl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6292,37 +6552,41 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1EffectContextVtable,
-    query_interface : Proc(ID2D1EffectContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1EffectContext*, UInt32),
-    release : Proc(ID2D1EffectContext*, UInt32),
-    get_dpi : Proc(ID2D1EffectContext*, Float32*, Float32*, Void),
-    create_effect : Proc(ID2D1EffectContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_maximum_supported_feature_level : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT),
-    create_transform_node_from_effect : Proc(ID2D1EffectContext*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_transform : Proc(ID2D1EffectContext*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void**, Win32cr::Foundation::HRESULT),
-    create_border_transform : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_offset_transform : Proc(ID2D1EffectContext*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    create_bounds_adjustment_transform : Proc(ID2D1EffectContext*, Win32cr::Foundation::RECT*, Void**, Win32cr::Foundation::HRESULT),
-    load_pixel_shader : Proc(ID2D1EffectContext*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    load_vertex_shader : Proc(ID2D1EffectContext*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    load_compute_shader : Proc(ID2D1EffectContext*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    is_shader_loaded : Proc(ID2D1EffectContext*, LibC::GUID*, Win32cr::Foundation::BOOL),
-    create_resource_texture : Proc(ID2D1EffectContext*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_RESOURCE_TEXTURE_PROPERTIES*, UInt8*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_resource_texture : Proc(ID2D1EffectContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_buffer : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_BUFFER_PROPERTIES*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    find_vertex_buffer : Proc(ID2D1EffectContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1EffectContext*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1EffectContext*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    is_buffer_precision_supported : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
-
+  struct ID2D1EffectContextVtable
+    getter query_interface : Proc(ID2D1EffectContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1EffectContext*, UInt32)
+    getter release : Proc(ID2D1EffectContext*, UInt32)
+    getter get_dpi : Proc(ID2D1EffectContext*, Float32*, Float32*, Void)
+    getter create_effect : Proc(ID2D1EffectContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_maximum_supported_feature_level : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter create_transform_node_from_effect : Proc(ID2D1EffectContext*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_transform : Proc(ID2D1EffectContext*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_border_transform : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_offset_transform : Proc(ID2D1EffectContext*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bounds_adjustment_transform : Proc(ID2D1EffectContext*, Win32cr::Foundation::RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter load_pixel_shader : Proc(ID2D1EffectContext*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter load_vertex_shader : Proc(ID2D1EffectContext*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter load_compute_shader : Proc(ID2D1EffectContext*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_shader_loaded : Proc(ID2D1EffectContext*, LibC::GUID*, Win32cr::Foundation::BOOL)
+    getter create_resource_texture : Proc(ID2D1EffectContext*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_RESOURCE_TEXTURE_PROPERTIES*, UInt8*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_resource_texture : Proc(ID2D1EffectContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_buffer : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_BUFFER_PROPERTIES*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_vertex_buffer : Proc(ID2D1EffectContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1EffectContext*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1EffectContext*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_buffer_precision_supported : Proc(ID2D1EffectContext*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @get_dpi, @create_effect, @get_maximum_supported_feature_level, @create_transform_node_from_effect, @create_blend_transform, @create_border_transform, @create_offset_transform, @create_bounds_adjustment_transform, @load_pixel_shader, @load_vertex_shader, @load_compute_shader, @is_shader_loaded, @create_resource_texture, @find_resource_texture, @create_vertex_buffer, @find_vertex_buffer, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @check_feature_support, @is_buffer_precision_supported)
+    end
+  end
 
   @[Extern]
-  record ID2D1EffectContext, lpVtbl : ID2D1EffectContextVtable* do
+  struct ID2D1EffectContext
     GUID = LibC::GUID.new(0x3d9f916b_u32, 0x27dc_u16, 0x4ad7_u16, StaticArray[0xb4_u8, 0xf1_u8, 0x64_u8, 0x94_u8, 0x53_u8, 0x40_u8, 0xf5_u8, 0x63_u8])
+    getter lpVtbl : ID2D1EffectContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1EffectContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6399,17 +6663,21 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GeometryRealizationVtable,
-    query_interface : Proc(ID2D1GeometryRealization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GeometryRealization*, UInt32),
-    release : Proc(ID2D1GeometryRealization*, UInt32),
-    get_factory : Proc(ID2D1GeometryRealization*, Void**, Void)
-
+  struct ID2D1GeometryRealizationVtable
+    getter query_interface : Proc(ID2D1GeometryRealization*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GeometryRealization*, UInt32)
+    getter release : Proc(ID2D1GeometryRealization*, UInt32)
+    getter get_factory : Proc(ID2D1GeometryRealization*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory)
+    end
+  end
 
   @[Extern]
-  record ID2D1GeometryRealization, lpVtbl : ID2D1GeometryRealizationVtable* do
+  struct ID2D1GeometryRealization
     GUID = LibC::GUID.new(0xa16907d7_u32, 0xbc02_u16, 0x4801_u16, StaticArray[0x99_u8, 0xe8_u8, 0x8c_u8, 0xf7_u8, 0xf4_u8, 0x85_u8, 0xf7_u8, 0x74_u8])
+    getter lpVtbl : ID2D1GeometryRealizationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GeometryRealization*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6426,108 +6694,112 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceContext1Vtable,
-    query_interface : Proc(ID2D1DeviceContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DeviceContext1*, UInt32),
-    release : Proc(ID2D1DeviceContext1*, UInt32),
-    get_factory : Proc(ID2D1DeviceContext1*, Void**, Void),
-    create_bitmap_1 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DeviceContext1*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_1 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DeviceContext1*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DeviceContext1*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DeviceContext1*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DeviceContext1*, Void*, Void*, Void),
-    fill_opacity_mask_1 : Proc(ID2D1DeviceContext1*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap_1 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text : Proc(ID2D1DeviceContext1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run_1 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DeviceContext1*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DeviceContext1*, Void**, Void),
-    set_tags : Proc(ID2D1DeviceContext1*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DeviceContext1*, UInt64*, UInt64*, Void),
-    push_layer_1 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DeviceContext1*, Void),
-    flush : Proc(ID2D1DeviceContext1*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DeviceContext1*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DeviceContext1*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DeviceContext1*, Void),
-    clear : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DeviceContext1*, Void),
-    end_draw : Proc(ID2D1DeviceContext1*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DeviceContext1*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DeviceContext1*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DeviceContext1*, UInt32),
-    is_supported : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    create_bitmap_2 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1DeviceContext1*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect : Proc(ID2D1DeviceContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_2 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_list : Proc(ID2D1DeviceContext1*, Void**, Win32cr::Foundation::HRESULT),
-    is_dxgi_format_supported : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL),
-    is_buffer_precision_supported : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    get_image_local_bounds : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_image_world_bounds : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_glyph_run_world_bounds : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID2D1DeviceContext1*, Void**, Void),
-    set_target : Proc(ID2D1DeviceContext1*, Void*, Void),
-    get_target : Proc(ID2D1DeviceContext1*, Void**, Void),
-    set_rendering_controls : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    get_rendering_controls : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    set_primitive_blend : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void),
-    get_primitive_blend : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND),
-    set_unit_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void),
-    get_unit_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE),
-    draw_glyph_run_2 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_image : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void),
-    draw_gdi_metafile : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void),
-    draw_bitmap_2 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void),
-    push_layer_2 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void),
-    invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext1*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext1*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangles : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_required_input_rectangles : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask_2 : Proc(ID2D1DeviceContext1*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_filled_geometry_realization : Proc(ID2D1DeviceContext1*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_stroked_geometry_realization : Proc(ID2D1DeviceContext1*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    draw_geometry_realization : Proc(ID2D1DeviceContext1*, Void*, Void*, Void)
-
+  struct ID2D1DeviceContext1Vtable
+    getter query_interface : Proc(ID2D1DeviceContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DeviceContext1*, UInt32)
+    getter release : Proc(ID2D1DeviceContext1*, UInt32)
+    getter get_factory : Proc(ID2D1DeviceContext1*, Void**, Void)
+    getter create_bitmap_1 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DeviceContext1*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_1 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DeviceContext1*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DeviceContext1*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DeviceContext1*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DeviceContext1*, Void*, Void*, Void)
+    getter fill_opacity_mask_1 : Proc(ID2D1DeviceContext1*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap_1 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text : Proc(ID2D1DeviceContext1*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run_1 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DeviceContext1*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DeviceContext1*, Void**, Void)
+    getter set_tags : Proc(ID2D1DeviceContext1*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DeviceContext1*, UInt64*, UInt64*, Void)
+    getter push_layer_1 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DeviceContext1*, Void)
+    getter flush : Proc(ID2D1DeviceContext1*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DeviceContext1*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DeviceContext1*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DeviceContext1*, Void)
+    getter clear : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DeviceContext1*, Void)
+    getter end_draw : Proc(ID2D1DeviceContext1*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DeviceContext1*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DeviceContext1*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DeviceContext1*, UInt32)
+    getter is_supported : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter create_bitmap_2 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1DeviceContext1*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect : Proc(ID2D1DeviceContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_2 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_list : Proc(ID2D1DeviceContext1*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_dxgi_format_supported : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL)
+    getter is_buffer_precision_supported : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter get_image_local_bounds : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_image_world_bounds : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_run_world_bounds : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID2D1DeviceContext1*, Void**, Void)
+    getter set_target : Proc(ID2D1DeviceContext1*, Void*, Void)
+    getter get_target : Proc(ID2D1DeviceContext1*, Void**, Void)
+    getter set_rendering_controls : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter get_rendering_controls : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter set_primitive_blend : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void)
+    getter get_primitive_blend : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND)
+    getter set_unit_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void)
+    getter get_unit_mode : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE)
+    getter draw_glyph_run_2 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_image : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void)
+    getter draw_gdi_metafile : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void)
+    getter draw_bitmap_2 : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void)
+    getter push_layer_2 : Proc(ID2D1DeviceContext1*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void)
+    getter invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext1*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext1*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangles : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_required_input_rectangles : Proc(ID2D1DeviceContext1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask_2 : Proc(ID2D1DeviceContext1*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_filled_geometry_realization : Proc(ID2D1DeviceContext1*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroked_geometry_realization : Proc(ID2D1DeviceContext1*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_geometry_realization : Proc(ID2D1DeviceContext1*, Void*, Void*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap_1, @create_bitmap_from_wic_bitmap_1, @create_shared_bitmap, @create_bitmap_brush_1, @create_solid_color_brush, @create_gradient_stop_collection_1, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask_1, @draw_bitmap_1, @draw_text, @draw_text_layout, @draw_glyph_run_1, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer_1, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @create_bitmap_2, @create_bitmap_from_wic_bitmap_2, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @create_bitmap_from_dxgi_surface, @create_effect, @create_gradient_stop_collection_2, @create_image_brush, @create_bitmap_brush_2, @create_command_list, @is_dxgi_format_supported, @is_buffer_precision_supported, @get_image_local_bounds, @get_image_world_bounds, @get_glyph_run_world_bounds, @get_device, @set_target, @get_target, @set_rendering_controls, @get_rendering_controls, @set_primitive_blend, @get_primitive_blend, @set_unit_mode, @get_unit_mode, @draw_glyph_run_2, @draw_image, @draw_gdi_metafile, @draw_bitmap_2, @push_layer_2, @invalidate_effect_input_rectangle, @get_effect_invalid_rectangle_count, @get_effect_invalid_rectangles, @get_effect_required_input_rectangles, @fill_opacity_mask_2, @create_filled_geometry_realization, @create_stroked_geometry_realization, @draw_geometry_realization)
+    end
+  end
 
   @[Extern]
-  record ID2D1DeviceContext1, lpVtbl : ID2D1DeviceContext1Vtable* do
+  struct ID2D1DeviceContext1
     GUID = LibC::GUID.new(0xd37f57e4_u32, 0x6908_u16, 0x459f_u16, StaticArray[0xa1_u8, 0x99_u8, 0xe7_u8, 0x2f_u8, 0x24_u8, 0xf7_u8, 0x99_u8, 0x87_u8])
+    getter lpVtbl : ID2D1DeviceContext1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DeviceContext1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6817,25 +7089,29 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Device1Vtable,
-    query_interface : Proc(ID2D1Device1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Device1*, UInt32),
-    release : Proc(ID2D1Device1*, UInt32),
-    get_factory : Proc(ID2D1Device1*, Void**, Void),
-    create_device_context_1 : Proc(ID2D1Device1*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_print_control : Proc(ID2D1Device1*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_texture_memory : Proc(ID2D1Device1*, UInt64, Void),
-    get_maximum_texture_memory : Proc(ID2D1Device1*, UInt64),
-    clear_resources : Proc(ID2D1Device1*, UInt32, Void),
-    get_rendering_priority : Proc(ID2D1Device1*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY),
-    set_rendering_priority : Proc(ID2D1Device1*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void),
-    create_device_context_2 : Proc(ID2D1Device1*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Device1Vtable
+    getter query_interface : Proc(ID2D1Device1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Device1*, UInt32)
+    getter release : Proc(ID2D1Device1*, UInt32)
+    getter get_factory : Proc(ID2D1Device1*, Void**, Void)
+    getter create_device_context_1 : Proc(ID2D1Device1*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_control : Proc(ID2D1Device1*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_texture_memory : Proc(ID2D1Device1*, UInt64, Void)
+    getter get_maximum_texture_memory : Proc(ID2D1Device1*, UInt64)
+    getter clear_resources : Proc(ID2D1Device1*, UInt32, Void)
+    getter get_rendering_priority : Proc(ID2D1Device1*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY)
+    getter set_rendering_priority : Proc(ID2D1Device1*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void)
+    getter create_device_context_2 : Proc(ID2D1Device1*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_device_context_1, @create_print_control, @set_maximum_texture_memory, @get_maximum_texture_memory, @clear_resources, @get_rendering_priority, @set_rendering_priority, @create_device_context_2)
+    end
+  end
 
   @[Extern]
-  record ID2D1Device1, lpVtbl : ID2D1Device1Vtable* do
+  struct ID2D1Device1
     GUID = LibC::GUID.new(0xd21768e1_u32, 0x23a4_u16, 0x4823_u16, StaticArray[0xa1_u8, 0x4b_u8, 0x7c_u8, 0x3e_u8, 0xba_u8, 0x85_u8, 0xd6_u8, 0x58_u8])
+    getter lpVtbl : ID2D1Device1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Device1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6876,41 +7152,45 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Factory2Vtable,
-    query_interface : Proc(ID2D1Factory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory2*, UInt32),
-    release : Proc(ID2D1Factory2*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory2*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory2*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_1 : Proc(ID2D1Factory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_1 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_1 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory2*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory2*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_1 : Proc(ID2D1Factory2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_2 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_2 : Proc(ID2D1Factory2*, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_2 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_metafile : Proc(ID2D1Factory2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_effect_from_stream : Proc(ID2D1Factory2*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    register_effect_from_string : Proc(ID2D1Factory2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    unregister_effect : Proc(ID2D1Factory2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_registered_effects : Proc(ID2D1Factory2*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_properties : Proc(ID2D1Factory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_2 : Proc(ID2D1Factory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Factory2Vtable
+    getter query_interface : Proc(ID2D1Factory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory2*, UInt32)
+    getter release : Proc(ID2D1Factory2*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory2*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory2*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_1 : Proc(ID2D1Factory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_1 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_1 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory2*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory2*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_1 : Proc(ID2D1Factory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_2 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_2 : Proc(ID2D1Factory2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_2 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_metafile : Proc(ID2D1Factory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory2*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter unregister_effect : Proc(ID2D1Factory2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_registered_effects : Proc(ID2D1Factory2*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_properties : Proc(ID2D1Factory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_2 : Proc(ID2D1Factory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry_1, @create_stroke_style_1, @create_drawing_state_block_1, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target, @create_device_1, @create_stroke_style_2, @create_path_geometry_2, @create_drawing_state_block_2, @create_gdi_metafile, @register_effect_from_stream, @register_effect_from_string, @unregister_effect, @get_registered_effects, @get_effect_properties, @create_device_2)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory2, lpVtbl : ID2D1Factory2Vtable* do
+  struct ID2D1Factory2
     GUID = LibC::GUID.new(0x94f81a73_u32, 0x9212_u16, 0x4376_u16, StaticArray[0x9c_u8, 0x58_u8, 0xb1_u8, 0x6a_u8, 0x3a_u8, 0xd_u8, 0x39_u8, 0x92_u8])
+    getter lpVtbl : ID2D1Factory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6999,42 +7279,46 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1CommandSink1Vtable,
-    query_interface : Proc(ID2D1CommandSink1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1CommandSink1*, UInt32),
-    release : Proc(ID2D1CommandSink1*, UInt32),
-    begin_draw : Proc(ID2D1CommandSink1*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ID2D1CommandSink1*, Win32cr::Foundation::HRESULT),
-    set_antialias_mode : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_tags : Proc(ID2D1CommandSink1*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    set_text_antialias_mode : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_text_rendering_params : Proc(ID2D1CommandSink1*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    set_unit_mode : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT),
-    clear : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_geometry : Proc(ID2D1CommandSink1*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_rectangle : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_bitmap : Proc(ID2D1CommandSink1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT),
-    draw_image : Proc(ID2D1CommandSink1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile : Proc(ID2D1CommandSink1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    fill_mesh : Proc(ID2D1CommandSink1*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask : Proc(ID2D1CommandSink1*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    fill_geometry : Proc(ID2D1CommandSink1*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_rectangle : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT),
-    push_axis_aligned_clip : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    push_layer : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT),
-    pop_axis_aligned_clip : Proc(ID2D1CommandSink1*, Win32cr::Foundation::HRESULT),
-    pop_layer : Proc(ID2D1CommandSink1*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend1 : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1CommandSink1Vtable
+    getter query_interface : Proc(ID2D1CommandSink1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1CommandSink1*, UInt32)
+    getter release : Proc(ID2D1CommandSink1*, UInt32)
+    getter begin_draw : Proc(ID2D1CommandSink1*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ID2D1CommandSink1*, Win32cr::Foundation::HRESULT)
+    getter set_antialias_mode : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_tags : Proc(ID2D1CommandSink1*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_text_antialias_mode : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_text_rendering_params : Proc(ID2D1CommandSink1*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter set_unit_mode : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_geometry : Proc(ID2D1CommandSink1*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_rectangle : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_bitmap : Proc(ID2D1CommandSink1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT)
+    getter draw_image : Proc(ID2D1CommandSink1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile : Proc(ID2D1CommandSink1*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter fill_mesh : Proc(ID2D1CommandSink1*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask : Proc(ID2D1CommandSink1*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter fill_geometry : Proc(ID2D1CommandSink1*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_rectangle : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT)
+    getter push_axis_aligned_clip : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter push_layer : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT)
+    getter pop_axis_aligned_clip : Proc(ID2D1CommandSink1*, Win32cr::Foundation::HRESULT)
+    getter pop_layer : Proc(ID2D1CommandSink1*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend1 : Proc(ID2D1CommandSink1*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @set_antialias_mode, @set_tags, @set_text_antialias_mode, @set_text_rendering_params, @set_transform, @set_primitive_blend, @set_unit_mode, @clear, @draw_glyph_run, @draw_line, @draw_geometry, @draw_rectangle, @draw_bitmap, @draw_image, @draw_gdi_metafile, @fill_mesh, @fill_opacity_mask, @fill_geometry, @fill_rectangle, @push_axis_aligned_clip, @push_layer, @pop_axis_aligned_clip, @pop_layer, @set_primitive_blend1)
+    end
+  end
 
   @[Extern]
-  record ID2D1CommandSink1, lpVtbl : ID2D1CommandSink1Vtable* do
+  struct ID2D1CommandSink1
     GUID = LibC::GUID.new(0x9eb767fd_u32, 0x4269_u16, 0x4467_u16, StaticArray[0xb8_u8, 0xc2_u8, 0xeb_u8, 0x30_u8, 0xcb_u8, 0x30_u8, 0x57_u8, 0x43_u8])
+    getter lpVtbl : ID2D1CommandSink1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1CommandSink1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7126,19 +7410,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SvgAttributeVtable,
-    query_interface : Proc(ID2D1SvgAttribute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SvgAttribute*, UInt32),
-    release : Proc(ID2D1SvgAttribute*, UInt32),
-    get_factory : Proc(ID2D1SvgAttribute*, Void**, Void),
-    get_element : Proc(ID2D1SvgAttribute*, Void**, Void),
-    clone : Proc(ID2D1SvgAttribute*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1SvgAttributeVtable
+    getter query_interface : Proc(ID2D1SvgAttribute*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SvgAttribute*, UInt32)
+    getter release : Proc(ID2D1SvgAttribute*, UInt32)
+    getter get_factory : Proc(ID2D1SvgAttribute*, Void**, Void)
+    getter get_element : Proc(ID2D1SvgAttribute*, Void**, Void)
+    getter clone : Proc(ID2D1SvgAttribute*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_element, @clone)
+    end
+  end
 
   @[Extern]
-  record ID2D1SvgAttribute, lpVtbl : ID2D1SvgAttributeVtable* do
+  struct ID2D1SvgAttribute
     GUID = LibC::GUID.new(0xc9cdb0dd_u32, 0xf8c9_u16, 0x4e70_u16, StaticArray[0xb7_u8, 0xc2_u8, 0x30_u8, 0x1c_u8, 0x80_u8, 0x29_u8, 0x2c_u8, 0x5e_u8])
+    getter lpVtbl : ID2D1SvgAttributeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SvgAttribute*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7161,26 +7449,30 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SvgPaintVtable,
-    query_interface : Proc(ID2D1SvgPaint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SvgPaint*, UInt32),
-    release : Proc(ID2D1SvgPaint*, UInt32),
-    get_factory : Proc(ID2D1SvgPaint*, Void**, Void),
-    get_element : Proc(ID2D1SvgPaint*, Void**, Void),
-    clone : Proc(ID2D1SvgPaint*, Void**, Win32cr::Foundation::HRESULT),
-    set_paint_type : Proc(ID2D1SvgPaint*, Win32cr::Graphics::Direct2D::D2D1_SVG_PAINT_TYPE, Win32cr::Foundation::HRESULT),
-    get_paint_type : Proc(ID2D1SvgPaint*, Win32cr::Graphics::Direct2D::D2D1_SVG_PAINT_TYPE),
-    set_color : Proc(ID2D1SvgPaint*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    get_color : Proc(ID2D1SvgPaint*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    set_id : Proc(ID2D1SvgPaint*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_id : Proc(ID2D1SvgPaint*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_id_length : Proc(ID2D1SvgPaint*, UInt32)
-
+  struct ID2D1SvgPaintVtable
+    getter query_interface : Proc(ID2D1SvgPaint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SvgPaint*, UInt32)
+    getter release : Proc(ID2D1SvgPaint*, UInt32)
+    getter get_factory : Proc(ID2D1SvgPaint*, Void**, Void)
+    getter get_element : Proc(ID2D1SvgPaint*, Void**, Void)
+    getter clone : Proc(ID2D1SvgPaint*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_paint_type : Proc(ID2D1SvgPaint*, Win32cr::Graphics::Direct2D::D2D1_SVG_PAINT_TYPE, Win32cr::Foundation::HRESULT)
+    getter get_paint_type : Proc(ID2D1SvgPaint*, Win32cr::Graphics::Direct2D::D2D1_SVG_PAINT_TYPE)
+    getter set_color : Proc(ID2D1SvgPaint*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter get_color : Proc(ID2D1SvgPaint*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter set_id : Proc(ID2D1SvgPaint*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(ID2D1SvgPaint*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_id_length : Proc(ID2D1SvgPaint*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_element, @clone, @set_paint_type, @get_paint_type, @set_color, @get_color, @set_id, @get_id, @get_id_length)
+    end
+  end
 
   @[Extern]
-  record ID2D1SvgPaint, lpVtbl : ID2D1SvgPaintVtable* do
+  struct ID2D1SvgPaint
     GUID = LibC::GUID.new(0xd59bab0a_u32, 0x68a2_u16, 0x455b_u16, StaticArray[0xa5_u8, 0xdc_u8, 0x9e_u8, 0xb2_u8, 0x85_u8, 0x4e_u8, 0x24_u8, 0x90_u8])
+    getter lpVtbl : ID2D1SvgPaintVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SvgPaint*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7224,25 +7516,29 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SvgStrokeDashArrayVtable,
-    query_interface : Proc(ID2D1SvgStrokeDashArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SvgStrokeDashArray*, UInt32),
-    release : Proc(ID2D1SvgStrokeDashArray*, UInt32),
-    get_factory : Proc(ID2D1SvgStrokeDashArray*, Void**, Void),
-    get_element : Proc(ID2D1SvgStrokeDashArray*, Void**, Void),
-    clone : Proc(ID2D1SvgStrokeDashArray*, Void**, Win32cr::Foundation::HRESULT),
-    remove_dashes_at_end : Proc(ID2D1SvgStrokeDashArray*, UInt32, Win32cr::Foundation::HRESULT),
-    update_dashes_1 : Proc(ID2D1SvgStrokeDashArray*, Win32cr::Graphics::Direct2D::D2D1_SVG_LENGTH*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    update_dashes_2 : Proc(ID2D1SvgStrokeDashArray*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_dashes_1 : Proc(ID2D1SvgStrokeDashArray*, Win32cr::Graphics::Direct2D::D2D1_SVG_LENGTH*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_dashes_2 : Proc(ID2D1SvgStrokeDashArray*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_dashes_count : Proc(ID2D1SvgStrokeDashArray*, UInt32)
-
+  struct ID2D1SvgStrokeDashArrayVtable
+    getter query_interface : Proc(ID2D1SvgStrokeDashArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SvgStrokeDashArray*, UInt32)
+    getter release : Proc(ID2D1SvgStrokeDashArray*, UInt32)
+    getter get_factory : Proc(ID2D1SvgStrokeDashArray*, Void**, Void)
+    getter get_element : Proc(ID2D1SvgStrokeDashArray*, Void**, Void)
+    getter clone : Proc(ID2D1SvgStrokeDashArray*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_dashes_at_end : Proc(ID2D1SvgStrokeDashArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_dashes_1 : Proc(ID2D1SvgStrokeDashArray*, Win32cr::Graphics::Direct2D::D2D1_SVG_LENGTH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_dashes_2 : Proc(ID2D1SvgStrokeDashArray*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dashes_1 : Proc(ID2D1SvgStrokeDashArray*, Win32cr::Graphics::Direct2D::D2D1_SVG_LENGTH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dashes_2 : Proc(ID2D1SvgStrokeDashArray*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_dashes_count : Proc(ID2D1SvgStrokeDashArray*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_element, @clone, @remove_dashes_at_end, @update_dashes_1, @update_dashes_2, @get_dashes_1, @get_dashes_2, @get_dashes_count)
+    end
+  end
 
   @[Extern]
-  record ID2D1SvgStrokeDashArray, lpVtbl : ID2D1SvgStrokeDashArrayVtable* do
+  struct ID2D1SvgStrokeDashArray
     GUID = LibC::GUID.new(0xf1c0ca52_u32, 0x92a3_u16, 0x4f00_u16, StaticArray[0xb4_u8, 0xce_u8, 0xf3_u8, 0x56_u8, 0x91_u8, 0xef_u8, 0xd9_u8, 0xd9_u8])
+    getter lpVtbl : ID2D1SvgStrokeDashArrayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SvgStrokeDashArray*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7283,23 +7579,27 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SvgPointCollectionVtable,
-    query_interface : Proc(ID2D1SvgPointCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SvgPointCollection*, UInt32),
-    release : Proc(ID2D1SvgPointCollection*, UInt32),
-    get_factory : Proc(ID2D1SvgPointCollection*, Void**, Void),
-    get_element : Proc(ID2D1SvgPointCollection*, Void**, Void),
-    clone : Proc(ID2D1SvgPointCollection*, Void**, Win32cr::Foundation::HRESULT),
-    remove_points_at_end : Proc(ID2D1SvgPointCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    update_points : Proc(ID2D1SvgPointCollection*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_points : Proc(ID2D1SvgPointCollection*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_points_count : Proc(ID2D1SvgPointCollection*, UInt32)
-
+  struct ID2D1SvgPointCollectionVtable
+    getter query_interface : Proc(ID2D1SvgPointCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SvgPointCollection*, UInt32)
+    getter release : Proc(ID2D1SvgPointCollection*, UInt32)
+    getter get_factory : Proc(ID2D1SvgPointCollection*, Void**, Void)
+    getter get_element : Proc(ID2D1SvgPointCollection*, Void**, Void)
+    getter clone : Proc(ID2D1SvgPointCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_points_at_end : Proc(ID2D1SvgPointCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_points : Proc(ID2D1SvgPointCollection*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_points : Proc(ID2D1SvgPointCollection*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_points_count : Proc(ID2D1SvgPointCollection*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_element, @clone, @remove_points_at_end, @update_points, @get_points, @get_points_count)
+    end
+  end
 
   @[Extern]
-  record ID2D1SvgPointCollection, lpVtbl : ID2D1SvgPointCollectionVtable* do
+  struct ID2D1SvgPointCollection
     GUID = LibC::GUID.new(0x9dbe4c0d_u32, 0x3572_u16, 0x4dd9_u16, StaticArray[0x98_u8, 0x25_u8, 0x55_u8, 0x30_u8, 0x81_u8, 0x3b_u8, 0xb7_u8, 0x12_u8])
+    getter lpVtbl : ID2D1SvgPointCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SvgPointCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7334,28 +7634,32 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SvgPathDataVtable,
-    query_interface : Proc(ID2D1SvgPathData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SvgPathData*, UInt32),
-    release : Proc(ID2D1SvgPathData*, UInt32),
-    get_factory : Proc(ID2D1SvgPathData*, Void**, Void),
-    get_element : Proc(ID2D1SvgPathData*, Void**, Void),
-    clone : Proc(ID2D1SvgPathData*, Void**, Win32cr::Foundation::HRESULT),
-    remove_segment_data_at_end : Proc(ID2D1SvgPathData*, UInt32, Win32cr::Foundation::HRESULT),
-    update_segment_data : Proc(ID2D1SvgPathData*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_segment_data : Proc(ID2D1SvgPathData*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_segment_data_count : Proc(ID2D1SvgPathData*, UInt32),
-    remove_commands_at_end : Proc(ID2D1SvgPathData*, UInt32, Win32cr::Foundation::HRESULT),
-    update_commands : Proc(ID2D1SvgPathData*, Win32cr::Graphics::Direct2D::D2D1_SVG_PATH_COMMAND*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_commands : Proc(ID2D1SvgPathData*, Win32cr::Graphics::Direct2D::D2D1_SVG_PATH_COMMAND*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_commands_count : Proc(ID2D1SvgPathData*, UInt32),
-    create_path_geometry : Proc(ID2D1SvgPathData*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1SvgPathDataVtable
+    getter query_interface : Proc(ID2D1SvgPathData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SvgPathData*, UInt32)
+    getter release : Proc(ID2D1SvgPathData*, UInt32)
+    getter get_factory : Proc(ID2D1SvgPathData*, Void**, Void)
+    getter get_element : Proc(ID2D1SvgPathData*, Void**, Void)
+    getter clone : Proc(ID2D1SvgPathData*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_segment_data_at_end : Proc(ID2D1SvgPathData*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_segment_data : Proc(ID2D1SvgPathData*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_segment_data : Proc(ID2D1SvgPathData*, Float32*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_segment_data_count : Proc(ID2D1SvgPathData*, UInt32)
+    getter remove_commands_at_end : Proc(ID2D1SvgPathData*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_commands : Proc(ID2D1SvgPathData*, Win32cr::Graphics::Direct2D::D2D1_SVG_PATH_COMMAND*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_commands : Proc(ID2D1SvgPathData*, Win32cr::Graphics::Direct2D::D2D1_SVG_PATH_COMMAND*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_commands_count : Proc(ID2D1SvgPathData*, UInt32)
+    getter create_path_geometry : Proc(ID2D1SvgPathData*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_element, @clone, @remove_segment_data_at_end, @update_segment_data, @get_segment_data, @get_segment_data_count, @remove_commands_at_end, @update_commands, @get_commands, @get_commands_count, @create_path_geometry)
+    end
+  end
 
   @[Extern]
-  record ID2D1SvgPathData, lpVtbl : ID2D1SvgPathDataVtable* do
+  struct ID2D1SvgPathData
     GUID = LibC::GUID.new(0xc095e4f4_u32, 0xbb98_u16, 0x43d6_u16, StaticArray[0x97_u8, 0x45_u8, 0x4d_u8, 0x1b_u8, 0x84_u8, 0xec_u8, 0x98_u8, 0x88_u8])
+    getter lpVtbl : ID2D1SvgPathDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SvgPathData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7405,47 +7709,51 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SvgElementVtable,
-    query_interface : Proc(ID2D1SvgElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SvgElement*, UInt32),
-    release : Proc(ID2D1SvgElement*, UInt32),
-    get_factory : Proc(ID2D1SvgElement*, Void**, Void),
-    get_document : Proc(ID2D1SvgElement*, Void**, Void),
-    get_tag_name : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_tag_name_length : Proc(ID2D1SvgElement*, UInt32),
-    is_text_content : Proc(ID2D1SvgElement*, Win32cr::Foundation::BOOL),
-    get_parent : Proc(ID2D1SvgElement*, Void**, Void),
-    has_children : Proc(ID2D1SvgElement*, Win32cr::Foundation::BOOL),
-    get_first_child : Proc(ID2D1SvgElement*, Void**, Void),
-    get_last_child : Proc(ID2D1SvgElement*, Void**, Void),
-    get_previous_child : Proc(ID2D1SvgElement*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_next_child : Proc(ID2D1SvgElement*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    insert_child_before : Proc(ID2D1SvgElement*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    append_child : Proc(ID2D1SvgElement*, Void*, Win32cr::Foundation::HRESULT),
-    replace_child : Proc(ID2D1SvgElement*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_child : Proc(ID2D1SvgElement*, Void*, Win32cr::Foundation::HRESULT),
-    create_child : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    is_attribute_specified : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL),
-    get_specified_attribute_count : Proc(ID2D1SvgElement*, UInt32),
-    get_specified_attribute_name : Proc(ID2D1SvgElement*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_specified_attribute_name_length : Proc(ID2D1SvgElement*, UInt32, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    remove_attribute : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_text_value : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_text_value : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_text_value_length : Proc(ID2D1SvgElement*, UInt32),
-    set_attribute_value_1 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    set_attribute_value_2 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_POD_TYPE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_attribute_value_3 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_STRING_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_attribute_value_1 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute_value_2 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_POD_TYPE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_attribute_value_3 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_STRING_TYPE, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_attribute_value_length : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_STRING_TYPE, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1SvgElementVtable
+    getter query_interface : Proc(ID2D1SvgElement*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SvgElement*, UInt32)
+    getter release : Proc(ID2D1SvgElement*, UInt32)
+    getter get_factory : Proc(ID2D1SvgElement*, Void**, Void)
+    getter get_document : Proc(ID2D1SvgElement*, Void**, Void)
+    getter get_tag_name : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_tag_name_length : Proc(ID2D1SvgElement*, UInt32)
+    getter is_text_content : Proc(ID2D1SvgElement*, Win32cr::Foundation::BOOL)
+    getter get_parent : Proc(ID2D1SvgElement*, Void**, Void)
+    getter has_children : Proc(ID2D1SvgElement*, Win32cr::Foundation::BOOL)
+    getter get_first_child : Proc(ID2D1SvgElement*, Void**, Void)
+    getter get_last_child : Proc(ID2D1SvgElement*, Void**, Void)
+    getter get_previous_child : Proc(ID2D1SvgElement*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next_child : Proc(ID2D1SvgElement*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_child_before : Proc(ID2D1SvgElement*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter append_child : Proc(ID2D1SvgElement*, Void*, Win32cr::Foundation::HRESULT)
+    getter replace_child : Proc(ID2D1SvgElement*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_child : Proc(ID2D1SvgElement*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_child : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter is_attribute_specified : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL)
+    getter get_specified_attribute_count : Proc(ID2D1SvgElement*, UInt32)
+    getter get_specified_attribute_name : Proc(ID2D1SvgElement*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_specified_attribute_name_length : Proc(ID2D1SvgElement*, UInt32, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter remove_attribute : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_text_value : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_text_value : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_text_value_length : Proc(ID2D1SvgElement*, UInt32)
+    getter set_attribute_value_1 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter set_attribute_value_2 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_POD_TYPE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_attribute_value_3 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_STRING_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value_1 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value_2 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_POD_TYPE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value_3 : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_STRING_TYPE, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_attribute_value_length : Proc(ID2D1SvgElement*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_SVG_ATTRIBUTE_STRING_TYPE, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_document, @get_tag_name, @get_tag_name_length, @is_text_content, @get_parent, @has_children, @get_first_child, @get_last_child, @get_previous_child, @get_next_child, @insert_child_before, @append_child, @replace_child, @remove_child, @create_child, @is_attribute_specified, @get_specified_attribute_count, @get_specified_attribute_name, @get_specified_attribute_name_length, @remove_attribute, @set_text_value, @get_text_value, @get_text_value_length, @set_attribute_value_1, @set_attribute_value_2, @set_attribute_value_3, @get_attribute_value_1, @get_attribute_value_2, @get_attribute_value_3, @get_attribute_value_length)
+    end
+  end
 
   @[Extern]
-  record ID2D1SvgElement, lpVtbl : ID2D1SvgElementVtable* do
+  struct ID2D1SvgElement
     GUID = LibC::GUID.new(0xac7b67a6_u32, 0x183e_u16, 0x49c1_u16, StaticArray[0xa8_u8, 0x23_u8, 0xe_u8, 0xbe_u8, 0x40_u8, 0xb0_u8, 0xdb_u8, 0x29_u8])
+    getter lpVtbl : ID2D1SvgElementVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SvgElement*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7552,28 +7860,32 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SvgDocumentVtable,
-    query_interface : Proc(ID2D1SvgDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SvgDocument*, UInt32),
-    release : Proc(ID2D1SvgDocument*, UInt32),
-    get_factory : Proc(ID2D1SvgDocument*, Void**, Void),
-    set_viewport_size : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Win32cr::Foundation::HRESULT),
-    get_viewport_size : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    set_root : Proc(ID2D1SvgDocument*, Void*, Win32cr::Foundation::HRESULT),
-    get_root : Proc(ID2D1SvgDocument*, Void**, Void),
-    find_element_by_id : Proc(ID2D1SvgDocument*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    serialize : Proc(ID2D1SvgDocument*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    deserialize : Proc(ID2D1SvgDocument*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_paint : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::D2D1_SVG_PAINT_TYPE, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_dash_array : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::D2D1_SVG_LENGTH*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_point_collection : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_data : Proc(ID2D1SvgDocument*, Float32*, UInt32, Win32cr::Graphics::Direct2D::D2D1_SVG_PATH_COMMAND*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1SvgDocumentVtable
+    getter query_interface : Proc(ID2D1SvgDocument*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SvgDocument*, UInt32)
+    getter release : Proc(ID2D1SvgDocument*, UInt32)
+    getter get_factory : Proc(ID2D1SvgDocument*, Void**, Void)
+    getter set_viewport_size : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Win32cr::Foundation::HRESULT)
+    getter get_viewport_size : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter set_root : Proc(ID2D1SvgDocument*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_root : Proc(ID2D1SvgDocument*, Void**, Void)
+    getter find_element_by_id : Proc(ID2D1SvgDocument*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter serialize : Proc(ID2D1SvgDocument*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter deserialize : Proc(ID2D1SvgDocument*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_paint : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::D2D1_SVG_PAINT_TYPE, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_dash_array : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::D2D1_SVG_LENGTH*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_point_collection : Proc(ID2D1SvgDocument*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_data : Proc(ID2D1SvgDocument*, Float32*, UInt32, Win32cr::Graphics::Direct2D::D2D1_SVG_PATH_COMMAND*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_viewport_size, @get_viewport_size, @set_root, @get_root, @find_element_by_id, @serialize, @deserialize, @create_paint, @create_stroke_dash_array, @create_point_collection, @create_path_data)
+    end
+  end
 
   @[Extern]
-  record ID2D1SvgDocument, lpVtbl : ID2D1SvgDocumentVtable* do
+  struct ID2D1SvgDocument
     GUID = LibC::GUID.new(0x86b88e4d_u32, 0xafa4_u16, 0x4d7b_u16, StaticArray[0x88_u8, 0xe4_u8, 0x68_u8, 0xa5_u8, 0x1c_u8, 0x4a_u8, 0xa_u8, 0xec_u8])
+    getter lpVtbl : ID2D1SvgDocumentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SvgDocument*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7623,21 +7935,25 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1InkStyleVtable,
-    query_interface : Proc(ID2D1InkStyle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1InkStyle*, UInt32),
-    release : Proc(ID2D1InkStyle*, UInt32),
-    get_factory : Proc(ID2D1InkStyle*, Void**, Void),
-    set_nib_transform : Proc(ID2D1InkStyle*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_nib_transform : Proc(ID2D1InkStyle*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_nib_shape : Proc(ID2D1InkStyle*, Win32cr::Graphics::Direct2D::D2D1_INK_NIB_SHAPE, Void),
-    get_nib_shape : Proc(ID2D1InkStyle*, Win32cr::Graphics::Direct2D::D2D1_INK_NIB_SHAPE)
-
+  struct ID2D1InkStyleVtable
+    getter query_interface : Proc(ID2D1InkStyle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1InkStyle*, UInt32)
+    getter release : Proc(ID2D1InkStyle*, UInt32)
+    getter get_factory : Proc(ID2D1InkStyle*, Void**, Void)
+    getter set_nib_transform : Proc(ID2D1InkStyle*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_nib_transform : Proc(ID2D1InkStyle*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_nib_shape : Proc(ID2D1InkStyle*, Win32cr::Graphics::Direct2D::D2D1_INK_NIB_SHAPE, Void)
+    getter get_nib_shape : Proc(ID2D1InkStyle*, Win32cr::Graphics::Direct2D::D2D1_INK_NIB_SHAPE)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_nib_transform, @get_nib_transform, @set_nib_shape, @get_nib_shape)
+    end
+  end
 
   @[Extern]
-  record ID2D1InkStyle, lpVtbl : ID2D1InkStyleVtable* do
+  struct ID2D1InkStyle
     GUID = LibC::GUID.new(0xbae8b344_u32, 0x23fc_u16, 0x4071_u16, StaticArray[0x8c_u8, 0xb5_u8, 0xd0_u8, 0x5d_u8, 0x6f_u8, 0x7_u8, 0x38_u8, 0x48_u8])
+    getter lpVtbl : ID2D1InkStyleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1InkStyle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7666,27 +7982,31 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1InkVtable,
-    query_interface : Proc(ID2D1Ink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Ink*, UInt32),
-    release : Proc(ID2D1Ink*, UInt32),
-    get_factory : Proc(ID2D1Ink*, Void**, Void),
-    set_start_point : Proc(ID2D1Ink*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void),
-    get_start_point : Proc(ID2D1Ink*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT),
-    add_segments : Proc(ID2D1Ink*, Win32cr::Graphics::Direct2D::D2D1_INK_BEZIER_SEGMENT*, UInt32, Win32cr::Foundation::HRESULT),
-    remove_segments_at_end : Proc(ID2D1Ink*, UInt32, Win32cr::Foundation::HRESULT),
-    set_segments : Proc(ID2D1Ink*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INK_BEZIER_SEGMENT*, UInt32, Win32cr::Foundation::HRESULT),
-    set_segment_at_end : Proc(ID2D1Ink*, Win32cr::Graphics::Direct2D::D2D1_INK_BEZIER_SEGMENT*, Win32cr::Foundation::HRESULT),
-    get_segment_count : Proc(ID2D1Ink*, UInt32),
-    get_segments : Proc(ID2D1Ink*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INK_BEZIER_SEGMENT*, UInt32, Win32cr::Foundation::HRESULT),
-    stream_as_geometry : Proc(ID2D1Ink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    get_bounds : Proc(ID2D1Ink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1InkVtable
+    getter query_interface : Proc(ID2D1Ink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Ink*, UInt32)
+    getter release : Proc(ID2D1Ink*, UInt32)
+    getter get_factory : Proc(ID2D1Ink*, Void**, Void)
+    getter set_start_point : Proc(ID2D1Ink*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void)
+    getter get_start_point : Proc(ID2D1Ink*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT)
+    getter add_segments : Proc(ID2D1Ink*, Win32cr::Graphics::Direct2D::D2D1_INK_BEZIER_SEGMENT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_segments_at_end : Proc(ID2D1Ink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_segments : Proc(ID2D1Ink*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INK_BEZIER_SEGMENT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_segment_at_end : Proc(ID2D1Ink*, Win32cr::Graphics::Direct2D::D2D1_INK_BEZIER_SEGMENT*, Win32cr::Foundation::HRESULT)
+    getter get_segment_count : Proc(ID2D1Ink*, UInt32)
+    getter get_segments : Proc(ID2D1Ink*, UInt32, Win32cr::Graphics::Direct2D::D2D1_INK_BEZIER_SEGMENT*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stream_as_geometry : Proc(ID2D1Ink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_bounds : Proc(ID2D1Ink*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_start_point, @get_start_point, @add_segments, @remove_segments_at_end, @set_segments, @set_segment_at_end, @get_segment_count, @get_segments, @stream_as_geometry, @get_bounds)
+    end
+  end
 
   @[Extern]
-  record ID2D1Ink, lpVtbl : ID2D1InkVtable* do
+  struct ID2D1Ink
     GUID = LibC::GUID.new(0xb499923b_u32, 0x7029_u16, 0x478f_u16, StaticArray[0xa8_u8, 0xb3_u8, 0x43_u8, 0x2c_u8, 0x7c_u8, 0x5f_u8, 0x53_u8, 0x12_u8])
+    getter lpVtbl : ID2D1InkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Ink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7733,19 +8053,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GradientMeshVtable,
-    query_interface : Proc(ID2D1GradientMesh*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GradientMesh*, UInt32),
-    release : Proc(ID2D1GradientMesh*, UInt32),
-    get_factory : Proc(ID2D1GradientMesh*, Void**, Void),
-    get_patch_count : Proc(ID2D1GradientMesh*, UInt32),
-    get_patches : Proc(ID2D1GradientMesh*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1GradientMeshVtable
+    getter query_interface : Proc(ID2D1GradientMesh*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GradientMesh*, UInt32)
+    getter release : Proc(ID2D1GradientMesh*, UInt32)
+    getter get_factory : Proc(ID2D1GradientMesh*, Void**, Void)
+    getter get_patch_count : Proc(ID2D1GradientMesh*, UInt32)
+    getter get_patches : Proc(ID2D1GradientMesh*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_patch_count, @get_patches)
+    end
+  end
 
   @[Extern]
-  record ID2D1GradientMesh, lpVtbl : ID2D1GradientMeshVtable* do
+  struct ID2D1GradientMesh
     GUID = LibC::GUID.new(0xf292e401_u32, 0xc050_u16, 0x4cde_u16, StaticArray[0x83_u8, 0xd7_u8, 0x4_u8, 0x96_u8, 0x2d_u8, 0x3b_u8, 0x23_u8, 0xc2_u8])
+    getter lpVtbl : ID2D1GradientMeshVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GradientMesh*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7768,19 +8092,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ImageSourceVtable,
-    query_interface : Proc(ID2D1ImageSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ImageSource*, UInt32),
-    release : Proc(ID2D1ImageSource*, UInt32),
-    get_factory : Proc(ID2D1ImageSource*, Void**, Void),
-    offer_resources : Proc(ID2D1ImageSource*, Win32cr::Foundation::HRESULT),
-    try_reclaim_resources : Proc(ID2D1ImageSource*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1ImageSourceVtable
+    getter query_interface : Proc(ID2D1ImageSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ImageSource*, UInt32)
+    getter release : Proc(ID2D1ImageSource*, UInt32)
+    getter get_factory : Proc(ID2D1ImageSource*, Void**, Void)
+    getter offer_resources : Proc(ID2D1ImageSource*, Win32cr::Foundation::HRESULT)
+    getter try_reclaim_resources : Proc(ID2D1ImageSource*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @offer_resources, @try_reclaim_resources)
+    end
+  end
 
   @[Extern]
-  record ID2D1ImageSource, lpVtbl : ID2D1ImageSourceVtable* do
+  struct ID2D1ImageSource
     GUID = LibC::GUID.new(0xc9b664e5_u32, 0x74a1_u16, 0x4378_u16, StaticArray[0x9a_u8, 0xc2_u8, 0xee_u8, 0xfc_u8, 0x37_u8, 0xa3_u8, 0xf4_u8, 0xd8_u8])
+    getter lpVtbl : ID2D1ImageSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ImageSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7803,22 +8131,26 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ImageSourceFromWicVtable,
-    query_interface : Proc(ID2D1ImageSourceFromWic*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ImageSourceFromWic*, UInt32),
-    release : Proc(ID2D1ImageSourceFromWic*, UInt32),
-    get_factory : Proc(ID2D1ImageSourceFromWic*, Void**, Void),
-    offer_resources : Proc(ID2D1ImageSourceFromWic*, Win32cr::Foundation::HRESULT),
-    try_reclaim_resources : Proc(ID2D1ImageSourceFromWic*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    ensure_cached : Proc(ID2D1ImageSourceFromWic*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT),
-    trim_cache : Proc(ID2D1ImageSourceFromWic*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT),
-    get_source : Proc(ID2D1ImageSourceFromWic*, Void**, Void)
-
+  struct ID2D1ImageSourceFromWicVtable
+    getter query_interface : Proc(ID2D1ImageSourceFromWic*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ImageSourceFromWic*, UInt32)
+    getter release : Proc(ID2D1ImageSourceFromWic*, UInt32)
+    getter get_factory : Proc(ID2D1ImageSourceFromWic*, Void**, Void)
+    getter offer_resources : Proc(ID2D1ImageSourceFromWic*, Win32cr::Foundation::HRESULT)
+    getter try_reclaim_resources : Proc(ID2D1ImageSourceFromWic*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter ensure_cached : Proc(ID2D1ImageSourceFromWic*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT)
+    getter trim_cache : Proc(ID2D1ImageSourceFromWic*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT)
+    getter get_source : Proc(ID2D1ImageSourceFromWic*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @offer_resources, @try_reclaim_resources, @ensure_cached, @trim_cache, @get_source)
+    end
+  end
 
   @[Extern]
-  record ID2D1ImageSourceFromWic, lpVtbl : ID2D1ImageSourceFromWicVtable* do
+  struct ID2D1ImageSourceFromWic
     GUID = LibC::GUID.new(0x77395441_u32, 0x1c8f_u16, 0x4555_u16, StaticArray[0x86_u8, 0x83_u8, 0xf5_u8, 0xd_u8, 0xab_u8, 0xf_u8, 0xe7_u8, 0x92_u8])
+    getter lpVtbl : ID2D1ImageSourceFromWicVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ImageSourceFromWic*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7850,19 +8182,23 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1TransformedImageSourceVtable,
-    query_interface : Proc(ID2D1TransformedImageSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1TransformedImageSource*, UInt32),
-    release : Proc(ID2D1TransformedImageSource*, UInt32),
-    get_factory : Proc(ID2D1TransformedImageSource*, Void**, Void),
-    get_source : Proc(ID2D1TransformedImageSource*, Void**, Void),
-    get_properties : Proc(ID2D1TransformedImageSource*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void)
-
+  struct ID2D1TransformedImageSourceVtable
+    getter query_interface : Proc(ID2D1TransformedImageSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1TransformedImageSource*, UInt32)
+    getter release : Proc(ID2D1TransformedImageSource*, UInt32)
+    getter get_factory : Proc(ID2D1TransformedImageSource*, Void**, Void)
+    getter get_source : Proc(ID2D1TransformedImageSource*, Void**, Void)
+    getter get_properties : Proc(ID2D1TransformedImageSource*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_source, @get_properties)
+    end
+  end
 
   @[Extern]
-  record ID2D1TransformedImageSource, lpVtbl : ID2D1TransformedImageSourceVtable* do
+  struct ID2D1TransformedImageSource
     GUID = LibC::GUID.new(0x7f1f79e5_u32, 0x2796_u16, 0x416c_u16, StaticArray[0x8f_u8, 0x55_u8, 0x70_u8, 0xf_u8, 0x91_u8, 0x14_u8, 0x45_u8, 0xe5_u8])
+    getter lpVtbl : ID2D1TransformedImageSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1TransformedImageSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7885,17 +8221,21 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1LookupTable3DVtable,
-    query_interface : Proc(ID2D1LookupTable3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1LookupTable3D*, UInt32),
-    release : Proc(ID2D1LookupTable3D*, UInt32),
-    get_factory : Proc(ID2D1LookupTable3D*, Void**, Void)
-
+  struct ID2D1LookupTable3DVtable
+    getter query_interface : Proc(ID2D1LookupTable3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1LookupTable3D*, UInt32)
+    getter release : Proc(ID2D1LookupTable3D*, UInt32)
+    getter get_factory : Proc(ID2D1LookupTable3D*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory)
+    end
+  end
 
   @[Extern]
-  record ID2D1LookupTable3D, lpVtbl : ID2D1LookupTable3DVtable* do
+  struct ID2D1LookupTable3D
     GUID = LibC::GUID.new(0x53dd9855_u32, 0xa3b0_u16, 0x4d5b_u16, StaticArray[0x82_u8, 0xe1_u8, 0x26_u8, 0xe2_u8, 0x5c_u8, 0x5e_u8, 0x57_u8, 0x97_u8])
+    getter lpVtbl : ID2D1LookupTable3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1LookupTable3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7912,119 +8252,123 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceContext2Vtable,
-    query_interface : Proc(ID2D1DeviceContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DeviceContext2*, UInt32),
-    release : Proc(ID2D1DeviceContext2*, UInt32),
-    get_factory : Proc(ID2D1DeviceContext2*, Void**, Void),
-    create_bitmap_1 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DeviceContext2*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_1 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DeviceContext2*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DeviceContext2*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DeviceContext2*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DeviceContext2*, Void*, Void*, Void),
-    fill_opacity_mask_1 : Proc(ID2D1DeviceContext2*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap_1 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text : Proc(ID2D1DeviceContext2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run_1 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DeviceContext2*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DeviceContext2*, Void**, Void),
-    set_tags : Proc(ID2D1DeviceContext2*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DeviceContext2*, UInt64*, UInt64*, Void),
-    push_layer_1 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DeviceContext2*, Void),
-    flush : Proc(ID2D1DeviceContext2*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DeviceContext2*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DeviceContext2*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DeviceContext2*, Void),
-    clear : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DeviceContext2*, Void),
-    end_draw : Proc(ID2D1DeviceContext2*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DeviceContext2*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DeviceContext2*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DeviceContext2*, UInt32),
-    is_supported : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    create_bitmap_2 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1DeviceContext2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect : Proc(ID2D1DeviceContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_2 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_list : Proc(ID2D1DeviceContext2*, Void**, Win32cr::Foundation::HRESULT),
-    is_dxgi_format_supported : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL),
-    is_buffer_precision_supported : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    get_image_local_bounds : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_image_world_bounds : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_glyph_run_world_bounds : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID2D1DeviceContext2*, Void**, Void),
-    set_target : Proc(ID2D1DeviceContext2*, Void*, Void),
-    get_target : Proc(ID2D1DeviceContext2*, Void**, Void),
-    set_rendering_controls : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    get_rendering_controls : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    set_primitive_blend : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void),
-    get_primitive_blend : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND),
-    set_unit_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void),
-    get_unit_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE),
-    draw_glyph_run_2 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_image : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void),
-    draw_gdi_metafile_1 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void),
-    draw_bitmap_2 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void),
-    push_layer_2 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void),
-    invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext2*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangles : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_required_input_rectangles : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask_2 : Proc(ID2D1DeviceContext2*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_filled_geometry_realization : Proc(ID2D1DeviceContext2*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_stroked_geometry_realization : Proc(ID2D1DeviceContext2*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    draw_geometry_realization : Proc(ID2D1DeviceContext2*, Void*, Void*, Void),
-    create_ink : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ink_style : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_mesh : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_wic : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_lookup_table3_d : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_dxgi : Proc(ID2D1DeviceContext2*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1DeviceContext2*, Void*, Void*, Void*, Void),
-    draw_gradient_mesh : Proc(ID2D1DeviceContext2*, Void*, Void),
-    draw_gdi_metafile_2 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_transformed_image_source : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1DeviceContext2Vtable
+    getter query_interface : Proc(ID2D1DeviceContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DeviceContext2*, UInt32)
+    getter release : Proc(ID2D1DeviceContext2*, UInt32)
+    getter get_factory : Proc(ID2D1DeviceContext2*, Void**, Void)
+    getter create_bitmap_1 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DeviceContext2*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_1 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DeviceContext2*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DeviceContext2*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DeviceContext2*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DeviceContext2*, Void*, Void*, Void)
+    getter fill_opacity_mask_1 : Proc(ID2D1DeviceContext2*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap_1 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text : Proc(ID2D1DeviceContext2*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run_1 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DeviceContext2*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DeviceContext2*, Void**, Void)
+    getter set_tags : Proc(ID2D1DeviceContext2*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DeviceContext2*, UInt64*, UInt64*, Void)
+    getter push_layer_1 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DeviceContext2*, Void)
+    getter flush : Proc(ID2D1DeviceContext2*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DeviceContext2*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DeviceContext2*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DeviceContext2*, Void)
+    getter clear : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DeviceContext2*, Void)
+    getter end_draw : Proc(ID2D1DeviceContext2*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DeviceContext2*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DeviceContext2*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DeviceContext2*, UInt32)
+    getter is_supported : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter create_bitmap_2 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1DeviceContext2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect : Proc(ID2D1DeviceContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_2 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_list : Proc(ID2D1DeviceContext2*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_dxgi_format_supported : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL)
+    getter is_buffer_precision_supported : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter get_image_local_bounds : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_image_world_bounds : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_run_world_bounds : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID2D1DeviceContext2*, Void**, Void)
+    getter set_target : Proc(ID2D1DeviceContext2*, Void*, Void)
+    getter get_target : Proc(ID2D1DeviceContext2*, Void**, Void)
+    getter set_rendering_controls : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter get_rendering_controls : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter set_primitive_blend : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void)
+    getter get_primitive_blend : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND)
+    getter set_unit_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void)
+    getter get_unit_mode : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE)
+    getter draw_glyph_run_2 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_image : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void)
+    getter draw_gdi_metafile_1 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void)
+    getter draw_bitmap_2 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void)
+    getter push_layer_2 : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void)
+    getter invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext2*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangles : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_required_input_rectangles : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask_2 : Proc(ID2D1DeviceContext2*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_filled_geometry_realization : Proc(ID2D1DeviceContext2*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroked_geometry_realization : Proc(ID2D1DeviceContext2*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_geometry_realization : Proc(ID2D1DeviceContext2*, Void*, Void*, Void)
+    getter create_ink : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ink_style : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_mesh : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_wic : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lookup_table3_d : Proc(ID2D1DeviceContext2*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_dxgi : Proc(ID2D1DeviceContext2*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1DeviceContext2*, Void*, Void*, Void*, Void)
+    getter draw_gradient_mesh : Proc(ID2D1DeviceContext2*, Void*, Void)
+    getter draw_gdi_metafile_2 : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_transformed_image_source : Proc(ID2D1DeviceContext2*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap_1, @create_bitmap_from_wic_bitmap_1, @create_shared_bitmap, @create_bitmap_brush_1, @create_solid_color_brush, @create_gradient_stop_collection_1, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask_1, @draw_bitmap_1, @draw_text, @draw_text_layout, @draw_glyph_run_1, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer_1, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @create_bitmap_2, @create_bitmap_from_wic_bitmap_2, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @create_bitmap_from_dxgi_surface, @create_effect, @create_gradient_stop_collection_2, @create_image_brush, @create_bitmap_brush_2, @create_command_list, @is_dxgi_format_supported, @is_buffer_precision_supported, @get_image_local_bounds, @get_image_world_bounds, @get_glyph_run_world_bounds, @get_device, @set_target, @get_target, @set_rendering_controls, @get_rendering_controls, @set_primitive_blend, @get_primitive_blend, @set_unit_mode, @get_unit_mode, @draw_glyph_run_2, @draw_image, @draw_gdi_metafile_1, @draw_bitmap_2, @push_layer_2, @invalidate_effect_input_rectangle, @get_effect_invalid_rectangle_count, @get_effect_invalid_rectangles, @get_effect_required_input_rectangles, @fill_opacity_mask_2, @create_filled_geometry_realization, @create_stroked_geometry_realization, @draw_geometry_realization, @create_ink, @create_ink_style, @create_gradient_mesh, @create_image_source_from_wic, @create_lookup_table3_d, @create_image_source_from_dxgi, @get_gradient_mesh_world_bounds, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @create_transformed_image_source)
+    end
+  end
 
   @[Extern]
-  record ID2D1DeviceContext2, lpVtbl : ID2D1DeviceContext2Vtable* do
+  struct ID2D1DeviceContext2
     GUID = LibC::GUID.new(0x394ea6a3_u32, 0xc34_u16, 0x4321_u16, StaticArray[0x95_u8, 0xb_u8, 0x6c_u8, 0xa2_u8, 0xf_u8, 0xb_u8, 0xe6_u8, 0xc7_u8])
+    getter lpVtbl : ID2D1DeviceContext2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DeviceContext2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8347,28 +8691,32 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Device2Vtable,
-    query_interface : Proc(ID2D1Device2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Device2*, UInt32),
-    release : Proc(ID2D1Device2*, UInt32),
-    get_factory : Proc(ID2D1Device2*, Void**, Void),
-    create_device_context_1 : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_print_control : Proc(ID2D1Device2*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_texture_memory : Proc(ID2D1Device2*, UInt64, Void),
-    get_maximum_texture_memory : Proc(ID2D1Device2*, UInt64),
-    clear_resources : Proc(ID2D1Device2*, UInt32, Void),
-    get_rendering_priority : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY),
-    set_rendering_priority : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void),
-    create_device_context_2 : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_3 : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    flush_device_contexts : Proc(ID2D1Device2*, Void*, Void),
-    get_dxgi_device : Proc(ID2D1Device2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Device2Vtable
+    getter query_interface : Proc(ID2D1Device2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Device2*, UInt32)
+    getter release : Proc(ID2D1Device2*, UInt32)
+    getter get_factory : Proc(ID2D1Device2*, Void**, Void)
+    getter create_device_context_1 : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_control : Proc(ID2D1Device2*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_texture_memory : Proc(ID2D1Device2*, UInt64, Void)
+    getter get_maximum_texture_memory : Proc(ID2D1Device2*, UInt64)
+    getter clear_resources : Proc(ID2D1Device2*, UInt32, Void)
+    getter get_rendering_priority : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY)
+    getter set_rendering_priority : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void)
+    getter create_device_context_2 : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_3 : Proc(ID2D1Device2*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter flush_device_contexts : Proc(ID2D1Device2*, Void*, Void)
+    getter get_dxgi_device : Proc(ID2D1Device2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_device_context_1, @create_print_control, @set_maximum_texture_memory, @get_maximum_texture_memory, @clear_resources, @get_rendering_priority, @set_rendering_priority, @create_device_context_2, @create_device_context_3, @flush_device_contexts, @get_dxgi_device)
+    end
+  end
 
   @[Extern]
-  record ID2D1Device2, lpVtbl : ID2D1Device2Vtable* do
+  struct ID2D1Device2
     GUID = LibC::GUID.new(0xa44472e1_u32, 0x8dfb_u16, 0x4e60_u16, StaticArray[0x84_u8, 0x92_u8, 0x6e_u8, 0x28_u8, 0x61_u8, 0xc9_u8, 0xca_u8, 0x8b_u8])
+    getter lpVtbl : ID2D1Device2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Device2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8418,42 +8766,46 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Factory3Vtable,
-    query_interface : Proc(ID2D1Factory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory3*, UInt32),
-    release : Proc(ID2D1Factory3*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory3*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory3*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_1 : Proc(ID2D1Factory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_1 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_1 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory3*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory3*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_1 : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_2 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_2 : Proc(ID2D1Factory3*, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_2 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_metafile : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_effect_from_stream : Proc(ID2D1Factory3*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    register_effect_from_string : Proc(ID2D1Factory3*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    unregister_effect : Proc(ID2D1Factory3*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_registered_effects : Proc(ID2D1Factory3*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_properties : Proc(ID2D1Factory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_2 : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_3 : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Factory3Vtable
+    getter query_interface : Proc(ID2D1Factory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory3*, UInt32)
+    getter release : Proc(ID2D1Factory3*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory3*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory3*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_1 : Proc(ID2D1Factory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_1 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_1 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory3*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory3*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_1 : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_2 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_2 : Proc(ID2D1Factory3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_2 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_metafile : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory3*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory3*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter unregister_effect : Proc(ID2D1Factory3*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_registered_effects : Proc(ID2D1Factory3*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_properties : Proc(ID2D1Factory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_2 : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_3 : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry_1, @create_stroke_style_1, @create_drawing_state_block_1, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target, @create_device_1, @create_stroke_style_2, @create_path_geometry_2, @create_drawing_state_block_2, @create_gdi_metafile, @register_effect_from_stream, @register_effect_from_string, @unregister_effect, @get_registered_effects, @get_effect_properties, @create_device_2, @create_device_3)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory3, lpVtbl : ID2D1Factory3Vtable* do
+  struct ID2D1Factory3
     GUID = LibC::GUID.new(0x869759f_u32, 0x4f00_u16, 0x413f_u16, StaticArray[0xb0_u8, 0x3e_u8, 0x2b_u8, 0xda_u8, 0x45_u8, 0x40_u8, 0x4d_u8, 0xf_u8])
+    getter lpVtbl : ID2D1Factory3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8545,45 +8897,49 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1CommandSink2Vtable,
-    query_interface : Proc(ID2D1CommandSink2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1CommandSink2*, UInt32),
-    release : Proc(ID2D1CommandSink2*, UInt32),
-    begin_draw : Proc(ID2D1CommandSink2*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ID2D1CommandSink2*, Win32cr::Foundation::HRESULT),
-    set_antialias_mode : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_tags : Proc(ID2D1CommandSink2*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    set_text_antialias_mode : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_text_rendering_params : Proc(ID2D1CommandSink2*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    set_unit_mode : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT),
-    clear : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_geometry : Proc(ID2D1CommandSink2*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_rectangle : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_bitmap : Proc(ID2D1CommandSink2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT),
-    draw_image : Proc(ID2D1CommandSink2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile_1 : Proc(ID2D1CommandSink2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    fill_mesh : Proc(ID2D1CommandSink2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask : Proc(ID2D1CommandSink2*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    fill_geometry : Proc(ID2D1CommandSink2*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_rectangle : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT),
-    push_axis_aligned_clip : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    push_layer : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT),
-    pop_axis_aligned_clip : Proc(ID2D1CommandSink2*, Win32cr::Foundation::HRESULT),
-    pop_layer : Proc(ID2D1CommandSink2*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend1 : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1CommandSink2*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    draw_gradient_mesh : Proc(ID2D1CommandSink2*, Void*, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile_2 : Proc(ID2D1CommandSink2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1CommandSink2Vtable
+    getter query_interface : Proc(ID2D1CommandSink2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1CommandSink2*, UInt32)
+    getter release : Proc(ID2D1CommandSink2*, UInt32)
+    getter begin_draw : Proc(ID2D1CommandSink2*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ID2D1CommandSink2*, Win32cr::Foundation::HRESULT)
+    getter set_antialias_mode : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_tags : Proc(ID2D1CommandSink2*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_text_antialias_mode : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_text_rendering_params : Proc(ID2D1CommandSink2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter set_unit_mode : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_geometry : Proc(ID2D1CommandSink2*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_rectangle : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_bitmap : Proc(ID2D1CommandSink2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT)
+    getter draw_image : Proc(ID2D1CommandSink2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile_1 : Proc(ID2D1CommandSink2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter fill_mesh : Proc(ID2D1CommandSink2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask : Proc(ID2D1CommandSink2*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter fill_geometry : Proc(ID2D1CommandSink2*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_rectangle : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT)
+    getter push_axis_aligned_clip : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter push_layer : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT)
+    getter pop_axis_aligned_clip : Proc(ID2D1CommandSink2*, Win32cr::Foundation::HRESULT)
+    getter pop_layer : Proc(ID2D1CommandSink2*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend1 : Proc(ID2D1CommandSink2*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1CommandSink2*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_gradient_mesh : Proc(ID2D1CommandSink2*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile_2 : Proc(ID2D1CommandSink2*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @set_antialias_mode, @set_tags, @set_text_antialias_mode, @set_text_rendering_params, @set_transform, @set_primitive_blend, @set_unit_mode, @clear, @draw_glyph_run, @draw_line, @draw_geometry, @draw_rectangle, @draw_bitmap, @draw_image, @draw_gdi_metafile_1, @fill_mesh, @fill_opacity_mask, @fill_geometry, @fill_rectangle, @push_axis_aligned_clip, @push_layer, @pop_axis_aligned_clip, @pop_layer, @set_primitive_blend1, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2)
+    end
+  end
 
   @[Extern]
-  record ID2D1CommandSink2, lpVtbl : ID2D1CommandSink2Vtable* do
+  struct ID2D1CommandSink2
     GUID = LibC::GUID.new(0x3bab440e_u32, 0x417e_u16, 0x47df_u16, StaticArray[0xa2_u8, 0xe2_u8, 0xbc_u8, 0xb_u8, 0xe6_u8, 0xa0_u8, 0x9_u8, 0x16_u8])
+    getter lpVtbl : ID2D1CommandSink2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1CommandSink2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8684,21 +9040,25 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GdiMetafile1Vtable,
-    query_interface : Proc(ID2D1GdiMetafile1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GdiMetafile1*, UInt32),
-    release : Proc(ID2D1GdiMetafile1*, UInt32),
-    get_factory : Proc(ID2D1GdiMetafile1*, Void**, Void),
-    stream : Proc(ID2D1GdiMetafile1*, Void*, Win32cr::Foundation::HRESULT),
-    get_bounds : Proc(ID2D1GdiMetafile1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_dpi : Proc(ID2D1GdiMetafile1*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_source_bounds : Proc(ID2D1GdiMetafile1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1GdiMetafile1Vtable
+    getter query_interface : Proc(ID2D1GdiMetafile1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GdiMetafile1*, UInt32)
+    getter release : Proc(ID2D1GdiMetafile1*, UInt32)
+    getter get_factory : Proc(ID2D1GdiMetafile1*, Void**, Void)
+    getter stream : Proc(ID2D1GdiMetafile1*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_bounds : Proc(ID2D1GdiMetafile1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_dpi : Proc(ID2D1GdiMetafile1*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_source_bounds : Proc(ID2D1GdiMetafile1*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @stream, @get_bounds, @get_dpi, @get_source_bounds)
+    end
+  end
 
   @[Extern]
-  record ID2D1GdiMetafile1, lpVtbl : ID2D1GdiMetafile1Vtable* do
+  struct ID2D1GdiMetafile1
     GUID = LibC::GUID.new(0x2e69f9e8_u32, 0xdd3f_u16, 0x4bf9_u16, StaticArray[0x95_u8, 0xba_u8, 0xc0_u8, 0x4f_u8, 0x49_u8, 0xd7_u8, 0x88_u8, 0xdf_u8])
+    getter lpVtbl : ID2D1GdiMetafile1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GdiMetafile1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8727,18 +9087,22 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1GdiMetafileSink1Vtable,
-    query_interface : Proc(ID2D1GdiMetafileSink1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1GdiMetafileSink1*, UInt32),
-    release : Proc(ID2D1GdiMetafileSink1*, UInt32),
-    process_record_1 : Proc(ID2D1GdiMetafileSink1*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    process_record_2 : Proc(ID2D1GdiMetafileSink1*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1GdiMetafileSink1Vtable
+    getter query_interface : Proc(ID2D1GdiMetafileSink1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1GdiMetafileSink1*, UInt32)
+    getter release : Proc(ID2D1GdiMetafileSink1*, UInt32)
+    getter process_record_1 : Proc(ID2D1GdiMetafileSink1*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter process_record_2 : Proc(ID2D1GdiMetafileSink1*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @process_record_1, @process_record_2)
+    end
+  end
 
   @[Extern]
-  record ID2D1GdiMetafileSink1, lpVtbl : ID2D1GdiMetafileSink1Vtable* do
+  struct ID2D1GdiMetafileSink1
     GUID = LibC::GUID.new(0xfd0ecb6b_u32, 0x91e6_u16, 0x411e_u16, StaticArray[0x86_u8, 0x55_u8, 0x39_u8, 0x5e_u8, 0x76_u8, 0xf_u8, 0x91_u8, 0xb4_u8])
+    getter lpVtbl : ID2D1GdiMetafileSink1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1GdiMetafileSink1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8758,22 +9122,26 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SpriteBatchVtable,
-    query_interface : Proc(ID2D1SpriteBatch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SpriteBatch*, UInt32),
-    release : Proc(ID2D1SpriteBatch*, UInt32),
-    get_factory : Proc(ID2D1SpriteBatch*, Void**, Void),
-    add_sprites : Proc(ID2D1SpriteBatch*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_sprites : Proc(ID2D1SpriteBatch*, UInt32, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_sprites : Proc(ID2D1SpriteBatch*, UInt32, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    get_sprite_count : Proc(ID2D1SpriteBatch*, UInt32),
-    clear : Proc(ID2D1SpriteBatch*, Void)
-
+  struct ID2D1SpriteBatchVtable
+    getter query_interface : Proc(ID2D1SpriteBatch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SpriteBatch*, UInt32)
+    getter release : Proc(ID2D1SpriteBatch*, UInt32)
+    getter get_factory : Proc(ID2D1SpriteBatch*, Void**, Void)
+    getter add_sprites : Proc(ID2D1SpriteBatch*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_sprites : Proc(ID2D1SpriteBatch*, UInt32, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_sprites : Proc(ID2D1SpriteBatch*, UInt32, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter get_sprite_count : Proc(ID2D1SpriteBatch*, UInt32)
+    getter clear : Proc(ID2D1SpriteBatch*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @add_sprites, @set_sprites, @get_sprites, @get_sprite_count, @clear)
+    end
+  end
 
   @[Extern]
-  record ID2D1SpriteBatch, lpVtbl : ID2D1SpriteBatchVtable* do
+  struct ID2D1SpriteBatch
     GUID = LibC::GUID.new(0x4dc583bf_u32, 0x3a10_u16, 0x438a_u16, StaticArray[0x87_u8, 0x22_u8, 0xe9_u8, 0x76_u8, 0x52_u8, 0x24_u8, 0xf1_u8, 0xf1_u8])
+    getter lpVtbl : ID2D1SpriteBatchVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SpriteBatch*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8805,121 +9173,125 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceContext3Vtable,
-    query_interface : Proc(ID2D1DeviceContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DeviceContext3*, UInt32),
-    release : Proc(ID2D1DeviceContext3*, UInt32),
-    get_factory : Proc(ID2D1DeviceContext3*, Void**, Void),
-    create_bitmap_1 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DeviceContext3*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_1 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DeviceContext3*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DeviceContext3*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DeviceContext3*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DeviceContext3*, Void*, Void*, Void),
-    fill_opacity_mask_1 : Proc(ID2D1DeviceContext3*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap_1 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text : Proc(ID2D1DeviceContext3*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run_1 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DeviceContext3*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DeviceContext3*, Void**, Void),
-    set_tags : Proc(ID2D1DeviceContext3*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DeviceContext3*, UInt64*, UInt64*, Void),
-    push_layer_1 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DeviceContext3*, Void),
-    flush : Proc(ID2D1DeviceContext3*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DeviceContext3*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DeviceContext3*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DeviceContext3*, Void),
-    clear : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DeviceContext3*, Void),
-    end_draw : Proc(ID2D1DeviceContext3*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DeviceContext3*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DeviceContext3*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DeviceContext3*, UInt32),
-    is_supported : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    create_bitmap_2 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1DeviceContext3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect : Proc(ID2D1DeviceContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_2 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_list : Proc(ID2D1DeviceContext3*, Void**, Win32cr::Foundation::HRESULT),
-    is_dxgi_format_supported : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL),
-    is_buffer_precision_supported : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    get_image_local_bounds : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_image_world_bounds : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_glyph_run_world_bounds : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID2D1DeviceContext3*, Void**, Void),
-    set_target : Proc(ID2D1DeviceContext3*, Void*, Void),
-    get_target : Proc(ID2D1DeviceContext3*, Void**, Void),
-    set_rendering_controls : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    get_rendering_controls : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    set_primitive_blend : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void),
-    get_primitive_blend : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND),
-    set_unit_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void),
-    get_unit_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE),
-    draw_glyph_run_2 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_image : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void),
-    draw_gdi_metafile_1 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void),
-    draw_bitmap_2 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void),
-    push_layer_2 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void),
-    invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext3*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangles : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_required_input_rectangles : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask_2 : Proc(ID2D1DeviceContext3*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_filled_geometry_realization : Proc(ID2D1DeviceContext3*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_stroked_geometry_realization : Proc(ID2D1DeviceContext3*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    draw_geometry_realization : Proc(ID2D1DeviceContext3*, Void*, Void*, Void),
-    create_ink : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ink_style : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_mesh : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_wic : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_lookup_table3_d : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_dxgi : Proc(ID2D1DeviceContext3*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1DeviceContext3*, Void*, Void*, Void*, Void),
-    draw_gradient_mesh : Proc(ID2D1DeviceContext3*, Void*, Void),
-    draw_gdi_metafile_2 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_transformed_image_source : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_sprite_batch : Proc(ID2D1DeviceContext3*, Void**, Win32cr::Foundation::HRESULT),
-    draw_sprite_batch : Proc(ID2D1DeviceContext3*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void)
-
+  struct ID2D1DeviceContext3Vtable
+    getter query_interface : Proc(ID2D1DeviceContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DeviceContext3*, UInt32)
+    getter release : Proc(ID2D1DeviceContext3*, UInt32)
+    getter get_factory : Proc(ID2D1DeviceContext3*, Void**, Void)
+    getter create_bitmap_1 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DeviceContext3*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_1 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DeviceContext3*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DeviceContext3*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DeviceContext3*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DeviceContext3*, Void*, Void*, Void)
+    getter fill_opacity_mask_1 : Proc(ID2D1DeviceContext3*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap_1 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text : Proc(ID2D1DeviceContext3*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run_1 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DeviceContext3*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DeviceContext3*, Void**, Void)
+    getter set_tags : Proc(ID2D1DeviceContext3*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DeviceContext3*, UInt64*, UInt64*, Void)
+    getter push_layer_1 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DeviceContext3*, Void)
+    getter flush : Proc(ID2D1DeviceContext3*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DeviceContext3*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DeviceContext3*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DeviceContext3*, Void)
+    getter clear : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DeviceContext3*, Void)
+    getter end_draw : Proc(ID2D1DeviceContext3*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DeviceContext3*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DeviceContext3*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DeviceContext3*, UInt32)
+    getter is_supported : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter create_bitmap_2 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1DeviceContext3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect : Proc(ID2D1DeviceContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_2 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_list : Proc(ID2D1DeviceContext3*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_dxgi_format_supported : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL)
+    getter is_buffer_precision_supported : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter get_image_local_bounds : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_image_world_bounds : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_run_world_bounds : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID2D1DeviceContext3*, Void**, Void)
+    getter set_target : Proc(ID2D1DeviceContext3*, Void*, Void)
+    getter get_target : Proc(ID2D1DeviceContext3*, Void**, Void)
+    getter set_rendering_controls : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter get_rendering_controls : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter set_primitive_blend : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void)
+    getter get_primitive_blend : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND)
+    getter set_unit_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void)
+    getter get_unit_mode : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE)
+    getter draw_glyph_run_2 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_image : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void)
+    getter draw_gdi_metafile_1 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void)
+    getter draw_bitmap_2 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void)
+    getter push_layer_2 : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void)
+    getter invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext3*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangles : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_required_input_rectangles : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask_2 : Proc(ID2D1DeviceContext3*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_filled_geometry_realization : Proc(ID2D1DeviceContext3*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroked_geometry_realization : Proc(ID2D1DeviceContext3*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_geometry_realization : Proc(ID2D1DeviceContext3*, Void*, Void*, Void)
+    getter create_ink : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ink_style : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_mesh : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_wic : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lookup_table3_d : Proc(ID2D1DeviceContext3*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_dxgi : Proc(ID2D1DeviceContext3*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1DeviceContext3*, Void*, Void*, Void*, Void)
+    getter draw_gradient_mesh : Proc(ID2D1DeviceContext3*, Void*, Void)
+    getter draw_gdi_metafile_2 : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_transformed_image_source : Proc(ID2D1DeviceContext3*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sprite_batch : Proc(ID2D1DeviceContext3*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_sprite_batch : Proc(ID2D1DeviceContext3*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap_1, @create_bitmap_from_wic_bitmap_1, @create_shared_bitmap, @create_bitmap_brush_1, @create_solid_color_brush, @create_gradient_stop_collection_1, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask_1, @draw_bitmap_1, @draw_text, @draw_text_layout, @draw_glyph_run_1, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer_1, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @create_bitmap_2, @create_bitmap_from_wic_bitmap_2, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @create_bitmap_from_dxgi_surface, @create_effect, @create_gradient_stop_collection_2, @create_image_brush, @create_bitmap_brush_2, @create_command_list, @is_dxgi_format_supported, @is_buffer_precision_supported, @get_image_local_bounds, @get_image_world_bounds, @get_glyph_run_world_bounds, @get_device, @set_target, @get_target, @set_rendering_controls, @get_rendering_controls, @set_primitive_blend, @get_primitive_blend, @set_unit_mode, @get_unit_mode, @draw_glyph_run_2, @draw_image, @draw_gdi_metafile_1, @draw_bitmap_2, @push_layer_2, @invalidate_effect_input_rectangle, @get_effect_invalid_rectangle_count, @get_effect_invalid_rectangles, @get_effect_required_input_rectangles, @fill_opacity_mask_2, @create_filled_geometry_realization, @create_stroked_geometry_realization, @draw_geometry_realization, @create_ink, @create_ink_style, @create_gradient_mesh, @create_image_source_from_wic, @create_lookup_table3_d, @create_image_source_from_dxgi, @get_gradient_mesh_world_bounds, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @create_transformed_image_source, @create_sprite_batch, @draw_sprite_batch)
+    end
+  end
 
   @[Extern]
-  record ID2D1DeviceContext3, lpVtbl : ID2D1DeviceContext3Vtable* do
+  struct ID2D1DeviceContext3
     GUID = LibC::GUID.new(0x235a7496_u32, 0x8351_u16, 0x414c_u16, StaticArray[0xbc_u8, 0xd4_u8, 0x66_u8, 0x72_u8, 0xab_u8, 0x2d_u8, 0x8e_u8, 0x0_u8])
+    getter lpVtbl : ID2D1DeviceContext3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DeviceContext3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9248,29 +9620,33 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Device3Vtable,
-    query_interface : Proc(ID2D1Device3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Device3*, UInt32),
-    release : Proc(ID2D1Device3*, UInt32),
-    get_factory : Proc(ID2D1Device3*, Void**, Void),
-    create_device_context_1 : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_print_control : Proc(ID2D1Device3*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_texture_memory : Proc(ID2D1Device3*, UInt64, Void),
-    get_maximum_texture_memory : Proc(ID2D1Device3*, UInt64),
-    clear_resources : Proc(ID2D1Device3*, UInt32, Void),
-    get_rendering_priority : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY),
-    set_rendering_priority : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void),
-    create_device_context_2 : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_3 : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    flush_device_contexts : Proc(ID2D1Device3*, Void*, Void),
-    get_dxgi_device : Proc(ID2D1Device3*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_4 : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Device3Vtable
+    getter query_interface : Proc(ID2D1Device3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Device3*, UInt32)
+    getter release : Proc(ID2D1Device3*, UInt32)
+    getter get_factory : Proc(ID2D1Device3*, Void**, Void)
+    getter create_device_context_1 : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_control : Proc(ID2D1Device3*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_texture_memory : Proc(ID2D1Device3*, UInt64, Void)
+    getter get_maximum_texture_memory : Proc(ID2D1Device3*, UInt64)
+    getter clear_resources : Proc(ID2D1Device3*, UInt32, Void)
+    getter get_rendering_priority : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY)
+    getter set_rendering_priority : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void)
+    getter create_device_context_2 : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_3 : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter flush_device_contexts : Proc(ID2D1Device3*, Void*, Void)
+    getter get_dxgi_device : Proc(ID2D1Device3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_4 : Proc(ID2D1Device3*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_device_context_1, @create_print_control, @set_maximum_texture_memory, @get_maximum_texture_memory, @clear_resources, @get_rendering_priority, @set_rendering_priority, @create_device_context_2, @create_device_context_3, @flush_device_contexts, @get_dxgi_device, @create_device_context_4)
+    end
+  end
 
   @[Extern]
-  record ID2D1Device3, lpVtbl : ID2D1Device3Vtable* do
+  struct ID2D1Device3
     GUID = LibC::GUID.new(0x852f2087_u32, 0x802c_u16, 0x4037_u16, StaticArray[0xab_u8, 0x60_u8, 0xff_u8, 0x2e_u8, 0x7e_u8, 0xe6_u8, 0xfc_u8, 0x1_u8])
+    getter lpVtbl : ID2D1Device3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Device3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9323,43 +9699,47 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Factory4Vtable,
-    query_interface : Proc(ID2D1Factory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory4*, UInt32),
-    release : Proc(ID2D1Factory4*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory4*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory4*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_1 : Proc(ID2D1Factory4*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_1 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_1 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory4*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory4*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_1 : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_2 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_2 : Proc(ID2D1Factory4*, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_2 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_metafile : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_effect_from_stream : Proc(ID2D1Factory4*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    register_effect_from_string : Proc(ID2D1Factory4*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    unregister_effect : Proc(ID2D1Factory4*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_registered_effects : Proc(ID2D1Factory4*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_properties : Proc(ID2D1Factory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_2 : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_3 : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_4 : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Factory4Vtable
+    getter query_interface : Proc(ID2D1Factory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory4*, UInt32)
+    getter release : Proc(ID2D1Factory4*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory4*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory4*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_1 : Proc(ID2D1Factory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_1 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_1 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory4*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory4*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_1 : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_2 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_2 : Proc(ID2D1Factory4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_2 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_metafile : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory4*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory4*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter unregister_effect : Proc(ID2D1Factory4*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_registered_effects : Proc(ID2D1Factory4*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_properties : Proc(ID2D1Factory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_2 : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_3 : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_4 : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry_1, @create_stroke_style_1, @create_drawing_state_block_1, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target, @create_device_1, @create_stroke_style_2, @create_path_geometry_2, @create_drawing_state_block_2, @create_gdi_metafile, @register_effect_from_stream, @register_effect_from_string, @unregister_effect, @get_registered_effects, @get_effect_properties, @create_device_2, @create_device_3, @create_device_4)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory4, lpVtbl : ID2D1Factory4Vtable* do
+  struct ID2D1Factory4
     GUID = LibC::GUID.new(0xbd4ec2d2_u32, 0x662_u16, 0x4bee_u16, StaticArray[0xba_u8, 0x8e_u8, 0x6f_u8, 0x29_u8, 0xf0_u8, 0x32_u8, 0xe0_u8, 0x96_u8])
+    getter lpVtbl : ID2D1Factory4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9454,46 +9834,50 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1CommandSink3Vtable,
-    query_interface : Proc(ID2D1CommandSink3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1CommandSink3*, UInt32),
-    release : Proc(ID2D1CommandSink3*, UInt32),
-    begin_draw : Proc(ID2D1CommandSink3*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ID2D1CommandSink3*, Win32cr::Foundation::HRESULT),
-    set_antialias_mode : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_tags : Proc(ID2D1CommandSink3*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    set_text_antialias_mode : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_text_rendering_params : Proc(ID2D1CommandSink3*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    set_unit_mode : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT),
-    clear : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_geometry : Proc(ID2D1CommandSink3*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_rectangle : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_bitmap : Proc(ID2D1CommandSink3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT),
-    draw_image : Proc(ID2D1CommandSink3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile_1 : Proc(ID2D1CommandSink3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    fill_mesh : Proc(ID2D1CommandSink3*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask : Proc(ID2D1CommandSink3*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    fill_geometry : Proc(ID2D1CommandSink3*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_rectangle : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT),
-    push_axis_aligned_clip : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    push_layer : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT),
-    pop_axis_aligned_clip : Proc(ID2D1CommandSink3*, Win32cr::Foundation::HRESULT),
-    pop_layer : Proc(ID2D1CommandSink3*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend1 : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1CommandSink3*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    draw_gradient_mesh : Proc(ID2D1CommandSink3*, Void*, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile_2 : Proc(ID2D1CommandSink3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_sprite_batch : Proc(ID2D1CommandSink3*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1CommandSink3Vtable
+    getter query_interface : Proc(ID2D1CommandSink3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1CommandSink3*, UInt32)
+    getter release : Proc(ID2D1CommandSink3*, UInt32)
+    getter begin_draw : Proc(ID2D1CommandSink3*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ID2D1CommandSink3*, Win32cr::Foundation::HRESULT)
+    getter set_antialias_mode : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_tags : Proc(ID2D1CommandSink3*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_text_antialias_mode : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_text_rendering_params : Proc(ID2D1CommandSink3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter set_unit_mode : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_geometry : Proc(ID2D1CommandSink3*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_rectangle : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_bitmap : Proc(ID2D1CommandSink3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT)
+    getter draw_image : Proc(ID2D1CommandSink3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile_1 : Proc(ID2D1CommandSink3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter fill_mesh : Proc(ID2D1CommandSink3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask : Proc(ID2D1CommandSink3*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter fill_geometry : Proc(ID2D1CommandSink3*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_rectangle : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT)
+    getter push_axis_aligned_clip : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter push_layer : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT)
+    getter pop_axis_aligned_clip : Proc(ID2D1CommandSink3*, Win32cr::Foundation::HRESULT)
+    getter pop_layer : Proc(ID2D1CommandSink3*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend1 : Proc(ID2D1CommandSink3*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1CommandSink3*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_gradient_mesh : Proc(ID2D1CommandSink3*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile_2 : Proc(ID2D1CommandSink3*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_sprite_batch : Proc(ID2D1CommandSink3*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @set_antialias_mode, @set_tags, @set_text_antialias_mode, @set_text_rendering_params, @set_transform, @set_primitive_blend, @set_unit_mode, @clear, @draw_glyph_run, @draw_line, @draw_geometry, @draw_rectangle, @draw_bitmap, @draw_image, @draw_gdi_metafile_1, @fill_mesh, @fill_opacity_mask, @fill_geometry, @fill_rectangle, @push_axis_aligned_clip, @push_layer, @pop_axis_aligned_clip, @pop_layer, @set_primitive_blend1, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @draw_sprite_batch)
+    end
+  end
 
   @[Extern]
-  record ID2D1CommandSink3, lpVtbl : ID2D1CommandSink3Vtable* do
+  struct ID2D1CommandSink3
     GUID = LibC::GUID.new(0x18079135_u32, 0x4cf3_u16, 0x4868_u16, StaticArray[0xbc_u8, 0x8e_u8, 0x6_u8, 0x6_u8, 0x7e_u8, 0x6d_u8, 0x24_u8, 0x2d_u8])
+    getter lpVtbl : ID2D1CommandSink3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1CommandSink3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9597,22 +9981,26 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1SvgGlyphStyleVtable,
-    query_interface : Proc(ID2D1SvgGlyphStyle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1SvgGlyphStyle*, UInt32),
-    release : Proc(ID2D1SvgGlyphStyle*, UInt32),
-    get_factory : Proc(ID2D1SvgGlyphStyle*, Void**, Void),
-    set_fill : Proc(ID2D1SvgGlyphStyle*, Void*, Win32cr::Foundation::HRESULT),
-    get_fill : Proc(ID2D1SvgGlyphStyle*, Void**, Void),
-    set_stroke : Proc(ID2D1SvgGlyphStyle*, Void*, Float32, Float32*, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    get_stroke_dashes_count : Proc(ID2D1SvgGlyphStyle*, UInt32),
-    get_stroke : Proc(ID2D1SvgGlyphStyle*, Void**, Float32*, Float32*, UInt32, Float32*, Void)
-
+  struct ID2D1SvgGlyphStyleVtable
+    getter query_interface : Proc(ID2D1SvgGlyphStyle*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1SvgGlyphStyle*, UInt32)
+    getter release : Proc(ID2D1SvgGlyphStyle*, UInt32)
+    getter get_factory : Proc(ID2D1SvgGlyphStyle*, Void**, Void)
+    getter set_fill : Proc(ID2D1SvgGlyphStyle*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_fill : Proc(ID2D1SvgGlyphStyle*, Void**, Void)
+    getter set_stroke : Proc(ID2D1SvgGlyphStyle*, Void*, Float32, Float32*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_stroke_dashes_count : Proc(ID2D1SvgGlyphStyle*, UInt32)
+    getter get_stroke : Proc(ID2D1SvgGlyphStyle*, Void**, Float32*, Float32*, UInt32, Float32*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @set_fill, @get_fill, @set_stroke, @get_stroke_dashes_count, @get_stroke)
+    end
+  end
 
   @[Extern]
-  record ID2D1SvgGlyphStyle, lpVtbl : ID2D1SvgGlyphStyleVtable* do
+  struct ID2D1SvgGlyphStyle
     GUID = LibC::GUID.new(0xaf671749_u32, 0xd241_u16, 0x4db8_u16, StaticArray[0x8e_u8, 0x41_u8, 0xdc_u8, 0xc2_u8, 0xe5_u8, 0xc1_u8, 0xa4_u8, 0x38_u8])
+    getter lpVtbl : ID2D1SvgGlyphStyleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1SvgGlyphStyle*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9644,128 +10032,132 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceContext4Vtable,
-    query_interface : Proc(ID2D1DeviceContext4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DeviceContext4*, UInt32),
-    release : Proc(ID2D1DeviceContext4*, UInt32),
-    get_factory : Proc(ID2D1DeviceContext4*, Void**, Void),
-    create_bitmap_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DeviceContext4*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_1 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DeviceContext4*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DeviceContext4*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DeviceContext4*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DeviceContext4*, Void*, Void*, Void),
-    fill_opacity_mask_1 : Proc(ID2D1DeviceContext4*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap_1 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text_1 : Proc(ID2D1DeviceContext4*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DeviceContext4*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DeviceContext4*, Void**, Void),
-    set_tags : Proc(ID2D1DeviceContext4*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DeviceContext4*, UInt64*, UInt64*, Void),
-    push_layer_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DeviceContext4*, Void),
-    flush : Proc(ID2D1DeviceContext4*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DeviceContext4*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DeviceContext4*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DeviceContext4*, Void),
-    clear : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DeviceContext4*, Void),
-    end_draw : Proc(ID2D1DeviceContext4*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DeviceContext4*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DeviceContext4*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DeviceContext4*, UInt32),
-    is_supported : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    create_bitmap_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1DeviceContext4*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect : Proc(ID2D1DeviceContext4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_2 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_list : Proc(ID2D1DeviceContext4*, Void**, Win32cr::Foundation::HRESULT),
-    is_dxgi_format_supported : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL),
-    is_buffer_precision_supported : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    get_image_local_bounds : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_image_world_bounds : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_glyph_run_world_bounds : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID2D1DeviceContext4*, Void**, Void),
-    set_target : Proc(ID2D1DeviceContext4*, Void*, Void),
-    get_target : Proc(ID2D1DeviceContext4*, Void**, Void),
-    set_rendering_controls : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    get_rendering_controls : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    set_primitive_blend : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void),
-    get_primitive_blend : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND),
-    set_unit_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void),
-    get_unit_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE),
-    draw_glyph_run_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_image : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void),
-    draw_gdi_metafile_1 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void),
-    draw_bitmap_2 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void),
-    push_layer_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void),
-    invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext4*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangles : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_required_input_rectangles : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask_2 : Proc(ID2D1DeviceContext4*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_filled_geometry_realization : Proc(ID2D1DeviceContext4*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_stroked_geometry_realization : Proc(ID2D1DeviceContext4*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    draw_geometry_realization : Proc(ID2D1DeviceContext4*, Void*, Void*, Void),
-    create_ink : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ink_style : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_mesh : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_wic : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_lookup_table3_d : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_dxgi : Proc(ID2D1DeviceContext4*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1DeviceContext4*, Void*, Void*, Void*, Void),
-    draw_gradient_mesh : Proc(ID2D1DeviceContext4*, Void*, Void),
-    draw_gdi_metafile_2 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_transformed_image_source : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_sprite_batch : Proc(ID2D1DeviceContext4*, Void**, Win32cr::Foundation::HRESULT),
-    draw_sprite_batch : Proc(ID2D1DeviceContext4*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void),
-    create_svg_glyph_style : Proc(ID2D1DeviceContext4*, Void**, Win32cr::Foundation::HRESULT),
-    draw_text_2 : Proc(ID2D1DeviceContext4*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_color_bitmap_glyph_run : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void),
-    draw_svg_glyph_run : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    get_color_bitmap_glyph_image : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    get_svg_glyph_image : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1DeviceContext4Vtable
+    getter query_interface : Proc(ID2D1DeviceContext4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DeviceContext4*, UInt32)
+    getter release : Proc(ID2D1DeviceContext4*, UInt32)
+    getter get_factory : Proc(ID2D1DeviceContext4*, Void**, Void)
+    getter create_bitmap_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DeviceContext4*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_1 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DeviceContext4*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DeviceContext4*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DeviceContext4*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DeviceContext4*, Void*, Void*, Void)
+    getter fill_opacity_mask_1 : Proc(ID2D1DeviceContext4*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap_1 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text_1 : Proc(ID2D1DeviceContext4*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DeviceContext4*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DeviceContext4*, Void**, Void)
+    getter set_tags : Proc(ID2D1DeviceContext4*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DeviceContext4*, UInt64*, UInt64*, Void)
+    getter push_layer_1 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DeviceContext4*, Void)
+    getter flush : Proc(ID2D1DeviceContext4*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DeviceContext4*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DeviceContext4*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DeviceContext4*, Void)
+    getter clear : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DeviceContext4*, Void)
+    getter end_draw : Proc(ID2D1DeviceContext4*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DeviceContext4*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DeviceContext4*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DeviceContext4*, UInt32)
+    getter is_supported : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter create_bitmap_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1DeviceContext4*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect : Proc(ID2D1DeviceContext4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_2 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_list : Proc(ID2D1DeviceContext4*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_dxgi_format_supported : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL)
+    getter is_buffer_precision_supported : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter get_image_local_bounds : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_image_world_bounds : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_run_world_bounds : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID2D1DeviceContext4*, Void**, Void)
+    getter set_target : Proc(ID2D1DeviceContext4*, Void*, Void)
+    getter get_target : Proc(ID2D1DeviceContext4*, Void**, Void)
+    getter set_rendering_controls : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter get_rendering_controls : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter set_primitive_blend : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void)
+    getter get_primitive_blend : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND)
+    getter set_unit_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void)
+    getter get_unit_mode : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE)
+    getter draw_glyph_run_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_image : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void)
+    getter draw_gdi_metafile_1 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void)
+    getter draw_bitmap_2 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void)
+    getter push_layer_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void)
+    getter invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext4*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangles : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_required_input_rectangles : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask_2 : Proc(ID2D1DeviceContext4*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_filled_geometry_realization : Proc(ID2D1DeviceContext4*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroked_geometry_realization : Proc(ID2D1DeviceContext4*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_geometry_realization : Proc(ID2D1DeviceContext4*, Void*, Void*, Void)
+    getter create_ink : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ink_style : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_mesh : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_wic : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lookup_table3_d : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_dxgi : Proc(ID2D1DeviceContext4*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1DeviceContext4*, Void*, Void*, Void*, Void)
+    getter draw_gradient_mesh : Proc(ID2D1DeviceContext4*, Void*, Void)
+    getter draw_gdi_metafile_2 : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_transformed_image_source : Proc(ID2D1DeviceContext4*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sprite_batch : Proc(ID2D1DeviceContext4*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_sprite_batch : Proc(ID2D1DeviceContext4*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void)
+    getter create_svg_glyph_style : Proc(ID2D1DeviceContext4*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_text_2 : Proc(ID2D1DeviceContext4*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout_2 : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_color_bitmap_glyph_run : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void)
+    getter draw_svg_glyph_run : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter get_color_bitmap_glyph_image : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_svg_glyph_image : Proc(ID2D1DeviceContext4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap_1, @create_bitmap_from_wic_bitmap_1, @create_shared_bitmap, @create_bitmap_brush_1, @create_solid_color_brush, @create_gradient_stop_collection_1, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask_1, @draw_bitmap_1, @draw_text_1, @draw_text_layout_1, @draw_glyph_run_1, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer_1, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @create_bitmap_2, @create_bitmap_from_wic_bitmap_2, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @create_bitmap_from_dxgi_surface, @create_effect, @create_gradient_stop_collection_2, @create_image_brush, @create_bitmap_brush_2, @create_command_list, @is_dxgi_format_supported, @is_buffer_precision_supported, @get_image_local_bounds, @get_image_world_bounds, @get_glyph_run_world_bounds, @get_device, @set_target, @get_target, @set_rendering_controls, @get_rendering_controls, @set_primitive_blend, @get_primitive_blend, @set_unit_mode, @get_unit_mode, @draw_glyph_run_2, @draw_image, @draw_gdi_metafile_1, @draw_bitmap_2, @push_layer_2, @invalidate_effect_input_rectangle, @get_effect_invalid_rectangle_count, @get_effect_invalid_rectangles, @get_effect_required_input_rectangles, @fill_opacity_mask_2, @create_filled_geometry_realization, @create_stroked_geometry_realization, @draw_geometry_realization, @create_ink, @create_ink_style, @create_gradient_mesh, @create_image_source_from_wic, @create_lookup_table3_d, @create_image_source_from_dxgi, @get_gradient_mesh_world_bounds, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @create_transformed_image_source, @create_sprite_batch, @draw_sprite_batch, @create_svg_glyph_style, @draw_text_2, @draw_text_layout_2, @draw_color_bitmap_glyph_run, @draw_svg_glyph_run, @get_color_bitmap_glyph_image, @get_svg_glyph_image)
+    end
+  end
 
   @[Extern]
-  record ID2D1DeviceContext4, lpVtbl : ID2D1DeviceContext4Vtable* do
+  struct ID2D1DeviceContext4
     GUID = LibC::GUID.new(0x8c427831_u32, 0x3d90_u16, 0x4476_u16, StaticArray[0xb6_u8, 0x47_u8, 0xc4_u8, 0xfa_u8, 0xe3_u8, 0x49_u8, 0xe4_u8, 0xdb_u8])
+    getter lpVtbl : ID2D1DeviceContext4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DeviceContext4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10115,32 +10507,36 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Device4Vtable,
-    query_interface : Proc(ID2D1Device4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Device4*, UInt32),
-    release : Proc(ID2D1Device4*, UInt32),
-    get_factory : Proc(ID2D1Device4*, Void**, Void),
-    create_device_context_1 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_print_control : Proc(ID2D1Device4*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_texture_memory : Proc(ID2D1Device4*, UInt64, Void),
-    get_maximum_texture_memory : Proc(ID2D1Device4*, UInt64),
-    clear_resources : Proc(ID2D1Device4*, UInt32, Void),
-    get_rendering_priority : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY),
-    set_rendering_priority : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void),
-    create_device_context_2 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_3 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    flush_device_contexts : Proc(ID2D1Device4*, Void*, Void),
-    get_dxgi_device : Proc(ID2D1Device4*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_4 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_5 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_color_glyph_cache_memory : Proc(ID2D1Device4*, UInt64, Void),
-    get_maximum_color_glyph_cache_memory : Proc(ID2D1Device4*, UInt64)
-
+  struct ID2D1Device4Vtable
+    getter query_interface : Proc(ID2D1Device4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Device4*, UInt32)
+    getter release : Proc(ID2D1Device4*, UInt32)
+    getter get_factory : Proc(ID2D1Device4*, Void**, Void)
+    getter create_device_context_1 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_control : Proc(ID2D1Device4*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_texture_memory : Proc(ID2D1Device4*, UInt64, Void)
+    getter get_maximum_texture_memory : Proc(ID2D1Device4*, UInt64)
+    getter clear_resources : Proc(ID2D1Device4*, UInt32, Void)
+    getter get_rendering_priority : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY)
+    getter set_rendering_priority : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void)
+    getter create_device_context_2 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_3 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter flush_device_contexts : Proc(ID2D1Device4*, Void*, Void)
+    getter get_dxgi_device : Proc(ID2D1Device4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_4 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_5 : Proc(ID2D1Device4*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_color_glyph_cache_memory : Proc(ID2D1Device4*, UInt64, Void)
+    getter get_maximum_color_glyph_cache_memory : Proc(ID2D1Device4*, UInt64)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_device_context_1, @create_print_control, @set_maximum_texture_memory, @get_maximum_texture_memory, @clear_resources, @get_rendering_priority, @set_rendering_priority, @create_device_context_2, @create_device_context_3, @flush_device_contexts, @get_dxgi_device, @create_device_context_4, @create_device_context_5, @set_maximum_color_glyph_cache_memory, @get_maximum_color_glyph_cache_memory)
+    end
+  end
 
   @[Extern]
-  record ID2D1Device4, lpVtbl : ID2D1Device4Vtable* do
+  struct ID2D1Device4
     GUID = LibC::GUID.new(0xd7bdb159_u32, 0x5683_u16, 0x4a46_u16, StaticArray[0xbc_u8, 0x9c_u8, 0x72_u8, 0xdc_u8, 0x72_u8, 0xb_u8, 0x85_u8, 0x8b_u8])
+    getter lpVtbl : ID2D1Device4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Device4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10202,44 +10598,48 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Factory5Vtable,
-    query_interface : Proc(ID2D1Factory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory5*, UInt32),
-    release : Proc(ID2D1Factory5*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory5*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory5*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_1 : Proc(ID2D1Factory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_1 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_1 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory5*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory5*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_1 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_2 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_2 : Proc(ID2D1Factory5*, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_2 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_metafile : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_effect_from_stream : Proc(ID2D1Factory5*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    register_effect_from_string : Proc(ID2D1Factory5*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    unregister_effect : Proc(ID2D1Factory5*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_registered_effects : Proc(ID2D1Factory5*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_properties : Proc(ID2D1Factory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_2 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_3 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_4 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_5 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Factory5Vtable
+    getter query_interface : Proc(ID2D1Factory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory5*, UInt32)
+    getter release : Proc(ID2D1Factory5*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory5*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory5*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_1 : Proc(ID2D1Factory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_1 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_1 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory5*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory5*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_1 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_2 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_2 : Proc(ID2D1Factory5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_2 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_metafile : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory5*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory5*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter unregister_effect : Proc(ID2D1Factory5*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_registered_effects : Proc(ID2D1Factory5*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_properties : Proc(ID2D1Factory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_2 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_3 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_4 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_5 : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry_1, @create_stroke_style_1, @create_drawing_state_block_1, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target, @create_device_1, @create_stroke_style_2, @create_path_geometry_2, @create_drawing_state_block_2, @create_gdi_metafile, @register_effect_from_stream, @register_effect_from_string, @unregister_effect, @get_registered_effects, @get_effect_properties, @create_device_2, @create_device_3, @create_device_4, @create_device_5)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory5, lpVtbl : ID2D1Factory5Vtable* do
+  struct ID2D1Factory5
     GUID = LibC::GUID.new(0xc4349994_u32, 0x838e_u16, 0x4b0f_u16, StaticArray[0x8c_u8, 0xab_u8, 0x44_u8, 0x99_u8, 0x7d_u8, 0x9e_u8, 0xea_u8, 0xcc_u8])
+    getter lpVtbl : ID2D1Factory5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10337,47 +10737,51 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1CommandSink4Vtable,
-    query_interface : Proc(ID2D1CommandSink4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1CommandSink4*, UInt32),
-    release : Proc(ID2D1CommandSink4*, UInt32),
-    begin_draw : Proc(ID2D1CommandSink4*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ID2D1CommandSink4*, Win32cr::Foundation::HRESULT),
-    set_antialias_mode : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_tags : Proc(ID2D1CommandSink4*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    set_text_antialias_mode : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_text_rendering_params : Proc(ID2D1CommandSink4*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    set_unit_mode : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT),
-    clear : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_geometry : Proc(ID2D1CommandSink4*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_rectangle : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_bitmap : Proc(ID2D1CommandSink4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT),
-    draw_image : Proc(ID2D1CommandSink4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile_1 : Proc(ID2D1CommandSink4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    fill_mesh : Proc(ID2D1CommandSink4*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask : Proc(ID2D1CommandSink4*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    fill_geometry : Proc(ID2D1CommandSink4*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_rectangle : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT),
-    push_axis_aligned_clip : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    push_layer : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT),
-    pop_axis_aligned_clip : Proc(ID2D1CommandSink4*, Win32cr::Foundation::HRESULT),
-    pop_layer : Proc(ID2D1CommandSink4*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend1 : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1CommandSink4*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    draw_gradient_mesh : Proc(ID2D1CommandSink4*, Void*, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile_2 : Proc(ID2D1CommandSink4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_sprite_batch : Proc(ID2D1CommandSink4*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Win32cr::Foundation::HRESULT),
-    set_primitive_blend2 : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1CommandSink4Vtable
+    getter query_interface : Proc(ID2D1CommandSink4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1CommandSink4*, UInt32)
+    getter release : Proc(ID2D1CommandSink4*, UInt32)
+    getter begin_draw : Proc(ID2D1CommandSink4*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ID2D1CommandSink4*, Win32cr::Foundation::HRESULT)
+    getter set_antialias_mode : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_tags : Proc(ID2D1CommandSink4*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_text_antialias_mode : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_text_rendering_params : Proc(ID2D1CommandSink4*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter set_unit_mode : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_geometry : Proc(ID2D1CommandSink4*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_rectangle : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_bitmap : Proc(ID2D1CommandSink4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT)
+    getter draw_image : Proc(ID2D1CommandSink4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile_1 : Proc(ID2D1CommandSink4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter fill_mesh : Proc(ID2D1CommandSink4*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask : Proc(ID2D1CommandSink4*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter fill_geometry : Proc(ID2D1CommandSink4*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_rectangle : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT)
+    getter push_axis_aligned_clip : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter push_layer : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT)
+    getter pop_axis_aligned_clip : Proc(ID2D1CommandSink4*, Win32cr::Foundation::HRESULT)
+    getter pop_layer : Proc(ID2D1CommandSink4*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend1 : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1CommandSink4*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_gradient_mesh : Proc(ID2D1CommandSink4*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile_2 : Proc(ID2D1CommandSink4*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_sprite_batch : Proc(ID2D1CommandSink4*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend2 : Proc(ID2D1CommandSink4*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @set_antialias_mode, @set_tags, @set_text_antialias_mode, @set_text_rendering_params, @set_transform, @set_primitive_blend, @set_unit_mode, @clear, @draw_glyph_run, @draw_line, @draw_geometry, @draw_rectangle, @draw_bitmap, @draw_image, @draw_gdi_metafile_1, @fill_mesh, @fill_opacity_mask, @fill_geometry, @fill_rectangle, @push_axis_aligned_clip, @push_layer, @pop_axis_aligned_clip, @pop_layer, @set_primitive_blend1, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @draw_sprite_batch, @set_primitive_blend2)
+    end
+  end
 
   @[Extern]
-  record ID2D1CommandSink4, lpVtbl : ID2D1CommandSink4Vtable* do
+  struct ID2D1CommandSink4
     GUID = LibC::GUID.new(0xc78a6519_u32, 0x40d6_u16, 0x4218_u16, StaticArray[0xb2_u8, 0xde_u8, 0xbe_u8, 0xee_u8, 0xb7_u8, 0x44_u8, 0xbb_u8, 0x3e_u8])
+    getter lpVtbl : ID2D1CommandSink4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1CommandSink4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10484,23 +10888,27 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1ColorContext1Vtable,
-    query_interface : Proc(ID2D1ColorContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1ColorContext1*, UInt32),
-    release : Proc(ID2D1ColorContext1*, UInt32),
-    get_factory : Proc(ID2D1ColorContext1*, Void**, Void),
-    get_color_space : Proc(ID2D1ColorContext1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE),
-    get_profile_size : Proc(ID2D1ColorContext1*, UInt32),
-    get_profile : Proc(ID2D1ColorContext1*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_color_context_type : Proc(ID2D1ColorContext1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_CONTEXT_TYPE),
-    get_dxgi_color_space : Proc(ID2D1ColorContext1*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE),
-    get_simple_color_profile : Proc(ID2D1ColorContext1*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1ColorContext1Vtable
+    getter query_interface : Proc(ID2D1ColorContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1ColorContext1*, UInt32)
+    getter release : Proc(ID2D1ColorContext1*, UInt32)
+    getter get_factory : Proc(ID2D1ColorContext1*, Void**, Void)
+    getter get_color_space : Proc(ID2D1ColorContext1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE)
+    getter get_profile_size : Proc(ID2D1ColorContext1*, UInt32)
+    getter get_profile : Proc(ID2D1ColorContext1*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_color_context_type : Proc(ID2D1ColorContext1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_CONTEXT_TYPE)
+    getter get_dxgi_color_space : Proc(ID2D1ColorContext1*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE)
+    getter get_simple_color_profile : Proc(ID2D1ColorContext1*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @get_color_space, @get_profile_size, @get_profile, @get_color_context_type, @get_dxgi_color_space, @get_simple_color_profile)
+    end
+  end
 
   @[Extern]
-  record ID2D1ColorContext1, lpVtbl : ID2D1ColorContext1Vtable* do
+  struct ID2D1ColorContext1
     GUID = LibC::GUID.new(0x1ab42875_u32, 0xc57f_u16, 0x4be9_u16, StaticArray[0xbd_u8, 0x85_u8, 0x9c_u8, 0xd7_u8, 0x8d_u8, 0x6f_u8, 0x55_u8, 0xee_u8])
+    getter lpVtbl : ID2D1ColorContext1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1ColorContext1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10535,132 +10943,136 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceContext5Vtable,
-    query_interface : Proc(ID2D1DeviceContext5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DeviceContext5*, UInt32),
-    release : Proc(ID2D1DeviceContext5*, UInt32),
-    get_factory : Proc(ID2D1DeviceContext5*, Void**, Void),
-    create_bitmap_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DeviceContext5*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_1 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DeviceContext5*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DeviceContext5*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DeviceContext5*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DeviceContext5*, Void*, Void*, Void),
-    fill_opacity_mask_1 : Proc(ID2D1DeviceContext5*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap_1 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text_1 : Proc(ID2D1DeviceContext5*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DeviceContext5*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DeviceContext5*, Void**, Void),
-    set_tags : Proc(ID2D1DeviceContext5*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DeviceContext5*, UInt64*, UInt64*, Void),
-    push_layer_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DeviceContext5*, Void),
-    flush : Proc(ID2D1DeviceContext5*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DeviceContext5*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DeviceContext5*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DeviceContext5*, Void),
-    clear : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DeviceContext5*, Void),
-    end_draw : Proc(ID2D1DeviceContext5*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DeviceContext5*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DeviceContext5*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DeviceContext5*, UInt32),
-    is_supported : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    create_bitmap_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1DeviceContext5*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect : Proc(ID2D1DeviceContext5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_2 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_list : Proc(ID2D1DeviceContext5*, Void**, Win32cr::Foundation::HRESULT),
-    is_dxgi_format_supported : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL),
-    is_buffer_precision_supported : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    get_image_local_bounds : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_image_world_bounds : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_glyph_run_world_bounds : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID2D1DeviceContext5*, Void**, Void),
-    set_target : Proc(ID2D1DeviceContext5*, Void*, Void),
-    get_target : Proc(ID2D1DeviceContext5*, Void**, Void),
-    set_rendering_controls : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    get_rendering_controls : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    set_primitive_blend : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void),
-    get_primitive_blend : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND),
-    set_unit_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void),
-    get_unit_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE),
-    draw_glyph_run_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_image : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void),
-    draw_gdi_metafile_1 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void),
-    draw_bitmap_2 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void),
-    push_layer_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void),
-    invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext5*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext5*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangles : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_required_input_rectangles : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask_2 : Proc(ID2D1DeviceContext5*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_filled_geometry_realization : Proc(ID2D1DeviceContext5*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_stroked_geometry_realization : Proc(ID2D1DeviceContext5*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    draw_geometry_realization : Proc(ID2D1DeviceContext5*, Void*, Void*, Void),
-    create_ink : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ink_style : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_mesh : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_wic : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_lookup_table3_d : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_dxgi : Proc(ID2D1DeviceContext5*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1DeviceContext5*, Void*, Void*, Void*, Void),
-    draw_gradient_mesh : Proc(ID2D1DeviceContext5*, Void*, Void),
-    draw_gdi_metafile_2 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_transformed_image_source : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_sprite_batch : Proc(ID2D1DeviceContext5*, Void**, Win32cr::Foundation::HRESULT),
-    draw_sprite_batch : Proc(ID2D1DeviceContext5*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void),
-    create_svg_glyph_style : Proc(ID2D1DeviceContext5*, Void**, Win32cr::Foundation::HRESULT),
-    draw_text_2 : Proc(ID2D1DeviceContext5*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_color_bitmap_glyph_run : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void),
-    draw_svg_glyph_run : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    get_color_bitmap_glyph_image : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    get_svg_glyph_image : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_svg_document : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Void**, Win32cr::Foundation::HRESULT),
-    draw_svg_document : Proc(ID2D1DeviceContext5*, Void*, Void),
-    create_color_context_from_dxgi_color_space : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_simple_color_profile : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1DeviceContext5Vtable
+    getter query_interface : Proc(ID2D1DeviceContext5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DeviceContext5*, UInt32)
+    getter release : Proc(ID2D1DeviceContext5*, UInt32)
+    getter get_factory : Proc(ID2D1DeviceContext5*, Void**, Void)
+    getter create_bitmap_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DeviceContext5*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_1 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DeviceContext5*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DeviceContext5*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DeviceContext5*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DeviceContext5*, Void*, Void*, Void)
+    getter fill_opacity_mask_1 : Proc(ID2D1DeviceContext5*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap_1 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text_1 : Proc(ID2D1DeviceContext5*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DeviceContext5*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DeviceContext5*, Void**, Void)
+    getter set_tags : Proc(ID2D1DeviceContext5*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DeviceContext5*, UInt64*, UInt64*, Void)
+    getter push_layer_1 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DeviceContext5*, Void)
+    getter flush : Proc(ID2D1DeviceContext5*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DeviceContext5*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DeviceContext5*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DeviceContext5*, Void)
+    getter clear : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DeviceContext5*, Void)
+    getter end_draw : Proc(ID2D1DeviceContext5*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DeviceContext5*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DeviceContext5*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DeviceContext5*, UInt32)
+    getter is_supported : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter create_bitmap_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1DeviceContext5*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect : Proc(ID2D1DeviceContext5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_2 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_list : Proc(ID2D1DeviceContext5*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_dxgi_format_supported : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL)
+    getter is_buffer_precision_supported : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter get_image_local_bounds : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_image_world_bounds : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_run_world_bounds : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID2D1DeviceContext5*, Void**, Void)
+    getter set_target : Proc(ID2D1DeviceContext5*, Void*, Void)
+    getter get_target : Proc(ID2D1DeviceContext5*, Void**, Void)
+    getter set_rendering_controls : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter get_rendering_controls : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter set_primitive_blend : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void)
+    getter get_primitive_blend : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND)
+    getter set_unit_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void)
+    getter get_unit_mode : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE)
+    getter draw_glyph_run_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_image : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void)
+    getter draw_gdi_metafile_1 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void)
+    getter draw_bitmap_2 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void)
+    getter push_layer_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void)
+    getter invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext5*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext5*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangles : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_required_input_rectangles : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask_2 : Proc(ID2D1DeviceContext5*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_filled_geometry_realization : Proc(ID2D1DeviceContext5*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroked_geometry_realization : Proc(ID2D1DeviceContext5*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_geometry_realization : Proc(ID2D1DeviceContext5*, Void*, Void*, Void)
+    getter create_ink : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ink_style : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_mesh : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_wic : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lookup_table3_d : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_dxgi : Proc(ID2D1DeviceContext5*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1DeviceContext5*, Void*, Void*, Void*, Void)
+    getter draw_gradient_mesh : Proc(ID2D1DeviceContext5*, Void*, Void)
+    getter draw_gdi_metafile_2 : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_transformed_image_source : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sprite_batch : Proc(ID2D1DeviceContext5*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_sprite_batch : Proc(ID2D1DeviceContext5*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void)
+    getter create_svg_glyph_style : Proc(ID2D1DeviceContext5*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_text_2 : Proc(ID2D1DeviceContext5*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout_2 : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_color_bitmap_glyph_run : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void)
+    getter draw_svg_glyph_run : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter get_color_bitmap_glyph_image : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_svg_glyph_image : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_svg_document : Proc(ID2D1DeviceContext5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_svg_document : Proc(ID2D1DeviceContext5*, Void*, Void)
+    getter create_color_context_from_dxgi_color_space : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_simple_color_profile : Proc(ID2D1DeviceContext5*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap_1, @create_bitmap_from_wic_bitmap_1, @create_shared_bitmap, @create_bitmap_brush_1, @create_solid_color_brush, @create_gradient_stop_collection_1, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask_1, @draw_bitmap_1, @draw_text_1, @draw_text_layout_1, @draw_glyph_run_1, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer_1, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @create_bitmap_2, @create_bitmap_from_wic_bitmap_2, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @create_bitmap_from_dxgi_surface, @create_effect, @create_gradient_stop_collection_2, @create_image_brush, @create_bitmap_brush_2, @create_command_list, @is_dxgi_format_supported, @is_buffer_precision_supported, @get_image_local_bounds, @get_image_world_bounds, @get_glyph_run_world_bounds, @get_device, @set_target, @get_target, @set_rendering_controls, @get_rendering_controls, @set_primitive_blend, @get_primitive_blend, @set_unit_mode, @get_unit_mode, @draw_glyph_run_2, @draw_image, @draw_gdi_metafile_1, @draw_bitmap_2, @push_layer_2, @invalidate_effect_input_rectangle, @get_effect_invalid_rectangle_count, @get_effect_invalid_rectangles, @get_effect_required_input_rectangles, @fill_opacity_mask_2, @create_filled_geometry_realization, @create_stroked_geometry_realization, @draw_geometry_realization, @create_ink, @create_ink_style, @create_gradient_mesh, @create_image_source_from_wic, @create_lookup_table3_d, @create_image_source_from_dxgi, @get_gradient_mesh_world_bounds, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @create_transformed_image_source, @create_sprite_batch, @draw_sprite_batch, @create_svg_glyph_style, @draw_text_2, @draw_text_layout_2, @draw_color_bitmap_glyph_run, @draw_svg_glyph_run, @get_color_bitmap_glyph_image, @get_svg_glyph_image, @create_svg_document, @draw_svg_document, @create_color_context_from_dxgi_color_space, @create_color_context_from_simple_color_profile)
+    end
+  end
 
   @[Extern]
-  record ID2D1DeviceContext5, lpVtbl : ID2D1DeviceContext5Vtable* do
+  struct ID2D1DeviceContext5
     GUID = LibC::GUID.new(0x7836d248_u32, 0x68cc_u16, 0x4df6_u16, StaticArray[0xb9_u8, 0xe8_u8, 0xde_u8, 0x99_u8, 0x1b_u8, 0xf6_u8, 0x2e_u8, 0xb7_u8])
+    getter lpVtbl : ID2D1DeviceContext5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DeviceContext5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11022,33 +11434,37 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Device5Vtable,
-    query_interface : Proc(ID2D1Device5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Device5*, UInt32),
-    release : Proc(ID2D1Device5*, UInt32),
-    get_factory : Proc(ID2D1Device5*, Void**, Void),
-    create_device_context_1 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_print_control : Proc(ID2D1Device5*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_texture_memory : Proc(ID2D1Device5*, UInt64, Void),
-    get_maximum_texture_memory : Proc(ID2D1Device5*, UInt64),
-    clear_resources : Proc(ID2D1Device5*, UInt32, Void),
-    get_rendering_priority : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY),
-    set_rendering_priority : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void),
-    create_device_context_2 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_3 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    flush_device_contexts : Proc(ID2D1Device5*, Void*, Void),
-    get_dxgi_device : Proc(ID2D1Device5*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_4 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_5 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_color_glyph_cache_memory : Proc(ID2D1Device5*, UInt64, Void),
-    get_maximum_color_glyph_cache_memory : Proc(ID2D1Device5*, UInt64),
-    create_device_context_6 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Device5Vtable
+    getter query_interface : Proc(ID2D1Device5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Device5*, UInt32)
+    getter release : Proc(ID2D1Device5*, UInt32)
+    getter get_factory : Proc(ID2D1Device5*, Void**, Void)
+    getter create_device_context_1 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_control : Proc(ID2D1Device5*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_texture_memory : Proc(ID2D1Device5*, UInt64, Void)
+    getter get_maximum_texture_memory : Proc(ID2D1Device5*, UInt64)
+    getter clear_resources : Proc(ID2D1Device5*, UInt32, Void)
+    getter get_rendering_priority : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY)
+    getter set_rendering_priority : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void)
+    getter create_device_context_2 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_3 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter flush_device_contexts : Proc(ID2D1Device5*, Void*, Void)
+    getter get_dxgi_device : Proc(ID2D1Device5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_4 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_5 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_color_glyph_cache_memory : Proc(ID2D1Device5*, UInt64, Void)
+    getter get_maximum_color_glyph_cache_memory : Proc(ID2D1Device5*, UInt64)
+    getter create_device_context_6 : Proc(ID2D1Device5*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_device_context_1, @create_print_control, @set_maximum_texture_memory, @get_maximum_texture_memory, @clear_resources, @get_rendering_priority, @set_rendering_priority, @create_device_context_2, @create_device_context_3, @flush_device_contexts, @get_dxgi_device, @create_device_context_4, @create_device_context_5, @set_maximum_color_glyph_cache_memory, @get_maximum_color_glyph_cache_memory, @create_device_context_6)
+    end
+  end
 
   @[Extern]
-  record ID2D1Device5, lpVtbl : ID2D1Device5Vtable* do
+  struct ID2D1Device5
     GUID = LibC::GUID.new(0xd55ba0a4_u32, 0x6405_u16, 0x4694_u16, StaticArray[0xae_u8, 0xf5_u8, 0x8_u8, 0xee_u8, 0x1a_u8, 0x43_u8, 0x58_u8, 0xb4_u8])
+    getter lpVtbl : ID2D1Device5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Device5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11113,45 +11529,49 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Factory6Vtable,
-    query_interface : Proc(ID2D1Factory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory6*, UInt32),
-    release : Proc(ID2D1Factory6*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory6*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory6*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_1 : Proc(ID2D1Factory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_1 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_1 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory6*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory6*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_1 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_2 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_2 : Proc(ID2D1Factory6*, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_2 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_metafile : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_effect_from_stream : Proc(ID2D1Factory6*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    register_effect_from_string : Proc(ID2D1Factory6*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    unregister_effect : Proc(ID2D1Factory6*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_registered_effects : Proc(ID2D1Factory6*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_properties : Proc(ID2D1Factory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_2 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_3 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_4 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_5 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_6 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Factory6Vtable
+    getter query_interface : Proc(ID2D1Factory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory6*, UInt32)
+    getter release : Proc(ID2D1Factory6*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory6*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory6*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_1 : Proc(ID2D1Factory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_1 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_1 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory6*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory6*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_1 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_2 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_2 : Proc(ID2D1Factory6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_2 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_metafile : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory6*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory6*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter unregister_effect : Proc(ID2D1Factory6*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_registered_effects : Proc(ID2D1Factory6*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_properties : Proc(ID2D1Factory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_2 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_3 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_4 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_5 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_6 : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry_1, @create_stroke_style_1, @create_drawing_state_block_1, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target, @create_device_1, @create_stroke_style_2, @create_path_geometry_2, @create_drawing_state_block_2, @create_gdi_metafile, @register_effect_from_stream, @register_effect_from_string, @unregister_effect, @get_registered_effects, @get_effect_properties, @create_device_2, @create_device_3, @create_device_4, @create_device_5, @create_device_6)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory6, lpVtbl : ID2D1Factory6Vtable* do
+  struct ID2D1Factory6
     GUID = LibC::GUID.new(0xf9976f46_u32, 0xf642_u16, 0x44c1_u16, StaticArray[0x97_u8, 0xca_u8, 0xda_u8, 0x32_u8, 0xea_u8, 0x2a_u8, 0x26_u8, 0x35_u8])
+    getter lpVtbl : ID2D1Factory6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11252,48 +11672,52 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1CommandSink5Vtable,
-    query_interface : Proc(ID2D1CommandSink5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1CommandSink5*, UInt32),
-    release : Proc(ID2D1CommandSink5*, UInt32),
-    begin_draw : Proc(ID2D1CommandSink5*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ID2D1CommandSink5*, Win32cr::Foundation::HRESULT),
-    set_antialias_mode : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_tags : Proc(ID2D1CommandSink5*, UInt64, UInt64, Win32cr::Foundation::HRESULT),
-    set_text_antialias_mode : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    set_text_rendering_params : Proc(ID2D1CommandSink5*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    set_unit_mode : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT),
-    clear : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    draw_glyph_run : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_geometry : Proc(ID2D1CommandSink5*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_rectangle : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT),
-    draw_bitmap : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT),
-    draw_image : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile_1 : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT),
-    fill_mesh : Proc(ID2D1CommandSink5*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask : Proc(ID2D1CommandSink5*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    fill_geometry : Proc(ID2D1CommandSink5*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    fill_rectangle : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT),
-    push_axis_aligned_clip : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT),
-    push_layer : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT),
-    pop_axis_aligned_clip : Proc(ID2D1CommandSink5*, Win32cr::Foundation::HRESULT),
-    pop_layer : Proc(ID2D1CommandSink5*, Win32cr::Foundation::HRESULT),
-    set_primitive_blend1 : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1CommandSink5*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    draw_gradient_mesh : Proc(ID2D1CommandSink5*, Void*, Win32cr::Foundation::HRESULT),
-    draw_gdi_metafile_2 : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_sprite_batch : Proc(ID2D1CommandSink5*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Win32cr::Foundation::HRESULT),
-    set_primitive_blend2 : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT),
-    blend_image : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D1_BLEND_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1CommandSink5Vtable
+    getter query_interface : Proc(ID2D1CommandSink5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1CommandSink5*, UInt32)
+    getter release : Proc(ID2D1CommandSink5*, UInt32)
+    getter begin_draw : Proc(ID2D1CommandSink5*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ID2D1CommandSink5*, Win32cr::Foundation::HRESULT)
+    getter set_antialias_mode : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_tags : Proc(ID2D1CommandSink5*, UInt64, UInt64, Win32cr::Foundation::HRESULT)
+    getter set_text_antialias_mode : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter set_text_rendering_params : Proc(ID2D1CommandSink5*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter set_unit_mode : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter draw_glyph_run : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_geometry : Proc(ID2D1CommandSink5*, Void*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_rectangle : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_bitmap : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT)
+    getter draw_image : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile_1 : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Foundation::HRESULT)
+    getter fill_mesh : Proc(ID2D1CommandSink5*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask : Proc(ID2D1CommandSink5*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter fill_geometry : Proc(ID2D1CommandSink5*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter fill_rectangle : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Foundation::HRESULT)
+    getter push_axis_aligned_clip : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Win32cr::Foundation::HRESULT)
+    getter push_layer : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Win32cr::Foundation::HRESULT)
+    getter pop_axis_aligned_clip : Proc(ID2D1CommandSink5*, Win32cr::Foundation::HRESULT)
+    getter pop_layer : Proc(ID2D1CommandSink5*, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend1 : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1CommandSink5*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_gradient_mesh : Proc(ID2D1CommandSink5*, Void*, Win32cr::Foundation::HRESULT)
+    getter draw_gdi_metafile_2 : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_sprite_batch : Proc(ID2D1CommandSink5*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Win32cr::Foundation::HRESULT)
+    getter set_primitive_blend2 : Proc(ID2D1CommandSink5*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Win32cr::Foundation::HRESULT)
+    getter blend_image : Proc(ID2D1CommandSink5*, Void*, Win32cr::Graphics::Direct2D::Common::D2D1_BLEND_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @set_antialias_mode, @set_tags, @set_text_antialias_mode, @set_text_rendering_params, @set_transform, @set_primitive_blend, @set_unit_mode, @clear, @draw_glyph_run, @draw_line, @draw_geometry, @draw_rectangle, @draw_bitmap, @draw_image, @draw_gdi_metafile_1, @fill_mesh, @fill_opacity_mask, @fill_geometry, @fill_rectangle, @push_axis_aligned_clip, @push_layer, @pop_axis_aligned_clip, @pop_layer, @set_primitive_blend1, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @draw_sprite_batch, @set_primitive_blend2, @blend_image)
+    end
+  end
 
   @[Extern]
-  record ID2D1CommandSink5, lpVtbl : ID2D1CommandSink5Vtable* do
+  struct ID2D1CommandSink5
     GUID = LibC::GUID.new(0x7047dd26_u32, 0xb1e7_u16, 0x44a7_u16, StaticArray[0x95_u8, 0x9a_u8, 0x83_u8, 0x49_u8, 0xe2_u8, 0x14_u8, 0x4f_u8, 0xa8_u8])
+    getter lpVtbl : ID2D1CommandSink5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1CommandSink5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11403,133 +11827,137 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceContext6Vtable,
-    query_interface : Proc(ID2D1DeviceContext6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DeviceContext6*, UInt32),
-    release : Proc(ID2D1DeviceContext6*, UInt32),
-    get_factory : Proc(ID2D1DeviceContext6*, Void**, Void),
-    create_bitmap_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DeviceContext6*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_1 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DeviceContext6*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DeviceContext6*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DeviceContext6*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DeviceContext6*, Void*, Void*, Void),
-    fill_opacity_mask_1 : Proc(ID2D1DeviceContext6*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap_1 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text_1 : Proc(ID2D1DeviceContext6*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DeviceContext6*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DeviceContext6*, Void**, Void),
-    set_tags : Proc(ID2D1DeviceContext6*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DeviceContext6*, UInt64*, UInt64*, Void),
-    push_layer_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DeviceContext6*, Void),
-    flush : Proc(ID2D1DeviceContext6*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DeviceContext6*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DeviceContext6*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DeviceContext6*, Void),
-    clear : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DeviceContext6*, Void),
-    end_draw : Proc(ID2D1DeviceContext6*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DeviceContext6*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DeviceContext6*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DeviceContext6*, UInt32),
-    is_supported : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    create_bitmap_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1DeviceContext6*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext6*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect : Proc(ID2D1DeviceContext6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_2 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_list : Proc(ID2D1DeviceContext6*, Void**, Win32cr::Foundation::HRESULT),
-    is_dxgi_format_supported : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL),
-    is_buffer_precision_supported : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    get_image_local_bounds : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_image_world_bounds : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_glyph_run_world_bounds : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID2D1DeviceContext6*, Void**, Void),
-    set_target : Proc(ID2D1DeviceContext6*, Void*, Void),
-    get_target : Proc(ID2D1DeviceContext6*, Void**, Void),
-    set_rendering_controls : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    get_rendering_controls : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    set_primitive_blend : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void),
-    get_primitive_blend : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND),
-    set_unit_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void),
-    get_unit_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE),
-    draw_glyph_run_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_image : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void),
-    draw_gdi_metafile_1 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void),
-    draw_bitmap_2 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void),
-    push_layer_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void),
-    invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext6*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext6*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangles : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_required_input_rectangles : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask_2 : Proc(ID2D1DeviceContext6*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_filled_geometry_realization : Proc(ID2D1DeviceContext6*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_stroked_geometry_realization : Proc(ID2D1DeviceContext6*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    draw_geometry_realization : Proc(ID2D1DeviceContext6*, Void*, Void*, Void),
-    create_ink : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ink_style : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_mesh : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_wic : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_lookup_table3_d : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_dxgi : Proc(ID2D1DeviceContext6*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1DeviceContext6*, Void*, Void*, Void*, Void),
-    draw_gradient_mesh : Proc(ID2D1DeviceContext6*, Void*, Void),
-    draw_gdi_metafile_2 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_transformed_image_source : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_sprite_batch : Proc(ID2D1DeviceContext6*, Void**, Win32cr::Foundation::HRESULT),
-    draw_sprite_batch : Proc(ID2D1DeviceContext6*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void),
-    create_svg_glyph_style : Proc(ID2D1DeviceContext6*, Void**, Win32cr::Foundation::HRESULT),
-    draw_text_2 : Proc(ID2D1DeviceContext6*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_color_bitmap_glyph_run : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void),
-    draw_svg_glyph_run : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    get_color_bitmap_glyph_image : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    get_svg_glyph_image : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_svg_document : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Void**, Win32cr::Foundation::HRESULT),
-    draw_svg_document : Proc(ID2D1DeviceContext6*, Void*, Void),
-    create_color_context_from_dxgi_color_space : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_simple_color_profile : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Void**, Win32cr::Foundation::HRESULT),
-    blend_image : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D1_BLEND_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Void)
-
+  struct ID2D1DeviceContext6Vtable
+    getter query_interface : Proc(ID2D1DeviceContext6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DeviceContext6*, UInt32)
+    getter release : Proc(ID2D1DeviceContext6*, UInt32)
+    getter get_factory : Proc(ID2D1DeviceContext6*, Void**, Void)
+    getter create_bitmap_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DeviceContext6*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_1 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DeviceContext6*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DeviceContext6*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DeviceContext6*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DeviceContext6*, Void*, Void*, Void)
+    getter fill_opacity_mask_1 : Proc(ID2D1DeviceContext6*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap_1 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text_1 : Proc(ID2D1DeviceContext6*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DeviceContext6*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DeviceContext6*, Void**, Void)
+    getter set_tags : Proc(ID2D1DeviceContext6*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DeviceContext6*, UInt64*, UInt64*, Void)
+    getter push_layer_1 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DeviceContext6*, Void)
+    getter flush : Proc(ID2D1DeviceContext6*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DeviceContext6*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DeviceContext6*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DeviceContext6*, Void)
+    getter clear : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DeviceContext6*, Void)
+    getter end_draw : Proc(ID2D1DeviceContext6*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DeviceContext6*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DeviceContext6*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DeviceContext6*, UInt32)
+    getter is_supported : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter create_bitmap_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1DeviceContext6*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext6*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect : Proc(ID2D1DeviceContext6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_2 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_list : Proc(ID2D1DeviceContext6*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_dxgi_format_supported : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL)
+    getter is_buffer_precision_supported : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter get_image_local_bounds : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_image_world_bounds : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_run_world_bounds : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID2D1DeviceContext6*, Void**, Void)
+    getter set_target : Proc(ID2D1DeviceContext6*, Void*, Void)
+    getter get_target : Proc(ID2D1DeviceContext6*, Void**, Void)
+    getter set_rendering_controls : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter get_rendering_controls : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter set_primitive_blend : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void)
+    getter get_primitive_blend : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND)
+    getter set_unit_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void)
+    getter get_unit_mode : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE)
+    getter draw_glyph_run_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_image : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void)
+    getter draw_gdi_metafile_1 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void)
+    getter draw_bitmap_2 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void)
+    getter push_layer_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void)
+    getter invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext6*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext6*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangles : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_required_input_rectangles : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask_2 : Proc(ID2D1DeviceContext6*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_filled_geometry_realization : Proc(ID2D1DeviceContext6*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroked_geometry_realization : Proc(ID2D1DeviceContext6*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_geometry_realization : Proc(ID2D1DeviceContext6*, Void*, Void*, Void)
+    getter create_ink : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ink_style : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_mesh : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_wic : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lookup_table3_d : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_dxgi : Proc(ID2D1DeviceContext6*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1DeviceContext6*, Void*, Void*, Void*, Void)
+    getter draw_gradient_mesh : Proc(ID2D1DeviceContext6*, Void*, Void)
+    getter draw_gdi_metafile_2 : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_transformed_image_source : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sprite_batch : Proc(ID2D1DeviceContext6*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_sprite_batch : Proc(ID2D1DeviceContext6*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void)
+    getter create_svg_glyph_style : Proc(ID2D1DeviceContext6*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_text_2 : Proc(ID2D1DeviceContext6*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout_2 : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_color_bitmap_glyph_run : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void)
+    getter draw_svg_glyph_run : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter get_color_bitmap_glyph_image : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_svg_glyph_image : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_svg_document : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_svg_document : Proc(ID2D1DeviceContext6*, Void*, Void)
+    getter create_color_context_from_dxgi_color_space : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_simple_color_profile : Proc(ID2D1DeviceContext6*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Void**, Win32cr::Foundation::HRESULT)
+    getter blend_image : Proc(ID2D1DeviceContext6*, Void*, Win32cr::Graphics::Direct2D::Common::D2D1_BLEND_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap_1, @create_bitmap_from_wic_bitmap_1, @create_shared_bitmap, @create_bitmap_brush_1, @create_solid_color_brush, @create_gradient_stop_collection_1, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask_1, @draw_bitmap_1, @draw_text_1, @draw_text_layout_1, @draw_glyph_run_1, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer_1, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @create_bitmap_2, @create_bitmap_from_wic_bitmap_2, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @create_bitmap_from_dxgi_surface, @create_effect, @create_gradient_stop_collection_2, @create_image_brush, @create_bitmap_brush_2, @create_command_list, @is_dxgi_format_supported, @is_buffer_precision_supported, @get_image_local_bounds, @get_image_world_bounds, @get_glyph_run_world_bounds, @get_device, @set_target, @get_target, @set_rendering_controls, @get_rendering_controls, @set_primitive_blend, @get_primitive_blend, @set_unit_mode, @get_unit_mode, @draw_glyph_run_2, @draw_image, @draw_gdi_metafile_1, @draw_bitmap_2, @push_layer_2, @invalidate_effect_input_rectangle, @get_effect_invalid_rectangle_count, @get_effect_invalid_rectangles, @get_effect_required_input_rectangles, @fill_opacity_mask_2, @create_filled_geometry_realization, @create_stroked_geometry_realization, @draw_geometry_realization, @create_ink, @create_ink_style, @create_gradient_mesh, @create_image_source_from_wic, @create_lookup_table3_d, @create_image_source_from_dxgi, @get_gradient_mesh_world_bounds, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @create_transformed_image_source, @create_sprite_batch, @draw_sprite_batch, @create_svg_glyph_style, @draw_text_2, @draw_text_layout_2, @draw_color_bitmap_glyph_run, @draw_svg_glyph_run, @get_color_bitmap_glyph_image, @get_svg_glyph_image, @create_svg_document, @draw_svg_document, @create_color_context_from_dxgi_color_space, @create_color_context_from_simple_color_profile, @blend_image)
+    end
+  end
 
   @[Extern]
-  record ID2D1DeviceContext6, lpVtbl : ID2D1DeviceContext6Vtable* do
+  struct ID2D1DeviceContext6
     GUID = LibC::GUID.new(0x985f7e37_u32, 0x4ed0_u16, 0x4a19_u16, StaticArray[0x98_u8, 0xa3_u8, 0x15_u8, 0xb0_u8, 0xed_u8, 0xfd_u8, 0xe3_u8, 0x6_u8])
+    getter lpVtbl : ID2D1DeviceContext6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DeviceContext6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11894,34 +12322,38 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Device6Vtable,
-    query_interface : Proc(ID2D1Device6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Device6*, UInt32),
-    release : Proc(ID2D1Device6*, UInt32),
-    get_factory : Proc(ID2D1Device6*, Void**, Void),
-    create_device_context_1 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_print_control : Proc(ID2D1Device6*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_texture_memory : Proc(ID2D1Device6*, UInt64, Void),
-    get_maximum_texture_memory : Proc(ID2D1Device6*, UInt64),
-    clear_resources : Proc(ID2D1Device6*, UInt32, Void),
-    get_rendering_priority : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY),
-    set_rendering_priority : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void),
-    create_device_context_2 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_3 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    flush_device_contexts : Proc(ID2D1Device6*, Void*, Void),
-    get_dxgi_device : Proc(ID2D1Device6*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_4 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_5 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_color_glyph_cache_memory : Proc(ID2D1Device6*, UInt64, Void),
-    get_maximum_color_glyph_cache_memory : Proc(ID2D1Device6*, UInt64),
-    create_device_context_6 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_7 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Device6Vtable
+    getter query_interface : Proc(ID2D1Device6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Device6*, UInt32)
+    getter release : Proc(ID2D1Device6*, UInt32)
+    getter get_factory : Proc(ID2D1Device6*, Void**, Void)
+    getter create_device_context_1 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_control : Proc(ID2D1Device6*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_texture_memory : Proc(ID2D1Device6*, UInt64, Void)
+    getter get_maximum_texture_memory : Proc(ID2D1Device6*, UInt64)
+    getter clear_resources : Proc(ID2D1Device6*, UInt32, Void)
+    getter get_rendering_priority : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY)
+    getter set_rendering_priority : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void)
+    getter create_device_context_2 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_3 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter flush_device_contexts : Proc(ID2D1Device6*, Void*, Void)
+    getter get_dxgi_device : Proc(ID2D1Device6*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_4 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_5 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_color_glyph_cache_memory : Proc(ID2D1Device6*, UInt64, Void)
+    getter get_maximum_color_glyph_cache_memory : Proc(ID2D1Device6*, UInt64)
+    getter create_device_context_6 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_7 : Proc(ID2D1Device6*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_device_context_1, @create_print_control, @set_maximum_texture_memory, @get_maximum_texture_memory, @clear_resources, @get_rendering_priority, @set_rendering_priority, @create_device_context_2, @create_device_context_3, @flush_device_contexts, @get_dxgi_device, @create_device_context_4, @create_device_context_5, @set_maximum_color_glyph_cache_memory, @get_maximum_color_glyph_cache_memory, @create_device_context_6, @create_device_context_7)
+    end
+  end
 
   @[Extern]
-  record ID2D1Device6, lpVtbl : ID2D1Device6Vtable* do
+  struct ID2D1Device6
     GUID = LibC::GUID.new(0x7bfef914_u32, 0x2d75_u16, 0x4bad_u16, StaticArray[0xbe_u8, 0x87_u8, 0xe1_u8, 0x8d_u8, 0xdb_u8, 0x7_u8, 0x7b_u8, 0x6d_u8])
+    getter lpVtbl : ID2D1Device6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Device6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11989,46 +12421,50 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Factory7Vtable,
-    query_interface : Proc(ID2D1Factory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory7*, UInt32),
-    release : Proc(ID2D1Factory7*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory7*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory7*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_1 : Proc(ID2D1Factory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_1 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_1 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory7*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory7*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_1 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_2 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_2 : Proc(ID2D1Factory7*, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_2 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_metafile : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_effect_from_stream : Proc(ID2D1Factory7*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    register_effect_from_string : Proc(ID2D1Factory7*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    unregister_effect : Proc(ID2D1Factory7*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_registered_effects : Proc(ID2D1Factory7*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_properties : Proc(ID2D1Factory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_2 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_3 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_4 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_5 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_6 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_7 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Factory7Vtable
+    getter query_interface : Proc(ID2D1Factory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory7*, UInt32)
+    getter release : Proc(ID2D1Factory7*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory7*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory7*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_1 : Proc(ID2D1Factory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_1 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_1 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory7*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory7*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_1 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_2 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_2 : Proc(ID2D1Factory7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_2 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_metafile : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory7*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory7*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter unregister_effect : Proc(ID2D1Factory7*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_registered_effects : Proc(ID2D1Factory7*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_properties : Proc(ID2D1Factory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_2 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_3 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_4 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_5 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_6 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_7 : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry_1, @create_stroke_style_1, @create_drawing_state_block_1, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target, @create_device_1, @create_stroke_style_2, @create_path_geometry_2, @create_drawing_state_block_2, @create_gdi_metafile, @register_effect_from_stream, @register_effect_from_string, @unregister_effect, @get_registered_effects, @get_effect_properties, @create_device_2, @create_device_3, @create_device_4, @create_device_5, @create_device_6, @create_device_7)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory7, lpVtbl : ID2D1Factory7Vtable* do
+  struct ID2D1Factory7
     GUID = LibC::GUID.new(0xbdc2bdd3_u32, 0xb96c_u16, 0x4de6_u16, StaticArray[0xbd_u8, 0xf7_u8, 0x99_u8, 0xd4_u8, 0x74_u8, 0x54_u8, 0x54_u8, 0xde_u8])
+    getter lpVtbl : ID2D1Factory7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12132,136 +12568,140 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1DeviceContext7Vtable,
-    query_interface : Proc(ID2D1DeviceContext7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1DeviceContext7*, UInt32),
-    release : Proc(ID2D1DeviceContext7*, UInt32),
-    get_factory : Proc(ID2D1DeviceContext7*, Void**, Void),
-    create_bitmap_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_bitmap : Proc(ID2D1DeviceContext7*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_1 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_solid_color_brush : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_gradient_brush : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_radial_gradient_brush : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compatible_render_target : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_layer : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_mesh : Proc(ID2D1DeviceContext7*, Void**, Win32cr::Foundation::HRESULT),
-    draw_line : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void),
-    draw_rectangle : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void),
-    fill_rectangle : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void),
-    draw_rounded_rectangle : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void),
-    fill_rounded_rectangle : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void),
-    draw_ellipse : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void),
-    fill_ellipse : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void),
-    draw_geometry : Proc(ID2D1DeviceContext7*, Void*, Void*, Float32, Void*, Void),
-    fill_geometry : Proc(ID2D1DeviceContext7*, Void*, Void*, Void*, Void),
-    fill_mesh : Proc(ID2D1DeviceContext7*, Void*, Void*, Void),
-    fill_opacity_mask_1 : Proc(ID2D1DeviceContext7*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_bitmap_1 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    draw_text_1 : Proc(ID2D1DeviceContext7*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_glyph_run_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    set_transform : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    get_transform : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void),
-    set_antialias_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    get_antialias_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE),
-    set_text_antialias_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void),
-    get_text_antialias_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE),
-    set_text_rendering_params : Proc(ID2D1DeviceContext7*, Void*, Void),
-    get_text_rendering_params : Proc(ID2D1DeviceContext7*, Void**, Void),
-    set_tags : Proc(ID2D1DeviceContext7*, UInt64, UInt64, Void),
-    get_tags : Proc(ID2D1DeviceContext7*, UInt64*, UInt64*, Void),
-    push_layer_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void),
-    pop_layer : Proc(ID2D1DeviceContext7*, Void),
-    flush : Proc(ID2D1DeviceContext7*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    save_drawing_state : Proc(ID2D1DeviceContext7*, Void*, Void),
-    restore_drawing_state : Proc(ID2D1DeviceContext7*, Void*, Void),
-    push_axis_aligned_clip : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void),
-    pop_axis_aligned_clip : Proc(ID2D1DeviceContext7*, Void),
-    clear : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void),
-    begin_draw : Proc(ID2D1DeviceContext7*, Void),
-    end_draw : Proc(ID2D1DeviceContext7*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_pixel_format : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT),
-    set_dpi : Proc(ID2D1DeviceContext7*, Float32, Float32, Void),
-    get_dpi : Proc(ID2D1DeviceContext7*, Float32*, Float32*, Void),
-    get_size : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F),
-    get_pixel_size : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U),
-    get_maximum_bitmap_size : Proc(ID2D1DeviceContext7*, UInt32),
-    is_supported : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL),
-    create_bitmap_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1DeviceContext7*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext7*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT),
-    create_effect : Proc(ID2D1DeviceContext7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_image_brush : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_bitmap_brush_2 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_list : Proc(ID2D1DeviceContext7*, Void**, Win32cr::Foundation::HRESULT),
-    is_dxgi_format_supported : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL),
-    is_buffer_precision_supported : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    get_image_local_bounds : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_image_world_bounds : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_glyph_run_world_bounds : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_device : Proc(ID2D1DeviceContext7*, Void**, Void),
-    set_target : Proc(ID2D1DeviceContext7*, Void*, Void),
-    get_target : Proc(ID2D1DeviceContext7*, Void**, Void),
-    set_rendering_controls : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    get_rendering_controls : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void),
-    set_primitive_blend : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void),
-    get_primitive_blend : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND),
-    set_unit_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void),
-    get_unit_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE),
-    draw_glyph_run_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_image : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void),
-    draw_gdi_metafile_1 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void),
-    draw_bitmap_2 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void),
-    push_layer_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void),
-    invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext7*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext7*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_invalid_rectangles : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    get_effect_required_input_rectangles : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT),
-    fill_opacity_mask_2 : Proc(ID2D1DeviceContext7*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_filled_geometry_realization : Proc(ID2D1DeviceContext7*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT),
-    create_stroked_geometry_realization : Proc(ID2D1DeviceContext7*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    draw_geometry_realization : Proc(ID2D1DeviceContext7*, Void*, Void*, Void),
-    create_ink : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ink_style : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_gradient_mesh : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_wic : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_lookup_table3_d : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    create_image_source_from_dxgi : Proc(ID2D1DeviceContext7*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    draw_ink : Proc(ID2D1DeviceContext7*, Void*, Void*, Void*, Void),
-    draw_gradient_mesh : Proc(ID2D1DeviceContext7*, Void*, Void),
-    draw_gdi_metafile_2 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void),
-    create_transformed_image_source : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_sprite_batch : Proc(ID2D1DeviceContext7*, Void**, Win32cr::Foundation::HRESULT),
-    draw_sprite_batch : Proc(ID2D1DeviceContext7*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void),
-    create_svg_glyph_style : Proc(ID2D1DeviceContext7*, Void**, Win32cr::Foundation::HRESULT),
-    draw_text_2 : Proc(ID2D1DeviceContext7*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_text_layout_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void),
-    draw_color_bitmap_glyph_run : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void),
-    draw_svg_glyph_run : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    get_color_bitmap_glyph_image : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    get_svg_glyph_image : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_svg_document : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Void**, Win32cr::Foundation::HRESULT),
-    draw_svg_document : Proc(ID2D1DeviceContext7*, Void*, Void),
-    create_color_context_from_dxgi_color_space : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_simple_color_profile : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Void**, Win32cr::Foundation::HRESULT),
-    blend_image : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D1_BLEND_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Void),
-    get_paint_feature_level : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL),
-    draw_paint_glyph_run : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void),
-    draw_glyph_run_with_color_support : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void)
-
+  struct ID2D1DeviceContext7Vtable
+    getter query_interface : Proc(ID2D1DeviceContext7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1DeviceContext7*, UInt32)
+    getter release : Proc(ID2D1DeviceContext7*, UInt32)
+    getter get_factory : Proc(ID2D1DeviceContext7*, Void**, Void)
+    getter create_bitmap_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_1 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_bitmap : Proc(ID2D1DeviceContext7*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_1 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_solid_color_brush : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_GAMMA, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_gradient_brush : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_radial_gradient_brush : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compatible_render_target : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT*, Win32cr::Graphics::Direct2D::D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_layer : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_mesh : Proc(ID2D1DeviceContext7*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_line : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, Void*, Void)
+    getter draw_rectangle : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Float32, Void*, Void)
+    getter fill_rectangle : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void)
+    getter draw_rounded_rectangle : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Float32, Void*, Void)
+    getter fill_rounded_rectangle : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void*, Void)
+    getter draw_ellipse : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Float32, Void*, Void)
+    getter fill_ellipse : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void*, Void)
+    getter draw_geometry : Proc(ID2D1DeviceContext7*, Void*, Void*, Float32, Void*, Void)
+    getter fill_geometry : Proc(ID2D1DeviceContext7*, Void*, Void*, Void*, Void)
+    getter fill_mesh : Proc(ID2D1DeviceContext7*, Void*, Void*, Void)
+    getter fill_opacity_mask_1 : Proc(ID2D1DeviceContext7*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_OPACITY_MASK_CONTENT, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_bitmap_1 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter draw_text_1 : Proc(ID2D1DeviceContext7*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_glyph_run_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter set_transform : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter get_transform : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void)
+    getter set_antialias_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter get_antialias_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE)
+    getter set_text_antialias_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE, Void)
+    getter get_text_antialias_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_TEXT_ANTIALIAS_MODE)
+    getter set_text_rendering_params : Proc(ID2D1DeviceContext7*, Void*, Void)
+    getter get_text_rendering_params : Proc(ID2D1DeviceContext7*, Void**, Void)
+    getter set_tags : Proc(ID2D1DeviceContext7*, UInt64, UInt64, Void)
+    getter get_tags : Proc(ID2D1DeviceContext7*, UInt64*, UInt64*, Void)
+    getter push_layer_1 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS*, Void*, Void)
+    getter pop_layer : Proc(ID2D1DeviceContext7*, Void)
+    getter flush : Proc(ID2D1DeviceContext7*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter save_drawing_state : Proc(ID2D1DeviceContext7*, Void*, Void)
+    getter restore_drawing_state : Proc(ID2D1DeviceContext7*, Void*, Void)
+    getter push_axis_aligned_clip : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_ANTIALIAS_MODE, Void)
+    getter pop_axis_aligned_clip : Proc(ID2D1DeviceContext7*, Void)
+    getter clear : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Void)
+    getter begin_draw : Proc(ID2D1DeviceContext7*, Void)
+    getter end_draw : Proc(ID2D1DeviceContext7*, UInt64*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_pixel_format : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_PIXEL_FORMAT)
+    getter set_dpi : Proc(ID2D1DeviceContext7*, Float32, Float32, Void)
+    getter get_dpi : Proc(ID2D1DeviceContext7*, Float32*, Float32*, Void)
+    getter get_size : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F)
+    getter get_pixel_size : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U)
+    getter get_maximum_bitmap_size : Proc(ID2D1DeviceContext7*, UInt32)
+    getter is_supported : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Foundation::BOOL)
+    getter create_bitmap_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_U, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_wic_bitmap_2 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1DeviceContext7*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1DeviceContext7*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_from_dxgi_surface : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_PROPERTIES1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect : Proc(ID2D1DeviceContext7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_stop_collection_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D1_GRADIENT_STOP*, UInt32, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_INTERPOLATION_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_brush : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_BRUSH_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bitmap_brush_2 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_BRUSH_PROPERTIES1*, Win32cr::Graphics::Direct2D::D2D1_BRUSH_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_list : Proc(ID2D1DeviceContext7*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_dxgi_format_supported : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL)
+    getter is_buffer_precision_supported : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter get_image_local_bounds : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_image_world_bounds : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_glyph_run_world_bounds : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(ID2D1DeviceContext7*, Void**, Void)
+    getter set_target : Proc(ID2D1DeviceContext7*, Void*, Void)
+    getter get_target : Proc(ID2D1DeviceContext7*, Void**, Void)
+    getter set_rendering_controls : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter get_rendering_controls : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_CONTROLS*, Void)
+    getter set_primitive_blend : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND, Void)
+    getter get_primitive_blend : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_PRIMITIVE_BLEND)
+    getter set_unit_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE, Void)
+    getter get_unit_mode : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_UNIT_MODE)
+    getter draw_glyph_run_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_image : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Void)
+    getter draw_gdi_metafile_1 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Void)
+    getter draw_bitmap_2 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Float32, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Void)
+    getter push_layer_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_LAYER_PARAMETERS1*, Void*, Void)
+    getter invalidate_effect_input_rectangle : Proc(ID2D1DeviceContext7*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangle_count : Proc(ID2D1DeviceContext7*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_invalid_rectangles : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_effect_required_input_rectangles : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_EFFECT_INPUT_DESCRIPTION*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fill_opacity_mask_2 : Proc(ID2D1DeviceContext7*, Void*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_filled_geometry_realization : Proc(ID2D1DeviceContext7*, Void*, Float32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroked_geometry_realization : Proc(ID2D1DeviceContext7*, Void*, Float32, Float32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_geometry_realization : Proc(ID2D1DeviceContext7*, Void*, Void*, Void)
+    getter create_ink : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_INK_POINT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ink_style : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_INK_STYLE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gradient_mesh : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_GRADIENT_MESH_PATCH*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_wic : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_LOADING_OPTIONS, Win32cr::Graphics::Direct2D::Common::D2D1_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_lookup_table3_d : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_image_source_from_dxgi : Proc(ID2D1DeviceContext7*, Void**, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct2D::D2D1_IMAGE_SOURCE_FROM_DXGI_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_gradient_mesh_world_bounds : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter draw_ink : Proc(ID2D1DeviceContext7*, Void*, Void*, Void*, Void)
+    getter draw_gradient_mesh : Proc(ID2D1DeviceContext7*, Void*, Void)
+    getter draw_gdi_metafile_2 : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void)
+    getter create_transformed_image_source : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sprite_batch : Proc(ID2D1DeviceContext7*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_sprite_batch : Proc(ID2D1DeviceContext7*, Void*, UInt32, UInt32, Void*, Win32cr::Graphics::Direct2D::D2D1_BITMAP_INTERPOLATION_MODE, Win32cr::Graphics::Direct2D::D2D1_SPRITE_OPTIONS, Void)
+    getter create_svg_glyph_style : Proc(ID2D1DeviceContext7*, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_text_2 : Proc(ID2D1DeviceContext7*, Win32cr::Foundation::PWSTR, UInt32, Void*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_text_layout_2 : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::D2D1_DRAW_TEXT_OPTIONS, Void)
+    getter draw_color_bitmap_glyph_run : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void)
+    getter draw_svg_glyph_run : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter get_color_bitmap_glyph_image : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_IMAGE_FORMATS, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Float32, Float32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_svg_glyph_image : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Void*, Float32, UInt16, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void*, Void*, UInt32, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_svg_document : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_SIZE_F, Void**, Win32cr::Foundation::HRESULT)
+    getter draw_svg_document : Proc(ID2D1DeviceContext7*, Void*, Void)
+    getter create_color_context_from_dxgi_color_space : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_simple_color_profile : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Void**, Win32cr::Foundation::HRESULT)
+    getter blend_image : Proc(ID2D1DeviceContext7*, Void*, Win32cr::Graphics::Direct2D::Common::D2D1_BLEND_MODE, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Graphics::Direct2D::D2D1_INTERPOLATION_MODE, Void)
+    getter get_paint_feature_level : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::DirectWrite::DWRITE_PAINT_FEATURE_LEVEL)
+    getter draw_paint_glyph_run : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Void)
+    getter draw_glyph_run_with_color_support : Proc(ID2D1DeviceContext7*, Win32cr::Graphics::Direct2D::Common::D2D_POINT_2F, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN*, Win32cr::Graphics::DirectWrite::DWRITE_GLYPH_RUN_DESCRIPTION*, Void*, Void*, UInt32, Win32cr::Graphics::DirectWrite::DWRITE_MEASURING_MODE, Win32cr::Graphics::Direct2D::D2D1_COLOR_BITMAP_GLYPH_SNAP_OPTION, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_bitmap_1, @create_bitmap_from_wic_bitmap_1, @create_shared_bitmap, @create_bitmap_brush_1, @create_solid_color_brush, @create_gradient_stop_collection_1, @create_linear_gradient_brush, @create_radial_gradient_brush, @create_compatible_render_target, @create_layer, @create_mesh, @draw_line, @draw_rectangle, @fill_rectangle, @draw_rounded_rectangle, @fill_rounded_rectangle, @draw_ellipse, @fill_ellipse, @draw_geometry, @fill_geometry, @fill_mesh, @fill_opacity_mask_1, @draw_bitmap_1, @draw_text_1, @draw_text_layout_1, @draw_glyph_run_1, @set_transform, @get_transform, @set_antialias_mode, @get_antialias_mode, @set_text_antialias_mode, @get_text_antialias_mode, @set_text_rendering_params, @get_text_rendering_params, @set_tags, @get_tags, @push_layer_1, @pop_layer, @flush, @save_drawing_state, @restore_drawing_state, @push_axis_aligned_clip, @pop_axis_aligned_clip, @clear, @begin_draw, @end_draw, @get_pixel_format, @set_dpi, @get_dpi, @get_size, @get_pixel_size, @get_maximum_bitmap_size, @is_supported, @create_bitmap_2, @create_bitmap_from_wic_bitmap_2, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @create_bitmap_from_dxgi_surface, @create_effect, @create_gradient_stop_collection_2, @create_image_brush, @create_bitmap_brush_2, @create_command_list, @is_dxgi_format_supported, @is_buffer_precision_supported, @get_image_local_bounds, @get_image_world_bounds, @get_glyph_run_world_bounds, @get_device, @set_target, @get_target, @set_rendering_controls, @get_rendering_controls, @set_primitive_blend, @get_primitive_blend, @set_unit_mode, @get_unit_mode, @draw_glyph_run_2, @draw_image, @draw_gdi_metafile_1, @draw_bitmap_2, @push_layer_2, @invalidate_effect_input_rectangle, @get_effect_invalid_rectangle_count, @get_effect_invalid_rectangles, @get_effect_required_input_rectangles, @fill_opacity_mask_2, @create_filled_geometry_realization, @create_stroked_geometry_realization, @draw_geometry_realization, @create_ink, @create_ink_style, @create_gradient_mesh, @create_image_source_from_wic, @create_lookup_table3_d, @create_image_source_from_dxgi, @get_gradient_mesh_world_bounds, @draw_ink, @draw_gradient_mesh, @draw_gdi_metafile_2, @create_transformed_image_source, @create_sprite_batch, @draw_sprite_batch, @create_svg_glyph_style, @draw_text_2, @draw_text_layout_2, @draw_color_bitmap_glyph_run, @draw_svg_glyph_run, @get_color_bitmap_glyph_image, @get_svg_glyph_image, @create_svg_document, @draw_svg_document, @create_color_context_from_dxgi_color_space, @create_color_context_from_simple_color_profile, @blend_image, @get_paint_feature_level, @draw_paint_glyph_run, @draw_glyph_run_with_color_support)
+    end
+  end
 
   @[Extern]
-  record ID2D1DeviceContext7, lpVtbl : ID2D1DeviceContext7Vtable* do
+  struct ID2D1DeviceContext7
     GUID = LibC::GUID.new(0xec891cf7_u32, 0x9b69_u16, 0x4851_u16, StaticArray[0x9d_u8, 0xef_u8, 0x4e_u8, 0x9_u8, 0x15_u8, 0x77_u8, 0x1e_u8, 0x62_u8])
+    getter lpVtbl : ID2D1DeviceContext7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1DeviceContext7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12635,35 +13075,39 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Device7Vtable,
-    query_interface : Proc(ID2D1Device7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Device7*, UInt32),
-    release : Proc(ID2D1Device7*, UInt32),
-    get_factory : Proc(ID2D1Device7*, Void**, Void),
-    create_device_context_1 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_print_control : Proc(ID2D1Device7*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_texture_memory : Proc(ID2D1Device7*, UInt64, Void),
-    get_maximum_texture_memory : Proc(ID2D1Device7*, UInt64),
-    clear_resources : Proc(ID2D1Device7*, UInt32, Void),
-    get_rendering_priority : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY),
-    set_rendering_priority : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void),
-    create_device_context_2 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_3 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    flush_device_contexts : Proc(ID2D1Device7*, Void*, Void),
-    get_dxgi_device : Proc(ID2D1Device7*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_4 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_5 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    set_maximum_color_glyph_cache_memory : Proc(ID2D1Device7*, UInt64, Void),
-    get_maximum_color_glyph_cache_memory : Proc(ID2D1Device7*, UInt64),
-    create_device_context_6 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_7 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_8 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Device7Vtable
+    getter query_interface : Proc(ID2D1Device7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Device7*, UInt32)
+    getter release : Proc(ID2D1Device7*, UInt32)
+    getter get_factory : Proc(ID2D1Device7*, Void**, Void)
+    getter create_device_context_1 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_print_control : Proc(ID2D1Device7*, Void*, Void*, Win32cr::Graphics::Direct2D::D2D1_PRINT_CONTROL_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_texture_memory : Proc(ID2D1Device7*, UInt64, Void)
+    getter get_maximum_texture_memory : Proc(ID2D1Device7*, UInt64)
+    getter clear_resources : Proc(ID2D1Device7*, UInt32, Void)
+    getter get_rendering_priority : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY)
+    getter set_rendering_priority : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_RENDERING_PRIORITY, Void)
+    getter create_device_context_2 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_3 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter flush_device_contexts : Proc(ID2D1Device7*, Void*, Void)
+    getter get_dxgi_device : Proc(ID2D1Device7*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_4 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_5 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter set_maximum_color_glyph_cache_memory : Proc(ID2D1Device7*, UInt64, Void)
+    getter get_maximum_color_glyph_cache_memory : Proc(ID2D1Device7*, UInt64)
+    getter create_device_context_6 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_7 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_8 : Proc(ID2D1Device7*, Win32cr::Graphics::Direct2D::D2D1_DEVICE_CONTEXT_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_factory, @create_device_context_1, @create_print_control, @set_maximum_texture_memory, @get_maximum_texture_memory, @clear_resources, @get_rendering_priority, @set_rendering_priority, @create_device_context_2, @create_device_context_3, @flush_device_contexts, @get_dxgi_device, @create_device_context_4, @create_device_context_5, @set_maximum_color_glyph_cache_memory, @get_maximum_color_glyph_cache_memory, @create_device_context_6, @create_device_context_7, @create_device_context_8)
+    end
+  end
 
   @[Extern]
-  record ID2D1Device7, lpVtbl : ID2D1Device7Vtable* do
+  struct ID2D1Device7
     GUID = LibC::GUID.new(0xf07c8968_u32, 0xdd4e_u16, 0x4ba6_u16, StaticArray[0x9c_u8, 0xbd_u8, 0xeb_u8, 0x6d_u8, 0x37_u8, 0x52_u8, 0xdc_u8, 0xbb_u8])
+    getter lpVtbl : ID2D1Device7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Device7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12734,47 +13178,51 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1Factory8Vtable,
-    query_interface : Proc(ID2D1Factory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1Factory8*, UInt32),
-    release : Proc(ID2D1Factory8*, UInt32),
-    reload_system_metrics : Proc(ID2D1Factory8*, Win32cr::Foundation::HRESULT),
-    get_desktop_dpi : Proc(ID2D1Factory8*, Float32*, Float32*, Void),
-    create_rectangle_geometry : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_rounded_rectangle_geometry : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT),
-    create_ellipse_geometry : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_group : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_transformed_geometry : Proc(ID2D1Factory8*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_1 : Proc(ID2D1Factory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_1 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_1 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_wic_bitmap_render_target : Proc(ID2D1Factory8*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_hwnd_render_target : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dxgi_surface_render_target : Proc(ID2D1Factory8*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_dc_render_target : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_1 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_stroke_style_2 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_path_geometry_2 : Proc(ID2D1Factory8*, Void**, Win32cr::Foundation::HRESULT),
-    create_drawing_state_block_2 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_gdi_metafile : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    register_effect_from_stream : Proc(ID2D1Factory8*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    register_effect_from_string : Proc(ID2D1Factory8*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT),
-    unregister_effect : Proc(ID2D1Factory8*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_registered_effects : Proc(ID2D1Factory8*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_effect_properties : Proc(ID2D1Factory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_2 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_3 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_4 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_5 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_6 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_7 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_8 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1Factory8Vtable
+    getter query_interface : Proc(ID2D1Factory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1Factory8*, UInt32)
+    getter release : Proc(ID2D1Factory8*, UInt32)
+    getter reload_system_metrics : Proc(ID2D1Factory8*, Win32cr::Foundation::HRESULT)
+    getter get_desktop_dpi : Proc(ID2D1Factory8*, Float32*, Float32*, Void)
+    getter create_rectangle_geometry : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rounded_rectangle_geometry : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_ROUNDED_RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_ellipse_geometry : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_ELLIPSE*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_group : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::Common::D2D1_FILL_MODE, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transformed_geometry : Proc(ID2D1Factory8*, Void*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_1 : Proc(ID2D1Factory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_1 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_1 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_wic_bitmap_render_target : Proc(ID2D1Factory8*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hwnd_render_target : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Win32cr::Graphics::Direct2D::D2D1_HWND_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dxgi_surface_render_target : Proc(ID2D1Factory8*, Void*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dc_render_target : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_RENDER_TARGET_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_1 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_stroke_style_2 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_STROKE_STYLE_PROPERTIES1*, Float32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_path_geometry_2 : Proc(ID2D1Factory8*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_drawing_state_block_2 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gdi_metafile : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory8*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory8*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter unregister_effect : Proc(ID2D1Factory8*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_registered_effects : Proc(ID2D1Factory8*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_effect_properties : Proc(ID2D1Factory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_2 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_3 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_4 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_5 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_6 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_7 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_8 : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reload_system_metrics, @get_desktop_dpi, @create_rectangle_geometry, @create_rounded_rectangle_geometry, @create_ellipse_geometry, @create_geometry_group, @create_transformed_geometry, @create_path_geometry_1, @create_stroke_style_1, @create_drawing_state_block_1, @create_wic_bitmap_render_target, @create_hwnd_render_target, @create_dxgi_surface_render_target, @create_dc_render_target, @create_device_1, @create_stroke_style_2, @create_path_geometry_2, @create_drawing_state_block_2, @create_gdi_metafile, @register_effect_from_stream, @register_effect_from_string, @unregister_effect, @get_registered_effects, @get_effect_properties, @create_device_2, @create_device_3, @create_device_4, @create_device_5, @create_device_6, @create_device_7, @create_device_8)
+    end
+  end
 
   @[Extern]
-  record ID2D1Factory8, lpVtbl : ID2D1Factory8Vtable* do
+  struct ID2D1Factory8
     GUID = LibC::GUID.new(0x677c9311_u32, 0xf36d_u16, 0x4b1f_u16, StaticArray[0xae_u8, 0x86_u8, 0x86_u8, 0xd1_u8, 0x22_u8, 0x3f_u8, 0xfd_u8, 0x3a_u8])
+    getter lpVtbl : ID2D1Factory8Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1Factory8*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12881,38 +13329,42 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1EffectContext1Vtable,
-    query_interface : Proc(ID2D1EffectContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1EffectContext1*, UInt32),
-    release : Proc(ID2D1EffectContext1*, UInt32),
-    get_dpi : Proc(ID2D1EffectContext1*, Float32*, Float32*, Void),
-    create_effect : Proc(ID2D1EffectContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_maximum_supported_feature_level : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT),
-    create_transform_node_from_effect : Proc(ID2D1EffectContext1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_transform : Proc(ID2D1EffectContext1*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void**, Win32cr::Foundation::HRESULT),
-    create_border_transform : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_offset_transform : Proc(ID2D1EffectContext1*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    create_bounds_adjustment_transform : Proc(ID2D1EffectContext1*, Win32cr::Foundation::RECT*, Void**, Win32cr::Foundation::HRESULT),
-    load_pixel_shader : Proc(ID2D1EffectContext1*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    load_vertex_shader : Proc(ID2D1EffectContext1*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    load_compute_shader : Proc(ID2D1EffectContext1*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    is_shader_loaded : Proc(ID2D1EffectContext1*, LibC::GUID*, Win32cr::Foundation::BOOL),
-    create_resource_texture : Proc(ID2D1EffectContext1*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_RESOURCE_TEXTURE_PROPERTIES*, UInt8*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_resource_texture : Proc(ID2D1EffectContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_buffer : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_BUFFER_PROPERTIES*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    find_vertex_buffer : Proc(ID2D1EffectContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1EffectContext1*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1EffectContext1*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    is_buffer_precision_supported : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    create_lookup_table3_d : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1EffectContext1Vtable
+    getter query_interface : Proc(ID2D1EffectContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1EffectContext1*, UInt32)
+    getter release : Proc(ID2D1EffectContext1*, UInt32)
+    getter get_dpi : Proc(ID2D1EffectContext1*, Float32*, Float32*, Void)
+    getter create_effect : Proc(ID2D1EffectContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_maximum_supported_feature_level : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter create_transform_node_from_effect : Proc(ID2D1EffectContext1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_transform : Proc(ID2D1EffectContext1*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_border_transform : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_offset_transform : Proc(ID2D1EffectContext1*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bounds_adjustment_transform : Proc(ID2D1EffectContext1*, Win32cr::Foundation::RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter load_pixel_shader : Proc(ID2D1EffectContext1*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter load_vertex_shader : Proc(ID2D1EffectContext1*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter load_compute_shader : Proc(ID2D1EffectContext1*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_shader_loaded : Proc(ID2D1EffectContext1*, LibC::GUID*, Win32cr::Foundation::BOOL)
+    getter create_resource_texture : Proc(ID2D1EffectContext1*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_RESOURCE_TEXTURE_PROPERTIES*, UInt8*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_resource_texture : Proc(ID2D1EffectContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_buffer : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_BUFFER_PROPERTIES*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_vertex_buffer : Proc(ID2D1EffectContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1EffectContext1*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1EffectContext1*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_buffer_precision_supported : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter create_lookup_table3_d : Proc(ID2D1EffectContext1*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dpi, @create_effect, @get_maximum_supported_feature_level, @create_transform_node_from_effect, @create_blend_transform, @create_border_transform, @create_offset_transform, @create_bounds_adjustment_transform, @load_pixel_shader, @load_vertex_shader, @load_compute_shader, @is_shader_loaded, @create_resource_texture, @find_resource_texture, @create_vertex_buffer, @find_vertex_buffer, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @check_feature_support, @is_buffer_precision_supported, @create_lookup_table3_d)
+    end
+  end
 
   @[Extern]
-  record ID2D1EffectContext1, lpVtbl : ID2D1EffectContext1Vtable* do
+  struct ID2D1EffectContext1
     GUID = LibC::GUID.new(0x84ab595a_u32, 0xfc81_u16, 0x4546_u16, StaticArray[0xba_u8, 0xcd_u8, 0xe8_u8, 0xef_u8, 0x4d_u8, 0x8a_u8, 0xbe_u8, 0x7a_u8])
+    getter lpVtbl : ID2D1EffectContext1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1EffectContext1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12992,40 +13444,44 @@ module Win32cr::Graphics::Direct2D
   end
 
   @[Extern]
-
-  record ID2D1EffectContext2Vtable,
-    query_interface : Proc(ID2D1EffectContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID2D1EffectContext2*, UInt32),
-    release : Proc(ID2D1EffectContext2*, UInt32),
-    get_dpi : Proc(ID2D1EffectContext2*, Float32*, Float32*, Void),
-    create_effect : Proc(ID2D1EffectContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_maximum_supported_feature_level : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT),
-    create_transform_node_from_effect : Proc(ID2D1EffectContext2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_transform : Proc(ID2D1EffectContext2*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void**, Win32cr::Foundation::HRESULT),
-    create_border_transform : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_offset_transform : Proc(ID2D1EffectContext2*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT),
-    create_bounds_adjustment_transform : Proc(ID2D1EffectContext2*, Win32cr::Foundation::RECT*, Void**, Win32cr::Foundation::HRESULT),
-    load_pixel_shader : Proc(ID2D1EffectContext2*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    load_vertex_shader : Proc(ID2D1EffectContext2*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    load_compute_shader : Proc(ID2D1EffectContext2*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    is_shader_loaded : Proc(ID2D1EffectContext2*, LibC::GUID*, Win32cr::Foundation::BOOL),
-    create_resource_texture : Proc(ID2D1EffectContext2*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_RESOURCE_TEXTURE_PROPERTIES*, UInt8*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_resource_texture : Proc(ID2D1EffectContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_buffer : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_BUFFER_PROPERTIES*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    find_vertex_buffer : Proc(ID2D1EffectContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_filename : Proc(ID2D1EffectContext2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_wic_color_context : Proc(ID2D1EffectContext2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    is_buffer_precision_supported : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL),
-    create_lookup_table3_d : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_dxgi_color_space : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_color_context_from_simple_color_profile : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID2D1EffectContext2Vtable
+    getter query_interface : Proc(ID2D1EffectContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID2D1EffectContext2*, UInt32)
+    getter release : Proc(ID2D1EffectContext2*, UInt32)
+    getter get_dpi : Proc(ID2D1EffectContext2*, Float32*, Float32*, Void)
+    getter create_effect : Proc(ID2D1EffectContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_maximum_supported_feature_level : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter create_transform_node_from_effect : Proc(ID2D1EffectContext2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_transform : Proc(ID2D1EffectContext2*, UInt32, Win32cr::Graphics::Direct2D::D2D1_BLEND_DESCRIPTION*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_border_transform : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Win32cr::Graphics::Direct2D::D2D1_EXTEND_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_offset_transform : Proc(ID2D1EffectContext2*, Win32cr::Foundation::POINT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bounds_adjustment_transform : Proc(ID2D1EffectContext2*, Win32cr::Foundation::RECT*, Void**, Win32cr::Foundation::HRESULT)
+    getter load_pixel_shader : Proc(ID2D1EffectContext2*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter load_vertex_shader : Proc(ID2D1EffectContext2*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter load_compute_shader : Proc(ID2D1EffectContext2*, LibC::GUID*, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_shader_loaded : Proc(ID2D1EffectContext2*, LibC::GUID*, Win32cr::Foundation::BOOL)
+    getter create_resource_texture : Proc(ID2D1EffectContext2*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_RESOURCE_TEXTURE_PROPERTIES*, UInt8*, UInt32*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_resource_texture : Proc(ID2D1EffectContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_buffer : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_VERTEX_BUFFER_PROPERTIES*, LibC::GUID*, Win32cr::Graphics::Direct2D::D2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_vertex_buffer : Proc(ID2D1EffectContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_COLOR_SPACE, UInt8*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_filename : Proc(ID2D1EffectContext2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_wic_color_context : Proc(ID2D1EffectContext2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_buffer_precision_supported : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, Win32cr::Foundation::BOOL)
+    getter create_lookup_table3_d : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_BUFFER_PRECISION, UInt32*, UInt8*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_dxgi_color_space : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_context_from_simple_color_profile : Proc(ID2D1EffectContext2*, Win32cr::Graphics::Direct2D::D2D1_SIMPLE_COLOR_PROFILE*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_dpi, @create_effect, @get_maximum_supported_feature_level, @create_transform_node_from_effect, @create_blend_transform, @create_border_transform, @create_offset_transform, @create_bounds_adjustment_transform, @load_pixel_shader, @load_vertex_shader, @load_compute_shader, @is_shader_loaded, @create_resource_texture, @find_resource_texture, @create_vertex_buffer, @find_vertex_buffer, @create_color_context, @create_color_context_from_filename, @create_color_context_from_wic_color_context, @check_feature_support, @is_buffer_precision_supported, @create_lookup_table3_d, @create_color_context_from_dxgi_color_space, @create_color_context_from_simple_color_profile)
+    end
+  end
 
   @[Extern]
-  record ID2D1EffectContext2, lpVtbl : ID2D1EffectContext2Vtable* do
+  struct ID2D1EffectContext2
     GUID = LibC::GUID.new(0x577ad2a0_u32, 0x9fc7_u16, 0x4dda_u16, StaticArray[0x8b_u8, 0x18_u8, 0xda_u8, 0xb8_u8, 0x10_u8, 0x14_u8, 0x0_u8, 0x52_u8])
+    getter lpVtbl : ID2D1EffectContext2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID2D1EffectContext2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

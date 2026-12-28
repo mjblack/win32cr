@@ -28,7 +28,7 @@ module Win32cr::Security::Cryptography
 
   alias PFN_NCRYPT_ALLOC = Proc(LibC::UIntPtrT, Void*)
 
-  alias PFN_NCRYPT_FREE = Proc(Void*, Void)
+  alias PFN_NCRYPT_FREE = Proc(Void*, Nil)
 
   alias PCRYPT_DECRYPT_PRIVATE_KEY_FUNC = Proc(Win32cr::Security::Cryptography::CRYPT_ALGORITHM_IDENTIFIER, Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB, UInt8*, UInt32*, Void*, Win32cr::Foundation::BOOL)
 
@@ -38,7 +38,7 @@ module Win32cr::Security::Cryptography
 
   alias PFN_CRYPT_ALLOC = Proc(LibC::UIntPtrT, Void*)
 
-  alias PFN_CRYPT_FREE = Proc(Void*, Void)
+  alias PFN_CRYPT_FREE = Proc(Void*, Nil)
 
   alias PFN_CRYPT_ENUM_OID_FUNC = Proc(UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::PWSTR*, UInt8**, UInt32*, Void*, Win32cr::Foundation::BOOL)
 
@@ -48,7 +48,7 @@ module Win32cr::Security::Cryptography
 
   alias PFN_CMSG_ALLOC = Proc(LibC::UIntPtrT, Void*)
 
-  alias PFN_CMSG_FREE = Proc(Void*, Void)
+  alias PFN_CMSG_FREE = Proc(Void*, Nil)
 
   alias PFN_CMSG_GEN_ENCRYPT_KEY = Proc(LibC::UIntPtrT*, Win32cr::Security::Cryptography::CRYPT_ALGORITHM_IDENTIFIER*, Void*, Win32cr::Security::Cryptography::CERT_PUBLIC_KEY_INFO*, Win32cr::Security::Cryptography::PFN_CMSG_ALLOC, LibC::UIntPtrT*, UInt8**, UInt32*, Win32cr::Foundation::BOOL)
 
@@ -78,7 +78,7 @@ module Win32cr::Security::Cryptography
 
   alias PFN_CERT_DLL_OPEN_STORE_PROV_FUNC = Proc(Win32cr::Foundation::PSTR, Win32cr::Security::Cryptography::CERT_QUERY_ENCODING_TYPE, Win32cr::Security::Cryptography::HCRYPTPROV_LEGACY, Win32cr::Security::Cryptography::CERT_OPEN_STORE_FLAGS, Void*, Win32cr::Security::Cryptography::HCERTSTORE, Win32cr::Security::Cryptography::CERT_STORE_PROV_INFO*, Win32cr::Foundation::BOOL)
 
-  alias PFN_CERT_STORE_PROV_CLOSE = Proc(Win32cr::Security::Cryptography::HCERTSTOREPROV, UInt32, Void)
+  alias PFN_CERT_STORE_PROV_CLOSE = Proc(Win32cr::Security::Cryptography::HCERTSTOREPROV, UInt32, Nil)
 
   alias PFN_CERT_STORE_PROV_READ_CERT = Proc(Win32cr::Security::Cryptography::HCERTSTOREPROV, Win32cr::Security::Cryptography::CERT_CONTEXT*, UInt32, Win32cr::Security::Cryptography::CERT_CONTEXT**, Win32cr::Foundation::BOOL)
 
@@ -150,13 +150,13 @@ module Win32cr::Security::Cryptography
 
   alias PFN_CRYPT_GET_SIGNER_CERTIFICATE = Proc(Void*, Win32cr::Security::Cryptography::CERT_QUERY_ENCODING_TYPE, Win32cr::Security::Cryptography::CERT_INFO*, Win32cr::Security::Cryptography::HCERTSTORE, Win32cr::Security::Cryptography::CERT_CONTEXT*)
 
-  alias PFN_CRYPT_ASYNC_PARAM_FREE_FUNC = Proc(Win32cr::Foundation::PSTR, Void*, Void)
+  alias PFN_CRYPT_ASYNC_PARAM_FREE_FUNC = Proc(Win32cr::Foundation::PSTR, Void*, Nil)
 
-  alias PFN_FREE_ENCODED_OBJECT_FUNC = Proc(Win32cr::Foundation::PSTR, Win32cr::Security::Cryptography::CRYPT_BLOB_ARRAY*, Void*, Void)
+  alias PFN_FREE_ENCODED_OBJECT_FUNC = Proc(Win32cr::Foundation::PSTR, Win32cr::Security::Cryptography::CRYPT_BLOB_ARRAY*, Void*, Nil)
 
   alias PFN_CRYPT_CANCEL_RETRIEVAL = Proc(UInt32, Void*, Win32cr::Foundation::BOOL)
 
-  alias PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC = Proc(Void*, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Void*, Void)
+  alias PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC = Proc(Void*, UInt32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Void*, Nil)
 
   alias PFN_CANCEL_ASYNC_RETRIEVAL_FUNC = Proc(Win32cr::Security::Cryptography::HCRYPTASYNC, Win32cr::Foundation::BOOL)
 
@@ -164,19 +164,19 @@ module Win32cr::Security::Cryptography
 
   alias PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK = Proc(Win32cr::Security::Cryptography::CERT_CONTEXT*, Void*, Win32cr::Foundation::BOOL)
 
-  alias PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK = Proc(Win32cr::Security::Cryptography::CERT_CHAIN_CONTEXT*, Win32cr::Security::Cryptography::CERT_SERVER_OCSP_RESPONSE_CONTEXT*, Win32cr::Security::Cryptography::CRL_CONTEXT*, Win32cr::Security::Cryptography::CRL_CONTEXT*, Void*, UInt32, Void)
+  alias PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK = Proc(Win32cr::Security::Cryptography::CERT_CHAIN_CONTEXT*, Win32cr::Security::Cryptography::CERT_SERVER_OCSP_RESPONSE_CONTEXT*, Win32cr::Security::Cryptography::CRL_CONTEXT*, Win32cr::Security::Cryptography::CRL_CONTEXT*, Void*, UInt32, Nil)
 
   alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH = Proc(Void*, Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB**, UInt32, Win32cr::Foundation::BOOL)
 
   alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET = Proc(Void*, Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB*, UInt32, Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB*, UInt8**, UInt32*, Win32cr::Foundation::PWSTR*, Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB**, Win32cr::Foundation::BOOL)
 
-  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE = Proc(Win32cr::Security::Cryptography::CRYPT_OBJECT_LOCATOR_RELEASE_REASON, Void*, Void)
+  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE = Proc(Win32cr::Security::Cryptography::CRYPT_OBJECT_LOCATOR_RELEASE_REASON, Void*, Nil)
 
-  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD = Proc(Void*, Win32cr::Foundation::PWSTR, Void)
+  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD = Proc(Void*, Win32cr::Foundation::PWSTR, Nil)
 
-  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE = Proc(Void*, UInt8*, Void)
+  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE = Proc(Void*, UInt8*, Nil)
 
-  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER = Proc(Void*, Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB*, Void)
+  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER = Proc(Void*, Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB*, Nil)
 
   alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE = Proc(Win32cr::Security::Cryptography::PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH, Void*, UInt32*, Win32cr::Security::Cryptography::CRYPT_OBJECT_LOCATOR_PROVIDER_TABLE**, Void**, Win32cr::Foundation::BOOL)
 
@@ -234,7 +234,7 @@ module Win32cr::Security::Cryptography
 
   alias BCryptCloseAlgorithmProviderFn = Proc(Win32cr::Security::Cryptography::BCRYPT_ALG_HANDLE, UInt32, Win32cr::Foundation::NTSTATUS)
 
-  alias BCryptFreeBufferFn = Proc(Void*, Void)
+  alias BCryptFreeBufferFn = Proc(Void*, Nil)
 
   alias BCryptGenerateSymmetricKeyFn = Proc(Win32cr::Security::Cryptography::BCRYPT_ALG_HANDLE, Win32cr::Security::Cryptography::BCRYPT_KEY_HANDLE*, UInt8*, UInt32, UInt8*, UInt32, UInt32, Win32cr::Foundation::NTSTATUS)
 
@@ -454,7 +454,7 @@ module Win32cr::Security::Cryptography
 
   alias CRYPT_VERIFY_IMAGE_W = Proc(Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::BOOL)
 
-  alias CRYPT_RETURN_HWND = Proc(Win32cr::Foundation::HWND*, Void)
+  alias CRYPT_RETURN_HWND = Proc(Win32cr::Foundation::HWND*, Nil)
 
   alias PFN_CARD_ACQUIRE_CONTEXT = Proc(Win32cr::Security::Cryptography::CARD_DATA*, UInt32, UInt32)
 
@@ -526,7 +526,7 @@ module Win32cr::Security::Cryptography
 
   alias PFN_CSP_REALLOC = Proc(Void*, LibC::UIntPtrT, Void*)
 
-  alias PFN_CSP_FREE = Proc(Void*, Void)
+  alias PFN_CSP_FREE = Proc(Void*, Nil)
 
   alias PFN_CSP_CACHE_ADD_FILE = Proc(Void*, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32)
 
@@ -9902,32 +9902,36 @@ module Win32cr::Security::Cryptography
   end
 
   @[Extern]
-
-  record ICertSrvSetupKeyInformationVtable,
-    query_interface : Proc(ICertSrvSetupKeyInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICertSrvSetupKeyInformation*, UInt32),
-    release : Proc(ICertSrvSetupKeyInformation*, UInt32),
-    get_type_info_count : Proc(ICertSrvSetupKeyInformation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICertSrvSetupKeyInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICertSrvSetupKeyInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICertSrvSetupKeyInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ProviderName : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ProviderName : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Length : Proc(ICertSrvSetupKeyInformation*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Length : Proc(ICertSrvSetupKeyInformation*, Int32, Win32cr::Foundation::HRESULT),
-    get_Existing : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Existing : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ContainerName : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ContainerName : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HashAlgorithm : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HashAlgorithm : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ExistingCACertificate : Proc(ICertSrvSetupKeyInformation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ExistingCACertificate : Proc(ICertSrvSetupKeyInformation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ICertSrvSetupKeyInformationVtable
+    getter query_interface : Proc(ICertSrvSetupKeyInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICertSrvSetupKeyInformation*, UInt32)
+    getter release : Proc(ICertSrvSetupKeyInformation*, UInt32)
+    getter get_type_info_count : Proc(ICertSrvSetupKeyInformation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICertSrvSetupKeyInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICertSrvSetupKeyInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICertSrvSetupKeyInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ProviderName : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ProviderName : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Length : Proc(ICertSrvSetupKeyInformation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Length : Proc(ICertSrvSetupKeyInformation*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Existing : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Existing : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ContainerName : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ContainerName : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HashAlgorithm : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HashAlgorithm : Proc(ICertSrvSetupKeyInformation*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ExistingCACertificate : Proc(ICertSrvSetupKeyInformation*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ExistingCACertificate : Proc(ICertSrvSetupKeyInformation*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ProviderName, @put_ProviderName, @get_Length, @put_Length, @get_Existing, @put_Existing, @get_ContainerName, @put_ContainerName, @get_HashAlgorithm, @put_HashAlgorithm, @get_ExistingCACertificate, @put_ExistingCACertificate)
+    end
+  end
 
   @[Extern]
-  record ICertSrvSetupKeyInformation, lpVtbl : ICertSrvSetupKeyInformationVtable* do
+  struct ICertSrvSetupKeyInformation
     GUID = LibC::GUID.new(0x6ba73778_u32, 0x36da_u16, 0x4c39_u16, StaticArray[0x8a_u8, 0x85_u8, 0xbc_u8, 0xfa_u8, 0x7d_u8, 0x0_u8, 0x7_u8, 0x93_u8])
+    getter lpVtbl : ICertSrvSetupKeyInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICertSrvSetupKeyInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9989,24 +9993,28 @@ module Win32cr::Security::Cryptography
   end
 
   @[Extern]
-
-  record ICertSrvSetupKeyInformationCollectionVtable,
-    query_interface : Proc(ICertSrvSetupKeyInformationCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICertSrvSetupKeyInformationCollection*, UInt32),
-    release : Proc(ICertSrvSetupKeyInformationCollection*, UInt32),
-    get_type_info_count : Proc(ICertSrvSetupKeyInformationCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICertSrvSetupKeyInformationCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICertSrvSetupKeyInformationCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICertSrvSetupKeyInformationCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ICertSrvSetupKeyInformationCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ICertSrvSetupKeyInformationCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ICertSrvSetupKeyInformationCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ICertSrvSetupKeyInformationCollection*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ICertSrvSetupKeyInformationCollectionVtable
+    getter query_interface : Proc(ICertSrvSetupKeyInformationCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICertSrvSetupKeyInformationCollection*, UInt32)
+    getter release : Proc(ICertSrvSetupKeyInformationCollection*, UInt32)
+    getter get_type_info_count : Proc(ICertSrvSetupKeyInformationCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICertSrvSetupKeyInformationCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICertSrvSetupKeyInformationCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICertSrvSetupKeyInformationCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ICertSrvSetupKeyInformationCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ICertSrvSetupKeyInformationCollection*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ICertSrvSetupKeyInformationCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ICertSrvSetupKeyInformationCollection*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @add)
+    end
+  end
 
   @[Extern]
-  record ICertSrvSetupKeyInformationCollection, lpVtbl : ICertSrvSetupKeyInformationCollectionVtable* do
+  struct ICertSrvSetupKeyInformationCollection
     GUID = LibC::GUID.new(0xe65c8b00_u32, 0xe58f_u16, 0x41f9_u16, StaticArray[0xa9_u8, 0xec_u8, 0xa2_u8, 0x8d_u8, 0x74_u8, 0x27_u8, 0xc8_u8, 0x44_u8])
+    getter lpVtbl : ICertSrvSetupKeyInformationCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICertSrvSetupKeyInformationCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10044,40 +10052,44 @@ module Win32cr::Security::Cryptography
   end
 
   @[Extern]
-
-  record ICertSrvSetupVtable,
-    query_interface : Proc(ICertSrvSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICertSrvSetup*, UInt32),
-    release : Proc(ICertSrvSetup*, UInt32),
-    get_type_info_count : Proc(ICertSrvSetup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICertSrvSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICertSrvSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICertSrvSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CAErrorId : Proc(ICertSrvSetup*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CAErrorString : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    initialize_defaults : Proc(ICertSrvSetup*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ca_setup_property : Proc(ICertSrvSetup*, Win32cr::Security::Cryptography::CASetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_ca_setup_property : Proc(ICertSrvSetup*, Win32cr::Security::Cryptography::CASetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    is_property_editable : Proc(ICertSrvSetup*, Win32cr::Security::Cryptography::CASetupProperty, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_supported_ca_types : Proc(ICertSrvSetup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_provider_name_list : Proc(ICertSrvSetup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_key_length_list : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_hash_algorithm_list : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_private_key_container_list : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_existing_ca_certificates : Proc(ICertSrvSetup*, Void**, Win32cr::Foundation::HRESULT),
-    ca_import_pfx : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    set_ca_distinguished_name : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_database_information : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    set_parent_ca_information : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_web_ca_information : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    install : Proc(ICertSrvSetup*, Win32cr::Foundation::HRESULT),
-    pre_un_install : Proc(ICertSrvSetup*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    post_un_install : Proc(ICertSrvSetup*, Win32cr::Foundation::HRESULT)
-
+  struct ICertSrvSetupVtable
+    getter query_interface : Proc(ICertSrvSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICertSrvSetup*, UInt32)
+    getter release : Proc(ICertSrvSetup*, UInt32)
+    getter get_type_info_count : Proc(ICertSrvSetup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICertSrvSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICertSrvSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICertSrvSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CAErrorId : Proc(ICertSrvSetup*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CAErrorString : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter initialize_defaults : Proc(ICertSrvSetup*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ca_setup_property : Proc(ICertSrvSetup*, Win32cr::Security::Cryptography::CASetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_ca_setup_property : Proc(ICertSrvSetup*, Win32cr::Security::Cryptography::CASetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter is_property_editable : Proc(ICertSrvSetup*, Win32cr::Security::Cryptography::CASetupProperty, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_supported_ca_types : Proc(ICertSrvSetup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_provider_name_list : Proc(ICertSrvSetup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_key_length_list : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_hash_algorithm_list : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_private_key_container_list : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_existing_ca_certificates : Proc(ICertSrvSetup*, Void**, Win32cr::Foundation::HRESULT)
+    getter ca_import_pfx : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter set_ca_distinguished_name : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_database_information : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter set_parent_ca_information : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_web_ca_information : Proc(ICertSrvSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter install : Proc(ICertSrvSetup*, Win32cr::Foundation::HRESULT)
+    getter pre_un_install : Proc(ICertSrvSetup*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter post_un_install : Proc(ICertSrvSetup*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CAErrorId, @get_CAErrorString, @initialize_defaults, @get_ca_setup_property, @set_ca_setup_property, @is_property_editable, @get_supported_ca_types, @get_provider_name_list, @get_key_length_list, @get_hash_algorithm_list, @get_private_key_container_list, @get_existing_ca_certificates, @ca_import_pfx, @set_ca_distinguished_name, @set_database_information, @set_parent_ca_information, @set_web_ca_information, @install, @pre_un_install, @post_un_install)
+    end
+  end
 
   @[Extern]
-  record ICertSrvSetup, lpVtbl : ICertSrvSetupVtable* do
+  struct ICertSrvSetup
     GUID = LibC::GUID.new(0xb760a1bb_u32, 0x4784_u16, 0x44c0_u16, StaticArray[0x8f_u8, 0x12_u8, 0x55_u8, 0x5f_u8, 0x7_u8, 0x80_u8, 0xff_u8, 0x25_u8])
+    getter lpVtbl : ICertSrvSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICertSrvSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10163,32 +10175,36 @@ module Win32cr::Security::Cryptography
   end
 
   @[Extern]
-
-  record IMSCEPSetupVtable,
-    query_interface : Proc(IMSCEPSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSCEPSetup*, UInt32),
-    release : Proc(IMSCEPSetup*, UInt32),
-    get_type_info_count : Proc(IMSCEPSetup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMSCEPSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMSCEPSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMSCEPSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MSCEPErrorId : Proc(IMSCEPSetup*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MSCEPErrorString : Proc(IMSCEPSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    initialize_defaults : Proc(IMSCEPSetup*, Win32cr::Foundation::HRESULT),
-    get_mscep_setup_property : Proc(IMSCEPSetup*, Win32cr::Security::Cryptography::MSCEPSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_mscep_setup_property : Proc(IMSCEPSetup*, Win32cr::Security::Cryptography::MSCEPSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_account_information : Proc(IMSCEPSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    is_mscep_store_empty : Proc(IMSCEPSetup*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_provider_name_list : Proc(IMSCEPSetup*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_key_length_list : Proc(IMSCEPSetup*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    install : Proc(IMSCEPSetup*, Win32cr::Foundation::HRESULT),
-    pre_un_install : Proc(IMSCEPSetup*, Win32cr::Foundation::HRESULT),
-    post_un_install : Proc(IMSCEPSetup*, Win32cr::Foundation::HRESULT)
-
+  struct IMSCEPSetupVtable
+    getter query_interface : Proc(IMSCEPSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSCEPSetup*, UInt32)
+    getter release : Proc(IMSCEPSetup*, UInt32)
+    getter get_type_info_count : Proc(IMSCEPSetup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMSCEPSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMSCEPSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMSCEPSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MSCEPErrorId : Proc(IMSCEPSetup*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MSCEPErrorString : Proc(IMSCEPSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter initialize_defaults : Proc(IMSCEPSetup*, Win32cr::Foundation::HRESULT)
+    getter get_mscep_setup_property : Proc(IMSCEPSetup*, Win32cr::Security::Cryptography::MSCEPSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_mscep_setup_property : Proc(IMSCEPSetup*, Win32cr::Security::Cryptography::MSCEPSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_account_information : Proc(IMSCEPSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter is_mscep_store_empty : Proc(IMSCEPSetup*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_provider_name_list : Proc(IMSCEPSetup*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_key_length_list : Proc(IMSCEPSetup*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter install : Proc(IMSCEPSetup*, Win32cr::Foundation::HRESULT)
+    getter pre_un_install : Proc(IMSCEPSetup*, Win32cr::Foundation::HRESULT)
+    getter post_un_install : Proc(IMSCEPSetup*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_MSCEPErrorId, @get_MSCEPErrorString, @initialize_defaults, @get_mscep_setup_property, @set_mscep_setup_property, @set_account_information, @is_mscep_store_empty, @get_provider_name_list, @get_key_length_list, @install, @pre_un_install, @post_un_install)
+    end
+  end
 
   @[Extern]
-  record IMSCEPSetup, lpVtbl : IMSCEPSetupVtable* do
+  struct IMSCEPSetup
     GUID = LibC::GUID.new(0x4f7761bb_u32, 0x9f3b_u16, 0x4592_u16, StaticArray[0x9e_u8, 0xe0_u8, 0x9a_u8, 0x73_u8, 0x25_u8, 0x9c_u8, 0x31_u8, 0x3e_u8])
+    getter lpVtbl : IMSCEPSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSCEPSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10250,27 +10266,31 @@ module Win32cr::Security::Cryptography
   end
 
   @[Extern]
-
-  record ICertificateEnrollmentServerSetupVtable,
-    query_interface : Proc(ICertificateEnrollmentServerSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICertificateEnrollmentServerSetup*, UInt32),
-    release : Proc(ICertificateEnrollmentServerSetup*, UInt32),
-    get_type_info_count : Proc(ICertificateEnrollmentServerSetup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICertificateEnrollmentServerSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICertificateEnrollmentServerSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICertificateEnrollmentServerSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ErrorString : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    initialize_install_defaults : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Security::Cryptography::CESSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Security::Cryptography::CESSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_application_pool_credentials : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    install : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Foundation::HRESULT),
-    un_install : Proc(ICertificateEnrollmentServerSetup*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ICertificateEnrollmentServerSetupVtable
+    getter query_interface : Proc(ICertificateEnrollmentServerSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICertificateEnrollmentServerSetup*, UInt32)
+    getter release : Proc(ICertificateEnrollmentServerSetup*, UInt32)
+    getter get_type_info_count : Proc(ICertificateEnrollmentServerSetup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICertificateEnrollmentServerSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICertificateEnrollmentServerSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICertificateEnrollmentServerSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ErrorString : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter initialize_install_defaults : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Security::Cryptography::CESSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Security::Cryptography::CESSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_application_pool_credentials : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter install : Proc(ICertificateEnrollmentServerSetup*, Win32cr::Foundation::HRESULT)
+    getter un_install : Proc(ICertificateEnrollmentServerSetup*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ErrorString, @initialize_install_defaults, @get_property, @set_property, @set_application_pool_credentials, @install, @un_install)
+    end
+  end
 
   @[Extern]
-  record ICertificateEnrollmentServerSetup, lpVtbl : ICertificateEnrollmentServerSetupVtable* do
+  struct ICertificateEnrollmentServerSetup
     GUID = LibC::GUID.new(0x70027fdb_u32, 0x9dd9_u16, 0x4921_u16, StaticArray[0x89_u8, 0x44_u8, 0xb3_u8, 0x5c_u8, 0xb3_u8, 0x1b_u8, 0xd2_u8, 0xec_u8])
+    getter lpVtbl : ICertificateEnrollmentServerSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICertificateEnrollmentServerSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10317,26 +10337,30 @@ module Win32cr::Security::Cryptography
   end
 
   @[Extern]
-
-  record ICertificateEnrollmentPolicyServerSetupVtable,
-    query_interface : Proc(ICertificateEnrollmentPolicyServerSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICertificateEnrollmentPolicyServerSetup*, UInt32),
-    release : Proc(ICertificateEnrollmentPolicyServerSetup*, UInt32),
-    get_type_info_count : Proc(ICertificateEnrollmentPolicyServerSetup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICertificateEnrollmentPolicyServerSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICertificateEnrollmentPolicyServerSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICertificateEnrollmentPolicyServerSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ErrorString : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    initialize_install_defaults : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Security::Cryptography::CEPSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Security::Cryptography::CEPSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    install : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Foundation::HRESULT),
-    un_install : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ICertificateEnrollmentPolicyServerSetupVtable
+    getter query_interface : Proc(ICertificateEnrollmentPolicyServerSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICertificateEnrollmentPolicyServerSetup*, UInt32)
+    getter release : Proc(ICertificateEnrollmentPolicyServerSetup*, UInt32)
+    getter get_type_info_count : Proc(ICertificateEnrollmentPolicyServerSetup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICertificateEnrollmentPolicyServerSetup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICertificateEnrollmentPolicyServerSetup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICertificateEnrollmentPolicyServerSetup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ErrorString : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter initialize_install_defaults : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Security::Cryptography::CEPSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Security::Cryptography::CEPSetupProperty, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter install : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::Foundation::HRESULT)
+    getter un_install : Proc(ICertificateEnrollmentPolicyServerSetup*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ErrorString, @initialize_install_defaults, @get_property, @set_property, @install, @un_install)
+    end
+  end
 
   @[Extern]
-  record ICertificateEnrollmentPolicyServerSetup, lpVtbl : ICertificateEnrollmentPolicyServerSetupVtable* do
+  struct ICertificateEnrollmentPolicyServerSetup
     GUID = LibC::GUID.new(0x859252cc_u32, 0x238c_u16, 0x4a88_u16, StaticArray[0xb8_u8, 0xfd_u8, 0xa3_u8, 0x7e_u8, 0x7d_u8, 0x4_u8, 0xe6_u8, 0x8b_u8])
+    getter lpVtbl : ICertificateEnrollmentPolicyServerSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICertificateEnrollmentPolicyServerSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

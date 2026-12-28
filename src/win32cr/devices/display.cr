@@ -21,7 +21,7 @@ module Win32cr::Devices::Display
 
   alias FREEOBJPROC = Proc(Win32cr::Devices::Display::DRIVEROBJ*, Win32cr::Foundation::BOOL)
 
-  alias WNDOBJCHANGEPROC = Proc(Win32cr::Devices::Display::WNDOBJ*, UInt32, Void)
+  alias WNDOBJCHANGEPROC = Proc(Win32cr::Devices::Display::WNDOBJ*, UInt32, Nil)
 
   alias SORTCOMP = Proc(Void*, Void*, Int32)
 
@@ -29,19 +29,19 @@ module Win32cr::Devices::Display
 
   alias PFN_DrvEnablePDEV = Proc(Win32cr::Graphics::Gdi::DEVMODEW*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Devices::Display::HSURF*, UInt32, Win32cr::Devices::Display::GDIINFO*, UInt32, Win32cr::Devices::Display::DEVINFO*, Win32cr::Devices::Display::HDEV, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HANDLE, Win32cr::Devices::Display::DHPDEV)
 
-  alias PFN_DrvCompletePDEV = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Devices::Display::HDEV, Void)
+  alias PFN_DrvCompletePDEV = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Devices::Display::HDEV, Nil)
 
   alias PFN_DrvResetDevice = Proc(Win32cr::Devices::Display::DHPDEV, Void*, UInt32)
 
-  alias PFN_DrvDisablePDEV = Proc(Win32cr::Devices::Display::DHPDEV, Void)
+  alias PFN_DrvDisablePDEV = Proc(Win32cr::Devices::Display::DHPDEV, Nil)
 
-  alias PFN_DrvSynchronize = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::RECTL*, Void)
+  alias PFN_DrvSynchronize = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::RECTL*, Nil)
 
   alias PFN_DrvEnableSurface = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Devices::Display::HSURF)
 
-  alias PFN_DrvDisableDriver = Proc(Void)
+  alias PFN_DrvDisableDriver = Proc(Nil)
 
-  alias PFN_DrvDisableSurface = Proc(Win32cr::Devices::Display::DHPDEV, Void)
+  alias PFN_DrvDisableSurface = Proc(Win32cr::Devices::Display::DHPDEV, Nil)
 
   alias PFN_DrvAssertMode = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
 
@@ -65,7 +65,7 @@ module Win32cr::Devices::Display
 
   alias PFN_DrvCreateDeviceBitmap = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::SIZE, UInt32, Win32cr::Graphics::Gdi::HBITMAP)
 
-  alias PFN_DrvDeleteDeviceBitmap = Proc(Win32cr::Devices::Display::DHSURF, Void)
+  alias PFN_DrvDeleteDeviceBitmap = Proc(Win32cr::Devices::Display::DHSURF, Nil)
 
   alias PFN_DrvSetPalette = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Devices::Display::PALOBJ*, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL)
 
@@ -79,9 +79,9 @@ module Win32cr::Devices::Display
 
   alias PFN_DrvQueryFontData = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Devices::Display::FONTOBJ*, UInt32, UInt32, Win32cr::Devices::Display::GLYPHDATA*, Void*, UInt32, Int32)
 
-  alias PFN_DrvFree = Proc(Void*, LibC::UIntPtrT, Void)
+  alias PFN_DrvFree = Proc(Void*, LibC::UIntPtrT, Nil)
 
-  alias PFN_DrvDestroyFont = Proc(Win32cr::Devices::Display::FONTOBJ*, Void)
+  alias PFN_DrvDestroyFont = Proc(Win32cr::Devices::Display::FONTOBJ*, Nil)
 
   alias PFN_DrvQueryFontCaps = Proc(UInt32, UInt32*, Int32)
 
@@ -91,7 +91,7 @@ module Win32cr::Devices::Display
 
   alias PFN_DrvSetPointerShape = Proc(Win32cr::Devices::Display::SURFOBJ*, Win32cr::Devices::Display::SURFOBJ*, Win32cr::Devices::Display::SURFOBJ*, Win32cr::Devices::Display::XLATEOBJ*, Int32, Int32, Int32, Int32, Win32cr::Foundation::RECTL*, UInt32, UInt32)
 
-  alias PFN_DrvMovePointer = Proc(Win32cr::Devices::Display::SURFOBJ*, Int32, Int32, Win32cr::Foundation::RECTL*, Void)
+  alias PFN_DrvMovePointer = Proc(Win32cr::Devices::Display::SURFOBJ*, Int32, Int32, Win32cr::Foundation::RECTL*, Nil)
 
   alias PFN_DrvSendPage = Proc(Win32cr::Devices::Display::SURFOBJ*, Win32cr::Foundation::BOOL)
 
@@ -151,7 +151,7 @@ module Win32cr::Devices::Display
 
   alias PFN_DrvEnableDirectDraw = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Graphics::DirectDraw::DD_CALLBACKS*, Win32cr::Graphics::DirectDraw::DD_SURFACECALLBACKS*, Win32cr::Graphics::DirectDraw::DD_PALETTECALLBACKS*, Win32cr::Foundation::BOOL)
 
-  alias PFN_DrvDisableDirectDraw = Proc(Win32cr::Devices::Display::DHPDEV, Void)
+  alias PFN_DrvDisableDirectDraw = Proc(Win32cr::Devices::Display::DHPDEV, Nil)
 
   alias PFN_DrvGetDirectDrawInfo = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Graphics::DirectDraw::DD_HALINFO*, UInt32*, Win32cr::Graphics::DirectDraw::VIDEOMEMORY*, UInt32*, UInt32*, Win32cr::Foundation::BOOL)
 
@@ -171,15 +171,15 @@ module Win32cr::Devices::Display
 
   alias PFN_DrvDeriveSurface = Proc(Win32cr::Graphics::DirectDraw::DD_DIRECTDRAW_GLOBAL*, Win32cr::Graphics::DirectDraw::DD_SURFACE_LOCAL*, Win32cr::Graphics::Gdi::HBITMAP)
 
-  alias PFN_DrvSynchronizeSurface = Proc(Win32cr::Devices::Display::SURFOBJ*, Win32cr::Foundation::RECTL*, UInt32, Void)
+  alias PFN_DrvSynchronizeSurface = Proc(Win32cr::Devices::Display::SURFOBJ*, Win32cr::Foundation::RECTL*, UInt32, Nil)
 
-  alias PFN_DrvNotify = Proc(Win32cr::Devices::Display::SURFOBJ*, UInt32, Void*, Void)
+  alias PFN_DrvNotify = Proc(Win32cr::Devices::Display::SURFOBJ*, UInt32, Void*, Nil)
 
   alias PFN_DrvRenderHint = Proc(Win32cr::Devices::Display::DHPDEV, UInt32, LibC::UIntPtrT, Void*, Int32)
 
   alias PFN_DrvCreateDeviceBitmapEx = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::SIZE, UInt32, UInt32, Win32cr::Devices::Display::DHSURF, UInt32, UInt32, Win32cr::Foundation::HANDLE*, Win32cr::Graphics::Gdi::HBITMAP)
 
-  alias PFN_DrvDeleteDeviceBitmapEx = Proc(Win32cr::Devices::Display::DHSURF, Void)
+  alias PFN_DrvDeleteDeviceBitmapEx = Proc(Win32cr::Devices::Display::DHSURF, Nil)
 
   alias PFN_DrvAssociateSharedSurface = Proc(Win32cr::Devices::Display::SURFOBJ*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::SIZE, Win32cr::Foundation::BOOL)
 
@@ -191,13 +191,13 @@ module Win32cr::Devices::Display
 
   alias PFN_DrvEndDxInterop = Proc(Win32cr::Devices::Display::SURFOBJ*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Void*, Win32cr::Foundation::BOOL)
 
-  alias PFN_DrvLockDisplayArea = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::RECTL*, Void)
+  alias PFN_DrvLockDisplayArea = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::RECTL*, Nil)
 
-  alias PFN_DrvUnlockDisplayArea = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::RECTL*, Void)
+  alias PFN_DrvUnlockDisplayArea = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::RECTL*, Nil)
 
   alias PFN_DrvSurfaceComplete = Proc(Win32cr::Devices::Display::DHPDEV, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL)
 
-  alias PVIDEO_WIN32K_CALLOUT = Proc(Void*, Void)
+  alias PVIDEO_WIN32K_CALLOUT = Proc(Void*, Nil)
 
   GUID_DEVINTERFACE_DISPLAY_ADAPTER = LibC::GUID.new(0x5b45201d_u32, 0xf2f2_u16, 0x4f3b_u16, StaticArray[0x85_u8, 0xbb_u8, 0x30_u8, 0xff_u8, 0x1f_u8, 0x95_u8, 0x35_u8, 0x99_u8])
   GUID_DEVINTERFACE_MONITOR = LibC::GUID.new(0xe6f07b5f_u32, 0xee97_u16, 0x4a90_u16, StaticArray[0xb0_u8, 0x76_u8, 0x33_u8, 0xf5_u8, 0x7b_u8, 0xf4_u8, 0xea_u8, 0xa7_u8])
@@ -1823,7 +1823,7 @@ module Win32cr::Devices::Display
     end
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct POINTE
     property x : Float32
@@ -1833,7 +1833,7 @@ module Win32cr::Devices::Display
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern(union: true)]
   struct FLOAT_LONG
     property e : Float32
@@ -1843,7 +1843,7 @@ module Win32cr::Devices::Display
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FD_XFORM
     property eXX : Float32
@@ -1855,7 +1855,7 @@ module Win32cr::Devices::Display
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct IFIMETRICS
     property cjThis : UInt32
@@ -1923,7 +1923,7 @@ module Win32cr::Devices::Display
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct LINEATTRS
     property fl : UInt32
@@ -1939,7 +1939,7 @@ module Win32cr::Devices::Display
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct XFORML
     property eM11 : Float32
@@ -1953,7 +1953,7 @@ module Win32cr::Devices::Display
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FLOATOBJ_XFORM
     property eM11 : Float32
@@ -3769,20 +3769,24 @@ module Win32cr::Devices::Display
   end
 
   @[Extern]
-
-  record ICloneViewHelperVtable,
-    query_interface : Proc(ICloneViewHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICloneViewHelper*, UInt32),
-    release : Proc(ICloneViewHelper*, UInt32),
-    get_connected_i_ds : Proc(ICloneViewHelper*, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_active_topology : Proc(ICloneViewHelper*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_active_topology : Proc(ICloneViewHelper*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(ICloneViewHelper*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ICloneViewHelperVtable
+    getter query_interface : Proc(ICloneViewHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICloneViewHelper*, UInt32)
+    getter release : Proc(ICloneViewHelper*, UInt32)
+    getter get_connected_i_ds : Proc(ICloneViewHelper*, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_active_topology : Proc(ICloneViewHelper*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_active_topology : Proc(ICloneViewHelper*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(ICloneViewHelper*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connected_i_ds, @get_active_topology, @set_active_topology, @commit)
+    end
+  end
 
   @[Extern]
-  record ICloneViewHelper, lpVtbl : ICloneViewHelperVtable* do
+  struct ICloneViewHelper
     GUID = LibC::GUID.new(0xf6a3d4c4_u32, 0x5632_u16, 0x4d83_u16, StaticArray[0xb0_u8, 0xa1_u8, 0xfb_u8, 0x88_u8, 0x71_u8, 0x2b_u8, 0x1e_u8, 0xb7_u8])
+    getter lpVtbl : ICloneViewHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICloneViewHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3808,22 +3812,26 @@ module Win32cr::Devices::Display
   end
 
   @[Extern]
-
-  record IViewHelperVtable,
-    query_interface : Proc(IViewHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IViewHelper*, UInt32),
-    release : Proc(IViewHelper*, UInt32),
-    get_connected_i_ds : Proc(IViewHelper*, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    get_active_topology : Proc(IViewHelper*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_active_topology : Proc(IViewHelper*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IViewHelper*, Win32cr::Foundation::HRESULT),
-    set_configuration : Proc(IViewHelper*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_proceed_on_new_configuration : Proc(IViewHelper*, Win32cr::Foundation::HRESULT)
-
+  struct IViewHelperVtable
+    getter query_interface : Proc(IViewHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IViewHelper*, UInt32)
+    getter release : Proc(IViewHelper*, UInt32)
+    getter get_connected_i_ds : Proc(IViewHelper*, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_active_topology : Proc(IViewHelper*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_active_topology : Proc(IViewHelper*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IViewHelper*, Win32cr::Foundation::HRESULT)
+    getter set_configuration : Proc(IViewHelper*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_proceed_on_new_configuration : Proc(IViewHelper*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connected_i_ds, @get_active_topology, @set_active_topology, @commit, @set_configuration, @get_proceed_on_new_configuration)
+    end
+  end
 
   @[Extern]
-  record IViewHelper, lpVtbl : IViewHelperVtable* do
+  struct IViewHelper
     GUID = LibC::GUID.new(0xe85ccef5_u32, 0xaaaa_u16, 0x47f0_u16, StaticArray[0xb5_u8, 0xe3_u8, 0x61_u8, 0xf7_u8, 0xae_u8, 0xcd_u8, 0xc4_u8, 0xc1_u8])
+    getter lpVtbl : IViewHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IViewHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

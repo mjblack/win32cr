@@ -6,7 +6,7 @@ module Win32cr::Security::WinTrust
   extend self
   alias PFN_CPD_MEM_ALLOC = Proc(UInt32, Void*)
 
-  alias PFN_CPD_MEM_FREE = Proc(Void*, Void)
+  alias PFN_CPD_MEM_FREE = Proc(Void*, Nil)
 
   alias PFN_CPD_ADD_STORE = Proc(Win32cr::Security::WinTrust::CRYPT_PROVIDER_DATA*, Win32cr::Security::Cryptography::HCERTSTORE, Win32cr::Foundation::BOOL)
 

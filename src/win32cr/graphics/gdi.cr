@@ -19,7 +19,7 @@ module Win32cr::Graphics::Gdi
 
   alias GOBJENUMPROC = Proc(Void*, Win32cr::Foundation::LPARAM, Int32)
 
-  alias LINEDDAPROC = Proc(Int32, Int32, Win32cr::Foundation::LPARAM, Void)
+  alias LINEDDAPROC = Proc(Int32, Int32, Win32cr::Foundation::LPARAM, Nil)
 
   alias LPFNDEVMODE = Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::HMODULE, Win32cr::Graphics::Gdi::DEVMODEA*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::Graphics::Gdi::DEVMODEA*, Win32cr::Foundation::PSTR, UInt32, UInt32)
 
@@ -33,7 +33,7 @@ module Win32cr::Graphics::Gdi
 
   alias CFP_REALLOCPROC = Proc(Void*, LibC::UIntPtrT, Void*)
 
-  alias CFP_FREEPROC = Proc(Void*, Void)
+  alias CFP_FREEPROC = Proc(Void*, Nil)
 
   alias READEMBEDPROC = Proc(Void*, Void*, UInt32, UInt32)
 

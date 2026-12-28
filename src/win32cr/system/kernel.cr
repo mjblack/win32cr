@@ -71,7 +71,7 @@ module Win32cr::System::Kernel
     end
   end
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern(union: true)]
   struct SLIST_HEADER
     property anonymous : Anonymous_e__Struct_
@@ -284,7 +284,7 @@ module Win32cr::System::Kernel
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FLOATING_SAVE_AREA
     property control_word : UInt32

@@ -873,7 +873,7 @@ module Win32cr::System::WinRT::Metadata
     Nlfmaxvalue = 3_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct IMAGE_COR_ILMETHOD_SECT_EH_CLAUSE_SMALL
     property _bitfield1 : UInt32
@@ -1079,17 +1079,21 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataErrorVtable,
-    query_interface : Proc(IMetaDataError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataError*, UInt32),
-    release : Proc(IMetaDataError*, UInt32),
-    on_error : Proc(IMetaDataError*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataErrorVtable
+    getter query_interface : Proc(IMetaDataError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataError*, UInt32)
+    getter release : Proc(IMetaDataError*, UInt32)
+    getter on_error : Proc(IMetaDataError*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_error)
+    end
+  end
 
   @[Extern]
-  record IMetaDataError, lpVtbl : IMetaDataErrorVtable* do
+  struct IMetaDataError
     GUID = LibC::GUID.new(0xb81ff171_u32, 0x20f3_u16, 0x11d2_u16, StaticArray[0x8d_u8, 0xcc_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xb0_u8, 0x9c_u8, 0x19_u8])
+    getter lpVtbl : IMetaDataErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1106,17 +1110,21 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMapTokenVtable,
-    query_interface : Proc(IMapToken*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMapToken*, UInt32),
-    release : Proc(IMapToken*, UInt32),
-    map : Proc(IMapToken*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMapTokenVtable
+    getter query_interface : Proc(IMapToken*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMapToken*, UInt32)
+    getter release : Proc(IMapToken*, UInt32)
+    getter map : Proc(IMapToken*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @map)
+    end
+  end
 
   @[Extern]
-  record IMapToken, lpVtbl : IMapTokenVtable* do
+  struct IMapToken
     GUID = LibC::GUID.new(0x6a3ea8b_u32, 0x225_u16, 0x11d1_u16, StaticArray[0xbf_u8, 0x72_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1e_u8, 0x12_u8])
+    getter lpVtbl : IMapTokenVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMapToken*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1133,19 +1141,23 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataDispenserVtable,
-    query_interface : Proc(IMetaDataDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataDispenser*, UInt32),
-    release : Proc(IMetaDataDispenser*, UInt32),
-    define_scope : Proc(IMetaDataDispenser*, LibC::GUID*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_scope : Proc(IMetaDataDispenser*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_scope_on_memory : Proc(IMetaDataDispenser*, Void*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataDispenserVtable
+    getter query_interface : Proc(IMetaDataDispenser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataDispenser*, UInt32)
+    getter release : Proc(IMetaDataDispenser*, UInt32)
+    getter define_scope : Proc(IMetaDataDispenser*, LibC::GUID*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_scope : Proc(IMetaDataDispenser*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_scope_on_memory : Proc(IMetaDataDispenser*, Void*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @define_scope, @open_scope, @open_scope_on_memory)
+    end
+  end
 
   @[Extern]
-  record IMetaDataDispenser, lpVtbl : IMetaDataDispenserVtable* do
+  struct IMetaDataDispenser
     GUID = LibC::GUID.new(0x809c652e_u32, 0x7396_u16, 0x11d2_u16, StaticArray[0x97_u8, 0x71_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xb4_u8, 0xd5_u8, 0xc_u8])
+    getter lpVtbl : IMetaDataDispenserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataDispenser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1168,65 +1180,69 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataEmitVtable,
-    query_interface : Proc(IMetaDataEmit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataEmit*, UInt32),
-    release : Proc(IMetaDataEmit*, UInt32),
-    set_module_props : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    save : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    save_to_stream : Proc(IMetaDataEmit*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_save_size : Proc(IMetaDataEmit*, Win32cr::System::WinRT::Metadata::CorSaveSize, UInt32*, Win32cr::Foundation::HRESULT),
-    define_type_def : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    define_nested_type : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_handler : Proc(IMetaDataEmit*, Void*, Win32cr::Foundation::HRESULT),
-    define_method : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_method_impl : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    define_type_ref_by_name : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    define_import_type : Proc(IMetaDataEmit*, Void*, Void*, UInt32, Void*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    define_member_ref : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_import_member : Proc(IMetaDataEmit*, Void*, Void*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_event : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_class_layout : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_class_layout : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::HRESULT),
-    set_field_marshal : Proc(IMetaDataEmit*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_field_marshal : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::HRESULT),
-    define_permission_set : Proc(IMetaDataEmit*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_rva : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_token_from_sig : Proc(IMetaDataEmit*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_module_ref : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    set_parent : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_token_from_type_spec : Proc(IMetaDataEmit*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    save_to_memory : Proc(IMetaDataEmit*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    define_user_string : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_token : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::HRESULT),
-    set_method_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_type_def_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_permission_set_props : Proc(IMetaDataEmit*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_pinvoke_map : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_pinvoke_map : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    delete_pinvoke_map : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::HRESULT),
-    define_custom_attribute : Proc(IMetaDataEmit*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_custom_attribute_value : Proc(IMetaDataEmit*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    define_field : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_property : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    define_param : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_field_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_property_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, Void*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_param_props : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    define_security_attribute_set : Proc(IMetaDataEmit*, UInt32, Win32cr::System::WinRT::Metadata::COR_SECATTR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    apply_edit_and_continue : Proc(IMetaDataEmit*, Void*, Win32cr::Foundation::HRESULT),
-    translate_sig_with_scope : Proc(IMetaDataEmit*, Void*, Void*, UInt32, Void*, UInt8*, UInt32, Void*, Void*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_method_impl_flags : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_field_rva : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    merge : Proc(IMetaDataEmit*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    merge_end : Proc(IMetaDataEmit*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataEmitVtable
+    getter query_interface : Proc(IMetaDataEmit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataEmit*, UInt32)
+    getter release : Proc(IMetaDataEmit*, UInt32)
+    getter set_module_props : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_to_stream : Proc(IMetaDataEmit*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_save_size : Proc(IMetaDataEmit*, Win32cr::System::WinRT::Metadata::CorSaveSize, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_type_def : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_nested_type : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_handler : Proc(IMetaDataEmit*, Void*, Win32cr::Foundation::HRESULT)
+    getter define_method : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_method_impl : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_type_ref_by_name : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_import_type : Proc(IMetaDataEmit*, Void*, Void*, UInt32, Void*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_member_ref : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_import_member : Proc(IMetaDataEmit*, Void*, Void*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_event : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_class_layout : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_class_layout : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_field_marshal : Proc(IMetaDataEmit*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_field_marshal : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_permission_set : Proc(IMetaDataEmit*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_rva : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_token_from_sig : Proc(IMetaDataEmit*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_module_ref : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_parent : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_token_from_type_spec : Proc(IMetaDataEmit*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter save_to_memory : Proc(IMetaDataEmit*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_user_string : Proc(IMetaDataEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_token : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_method_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_type_def_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_permission_set_props : Proc(IMetaDataEmit*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_pinvoke_map : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_pinvoke_map : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_pinvoke_map : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_custom_attribute : Proc(IMetaDataEmit*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_custom_attribute_value : Proc(IMetaDataEmit*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_field : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_property : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_param : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_field_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_property_props : Proc(IMetaDataEmit*, UInt32, UInt32, UInt32, Void*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_param_props : Proc(IMetaDataEmit*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_security_attribute_set : Proc(IMetaDataEmit*, UInt32, Win32cr::System::WinRT::Metadata::COR_SECATTR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter apply_edit_and_continue : Proc(IMetaDataEmit*, Void*, Win32cr::Foundation::HRESULT)
+    getter translate_sig_with_scope : Proc(IMetaDataEmit*, Void*, Void*, UInt32, Void*, UInt8*, UInt32, Void*, Void*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_method_impl_flags : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_field_rva : Proc(IMetaDataEmit*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IMetaDataEmit*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter merge_end : Proc(IMetaDataEmit*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_module_props, @save, @save_to_stream, @get_save_size, @define_type_def, @define_nested_type, @set_handler, @define_method, @define_method_impl, @define_type_ref_by_name, @define_import_type, @define_member_ref, @define_import_member, @define_event, @set_class_layout, @delete_class_layout, @set_field_marshal, @delete_field_marshal, @define_permission_set, @set_rva, @get_token_from_sig, @define_module_ref, @set_parent, @get_token_from_type_spec, @save_to_memory, @define_user_string, @delete_token, @set_method_props, @set_type_def_props, @set_event_props, @set_permission_set_props, @define_pinvoke_map, @set_pinvoke_map, @delete_pinvoke_map, @define_custom_attribute, @set_custom_attribute_value, @define_field, @define_property, @define_param, @set_field_props, @set_property_props, @set_param_props, @define_security_attribute_set, @apply_edit_and_continue, @translate_sig_with_scope, @set_method_impl_flags, @set_field_rva, @merge, @merge_end)
+    end
+  end
 
   @[Extern]
-  record IMetaDataEmit, lpVtbl : IMetaDataEmitVtable* do
+  struct IMetaDataEmit
     GUID = LibC::GUID.new(0xba3fee4c_u32, 0xecb9_u16, 0x4e41_u16, StaticArray[0x83_u8, 0xb7_u8, 0x18_u8, 0x3f_u8, 0xa4_u8, 0x1c_u8, 0xd8_u8, 0x59_u8])
+    getter lpVtbl : IMetaDataEmitVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataEmit*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1387,73 +1403,77 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataEmit2Vtable,
-    query_interface : Proc(IMetaDataEmit2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataEmit2*, UInt32),
-    release : Proc(IMetaDataEmit2*, UInt32),
-    set_module_props : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    save : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    save_to_stream : Proc(IMetaDataEmit2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_save_size : Proc(IMetaDataEmit2*, Win32cr::System::WinRT::Metadata::CorSaveSize, UInt32*, Win32cr::Foundation::HRESULT),
-    define_type_def : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    define_nested_type : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_handler : Proc(IMetaDataEmit2*, Void*, Win32cr::Foundation::HRESULT),
-    define_method : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_method_impl : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    define_type_ref_by_name : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    define_import_type : Proc(IMetaDataEmit2*, Void*, Void*, UInt32, Void*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    define_member_ref : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_import_member : Proc(IMetaDataEmit2*, Void*, Void*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_event : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_class_layout : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_class_layout : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_field_marshal : Proc(IMetaDataEmit2*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_field_marshal : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::HRESULT),
-    define_permission_set : Proc(IMetaDataEmit2*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_rva : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_token_from_sig : Proc(IMetaDataEmit2*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_module_ref : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    set_parent : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_token_from_type_spec : Proc(IMetaDataEmit2*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    save_to_memory : Proc(IMetaDataEmit2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    define_user_string : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_token : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_method_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_type_def_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_event_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_permission_set_props : Proc(IMetaDataEmit2*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_pinvoke_map : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_pinvoke_map : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    delete_pinvoke_map : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::HRESULT),
-    define_custom_attribute : Proc(IMetaDataEmit2*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_custom_attribute_value : Proc(IMetaDataEmit2*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    define_field : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_property : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    define_param : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_field_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_property_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, Void*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_param_props : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    define_security_attribute_set : Proc(IMetaDataEmit2*, UInt32, Win32cr::System::WinRT::Metadata::COR_SECATTR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    apply_edit_and_continue : Proc(IMetaDataEmit2*, Void*, Win32cr::Foundation::HRESULT),
-    translate_sig_with_scope : Proc(IMetaDataEmit2*, Void*, Void*, UInt32, Void*, UInt8*, UInt32, Void*, Void*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_method_impl_flags : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_field_rva : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    merge : Proc(IMetaDataEmit2*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    merge_end : Proc(IMetaDataEmit2*, Win32cr::Foundation::HRESULT),
-    define_method_spec : Proc(IMetaDataEmit2*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_delta_save_size : Proc(IMetaDataEmit2*, Win32cr::System::WinRT::Metadata::CorSaveSize, UInt32*, Win32cr::Foundation::HRESULT),
-    save_delta : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    save_delta_to_stream : Proc(IMetaDataEmit2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    save_delta_to_memory : Proc(IMetaDataEmit2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    define_generic_param : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_generic_param_props : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    reset_enc_log : Proc(IMetaDataEmit2*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataEmit2Vtable
+    getter query_interface : Proc(IMetaDataEmit2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataEmit2*, UInt32)
+    getter release : Proc(IMetaDataEmit2*, UInt32)
+    getter set_module_props : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_to_stream : Proc(IMetaDataEmit2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_save_size : Proc(IMetaDataEmit2*, Win32cr::System::WinRT::Metadata::CorSaveSize, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_type_def : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_nested_type : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_handler : Proc(IMetaDataEmit2*, Void*, Win32cr::Foundation::HRESULT)
+    getter define_method : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_method_impl : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_type_ref_by_name : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_import_type : Proc(IMetaDataEmit2*, Void*, Void*, UInt32, Void*, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_member_ref : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_import_member : Proc(IMetaDataEmit2*, Void*, Void*, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_event : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_class_layout : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_class_layout : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_field_marshal : Proc(IMetaDataEmit2*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_field_marshal : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_permission_set : Proc(IMetaDataEmit2*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_rva : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_token_from_sig : Proc(IMetaDataEmit2*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_module_ref : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_parent : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_token_from_type_spec : Proc(IMetaDataEmit2*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter save_to_memory : Proc(IMetaDataEmit2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_user_string : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_token : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_method_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_type_def_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_event_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_permission_set_props : Proc(IMetaDataEmit2*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_pinvoke_map : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_pinvoke_map : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_pinvoke_map : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_custom_attribute : Proc(IMetaDataEmit2*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_custom_attribute_value : Proc(IMetaDataEmit2*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_field : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_property : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt8*, UInt32, UInt32, Void*, UInt32, UInt32, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_param : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_field_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_property_props : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, Void*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_param_props : Proc(IMetaDataEmit2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_security_attribute_set : Proc(IMetaDataEmit2*, UInt32, Win32cr::System::WinRT::Metadata::COR_SECATTR*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter apply_edit_and_continue : Proc(IMetaDataEmit2*, Void*, Win32cr::Foundation::HRESULT)
+    getter translate_sig_with_scope : Proc(IMetaDataEmit2*, Void*, Void*, UInt32, Void*, UInt8*, UInt32, Void*, Void*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_method_impl_flags : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_field_rva : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IMetaDataEmit2*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter merge_end : Proc(IMetaDataEmit2*, Win32cr::Foundation::HRESULT)
+    getter define_method_spec : Proc(IMetaDataEmit2*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_delta_save_size : Proc(IMetaDataEmit2*, Win32cr::System::WinRT::Metadata::CorSaveSize, UInt32*, Win32cr::Foundation::HRESULT)
+    getter save_delta : Proc(IMetaDataEmit2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_delta_to_stream : Proc(IMetaDataEmit2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_delta_to_memory : Proc(IMetaDataEmit2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter define_generic_param : Proc(IMetaDataEmit2*, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_generic_param_props : Proc(IMetaDataEmit2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset_enc_log : Proc(IMetaDataEmit2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_module_props, @save, @save_to_stream, @get_save_size, @define_type_def, @define_nested_type, @set_handler, @define_method, @define_method_impl, @define_type_ref_by_name, @define_import_type, @define_member_ref, @define_import_member, @define_event, @set_class_layout, @delete_class_layout, @set_field_marshal, @delete_field_marshal, @define_permission_set, @set_rva, @get_token_from_sig, @define_module_ref, @set_parent, @get_token_from_type_spec, @save_to_memory, @define_user_string, @delete_token, @set_method_props, @set_type_def_props, @set_event_props, @set_permission_set_props, @define_pinvoke_map, @set_pinvoke_map, @delete_pinvoke_map, @define_custom_attribute, @set_custom_attribute_value, @define_field, @define_property, @define_param, @set_field_props, @set_property_props, @set_param_props, @define_security_attribute_set, @apply_edit_and_continue, @translate_sig_with_scope, @set_method_impl_flags, @set_field_rva, @merge, @merge_end, @define_method_spec, @get_delta_save_size, @save_delta, @save_delta_to_stream, @save_delta_to_memory, @define_generic_param, @set_generic_param_props, @reset_enc_log)
+    end
+  end
 
   @[Extern]
-  record IMetaDataEmit2, lpVtbl : IMetaDataEmit2Vtable* do
+  struct IMetaDataEmit2
     GUID = LibC::GUID.new(0xf5dd9950_u32, 0xf693_u16, 0x42e6_u16, StaticArray[0x83_u8, 0xe_u8, 0x7b_u8, 0x83_u8, 0x3e_u8, 0x81_u8, 0x46_u8, 0xa9_u8])
+    getter lpVtbl : IMetaDataEmit2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataEmit2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1638,78 +1658,82 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataImportVtable,
-    query_interface : Proc(IMetaDataImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataImport*, UInt32),
-    release : Proc(IMetaDataImport*, UInt32),
-    close_enum : Proc(IMetaDataImport*, Void*, Void),
-    count_enum : Proc(IMetaDataImport*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset_enum : Proc(IMetaDataImport*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    enum_type_defs : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_interface_impls : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_type_refs : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_type_def_by_name : Proc(IMetaDataImport*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_scope_props : Proc(IMetaDataImport*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_module_from_scope : Proc(IMetaDataImport*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_def_props : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_interface_impl_props : Proc(IMetaDataImport*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_ref_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    resolve_type_ref : Proc(IMetaDataImport*, UInt32, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_members : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_members_with_name : Proc(IMetaDataImport*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_methods : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_methods_with_name : Proc(IMetaDataImport*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_fields : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_fields_with_name : Proc(IMetaDataImport*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_params : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_member_refs : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_method_impls : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_permission_sets : Proc(IMetaDataImport*, Void**, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_member : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_method : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_field : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_member_ref : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_method_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_member_ref_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_properties : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_events : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_method_semantics : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_method_semantics : Proc(IMetaDataImport*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_field_marshal : Proc(IMetaDataImport*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rva : Proc(IMetaDataImport*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_permission_set_props : Proc(IMetaDataImport*, UInt32, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sig_from_token : Proc(IMetaDataImport*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_ref_props : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_module_refs : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_spec_from_token : Proc(IMetaDataImport*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name_from_token : Proc(IMetaDataImport*, UInt32, Int8**, Win32cr::Foundation::HRESULT),
-    enum_unresolved_methods : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_user_string : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pinvoke_map : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_signatures : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_type_specs : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_user_strings : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_param_for_method_index : Proc(IMetaDataImport*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_custom_attributes : Proc(IMetaDataImport*, Void**, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_custom_attribute_props : Proc(IMetaDataImport*, UInt32, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    find_type_ref : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_member_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_field_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, Void**, UInt32*, UInt32*, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_param_props : Proc(IMetaDataImport*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_custom_attribute_by_name : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    is_valid_token : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::BOOL),
-    get_nested_class_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_native_call_conv_from_sig : Proc(IMetaDataImport*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_global : Proc(IMetaDataImport*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataImportVtable
+    getter query_interface : Proc(IMetaDataImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataImport*, UInt32)
+    getter release : Proc(IMetaDataImport*, UInt32)
+    getter close_enum : Proc(IMetaDataImport*, Void*, Void)
+    getter count_enum : Proc(IMetaDataImport*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset_enum : Proc(IMetaDataImport*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_type_defs : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_interface_impls : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_type_refs : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_type_def_by_name : Proc(IMetaDataImport*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_scope_props : Proc(IMetaDataImport*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_module_from_scope : Proc(IMetaDataImport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_def_props : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_interface_impl_props : Proc(IMetaDataImport*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_ref_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter resolve_type_ref : Proc(IMetaDataImport*, UInt32, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_members : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_members_with_name : Proc(IMetaDataImport*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_methods : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_methods_with_name : Proc(IMetaDataImport*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_fields : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_fields_with_name : Proc(IMetaDataImport*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_params : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_member_refs : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_method_impls : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_permission_sets : Proc(IMetaDataImport*, Void**, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_member : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_method : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_field : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_member_ref : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_method_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_member_ref_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_properties : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_events : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_method_semantics : Proc(IMetaDataImport*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_method_semantics : Proc(IMetaDataImport*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_field_marshal : Proc(IMetaDataImport*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rva : Proc(IMetaDataImport*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_permission_set_props : Proc(IMetaDataImport*, UInt32, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sig_from_token : Proc(IMetaDataImport*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_ref_props : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_module_refs : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_spec_from_token : Proc(IMetaDataImport*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name_from_token : Proc(IMetaDataImport*, UInt32, Int8**, Win32cr::Foundation::HRESULT)
+    getter enum_unresolved_methods : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_user_string : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pinvoke_map : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_signatures : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_type_specs : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_user_strings : Proc(IMetaDataImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_param_for_method_index : Proc(IMetaDataImport*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_custom_attributes : Proc(IMetaDataImport*, Void**, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_custom_attribute_props : Proc(IMetaDataImport*, UInt32, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_type_ref : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_member_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_field_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, Void**, UInt32*, UInt32*, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_param_props : Proc(IMetaDataImport*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_custom_attribute_by_name : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::PWSTR, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_valid_token : Proc(IMetaDataImport*, UInt32, Win32cr::Foundation::BOOL)
+    getter get_nested_class_props : Proc(IMetaDataImport*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_native_call_conv_from_sig : Proc(IMetaDataImport*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_global : Proc(IMetaDataImport*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @close_enum, @count_enum, @reset_enum, @enum_type_defs, @enum_interface_impls, @enum_type_refs, @find_type_def_by_name, @get_scope_props, @get_module_from_scope, @get_type_def_props, @get_interface_impl_props, @get_type_ref_props, @resolve_type_ref, @enum_members, @enum_members_with_name, @enum_methods, @enum_methods_with_name, @enum_fields, @enum_fields_with_name, @enum_params, @enum_member_refs, @enum_method_impls, @enum_permission_sets, @find_member, @find_method, @find_field, @find_member_ref, @get_method_props, @get_member_ref_props, @enum_properties, @enum_events, @get_event_props, @enum_method_semantics, @get_method_semantics, @get_class_layout, @get_field_marshal, @get_rva, @get_permission_set_props, @get_sig_from_token, @get_module_ref_props, @enum_module_refs, @get_type_spec_from_token, @get_name_from_token, @enum_unresolved_methods, @get_user_string, @get_pinvoke_map, @enum_signatures, @enum_type_specs, @enum_user_strings, @get_param_for_method_index, @enum_custom_attributes, @get_custom_attribute_props, @find_type_ref, @get_member_props, @get_field_props, @get_property_props, @get_param_props, @get_custom_attribute_by_name, @is_valid_token, @get_nested_class_props, @get_native_call_conv_from_sig, @is_global)
+    end
+  end
 
   @[Extern]
-  record IMetaDataImport, lpVtbl : IMetaDataImportVtable* do
+  struct IMetaDataImport
     GUID = LibC::GUID.new(0x7dac8207_u32, 0xd3ae_u16, 0x4c75_u16, StaticArray[0x9b_u8, 0x67_u8, 0x92_u8, 0x80_u8, 0x1a_u8, 0x49_u8, 0x7d_u8, 0x44_u8])
+    getter lpVtbl : IMetaDataImportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataImport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1909,86 +1933,90 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataImport2Vtable,
-    query_interface : Proc(IMetaDataImport2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataImport2*, UInt32),
-    release : Proc(IMetaDataImport2*, UInt32),
-    close_enum : Proc(IMetaDataImport2*, Void*, Void),
-    count_enum : Proc(IMetaDataImport2*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset_enum : Proc(IMetaDataImport2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    enum_type_defs : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_interface_impls : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_type_refs : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_type_def_by_name : Proc(IMetaDataImport2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_scope_props : Proc(IMetaDataImport2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_module_from_scope : Proc(IMetaDataImport2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_def_props : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_interface_impl_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_ref_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    resolve_type_ref : Proc(IMetaDataImport2*, UInt32, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_members : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_members_with_name : Proc(IMetaDataImport2*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_methods : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_methods_with_name : Proc(IMetaDataImport2*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_fields : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_fields_with_name : Proc(IMetaDataImport2*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_params : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_member_refs : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_method_impls : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_permission_sets : Proc(IMetaDataImport2*, Void**, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_member : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_method : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_field : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_member_ref : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_method_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_member_ref_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_properties : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_events : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_method_semantics : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_method_semantics : Proc(IMetaDataImport2*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_class_layout : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_field_marshal : Proc(IMetaDataImport2*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_rva : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_permission_set_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sig_from_token : Proc(IMetaDataImport2*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_module_ref_props : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_module_refs : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_spec_from_token : Proc(IMetaDataImport2*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name_from_token : Proc(IMetaDataImport2*, UInt32, Int8**, Win32cr::Foundation::HRESULT),
-    enum_unresolved_methods : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_user_string : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pinvoke_map : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_signatures : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_type_specs : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_user_strings : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_param_for_method_index : Proc(IMetaDataImport2*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_custom_attributes : Proc(IMetaDataImport2*, Void**, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_custom_attribute_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    find_type_ref : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_member_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_field_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, Void**, UInt32*, UInt32*, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_param_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_custom_attribute_by_name : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    is_valid_token : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::BOOL),
-    get_nested_class_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_native_call_conv_from_sig : Proc(IMetaDataImport2*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_global : Proc(IMetaDataImport2*, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    enum_generic_params : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_generic_param_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_method_spec_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_generic_param_constraints : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_generic_param_constraint_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pe_kind : Proc(IMetaDataImport2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_version_string : Proc(IMetaDataImport2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_method_specs : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataImport2Vtable
+    getter query_interface : Proc(IMetaDataImport2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataImport2*, UInt32)
+    getter release : Proc(IMetaDataImport2*, UInt32)
+    getter close_enum : Proc(IMetaDataImport2*, Void*, Void)
+    getter count_enum : Proc(IMetaDataImport2*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset_enum : Proc(IMetaDataImport2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_type_defs : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_interface_impls : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_type_refs : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_type_def_by_name : Proc(IMetaDataImport2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_scope_props : Proc(IMetaDataImport2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_module_from_scope : Proc(IMetaDataImport2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_def_props : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_interface_impl_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_ref_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter resolve_type_ref : Proc(IMetaDataImport2*, UInt32, LibC::GUID*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_members : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_members_with_name : Proc(IMetaDataImport2*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_methods : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_methods_with_name : Proc(IMetaDataImport2*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_fields : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_fields_with_name : Proc(IMetaDataImport2*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_params : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_member_refs : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_method_impls : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_permission_sets : Proc(IMetaDataImport2*, Void**, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_member : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_method : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_field : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_member_ref : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_method_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_member_ref_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_properties : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_events : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_method_semantics : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_method_semantics : Proc(IMetaDataImport2*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_class_layout : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::System::WinRT::Metadata::COR_FIELD_OFFSET*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_field_marshal : Proc(IMetaDataImport2*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_rva : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_permission_set_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sig_from_token : Proc(IMetaDataImport2*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_module_ref_props : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_module_refs : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_spec_from_token : Proc(IMetaDataImport2*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name_from_token : Proc(IMetaDataImport2*, UInt32, Int8**, Win32cr::Foundation::HRESULT)
+    getter enum_unresolved_methods : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_user_string : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pinvoke_map : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_signatures : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_type_specs : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_user_strings : Proc(IMetaDataImport2*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_param_for_method_index : Proc(IMetaDataImport2*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_custom_attributes : Proc(IMetaDataImport2*, Void**, UInt32, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_custom_attribute_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_type_ref : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_member_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_field_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt8**, UInt32*, UInt32*, Void**, UInt32*, UInt32*, UInt32*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_param_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_custom_attribute_by_name : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::PWSTR, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_valid_token : Proc(IMetaDataImport2*, UInt32, Win32cr::Foundation::BOOL)
+    getter get_nested_class_props : Proc(IMetaDataImport2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_native_call_conv_from_sig : Proc(IMetaDataImport2*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_global : Proc(IMetaDataImport2*, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter enum_generic_params : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_generic_param_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_method_spec_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_generic_param_constraints : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_generic_param_constraint_props : Proc(IMetaDataImport2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pe_kind : Proc(IMetaDataImport2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_version_string : Proc(IMetaDataImport2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_method_specs : Proc(IMetaDataImport2*, Void**, UInt32, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @close_enum, @count_enum, @reset_enum, @enum_type_defs, @enum_interface_impls, @enum_type_refs, @find_type_def_by_name, @get_scope_props, @get_module_from_scope, @get_type_def_props, @get_interface_impl_props, @get_type_ref_props, @resolve_type_ref, @enum_members, @enum_members_with_name, @enum_methods, @enum_methods_with_name, @enum_fields, @enum_fields_with_name, @enum_params, @enum_member_refs, @enum_method_impls, @enum_permission_sets, @find_member, @find_method, @find_field, @find_member_ref, @get_method_props, @get_member_ref_props, @enum_properties, @enum_events, @get_event_props, @enum_method_semantics, @get_method_semantics, @get_class_layout, @get_field_marshal, @get_rva, @get_permission_set_props, @get_sig_from_token, @get_module_ref_props, @enum_module_refs, @get_type_spec_from_token, @get_name_from_token, @enum_unresolved_methods, @get_user_string, @get_pinvoke_map, @enum_signatures, @enum_type_specs, @enum_user_strings, @get_param_for_method_index, @enum_custom_attributes, @get_custom_attribute_props, @find_type_ref, @get_member_props, @get_field_props, @get_property_props, @get_param_props, @get_custom_attribute_by_name, @is_valid_token, @get_nested_class_props, @get_native_call_conv_from_sig, @is_global, @enum_generic_params, @get_generic_param_props, @get_method_spec_props, @enum_generic_param_constraints, @get_generic_param_constraint_props, @get_pe_kind, @get_version_string, @enum_method_specs)
+    end
+  end
 
   @[Extern]
-  record IMetaDataImport2, lpVtbl : IMetaDataImport2Vtable* do
+  struct IMetaDataImport2
     GUID = LibC::GUID.new(0xfce5efa0_u32, 0x8bba_u16, 0x4f8e_u16, StaticArray[0xa0_u8, 0x36_u8, 0x8f_u8, 0x20_u8, 0x22_u8, 0xb0_u8, 0x84_u8, 0x66_u8])
+    getter lpVtbl : IMetaDataImport2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataImport2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2212,19 +2240,23 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataFilterVtable,
-    query_interface : Proc(IMetaDataFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataFilter*, UInt32),
-    release : Proc(IMetaDataFilter*, UInt32),
-    unmark_all : Proc(IMetaDataFilter*, Win32cr::Foundation::HRESULT),
-    mark_token : Proc(IMetaDataFilter*, UInt32, Win32cr::Foundation::HRESULT),
-    is_token_marked : Proc(IMetaDataFilter*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataFilterVtable
+    getter query_interface : Proc(IMetaDataFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataFilter*, UInt32)
+    getter release : Proc(IMetaDataFilter*, UInt32)
+    getter unmark_all : Proc(IMetaDataFilter*, Win32cr::Foundation::HRESULT)
+    getter mark_token : Proc(IMetaDataFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_token_marked : Proc(IMetaDataFilter*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @unmark_all, @mark_token, @is_token_marked)
+    end
+  end
 
   @[Extern]
-  record IMetaDataFilter, lpVtbl : IMetaDataFilterVtable* do
+  struct IMetaDataFilter
     GUID = LibC::GUID.new(0xd0e80dd1_u32, 0x12d4_u16, 0x11d3_u16, StaticArray[0xb3_u8, 0x9d_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xf8_u8, 0x17_u8, 0x95_u8])
+    getter lpVtbl : IMetaDataFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2247,17 +2279,21 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IHostFilterVtable,
-    query_interface : Proc(IHostFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHostFilter*, UInt32),
-    release : Proc(IHostFilter*, UInt32),
-    mark_token : Proc(IHostFilter*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IHostFilterVtable
+    getter query_interface : Proc(IHostFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHostFilter*, UInt32)
+    getter release : Proc(IHostFilter*, UInt32)
+    getter mark_token : Proc(IHostFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @mark_token)
+    end
+  end
 
   @[Extern]
-  record IHostFilter, lpVtbl : IHostFilterVtable* do
+  struct IHostFilter
     GUID = LibC::GUID.new(0xd0e80dd3_u32, 0x12d4_u16, 0x11d3_u16, StaticArray[0xb3_u8, 0x9d_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xf8_u8, 0x17_u8, 0x95_u8])
+    getter lpVtbl : IHostFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHostFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2274,26 +2310,30 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataAssemblyEmitVtable,
-    query_interface : Proc(IMetaDataAssemblyEmit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataAssemblyEmit*, UInt32),
-    release : Proc(IMetaDataAssemblyEmit*, UInt32),
-    define_assembly : Proc(IMetaDataAssemblyEmit*, Void*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_assembly_ref : Proc(IMetaDataAssemblyEmit*, Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, Void*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_file : Proc(IMetaDataAssemblyEmit*, Win32cr::Foundation::PWSTR, Void*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_exported_type : Proc(IMetaDataAssemblyEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    define_manifest_resource : Proc(IMetaDataAssemblyEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_assembly_props : Proc(IMetaDataAssemblyEmit*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, UInt32, Win32cr::Foundation::HRESULT),
-    set_assembly_ref_props : Proc(IMetaDataAssemblyEmit*, UInt32, Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_file_props : Proc(IMetaDataAssemblyEmit*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_exported_type_props : Proc(IMetaDataAssemblyEmit*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_manifest_resource_props : Proc(IMetaDataAssemblyEmit*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataAssemblyEmitVtable
+    getter query_interface : Proc(IMetaDataAssemblyEmit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataAssemblyEmit*, UInt32)
+    getter release : Proc(IMetaDataAssemblyEmit*, UInt32)
+    getter define_assembly : Proc(IMetaDataAssemblyEmit*, Void*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_assembly_ref : Proc(IMetaDataAssemblyEmit*, Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, Void*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_file : Proc(IMetaDataAssemblyEmit*, Win32cr::Foundation::PWSTR, Void*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_exported_type : Proc(IMetaDataAssemblyEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter define_manifest_resource : Proc(IMetaDataAssemblyEmit*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_assembly_props : Proc(IMetaDataAssemblyEmit*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_assembly_ref_props : Proc(IMetaDataAssemblyEmit*, UInt32, Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_file_props : Proc(IMetaDataAssemblyEmit*, UInt32, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_exported_type_props : Proc(IMetaDataAssemblyEmit*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_manifest_resource_props : Proc(IMetaDataAssemblyEmit*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @define_assembly, @define_assembly_ref, @define_file, @define_exported_type, @define_manifest_resource, @set_assembly_props, @set_assembly_ref_props, @set_file_props, @set_exported_type_props, @set_manifest_resource_props)
+    end
+  end
 
   @[Extern]
-  record IMetaDataAssemblyEmit, lpVtbl : IMetaDataAssemblyEmitVtable* do
+  struct IMetaDataAssemblyEmit
     GUID = LibC::GUID.new(0x211ef15b_u32, 0x5317_u16, 0x4438_u16, StaticArray[0xb1_u8, 0x96_u8, 0xde_u8, 0xc8_u8, 0x7b_u8, 0x88_u8, 0x76_u8, 0x93_u8])
+    getter lpVtbl : IMetaDataAssemblyEmitVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataAssemblyEmit*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2337,30 +2377,34 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataAssemblyImportVtable,
-    query_interface : Proc(IMetaDataAssemblyImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataAssemblyImport*, UInt32),
-    release : Proc(IMetaDataAssemblyImport*, UInt32),
-    get_assembly_props : Proc(IMetaDataAssemblyImport*, UInt32, Void**, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_assembly_ref_props : Proc(IMetaDataAssemblyImport*, UInt32, Void**, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_file_props : Proc(IMetaDataAssemblyImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_exported_type_props : Proc(IMetaDataAssemblyImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_manifest_resource_props : Proc(IMetaDataAssemblyImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_assembly_refs : Proc(IMetaDataAssemblyImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_files : Proc(IMetaDataAssemblyImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_exported_types : Proc(IMetaDataAssemblyImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_manifest_resources : Proc(IMetaDataAssemblyImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_assembly_from_scope : Proc(IMetaDataAssemblyImport*, UInt32*, Win32cr::Foundation::HRESULT),
-    find_exported_type_by_name : Proc(IMetaDataAssemblyImport*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_manifest_resource_by_name : Proc(IMetaDataAssemblyImport*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    close_enum : Proc(IMetaDataAssemblyImport*, Void*, Void),
-    find_assemblies_by_name : Proc(IMetaDataAssemblyImport*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataAssemblyImportVtable
+    getter query_interface : Proc(IMetaDataAssemblyImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataAssemblyImport*, UInt32)
+    getter release : Proc(IMetaDataAssemblyImport*, UInt32)
+    getter get_assembly_props : Proc(IMetaDataAssemblyImport*, UInt32, Void**, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_ref_props : Proc(IMetaDataAssemblyImport*, UInt32, Void**, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::System::WinRT::Metadata::ASSEMBLYMETADATA*, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_file_props : Proc(IMetaDataAssemblyImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Void**, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_exported_type_props : Proc(IMetaDataAssemblyImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_manifest_resource_props : Proc(IMetaDataAssemblyImport*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_assembly_refs : Proc(IMetaDataAssemblyImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_files : Proc(IMetaDataAssemblyImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_exported_types : Proc(IMetaDataAssemblyImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_manifest_resources : Proc(IMetaDataAssemblyImport*, Void**, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_assembly_from_scope : Proc(IMetaDataAssemblyImport*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_exported_type_by_name : Proc(IMetaDataAssemblyImport*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_manifest_resource_by_name : Proc(IMetaDataAssemblyImport*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close_enum : Proc(IMetaDataAssemblyImport*, Void*, Void)
+    getter find_assemblies_by_name : Proc(IMetaDataAssemblyImport*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_assembly_props, @get_assembly_ref_props, @get_file_props, @get_exported_type_props, @get_manifest_resource_props, @enum_assembly_refs, @enum_files, @enum_exported_types, @enum_manifest_resources, @get_assembly_from_scope, @find_exported_type_by_name, @find_manifest_resource_by_name, @close_enum, @find_assemblies_by_name)
+    end
+  end
 
   @[Extern]
-  record IMetaDataAssemblyImport, lpVtbl : IMetaDataAssemblyImportVtable* do
+  struct IMetaDataAssemblyImport
     GUID = LibC::GUID.new(0xee62470b_u32, 0xe94b_u16, 0x424e_u16, StaticArray[0x9b_u8, 0x7c_u8, 0x2f_u8, 0x0_u8, 0xc9_u8, 0x24_u8, 0x9f_u8, 0x93_u8])
+    getter lpVtbl : IMetaDataAssemblyImportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataAssemblyImport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2416,18 +2460,22 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataValidateVtable,
-    query_interface : Proc(IMetaDataValidate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataValidate*, UInt32),
-    release : Proc(IMetaDataValidate*, UInt32),
-    validator_init : Proc(IMetaDataValidate*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    validate_meta_data : Proc(IMetaDataValidate*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataValidateVtable
+    getter query_interface : Proc(IMetaDataValidate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataValidate*, UInt32)
+    getter release : Proc(IMetaDataValidate*, UInt32)
+    getter validator_init : Proc(IMetaDataValidate*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter validate_meta_data : Proc(IMetaDataValidate*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @validator_init, @validate_meta_data)
+    end
+  end
 
   @[Extern]
-  record IMetaDataValidate, lpVtbl : IMetaDataValidateVtable* do
+  struct IMetaDataValidate
     GUID = LibC::GUID.new(0x4709c9c6_u32, 0x81ff_u16, 0x11d3_u16, StaticArray[0x9f_u8, 0xc7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xa0_u8, 0xa3_u8])
+    getter lpVtbl : IMetaDataValidateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataValidate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2447,25 +2495,29 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataDispenserExVtable,
-    query_interface : Proc(IMetaDataDispenserEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataDispenserEx*, UInt32),
-    release : Proc(IMetaDataDispenserEx*, UInt32),
-    define_scope : Proc(IMetaDataDispenserEx*, LibC::GUID*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_scope : Proc(IMetaDataDispenserEx*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_scope_on_memory : Proc(IMetaDataDispenserEx*, Void*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_option : Proc(IMetaDataDispenserEx*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_option : Proc(IMetaDataDispenserEx*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    open_scope_on_i_type_info : Proc(IMetaDataDispenserEx*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_cor_system_directory : Proc(IMetaDataDispenserEx*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_assembly : Proc(IMetaDataDispenserEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    find_assembly_module : Proc(IMetaDataDispenserEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataDispenserExVtable
+    getter query_interface : Proc(IMetaDataDispenserEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataDispenserEx*, UInt32)
+    getter release : Proc(IMetaDataDispenserEx*, UInt32)
+    getter define_scope : Proc(IMetaDataDispenserEx*, LibC::GUID*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_scope : Proc(IMetaDataDispenserEx*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_scope_on_memory : Proc(IMetaDataDispenserEx*, Void*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_option : Proc(IMetaDataDispenserEx*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_option : Proc(IMetaDataDispenserEx*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter open_scope_on_i_type_info : Proc(IMetaDataDispenserEx*, Void*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_cor_system_directory : Proc(IMetaDataDispenserEx*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_assembly : Proc(IMetaDataDispenserEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_assembly_module : Proc(IMetaDataDispenserEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @define_scope, @open_scope, @open_scope_on_memory, @set_option, @get_option, @open_scope_on_i_type_info, @get_cor_system_directory, @find_assembly, @find_assembly_module)
+    end
+  end
 
   @[Extern]
-  record IMetaDataDispenserEx, lpVtbl : IMetaDataDispenserExVtable* do
+  struct IMetaDataDispenserEx
     GUID = LibC::GUID.new(0x31bcfce2_u32, 0xdafb_u16, 0x11d2_u16, StaticArray[0x9f_u8, 0x81_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xa0_u8, 0xa3_u8])
+    getter lpVtbl : IMetaDataDispenserExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataDispenserEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2506,31 +2558,35 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record ICeeGenVtable,
-    query_interface : Proc(ICeeGen*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICeeGen*, UInt32),
-    release : Proc(ICeeGen*, UInt32),
-    emit_string : Proc(ICeeGen*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(ICeeGen*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    allocate_method_buffer : Proc(ICeeGen*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_method_buffer : Proc(ICeeGen*, UInt32, UInt8**, Win32cr::Foundation::HRESULT),
-    get_i_map_token_iface : Proc(ICeeGen*, Void**, Win32cr::Foundation::HRESULT),
-    generate_cee_file : Proc(ICeeGen*, Win32cr::Foundation::HRESULT),
-    get_il_section : Proc(ICeeGen*, Void**, Win32cr::Foundation::HRESULT),
-    get_string_section : Proc(ICeeGen*, Void**, Win32cr::Foundation::HRESULT),
-    add_section_reloc : Proc(ICeeGen*, Void*, UInt32, Void*, Win32cr::System::WinRT::Metadata::CeeSectionRelocType, Win32cr::Foundation::HRESULT),
-    get_section_create : Proc(ICeeGen*, Win32cr::Foundation::PSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_section_data_len : Proc(ICeeGen*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_section_block : Proc(ICeeGen*, Void*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    truncate_section : Proc(ICeeGen*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    generate_cee_memory_image : Proc(ICeeGen*, Void**, Win32cr::Foundation::HRESULT),
-    compute_pointer : Proc(ICeeGen*, Void*, UInt32, UInt8**, Win32cr::Foundation::HRESULT)
-
+  struct ICeeGenVtable
+    getter query_interface : Proc(ICeeGen*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICeeGen*, UInt32)
+    getter release : Proc(ICeeGen*, UInt32)
+    getter emit_string : Proc(ICeeGen*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(ICeeGen*, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter allocate_method_buffer : Proc(ICeeGen*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_method_buffer : Proc(ICeeGen*, UInt32, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_i_map_token_iface : Proc(ICeeGen*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_cee_file : Proc(ICeeGen*, Win32cr::Foundation::HRESULT)
+    getter get_il_section : Proc(ICeeGen*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_string_section : Proc(ICeeGen*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_section_reloc : Proc(ICeeGen*, Void*, UInt32, Void*, Win32cr::System::WinRT::Metadata::CeeSectionRelocType, Win32cr::Foundation::HRESULT)
+    getter get_section_create : Proc(ICeeGen*, Win32cr::Foundation::PSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_section_data_len : Proc(ICeeGen*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_section_block : Proc(ICeeGen*, Void*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter truncate_section : Proc(ICeeGen*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter generate_cee_memory_image : Proc(ICeeGen*, Void**, Win32cr::Foundation::HRESULT)
+    getter compute_pointer : Proc(ICeeGen*, Void*, UInt32, UInt8**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @emit_string, @get_string, @allocate_method_buffer, @get_method_buffer, @get_i_map_token_iface, @generate_cee_file, @get_il_section, @get_string_section, @add_section_reloc, @get_section_create, @get_section_data_len, @get_section_block, @truncate_section, @generate_cee_memory_image, @compute_pointer)
+    end
+  end
 
   @[Extern]
-  record ICeeGen, lpVtbl : ICeeGenVtable* do
+  struct ICeeGen
     GUID = LibC::GUID.new(0x7ed1bdff_u32, 0x8e36_u16, 0x11d2_u16, StaticArray[0x9c_u8, 0x56_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xb7_u8, 0xcc_u8, 0x45_u8])
+    getter lpVtbl : ICeeGenVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICeeGen*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2589,35 +2645,39 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataTablesVtable,
-    query_interface : Proc(IMetaDataTables*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataTables*, UInt32),
-    release : Proc(IMetaDataTables*, UInt32),
-    get_string_heap_size : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_blob_heap_size : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_guid_heap_size : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_user_string_heap_size : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_num_tables : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_table_index : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_table_info : Proc(IMetaDataTables*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Int8**, Win32cr::Foundation::HRESULT),
-    get_column_info : Proc(IMetaDataTables*, UInt32, UInt32, UInt32*, UInt32*, UInt32*, Int8**, Win32cr::Foundation::HRESULT),
-    get_coded_token_info : Proc(IMetaDataTables*, UInt32, UInt32*, UInt32**, Int8**, Win32cr::Foundation::HRESULT),
-    get_row : Proc(IMetaDataTables*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_column : Proc(IMetaDataTables*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(IMetaDataTables*, UInt32, Int8**, Win32cr::Foundation::HRESULT),
-    get_blob : Proc(IMetaDataTables*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(IMetaDataTables*, UInt32, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_user_string : Proc(IMetaDataTables*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_next_string : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_next_blob : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_next_guid : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_next_user_string : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataTablesVtable
+    getter query_interface : Proc(IMetaDataTables*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataTables*, UInt32)
+    getter release : Proc(IMetaDataTables*, UInt32)
+    getter get_string_heap_size : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_blob_heap_size : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_guid_heap_size : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_user_string_heap_size : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_num_tables : Proc(IMetaDataTables*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_table_index : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_table_info : Proc(IMetaDataTables*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_column_info : Proc(IMetaDataTables*, UInt32, UInt32, UInt32*, UInt32*, UInt32*, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_coded_token_info : Proc(IMetaDataTables*, UInt32, UInt32*, UInt32**, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_row : Proc(IMetaDataTables*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_column : Proc(IMetaDataTables*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(IMetaDataTables*, UInt32, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_blob : Proc(IMetaDataTables*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(IMetaDataTables*, UInt32, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_user_string : Proc(IMetaDataTables*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next_string : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_next_blob : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_next_guid : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_next_user_string : Proc(IMetaDataTables*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_string_heap_size, @get_blob_heap_size, @get_guid_heap_size, @get_user_string_heap_size, @get_num_tables, @get_table_index, @get_table_info, @get_column_info, @get_coded_token_info, @get_row, @get_column, @get_string, @get_blob, @get_guid, @get_user_string, @get_next_string, @get_next_blob, @get_next_guid, @get_next_user_string)
+    end
+  end
 
   @[Extern]
-  record IMetaDataTables, lpVtbl : IMetaDataTablesVtable* do
+  struct IMetaDataTables
     GUID = LibC::GUID.new(0xd8f579ab_u32, 0x402d_u16, 0x4b8e_u16, StaticArray[0x82_u8, 0xd9_u8, 0x5d_u8, 0x63_u8, 0xb1_u8, 0x6_u8, 0x5c_u8, 0x68_u8])
+    getter lpVtbl : IMetaDataTablesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataTables*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2688,37 +2748,41 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataTables2Vtable,
-    query_interface : Proc(IMetaDataTables2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataTables2*, UInt32),
-    release : Proc(IMetaDataTables2*, UInt32),
-    get_string_heap_size : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_blob_heap_size : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_guid_heap_size : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_user_string_heap_size : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_num_tables : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_table_index : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_table_info : Proc(IMetaDataTables2*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Int8**, Win32cr::Foundation::HRESULT),
-    get_column_info : Proc(IMetaDataTables2*, UInt32, UInt32, UInt32*, UInt32*, UInt32*, Int8**, Win32cr::Foundation::HRESULT),
-    get_coded_token_info : Proc(IMetaDataTables2*, UInt32, UInt32*, UInt32**, Int8**, Win32cr::Foundation::HRESULT),
-    get_row : Proc(IMetaDataTables2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_column : Proc(IMetaDataTables2*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_string : Proc(IMetaDataTables2*, UInt32, Int8**, Win32cr::Foundation::HRESULT),
-    get_blob : Proc(IMetaDataTables2*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_guid : Proc(IMetaDataTables2*, UInt32, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_user_string : Proc(IMetaDataTables2*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_next_string : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_next_blob : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_next_guid : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_next_user_string : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_meta_data_storage : Proc(IMetaDataTables2*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_meta_data_stream_info : Proc(IMetaDataTables2*, UInt32, Int8**, Void**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataTables2Vtable
+    getter query_interface : Proc(IMetaDataTables2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataTables2*, UInt32)
+    getter release : Proc(IMetaDataTables2*, UInt32)
+    getter get_string_heap_size : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_blob_heap_size : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_guid_heap_size : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_user_string_heap_size : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_num_tables : Proc(IMetaDataTables2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_table_index : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_table_info : Proc(IMetaDataTables2*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_column_info : Proc(IMetaDataTables2*, UInt32, UInt32, UInt32*, UInt32*, UInt32*, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_coded_token_info : Proc(IMetaDataTables2*, UInt32, UInt32*, UInt32**, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_row : Proc(IMetaDataTables2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_column : Proc(IMetaDataTables2*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_string : Proc(IMetaDataTables2*, UInt32, Int8**, Win32cr::Foundation::HRESULT)
+    getter get_blob : Proc(IMetaDataTables2*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_guid : Proc(IMetaDataTables2*, UInt32, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_user_string : Proc(IMetaDataTables2*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next_string : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_next_blob : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_next_guid : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_next_user_string : Proc(IMetaDataTables2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_meta_data_storage : Proc(IMetaDataTables2*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_meta_data_stream_info : Proc(IMetaDataTables2*, UInt32, Int8**, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_string_heap_size, @get_blob_heap_size, @get_guid_heap_size, @get_user_string_heap_size, @get_num_tables, @get_table_index, @get_table_info, @get_column_info, @get_coded_token_info, @get_row, @get_column, @get_string, @get_blob, @get_guid, @get_user_string, @get_next_string, @get_next_blob, @get_next_guid, @get_next_user_string, @get_meta_data_storage, @get_meta_data_stream_info)
+    end
+  end
 
   @[Extern]
-  record IMetaDataTables2, lpVtbl : IMetaDataTables2Vtable* do
+  struct IMetaDataTables2
     GUID = LibC::GUID.new(0xbadb5f70_u32, 0x58da_u16, 0x43a9_u16, StaticArray[0xa1_u8, 0xc6_u8, 0xd7_u8, 0x48_u8, 0x19_u8, 0xf1_u8, 0x9b_u8, 0x15_u8])
+    getter lpVtbl : IMetaDataTables2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataTables2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2795,17 +2859,21 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataInfoVtable,
-    query_interface : Proc(IMetaDataInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataInfo*, UInt32),
-    release : Proc(IMetaDataInfo*, UInt32),
-    get_file_mapping : Proc(IMetaDataInfo*, Void**, UInt64*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataInfoVtable
+    getter query_interface : Proc(IMetaDataInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataInfo*, UInt32)
+    getter release : Proc(IMetaDataInfo*, UInt32)
+    getter get_file_mapping : Proc(IMetaDataInfo*, Void**, UInt64*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_file_mapping)
+    end
+  end
 
   @[Extern]
-  record IMetaDataInfo, lpVtbl : IMetaDataInfoVtable* do
+  struct IMetaDataInfo
     GUID = LibC::GUID.new(0x7998ea64_u32, 0x7f95_u16, 0x48b8_u16, StaticArray[0x86_u8, 0xfc_u8, 0x17_u8, 0xca_u8, 0xf4_u8, 0x8b_u8, 0xf5_u8, 0xcb_u8])
+    getter lpVtbl : IMetaDataInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2822,17 +2890,21 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IMetaDataWinMDImportVtable,
-    query_interface : Proc(IMetaDataWinMDImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMetaDataWinMDImport*, UInt32),
-    release : Proc(IMetaDataWinMDImport*, UInt32),
-    get_untransformed_type_ref_props : Proc(IMetaDataWinMDImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMetaDataWinMDImportVtable
+    getter query_interface : Proc(IMetaDataWinMDImport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMetaDataWinMDImport*, UInt32)
+    getter release : Proc(IMetaDataWinMDImport*, UInt32)
+    getter get_untransformed_type_ref_props : Proc(IMetaDataWinMDImport*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_untransformed_type_ref_props)
+    end
+  end
 
   @[Extern]
-  record IMetaDataWinMDImport, lpVtbl : IMetaDataWinMDImportVtable* do
+  struct IMetaDataWinMDImport
     GUID = LibC::GUID.new(0x969ea0c5_u32, 0x964e_u16, 0x411b_u16, StaticArray[0xa8_u8, 0x7_u8, 0xb0_u8, 0xf3_u8, 0xc2_u8, 0xdf_u8, 0xcb_u8, 0xd4_u8])
+    getter lpVtbl : IMetaDataWinMDImportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMetaDataWinMDImport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2849,23 +2921,27 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IRoSimpleMetaDataBuilderVtable,
-    set_win_rt_interface : Proc(IRoSimpleMetaDataBuilder*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    set_delegate : Proc(IRoSimpleMetaDataBuilder*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    set_interface_group_simple_default : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_interface_group_parameterized_default : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_runtime_class_simple_default : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_runtime_class_parameterized_default : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_struct : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_enum : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_parameterized_interface : Proc(IRoSimpleMetaDataBuilder*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT),
-    set_parameterized_delegate : Proc(IRoSimpleMetaDataBuilder*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IRoSimpleMetaDataBuilderVtable
+    getter set_win_rt_interface : Proc(IRoSimpleMetaDataBuilder*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter set_delegate : Proc(IRoSimpleMetaDataBuilder*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter set_interface_group_simple_default : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_interface_group_parameterized_default : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_runtime_class_simple_default : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_runtime_class_parameterized_default : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_struct : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_enum : Proc(IRoSimpleMetaDataBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_parameterized_interface : Proc(IRoSimpleMetaDataBuilder*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_parameterized_delegate : Proc(IRoSimpleMetaDataBuilder*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@set_win_rt_interface, @set_delegate, @set_interface_group_simple_default, @set_interface_group_parameterized_default, @set_runtime_class_simple_default, @set_runtime_class_parameterized_default, @set_struct, @set_enum, @set_parameterized_interface, @set_parameterized_delegate)
+    end
+  end
 
   @[Extern]
-  record IRoSimpleMetaDataBuilder, lpVtbl : IRoSimpleMetaDataBuilderVtable* do
+  struct IRoSimpleMetaDataBuilder
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IRoSimpleMetaDataBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def set_win_rt_interface(this : IRoSimpleMetaDataBuilder*, iid : LibC::GUID) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_win_rt_interface.call(this, iid)
     end
@@ -2900,14 +2976,18 @@ module Win32cr::System::WinRT::Metadata
   end
 
   @[Extern]
-
-  record IRoMetaDataLocatorVtable,
-    locate : Proc(IRoMetaDataLocator*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRoMetaDataLocatorVtable
+    getter locate : Proc(IRoMetaDataLocator*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@locate)
+    end
+  end
 
   @[Extern]
-  record IRoMetaDataLocator, lpVtbl : IRoMetaDataLocatorVtable* do
+  struct IRoMetaDataLocator
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IRoMetaDataLocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def locate(this : IRoMetaDataLocator*, nameElement : Win32cr::Foundation::PWSTR, metaDataDestination : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.locate.call(this, nameElement, metaDataDestination)
     end

@@ -4,15 +4,15 @@ require "./diagnostics/debug.cr"
 
 module Win32cr::System::VirtualDosMachines
   extend self
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   alias VDMGETTHREADSELECTORENTRYPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, UInt32, Win32cr::System::VirtualDosMachines::VDMLDT_ENTRY*, Win32cr::Foundation::BOOL)
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   alias VDMGETCONTEXTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::VDMCONTEXT*, Win32cr::Foundation::BOOL)
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   alias VDMSETCONTEXTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::VDMCONTEXT*, Win32cr::Foundation::BOOL)
   {% end %}
 
@@ -177,7 +177,7 @@ module Win32cr::System::VirtualDosMachines
   VDMADDR_PM32 = 16_u32
 
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct VDMCONTEXT
     property context_flags : UInt32
@@ -210,7 +210,7 @@ module Win32cr::System::VirtualDosMachines
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct VDMLDT_ENTRY
     property limit_low : UInt16

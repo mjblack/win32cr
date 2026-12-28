@@ -104,19 +104,23 @@ module Win32cr::UI::Input::Touch
   end
 
   @[Extern]
-
-  record IManipulationEvents_Vtable,
-    query_interface : Proc(IManipulationEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IManipulationEvents_*, UInt32),
-    release : Proc(IManipulationEvents_*, UInt32),
-    manipulation_started : Proc(IManipulationEvents_*, Float32, Float32, Win32cr::Foundation::HRESULT),
-    manipulation_delta : Proc(IManipulationEvents_*, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    manipulation_completed : Proc(IManipulationEvents_*, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IManipulationEvents_Vtable
+    getter query_interface : Proc(IManipulationEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IManipulationEvents_*, UInt32)
+    getter release : Proc(IManipulationEvents_*, UInt32)
+    getter manipulation_started : Proc(IManipulationEvents_*, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter manipulation_delta : Proc(IManipulationEvents_*, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter manipulation_completed : Proc(IManipulationEvents_*, Float32, Float32, Float32, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @manipulation_started, @manipulation_delta, @manipulation_completed)
+    end
+  end
 
   @[Extern]
-  record IManipulationEvents_, lpVtbl : IManipulationEvents_Vtable* do
+  struct IManipulationEvents_
     GUID = LibC::GUID.new(0x4f62c8da_u32, 0x9c53_u16, 0x4b22_u16, StaticArray[0x93_u8, 0xdf_u8, 0x92_u8, 0x7a_u8, 0x86_u8, 0x2b_u8, 0xbb_u8, 0x3_u8])
+    getter lpVtbl : IManipulationEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IManipulationEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -139,65 +143,69 @@ module Win32cr::UI::Input::Touch
   end
 
   @[Extern]
-
-  record IInertiaProcessorVtable,
-    query_interface : Proc(IInertiaProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInertiaProcessor*, UInt32),
-    release : Proc(IInertiaProcessor*, UInt32),
-    get_InitialOriginX : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_InitialOriginX : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_InitialOriginY : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_InitialOriginY : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_InitialVelocityX : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_InitialVelocityX : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_InitialVelocityY : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_InitialVelocityY : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_InitialAngularVelocity : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_InitialAngularVelocity : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_InitialExpansionVelocity : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_InitialExpansionVelocity : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_InitialRadius : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_InitialRadius : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_BoundaryLeft : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_BoundaryLeft : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_BoundaryTop : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_BoundaryTop : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_BoundaryRight : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_BoundaryRight : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_BoundaryBottom : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_BoundaryBottom : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_ElasticMarginLeft : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_ElasticMarginLeft : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_ElasticMarginTop : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_ElasticMarginTop : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_ElasticMarginRight : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_ElasticMarginRight : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_ElasticMarginBottom : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_ElasticMarginBottom : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_DesiredDisplacement : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DesiredDisplacement : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_DesiredRotation : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DesiredRotation : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_DesiredExpansion : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DesiredExpansion : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_DesiredDeceleration : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DesiredDeceleration : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_DesiredAngularDeceleration : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DesiredAngularDeceleration : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_DesiredExpansionDeceleration : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_DesiredExpansionDeceleration : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_InitialTimestamp : Proc(IInertiaProcessor*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_InitialTimestamp : Proc(IInertiaProcessor*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IInertiaProcessor*, Win32cr::Foundation::HRESULT),
-    process : Proc(IInertiaProcessor*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    process_time : Proc(IInertiaProcessor*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    complete : Proc(IInertiaProcessor*, Win32cr::Foundation::HRESULT),
-    complete_time : Proc(IInertiaProcessor*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInertiaProcessorVtable
+    getter query_interface : Proc(IInertiaProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInertiaProcessor*, UInt32)
+    getter release : Proc(IInertiaProcessor*, UInt32)
+    getter get_InitialOriginX : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_InitialOriginX : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_InitialOriginY : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_InitialOriginY : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_InitialVelocityX : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_InitialVelocityX : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_InitialVelocityY : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_InitialVelocityY : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_InitialAngularVelocity : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_InitialAngularVelocity : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_InitialExpansionVelocity : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_InitialExpansionVelocity : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_InitialRadius : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_InitialRadius : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_BoundaryLeft : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_BoundaryLeft : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_BoundaryTop : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_BoundaryTop : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_BoundaryRight : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_BoundaryRight : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_BoundaryBottom : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_BoundaryBottom : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_ElasticMarginLeft : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_ElasticMarginLeft : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_ElasticMarginTop : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_ElasticMarginTop : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_ElasticMarginRight : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_ElasticMarginRight : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_ElasticMarginBottom : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_ElasticMarginBottom : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredDisplacement : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredDisplacement : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredRotation : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredRotation : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredExpansion : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredExpansion : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredDeceleration : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredDeceleration : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredAngularDeceleration : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredAngularDeceleration : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_DesiredExpansionDeceleration : Proc(IInertiaProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_DesiredExpansionDeceleration : Proc(IInertiaProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_InitialTimestamp : Proc(IInertiaProcessor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_InitialTimestamp : Proc(IInertiaProcessor*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IInertiaProcessor*, Win32cr::Foundation::HRESULT)
+    getter process : Proc(IInertiaProcessor*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter process_time : Proc(IInertiaProcessor*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter complete : Proc(IInertiaProcessor*, Win32cr::Foundation::HRESULT)
+    getter complete_time : Proc(IInertiaProcessor*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_InitialOriginX, @put_InitialOriginX, @get_InitialOriginY, @put_InitialOriginY, @get_InitialVelocityX, @put_InitialVelocityX, @get_InitialVelocityY, @put_InitialVelocityY, @get_InitialAngularVelocity, @put_InitialAngularVelocity, @get_InitialExpansionVelocity, @put_InitialExpansionVelocity, @get_InitialRadius, @put_InitialRadius, @get_BoundaryLeft, @put_BoundaryLeft, @get_BoundaryTop, @put_BoundaryTop, @get_BoundaryRight, @put_BoundaryRight, @get_BoundaryBottom, @put_BoundaryBottom, @get_ElasticMarginLeft, @put_ElasticMarginLeft, @get_ElasticMarginTop, @put_ElasticMarginTop, @get_ElasticMarginRight, @put_ElasticMarginRight, @get_ElasticMarginBottom, @put_ElasticMarginBottom, @get_DesiredDisplacement, @put_DesiredDisplacement, @get_DesiredRotation, @put_DesiredRotation, @get_DesiredExpansion, @put_DesiredExpansion, @get_DesiredDeceleration, @put_DesiredDeceleration, @get_DesiredAngularDeceleration, @put_DesiredAngularDeceleration, @get_DesiredExpansionDeceleration, @put_DesiredExpansionDeceleration, @get_InitialTimestamp, @put_InitialTimestamp, @reset, @process, @process_time, @complete, @complete_time)
+    end
+  end
 
   @[Extern]
-  record IInertiaProcessor, lpVtbl : IInertiaProcessorVtable* do
+  struct IInertiaProcessor
     GUID = LibC::GUID.new(0x18b00c6d_u32, 0xc5ee_u16, 0x41b1_u16, StaticArray[0x90_u8, 0xa9_u8, 0x9d_u8, 0x4a_u8, 0x92_u8, 0x90_u8, 0x95_u8, 0xad_u8])
+    getter lpVtbl : IInertiaProcessorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInertiaProcessor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -358,37 +366,41 @@ module Win32cr::UI::Input::Touch
   end
 
   @[Extern]
-
-  record IManipulationProcessorVtable,
-    query_interface : Proc(IManipulationProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IManipulationProcessor*, UInt32),
-    release : Proc(IManipulationProcessor*, UInt32),
-    get_SupportedManipulations : Proc(IManipulationProcessor*, Win32cr::UI::Input::Touch::MANIPULATION_PROCESSOR_MANIPULATIONS*, Win32cr::Foundation::HRESULT),
-    put_SupportedManipulations : Proc(IManipulationProcessor*, Win32cr::UI::Input::Touch::MANIPULATION_PROCESSOR_MANIPULATIONS, Win32cr::Foundation::HRESULT),
-    get_PivotPointX : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_PivotPointX : Proc(IManipulationProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_PivotPointY : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_PivotPointY : Proc(IManipulationProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    get_PivotRadius : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_PivotRadius : Proc(IManipulationProcessor*, Float32, Win32cr::Foundation::HRESULT),
-    complete_manipulation : Proc(IManipulationProcessor*, Win32cr::Foundation::HRESULT),
-    process_down : Proc(IManipulationProcessor*, UInt32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    process_move : Proc(IManipulationProcessor*, UInt32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    process_up : Proc(IManipulationProcessor*, UInt32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    process_down_with_time : Proc(IManipulationProcessor*, UInt32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    process_move_with_time : Proc(IManipulationProcessor*, UInt32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    process_up_with_time : Proc(IManipulationProcessor*, UInt32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT),
-    get_velocity_x : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    get_velocity_y : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    get_expansion_velocity : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    get_angular_velocity : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    get_MinimumScaleRotateRadius : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT),
-    put_MinimumScaleRotateRadius : Proc(IManipulationProcessor*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IManipulationProcessorVtable
+    getter query_interface : Proc(IManipulationProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IManipulationProcessor*, UInt32)
+    getter release : Proc(IManipulationProcessor*, UInt32)
+    getter get_SupportedManipulations : Proc(IManipulationProcessor*, Win32cr::UI::Input::Touch::MANIPULATION_PROCESSOR_MANIPULATIONS*, Win32cr::Foundation::HRESULT)
+    getter put_SupportedManipulations : Proc(IManipulationProcessor*, Win32cr::UI::Input::Touch::MANIPULATION_PROCESSOR_MANIPULATIONS, Win32cr::Foundation::HRESULT)
+    getter get_PivotPointX : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_PivotPointX : Proc(IManipulationProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_PivotPointY : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_PivotPointY : Proc(IManipulationProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_PivotRadius : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_PivotRadius : Proc(IManipulationProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    getter complete_manipulation : Proc(IManipulationProcessor*, Win32cr::Foundation::HRESULT)
+    getter process_down : Proc(IManipulationProcessor*, UInt32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter process_move : Proc(IManipulationProcessor*, UInt32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter process_up : Proc(IManipulationProcessor*, UInt32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter process_down_with_time : Proc(IManipulationProcessor*, UInt32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter process_move_with_time : Proc(IManipulationProcessor*, UInt32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter process_up_with_time : Proc(IManipulationProcessor*, UInt32, Float32, Float32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_velocity_x : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_velocity_y : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_expansion_velocity : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_angular_velocity : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_MinimumScaleRotateRadius : Proc(IManipulationProcessor*, Float32*, Win32cr::Foundation::HRESULT)
+    getter put_MinimumScaleRotateRadius : Proc(IManipulationProcessor*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SupportedManipulations, @put_SupportedManipulations, @get_PivotPointX, @put_PivotPointX, @get_PivotPointY, @put_PivotPointY, @get_PivotRadius, @put_PivotRadius, @complete_manipulation, @process_down, @process_move, @process_up, @process_down_with_time, @process_move_with_time, @process_up_with_time, @get_velocity_x, @get_velocity_y, @get_expansion_velocity, @get_angular_velocity, @get_MinimumScaleRotateRadius, @put_MinimumScaleRotateRadius)
+    end
+  end
 
   @[Extern]
-  record IManipulationProcessor, lpVtbl : IManipulationProcessorVtable* do
+  struct IManipulationProcessor
     GUID = LibC::GUID.new(0xa22ac519_u32, 0x8300_u16, 0x48a0_u16, StaticArray[0xbe_u8, 0xf4_u8, 0xf1_u8, 0xbe_u8, 0x87_u8, 0x37_u8, 0xdb_u8, 0xa4_u8])
+    getter lpVtbl : IManipulationProcessorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IManipulationProcessor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

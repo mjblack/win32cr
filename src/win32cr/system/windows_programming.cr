@@ -17,11 +17,11 @@ module Win32cr::System::WindowsProgramming
 
   alias PWINSTATIONQUERYINFORMATIONW = Proc(Win32cr::Foundation::HANDLE, UInt32, Win32cr::System::WindowsProgramming::WINSTATIONINFOCLASS, Void*, UInt32, UInt32*, Win32cr::Foundation::BOOLEAN)
 
-  alias PFEATURE_STATE_CHANGE_CALLBACK = Proc(Void*, Void)
+  alias PFEATURE_STATE_CHANGE_CALLBACK = Proc(Void*, Nil)
 
-  alias ENUM_CALLBACK = Proc(Win32cr::System::WindowsProgramming::DCISURFACEINFO*, Void*, Void)
+  alias ENUM_CALLBACK = Proc(Win32cr::System::WindowsProgramming::DCISURFACEINFO*, Void*, Nil)
 
-  alias WINWATCHNOTIFYPROC = Proc(Win32cr::System::WindowsProgramming::HWINWATCH, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::LPARAM, Void)
+  alias WINWATCHNOTIFYPROC = Proc(Win32cr::System::WindowsProgramming::HWINWATCH, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::LPARAM, Nil)
 
   alias REGINSTALLA = Proc(Win32cr::Foundation::HMODULE, Win32cr::Foundation::PSTR, Win32cr::System::WindowsProgramming::STRTABLEA*, Win32cr::Foundation::HRESULT)
 
@@ -783,7 +783,7 @@ module Win32cr::System::WindowsProgramming
     WLDP_SECURE_SETTING_VALUE_TYPE_STRING = 3_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct TCP_REQUEST_QUERY_INFORMATION_EX32_XP
     property id : Win32cr::System::WindowsProgramming::TDIObjectID
@@ -793,7 +793,7 @@ module Win32cr::System::WindowsProgramming
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DELAYLOAD_INFO
     property size : UInt32
@@ -1611,21 +1611,25 @@ module Win32cr::System::WindowsProgramming
   {% end %}
 
   @[Extern]
-
-  record ICameraUIControlEventCallbackVtable,
-    query_interface : Proc(ICameraUIControlEventCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICameraUIControlEventCallback*, UInt32),
-    release : Proc(ICameraUIControlEventCallback*, UInt32),
-    on_startup_complete : Proc(ICameraUIControlEventCallback*, Void),
-    on_suspend_complete : Proc(ICameraUIControlEventCallback*, Void),
-    on_item_captured : Proc(ICameraUIControlEventCallback*, Win32cr::Foundation::PWSTR, Void),
-    on_item_deleted : Proc(ICameraUIControlEventCallback*, Win32cr::Foundation::PWSTR, Void),
-    on_closed : Proc(ICameraUIControlEventCallback*, Void)
-
+  struct ICameraUIControlEventCallbackVtable
+    getter query_interface : Proc(ICameraUIControlEventCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICameraUIControlEventCallback*, UInt32)
+    getter release : Proc(ICameraUIControlEventCallback*, UInt32)
+    getter on_startup_complete : Proc(ICameraUIControlEventCallback*, Void)
+    getter on_suspend_complete : Proc(ICameraUIControlEventCallback*, Void)
+    getter on_item_captured : Proc(ICameraUIControlEventCallback*, Win32cr::Foundation::PWSTR, Void)
+    getter on_item_deleted : Proc(ICameraUIControlEventCallback*, Win32cr::Foundation::PWSTR, Void)
+    getter on_closed : Proc(ICameraUIControlEventCallback*, Void)
+    def initialize(@query_interface, @add_ref, @release, @on_startup_complete, @on_suspend_complete, @on_item_captured, @on_item_deleted, @on_closed)
+    end
+  end
 
   @[Extern]
-  record ICameraUIControlEventCallback, lpVtbl : ICameraUIControlEventCallbackVtable* do
+  struct ICameraUIControlEventCallback
     GUID = LibC::GUID.new(0x1bfa0c2c_u32, 0xfbcd_u16, 0x4776_u16, StaticArray[0xbd_u8, 0xa4_u8, 0x88_u8, 0xbf_u8, 0x97_u8, 0x4e_u8, 0x74_u8, 0xf4_u8])
+    getter lpVtbl : ICameraUIControlEventCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICameraUIControlEventCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1654,24 +1658,28 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record ICameraUIControlVtable,
-    query_interface : Proc(ICameraUIControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICameraUIControl*, UInt32),
-    release : Proc(ICameraUIControl*, UInt32),
-    show : Proc(ICameraUIControl*, Void*, Win32cr::System::WindowsProgramming::CameraUIControlMode, Win32cr::System::WindowsProgramming::CameraUIControlLinearSelectionMode, Win32cr::System::WindowsProgramming::CameraUIControlCaptureMode, Win32cr::System::WindowsProgramming::CameraUIControlPhotoFormat, Win32cr::System::WindowsProgramming::CameraUIControlVideoFormat, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(ICameraUIControl*, Win32cr::Foundation::HRESULT),
-    suspend : Proc(ICameraUIControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    resume : Proc(ICameraUIControl*, Win32cr::Foundation::HRESULT),
-    get_current_view_type : Proc(ICameraUIControl*, Win32cr::System::WindowsProgramming::CameraUIControlViewType*, Win32cr::Foundation::HRESULT),
-    get_active_item : Proc(ICameraUIControl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_selected_items : Proc(ICameraUIControl*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    remove_captured_item : Proc(ICameraUIControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ICameraUIControlVtable
+    getter query_interface : Proc(ICameraUIControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICameraUIControl*, UInt32)
+    getter release : Proc(ICameraUIControl*, UInt32)
+    getter show : Proc(ICameraUIControl*, Void*, Win32cr::System::WindowsProgramming::CameraUIControlMode, Win32cr::System::WindowsProgramming::CameraUIControlLinearSelectionMode, Win32cr::System::WindowsProgramming::CameraUIControlCaptureMode, Win32cr::System::WindowsProgramming::CameraUIControlPhotoFormat, Win32cr::System::WindowsProgramming::CameraUIControlVideoFormat, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ICameraUIControl*, Win32cr::Foundation::HRESULT)
+    getter suspend : Proc(ICameraUIControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(ICameraUIControl*, Win32cr::Foundation::HRESULT)
+    getter get_current_view_type : Proc(ICameraUIControl*, Win32cr::System::WindowsProgramming::CameraUIControlViewType*, Win32cr::Foundation::HRESULT)
+    getter get_active_item : Proc(ICameraUIControl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_selected_items : Proc(ICameraUIControl*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter remove_captured_item : Proc(ICameraUIControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @show, @close, @suspend, @resume, @get_current_view_type, @get_active_item, @get_selected_items, @remove_captured_item)
+    end
+  end
 
   @[Extern]
-  record ICameraUIControl, lpVtbl : ICameraUIControlVtable* do
+  struct ICameraUIControl
     GUID = LibC::GUID.new(0xb8733adf_u32, 0x3d68_u16, 0x4b8f_u16, StaticArray[0xbb_u8, 0x8_u8, 0xe2_u8, 0x8a_u8, 0xb_u8, 0xed_u8, 0x3_u8, 0x76_u8])
+    getter lpVtbl : ICameraUIControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICameraUIControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1709,21 +1717,25 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record IEditionUpgradeHelperVtable,
-    query_interface : Proc(IEditionUpgradeHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEditionUpgradeHelper*, UInt32),
-    release : Proc(IEditionUpgradeHelper*, UInt32),
-    can_upgrade : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    update_operating_system : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    show_product_key_ui : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::HRESULT),
-    get_os_product_content_id : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_genuine_local_status : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IEditionUpgradeHelperVtable
+    getter query_interface : Proc(IEditionUpgradeHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEditionUpgradeHelper*, UInt32)
+    getter release : Proc(IEditionUpgradeHelper*, UInt32)
+    getter can_upgrade : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter update_operating_system : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter show_product_key_ui : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::HRESULT)
+    getter get_os_product_content_id : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_genuine_local_status : Proc(IEditionUpgradeHelper*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @can_upgrade, @update_operating_system, @show_product_key_ui, @get_os_product_content_id, @get_genuine_local_status)
+    end
+  end
 
   @[Extern]
-  record IEditionUpgradeHelper, lpVtbl : IEditionUpgradeHelperVtable* do
+  struct IEditionUpgradeHelper
     GUID = LibC::GUID.new(0xd3e9e342_u32, 0x5deb_u16, 0x43b6_u16, StaticArray[0x84_u8, 0x9e_u8, 0x69_u8, 0x13_u8, 0xb8_u8, 0x5d_u8, 0x50_u8, 0x3a_u8])
+    getter lpVtbl : IEditionUpgradeHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEditionUpgradeHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1752,17 +1764,21 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record IWindowsLockModeHelperVtable,
-    query_interface : Proc(IWindowsLockModeHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsLockModeHelper*, UInt32),
-    release : Proc(IWindowsLockModeHelper*, UInt32),
-    get_s_mode : Proc(IWindowsLockModeHelper*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsLockModeHelperVtable
+    getter query_interface : Proc(IWindowsLockModeHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsLockModeHelper*, UInt32)
+    getter release : Proc(IWindowsLockModeHelper*, UInt32)
+    getter get_s_mode : Proc(IWindowsLockModeHelper*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_s_mode)
+    end
+  end
 
   @[Extern]
-  record IWindowsLockModeHelper, lpVtbl : IWindowsLockModeHelperVtable* do
+  struct IWindowsLockModeHelper
     GUID = LibC::GUID.new(0xf342d19e_u32, 0xcc22_u16, 0x4648_u16, StaticArray[0xbb_u8, 0x5d_u8, 0x3_u8, 0xcc_u8, 0xf7_u8, 0x5b_u8, 0x47_u8, 0xc5_u8])
+    getter lpVtbl : IWindowsLockModeHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsLockModeHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1779,20 +1795,24 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record IEditionUpgradeBrokerVtable,
-    query_interface : Proc(IEditionUpgradeBroker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEditionUpgradeBroker*, UInt32),
-    release : Proc(IEditionUpgradeBroker*, UInt32),
-    initialize_parent_window : Proc(IEditionUpgradeBroker*, Win32cr::System::Ole::OLE_HANDLE, Win32cr::Foundation::HRESULT),
-    update_operating_system : Proc(IEditionUpgradeBroker*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    show_product_key_ui : Proc(IEditionUpgradeBroker*, Win32cr::Foundation::HRESULT),
-    can_upgrade : Proc(IEditionUpgradeBroker*, Win32cr::Foundation::HRESULT)
-
+  struct IEditionUpgradeBrokerVtable
+    getter query_interface : Proc(IEditionUpgradeBroker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEditionUpgradeBroker*, UInt32)
+    getter release : Proc(IEditionUpgradeBroker*, UInt32)
+    getter initialize_parent_window : Proc(IEditionUpgradeBroker*, Win32cr::System::Ole::OLE_HANDLE, Win32cr::Foundation::HRESULT)
+    getter update_operating_system : Proc(IEditionUpgradeBroker*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter show_product_key_ui : Proc(IEditionUpgradeBroker*, Win32cr::Foundation::HRESULT)
+    getter can_upgrade : Proc(IEditionUpgradeBroker*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_parent_window, @update_operating_system, @show_product_key_ui, @can_upgrade)
+    end
+  end
 
   @[Extern]
-  record IEditionUpgradeBroker, lpVtbl : IEditionUpgradeBrokerVtable* do
+  struct IEditionUpgradeBroker
     GUID = LibC::GUID.new(0xff19cbcf_u32, 0x9455_u16, 0x4937_u16, StaticArray[0xb8_u8, 0x72_u8, 0x6b_u8, 0x79_u8, 0x29_u8, 0xa4_u8, 0x60_u8, 0xaf_u8])
+    getter lpVtbl : IEditionUpgradeBrokerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEditionUpgradeBroker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1818,17 +1838,21 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record IContainerActivationHelperVtable,
-    query_interface : Proc(IContainerActivationHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContainerActivationHelper*, UInt32),
-    release : Proc(IContainerActivationHelper*, UInt32),
-    can_activate_client_vm : Proc(IContainerActivationHelper*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IContainerActivationHelperVtable
+    getter query_interface : Proc(IContainerActivationHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContainerActivationHelper*, UInt32)
+    getter release : Proc(IContainerActivationHelper*, UInt32)
+    getter can_activate_client_vm : Proc(IContainerActivationHelper*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @can_activate_client_vm)
+    end
+  end
 
   @[Extern]
-  record IContainerActivationHelper, lpVtbl : IContainerActivationHelperVtable* do
+  struct IContainerActivationHelper
     GUID = LibC::GUID.new(0xb524f93f_u32, 0x80d5_u16, 0x4ec7_u16, StaticArray[0xae_u8, 0x9e_u8, 0xd6_u8, 0x6e_u8, 0x93_u8, 0xad_u8, 0xe1_u8, 0xfa_u8])
+    getter lpVtbl : IContainerActivationHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContainerActivationHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1845,17 +1869,21 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record IClipServiceNotificationHelperVtable,
-    query_interface : Proc(IClipServiceNotificationHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IClipServiceNotificationHelper*, UInt32),
-    release : Proc(IClipServiceNotificationHelper*, UInt32),
-    show_toast : Proc(IClipServiceNotificationHelper*, Win32cr::Foundation::HRESULT)
-
+  struct IClipServiceNotificationHelperVtable
+    getter query_interface : Proc(IClipServiceNotificationHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IClipServiceNotificationHelper*, UInt32)
+    getter release : Proc(IClipServiceNotificationHelper*, UInt32)
+    getter show_toast : Proc(IClipServiceNotificationHelper*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @show_toast)
+    end
+  end
 
   @[Extern]
-  record IClipServiceNotificationHelper, lpVtbl : IClipServiceNotificationHelperVtable* do
+  struct IClipServiceNotificationHelper
     GUID = LibC::GUID.new(0xc39948f0_u32, 0x6142_u16, 0x44fd_u16, StaticArray[0x98_u8, 0xca_u8, 0xe1_u8, 0x68_u8, 0x1a_u8, 0x8d_u8, 0x68_u8, 0xb5_u8])
+    getter lpVtbl : IClipServiceNotificationHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IClipServiceNotificationHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1872,17 +1900,21 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record IFClipNotificationHelperVtable,
-    query_interface : Proc(IFClipNotificationHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFClipNotificationHelper*, UInt32),
-    release : Proc(IFClipNotificationHelper*, UInt32),
-    show_system_dialog : Proc(IFClipNotificationHelper*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFClipNotificationHelperVtable
+    getter query_interface : Proc(IFClipNotificationHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFClipNotificationHelper*, UInt32)
+    getter release : Proc(IFClipNotificationHelper*, UInt32)
+    getter show_system_dialog : Proc(IFClipNotificationHelper*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @show_system_dialog)
+    end
+  end
 
   @[Extern]
-  record IFClipNotificationHelper, lpVtbl : IFClipNotificationHelperVtable* do
+  struct IFClipNotificationHelper
     GUID = LibC::GUID.new(0x3d5e3d21_u32, 0xbd41_u16, 0x4c2a_u16, StaticArray[0xa6_u8, 0x69_u8, 0xb1_u8, 0x7c_u8, 0xe8_u8, 0x7f_u8, 0xb5_u8, 0xb_u8])
+    getter lpVtbl : IFClipNotificationHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFClipNotificationHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1899,17 +1931,21 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record IDefaultBrowserSyncSettingsVtable,
-    query_interface : Proc(IDefaultBrowserSyncSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDefaultBrowserSyncSettings*, UInt32),
-    release : Proc(IDefaultBrowserSyncSettings*, UInt32),
-    is_enabled : Proc(IDefaultBrowserSyncSettings*, Win32cr::Foundation::BOOL)
-
+  struct IDefaultBrowserSyncSettingsVtable
+    getter query_interface : Proc(IDefaultBrowserSyncSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDefaultBrowserSyncSettings*, UInt32)
+    getter release : Proc(IDefaultBrowserSyncSettings*, UInt32)
+    getter is_enabled : Proc(IDefaultBrowserSyncSettings*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @is_enabled)
+    end
+  end
 
   @[Extern]
-  record IDefaultBrowserSyncSettings, lpVtbl : IDefaultBrowserSyncSettingsVtable* do
+  struct IDefaultBrowserSyncSettings
     GUID = LibC::GUID.new(0x7a27faad_u32, 0x5ae6_u16, 0x4255_u16, StaticArray[0x90_u8, 0x30_u8, 0xc5_u8, 0x30_u8, 0x93_u8, 0x62_u8, 0x92_u8, 0xe3_u8])
+    getter lpVtbl : IDefaultBrowserSyncSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDefaultBrowserSyncSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1926,17 +1962,21 @@ module Win32cr::System::WindowsProgramming
   end
 
   @[Extern]
-
-  record IDeleteBrowsingHistoryVtable,
-    query_interface : Proc(IDeleteBrowsingHistory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDeleteBrowsingHistory*, UInt32),
-    release : Proc(IDeleteBrowsingHistory*, UInt32),
-    delete_browsing_history : Proc(IDeleteBrowsingHistory*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDeleteBrowsingHistoryVtable
+    getter query_interface : Proc(IDeleteBrowsingHistory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDeleteBrowsingHistory*, UInt32)
+    getter release : Proc(IDeleteBrowsingHistory*, UInt32)
+    getter delete_browsing_history : Proc(IDeleteBrowsingHistory*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @delete_browsing_history)
+    end
+  end
 
   @[Extern]
-  record IDeleteBrowsingHistory, lpVtbl : IDeleteBrowsingHistoryVtable* do
+  struct IDeleteBrowsingHistory
     GUID = LibC::GUID.new(0xcf38ed4b_u32, 0x2be7_u16, 0x4461_u16, StaticArray[0x8b_u8, 0x5e_u8, 0x9a_u8, 0x46_u8, 0x6d_u8, 0xc8_u8, 0x2a_u8, 0xe3_u8])
+    getter lpVtbl : IDeleteBrowsingHistoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDeleteBrowsingHistory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1952,7 +1992,7 @@ module Win32cr::System::WindowsProgramming
 
   end
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawLstrcmpW(string1 : UInt16*, string2 : UInt16*) : Int32
     {% if !flag?(:docs) %}
     C.uaw_lstrcmpW(string1, string2)
@@ -1960,7 +2000,7 @@ module Win32cr::System::WindowsProgramming
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawLstrcmpiW(string1 : UInt16*, string2 : UInt16*) : Int32
     {% if !flag?(:docs) %}
     C.uaw_lstrcmpiW(string1, string2)
@@ -1968,7 +2008,7 @@ module Win32cr::System::WindowsProgramming
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawLstrlenW(string : UInt16*) : Int32
     {% if !flag?(:docs) %}
     C.uaw_lstrlenW(string)
@@ -1976,7 +2016,7 @@ module Win32cr::System::WindowsProgramming
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcschr(string : UInt16*, character : UInt16) : UInt16*
     {% if !flag?(:docs) %}
     C.uaw_wcschr(string, character)
@@ -1984,7 +2024,7 @@ module Win32cr::System::WindowsProgramming
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcscpy(destination : UInt16*, source : UInt16*) : UInt16*
     {% if !flag?(:docs) %}
     C.uaw_wcscpy(destination, source)
@@ -1992,7 +2032,7 @@ module Win32cr::System::WindowsProgramming
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcsicmp(string1 : UInt16*, string2 : UInt16*) : Int32
     {% if !flag?(:docs) %}
     C.uaw_wcsicmp(string1, string2)
@@ -2000,7 +2040,7 @@ module Win32cr::System::WindowsProgramming
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcslen(string : UInt16*) : LibC::UIntPtrT
     {% if !flag?(:docs) %}
     C.uaw_wcslen(string)
@@ -2008,7 +2048,7 @@ module Win32cr::System::WindowsProgramming
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def uawWcsrchr(string : UInt16*, character : UInt16) : UInt16*
     {% if !flag?(:docs) %}
     C.uaw_wcsrchr(string, character)
@@ -3352,42 +3392,42 @@ module Win32cr::System::WindowsProgramming
   @[Link("wldp")]
   {% if !flag?(:docs) %}
   lib C
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun uaw_lstrcmpW(string1 : UInt16*, string2 : UInt16*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun uaw_lstrcmpiW(string1 : UInt16*, string2 : UInt16*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun uaw_lstrlenW(string : UInt16*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun uaw_wcschr(string : UInt16*, character : UInt16) : UInt16*
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun uaw_wcscpy(destination : UInt16*, source : UInt16*) : UInt16*
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun uaw_wcsicmp(string1 : UInt16*, string2 : UInt16*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun uaw_wcslen(string : UInt16*) : LibC::UIntPtrT
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun uaw_wcsrchr(string : UInt16*, character : UInt16) : UInt16*
     {% end %}

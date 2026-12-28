@@ -5,59 +5,59 @@ require "./variant.cr"
 module Win32cr::System::Wmi
   extend self
   alias MI_Module_Self = LibC::IntPtrT
-  alias MI_MethodDecl_Invoke = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Win32cr::System::Wmi::MI_Instance*, Void)
+  alias MI_MethodDecl_Invoke = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Win32cr::System::Wmi::MI_Instance*, Nil)
 
-  alias MI_ProviderFT_Load = Proc(Void**, Win32cr::System::Wmi::MI_Module_Self*, Win32cr::System::Wmi::MI_Context*, Void)
+  alias MI_ProviderFT_Load = Proc(Void**, Win32cr::System::Wmi::MI_Module_Self*, Win32cr::System::Wmi::MI_Context*, Nil)
 
-  alias MI_ProviderFT_Unload = Proc(Void*, Win32cr::System::Wmi::MI_Context*, Void)
+  alias MI_ProviderFT_Unload = Proc(Void*, Win32cr::System::Wmi::MI_Context*, Nil)
 
-  alias MI_ProviderFT_GetInstance = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Win32cr::System::Wmi::MI_PropertySet*, Void)
+  alias MI_ProviderFT_GetInstance = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Win32cr::System::Wmi::MI_PropertySet*, Nil)
 
-  alias MI_ProviderFT_EnumerateInstances = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_PropertySet*, UInt8, Win32cr::System::Wmi::MI_Filter*, Void)
+  alias MI_ProviderFT_EnumerateInstances = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_PropertySet*, UInt8, Win32cr::System::Wmi::MI_Filter*, Nil)
 
-  alias MI_ProviderFT_CreateInstance = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Void)
+  alias MI_ProviderFT_CreateInstance = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Nil)
 
-  alias MI_ProviderFT_ModifyInstance = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Win32cr::System::Wmi::MI_PropertySet*, Void)
+  alias MI_ProviderFT_ModifyInstance = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Win32cr::System::Wmi::MI_PropertySet*, Nil)
 
-  alias MI_ProviderFT_DeleteInstance = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Void)
+  alias MI_ProviderFT_DeleteInstance = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Nil)
 
-  alias MI_ProviderFT_AssociatorInstances = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, UInt16*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_PropertySet*, UInt8, Win32cr::System::Wmi::MI_Filter*, Void)
+  alias MI_ProviderFT_AssociatorInstances = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, UInt16*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_PropertySet*, UInt8, Win32cr::System::Wmi::MI_Filter*, Nil)
 
-  alias MI_ProviderFT_ReferenceInstances = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, UInt16*, Win32cr::System::Wmi::MI_PropertySet*, UInt8, Win32cr::System::Wmi::MI_Filter*, Void)
+  alias MI_ProviderFT_ReferenceInstances = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, UInt16*, Win32cr::System::Wmi::MI_PropertySet*, UInt8, Win32cr::System::Wmi::MI_Filter*, Nil)
 
-  alias MI_ProviderFT_EnableIndications = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Void)
+  alias MI_ProviderFT_EnableIndications = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Nil)
 
-  alias MI_ProviderFT_DisableIndications = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Void)
+  alias MI_ProviderFT_DisableIndications = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Nil)
 
-  alias MI_ProviderFT_Subscribe = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Filter*, UInt16*, UInt64, Void**, Void)
+  alias MI_ProviderFT_Subscribe = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Filter*, UInt16*, UInt64, Void**, Nil)
 
-  alias MI_ProviderFT_Unsubscribe = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, UInt64, Void*, Void)
+  alias MI_ProviderFT_Unsubscribe = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, UInt64, Void*, Nil)
 
-  alias MI_ProviderFT_Invoke = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Win32cr::System::Wmi::MI_Instance*, Void)
+  alias MI_ProviderFT_Invoke = Proc(Void*, Win32cr::System::Wmi::MI_Context*, UInt16*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Instance*, Win32cr::System::Wmi::MI_Instance*, Nil)
 
-  alias MI_Module_Load = Proc(Win32cr::System::Wmi::MI_Module_Self**, Win32cr::System::Wmi::MI_Context*, Void)
+  alias MI_Module_Load = Proc(Win32cr::System::Wmi::MI_Module_Self**, Win32cr::System::Wmi::MI_Context*, Nil)
 
-  alias MI_Module_Unload = Proc(Win32cr::System::Wmi::MI_Module_Self*, Win32cr::System::Wmi::MI_Context*, Void)
+  alias MI_Module_Unload = Proc(Win32cr::System::Wmi::MI_Module_Self*, Win32cr::System::Wmi::MI_Context*, Nil)
 
-  alias MI_CancelCallback = Proc(Win32cr::System::Wmi::MI_CancellationReason, Void*, Void)
+  alias MI_CancelCallback = Proc(Win32cr::System::Wmi::MI_CancellationReason, Void*, Nil)
 
   alias MI_MainFunction = Proc(Win32cr::System::Wmi::MI_Server*, Win32cr::System::Wmi::MI_Module*)
 
-  alias MI_OperationCallback_PromptUser = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, UInt16*, Win32cr::System::Wmi::MI_PromptType, LibC::IntPtrT, Void)
+  alias MI_OperationCallback_PromptUser = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, UInt16*, Win32cr::System::Wmi::MI_PromptType, LibC::IntPtrT, Nil)
 
-  alias MI_OperationCallback_WriteError = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, Win32cr::System::Wmi::MI_Instance*, LibC::IntPtrT, Void)
+  alias MI_OperationCallback_WriteError = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, Win32cr::System::Wmi::MI_Instance*, LibC::IntPtrT, Nil)
 
-  alias MI_OperationCallback_WriteMessage = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, UInt32, UInt16*, Void)
+  alias MI_OperationCallback_WriteMessage = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, UInt32, UInt16*, Nil)
 
-  alias MI_OperationCallback_WriteProgress = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, UInt16*, UInt16*, UInt16*, UInt32, UInt32, Void)
+  alias MI_OperationCallback_WriteProgress = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, UInt16*, UInt16*, UInt16*, UInt32, UInt32, Nil)
 
-  alias MI_OperationCallback_Instance = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, Win32cr::System::Wmi::MI_Instance*, UInt8, Win32cr::System::Wmi::MI_Result, UInt16*, Win32cr::System::Wmi::MI_Instance*, LibC::IntPtrT, Void)
+  alias MI_OperationCallback_Instance = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, Win32cr::System::Wmi::MI_Instance*, UInt8, Win32cr::System::Wmi::MI_Result, UInt16*, Win32cr::System::Wmi::MI_Instance*, LibC::IntPtrT, Nil)
 
-  alias MI_OperationCallback_StreamedParameter = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, UInt16*, Win32cr::System::Wmi::MI_Type, Win32cr::System::Wmi::MI_Value*, LibC::IntPtrT, Void)
+  alias MI_OperationCallback_StreamedParameter = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, UInt16*, Win32cr::System::Wmi::MI_Type, Win32cr::System::Wmi::MI_Value*, LibC::IntPtrT, Nil)
 
-  alias MI_OperationCallback_Indication = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, Win32cr::System::Wmi::MI_Instance*, UInt16*, UInt16*, UInt8, Win32cr::System::Wmi::MI_Result, UInt16*, Win32cr::System::Wmi::MI_Instance*, LibC::IntPtrT, Void)
+  alias MI_OperationCallback_Indication = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, Win32cr::System::Wmi::MI_Instance*, UInt16*, UInt16*, UInt8, Win32cr::System::Wmi::MI_Result, UInt16*, Win32cr::System::Wmi::MI_Instance*, LibC::IntPtrT, Nil)
 
-  alias MI_OperationCallback_Class = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, Win32cr::System::Wmi::MI_Class*, UInt8, Win32cr::System::Wmi::MI_Result, UInt16*, Win32cr::System::Wmi::MI_Instance*, LibC::IntPtrT, Void)
+  alias MI_OperationCallback_Class = Proc(Win32cr::System::Wmi::MI_Operation*, Void*, Win32cr::System::Wmi::MI_Class*, UInt8, Win32cr::System::Wmi::MI_Result, UInt16*, Win32cr::System::Wmi::MI_Instance*, LibC::IntPtrT, Nil)
 
   alias MI_Deserializer_ClassObjectNeeded = Proc(Void*, UInt16*, UInt16*, UInt16*, Win32cr::System::Wmi::MI_Class**, Win32cr::System::Wmi::MI_Result)
 
@@ -2911,26 +2911,30 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemPathKeyListVtable,
-    query_interface : Proc(IWbemPathKeyList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemPathKeyList*, UInt32),
-    release : Proc(IWbemPathKeyList*, UInt32),
-    get_count : Proc(IWbemPathKeyList*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_key : Proc(IWbemPathKeyList*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_key2 : Proc(IWbemPathKeyList*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_key : Proc(IWbemPathKeyList*, UInt32, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_key2 : Proc(IWbemPathKeyList*, UInt32, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_key : Proc(IWbemPathKeyList*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    remove_all_keys : Proc(IWbemPathKeyList*, UInt32, Win32cr::Foundation::HRESULT),
-    make_singleton : Proc(IWbemPathKeyList*, UInt8, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IWbemPathKeyList*, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IWbemPathKeyList*, Int32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWbemPathKeyListVtable
+    getter query_interface : Proc(IWbemPathKeyList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemPathKeyList*, UInt32)
+    getter release : Proc(IWbemPathKeyList*, UInt32)
+    getter get_count : Proc(IWbemPathKeyList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_key : Proc(IWbemPathKeyList*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_key2 : Proc(IWbemPathKeyList*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_key : Proc(IWbemPathKeyList*, UInt32, UInt32, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_key2 : Proc(IWbemPathKeyList*, UInt32, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_key : Proc(IWbemPathKeyList*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_all_keys : Proc(IWbemPathKeyList*, UInt32, Win32cr::Foundation::HRESULT)
+    getter make_singleton : Proc(IWbemPathKeyList*, UInt8, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IWbemPathKeyList*, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IWbemPathKeyList*, Int32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @set_key, @set_key2, @get_key, @get_key2, @remove_key, @remove_all_keys, @make_singleton, @get_info, @get_text)
+    end
+  end
 
   @[Extern]
-  record IWbemPathKeyList, lpVtbl : IWbemPathKeyListVtable* do
+  struct IWbemPathKeyList
     GUID = LibC::GUID.new(0x9ae62877_u32, 0x7544_u16, 0x4bb0_u16, StaticArray[0xaa_u8, 0x26_u8, 0xa1_u8, 0x38_u8, 0x24_u8, 0x65_u8, 0x9e_u8, 0xd6_u8])
+    getter lpVtbl : IWbemPathKeyListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemPathKeyList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2974,42 +2978,46 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemPathVtable,
-    query_interface : Proc(IWbemPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemPath*, UInt32),
-    release : Proc(IWbemPath*, UInt32),
-    set_text : Proc(IWbemPath*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IWbemPath*, Int32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IWbemPath*, UInt32, UInt64*, Win32cr::Foundation::HRESULT),
-    set_server : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_server : Proc(IWbemPath*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_namespace_count : Proc(IWbemPath*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_namespace_at : Proc(IWbemPath*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_namespace_at : Proc(IWbemPath*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_namespace_at : Proc(IWbemPath*, UInt32, Win32cr::Foundation::HRESULT),
-    remove_all_namespaces : Proc(IWbemPath*, Win32cr::Foundation::HRESULT),
-    get_scope_count : Proc(IWbemPath*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_scope : Proc(IWbemPath*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_scope_from_text : Proc(IWbemPath*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_scope : Proc(IWbemPath*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_scope_as_text : Proc(IWbemPath*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_scope : Proc(IWbemPath*, UInt32, Win32cr::Foundation::HRESULT),
-    remove_all_scopes : Proc(IWbemPath*, Win32cr::Foundation::HRESULT),
-    set_class_name : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_class_name : Proc(IWbemPath*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_key_list : Proc(IWbemPath*, Void**, Win32cr::Foundation::HRESULT),
-    create_class_part : Proc(IWbemPath*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_class_part : Proc(IWbemPath*, Int32, Win32cr::Foundation::HRESULT),
-    is_relative : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL),
-    is_relative_or_child : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::BOOL),
-    is_local : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL),
-    is_same_class_name : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)
-
+  struct IWbemPathVtable
+    getter query_interface : Proc(IWbemPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemPath*, UInt32)
+    getter release : Proc(IWbemPath*, UInt32)
+    getter set_text : Proc(IWbemPath*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IWbemPath*, Int32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IWbemPath*, UInt32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter set_server : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_server : Proc(IWbemPath*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_namespace_count : Proc(IWbemPath*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_namespace_at : Proc(IWbemPath*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_namespace_at : Proc(IWbemPath*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_namespace_at : Proc(IWbemPath*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_all_namespaces : Proc(IWbemPath*, Win32cr::Foundation::HRESULT)
+    getter get_scope_count : Proc(IWbemPath*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_scope : Proc(IWbemPath*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_scope_from_text : Proc(IWbemPath*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_scope : Proc(IWbemPath*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_scope_as_text : Proc(IWbemPath*, UInt32, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_scope : Proc(IWbemPath*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_all_scopes : Proc(IWbemPath*, Win32cr::Foundation::HRESULT)
+    getter set_class_name : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_class_name : Proc(IWbemPath*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_key_list : Proc(IWbemPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_part : Proc(IWbemPath*, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_class_part : Proc(IWbemPath*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_relative : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)
+    getter is_relative_or_child : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::BOOL)
+    getter is_local : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)
+    getter is_same_class_name : Proc(IWbemPath*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_text, @get_text, @get_info, @set_server, @get_server, @get_namespace_count, @set_namespace_at, @get_namespace_at, @remove_namespace_at, @remove_all_namespaces, @get_scope_count, @set_scope, @set_scope_from_text, @get_scope, @get_scope_as_text, @remove_scope, @remove_all_scopes, @set_class_name, @get_class_name, @get_key_list, @create_class_part, @delete_class_part, @is_relative, @is_relative_or_child, @is_local, @is_same_class_name)
+    end
+  end
 
   @[Extern]
-  record IWbemPath, lpVtbl : IWbemPathVtable* do
+  struct IWbemPath
     GUID = LibC::GUID.new(0x3bc15af2_u32, 0x736c_u16, 0x477e_u16, StaticArray[0x9e_u8, 0x51_u8, 0x23_u8, 0x8a_u8, 0xf8_u8, 0x66_u8, 0x7d_u8, 0xcc_u8])
+    getter lpVtbl : IWbemPathVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemPath*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3101,23 +3109,27 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemQueryVtable,
-    query_interface : Proc(IWbemQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemQuery*, UInt32),
-    release : Proc(IWbemQuery*, UInt32),
-    empty : Proc(IWbemQuery*, Win32cr::Foundation::HRESULT),
-    set_language_features : Proc(IWbemQuery*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    test_language_features : Proc(IWbemQuery*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    parse : Proc(IWbemQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_analysis : Proc(IWbemQuery*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    free_memory : Proc(IWbemQuery*, Void*, Win32cr::Foundation::HRESULT),
-    get_query_info : Proc(IWbemQuery*, UInt32, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemQueryVtable
+    getter query_interface : Proc(IWbemQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemQuery*, UInt32)
+    getter release : Proc(IWbemQuery*, UInt32)
+    getter empty : Proc(IWbemQuery*, Win32cr::Foundation::HRESULT)
+    getter set_language_features : Proc(IWbemQuery*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter test_language_features : Proc(IWbemQuery*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter parse : Proc(IWbemQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_analysis : Proc(IWbemQuery*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter free_memory : Proc(IWbemQuery*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_query_info : Proc(IWbemQuery*, UInt32, UInt32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @empty, @set_language_features, @test_language_features, @parse, @get_analysis, @free_memory, @get_query_info)
+    end
+  end
 
   @[Extern]
-  record IWbemQuery, lpVtbl : IWbemQueryVtable* do
+  struct IWbemQuery
     GUID = LibC::GUID.new(0x81166f58_u32, 0xdd98_u16, 0x11d3_u16, StaticArray[0xa1_u8, 0x20_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x51_u8, 0x5a_u8])
+    getter lpVtbl : IWbemQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3152,40 +3164,44 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemClassObjectVtable,
-    query_interface : Proc(IWbemClassObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemClassObject*, UInt32),
-    release : Proc(IWbemClassObject*, UInt32),
-    get_qualifier_set : Proc(IWbemClassObject*, Void**, Win32cr::Foundation::HRESULT),
-    get : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_names : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::System::Wmi::WBEM_CONDITION_FLAG_TYPE, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    begin_enumeration : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    end_enumeration : Proc(IWbemClassObject*, Win32cr::Foundation::HRESULT),
-    get_property_qualifier_set : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWbemClassObject*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_text : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    spawn_derived_class : Proc(IWbemClassObject*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    spawn_instance : Proc(IWbemClassObject*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    compare_to : Proc(IWbemClassObject*, Win32cr::System::Wmi::WBEM_COMPARISON_FLAG, Void*, Win32cr::Foundation::HRESULT),
-    get_property_origin : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    inherits_from : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_method : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Int32, Void**, Void**, Win32cr::Foundation::HRESULT),
-    put_method : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete_method : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    begin_method_enumeration : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::HRESULT),
-    next_method : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::BSTR*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    end_method_enumeration : Proc(IWbemClassObject*, Win32cr::Foundation::HRESULT),
-    get_method_qualifier_set : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_method_origin : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemClassObjectVtable
+    getter query_interface : Proc(IWbemClassObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemClassObject*, UInt32)
+    getter release : Proc(IWbemClassObject*, UInt32)
+    getter get_qualifier_set : Proc(IWbemClassObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_names : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::System::Wmi::WBEM_CONDITION_FLAG_TYPE, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter begin_enumeration : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_enumeration : Proc(IWbemClassObject*, Win32cr::Foundation::HRESULT)
+    getter get_property_qualifier_set : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWbemClassObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_text : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter spawn_derived_class : Proc(IWbemClassObject*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter spawn_instance : Proc(IWbemClassObject*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter compare_to : Proc(IWbemClassObject*, Win32cr::System::Wmi::WBEM_COMPARISON_FLAG, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property_origin : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter inherits_from : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_method : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Int32, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter put_method : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_method : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter begin_method_enumeration : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::HRESULT)
+    getter next_method : Proc(IWbemClassObject*, Int32, Win32cr::Foundation::BSTR*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter end_method_enumeration : Proc(IWbemClassObject*, Win32cr::Foundation::HRESULT)
+    getter get_method_qualifier_set : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_method_origin : Proc(IWbemClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_qualifier_set, @get, @put, @delete, @get_names, @begin_enumeration, @next__, @end_enumeration, @get_property_qualifier_set, @clone, @get_object_text, @spawn_derived_class, @spawn_instance, @compare_to, @get_property_origin, @inherits_from, @get_method, @put_method, @delete_method, @begin_method_enumeration, @next_method, @end_method_enumeration, @get_method_qualifier_set, @get_method_origin)
+    end
+  end
 
   @[Extern]
-  record IWbemClassObject, lpVtbl : IWbemClassObjectVtable* do
+  struct IWbemClassObject
     GUID = LibC::GUID.new(0xdc12a681_u32, 0x737f_u16, 0x11cf_u16, StaticArray[0x88_u8, 0x4d_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0x2e_u8, 0x24_u8])
+    getter lpVtbl : IWbemClassObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemClassObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3271,50 +3287,54 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemObjectAccessVtable,
-    query_interface : Proc(IWbemObjectAccess*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemObjectAccess*, UInt32),
-    release : Proc(IWbemObjectAccess*, UInt32),
-    get_qualifier_set : Proc(IWbemObjectAccess*, Void**, Win32cr::Foundation::HRESULT),
-    get : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_names : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::System::Wmi::WBEM_CONDITION_FLAG_TYPE, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    begin_enumeration : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    end_enumeration : Proc(IWbemObjectAccess*, Win32cr::Foundation::HRESULT),
-    get_property_qualifier_set : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    clone : Proc(IWbemObjectAccess*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_text : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    spawn_derived_class : Proc(IWbemObjectAccess*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    spawn_instance : Proc(IWbemObjectAccess*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    compare_to : Proc(IWbemObjectAccess*, Win32cr::System::Wmi::WBEM_COMPARISON_FLAG, Void*, Win32cr::Foundation::HRESULT),
-    get_property_origin : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    inherits_from : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_method : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32, Void**, Void**, Win32cr::Foundation::HRESULT),
-    put_method : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete_method : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    begin_method_enumeration : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::HRESULT),
-    next_method : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::BSTR*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    end_method_enumeration : Proc(IWbemObjectAccess*, Win32cr::Foundation::HRESULT),
-    get_method_qualifier_set : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_method_origin : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_property_handle : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    write_property_value : Proc(IWbemObjectAccess*, Int32, Int32, UInt8*, Win32cr::Foundation::HRESULT),
-    read_property_value : Proc(IWbemObjectAccess*, Int32, Int32, Int32*, UInt8*, Win32cr::Foundation::HRESULT),
-    read_dword : Proc(IWbemObjectAccess*, Int32, UInt32*, Win32cr::Foundation::HRESULT),
-    write_dword : Proc(IWbemObjectAccess*, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    read_qword : Proc(IWbemObjectAccess*, Int32, UInt64*, Win32cr::Foundation::HRESULT),
-    write_qword : Proc(IWbemObjectAccess*, Int32, UInt64, Win32cr::Foundation::HRESULT),
-    get_property_info_by_handle : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::HRESULT),
-    lock : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::HRESULT),
-    unlock : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemObjectAccessVtable
+    getter query_interface : Proc(IWbemObjectAccess*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemObjectAccess*, UInt32)
+    getter release : Proc(IWbemObjectAccess*, UInt32)
+    getter get_qualifier_set : Proc(IWbemObjectAccess*, Void**, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_names : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::System::Wmi::WBEM_CONDITION_FLAG_TYPE, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter begin_enumeration : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_enumeration : Proc(IWbemObjectAccess*, Win32cr::Foundation::HRESULT)
+    getter get_property_qualifier_set : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IWbemObjectAccess*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_text : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter spawn_derived_class : Proc(IWbemObjectAccess*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter spawn_instance : Proc(IWbemObjectAccess*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter compare_to : Proc(IWbemObjectAccess*, Win32cr::System::Wmi::WBEM_COMPARISON_FLAG, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property_origin : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter inherits_from : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_method : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter put_method : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_method : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter begin_method_enumeration : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::HRESULT)
+    getter next_method : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::BSTR*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter end_method_enumeration : Proc(IWbemObjectAccess*, Win32cr::Foundation::HRESULT)
+    getter get_method_qualifier_set : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_method_origin : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property_handle : Proc(IWbemObjectAccess*, Win32cr::Foundation::PWSTR, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter write_property_value : Proc(IWbemObjectAccess*, Int32, Int32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter read_property_value : Proc(IWbemObjectAccess*, Int32, Int32, Int32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter read_dword : Proc(IWbemObjectAccess*, Int32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write_dword : Proc(IWbemObjectAccess*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter read_qword : Proc(IWbemObjectAccess*, Int32, UInt64*, Win32cr::Foundation::HRESULT)
+    getter write_qword : Proc(IWbemObjectAccess*, Int32, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_property_info_by_handle : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::BSTR*, Int32*, Win32cr::Foundation::HRESULT)
+    getter lock : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::HRESULT)
+    getter unlock : Proc(IWbemObjectAccess*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_qualifier_set, @get, @put, @delete, @get_names, @begin_enumeration, @next__, @end_enumeration, @get_property_qualifier_set, @clone, @get_object_text, @spawn_derived_class, @spawn_instance, @compare_to, @get_property_origin, @inherits_from, @get_method, @put_method, @delete_method, @begin_method_enumeration, @next_method, @end_method_enumeration, @get_method_qualifier_set, @get_method_origin, @get_property_handle, @write_property_value, @read_property_value, @read_dword, @write_dword, @read_qword, @write_qword, @get_property_info_by_handle, @lock, @unlock)
+    end
+  end
 
   @[Extern]
-  record IWbemObjectAccess, lpVtbl : IWbemObjectAccessVtable* do
+  struct IWbemObjectAccess
     GUID = LibC::GUID.new(0x49353c9a_u32, 0x516b_u16, 0x11d1_u16, StaticArray[0xae_u8, 0xa6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemObjectAccessVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemObjectAccess*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3430,23 +3450,27 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemQualifierSetVtable,
-    query_interface : Proc(IWbemQualifierSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemQualifierSet*, UInt32),
-    release : Proc(IWbemQualifierSet*, UInt32),
-    get : Proc(IWbemQualifierSet*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32*, Win32cr::Foundation::HRESULT),
-    put : Proc(IWbemQualifierSet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT),
-    delete : Proc(IWbemQualifierSet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_names : Proc(IWbemQualifierSet*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    begin_enumeration : Proc(IWbemQualifierSet*, Int32, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IWbemQualifierSet*, Int32, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Int32*, Win32cr::Foundation::HRESULT),
-    end_enumeration : Proc(IWbemQualifierSet*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemQualifierSetVtable
+    getter query_interface : Proc(IWbemQualifierSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemQualifierSet*, UInt32)
+    getter release : Proc(IWbemQualifierSet*, UInt32)
+    getter get : Proc(IWbemQualifierSet*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IWbemQualifierSet*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Int32, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IWbemQualifierSet*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_names : Proc(IWbemQualifierSet*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter begin_enumeration : Proc(IWbemQualifierSet*, Int32, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IWbemQualifierSet*, Int32, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Int32*, Win32cr::Foundation::HRESULT)
+    getter end_enumeration : Proc(IWbemQualifierSet*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get, @put, @delete, @get_names, @begin_enumeration, @next__, @end_enumeration)
+    end
+  end
 
   @[Extern]
-  record IWbemQualifierSet, lpVtbl : IWbemQualifierSetVtable* do
+  struct IWbemQualifierSet
     GUID = LibC::GUID.new(0xdc12a680_u32, 0x737f_u16, 0x11cf_u16, StaticArray[0x88_u8, 0x4d_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0x2e_u8, 0x24_u8])
+    getter lpVtbl : IWbemQualifierSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemQualifierSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3481,39 +3505,43 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemServicesVtable,
-    query_interface : Proc(IWbemServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemServices*, UInt32),
-    release : Proc(IWbemServices*, UInt32),
-    open_namespace : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    cancel_async_call : Proc(IWbemServices*, Void*, Win32cr::Foundation::HRESULT),
-    query_object_sink : Proc(IWbemServices*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_object : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    get_object_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    put_class : Proc(IWbemServices*, Void*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    put_class_async : Proc(IWbemServices*, Void*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete_class : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    delete_class_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    create_class_enum : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_class_enum_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    put_instance : Proc(IWbemServices*, Void*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    put_instance_async : Proc(IWbemServices*, Void*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete_instance : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    delete_instance_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    create_instance_enum : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_instance_enum_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_query : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_query_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_notification_query : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_notification_query_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_method : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    exec_method_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemServicesVtable
+    getter query_interface : Proc(IWbemServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemServices*, UInt32)
+    getter release : Proc(IWbemServices*, UInt32)
+    getter open_namespace : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel_async_call : Proc(IWbemServices*, Void*, Win32cr::Foundation::HRESULT)
+    getter query_object_sink : Proc(IWbemServices*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter put_class : Proc(IWbemServices*, Void*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_class_async : Proc(IWbemServices*, Void*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_class : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_class_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_class_enum : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_enum_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter put_instance : Proc(IWbemServices*, Void*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_instance_async : Proc(IWbemServices*, Void*, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_instance : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_instance_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_instance_enum : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance_enum_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_query : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_query_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_notification_query : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_notification_query_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_method : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_method_async : Proc(IWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WBEM_GENERIC_FLAG_TYPE, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open_namespace, @cancel_async_call, @query_object_sink, @get_object, @get_object_async, @put_class, @put_class_async, @delete_class, @delete_class_async, @create_class_enum, @create_class_enum_async, @put_instance, @put_instance_async, @delete_instance, @delete_instance_async, @create_instance_enum, @create_instance_enum_async, @exec_query, @exec_query_async, @exec_notification_query, @exec_notification_query_async, @exec_method, @exec_method_async)
+    end
+  end
 
   @[Extern]
-  record IWbemServices, lpVtbl : IWbemServicesVtable* do
+  struct IWbemServices
     GUID = LibC::GUID.new(0x9556dc99_u32, 0x828c_u16, 0x11cf_u16, StaticArray[0xa3_u8, 0x7e_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x32_u8, 0x40_u8, 0xc7_u8])
+    getter lpVtbl : IWbemServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3596,17 +3624,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemLocatorVtable,
-    query_interface : Proc(IWbemLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemLocator*, UInt32),
-    release : Proc(IWbemLocator*, UInt32),
-    connect_server : Proc(IWbemLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemLocatorVtable
+    getter query_interface : Proc(IWbemLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemLocator*, UInt32)
+    getter release : Proc(IWbemLocator*, UInt32)
+    getter connect_server : Proc(IWbemLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect_server)
+    end
+  end
 
   @[Extern]
-  record IWbemLocator, lpVtbl : IWbemLocatorVtable* do
+  struct IWbemLocator
     GUID = LibC::GUID.new(0xdc12a687_u32, 0x737f_u16, 0x11cf_u16, StaticArray[0x88_u8, 0x4d_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0x2e_u8, 0x24_u8])
+    getter lpVtbl : IWbemLocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemLocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3623,18 +3655,22 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemObjectSinkVtable,
-    query_interface : Proc(IWbemObjectSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemObjectSink*, UInt32),
-    release : Proc(IWbemObjectSink*, UInt32),
-    indicate : Proc(IWbemObjectSink*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IWbemObjectSink*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemObjectSinkVtable
+    getter query_interface : Proc(IWbemObjectSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemObjectSink*, UInt32)
+    getter release : Proc(IWbemObjectSink*, UInt32)
+    getter indicate : Proc(IWbemObjectSink*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IWbemObjectSink*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @indicate, @set_status)
+    end
+  end
 
   @[Extern]
-  record IWbemObjectSink, lpVtbl : IWbemObjectSinkVtable* do
+  struct IWbemObjectSink
     GUID = LibC::GUID.new(0x7c857801_u32, 0x7381_u16, 0x11cf_u16, StaticArray[0x88_u8, 0x4d_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4b_u8, 0x2e_u8, 0x24_u8])
+    getter lpVtbl : IWbemObjectSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemObjectSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3654,21 +3690,25 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IEnumWbemClassObjectVtable,
-    query_interface : Proc(IEnumWbemClassObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumWbemClassObject*, UInt32),
-    release : Proc(IEnumWbemClassObject*, UInt32),
-    reset : Proc(IEnumWbemClassObject*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumWbemClassObject*, Int32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    next_async : Proc(IEnumWbemClassObject*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumWbemClassObject*, Void**, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumWbemClassObject*, Int32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumWbemClassObjectVtable
+    getter query_interface : Proc(IEnumWbemClassObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumWbemClassObject*, UInt32)
+    getter release : Proc(IEnumWbemClassObject*, UInt32)
+    getter reset : Proc(IEnumWbemClassObject*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumWbemClassObject*, Int32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next_async : Proc(IEnumWbemClassObject*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumWbemClassObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumWbemClassObject*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reset, @next__, @next_async, @clone, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumWbemClassObject, lpVtbl : IEnumWbemClassObjectVtable* do
+  struct IEnumWbemClassObject
     GUID = LibC::GUID.new(0x27947e1_u32, 0xd731_u16, 0x11ce_u16, StaticArray[0xa3_u8, 0x57_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x1_u8])
+    getter lpVtbl : IEnumWbemClassObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumWbemClassObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3697,20 +3737,24 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemCallResultVtable,
-    query_interface : Proc(IWbemCallResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemCallResult*, UInt32),
-    release : Proc(IWbemCallResult*, UInt32),
-    get_result_object : Proc(IWbemCallResult*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_result_string : Proc(IWbemCallResult*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_result_services : Proc(IWbemCallResult*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_call_status : Proc(IWbemCallResult*, Int32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemCallResultVtable
+    getter query_interface : Proc(IWbemCallResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemCallResult*, UInt32)
+    getter release : Proc(IWbemCallResult*, UInt32)
+    getter get_result_object : Proc(IWbemCallResult*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_result_string : Proc(IWbemCallResult*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_result_services : Proc(IWbemCallResult*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_call_status : Proc(IWbemCallResult*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_result_object, @get_result_string, @get_result_services, @get_call_status)
+    end
+  end
 
   @[Extern]
-  record IWbemCallResult, lpVtbl : IWbemCallResultVtable* do
+  struct IWbemCallResult
     GUID = LibC::GUID.new(0x44aca675_u32, 0xe8fc_u16, 0x11d0_u16, StaticArray[0xa0_u8, 0x7c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemCallResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemCallResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3736,25 +3780,29 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemContextVtable,
-    query_interface : Proc(IWbemContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemContext*, UInt32),
-    release : Proc(IWbemContext*, UInt32),
-    clone : Proc(IWbemContext*, Void**, Win32cr::Foundation::HRESULT),
-    get_names : Proc(IWbemContext*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    begin_enumeration : Proc(IWbemContext*, Int32, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IWbemContext*, Int32, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    end_enumeration : Proc(IWbemContext*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IWbemContext*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IWbemContext*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    delete_value : Proc(IWbemContext*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    delete_all : Proc(IWbemContext*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemContextVtable
+    getter query_interface : Proc(IWbemContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemContext*, UInt32)
+    getter release : Proc(IWbemContext*, UInt32)
+    getter clone : Proc(IWbemContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_names : Proc(IWbemContext*, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter begin_enumeration : Proc(IWbemContext*, Int32, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IWbemContext*, Int32, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter end_enumeration : Proc(IWbemContext*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IWbemContext*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IWbemContext*, Win32cr::Foundation::PWSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter delete_value : Proc(IWbemContext*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter delete_all : Proc(IWbemContext*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @get_names, @begin_enumeration, @next__, @end_enumeration, @set_value, @get_value, @delete_value, @delete_all)
+    end
+  end
 
   @[Extern]
-  record IWbemContext, lpVtbl : IWbemContextVtable* do
+  struct IWbemContext
     GUID = LibC::GUID.new(0x44aca674_u32, 0xe8fc_u16, 0x11d0_u16, StaticArray[0xa0_u8, 0x7c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3795,17 +3843,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IUnsecuredApartmentVtable,
-    query_interface : Proc(IUnsecuredApartment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUnsecuredApartment*, UInt32),
-    release : Proc(IUnsecuredApartment*, UInt32),
-    create_object_stub : Proc(IUnsecuredApartment*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUnsecuredApartmentVtable
+    getter query_interface : Proc(IUnsecuredApartment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUnsecuredApartment*, UInt32)
+    getter release : Proc(IUnsecuredApartment*, UInt32)
+    getter create_object_stub : Proc(IUnsecuredApartment*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_object_stub)
+    end
+  end
 
   @[Extern]
-  record IUnsecuredApartment, lpVtbl : IUnsecuredApartmentVtable* do
+  struct IUnsecuredApartment
     GUID = LibC::GUID.new(0x1cfaba8c_u32, 0x1523_u16, 0x11d1_u16, StaticArray[0xad_u8, 0x79_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xfd_u8, 0xff_u8])
+    getter lpVtbl : IUnsecuredApartmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUnsecuredApartment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3822,18 +3874,22 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemUnsecuredApartmentVtable,
-    query_interface : Proc(IWbemUnsecuredApartment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemUnsecuredApartment*, UInt32),
-    release : Proc(IWbemUnsecuredApartment*, UInt32),
-    create_object_stub : Proc(IWbemUnsecuredApartment*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_sink_stub : Proc(IWbemUnsecuredApartment*, Void*, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemUnsecuredApartmentVtable
+    getter query_interface : Proc(IWbemUnsecuredApartment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemUnsecuredApartment*, UInt32)
+    getter release : Proc(IWbemUnsecuredApartment*, UInt32)
+    getter create_object_stub : Proc(IWbemUnsecuredApartment*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sink_stub : Proc(IWbemUnsecuredApartment*, Void*, UInt32, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_object_stub, @create_sink_stub)
+    end
+  end
 
   @[Extern]
-  record IWbemUnsecuredApartment, lpVtbl : IWbemUnsecuredApartmentVtable* do
+  struct IWbemUnsecuredApartment
     GUID = LibC::GUID.new(0x31739d04_u32, 0x3471_u16, 0x4cf4_u16, StaticArray[0x9a_u8, 0x7c_u8, 0x57_u8, 0xa4_u8, 0x4a_u8, 0xe7_u8, 0x19_u8, 0x56_u8])
+    getter lpVtbl : IWbemUnsecuredApartmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemUnsecuredApartment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3853,18 +3909,22 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemStatusCodeTextVtable,
-    query_interface : Proc(IWbemStatusCodeText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemStatusCodeText*, UInt32),
-    release : Proc(IWbemStatusCodeText*, UInt32),
-    get_error_code_text : Proc(IWbemStatusCodeText*, Win32cr::Foundation::HRESULT, UInt32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_facility_code_text : Proc(IWbemStatusCodeText*, Win32cr::Foundation::HRESULT, UInt32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemStatusCodeTextVtable
+    getter query_interface : Proc(IWbemStatusCodeText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemStatusCodeText*, UInt32)
+    getter release : Proc(IWbemStatusCodeText*, UInt32)
+    getter get_error_code_text : Proc(IWbemStatusCodeText*, Win32cr::Foundation::HRESULT, UInt32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_facility_code_text : Proc(IWbemStatusCodeText*, Win32cr::Foundation::HRESULT, UInt32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_error_code_text, @get_facility_code_text)
+    end
+  end
 
   @[Extern]
-  record IWbemStatusCodeText, lpVtbl : IWbemStatusCodeTextVtable* do
+  struct IWbemStatusCodeText
     GUID = LibC::GUID.new(0xeb87e1bc_u32, 0x3233_u16, 0x11d2_u16, StaticArray[0xae_u8, 0xc9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemStatusCodeTextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemStatusCodeText*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3884,18 +3944,22 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemBackupRestoreVtable,
-    query_interface : Proc(IWbemBackupRestore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemBackupRestore*, UInt32),
-    release : Proc(IWbemBackupRestore*, UInt32),
-    backup : Proc(IWbemBackupRestore*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    restore : Proc(IWbemBackupRestore*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemBackupRestoreVtable
+    getter query_interface : Proc(IWbemBackupRestore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemBackupRestore*, UInt32)
+    getter release : Proc(IWbemBackupRestore*, UInt32)
+    getter backup : Proc(IWbemBackupRestore*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IWbemBackupRestore*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @backup, @restore)
+    end
+  end
 
   @[Extern]
-  record IWbemBackupRestore, lpVtbl : IWbemBackupRestoreVtable* do
+  struct IWbemBackupRestore
     GUID = LibC::GUID.new(0xc49e32c7_u32, 0xbc8b_u16, 0x11d2_u16, StaticArray[0x85_u8, 0xd4_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x83_u8, 0x4_u8])
+    getter lpVtbl : IWbemBackupRestoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemBackupRestore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3915,20 +3979,24 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemBackupRestoreExVtable,
-    query_interface : Proc(IWbemBackupRestoreEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemBackupRestoreEx*, UInt32),
-    release : Proc(IWbemBackupRestoreEx*, UInt32),
-    backup : Proc(IWbemBackupRestoreEx*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    restore : Proc(IWbemBackupRestoreEx*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    pause : Proc(IWbemBackupRestoreEx*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IWbemBackupRestoreEx*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemBackupRestoreExVtable
+    getter query_interface : Proc(IWbemBackupRestoreEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemBackupRestoreEx*, UInt32)
+    getter release : Proc(IWbemBackupRestoreEx*, UInt32)
+    getter backup : Proc(IWbemBackupRestoreEx*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IWbemBackupRestoreEx*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IWbemBackupRestoreEx*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IWbemBackupRestoreEx*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @backup, @restore, @pause, @resume)
+    end
+  end
 
   @[Extern]
-  record IWbemBackupRestoreEx, lpVtbl : IWbemBackupRestoreExVtable* do
+  struct IWbemBackupRestoreEx
     GUID = LibC::GUID.new(0xa359dec5_u32, 0xe813_u16, 0x4834_u16, StaticArray[0x8a_u8, 0x2a_u8, 0xba_u8, 0x7f_u8, 0x1d_u8, 0x77_u8, 0x7d_u8, 0x76_u8])
+    getter lpVtbl : IWbemBackupRestoreExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemBackupRestoreEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3954,17 +4022,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemRefresherVtable,
-    query_interface : Proc(IWbemRefresher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemRefresher*, UInt32),
-    release : Proc(IWbemRefresher*, UInt32),
-    refresh : Proc(IWbemRefresher*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemRefresherVtable
+    getter query_interface : Proc(IWbemRefresher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemRefresher*, UInt32)
+    getter release : Proc(IWbemRefresher*, UInt32)
+    getter refresh : Proc(IWbemRefresher*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @refresh)
+    end
+  end
 
   @[Extern]
-  record IWbemRefresher, lpVtbl : IWbemRefresherVtable* do
+  struct IWbemRefresher
     GUID = LibC::GUID.new(0x49353c99_u32, 0x516b_u16, 0x11d1_u16, StaticArray[0xae_u8, 0xa6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemRefresherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemRefresher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3981,20 +4053,24 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemHiPerfEnumVtable,
-    query_interface : Proc(IWbemHiPerfEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemHiPerfEnum*, UInt32),
-    release : Proc(IWbemHiPerfEnum*, UInt32),
-    add_objects : Proc(IWbemHiPerfEnum*, Int32, UInt32, Int32*, Void**, Win32cr::Foundation::HRESULT),
-    remove_objects : Proc(IWbemHiPerfEnum*, Int32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    get_objects : Proc(IWbemHiPerfEnum*, Int32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_all : Proc(IWbemHiPerfEnum*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemHiPerfEnumVtable
+    getter query_interface : Proc(IWbemHiPerfEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemHiPerfEnum*, UInt32)
+    getter release : Proc(IWbemHiPerfEnum*, UInt32)
+    getter add_objects : Proc(IWbemHiPerfEnum*, Int32, UInt32, Int32*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_objects : Proc(IWbemHiPerfEnum*, Int32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_objects : Proc(IWbemHiPerfEnum*, Int32, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_all : Proc(IWbemHiPerfEnum*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_objects, @remove_objects, @get_objects, @remove_all)
+    end
+  end
 
   @[Extern]
-  record IWbemHiPerfEnum, lpVtbl : IWbemHiPerfEnumVtable* do
+  struct IWbemHiPerfEnum
     GUID = LibC::GUID.new(0x2705c288_u32, 0x79ae_u16, 0x11d2_u16, StaticArray[0xb3_u8, 0x48_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x81_u8, 0x77_u8])
+    getter lpVtbl : IWbemHiPerfEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemHiPerfEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4020,21 +4096,25 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemConfigureRefresherVtable,
-    query_interface : Proc(IWbemConfigureRefresher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemConfigureRefresher*, UInt32),
-    release : Proc(IWbemConfigureRefresher*, UInt32),
-    add_object_by_path : Proc(IWbemConfigureRefresher*, Void*, Win32cr::Foundation::PWSTR, Int32, Void*, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    add_object_by_template : Proc(IWbemConfigureRefresher*, Void*, Void*, Int32, Void*, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    add_refresher : Proc(IWbemConfigureRefresher*, Void*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IWbemConfigureRefresher*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    add_enum : Proc(IWbemConfigureRefresher*, Void*, Win32cr::Foundation::PWSTR, Int32, Void*, Void**, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemConfigureRefresherVtable
+    getter query_interface : Proc(IWbemConfigureRefresher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemConfigureRefresher*, UInt32)
+    getter release : Proc(IWbemConfigureRefresher*, UInt32)
+    getter add_object_by_path : Proc(IWbemConfigureRefresher*, Void*, Win32cr::Foundation::PWSTR, Int32, Void*, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter add_object_by_template : Proc(IWbemConfigureRefresher*, Void*, Void*, Int32, Void*, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter add_refresher : Proc(IWbemConfigureRefresher*, Void*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IWbemConfigureRefresher*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter add_enum : Proc(IWbemConfigureRefresher*, Void*, Win32cr::Foundation::PWSTR, Int32, Void*, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_object_by_path, @add_object_by_template, @add_refresher, @remove, @add_enum)
+    end
+  end
 
   @[Extern]
-  record IWbemConfigureRefresher, lpVtbl : IWbemConfigureRefresherVtable* do
+  struct IWbemConfigureRefresher
     GUID = LibC::GUID.new(0x49353c92_u32, 0x516b_u16, 0x11d1_u16, StaticArray[0xae_u8, 0xa6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemConfigureRefresherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemConfigureRefresher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4063,23 +4143,27 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemObjectSinkExVtable,
-    query_interface : Proc(IWbemObjectSinkEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemObjectSinkEx*, UInt32),
-    release : Proc(IWbemObjectSinkEx*, UInt32),
-    indicate : Proc(IWbemObjectSinkEx*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IWbemObjectSinkEx*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    write_message : Proc(IWbemObjectSinkEx*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    write_error : Proc(IWbemObjectSinkEx*, Void*, UInt8*, Win32cr::Foundation::HRESULT),
-    prompt_user : Proc(IWbemObjectSinkEx*, Win32cr::Foundation::BSTR, UInt8, UInt8*, Win32cr::Foundation::HRESULT),
-    write_progress : Proc(IWbemObjectSinkEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    write_stream_parameter : Proc(IWbemObjectSinkEx*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemObjectSinkExVtable
+    getter query_interface : Proc(IWbemObjectSinkEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemObjectSinkEx*, UInt32)
+    getter release : Proc(IWbemObjectSinkEx*, UInt32)
+    getter indicate : Proc(IWbemObjectSinkEx*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IWbemObjectSinkEx*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter write_message : Proc(IWbemObjectSinkEx*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter write_error : Proc(IWbemObjectSinkEx*, Void*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter prompt_user : Proc(IWbemObjectSinkEx*, Win32cr::Foundation::BSTR, UInt8, UInt8*, Win32cr::Foundation::HRESULT)
+    getter write_progress : Proc(IWbemObjectSinkEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter write_stream_parameter : Proc(IWbemObjectSinkEx*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @indicate, @set_status, @write_message, @write_error, @prompt_user, @write_progress, @write_stream_parameter)
+    end
+  end
 
   @[Extern]
-  record IWbemObjectSinkEx, lpVtbl : IWbemObjectSinkExVtable* do
+  struct IWbemObjectSinkEx
     GUID = LibC::GUID.new(0xe7d35cfa_u32, 0x348b_u16, 0x485e_u16, StaticArray[0xb5_u8, 0x24_u8, 0x25_u8, 0x27_u8, 0x25_u8, 0xd6_u8, 0x97_u8, 0xca_u8])
+    getter lpVtbl : IWbemObjectSinkExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemObjectSinkEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4114,17 +4198,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemShutdownVtable,
-    query_interface : Proc(IWbemShutdown*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemShutdown*, UInt32),
-    release : Proc(IWbemShutdown*, UInt32),
-    shutdown : Proc(IWbemShutdown*, Int32, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemShutdownVtable
+    getter query_interface : Proc(IWbemShutdown*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemShutdown*, UInt32)
+    getter release : Proc(IWbemShutdown*, UInt32)
+    getter shutdown : Proc(IWbemShutdown*, Int32, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @shutdown)
+    end
+  end
 
   @[Extern]
-  record IWbemShutdown, lpVtbl : IWbemShutdownVtable* do
+  struct IWbemShutdown
     GUID = LibC::GUID.new(0xb7b31df9_u32, 0xd515_u16, 0x11d3_u16, StaticArray[0xa1_u8, 0x1c_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x51_u8, 0x5a_u8])
+    getter lpVtbl : IWbemShutdownVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemShutdown*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4141,18 +4229,22 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemObjectTextSrcVtable,
-    query_interface : Proc(IWbemObjectTextSrc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemObjectTextSrc*, UInt32),
-    release : Proc(IWbemObjectTextSrc*, UInt32),
-    get_text : Proc(IWbemObjectTextSrc*, Int32, Void*, UInt32, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_from_text : Proc(IWbemObjectTextSrc*, Int32, Win32cr::Foundation::BSTR, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemObjectTextSrcVtable
+    getter query_interface : Proc(IWbemObjectTextSrc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemObjectTextSrc*, UInt32)
+    getter release : Proc(IWbemObjectTextSrc*, UInt32)
+    getter get_text : Proc(IWbemObjectTextSrc*, Int32, Void*, UInt32, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_from_text : Proc(IWbemObjectTextSrc*, Int32, Win32cr::Foundation::BSTR, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_text, @create_from_text)
+    end
+  end
 
   @[Extern]
-  record IWbemObjectTextSrc, lpVtbl : IWbemObjectTextSrcVtable* do
+  struct IWbemObjectTextSrc
     GUID = LibC::GUID.new(0xbfbf883a_u32, 0xcad7_u16, 0x11d3_u16, StaticArray[0xa1_u8, 0x1b_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x51_u8, 0x5a_u8])
+    getter lpVtbl : IWbemObjectTextSrcVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemObjectTextSrc*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4172,19 +4264,23 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IMofCompilerVtable,
-    query_interface : Proc(IMofCompiler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMofCompiler*, UInt32),
-    release : Proc(IMofCompiler*, UInt32),
-    compile_file : Proc(IMofCompiler*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Int32, Int32, Win32cr::System::Wmi::WBEM_COMPILE_STATUS_INFO*, Win32cr::Foundation::HRESULT),
-    compile_buffer : Proc(IMofCompiler*, Int32, UInt8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Int32, Int32, Win32cr::System::Wmi::WBEM_COMPILE_STATUS_INFO*, Win32cr::Foundation::HRESULT),
-    create_bmof : Proc(IMofCompiler*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Int32, Int32, Win32cr::System::Wmi::WBEM_COMPILE_STATUS_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct IMofCompilerVtable
+    getter query_interface : Proc(IMofCompiler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMofCompiler*, UInt32)
+    getter release : Proc(IMofCompiler*, UInt32)
+    getter compile_file : Proc(IMofCompiler*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Int32, Int32, Win32cr::System::Wmi::WBEM_COMPILE_STATUS_INFO*, Win32cr::Foundation::HRESULT)
+    getter compile_buffer : Proc(IMofCompiler*, Int32, UInt8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Int32, Int32, Win32cr::System::Wmi::WBEM_COMPILE_STATUS_INFO*, Win32cr::Foundation::HRESULT)
+    getter create_bmof : Proc(IMofCompiler*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Int32, Int32, Win32cr::System::Wmi::WBEM_COMPILE_STATUS_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @compile_file, @compile_buffer, @create_bmof)
+    end
+  end
 
   @[Extern]
-  record IMofCompiler, lpVtbl : IMofCompilerVtable* do
+  struct IMofCompiler
     GUID = LibC::GUID.new(0x6daf974e_u32, 0x2e37_u16, 0x11d2_u16, StaticArray[0xae_u8, 0xc9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IMofCompilerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMofCompiler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4207,18 +4303,22 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemPropertyProviderVtable,
-    query_interface : Proc(IWbemPropertyProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemPropertyProvider*, UInt32),
-    release : Proc(IWbemPropertyProvider*, UInt32),
-    get_property : Proc(IWbemPropertyProvider*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_property : Proc(IWbemPropertyProvider*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemPropertyProviderVtable
+    getter query_interface : Proc(IWbemPropertyProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemPropertyProvider*, UInt32)
+    getter release : Proc(IWbemPropertyProvider*, UInt32)
+    getter get_property : Proc(IWbemPropertyProvider*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_property : Proc(IWbemPropertyProvider*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property, @put_property)
+    end
+  end
 
   @[Extern]
-  record IWbemPropertyProvider, lpVtbl : IWbemPropertyProviderVtable* do
+  struct IWbemPropertyProvider
     GUID = LibC::GUID.new(0xce61e841_u32, 0x65bc_u16, 0x11d0_u16, StaticArray[0xb6_u8, 0xbd_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x32_u8, 0x40_u8, 0xc7_u8])
+    getter lpVtbl : IWbemPropertyProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemPropertyProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4238,17 +4338,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemUnboundObjectSinkVtable,
-    query_interface : Proc(IWbemUnboundObjectSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemUnboundObjectSink*, UInt32),
-    release : Proc(IWbemUnboundObjectSink*, UInt32),
-    indicate_to_consumer : Proc(IWbemUnboundObjectSink*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemUnboundObjectSinkVtable
+    getter query_interface : Proc(IWbemUnboundObjectSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemUnboundObjectSink*, UInt32)
+    getter release : Proc(IWbemUnboundObjectSink*, UInt32)
+    getter indicate_to_consumer : Proc(IWbemUnboundObjectSink*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @indicate_to_consumer)
+    end
+  end
 
   @[Extern]
-  record IWbemUnboundObjectSink, lpVtbl : IWbemUnboundObjectSinkVtable* do
+  struct IWbemUnboundObjectSink
     GUID = LibC::GUID.new(0xe246107b_u32, 0xb06e_u16, 0x11d0_u16, StaticArray[0xad_u8, 0x61_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xfd_u8, 0xff_u8])
+    getter lpVtbl : IWbemUnboundObjectSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemUnboundObjectSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4265,17 +4369,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemEventProviderVtable,
-    query_interface : Proc(IWbemEventProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemEventProvider*, UInt32),
-    release : Proc(IWbemEventProvider*, UInt32),
-    provide_events : Proc(IWbemEventProvider*, Void*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemEventProviderVtable
+    getter query_interface : Proc(IWbemEventProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemEventProvider*, UInt32)
+    getter release : Proc(IWbemEventProvider*, UInt32)
+    getter provide_events : Proc(IWbemEventProvider*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @provide_events)
+    end
+  end
 
   @[Extern]
-  record IWbemEventProvider, lpVtbl : IWbemEventProviderVtable* do
+  struct IWbemEventProvider
     GUID = LibC::GUID.new(0xe245105b_u32, 0xb06e_u16, 0x11d0_u16, StaticArray[0xad_u8, 0x61_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xfd_u8, 0xff_u8])
+    getter lpVtbl : IWbemEventProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemEventProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4292,18 +4400,22 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemEventProviderQuerySinkVtable,
-    query_interface : Proc(IWbemEventProviderQuerySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemEventProviderQuerySink*, UInt32),
-    release : Proc(IWbemEventProviderQuerySink*, UInt32),
-    new_query : Proc(IWbemEventProviderQuerySink*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    cancel_query : Proc(IWbemEventProviderQuerySink*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemEventProviderQuerySinkVtable
+    getter query_interface : Proc(IWbemEventProviderQuerySink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemEventProviderQuerySink*, UInt32)
+    getter release : Proc(IWbemEventProviderQuerySink*, UInt32)
+    getter new_query : Proc(IWbemEventProviderQuerySink*, UInt32, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter cancel_query : Proc(IWbemEventProviderQuerySink*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @new_query, @cancel_query)
+    end
+  end
 
   @[Extern]
-  record IWbemEventProviderQuerySink, lpVtbl : IWbemEventProviderQuerySinkVtable* do
+  struct IWbemEventProviderQuerySink
     GUID = LibC::GUID.new(0x580acaf8_u32, 0xfa1c_u16, 0x11d0_u16, StaticArray[0xad_u8, 0x72_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xfd_u8, 0xff_u8])
+    getter lpVtbl : IWbemEventProviderQuerySinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemEventProviderQuerySink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4323,17 +4435,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemEventProviderSecurityVtable,
-    query_interface : Proc(IWbemEventProviderSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemEventProviderSecurity*, UInt32),
-    release : Proc(IWbemEventProviderSecurity*, UInt32),
-    access_check : Proc(IWbemEventProviderSecurity*, UInt16*, UInt16*, Int32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemEventProviderSecurityVtable
+    getter query_interface : Proc(IWbemEventProviderSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemEventProviderSecurity*, UInt32)
+    getter release : Proc(IWbemEventProviderSecurity*, UInt32)
+    getter access_check : Proc(IWbemEventProviderSecurity*, UInt16*, UInt16*, Int32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @access_check)
+    end
+  end
 
   @[Extern]
-  record IWbemEventProviderSecurity, lpVtbl : IWbemEventProviderSecurityVtable* do
+  struct IWbemEventProviderSecurity
     GUID = LibC::GUID.new(0x631f7d96_u32, 0xd993_u16, 0x11d2_u16, StaticArray[0xb3_u8, 0x39_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x4a_u8, 0xaf_u8])
+    getter lpVtbl : IWbemEventProviderSecurityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemEventProviderSecurity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4350,17 +4466,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemEventConsumerProviderVtable,
-    query_interface : Proc(IWbemEventConsumerProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemEventConsumerProvider*, UInt32),
-    release : Proc(IWbemEventConsumerProvider*, UInt32),
-    find_consumer : Proc(IWbemEventConsumerProvider*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemEventConsumerProviderVtable
+    getter query_interface : Proc(IWbemEventConsumerProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemEventConsumerProvider*, UInt32)
+    getter release : Proc(IWbemEventConsumerProvider*, UInt32)
+    getter find_consumer : Proc(IWbemEventConsumerProvider*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_consumer)
+    end
+  end
 
   @[Extern]
-  record IWbemEventConsumerProvider, lpVtbl : IWbemEventConsumerProviderVtable* do
+  struct IWbemEventConsumerProvider
     GUID = LibC::GUID.new(0xe246107a_u32, 0xb06e_u16, 0x11d0_u16, StaticArray[0xad_u8, 0x61_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xfd_u8, 0xff_u8])
+    getter lpVtbl : IWbemEventConsumerProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemEventConsumerProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4377,17 +4497,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemProviderInitSinkVtable,
-    query_interface : Proc(IWbemProviderInitSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemProviderInitSink*, UInt32),
-    release : Proc(IWbemProviderInitSink*, UInt32),
-    set_status : Proc(IWbemProviderInitSink*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemProviderInitSinkVtable
+    getter query_interface : Proc(IWbemProviderInitSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemProviderInitSink*, UInt32)
+    getter release : Proc(IWbemProviderInitSink*, UInt32)
+    getter set_status : Proc(IWbemProviderInitSink*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_status)
+    end
+  end
 
   @[Extern]
-  record IWbemProviderInitSink, lpVtbl : IWbemProviderInitSinkVtable* do
+  struct IWbemProviderInitSink
     GUID = LibC::GUID.new(0x1be41571_u32, 0x91dd_u16, 0x11d1_u16, StaticArray[0xae_u8, 0xb2_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemProviderInitSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemProviderInitSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4404,17 +4528,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemProviderInitVtable,
-    query_interface : Proc(IWbemProviderInit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemProviderInit*, UInt32),
-    release : Proc(IWbemProviderInit*, UInt32),
-    initialize__ : Proc(IWbemProviderInit*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemProviderInitVtable
+    getter query_interface : Proc(IWbemProviderInit*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemProviderInit*, UInt32)
+    getter release : Proc(IWbemProviderInit*, UInt32)
+    getter initialize__ : Proc(IWbemProviderInit*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWbemProviderInit, lpVtbl : IWbemProviderInitVtable* do
+  struct IWbemProviderInit
     GUID = LibC::GUID.new(0x1be41572_u32, 0x91dd_u16, 0x11d1_u16, StaticArray[0xae_u8, 0xb2_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemProviderInitVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemProviderInit*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4431,22 +4559,26 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemHiPerfProviderVtable,
-    query_interface : Proc(IWbemHiPerfProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemHiPerfProvider*, UInt32),
-    release : Proc(IWbemHiPerfProvider*, UInt32),
-    query_instances : Proc(IWbemHiPerfProvider*, Void*, Win32cr::Foundation::PWSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    create_refresher : Proc(IWbemHiPerfProvider*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    create_refreshable_object : Proc(IWbemHiPerfProvider*, Void*, Void*, Void*, Int32, Void*, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    stop_refreshing : Proc(IWbemHiPerfProvider*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    create_refreshable_enum : Proc(IWbemHiPerfProvider*, Void*, Win32cr::Foundation::PWSTR, Void*, Int32, Void*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    get_objects : Proc(IWbemHiPerfProvider*, Void*, Int32, Void**, Int32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemHiPerfProviderVtable
+    getter query_interface : Proc(IWbemHiPerfProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemHiPerfProvider*, UInt32)
+    getter release : Proc(IWbemHiPerfProvider*, UInt32)
+    getter query_instances : Proc(IWbemHiPerfProvider*, Void*, Win32cr::Foundation::PWSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_refresher : Proc(IWbemHiPerfProvider*, Void*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_refreshable_object : Proc(IWbemHiPerfProvider*, Void*, Void*, Void*, Int32, Void*, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter stop_refreshing : Proc(IWbemHiPerfProvider*, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter create_refreshable_enum : Proc(IWbemHiPerfProvider*, Void*, Win32cr::Foundation::PWSTR, Void*, Int32, Void*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_objects : Proc(IWbemHiPerfProvider*, Void*, Int32, Void**, Int32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_instances, @create_refresher, @create_refreshable_object, @stop_refreshing, @create_refreshable_enum, @get_objects)
+    end
+  end
 
   @[Extern]
-  record IWbemHiPerfProvider, lpVtbl : IWbemHiPerfProviderVtable* do
+  struct IWbemHiPerfProvider
     GUID = LibC::GUID.new(0x49353c93_u32, 0x516b_u16, 0x11d1_u16, StaticArray[0xae_u8, 0xa6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemHiPerfProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemHiPerfProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4478,18 +4610,22 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemDecoupledRegistrarVtable,
-    query_interface : Proc(IWbemDecoupledRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemDecoupledRegistrar*, UInt32),
-    release : Proc(IWbemDecoupledRegistrar*, UInt32),
-    register : Proc(IWbemDecoupledRegistrar*, Int32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    un_register : Proc(IWbemDecoupledRegistrar*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemDecoupledRegistrarVtable
+    getter query_interface : Proc(IWbemDecoupledRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemDecoupledRegistrar*, UInt32)
+    getter release : Proc(IWbemDecoupledRegistrar*, UInt32)
+    getter register : Proc(IWbemDecoupledRegistrar*, Int32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter un_register : Proc(IWbemDecoupledRegistrar*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register, @un_register)
+    end
+  end
 
   @[Extern]
-  record IWbemDecoupledRegistrar, lpVtbl : IWbemDecoupledRegistrarVtable* do
+  struct IWbemDecoupledRegistrar
     GUID = LibC::GUID.new(0x1005cbcf_u32, 0xe64f_u16, 0x4646_u16, StaticArray[0xbc_u8, 0xd3_u8, 0x3a_u8, 0x8_u8, 0x9d_u8, 0x8a_u8, 0x84_u8, 0xb4_u8])
+    getter lpVtbl : IWbemDecoupledRegistrarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemDecoupledRegistrar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4509,17 +4645,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemProviderIdentityVtable,
-    query_interface : Proc(IWbemProviderIdentity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemProviderIdentity*, UInt32),
-    release : Proc(IWbemProviderIdentity*, UInt32),
-    set_registration_object : Proc(IWbemProviderIdentity*, Int32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemProviderIdentityVtable
+    getter query_interface : Proc(IWbemProviderIdentity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemProviderIdentity*, UInt32)
+    getter release : Proc(IWbemProviderIdentity*, UInt32)
+    getter set_registration_object : Proc(IWbemProviderIdentity*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_registration_object)
+    end
+  end
 
   @[Extern]
-  record IWbemProviderIdentity, lpVtbl : IWbemProviderIdentityVtable* do
+  struct IWbemProviderIdentity
     GUID = LibC::GUID.new(0x631f7d97_u32, 0xd993_u16, 0x11d2_u16, StaticArray[0xb3_u8, 0x39_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x4a_u8, 0xaf_u8])
+    getter lpVtbl : IWbemProviderIdentityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemProviderIdentity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4536,20 +4676,24 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemDecoupledBasicEventProviderVtable,
-    query_interface : Proc(IWbemDecoupledBasicEventProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemDecoupledBasicEventProvider*, UInt32),
-    release : Proc(IWbemDecoupledBasicEventProvider*, UInt32),
-    register : Proc(IWbemDecoupledBasicEventProvider*, Int32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    un_register : Proc(IWbemDecoupledBasicEventProvider*, Win32cr::Foundation::HRESULT),
-    get_sink : Proc(IWbemDecoupledBasicEventProvider*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_service : Proc(IWbemDecoupledBasicEventProvider*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemDecoupledBasicEventProviderVtable
+    getter query_interface : Proc(IWbemDecoupledBasicEventProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemDecoupledBasicEventProvider*, UInt32)
+    getter release : Proc(IWbemDecoupledBasicEventProvider*, UInt32)
+    getter register : Proc(IWbemDecoupledBasicEventProvider*, Int32, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter un_register : Proc(IWbemDecoupledBasicEventProvider*, Win32cr::Foundation::HRESULT)
+    getter get_sink : Proc(IWbemDecoupledBasicEventProvider*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_service : Proc(IWbemDecoupledBasicEventProvider*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register, @un_register, @get_sink, @get_service)
+    end
+  end
 
   @[Extern]
-  record IWbemDecoupledBasicEventProvider, lpVtbl : IWbemDecoupledBasicEventProviderVtable* do
+  struct IWbemDecoupledBasicEventProvider
     GUID = LibC::GUID.new(0x86336d20_u32, 0xca11_u16, 0x4786_u16, StaticArray[0x9e_u8, 0xf1_u8, 0xbc_u8, 0x8a_u8, 0x94_u8, 0x6b_u8, 0x42_u8, 0xfc_u8])
+    getter lpVtbl : IWbemDecoupledBasicEventProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemDecoupledBasicEventProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4575,22 +4719,26 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemEventSinkVtable,
-    query_interface : Proc(IWbemEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemEventSink*, UInt32),
-    release : Proc(IWbemEventSink*, UInt32),
-    indicate : Proc(IWbemEventSink*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    set_status : Proc(IWbemEventSink*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    set_sink_security : Proc(IWbemEventSink*, Int32, UInt8*, Win32cr::Foundation::HRESULT),
-    is_active : Proc(IWbemEventSink*, Win32cr::Foundation::HRESULT),
-    get_restricted_sink : Proc(IWbemEventSink*, Int32, Win32cr::Foundation::PWSTR*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    set_batching_parameters : Proc(IWbemEventSink*, Int32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IWbemEventSinkVtable
+    getter query_interface : Proc(IWbemEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemEventSink*, UInt32)
+    getter release : Proc(IWbemEventSink*, UInt32)
+    getter indicate : Proc(IWbemEventSink*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IWbemEventSink*, Int32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter set_sink_security : Proc(IWbemEventSink*, Int32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter is_active : Proc(IWbemEventSink*, Win32cr::Foundation::HRESULT)
+    getter get_restricted_sink : Proc(IWbemEventSink*, Int32, Win32cr::Foundation::PWSTR*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_batching_parameters : Proc(IWbemEventSink*, Int32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @indicate, @set_status, @set_sink_security, @is_active, @get_restricted_sink, @set_batching_parameters)
+    end
+  end
 
   @[Extern]
-  record IWbemEventSink, lpVtbl : IWbemEventSinkVtable* do
+  struct IWbemEventSink
     GUID = LibC::GUID.new(0x3ae0080a_u32, 0x7e3a_u16, 0x4366_u16, StaticArray[0xbf_u8, 0x89_u8, 0xf_u8, 0xee_u8, 0xdc_u8, 0x93_u8, 0x16_u8, 0x59_u8])
+    getter lpVtbl : IWbemEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4622,39 +4770,43 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemServicesVtable,
-    query_interface : Proc(ISWbemServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemServices*, UInt32),
-    release : Proc(ISWbemServices*, UInt32),
-    get_type_info_count : Proc(ISWbemServices*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemServices*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemServices*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemServices*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Int32, Void*, Win32cr::Foundation::HRESULT),
-    delete_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    instances_of : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    instances_of_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    subclasses_of : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    subclasses_of_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_query : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_query_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    associators_of : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    associators_of_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    references_to : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    references_to_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_notification_query : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_notification_query_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_method : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_method_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemServices*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemServicesVtable
+    getter query_interface : Proc(ISWbemServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemServices*, UInt32)
+    getter release : Proc(ISWbemServices*, UInt32)
+    getter get_type_info_count : Proc(ISWbemServices*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemServices*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemServices*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemServices*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter instances_of : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter instances_of_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter subclasses_of : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter subclasses_of_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_query : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_query_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter associators_of : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter associators_of_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter references_to : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter references_to_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_notification_query : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_notification_query_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_method : Proc(ISWbemServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_method_async : Proc(ISWbemServices*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemServices*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get, @get_async, @delete, @delete_async, @instances_of, @instances_of_async, @subclasses_of, @subclasses_of_async, @exec_query, @exec_query_async, @associators_of, @associators_of_async, @references_to, @references_to_async, @exec_notification_query, @exec_notification_query_async, @exec_method, @exec_method_async, @get_Security_)
+    end
+  end
 
   @[Extern]
-  record ISWbemServices, lpVtbl : ISWbemServicesVtable* do
+  struct ISWbemServices
     GUID = LibC::GUID.new(0x76a6415c_u32, 0xcb41_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x2_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4737,22 +4889,26 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemLocatorVtable,
-    query_interface : Proc(ISWbemLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemLocator*, UInt32),
-    release : Proc(ISWbemLocator*, UInt32),
-    get_type_info_count : Proc(ISWbemLocator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemLocator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemLocator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemLocator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connect_server : Proc(ISWbemLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemLocator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemLocatorVtable
+    getter query_interface : Proc(ISWbemLocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemLocator*, UInt32)
+    getter release : Proc(ISWbemLocator*, UInt32)
+    getter get_type_info_count : Proc(ISWbemLocator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemLocator*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemLocator*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemLocator*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connect_server : Proc(ISWbemLocator*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemLocator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connect_server, @get_Security_)
+    end
+  end
 
   @[Extern]
-  record ISWbemLocator, lpVtbl : ISWbemLocatorVtable* do
+  struct ISWbemLocator
     GUID = LibC::GUID.new(0x76a6415b_u32, 0xcb41_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x2_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemLocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemLocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4784,45 +4940,49 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemObjectVtable,
-    query_interface : Proc(ISWbemObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemObject*, UInt32),
-    release : Proc(ISWbemObject*, UInt32),
-    get_type_info_count : Proc(ISWbemObject*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ : Proc(ISWbemObject*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    put_async_ : Proc(ISWbemObject*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete_ : Proc(ISWbemObject*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    delete_async_ : Proc(ISWbemObject*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    instances_ : Proc(ISWbemObject*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    instances_async_ : Proc(ISWbemObject*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    subclasses_ : Proc(ISWbemObject*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    subclasses_async_ : Proc(ISWbemObject*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    associators_ : Proc(ISWbemObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    associators_async_ : Proc(ISWbemObject*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    references_ : Proc(ISWbemObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    references_async_ : Proc(ISWbemObject*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_method_ : Proc(ISWbemObject*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_method_async_ : Proc(ISWbemObject*, Void*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    clone_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_text_ : Proc(ISWbemObject*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    spawn_derived_class_ : Proc(ISWbemObject*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    spawn_instance_ : Proc(ISWbemObject*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    compare_to_ : Proc(ISWbemObject*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Qualifiers_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT),
-    get_Methods_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT),
-    get_Derivation_ : Proc(ISWbemObject*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Path_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemObjectVtable
+    getter query_interface : Proc(ISWbemObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemObject*, UInt32)
+    getter release : Proc(ISWbemObject*, UInt32)
+    getter get_type_info_count : Proc(ISWbemObject*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ : Proc(ISWbemObject*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_async_ : Proc(ISWbemObject*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_ : Proc(ISWbemObject*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_async_ : Proc(ISWbemObject*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter instances_ : Proc(ISWbemObject*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter instances_async_ : Proc(ISWbemObject*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter subclasses_ : Proc(ISWbemObject*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter subclasses_async_ : Proc(ISWbemObject*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter associators_ : Proc(ISWbemObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter associators_async_ : Proc(ISWbemObject*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter references_ : Proc(ISWbemObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter references_async_ : Proc(ISWbemObject*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_method_ : Proc(ISWbemObject*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_method_async_ : Proc(ISWbemObject*, Void*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter clone_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_text_ : Proc(ISWbemObject*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter spawn_derived_class_ : Proc(ISWbemObject*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter spawn_instance_ : Proc(ISWbemObject*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter compare_to_ : Proc(ISWbemObject*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Qualifiers_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Methods_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Derivation_ : Proc(ISWbemObject*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Path_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemObject*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_, @put_async_, @delete_, @delete_async_, @instances_, @instances_async_, @subclasses_, @subclasses_async_, @associators_, @associators_async_, @references_, @references_async_, @exec_method_, @exec_method_async_, @clone_, @get_object_text_, @spawn_derived_class_, @spawn_instance_, @compare_to_, @get_Qualifiers_, @get_Properties_, @get_Methods_, @get_Derivation_, @get_Path_, @get_Security_)
+    end
+  end
 
   @[Extern]
-  record ISWbemObject, lpVtbl : ISWbemObjectVtable* do
+  struct ISWbemObject
     GUID = LibC::GUID.new(0x76a6415a_u32, 0xcb41_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x2_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4923,25 +5083,29 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemObjectSetVtable,
-    query_interface : Proc(ISWbemObjectSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemObjectSet*, UInt32),
-    release : Proc(ISWbemObjectSet*, UInt32),
-    get_type_info_count : Proc(ISWbemObjectSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemObjectSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemObjectSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemObjectSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISWbemObjectSet*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISWbemObjectSet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISWbemObjectSet*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemObjectSet*, Void**, Win32cr::Foundation::HRESULT),
-    item_index : Proc(ISWbemObjectSet*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemObjectSetVtable
+    getter query_interface : Proc(ISWbemObjectSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemObjectSet*, UInt32)
+    getter release : Proc(ISWbemObjectSet*, UInt32)
+    getter get_type_info_count : Proc(ISWbemObjectSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemObjectSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemObjectSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemObjectSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISWbemObjectSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISWbemObjectSet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISWbemObjectSet*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemObjectSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter item_index : Proc(ISWbemObjectSet*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count, @get_Security_, @item_index)
+    end
+  end
 
   @[Extern]
-  record ISWbemObjectSet, lpVtbl : ISWbemObjectSetVtable* do
+  struct ISWbemObjectSet
     GUID = LibC::GUID.new(0x76a6415f_u32, 0xcb41_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x2_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemObjectSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemObjectSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4982,23 +5146,27 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemNamedValueVtable,
-    query_interface : Proc(ISWbemNamedValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemNamedValue*, UInt32),
-    release : Proc(ISWbemNamedValue*, UInt32),
-    get_type_info_count : Proc(ISWbemNamedValue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemNamedValue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemNamedValue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemNamedValue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ISWbemNamedValue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(ISWbemNamedValue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISWbemNamedValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemNamedValueVtable
+    getter query_interface : Proc(ISWbemNamedValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemNamedValue*, UInt32)
+    getter release : Proc(ISWbemNamedValue*, UInt32)
+    getter get_type_info_count : Proc(ISWbemNamedValue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemNamedValue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemNamedValue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemNamedValue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ISWbemNamedValue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(ISWbemNamedValue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISWbemNamedValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Value, @put_Value, @get_Name)
+    end
+  end
 
   @[Extern]
-  record ISWbemNamedValue, lpVtbl : ISWbemNamedValueVtable* do
+  struct ISWbemNamedValue
     GUID = LibC::GUID.new(0x76a64164_u32, 0xcb41_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x2_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemNamedValueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemNamedValue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5033,27 +5201,31 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemNamedValueSetVtable,
-    query_interface : Proc(ISWbemNamedValueSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemNamedValueSet*, UInt32),
-    release : Proc(ISWbemNamedValueSet*, UInt32),
-    get_type_info_count : Proc(ISWbemNamedValueSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemNamedValueSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemNamedValueSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemNamedValueSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISWbemNamedValueSet*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISWbemNamedValueSet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISWbemNamedValueSet*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ISWbemNamedValueSet*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISWbemNamedValueSet*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    clone : Proc(ISWbemNamedValueSet*, Void**, Win32cr::Foundation::HRESULT),
-    delete_all : Proc(ISWbemNamedValueSet*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemNamedValueSetVtable
+    getter query_interface : Proc(ISWbemNamedValueSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemNamedValueSet*, UInt32)
+    getter release : Proc(ISWbemNamedValueSet*, UInt32)
+    getter get_type_info_count : Proc(ISWbemNamedValueSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemNamedValueSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemNamedValueSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemNamedValueSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISWbemNamedValueSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISWbemNamedValueSet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISWbemNamedValueSet*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISWbemNamedValueSet*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISWbemNamedValueSet*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(ISWbemNamedValueSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_all : Proc(ISWbemNamedValueSet*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count, @add, @remove, @clone, @delete_all)
+    end
+  end
 
   @[Extern]
-  record ISWbemNamedValueSet, lpVtbl : ISWbemNamedValueSetVtable* do
+  struct ISWbemNamedValueSet
     GUID = LibC::GUID.new(0xcf2376ea_u32, 0xce8c_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x5_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemNamedValueSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemNamedValueSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5100,31 +5272,35 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemQualifierVtable,
-    query_interface : Proc(ISWbemQualifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemQualifier*, UInt32),
-    release : Proc(ISWbemQualifier*, UInt32),
-    get_type_info_count : Proc(ISWbemQualifier*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemQualifier*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemQualifier*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemQualifier*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ISWbemQualifier*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(ISWbemQualifier*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISWbemQualifier*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsLocal : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_PropagatesToSubclass : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PropagatesToSubclass : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_PropagatesToInstance : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PropagatesToInstance : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsOverridable : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsOverridable : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsAmended : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemQualifierVtable
+    getter query_interface : Proc(ISWbemQualifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemQualifier*, UInt32)
+    getter release : Proc(ISWbemQualifier*, UInt32)
+    getter get_type_info_count : Proc(ISWbemQualifier*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemQualifier*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemQualifier*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemQualifier*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ISWbemQualifier*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(ISWbemQualifier*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISWbemQualifier*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsLocal : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_PropagatesToSubclass : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PropagatesToSubclass : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_PropagatesToInstance : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PropagatesToInstance : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsOverridable : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsOverridable : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsAmended : Proc(ISWbemQualifier*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Value, @put_Value, @get_Name, @get_IsLocal, @get_PropagatesToSubclass, @put_PropagatesToSubclass, @get_PropagatesToInstance, @put_PropagatesToInstance, @get_IsOverridable, @put_IsOverridable, @get_IsAmended)
+    end
+  end
 
   @[Extern]
-  record ISWbemQualifier, lpVtbl : ISWbemQualifierVtable* do
+  struct ISWbemQualifier
     GUID = LibC::GUID.new(0x79b05932_u32, 0xd3b7_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x6_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemQualifierVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemQualifier*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5183,25 +5359,29 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemQualifierSetVtable,
-    query_interface : Proc(ISWbemQualifierSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemQualifierSet*, UInt32),
-    release : Proc(ISWbemQualifierSet*, UInt32),
-    get_type_info_count : Proc(ISWbemQualifierSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemQualifierSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemQualifierSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemQualifierSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISWbemQualifierSet*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISWbemQualifierSet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISWbemQualifierSet*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ISWbemQualifierSet*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISWbemQualifierSet*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemQualifierSetVtable
+    getter query_interface : Proc(ISWbemQualifierSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemQualifierSet*, UInt32)
+    getter release : Proc(ISWbemQualifierSet*, UInt32)
+    getter get_type_info_count : Proc(ISWbemQualifierSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemQualifierSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemQualifierSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemQualifierSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISWbemQualifierSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISWbemQualifierSet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISWbemQualifierSet*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISWbemQualifierSet*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISWbemQualifierSet*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record ISWbemQualifierSet, lpVtbl : ISWbemQualifierSetVtable* do
+  struct ISWbemQualifierSet
     GUID = LibC::GUID.new(0x9b16ed16_u32, 0xd3df_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x8_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemQualifierSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemQualifierSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5242,28 +5422,32 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemPropertyVtable,
-    query_interface : Proc(ISWbemProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemProperty*, UInt32),
-    release : Proc(ISWbemProperty*, UInt32),
-    get_type_info_count : Proc(ISWbemProperty*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ISWbemProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(ISWbemProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISWbemProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsLocal : Proc(ISWbemProperty*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Origin : Proc(ISWbemProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CIMType : Proc(ISWbemProperty*, Win32cr::System::Wmi::WbemCimtypeEnum*, Win32cr::Foundation::HRESULT),
-    get_Qualifiers_ : Proc(ISWbemProperty*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsArray : Proc(ISWbemProperty*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemPropertyVtable
+    getter query_interface : Proc(ISWbemProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemProperty*, UInt32)
+    getter release : Proc(ISWbemProperty*, UInt32)
+    getter get_type_info_count : Proc(ISWbemProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ISWbemProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(ISWbemProperty*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISWbemProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsLocal : Proc(ISWbemProperty*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Origin : Proc(ISWbemProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CIMType : Proc(ISWbemProperty*, Win32cr::System::Wmi::WbemCimtypeEnum*, Win32cr::Foundation::HRESULT)
+    getter get_Qualifiers_ : Proc(ISWbemProperty*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsArray : Proc(ISWbemProperty*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Value, @put_Value, @get_Name, @get_IsLocal, @get_Origin, @get_CIMType, @get_Qualifiers_, @get_IsArray)
+    end
+  end
 
   @[Extern]
-  record ISWbemProperty, lpVtbl : ISWbemPropertyVtable* do
+  struct ISWbemProperty
     GUID = LibC::GUID.new(0x1a388f98_u32, 0xd4ba_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x9_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5313,25 +5497,29 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemPropertySetVtable,
-    query_interface : Proc(ISWbemPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemPropertySet*, UInt32),
-    release : Proc(ISWbemPropertySet*, UInt32),
-    get_type_info_count : Proc(ISWbemPropertySet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemPropertySet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemPropertySet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemPropertySet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISWbemPropertySet*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISWbemPropertySet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISWbemPropertySet*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ISWbemPropertySet*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WbemCimtypeEnum, Win32cr::Foundation::VARIANT_BOOL, Int32, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISWbemPropertySet*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemPropertySetVtable
+    getter query_interface : Proc(ISWbemPropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemPropertySet*, UInt32)
+    getter release : Proc(ISWbemPropertySet*, UInt32)
+    getter get_type_info_count : Proc(ISWbemPropertySet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemPropertySet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemPropertySet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemPropertySet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISWbemPropertySet*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISWbemPropertySet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISWbemPropertySet*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISWbemPropertySet*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WbemCimtypeEnum, Win32cr::Foundation::VARIANT_BOOL, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISWbemPropertySet*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record ISWbemPropertySet, lpVtbl : ISWbemPropertySetVtable* do
+  struct ISWbemPropertySet
     GUID = LibC::GUID.new(0xdea0a7b2_u32, 0xd4ba_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x9_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemPropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemPropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5372,25 +5560,29 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemMethodVtable,
-    query_interface : Proc(ISWbemMethod*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemMethod*, UInt32),
-    release : Proc(ISWbemMethod*, UInt32),
-    get_type_info_count : Proc(ISWbemMethod*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemMethod*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemMethod*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemMethod*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISWbemMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Origin : Proc(ISWbemMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_InParameters : Proc(ISWbemMethod*, Void**, Win32cr::Foundation::HRESULT),
-    get_OutParameters : Proc(ISWbemMethod*, Void**, Win32cr::Foundation::HRESULT),
-    get_Qualifiers_ : Proc(ISWbemMethod*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemMethodVtable
+    getter query_interface : Proc(ISWbemMethod*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemMethod*, UInt32)
+    getter release : Proc(ISWbemMethod*, UInt32)
+    getter get_type_info_count : Proc(ISWbemMethod*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemMethod*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemMethod*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemMethod*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISWbemMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Origin : Proc(ISWbemMethod*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_InParameters : Proc(ISWbemMethod*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_OutParameters : Proc(ISWbemMethod*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Qualifiers_ : Proc(ISWbemMethod*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Origin, @get_InParameters, @get_OutParameters, @get_Qualifiers_)
+    end
+  end
 
   @[Extern]
-  record ISWbemMethod, lpVtbl : ISWbemMethodVtable* do
+  struct ISWbemMethod
     GUID = LibC::GUID.new(0x422e8e90_u32, 0xd955_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x9_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemMethodVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemMethod*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5431,23 +5623,27 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemMethodSetVtable,
-    query_interface : Proc(ISWbemMethodSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemMethodSet*, UInt32),
-    release : Proc(ISWbemMethodSet*, UInt32),
-    get_type_info_count : Proc(ISWbemMethodSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemMethodSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemMethodSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemMethodSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISWbemMethodSet*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISWbemMethodSet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISWbemMethodSet*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemMethodSetVtable
+    getter query_interface : Proc(ISWbemMethodSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemMethodSet*, UInt32)
+    getter release : Proc(ISWbemMethodSet*, UInt32)
+    getter get_type_info_count : Proc(ISWbemMethodSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemMethodSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemMethodSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemMethodSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISWbemMethodSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISWbemMethodSet*, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISWbemMethodSet*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count)
+    end
+  end
 
   @[Extern]
-  record ISWbemMethodSet, lpVtbl : ISWbemMethodSetVtable* do
+  struct ISWbemMethodSet
     GUID = LibC::GUID.new(0xc93ba292_u32, 0xd955_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x9_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemMethodSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemMethodSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5482,22 +5678,26 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemEventSourceVtable,
-    query_interface : Proc(ISWbemEventSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemEventSource*, UInt32),
-    release : Proc(ISWbemEventSource*, UInt32),
-    get_type_info_count : Proc(ISWbemEventSource*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemEventSource*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemEventSource*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemEventSource*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    next_event : Proc(ISWbemEventSource*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemEventSource*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemEventSourceVtable
+    getter query_interface : Proc(ISWbemEventSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemEventSource*, UInt32)
+    getter release : Proc(ISWbemEventSource*, UInt32)
+    getter get_type_info_count : Proc(ISWbemEventSource*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemEventSource*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemEventSource*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemEventSource*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next_event : Proc(ISWbemEventSource*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemEventSource*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @next_event, @get_Security_)
+    end
+  end
 
   @[Extern]
-  record ISWbemEventSource, lpVtbl : ISWbemEventSourceVtable* do
+  struct ISWbemEventSource
     GUID = LibC::GUID.new(0x27d54d92_u32, 0xebe_u16, 0x11d2_u16, StaticArray[0x8b_u8, 0x22_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemEventSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemEventSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5529,43 +5729,47 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemObjectPathVtable,
-    query_interface : Proc(ISWbemObjectPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemObjectPath*, UInt32),
-    release : Proc(ISWbemObjectPath*, UInt32),
-    get_type_info_count : Proc(ISWbemObjectPath*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemObjectPath*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemObjectPath*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemObjectPath*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Path : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_RelPath : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_RelPath : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Server : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Server : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Namespace : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Namespace : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ParentNamespace : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Class : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsClass : Proc(ISWbemObjectPath*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_as_class : Proc(ISWbemObjectPath*, Win32cr::Foundation::HRESULT),
-    get_IsSingleton : Proc(ISWbemObjectPath*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    set_as_singleton : Proc(ISWbemObjectPath*, Win32cr::Foundation::HRESULT),
-    get_Keys : Proc(ISWbemObjectPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemObjectPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_Locale : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Locale : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Authority : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Authority : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemObjectPathVtable
+    getter query_interface : Proc(ISWbemObjectPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemObjectPath*, UInt32)
+    getter release : Proc(ISWbemObjectPath*, UInt32)
+    getter get_type_info_count : Proc(ISWbemObjectPath*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemObjectPath*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemObjectPath*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemObjectPath*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Path : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_RelPath : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_RelPath : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Server : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Server : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Namespace : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Namespace : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ParentNamespace : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Class : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsClass : Proc(ISWbemObjectPath*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_as_class : Proc(ISWbemObjectPath*, Win32cr::Foundation::HRESULT)
+    getter get_IsSingleton : Proc(ISWbemObjectPath*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_as_singleton : Proc(ISWbemObjectPath*, Win32cr::Foundation::HRESULT)
+    getter get_Keys : Proc(ISWbemObjectPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemObjectPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Locale : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Locale : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Authority : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Authority : Proc(ISWbemObjectPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Path, @put_Path, @get_RelPath, @put_RelPath, @get_Server, @put_Server, @get_Namespace, @put_Namespace, @get_ParentNamespace, @get_DisplayName, @put_DisplayName, @get_Class, @put_Class, @get_IsClass, @set_as_class, @get_IsSingleton, @set_as_singleton, @get_Keys, @get_Security_, @get_Locale, @put_Locale, @get_Authority, @put_Authority)
+    end
+  end
 
   @[Extern]
-  record ISWbemObjectPath, lpVtbl : ISWbemObjectPathVtable* do
+  struct ISWbemObjectPath
     GUID = LibC::GUID.new(0x5791bc27_u32, 0xce9c_u16, 0x11d1_u16, StaticArray[0x97_u8, 0xbf_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x1e_u8, 0x84_u8, 0x9c_u8])
+    getter lpVtbl : ISWbemObjectPathVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemObjectPath*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5660,45 +5864,49 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemLastErrorVtable,
-    query_interface : Proc(ISWbemLastError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemLastError*, UInt32),
-    release : Proc(ISWbemLastError*, UInt32),
-    get_type_info_count : Proc(ISWbemLastError*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemLastError*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemLastError*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemLastError*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ : Proc(ISWbemLastError*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    put_async_ : Proc(ISWbemLastError*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete_ : Proc(ISWbemLastError*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    delete_async_ : Proc(ISWbemLastError*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    instances_ : Proc(ISWbemLastError*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    instances_async_ : Proc(ISWbemLastError*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    subclasses_ : Proc(ISWbemLastError*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    subclasses_async_ : Proc(ISWbemLastError*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    associators_ : Proc(ISWbemLastError*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    associators_async_ : Proc(ISWbemLastError*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    references_ : Proc(ISWbemLastError*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    references_async_ : Proc(ISWbemLastError*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_method_ : Proc(ISWbemLastError*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_method_async_ : Proc(ISWbemLastError*, Void*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    clone_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_text_ : Proc(ISWbemLastError*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    spawn_derived_class_ : Proc(ISWbemLastError*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    spawn_instance_ : Proc(ISWbemLastError*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    compare_to_ : Proc(ISWbemLastError*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Qualifiers_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT),
-    get_Methods_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT),
-    get_Derivation_ : Proc(ISWbemLastError*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Path_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemLastErrorVtable
+    getter query_interface : Proc(ISWbemLastError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemLastError*, UInt32)
+    getter release : Proc(ISWbemLastError*, UInt32)
+    getter get_type_info_count : Proc(ISWbemLastError*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemLastError*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemLastError*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemLastError*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ : Proc(ISWbemLastError*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_async_ : Proc(ISWbemLastError*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_ : Proc(ISWbemLastError*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_async_ : Proc(ISWbemLastError*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter instances_ : Proc(ISWbemLastError*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter instances_async_ : Proc(ISWbemLastError*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter subclasses_ : Proc(ISWbemLastError*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter subclasses_async_ : Proc(ISWbemLastError*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter associators_ : Proc(ISWbemLastError*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter associators_async_ : Proc(ISWbemLastError*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter references_ : Proc(ISWbemLastError*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter references_async_ : Proc(ISWbemLastError*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_method_ : Proc(ISWbemLastError*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_method_async_ : Proc(ISWbemLastError*, Void*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter clone_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_text_ : Proc(ISWbemLastError*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter spawn_derived_class_ : Proc(ISWbemLastError*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter spawn_instance_ : Proc(ISWbemLastError*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter compare_to_ : Proc(ISWbemLastError*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Qualifiers_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Methods_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Derivation_ : Proc(ISWbemLastError*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Path_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemLastError*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_, @put_async_, @delete_, @delete_async_, @instances_, @instances_async_, @subclasses_, @subclasses_async_, @associators_, @associators_async_, @references_, @references_async_, @exec_method_, @exec_method_async_, @clone_, @get_object_text_, @spawn_derived_class_, @spawn_instance_, @compare_to_, @get_Qualifiers_, @get_Properties_, @get_Methods_, @get_Derivation_, @get_Path_, @get_Security_)
+    end
+  end
 
   @[Extern]
-  record ISWbemLastError, lpVtbl : ISWbemLastErrorVtable* do
+  struct ISWbemLastError
     GUID = LibC::GUID.new(0xd962db84_u32, 0xd4bb_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0x9_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemLastErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemLastError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5799,20 +6007,24 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemSinkEventsVtable,
-    query_interface : Proc(ISWbemSinkEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemSinkEvents*, UInt32),
-    release : Proc(ISWbemSinkEvents*, UInt32),
-    get_type_info_count : Proc(ISWbemSinkEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemSinkEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemSinkEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemSinkEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemSinkEventsVtable
+    getter query_interface : Proc(ISWbemSinkEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemSinkEvents*, UInt32)
+    getter release : Proc(ISWbemSinkEvents*, UInt32)
+    getter get_type_info_count : Proc(ISWbemSinkEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemSinkEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemSinkEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemSinkEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ISWbemSinkEvents, lpVtbl : ISWbemSinkEventsVtable* do
+  struct ISWbemSinkEvents
     GUID = LibC::GUID.new(0x75718ca0_u32, 0xf029_u16, 0x11d1_u16, StaticArray[0xa1_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xc2_u8, 0x23_u8])
+    getter lpVtbl : ISWbemSinkEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemSinkEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5838,21 +6050,25 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemSinkVtable,
-    query_interface : Proc(ISWbemSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemSink*, UInt32),
-    release : Proc(ISWbemSink*, UInt32),
-    get_type_info_count : Proc(ISWbemSink*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemSink*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemSink*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemSink*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(ISWbemSink*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemSinkVtable
+    getter query_interface : Proc(ISWbemSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemSink*, UInt32)
+    getter release : Proc(ISWbemSink*, UInt32)
+    getter get_type_info_count : Proc(ISWbemSink*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemSink*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemSink*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemSink*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(ISWbemSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @cancel)
+    end
+  end
 
   @[Extern]
-  record ISWbemSink, lpVtbl : ISWbemSinkVtable* do
+  struct ISWbemSink
     GUID = LibC::GUID.new(0x75718c9f_u32, 0xf029_u16, 0x11d1_u16, StaticArray[0xa1_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xc2_u8, 0x23_u8])
+    getter lpVtbl : ISWbemSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5881,25 +6097,29 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemSecurityVtable,
-    query_interface : Proc(ISWbemSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemSecurity*, UInt32),
-    release : Proc(ISWbemSecurity*, UInt32),
-    get_type_info_count : Proc(ISWbemSecurity*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemSecurity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemSecurity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemSecurity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ImpersonationLevel : Proc(ISWbemSecurity*, Win32cr::System::Wmi::WbemImpersonationLevelEnum*, Win32cr::Foundation::HRESULT),
-    put_ImpersonationLevel : Proc(ISWbemSecurity*, Win32cr::System::Wmi::WbemImpersonationLevelEnum, Win32cr::Foundation::HRESULT),
-    get_AuthenticationLevel : Proc(ISWbemSecurity*, Win32cr::System::Wmi::WbemAuthenticationLevelEnum*, Win32cr::Foundation::HRESULT),
-    put_AuthenticationLevel : Proc(ISWbemSecurity*, Win32cr::System::Wmi::WbemAuthenticationLevelEnum, Win32cr::Foundation::HRESULT),
-    get_Privileges : Proc(ISWbemSecurity*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemSecurityVtable
+    getter query_interface : Proc(ISWbemSecurity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemSecurity*, UInt32)
+    getter release : Proc(ISWbemSecurity*, UInt32)
+    getter get_type_info_count : Proc(ISWbemSecurity*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemSecurity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemSecurity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemSecurity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ImpersonationLevel : Proc(ISWbemSecurity*, Win32cr::System::Wmi::WbemImpersonationLevelEnum*, Win32cr::Foundation::HRESULT)
+    getter put_ImpersonationLevel : Proc(ISWbemSecurity*, Win32cr::System::Wmi::WbemImpersonationLevelEnum, Win32cr::Foundation::HRESULT)
+    getter get_AuthenticationLevel : Proc(ISWbemSecurity*, Win32cr::System::Wmi::WbemAuthenticationLevelEnum*, Win32cr::Foundation::HRESULT)
+    getter put_AuthenticationLevel : Proc(ISWbemSecurity*, Win32cr::System::Wmi::WbemAuthenticationLevelEnum, Win32cr::Foundation::HRESULT)
+    getter get_Privileges : Proc(ISWbemSecurity*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ImpersonationLevel, @put_ImpersonationLevel, @get_AuthenticationLevel, @put_AuthenticationLevel, @get_Privileges)
+    end
+  end
 
   @[Extern]
-  record ISWbemSecurity, lpVtbl : ISWbemSecurityVtable* do
+  struct ISWbemSecurity
     GUID = LibC::GUID.new(0xb54d66e6_u32, 0x2287_u16, 0x11d2_u16, StaticArray[0x8b_u8, 0x33_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemSecurityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemSecurity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5940,25 +6160,29 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemPrivilegeVtable,
-    query_interface : Proc(ISWbemPrivilege*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemPrivilege*, UInt32),
-    release : Proc(ISWbemPrivilege*, UInt32),
-    get_type_info_count : Proc(ISWbemPrivilege*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemPrivilege*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemPrivilege*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemPrivilege*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsEnabled : Proc(ISWbemPrivilege*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsEnabled : Proc(ISWbemPrivilege*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ISWbemPrivilege*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(ISWbemPrivilege*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identifier : Proc(ISWbemPrivilege*, Win32cr::System::Wmi::WbemPrivilegeEnum*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemPrivilegeVtable
+    getter query_interface : Proc(ISWbemPrivilege*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemPrivilege*, UInt32)
+    getter release : Proc(ISWbemPrivilege*, UInt32)
+    getter get_type_info_count : Proc(ISWbemPrivilege*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemPrivilege*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemPrivilege*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemPrivilege*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsEnabled : Proc(ISWbemPrivilege*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsEnabled : Proc(ISWbemPrivilege*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ISWbemPrivilege*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(ISWbemPrivilege*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identifier : Proc(ISWbemPrivilege*, Win32cr::System::Wmi::WbemPrivilegeEnum*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_IsEnabled, @put_IsEnabled, @get_Name, @get_DisplayName, @get_Identifier)
+    end
+  end
 
   @[Extern]
-  record ISWbemPrivilege, lpVtbl : ISWbemPrivilegeVtable* do
+  struct ISWbemPrivilege
     GUID = LibC::GUID.new(0x26ee67bd_u32, 0x5804_u16, 0x11d2_u16, StaticArray[0x8b_u8, 0x4a_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemPrivilegeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemPrivilege*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5999,27 +6223,31 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemPrivilegeSetVtable,
-    query_interface : Proc(ISWbemPrivilegeSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemPrivilegeSet*, UInt32),
-    release : Proc(ISWbemPrivilegeSet*, UInt32),
-    get_type_info_count : Proc(ISWbemPrivilegeSet*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemPrivilegeSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemPrivilegeSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemPrivilegeSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISWbemPrivilegeSet*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISWbemPrivilegeSet*, Win32cr::System::Wmi::WbemPrivilegeEnum, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISWbemPrivilegeSet*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ISWbemPrivilegeSet*, Win32cr::System::Wmi::WbemPrivilegeEnum, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISWbemPrivilegeSet*, Win32cr::System::Wmi::WbemPrivilegeEnum, Win32cr::Foundation::HRESULT),
-    delete_all : Proc(ISWbemPrivilegeSet*, Win32cr::Foundation::HRESULT),
-    add_as_string : Proc(ISWbemPrivilegeSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemPrivilegeSetVtable
+    getter query_interface : Proc(ISWbemPrivilegeSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemPrivilegeSet*, UInt32)
+    getter release : Proc(ISWbemPrivilegeSet*, UInt32)
+    getter get_type_info_count : Proc(ISWbemPrivilegeSet*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemPrivilegeSet*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemPrivilegeSet*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemPrivilegeSet*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISWbemPrivilegeSet*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISWbemPrivilegeSet*, Win32cr::System::Wmi::WbemPrivilegeEnum, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISWbemPrivilegeSet*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISWbemPrivilegeSet*, Win32cr::System::Wmi::WbemPrivilegeEnum, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISWbemPrivilegeSet*, Win32cr::System::Wmi::WbemPrivilegeEnum, Win32cr::Foundation::HRESULT)
+    getter delete_all : Proc(ISWbemPrivilegeSet*, Win32cr::Foundation::HRESULT)
+    getter add_as_string : Proc(ISWbemPrivilegeSet*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count, @add, @remove, @delete_all, @add_as_string)
+    end
+  end
 
   @[Extern]
-  record ISWbemPrivilegeSet, lpVtbl : ISWbemPrivilegeSetVtable* do
+  struct ISWbemPrivilegeSet
     GUID = LibC::GUID.new(0x26ee67bf_u32, 0x5804_u16, 0x11d2_u16, StaticArray[0x8b_u8, 0x4a_u8, 0x0_u8, 0x60_u8, 0x8_u8, 0x6_u8, 0xd9_u8, 0xb6_u8])
+    getter lpVtbl : ISWbemPrivilegeSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemPrivilegeSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6066,41 +6294,45 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemServicesExVtable,
-    query_interface : Proc(ISWbemServicesEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemServicesEx*, UInt32),
-    release : Proc(ISWbemServicesEx*, UInt32),
-    get_type_info_count : Proc(ISWbemServicesEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemServicesEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemServicesEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemServicesEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Int32, Void*, Win32cr::Foundation::HRESULT),
-    delete_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    instances_of : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    instances_of_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    subclasses_of : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    subclasses_of_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_query : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_query_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    associators_of : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    associators_of_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    references_to : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    references_to_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_notification_query : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_notification_query_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_method : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_method_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemServicesEx*, Void**, Win32cr::Foundation::HRESULT),
-    put : Proc(ISWbemServicesEx*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    put_async : Proc(ISWbemServicesEx*, Void*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemServicesExVtable
+    getter query_interface : Proc(ISWbemServicesEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemServicesEx*, UInt32)
+    getter release : Proc(ISWbemServicesEx*, UInt32)
+    getter get_type_info_count : Proc(ISWbemServicesEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemServicesEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemServicesEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemServicesEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter instances_of : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter instances_of_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter subclasses_of : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter subclasses_of_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_query : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_query_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter associators_of : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter associators_of_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter references_to : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter references_to_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_notification_query : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_notification_query_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_method : Proc(ISWbemServicesEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_method_async : Proc(ISWbemServicesEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemServicesEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter put : Proc(ISWbemServicesEx*, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_async : Proc(ISWbemServicesEx*, Void*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get, @get_async, @delete, @delete_async, @instances_of, @instances_of_async, @subclasses_of, @subclasses_of_async, @exec_query, @exec_query_async, @associators_of, @associators_of_async, @references_to, @references_to_async, @exec_notification_query, @exec_notification_query_async, @exec_method, @exec_method_async, @get_Security_, @put, @put_async)
+    end
+  end
 
   @[Extern]
-  record ISWbemServicesEx, lpVtbl : ISWbemServicesExVtable* do
+  struct ISWbemServicesEx
     GUID = LibC::GUID.new(0xd2f68443_u32, 0x85dc_u16, 0x427e_u16, StaticArray[0x91_u8, 0xd8_u8, 0x36_u8, 0x65_u8, 0x54_u8, 0xcc_u8, 0x75_u8, 0x4c_u8])
+    getter lpVtbl : ISWbemServicesExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemServicesEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6189,49 +6421,53 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemObjectExVtable,
-    query_interface : Proc(ISWbemObjectEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemObjectEx*, UInt32),
-    release : Proc(ISWbemObjectEx*, UInt32),
-    get_type_info_count : Proc(ISWbemObjectEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemObjectEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemObjectEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemObjectEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ : Proc(ISWbemObjectEx*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    put_async_ : Proc(ISWbemObjectEx*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    delete_ : Proc(ISWbemObjectEx*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    delete_async_ : Proc(ISWbemObjectEx*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    instances_ : Proc(ISWbemObjectEx*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    instances_async_ : Proc(ISWbemObjectEx*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    subclasses_ : Proc(ISWbemObjectEx*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    subclasses_async_ : Proc(ISWbemObjectEx*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    associators_ : Proc(ISWbemObjectEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    associators_async_ : Proc(ISWbemObjectEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    references_ : Proc(ISWbemObjectEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    references_async_ : Proc(ISWbemObjectEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    exec_method_ : Proc(ISWbemObjectEx*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    exec_method_async_ : Proc(ISWbemObjectEx*, Void*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    clone_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_object_text_ : Proc(ISWbemObjectEx*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    spawn_derived_class_ : Proc(ISWbemObjectEx*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    spawn_instance_ : Proc(ISWbemObjectEx*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    compare_to_ : Proc(ISWbemObjectEx*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Qualifiers_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_Properties_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_Methods_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_Derivation_ : Proc(ISWbemObjectEx*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_Path_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_Security_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT),
-    refresh_ : Proc(ISWbemObjectEx*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    get_SystemProperties_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_text_ : Proc(ISWbemObjectEx*, Win32cr::System::Wmi::WbemObjectTextFormatEnum, Int32, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_from_text_ : Proc(ISWbemObjectEx*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WbemObjectTextFormatEnum, Int32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemObjectExVtable
+    getter query_interface : Proc(ISWbemObjectEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemObjectEx*, UInt32)
+    getter release : Proc(ISWbemObjectEx*, UInt32)
+    getter get_type_info_count : Proc(ISWbemObjectEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemObjectEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemObjectEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemObjectEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ : Proc(ISWbemObjectEx*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_async_ : Proc(ISWbemObjectEx*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_ : Proc(ISWbemObjectEx*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter delete_async_ : Proc(ISWbemObjectEx*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter instances_ : Proc(ISWbemObjectEx*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter instances_async_ : Proc(ISWbemObjectEx*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter subclasses_ : Proc(ISWbemObjectEx*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter subclasses_async_ : Proc(ISWbemObjectEx*, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter associators_ : Proc(ISWbemObjectEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter associators_async_ : Proc(ISWbemObjectEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter references_ : Proc(ISWbemObjectEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter references_async_ : Proc(ISWbemObjectEx*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter exec_method_ : Proc(ISWbemObjectEx*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter exec_method_async_ : Proc(ISWbemObjectEx*, Void*, Win32cr::Foundation::BSTR, Void*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter clone_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_object_text_ : Proc(ISWbemObjectEx*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter spawn_derived_class_ : Proc(ISWbemObjectEx*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter spawn_instance_ : Proc(ISWbemObjectEx*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter compare_to_ : Proc(ISWbemObjectEx*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Qualifiers_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Properties_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Methods_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Derivation_ : Proc(ISWbemObjectEx*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_Path_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Security_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter refresh_ : Proc(ISWbemObjectEx*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter get_SystemProperties_ : Proc(ISWbemObjectEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_text_ : Proc(ISWbemObjectEx*, Win32cr::System::Wmi::WbemObjectTextFormatEnum, Int32, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_from_text_ : Proc(ISWbemObjectEx*, Win32cr::Foundation::BSTR, Win32cr::System::Wmi::WbemObjectTextFormatEnum, Int32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_, @put_async_, @delete_, @delete_async_, @instances_, @instances_async_, @subclasses_, @subclasses_async_, @associators_, @associators_async_, @references_, @references_async_, @exec_method_, @exec_method_async_, @clone_, @get_object_text_, @spawn_derived_class_, @spawn_instance_, @compare_to_, @get_Qualifiers_, @get_Properties_, @get_Methods_, @get_Derivation_, @get_Path_, @get_Security_, @refresh_, @get_SystemProperties_, @get_text_, @set_from_text_)
+    end
+  end
 
   @[Extern]
-  record ISWbemObjectEx, lpVtbl : ISWbemObjectExVtable* do
+  struct ISWbemObjectEx
     GUID = LibC::GUID.new(0x269ad56a_u32, 0x8a67_u16, 0x4129_u16, StaticArray[0xbc_u8, 0x8c_u8, 0x5_u8, 0x6_u8, 0xdc_u8, 0xfe_u8, 0x98_u8, 0x80_u8])
+    getter lpVtbl : ISWbemObjectExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemObjectEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6344,60 +6580,64 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemDateTimeVtable,
-    query_interface : Proc(ISWbemDateTime*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemDateTime*, UInt32),
-    release : Proc(ISWbemDateTime*, UInt32),
-    get_type_info_count : Proc(ISWbemDateTime*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemDateTime*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemDateTime*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemDateTime*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Value : Proc(ISWbemDateTime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Value : Proc(ISWbemDateTime*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Year : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Year : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT),
-    get_YearSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_YearSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Month : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Month : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT),
-    get_MonthSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MonthSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Day : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Day : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT),
-    get_DaySpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DaySpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Hours : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Hours : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT),
-    get_HoursSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_HoursSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Minutes : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Minutes : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT),
-    get_MinutesSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MinutesSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Seconds : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Seconds : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT),
-    get_SecondsSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SecondsSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Microseconds : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Microseconds : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT),
-    get_MicrosecondsSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MicrosecondsSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_UTC : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT),
-    put_UTC : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT),
-    get_UTCSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UTCSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInterval : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsInterval : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_var_date : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Float64*, Win32cr::Foundation::HRESULT),
-    set_var_date : Proc(ISWbemDateTime*, Float64, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_file_time : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_file_time : Proc(ISWbemDateTime*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemDateTimeVtable
+    getter query_interface : Proc(ISWbemDateTime*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemDateTime*, UInt32)
+    getter release : Proc(ISWbemDateTime*, UInt32)
+    getter get_type_info_count : Proc(ISWbemDateTime*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemDateTime*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemDateTime*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemDateTime*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Value : Proc(ISWbemDateTime*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Value : Proc(ISWbemDateTime*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Year : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Year : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_YearSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_YearSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Month : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Month : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MonthSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MonthSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Day : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Day : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DaySpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DaySpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Hours : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Hours : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HoursSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_HoursSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Minutes : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Minutes : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MinutesSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MinutesSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Seconds : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Seconds : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SecondsSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SecondsSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Microseconds : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Microseconds : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MicrosecondsSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MicrosecondsSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_UTC : Proc(ISWbemDateTime*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_UTC : Proc(ISWbemDateTime*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_UTCSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UTCSpecified : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInterval : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsInterval : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_var_date : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Float64*, Win32cr::Foundation::HRESULT)
+    getter set_var_date : Proc(ISWbemDateTime*, Float64, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_file_time : Proc(ISWbemDateTime*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_file_time : Proc(ISWbemDateTime*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Value, @put_Value, @get_Year, @put_Year, @get_YearSpecified, @put_YearSpecified, @get_Month, @put_Month, @get_MonthSpecified, @put_MonthSpecified, @get_Day, @put_Day, @get_DaySpecified, @put_DaySpecified, @get_Hours, @put_Hours, @get_HoursSpecified, @put_HoursSpecified, @get_Minutes, @put_Minutes, @get_MinutesSpecified, @put_MinutesSpecified, @get_Seconds, @put_Seconds, @get_SecondsSpecified, @put_SecondsSpecified, @get_Microseconds, @put_Microseconds, @get_MicrosecondsSpecified, @put_MicrosecondsSpecified, @get_UTC, @put_UTC, @get_UTCSpecified, @put_UTCSpecified, @get_IsInterval, @put_IsInterval, @get_var_date, @set_var_date, @get_file_time, @set_file_time)
+    end
+  end
 
   @[Extern]
-  record ISWbemDateTime, lpVtbl : ISWbemDateTimeVtable* do
+  struct ISWbemDateTime
     GUID = LibC::GUID.new(0x5e97458a_u32, 0xcf77_u16, 0x11d3_u16, StaticArray[0xb3_u8, 0x8f_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x47_u8, 0x3a_u8])
+    getter lpVtbl : ISWbemDateTimeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemDateTime*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6543,30 +6783,34 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemRefresherVtable,
-    query_interface : Proc(ISWbemRefresher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemRefresher*, UInt32),
-    release : Proc(ISWbemRefresher*, UInt32),
-    get_type_info_count : Proc(ISWbemRefresher*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemRefresher*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemRefresher*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemRefresher*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ISWbemRefresher*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(ISWbemRefresher*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ISWbemRefresher*, Int32*, Win32cr::Foundation::HRESULT),
-    add : Proc(ISWbemRefresher*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    add_enum : Proc(ISWbemRefresher*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISWbemRefresher*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    refresh : Proc(ISWbemRefresher*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoReconnect : Proc(ISWbemRefresher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoReconnect : Proc(ISWbemRefresher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    delete_all : Proc(ISWbemRefresher*, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemRefresherVtable
+    getter query_interface : Proc(ISWbemRefresher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemRefresher*, UInt32)
+    getter release : Proc(ISWbemRefresher*, UInt32)
+    getter get_type_info_count : Proc(ISWbemRefresher*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemRefresher*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemRefresher*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemRefresher*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ISWbemRefresher*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(ISWbemRefresher*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ISWbemRefresher*, Int32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISWbemRefresher*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_enum : Proc(ISWbemRefresher*, Void*, Win32cr::Foundation::BSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISWbemRefresher*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(ISWbemRefresher*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoReconnect : Proc(ISWbemRefresher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoReconnect : Proc(ISWbemRefresher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter delete_all : Proc(ISWbemRefresher*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @item, @get_Count, @add, @add_enum, @remove, @refresh, @get_AutoReconnect, @put_AutoReconnect, @delete_all)
+    end
+  end
 
   @[Extern]
-  record ISWbemRefresher, lpVtbl : ISWbemRefresherVtable* do
+  struct ISWbemRefresher
     GUID = LibC::GUID.new(0x14d8250e_u32, 0xd9c2_u16, 0x11d3_u16, StaticArray[0xb3_u8, 0x8f_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x47_u8, 0x3a_u8])
+    getter lpVtbl : ISWbemRefresherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemRefresher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6622,26 +6866,30 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record ISWbemRefreshableItemVtable,
-    query_interface : Proc(ISWbemRefreshableItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISWbemRefreshableItem*, UInt32),
-    release : Proc(ISWbemRefreshableItem*, UInt32),
-    get_type_info_count : Proc(ISWbemRefreshableItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISWbemRefreshableItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISWbemRefreshableItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISWbemRefreshableItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Index : Proc(ISWbemRefreshableItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Refresher : Proc(ISWbemRefreshableItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsSet : Proc(ISWbemRefreshableItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Object : Proc(ISWbemRefreshableItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_ObjectSet : Proc(ISWbemRefreshableItem*, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISWbemRefreshableItem*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ISWbemRefreshableItemVtable
+    getter query_interface : Proc(ISWbemRefreshableItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISWbemRefreshableItem*, UInt32)
+    getter release : Proc(ISWbemRefreshableItem*, UInt32)
+    getter get_type_info_count : Proc(ISWbemRefreshableItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISWbemRefreshableItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISWbemRefreshableItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISWbemRefreshableItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Index : Proc(ISWbemRefreshableItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Refresher : Proc(ISWbemRefreshableItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsSet : Proc(ISWbemRefreshableItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Object : Proc(ISWbemRefreshableItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ObjectSet : Proc(ISWbemRefreshableItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISWbemRefreshableItem*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Index, @get_Refresher, @get_IsSet, @get_Object, @get_ObjectSet, @remove)
+    end
+  end
 
   @[Extern]
-  record ISWbemRefreshableItem, lpVtbl : ISWbemRefreshableItemVtable* do
+  struct ISWbemRefreshableItem
     GUID = LibC::GUID.new(0x5ad4bf92_u32, 0xdaab_u16, 0x11d3_u16, StaticArray[0xb3_u8, 0x8f_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0x1f_u8, 0x47_u8, 0x3a_u8])
+    getter lpVtbl : ISWbemRefreshableItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISWbemRefreshableItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6685,23 +6933,27 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWMIExtensionVtable,
-    query_interface : Proc(IWMIExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMIExtension*, UInt32),
-    release : Proc(IWMIExtension*, UInt32),
-    get_type_info_count : Proc(IWMIExtension*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMIExtension*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMIExtension*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMIExtension*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_WMIObjectPath : Proc(IWMIExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_wmi_object : Proc(IWMIExtension*, Void**, Win32cr::Foundation::HRESULT),
-    get_wmi_services : Proc(IWMIExtension*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMIExtensionVtable
+    getter query_interface : Proc(IWMIExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMIExtension*, UInt32)
+    getter release : Proc(IWMIExtension*, UInt32)
+    getter get_type_info_count : Proc(IWMIExtension*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMIExtension*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMIExtension*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMIExtension*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_WMIObjectPath : Proc(IWMIExtension*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_wmi_object : Proc(IWMIExtension*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_wmi_services : Proc(IWMIExtension*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_WMIObjectPath, @get_wmi_object, @get_wmi_services)
+    end
+  end
 
   @[Extern]
-  record IWMIExtension, lpVtbl : IWMIExtensionVtable* do
+  struct IWMIExtension
     GUID = LibC::GUID.new(0xadc1f06e_u32, 0x5c7e_u16, 0x11d2_u16, StaticArray[0x8b_u8, 0x74_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0x2a_u8, 0xfb_u8, 0x41_u8])
+    getter lpVtbl : IWMIExtensionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMIExtension*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6736,17 +6988,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemTransportVtable,
-    query_interface : Proc(IWbemTransport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemTransport*, UInt32),
-    release : Proc(IWbemTransport*, UInt32),
-    initialize__ : Proc(IWbemTransport*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemTransportVtable
+    getter query_interface : Proc(IWbemTransport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemTransport*, UInt32)
+    getter release : Proc(IWbemTransport*, UInt32)
+    getter initialize__ : Proc(IWbemTransport*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IWbemTransport, lpVtbl : IWbemTransportVtable* do
+  struct IWbemTransport
     GUID = LibC::GUID.new(0x553fe584_u32, 0x2156_u16, 0x11d0_u16, StaticArray[0xb6_u8, 0xae_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x32_u8, 0x40_u8, 0xc7_u8])
+    getter lpVtbl : IWbemTransportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemTransport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6763,20 +7019,24 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemLevel1LoginVtable,
-    query_interface : Proc(IWbemLevel1Login*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemLevel1Login*, UInt32),
-    release : Proc(IWbemLevel1Login*, UInt32),
-    establish_position : Proc(IWbemLevel1Login*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    request_challenge : Proc(IWbemLevel1Login*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT),
-    wbem_login : Proc(IWbemLevel1Login*, Win32cr::Foundation::PWSTR, UInt8*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    ntlm_login : Proc(IWbemLevel1Login*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemLevel1LoginVtable
+    getter query_interface : Proc(IWbemLevel1Login*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemLevel1Login*, UInt32)
+    getter release : Proc(IWbemLevel1Login*, UInt32)
+    getter establish_position : Proc(IWbemLevel1Login*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_challenge : Proc(IWbemLevel1Login*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    getter wbem_login : Proc(IWbemLevel1Login*, Win32cr::Foundation::PWSTR, UInt8*, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter ntlm_login : Proc(IWbemLevel1Login*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @establish_position, @request_challenge, @wbem_login, @ntlm_login)
+    end
+  end
 
   @[Extern]
-  record IWbemLevel1Login, lpVtbl : IWbemLevel1LoginVtable* do
+  struct IWbemLevel1Login
     GUID = LibC::GUID.new(0xf309ad18_u32, 0xd86a_u16, 0x11d0_u16, StaticArray[0xa0_u8, 0x75_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0x88_u8, 0x20_u8])
+    getter lpVtbl : IWbemLevel1LoginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemLevel1Login*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6802,17 +7062,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemConnectorLoginVtable,
-    query_interface : Proc(IWbemConnectorLogin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemConnectorLogin*, UInt32),
-    release : Proc(IWbemConnectorLogin*, UInt32),
-    connector_login : Proc(IWbemConnectorLogin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemConnectorLoginVtable
+    getter query_interface : Proc(IWbemConnectorLogin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemConnectorLogin*, UInt32)
+    getter release : Proc(IWbemConnectorLogin*, UInt32)
+    getter connector_login : Proc(IWbemConnectorLogin*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connector_login)
+    end
+  end
 
   @[Extern]
-  record IWbemConnectorLogin, lpVtbl : IWbemConnectorLoginVtable* do
+  struct IWbemConnectorLogin
     GUID = LibC::GUID.new(0xd8ec9cb1_u32, 0xb135_u16, 0x4f10_u16, StaticArray[0x8b_u8, 0x1b_u8, 0xc7_u8, 0x18_u8, 0x8b_u8, 0xb0_u8, 0xd1_u8, 0x86_u8])
+    getter lpVtbl : IWbemConnectorLoginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemConnectorLogin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6829,17 +7093,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemAddressResolutionVtable,
-    query_interface : Proc(IWbemAddressResolution*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemAddressResolution*, UInt32),
-    release : Proc(IWbemAddressResolution*, UInt32),
-    resolve : Proc(IWbemAddressResolution*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemAddressResolutionVtable
+    getter query_interface : Proc(IWbemAddressResolution*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemAddressResolution*, UInt32)
+    getter release : Proc(IWbemAddressResolution*, UInt32)
+    getter resolve : Proc(IWbemAddressResolution*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @resolve)
+    end
+  end
 
   @[Extern]
-  record IWbemAddressResolution, lpVtbl : IWbemAddressResolutionVtable* do
+  struct IWbemAddressResolution
     GUID = LibC::GUID.new(0xf7ce2e12_u32, 0x8c90_u16, 0x11d1_u16, StaticArray[0x9e_u8, 0x7b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x24_u8, 0xa8_u8])
+    getter lpVtbl : IWbemAddressResolutionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemAddressResolution*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6856,17 +7124,21 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemClientTransportVtable,
-    query_interface : Proc(IWbemClientTransport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemClientTransport*, UInt32),
-    release : Proc(IWbemClientTransport*, UInt32),
-    connect_server : Proc(IWbemClientTransport*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWbemClientTransportVtable
+    getter query_interface : Proc(IWbemClientTransport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemClientTransport*, UInt32)
+    getter release : Proc(IWbemClientTransport*, UInt32)
+    getter connect_server : Proc(IWbemClientTransport*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect_server)
+    end
+  end
 
   @[Extern]
-  record IWbemClientTransport, lpVtbl : IWbemClientTransportVtable* do
+  struct IWbemClientTransport
     GUID = LibC::GUID.new(0xf7ce2e11_u32, 0x8c90_u16, 0x11d1_u16, StaticArray[0x9e_u8, 0x7b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x24_u8, 0xa8_u8])
+    getter lpVtbl : IWbemClientTransportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemClientTransport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6883,19 +7155,23 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemClientConnectionTransportVtable,
-    query_interface : Proc(IWbemClientConnectionTransport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemClientConnectionTransport*, UInt32),
-    release : Proc(IWbemClientConnectionTransport*, UInt32),
-    open : Proc(IWbemClientConnectionTransport*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, LibC::GUID*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    open_async : Proc(IWbemClientConnectionTransport*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IWbemClientConnectionTransport*, Int32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWbemClientConnectionTransportVtable
+    getter query_interface : Proc(IWbemClientConnectionTransport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemClientConnectionTransport*, UInt32)
+    getter release : Proc(IWbemClientConnectionTransport*, UInt32)
+    getter open : Proc(IWbemClientConnectionTransport*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, LibC::GUID*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter open_async : Proc(IWbemClientConnectionTransport*, Win32cr::Foundation::BSTR, UInt32, UInt8*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IWbemClientConnectionTransport*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open, @open_async, @cancel)
+    end
+  end
 
   @[Extern]
-  record IWbemClientConnectionTransport, lpVtbl : IWbemClientConnectionTransportVtable* do
+  struct IWbemClientConnectionTransport
     GUID = LibC::GUID.new(0xa889c72a_u32, 0xfcc1_u16, 0x4a9e_u16, StaticArray[0xaf_u8, 0x61_u8, 0xed_u8, 0x7_u8, 0x13_u8, 0x33_u8, 0xfb_u8, 0x5b_u8])
+    getter lpVtbl : IWbemClientConnectionTransportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemClientConnectionTransport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6918,20 +7194,24 @@ module Win32cr::System::Wmi
   end
 
   @[Extern]
-
-  record IWbemConstructClassObjectVtable,
-    query_interface : Proc(IWbemConstructClassObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWbemConstructClassObject*, UInt32),
-    release : Proc(IWbemConstructClassObject*, UInt32),
-    set_inheritance_chain : Proc(IWbemConstructClassObject*, Int32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_property_origin : Proc(IWbemConstructClassObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    set_method_origin : Proc(IWbemConstructClassObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    set_server_namespace : Proc(IWbemConstructClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWbemConstructClassObjectVtable
+    getter query_interface : Proc(IWbemConstructClassObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWbemConstructClassObject*, UInt32)
+    getter release : Proc(IWbemConstructClassObject*, UInt32)
+    getter set_inheritance_chain : Proc(IWbemConstructClassObject*, Int32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_property_origin : Proc(IWbemConstructClassObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter set_method_origin : Proc(IWbemConstructClassObject*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter set_server_namespace : Proc(IWbemConstructClassObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_inheritance_chain, @set_property_origin, @set_method_origin, @set_server_namespace)
+    end
+  end
 
   @[Extern]
-  record IWbemConstructClassObject, lpVtbl : IWbemConstructClassObjectVtable* do
+  struct IWbemConstructClassObject
     GUID = LibC::GUID.new(0x9ef76194_u32, 0x70d5_u16, 0x11d1_u16, StaticArray[0xad_u8, 0x90_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xfd_u8, 0xff_u8])
+    getter lpVtbl : IWbemConstructClassObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWbemConstructClassObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

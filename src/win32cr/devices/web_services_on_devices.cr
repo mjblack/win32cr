@@ -781,18 +781,22 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDAddressVtable,
-    query_interface : Proc(IWSDAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDAddress*, UInt32),
-    release : Proc(IWSDAddress*, UInt32),
-    serialize : Proc(IWSDAddress*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    deserialize : Proc(IWSDAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWSDAddressVtable
+    getter query_interface : Proc(IWSDAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDAddress*, UInt32)
+    getter release : Proc(IWSDAddress*, UInt32)
+    getter serialize : Proc(IWSDAddress*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter deserialize : Proc(IWSDAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @serialize, @deserialize)
+    end
+  end
 
   @[Extern]
-  record IWSDAddress, lpVtbl : IWSDAddressVtable* do
+  struct IWSDAddress
     GUID = LibC::GUID.new(0xb9574c6c_u32, 0x12a6_u16, 0x4f74_u16, StaticArray[0x93_u8, 0xa1_u8, 0x33_u8, 0x18_u8, 0xff_u8, 0x60_u8, 0x57_u8, 0x59_u8])
+    getter lpVtbl : IWSDAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -812,23 +816,27 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDTransportAddressVtable,
-    query_interface : Proc(IWSDTransportAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDTransportAddress*, UInt32),
-    release : Proc(IWSDTransportAddress*, UInt32),
-    serialize : Proc(IWSDTransportAddress*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    deserialize : Proc(IWSDTransportAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_port : Proc(IWSDTransportAddress*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_port : Proc(IWSDTransportAddress*, UInt16, Win32cr::Foundation::HRESULT),
-    get_transport_address : Proc(IWSDTransportAddress*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_transport_address_ex : Proc(IWSDTransportAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transport_address : Proc(IWSDTransportAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWSDTransportAddressVtable
+    getter query_interface : Proc(IWSDTransportAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDTransportAddress*, UInt32)
+    getter release : Proc(IWSDTransportAddress*, UInt32)
+    getter serialize : Proc(IWSDTransportAddress*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter deserialize : Proc(IWSDTransportAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_port : Proc(IWSDTransportAddress*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_port : Proc(IWSDTransportAddress*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_transport_address : Proc(IWSDTransportAddress*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_transport_address_ex : Proc(IWSDTransportAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transport_address : Proc(IWSDTransportAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @serialize, @deserialize, @get_port, @set_port, @get_transport_address, @get_transport_address_ex, @set_transport_address)
+    end
+  end
 
   @[Extern]
-  record IWSDTransportAddress, lpVtbl : IWSDTransportAddressVtable* do
+  struct IWSDTransportAddress
     GUID = LibC::GUID.new(0x70d23498_u32, 0x4ee6_u16, 0x4340_u16, StaticArray[0xa3_u8, 0xdf_u8, 0xd8_u8, 0x45_u8, 0xd2_u8, 0x23_u8, 0x54_u8, 0x67_u8])
+    getter lpVtbl : IWSDTransportAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDTransportAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -863,21 +871,25 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDMessageParametersVtable,
-    query_interface : Proc(IWSDMessageParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDMessageParameters*, UInt32),
-    release : Proc(IWSDMessageParameters*, UInt32),
-    get_local_address : Proc(IWSDMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    set_local_address : Proc(IWSDMessageParameters*, Void*, Win32cr::Foundation::HRESULT),
-    get_remote_address : Proc(IWSDMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    set_remote_address : Proc(IWSDMessageParameters*, Void*, Win32cr::Foundation::HRESULT),
-    get_lower_parameters : Proc(IWSDMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDMessageParametersVtable
+    getter query_interface : Proc(IWSDMessageParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDMessageParameters*, UInt32)
+    getter release : Proc(IWSDMessageParameters*, UInt32)
+    getter get_local_address : Proc(IWSDMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_local_address : Proc(IWSDMessageParameters*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_remote_address : Proc(IWSDMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_remote_address : Proc(IWSDMessageParameters*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_lower_parameters : Proc(IWSDMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_local_address, @set_local_address, @get_remote_address, @set_remote_address, @get_lower_parameters)
+    end
+  end
 
   @[Extern]
-  record IWSDMessageParameters, lpVtbl : IWSDMessageParametersVtable* do
+  struct IWSDMessageParameters
     GUID = LibC::GUID.new(0x1fafe8a2_u32, 0xe6fc_u16, 0x4b80_u16, StaticArray[0xb6_u8, 0xcf_u8, 0xb7_u8, 0xd4_u8, 0x5c_u8, 0x41_u8, 0x6d_u8, 0x7c_u8])
+    getter lpVtbl : IWSDMessageParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDMessageParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -906,23 +918,27 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDUdpMessageParametersVtable,
-    query_interface : Proc(IWSDUdpMessageParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDUdpMessageParameters*, UInt32),
-    release : Proc(IWSDUdpMessageParameters*, UInt32),
-    get_local_address : Proc(IWSDUdpMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    set_local_address : Proc(IWSDUdpMessageParameters*, Void*, Win32cr::Foundation::HRESULT),
-    get_remote_address : Proc(IWSDUdpMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    set_remote_address : Proc(IWSDUdpMessageParameters*, Void*, Win32cr::Foundation::HRESULT),
-    get_lower_parameters : Proc(IWSDUdpMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    set_retransmit_params : Proc(IWSDUdpMessageParameters*, Win32cr::Devices::WebServicesOnDevices::WSDUdpRetransmitParams*, Win32cr::Foundation::HRESULT),
-    get_retransmit_params : Proc(IWSDUdpMessageParameters*, Win32cr::Devices::WebServicesOnDevices::WSDUdpRetransmitParams*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDUdpMessageParametersVtable
+    getter query_interface : Proc(IWSDUdpMessageParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDUdpMessageParameters*, UInt32)
+    getter release : Proc(IWSDUdpMessageParameters*, UInt32)
+    getter get_local_address : Proc(IWSDUdpMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_local_address : Proc(IWSDUdpMessageParameters*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_remote_address : Proc(IWSDUdpMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_remote_address : Proc(IWSDUdpMessageParameters*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_lower_parameters : Proc(IWSDUdpMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_retransmit_params : Proc(IWSDUdpMessageParameters*, Win32cr::Devices::WebServicesOnDevices::WSDUdpRetransmitParams*, Win32cr::Foundation::HRESULT)
+    getter get_retransmit_params : Proc(IWSDUdpMessageParameters*, Win32cr::Devices::WebServicesOnDevices::WSDUdpRetransmitParams*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_local_address, @set_local_address, @get_remote_address, @set_remote_address, @get_lower_parameters, @set_retransmit_params, @get_retransmit_params)
+    end
+  end
 
   @[Extern]
-  record IWSDUdpMessageParameters, lpVtbl : IWSDUdpMessageParametersVtable* do
+  struct IWSDUdpMessageParameters
     GUID = LibC::GUID.new(0x9934149f_u32, 0x8f0c_u16, 0x447b_u16, StaticArray[0xaa_u8, 0xb_u8, 0x73_u8, 0x12_u8, 0x4b_u8, 0xc_u8, 0xa7_u8, 0xf0_u8])
+    getter lpVtbl : IWSDUdpMessageParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDUdpMessageParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -957,33 +973,37 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDUdpAddressVtable,
-    query_interface : Proc(IWSDUdpAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDUdpAddress*, UInt32),
-    release : Proc(IWSDUdpAddress*, UInt32),
-    serialize : Proc(IWSDUdpAddress*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    deserialize : Proc(IWSDUdpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_port : Proc(IWSDUdpAddress*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_port : Proc(IWSDUdpAddress*, UInt16, Win32cr::Foundation::HRESULT),
-    get_transport_address : Proc(IWSDUdpAddress*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_transport_address_ex : Proc(IWSDUdpAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transport_address : Proc(IWSDUdpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_sockaddr : Proc(IWSDUdpAddress*, Win32cr::Networking::WinSock::SOCKADDR_STORAGE*, Win32cr::Foundation::HRESULT),
-    get_sockaddr : Proc(IWSDUdpAddress*, Win32cr::Networking::WinSock::SOCKADDR_STORAGE*, Win32cr::Foundation::HRESULT),
-    set_exclusive : Proc(IWSDUdpAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_exclusive : Proc(IWSDUdpAddress*, Win32cr::Foundation::HRESULT),
-    set_message_type : Proc(IWSDUdpAddress*, Win32cr::Devices::WebServicesOnDevices::WSDUdpMessageType, Win32cr::Foundation::HRESULT),
-    get_message_type : Proc(IWSDUdpAddress*, Win32cr::Devices::WebServicesOnDevices::WSDUdpMessageType*, Win32cr::Foundation::HRESULT),
-    set_ttl : Proc(IWSDUdpAddress*, UInt32, Win32cr::Foundation::HRESULT),
-    get_ttl : Proc(IWSDUdpAddress*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_alias : Proc(IWSDUdpAddress*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_alias : Proc(IWSDUdpAddress*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDUdpAddressVtable
+    getter query_interface : Proc(IWSDUdpAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDUdpAddress*, UInt32)
+    getter release : Proc(IWSDUdpAddress*, UInt32)
+    getter serialize : Proc(IWSDUdpAddress*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter deserialize : Proc(IWSDUdpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_port : Proc(IWSDUdpAddress*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_port : Proc(IWSDUdpAddress*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_transport_address : Proc(IWSDUdpAddress*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_transport_address_ex : Proc(IWSDUdpAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transport_address : Proc(IWSDUdpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_sockaddr : Proc(IWSDUdpAddress*, Win32cr::Networking::WinSock::SOCKADDR_STORAGE*, Win32cr::Foundation::HRESULT)
+    getter get_sockaddr : Proc(IWSDUdpAddress*, Win32cr::Networking::WinSock::SOCKADDR_STORAGE*, Win32cr::Foundation::HRESULT)
+    getter set_exclusive : Proc(IWSDUdpAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_exclusive : Proc(IWSDUdpAddress*, Win32cr::Foundation::HRESULT)
+    getter set_message_type : Proc(IWSDUdpAddress*, Win32cr::Devices::WebServicesOnDevices::WSDUdpMessageType, Win32cr::Foundation::HRESULT)
+    getter get_message_type : Proc(IWSDUdpAddress*, Win32cr::Devices::WebServicesOnDevices::WSDUdpMessageType*, Win32cr::Foundation::HRESULT)
+    getter set_ttl : Proc(IWSDUdpAddress*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_ttl : Proc(IWSDUdpAddress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_alias : Proc(IWSDUdpAddress*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_alias : Proc(IWSDUdpAddress*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @serialize, @deserialize, @get_port, @set_port, @get_transport_address, @get_transport_address_ex, @set_transport_address, @set_sockaddr, @get_sockaddr, @set_exclusive, @get_exclusive, @set_message_type, @get_message_type, @set_ttl, @get_ttl, @set_alias, @get_alias)
+    end
+  end
 
   @[Extern]
-  record IWSDUdpAddress, lpVtbl : IWSDUdpAddressVtable* do
+  struct IWSDUdpAddress
     GUID = LibC::GUID.new(0x74d6124a_u32, 0xa441_u16, 0x4f78_u16, StaticArray[0xa1_u8, 0xeb_u8, 0x97_u8, 0xa8_u8, 0xd1_u8, 0x99_u8, 0x68_u8, 0x93_u8])
+    getter lpVtbl : IWSDUdpAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDUdpAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1048,30 +1068,34 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDHttpMessageParametersVtable,
-    query_interface : Proc(IWSDHttpMessageParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDHttpMessageParameters*, UInt32),
-    release : Proc(IWSDHttpMessageParameters*, UInt32),
-    get_local_address : Proc(IWSDHttpMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    set_local_address : Proc(IWSDHttpMessageParameters*, Void*, Win32cr::Foundation::HRESULT),
-    get_remote_address : Proc(IWSDHttpMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    set_remote_address : Proc(IWSDHttpMessageParameters*, Void*, Win32cr::Foundation::HRESULT),
-    get_lower_parameters : Proc(IWSDHttpMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    set_inbound_http_headers : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_inbound_http_headers : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_outbound_http_headers : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_outbound_http_headers : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_id : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_context : Proc(IWSDHttpMessageParameters*, Void*, Win32cr::Foundation::HRESULT),
-    get_context : Proc(IWSDHttpMessageParameters*, Void**, Win32cr::Foundation::HRESULT),
-    clear : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDHttpMessageParametersVtable
+    getter query_interface : Proc(IWSDHttpMessageParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDHttpMessageParameters*, UInt32)
+    getter release : Proc(IWSDHttpMessageParameters*, UInt32)
+    getter get_local_address : Proc(IWSDHttpMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_local_address : Proc(IWSDHttpMessageParameters*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_remote_address : Proc(IWSDHttpMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_remote_address : Proc(IWSDHttpMessageParameters*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_lower_parameters : Proc(IWSDHttpMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_inbound_http_headers : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_inbound_http_headers : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_outbound_http_headers : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_outbound_http_headers : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_id : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_context : Proc(IWSDHttpMessageParameters*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_context : Proc(IWSDHttpMessageParameters*, Void**, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IWSDHttpMessageParameters*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_local_address, @set_local_address, @get_remote_address, @set_remote_address, @get_lower_parameters, @set_inbound_http_headers, @get_inbound_http_headers, @set_outbound_http_headers, @get_outbound_http_headers, @set_id, @get_id, @set_context, @get_context, @clear)
+    end
+  end
 
   @[Extern]
-  record IWSDHttpMessageParameters, lpVtbl : IWSDHttpMessageParametersVtable* do
+  struct IWSDHttpMessageParameters
     GUID = LibC::GUID.new(0x540bd122_u32, 0x5c83_u16, 0x4dec_u16, StaticArray[0xb3_u8, 0x96_u8, 0xea_u8, 0x62_u8, 0xa2_u8, 0x69_u8, 0x7f_u8, 0xdf_u8])
+    getter lpVtbl : IWSDHttpMessageParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDHttpMessageParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1127,27 +1151,31 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDHttpAddressVtable,
-    query_interface : Proc(IWSDHttpAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDHttpAddress*, UInt32),
-    release : Proc(IWSDHttpAddress*, UInt32),
-    serialize : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    deserialize : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_port : Proc(IWSDHttpAddress*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_port : Proc(IWSDHttpAddress*, UInt16, Win32cr::Foundation::HRESULT),
-    get_transport_address : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_transport_address_ex : Proc(IWSDHttpAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transport_address : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_secure : Proc(IWSDHttpAddress*, Win32cr::Foundation::HRESULT),
-    set_secure : Proc(IWSDHttpAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_path : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWSDHttpAddressVtable
+    getter query_interface : Proc(IWSDHttpAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDHttpAddress*, UInt32)
+    getter release : Proc(IWSDHttpAddress*, UInt32)
+    getter serialize : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter deserialize : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_port : Proc(IWSDHttpAddress*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_port : Proc(IWSDHttpAddress*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_transport_address : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_transport_address_ex : Proc(IWSDHttpAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transport_address : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_secure : Proc(IWSDHttpAddress*, Win32cr::Foundation::HRESULT)
+    getter set_secure : Proc(IWSDHttpAddress*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_path : Proc(IWSDHttpAddress*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @serialize, @deserialize, @get_port, @set_port, @get_transport_address, @get_transport_address_ex, @set_transport_address, @get_secure, @set_secure, @get_path, @set_path)
+    end
+  end
 
   @[Extern]
-  record IWSDHttpAddress, lpVtbl : IWSDHttpAddressVtable* do
+  struct IWSDHttpAddress
     GUID = LibC::GUID.new(0xd09ac7bd_u32, 0x2a3e_u16, 0x4b85_u16, StaticArray[0x86_u8, 0x5_u8, 0x27_u8, 0x37_u8, 0xff_u8, 0x3e_u8, 0x4e_u8, 0xa0_u8])
+    getter lpVtbl : IWSDHttpAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDHttpAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1194,18 +1222,22 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDSSLClientCertificateVtable,
-    query_interface : Proc(IWSDSSLClientCertificate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDSSLClientCertificate*, UInt32),
-    release : Proc(IWSDSSLClientCertificate*, UInt32),
-    get_client_certificate : Proc(IWSDSSLClientCertificate*, Win32cr::Security::Cryptography::CERT_CONTEXT**, Win32cr::Foundation::HRESULT),
-    get_mapped_access_token : Proc(IWSDSSLClientCertificate*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDSSLClientCertificateVtable
+    getter query_interface : Proc(IWSDSSLClientCertificate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDSSLClientCertificate*, UInt32)
+    getter release : Proc(IWSDSSLClientCertificate*, UInt32)
+    getter get_client_certificate : Proc(IWSDSSLClientCertificate*, Win32cr::Security::Cryptography::CERT_CONTEXT**, Win32cr::Foundation::HRESULT)
+    getter get_mapped_access_token : Proc(IWSDSSLClientCertificate*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_client_certificate, @get_mapped_access_token)
+    end
+  end
 
   @[Extern]
-  record IWSDSSLClientCertificate, lpVtbl : IWSDSSLClientCertificateVtable* do
+  struct IWSDSSLClientCertificate
     GUID = LibC::GUID.new(0xde105e87_u32, 0xa0da_u16, 0x418e_u16, StaticArray[0x98_u8, 0xad_u8, 0x27_u8, 0xb9_u8, 0xee_u8, 0xd8_u8, 0x7b_u8, 0xdc_u8])
+    getter lpVtbl : IWSDSSLClientCertificateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDSSLClientCertificate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1225,18 +1257,22 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDHttpAuthParametersVtable,
-    query_interface : Proc(IWSDHttpAuthParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDHttpAuthParameters*, UInt32),
-    release : Proc(IWSDHttpAuthParameters*, UInt32),
-    get_client_access_token : Proc(IWSDHttpAuthParameters*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_auth_type : Proc(IWSDHttpAuthParameters*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDHttpAuthParametersVtable
+    getter query_interface : Proc(IWSDHttpAuthParameters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDHttpAuthParameters*, UInt32)
+    getter release : Proc(IWSDHttpAuthParameters*, UInt32)
+    getter get_client_access_token : Proc(IWSDHttpAuthParameters*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_auth_type : Proc(IWSDHttpAuthParameters*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_client_access_token, @get_auth_type)
+    end
+  end
 
   @[Extern]
-  record IWSDHttpAuthParameters, lpVtbl : IWSDHttpAuthParametersVtable* do
+  struct IWSDHttpAuthParameters
     GUID = LibC::GUID.new(0xb476df0_u32, 0x8dac_u16, 0x480d_u16, StaticArray[0xb0_u8, 0x5c_u8, 0x99_u8, 0x78_u8, 0x1a_u8, 0x58_u8, 0x84_u8, 0xaa_u8])
+    getter lpVtbl : IWSDHttpAuthParametersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDHttpAuthParameters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1256,21 +1292,25 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDSignaturePropertyVtable,
-    query_interface : Proc(IWSDSignatureProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDSignatureProperty*, UInt32),
-    release : Proc(IWSDSignatureProperty*, UInt32),
-    is_message_signed : Proc(IWSDSignatureProperty*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_message_signature_trusted : Proc(IWSDSignatureProperty*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_key_info : Proc(IWSDSignatureProperty*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_signature : Proc(IWSDSignatureProperty*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_signed_info_hash : Proc(IWSDSignatureProperty*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDSignaturePropertyVtable
+    getter query_interface : Proc(IWSDSignatureProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDSignatureProperty*, UInt32)
+    getter release : Proc(IWSDSignatureProperty*, UInt32)
+    getter is_message_signed : Proc(IWSDSignatureProperty*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_message_signature_trusted : Proc(IWSDSignatureProperty*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_key_info : Proc(IWSDSignatureProperty*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_signature : Proc(IWSDSignatureProperty*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_signed_info_hash : Proc(IWSDSignatureProperty*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_message_signed, @is_message_signature_trusted, @get_key_info, @get_signature, @get_signed_info_hash)
+    end
+  end
 
   @[Extern]
-  record IWSDSignatureProperty, lpVtbl : IWSDSignaturePropertyVtable* do
+  struct IWSDSignatureProperty
     GUID = LibC::GUID.new(0x3ce20aa_u32, 0x71c4_u16, 0x45e2_u16, StaticArray[0xb3_u8, 0x2e_u8, 0x37_u8, 0x66_u8, 0xc6_u8, 0x1c_u8, 0x79_u8, 0xf_u8])
+    getter lpVtbl : IWSDSignaturePropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDSignatureProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1299,16 +1339,20 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDAttachmentVtable,
-    query_interface : Proc(IWSDAttachment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDAttachment*, UInt32),
-    release : Proc(IWSDAttachment*, UInt32)
-
+  struct IWSDAttachmentVtable
+    getter query_interface : Proc(IWSDAttachment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDAttachment*, UInt32)
+    getter release : Proc(IWSDAttachment*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IWSDAttachment, lpVtbl : IWSDAttachmentVtable* do
+  struct IWSDAttachment
     GUID = LibC::GUID.new(0x5d55a616_u32, 0x9df8_u16, 0x4b09_u16, StaticArray[0xb1_u8, 0x56_u8, 0x9b_u8, 0xa3_u8, 0x51_u8, 0xa4_u8, 0x8b_u8, 0x76_u8])
+    getter lpVtbl : IWSDAttachmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDAttachment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1322,19 +1366,23 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDOutboundAttachmentVtable,
-    query_interface : Proc(IWSDOutboundAttachment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDOutboundAttachment*, UInt32),
-    release : Proc(IWSDOutboundAttachment*, UInt32),
-    write : Proc(IWSDOutboundAttachment*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWSDOutboundAttachment*, Win32cr::Foundation::HRESULT),
-    abort : Proc(IWSDOutboundAttachment*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDOutboundAttachmentVtable
+    getter query_interface : Proc(IWSDOutboundAttachment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDOutboundAttachment*, UInt32)
+    getter release : Proc(IWSDOutboundAttachment*, UInt32)
+    getter write : Proc(IWSDOutboundAttachment*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWSDOutboundAttachment*, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IWSDOutboundAttachment*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @write, @close, @abort)
+    end
+  end
 
   @[Extern]
-  record IWSDOutboundAttachment, lpVtbl : IWSDOutboundAttachmentVtable* do
+  struct IWSDOutboundAttachment
     GUID = LibC::GUID.new(0xaa302f8d_u32, 0x5a22_u16, 0x4ba5_u16, StaticArray[0xb3_u8, 0x92_u8, 0xaa_u8, 0x84_u8, 0x86_u8, 0xf4_u8, 0xc1_u8, 0x5d_u8])
+    getter lpVtbl : IWSDOutboundAttachmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDOutboundAttachment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1357,18 +1405,22 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDInboundAttachmentVtable,
-    query_interface : Proc(IWSDInboundAttachment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDInboundAttachment*, UInt32),
-    release : Proc(IWSDInboundAttachment*, UInt32),
-    read : Proc(IWSDInboundAttachment*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWSDInboundAttachment*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDInboundAttachmentVtable
+    getter query_interface : Proc(IWSDInboundAttachment*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDInboundAttachment*, UInt32)
+    getter release : Proc(IWSDInboundAttachment*, UInt32)
+    getter read : Proc(IWSDInboundAttachment*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWSDInboundAttachment*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @close)
+    end
+  end
 
   @[Extern]
-  record IWSDInboundAttachment, lpVtbl : IWSDInboundAttachmentVtable* do
+  struct IWSDInboundAttachment
     GUID = LibC::GUID.new(0x5bd6ca65_u32, 0x233c_u16, 0x4fb8_u16, StaticArray[0x9f_u8, 0x7a_u8, 0x26_u8, 0x41_u8, 0x61_u8, 0x96_u8, 0x55_u8, 0xc9_u8])
+    getter lpVtbl : IWSDInboundAttachmentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDInboundAttachment*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1388,20 +1440,24 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDXMLContextVtable,
-    query_interface : Proc(IWSDXMLContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDXMLContext*, UInt32),
-    release : Proc(IWSDXMLContext*, UInt32),
-    add_namespace : Proc(IWSDXMLContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAMESPACE**, Win32cr::Foundation::HRESULT),
-    add_name_to_namespace : Proc(IWSDXMLContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME**, Win32cr::Foundation::HRESULT),
-    set_namespaces : Proc(IWSDXMLContext*, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAMESPACE**, UInt16, UInt8, Win32cr::Foundation::HRESULT),
-    set_types : Proc(IWSDXMLContext*, Win32cr::Devices::WebServicesOnDevices::WSDXML_TYPE**, UInt32, UInt8, Win32cr::Foundation::HRESULT)
-
+  struct IWSDXMLContextVtable
+    getter query_interface : Proc(IWSDXMLContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDXMLContext*, UInt32)
+    getter release : Proc(IWSDXMLContext*, UInt32)
+    getter add_namespace : Proc(IWSDXMLContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAMESPACE**, Win32cr::Foundation::HRESULT)
+    getter add_name_to_namespace : Proc(IWSDXMLContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME**, Win32cr::Foundation::HRESULT)
+    getter set_namespaces : Proc(IWSDXMLContext*, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAMESPACE**, UInt16, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_types : Proc(IWSDXMLContext*, Win32cr::Devices::WebServicesOnDevices::WSDXML_TYPE**, UInt32, UInt8, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_namespace, @add_name_to_namespace, @set_namespaces, @set_types)
+    end
+  end
 
   @[Extern]
-  record IWSDXMLContext, lpVtbl : IWSDXMLContextVtable* do
+  struct IWSDXMLContext
     GUID = LibC::GUID.new(0x75d8f3ee_u32, 0x3e5a_u16, 0x43b4_u16, StaticArray[0xa1_u8, 0x5a_u8, 0xbc_u8, 0xf6_u8, 0x88_u8, 0x74_u8, 0x60_u8, 0xc0_u8])
+    getter lpVtbl : IWSDXMLContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDXMLContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1427,23 +1483,27 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDiscoveryProviderVtable,
-    query_interface : Proc(IWSDiscoveryProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDiscoveryProvider*, UInt32),
-    release : Proc(IWSDiscoveryProvider*, UInt32),
-    set_address_family : Proc(IWSDiscoveryProvider*, UInt32, Win32cr::Foundation::HRESULT),
-    attach : Proc(IWSDiscoveryProvider*, Void*, Win32cr::Foundation::HRESULT),
-    detach : Proc(IWSDiscoveryProvider*, Win32cr::Foundation::HRESULT),
-    search_by_id : Proc(IWSDiscoveryProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    search_by_address : Proc(IWSDiscoveryProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    search_by_type : Proc(IWSDiscoveryProvider*, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_xml_context : Proc(IWSDiscoveryProvider*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDiscoveryProviderVtable
+    getter query_interface : Proc(IWSDiscoveryProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDiscoveryProvider*, UInt32)
+    getter release : Proc(IWSDiscoveryProvider*, UInt32)
+    getter set_address_family : Proc(IWSDiscoveryProvider*, UInt32, Win32cr::Foundation::HRESULT)
+    getter attach : Proc(IWSDiscoveryProvider*, Void*, Win32cr::Foundation::HRESULT)
+    getter detach : Proc(IWSDiscoveryProvider*, Win32cr::Foundation::HRESULT)
+    getter search_by_id : Proc(IWSDiscoveryProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter search_by_address : Proc(IWSDiscoveryProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter search_by_type : Proc(IWSDiscoveryProvider*, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_xml_context : Proc(IWSDiscoveryProvider*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_address_family, @attach, @detach, @search_by_id, @search_by_address, @search_by_type, @get_xml_context)
+    end
+  end
 
   @[Extern]
-  record IWSDiscoveryProvider, lpVtbl : IWSDiscoveryProviderVtable* do
+  struct IWSDiscoveryProvider
     GUID = LibC::GUID.new(0x8ffc8e55_u32, 0xf0eb_u16, 0x480f_u16, StaticArray[0x88_u8, 0xb7_u8, 0xb4_u8, 0x35_u8, 0xdd_u8, 0x28_u8, 0x1d_u8, 0x45_u8])
+    getter lpVtbl : IWSDiscoveryProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDiscoveryProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1478,20 +1538,24 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDiscoveryProviderNotifyVtable,
-    query_interface : Proc(IWSDiscoveryProviderNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDiscoveryProviderNotify*, UInt32),
-    release : Proc(IWSDiscoveryProviderNotify*, UInt32),
-    add : Proc(IWSDiscoveryProviderNotify*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IWSDiscoveryProviderNotify*, Void*, Win32cr::Foundation::HRESULT),
-    search_failed : Proc(IWSDiscoveryProviderNotify*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    search_complete : Proc(IWSDiscoveryProviderNotify*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWSDiscoveryProviderNotifyVtable
+    getter query_interface : Proc(IWSDiscoveryProviderNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDiscoveryProviderNotify*, UInt32)
+    getter release : Proc(IWSDiscoveryProviderNotify*, UInt32)
+    getter add : Proc(IWSDiscoveryProviderNotify*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IWSDiscoveryProviderNotify*, Void*, Win32cr::Foundation::HRESULT)
+    getter search_failed : Proc(IWSDiscoveryProviderNotify*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter search_complete : Proc(IWSDiscoveryProviderNotify*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @remove, @search_failed, @search_complete)
+    end
+  end
 
   @[Extern]
-  record IWSDiscoveryProviderNotify, lpVtbl : IWSDiscoveryProviderNotifyVtable* do
+  struct IWSDiscoveryProviderNotify
     GUID = LibC::GUID.new(0x73ee3ced_u32, 0xb6e6_u16, 0x4329_u16, StaticArray[0xa5_u8, 0x46_u8, 0x3e_u8, 0x8a_u8, 0xd4_u8, 0x65_u8, 0x63_u8, 0xd2_u8])
+    getter lpVtbl : IWSDiscoveryProviderNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDiscoveryProviderNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1517,27 +1581,31 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDiscoveredServiceVtable,
-    query_interface : Proc(IWSDiscoveredService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDiscoveredService*, UInt32),
-    release : Proc(IWSDiscoveredService*, UInt32),
-    get_endpoint_reference : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSD_ENDPOINT_REFERENCE**, Win32cr::Foundation::HRESULT),
-    get_types : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST**, Win32cr::Foundation::HRESULT),
-    get_scopes : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST**, Win32cr::Foundation::HRESULT),
-    get_x_addrs : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST**, Win32cr::Foundation::HRESULT),
-    get_metadata_version : Proc(IWSDiscoveredService*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_extended_disco_xml : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT),
-    get_probe_resolve_tag : Proc(IWSDiscoveredService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_remote_transport_address : Proc(IWSDiscoveredService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_transport_address : Proc(IWSDiscoveredService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_local_interface_guid : Proc(IWSDiscoveredService*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_instance_id : Proc(IWSDiscoveredService*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDiscoveredServiceVtable
+    getter query_interface : Proc(IWSDiscoveredService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDiscoveredService*, UInt32)
+    getter release : Proc(IWSDiscoveredService*, UInt32)
+    getter get_endpoint_reference : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSD_ENDPOINT_REFERENCE**, Win32cr::Foundation::HRESULT)
+    getter get_types : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST**, Win32cr::Foundation::HRESULT)
+    getter get_scopes : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST**, Win32cr::Foundation::HRESULT)
+    getter get_x_addrs : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST**, Win32cr::Foundation::HRESULT)
+    getter get_metadata_version : Proc(IWSDiscoveredService*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_extended_disco_xml : Proc(IWSDiscoveredService*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    getter get_probe_resolve_tag : Proc(IWSDiscoveredService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_remote_transport_address : Proc(IWSDiscoveredService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_transport_address : Proc(IWSDiscoveredService*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_local_interface_guid : Proc(IWSDiscoveredService*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_instance_id : Proc(IWSDiscoveredService*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_endpoint_reference, @get_types, @get_scopes, @get_x_addrs, @get_metadata_version, @get_extended_disco_xml, @get_probe_resolve_tag, @get_remote_transport_address, @get_local_transport_address, @get_local_interface_guid, @get_instance_id)
+    end
+  end
 
   @[Extern]
-  record IWSDiscoveredService, lpVtbl : IWSDiscoveredServiceVtable* do
+  struct IWSDiscoveredService
     GUID = LibC::GUID.new(0x4bad8a3b_u32, 0xb374_u16, 0x4420_u16, StaticArray[0x96_u8, 0x32_u8, 0xaa_u8, 0xc9_u8, 0x45_u8, 0xb3_u8, 0x74_u8, 0xaa_u8])
+    getter lpVtbl : IWSDiscoveredServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDiscoveredService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1584,29 +1652,33 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDiscoveryPublisherVtable,
-    query_interface : Proc(IWSDiscoveryPublisher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDiscoveryPublisher*, UInt32),
-    release : Proc(IWSDiscoveryPublisher*, UInt32),
-    set_address_family : Proc(IWSDiscoveryPublisher*, UInt32, Win32cr::Foundation::HRESULT),
-    register_notification_sink : Proc(IWSDiscoveryPublisher*, Void*, Win32cr::Foundation::HRESULT),
-    un_register_notification_sink : Proc(IWSDiscoveryPublisher*, Void*, Win32cr::Foundation::HRESULT),
-    publish : Proc(IWSDiscoveryPublisher*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Foundation::HRESULT),
-    un_publish : Proc(IWSDiscoveryPublisher*, Win32cr::Foundation::PWSTR, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT),
-    match_probe : Proc(IWSDiscoveryPublisher*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Foundation::HRESULT),
-    match_resolve : Proc(IWSDiscoveryPublisher*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Foundation::HRESULT),
-    publish_ex : Proc(IWSDiscoveryPublisher*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT),
-    match_probe_ex : Proc(IWSDiscoveryPublisher*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT),
-    match_resolve_ex : Proc(IWSDiscoveryPublisher*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT),
-    register_scope_matching_rule : Proc(IWSDiscoveryPublisher*, Void*, Win32cr::Foundation::HRESULT),
-    un_register_scope_matching_rule : Proc(IWSDiscoveryPublisher*, Void*, Win32cr::Foundation::HRESULT),
-    get_xml_context : Proc(IWSDiscoveryPublisher*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDiscoveryPublisherVtable
+    getter query_interface : Proc(IWSDiscoveryPublisher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDiscoveryPublisher*, UInt32)
+    getter release : Proc(IWSDiscoveryPublisher*, UInt32)
+    getter set_address_family : Proc(IWSDiscoveryPublisher*, UInt32, Win32cr::Foundation::HRESULT)
+    getter register_notification_sink : Proc(IWSDiscoveryPublisher*, Void*, Win32cr::Foundation::HRESULT)
+    getter un_register_notification_sink : Proc(IWSDiscoveryPublisher*, Void*, Win32cr::Foundation::HRESULT)
+    getter publish : Proc(IWSDiscoveryPublisher*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Foundation::HRESULT)
+    getter un_publish : Proc(IWSDiscoveryPublisher*, Win32cr::Foundation::PWSTR, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT)
+    getter match_probe : Proc(IWSDiscoveryPublisher*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Foundation::HRESULT)
+    getter match_resolve : Proc(IWSDiscoveryPublisher*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Foundation::HRESULT)
+    getter publish_ex : Proc(IWSDiscoveryPublisher*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT)
+    getter match_probe_ex : Proc(IWSDiscoveryPublisher*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT)
+    getter match_resolve_ex : Proc(IWSDiscoveryPublisher*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::PWSTR, UInt64, UInt64, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_NAME_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT)
+    getter register_scope_matching_rule : Proc(IWSDiscoveryPublisher*, Void*, Win32cr::Foundation::HRESULT)
+    getter un_register_scope_matching_rule : Proc(IWSDiscoveryPublisher*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_xml_context : Proc(IWSDiscoveryPublisher*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_address_family, @register_notification_sink, @un_register_notification_sink, @publish, @un_publish, @match_probe, @match_resolve, @publish_ex, @match_probe_ex, @match_resolve_ex, @register_scope_matching_rule, @un_register_scope_matching_rule, @get_xml_context)
+    end
+  end
 
   @[Extern]
-  record IWSDiscoveryPublisher, lpVtbl : IWSDiscoveryPublisherVtable* do
+  struct IWSDiscoveryPublisher
     GUID = LibC::GUID.new(0xae01e1a8_u32, 0x3ff9_u16, 0x4148_u16, StaticArray[0x81_u8, 0x16_u8, 0x5_u8, 0x7c_u8, 0xc6_u8, 0x16_u8, 0xfe_u8, 0x13_u8])
+    getter lpVtbl : IWSDiscoveryPublisherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDiscoveryPublisher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1659,18 +1731,22 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDiscoveryPublisherNotifyVtable,
-    query_interface : Proc(IWSDiscoveryPublisherNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDiscoveryPublisherNotify*, UInt32),
-    release : Proc(IWSDiscoveryPublisherNotify*, UInt32),
-    probe_handler : Proc(IWSDiscoveryPublisherNotify*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::HRESULT),
-    resolve_handler : Proc(IWSDiscoveryPublisherNotify*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDiscoveryPublisherNotifyVtable
+    getter query_interface : Proc(IWSDiscoveryPublisherNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDiscoveryPublisherNotify*, UInt32)
+    getter release : Proc(IWSDiscoveryPublisherNotify*, UInt32)
+    getter probe_handler : Proc(IWSDiscoveryPublisherNotify*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::HRESULT)
+    getter resolve_handler : Proc(IWSDiscoveryPublisherNotify*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_MESSAGE*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @probe_handler, @resolve_handler)
+    end
+  end
 
   @[Extern]
-  record IWSDiscoveryPublisherNotify, lpVtbl : IWSDiscoveryPublisherNotifyVtable* do
+  struct IWSDiscoveryPublisherNotify
     GUID = LibC::GUID.new(0xe67651b0_u32, 0x337a_u16, 0x4b3c_u16, StaticArray[0x97_u8, 0x58_u8, 0x73_u8, 0x33_u8, 0x88_u8, 0x56_u8, 0x82_u8, 0x51_u8])
+    getter lpVtbl : IWSDiscoveryPublisherNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDiscoveryPublisherNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1690,18 +1766,22 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDScopeMatchingRuleVtable,
-    query_interface : Proc(IWSDScopeMatchingRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDScopeMatchingRule*, UInt32),
-    release : Proc(IWSDScopeMatchingRule*, UInt32),
-    get_scope_rule : Proc(IWSDScopeMatchingRule*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    match_scopes : Proc(IWSDScopeMatchingRule*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDScopeMatchingRuleVtable
+    getter query_interface : Proc(IWSDScopeMatchingRule*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDScopeMatchingRule*, UInt32)
+    getter release : Proc(IWSDScopeMatchingRule*, UInt32)
+    getter get_scope_rule : Proc(IWSDScopeMatchingRule*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter match_scopes : Proc(IWSDScopeMatchingRule*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_scope_rule, @match_scopes)
+    end
+  end
 
   @[Extern]
-  record IWSDScopeMatchingRule, lpVtbl : IWSDScopeMatchingRuleVtable* do
+  struct IWSDScopeMatchingRule
     GUID = LibC::GUID.new(0xfcafe424_u32, 0xfef5_u16, 0x481a_u16, StaticArray[0xbd_u8, 0x9f_u8, 0x33_u8, 0xce_u8, 0x5_u8, 0x74_u8, 0x25_u8, 0x6f_u8])
+    getter lpVtbl : IWSDScopeMatchingRuleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDScopeMatchingRule*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1721,23 +1801,27 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDEndpointProxyVtable,
-    query_interface : Proc(IWSDEndpointProxy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDEndpointProxy*, UInt32),
-    release : Proc(IWSDEndpointProxy*, UInt32),
-    send_one_way_request : Proc(IWSDEndpointProxy*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Foundation::HRESULT),
-    send_two_way_request : Proc(IWSDEndpointProxy*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Devices::WebServicesOnDevices::WSD_SYNCHRONOUS_RESPONSE_CONTEXT*, Win32cr::Foundation::HRESULT),
-    send_two_way_request_async : Proc(IWSDEndpointProxy*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    abort_async_operation : Proc(IWSDEndpointProxy*, Void*, Win32cr::Foundation::HRESULT),
-    process_fault : Proc(IWSDEndpointProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_FAULT*, Win32cr::Foundation::HRESULT),
-    get_error_info : Proc(IWSDEndpointProxy*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_fault_info : Proc(IWSDEndpointProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_FAULT**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDEndpointProxyVtable
+    getter query_interface : Proc(IWSDEndpointProxy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDEndpointProxy*, UInt32)
+    getter release : Proc(IWSDEndpointProxy*, UInt32)
+    getter send_one_way_request : Proc(IWSDEndpointProxy*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter send_two_way_request : Proc(IWSDEndpointProxy*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Devices::WebServicesOnDevices::WSD_SYNCHRONOUS_RESPONSE_CONTEXT*, Win32cr::Foundation::HRESULT)
+    getter send_two_way_request_async : Proc(IWSDEndpointProxy*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort_async_operation : Proc(IWSDEndpointProxy*, Void*, Win32cr::Foundation::HRESULT)
+    getter process_fault : Proc(IWSDEndpointProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_FAULT*, Win32cr::Foundation::HRESULT)
+    getter get_error_info : Proc(IWSDEndpointProxy*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_fault_info : Proc(IWSDEndpointProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_FAULT**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @send_one_way_request, @send_two_way_request, @send_two_way_request_async, @abort_async_operation, @process_fault, @get_error_info, @get_fault_info)
+    end
+  end
 
   @[Extern]
-  record IWSDEndpointProxy, lpVtbl : IWSDEndpointProxyVtable* do
+  struct IWSDEndpointProxy
     GUID = LibC::GUID.new(0x1860d430_u32, 0xb24c_u16, 0x4975_u16, StaticArray[0x9f_u8, 0x90_u8, 0xdb_u8, 0xb3_u8, 0x9b_u8, 0xaa_u8, 0x24_u8, 0xec_u8])
+    getter lpVtbl : IWSDEndpointProxyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDEndpointProxy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1772,17 +1856,21 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDMetadataExchangeVtable,
-    query_interface : Proc(IWSDMetadataExchange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDMetadataExchange*, UInt32),
-    release : Proc(IWSDMetadataExchange*, UInt32),
-    get_metadata : Proc(IWSDMetadataExchange*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDMetadataExchangeVtable
+    getter query_interface : Proc(IWSDMetadataExchange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDMetadataExchange*, UInt32)
+    getter release : Proc(IWSDMetadataExchange*, UInt32)
+    getter get_metadata : Proc(IWSDMetadataExchange*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_metadata)
+    end
+  end
 
   @[Extern]
-  record IWSDMetadataExchange, lpVtbl : IWSDMetadataExchangeVtable* do
+  struct IWSDMetadataExchange
     GUID = LibC::GUID.new(0x6996d57_u32, 0x1d67_u16, 0x4928_u16, StaticArray[0x93_u8, 0x7_u8, 0x3d_u8, 0x78_u8, 0x33_u8, 0xfd_u8, 0xb8_u8, 0x46_u8])
+    getter lpVtbl : IWSDMetadataExchangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDMetadataExchange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1799,24 +1887,28 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDServiceProxyVtable,
-    query_interface : Proc(IWSDServiceProxy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDServiceProxy*, UInt32),
-    release : Proc(IWSDServiceProxy*, UInt32),
-    get_metadata : Proc(IWSDServiceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT),
-    begin_get_metadata : Proc(IWSDServiceProxy*, Void**, Win32cr::Foundation::HRESULT),
-    end_get_metadata : Proc(IWSDServiceProxy*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT),
-    get_service_metadata : Proc(IWSDServiceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_SERVICE_METADATA**, Win32cr::Foundation::HRESULT),
-    subscribe_to_operation : Proc(IWSDServiceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Void*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT),
-    unsubscribe_to_operation : Proc(IWSDServiceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Foundation::HRESULT),
-    set_eventing_status_callback : Proc(IWSDServiceProxy*, Void*, Win32cr::Foundation::HRESULT),
-    get_endpoint_proxy : Proc(IWSDServiceProxy*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDServiceProxyVtable
+    getter query_interface : Proc(IWSDServiceProxy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDServiceProxy*, UInt32)
+    getter release : Proc(IWSDServiceProxy*, UInt32)
+    getter get_metadata : Proc(IWSDServiceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT)
+    getter begin_get_metadata : Proc(IWSDServiceProxy*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_get_metadata : Proc(IWSDServiceProxy*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT)
+    getter get_service_metadata : Proc(IWSDServiceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_SERVICE_METADATA**, Win32cr::Foundation::HRESULT)
+    getter subscribe_to_operation : Proc(IWSDServiceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Void*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    getter unsubscribe_to_operation : Proc(IWSDServiceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter set_eventing_status_callback : Proc(IWSDServiceProxy*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_endpoint_proxy : Proc(IWSDServiceProxy*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_metadata, @begin_get_metadata, @end_get_metadata, @get_service_metadata, @subscribe_to_operation, @unsubscribe_to_operation, @set_eventing_status_callback, @get_endpoint_proxy)
+    end
+  end
 
   @[Extern]
-  record IWSDServiceProxy, lpVtbl : IWSDServiceProxyVtable* do
+  struct IWSDServiceProxy
     GUID = LibC::GUID.new(0xd4c7fb9c_u32, 0x3ab_u16, 0x4175_u16, StaticArray[0x9d_u8, 0x67_u8, 0x9_u8, 0x4f_u8, 0xaf_u8, 0xeb_u8, 0xf4_u8, 0x87_u8])
+    getter lpVtbl : IWSDServiceProxyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDServiceProxy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1854,36 +1946,40 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDServiceProxyEventingVtable,
-    query_interface : Proc(IWSDServiceProxyEventing*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDServiceProxyEventing*, UInt32),
-    release : Proc(IWSDServiceProxyEventing*, UInt32),
-    get_metadata : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT),
-    begin_get_metadata : Proc(IWSDServiceProxyEventing*, Void**, Win32cr::Foundation::HRESULT),
-    end_get_metadata : Proc(IWSDServiceProxyEventing*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT),
-    get_service_metadata : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_SERVICE_METADATA**, Win32cr::Foundation::HRESULT),
-    subscribe_to_operation : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Void*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT),
-    unsubscribe_to_operation : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Foundation::HRESULT),
-    set_eventing_status_callback : Proc(IWSDServiceProxyEventing*, Void*, Win32cr::Foundation::HRESULT),
-    get_endpoint_proxy : Proc(IWSDServiceProxyEventing*, Void**, Win32cr::Foundation::HRESULT),
-    subscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT),
-    begin_subscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_subscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT),
-    unsubscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT),
-    begin_unsubscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_unsubscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    renew_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT),
-    begin_renew_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_renew_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT),
-    get_status_for_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT),
-    begin_get_status_for_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_get_status_for_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDServiceProxyEventingVtable
+    getter query_interface : Proc(IWSDServiceProxyEventing*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDServiceProxyEventing*, UInt32)
+    getter release : Proc(IWSDServiceProxyEventing*, UInt32)
+    getter get_metadata : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT)
+    getter begin_get_metadata : Proc(IWSDServiceProxyEventing*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_get_metadata : Proc(IWSDServiceProxyEventing*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT)
+    getter get_service_metadata : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_SERVICE_METADATA**, Win32cr::Foundation::HRESULT)
+    getter subscribe_to_operation : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Void*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    getter unsubscribe_to_operation : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter set_eventing_status_callback : Proc(IWSDServiceProxyEventing*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_endpoint_proxy : Proc(IWSDServiceProxyEventing*, Void**, Win32cr::Foundation::HRESULT)
+    getter subscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    getter begin_subscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_subscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    getter unsubscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Foundation::HRESULT)
+    getter begin_unsubscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_unsubscribe_to_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter renew_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    getter begin_renew_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_renew_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    getter get_status_for_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    getter begin_get_status_for_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_get_status_for_multiple_operations : Proc(IWSDServiceProxyEventing*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, UInt32, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENTING_EXPIRES**, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_metadata, @begin_get_metadata, @end_get_metadata, @get_service_metadata, @subscribe_to_operation, @unsubscribe_to_operation, @set_eventing_status_callback, @get_endpoint_proxy, @subscribe_to_multiple_operations, @begin_subscribe_to_multiple_operations, @end_subscribe_to_multiple_operations, @unsubscribe_to_multiple_operations, @begin_unsubscribe_to_multiple_operations, @end_unsubscribe_to_multiple_operations, @renew_multiple_operations, @begin_renew_multiple_operations, @end_renew_multiple_operations, @get_status_for_multiple_operations, @begin_get_status_for_multiple_operations, @end_get_status_for_multiple_operations)
+    end
+  end
 
   @[Extern]
-  record IWSDServiceProxyEventing, lpVtbl : IWSDServiceProxyEventingVtable* do
+  struct IWSDServiceProxyEventing
     GUID = LibC::GUID.new(0xf9279d6d_u32, 0x1012_u16, 0x4a94_u16, StaticArray[0xb8_u8, 0xcc_u8, 0xfd_u8, 0x35_u8, 0xd2_u8, 0x20_u8, 0x2b_u8, 0xfe_u8])
+    getter lpVtbl : IWSDServiceProxyEventingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDServiceProxyEventing*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1957,26 +2053,30 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDDeviceProxyVtable,
-    query_interface : Proc(IWSDDeviceProxy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDDeviceProxy*, UInt32),
-    release : Proc(IWSDDeviceProxy*, UInt32),
-    init : Proc(IWSDDeviceProxy*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT),
-    begin_get_metadata : Proc(IWSDDeviceProxy*, Void**, Win32cr::Foundation::HRESULT),
-    end_get_metadata : Proc(IWSDDeviceProxy*, Void*, Win32cr::Foundation::HRESULT),
-    get_host_metadata : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_HOST_METADATA**, Win32cr::Foundation::HRESULT),
-    get_this_model_metadata : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_THIS_MODEL_METADATA**, Win32cr::Foundation::HRESULT),
-    get_this_device_metadata : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_THIS_DEVICE_METADATA**, Win32cr::Foundation::HRESULT),
-    get_all_metadata : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT),
-    get_service_proxy_by_id : Proc(IWSDDeviceProxy*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_service_proxy_by_type : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME*, Void**, Win32cr::Foundation::HRESULT),
-    get_endpoint_proxy : Proc(IWSDDeviceProxy*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDDeviceProxyVtable
+    getter query_interface : Proc(IWSDDeviceProxy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDDeviceProxy*, UInt32)
+    getter release : Proc(IWSDDeviceProxy*, UInt32)
+    getter init : Proc(IWSDDeviceProxy*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin_get_metadata : Proc(IWSDDeviceProxy*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_get_metadata : Proc(IWSDDeviceProxy*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_host_metadata : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_HOST_METADATA**, Win32cr::Foundation::HRESULT)
+    getter get_this_model_metadata : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_THIS_MODEL_METADATA**, Win32cr::Foundation::HRESULT)
+    getter get_this_device_metadata : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_THIS_DEVICE_METADATA**, Win32cr::Foundation::HRESULT)
+    getter get_all_metadata : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST**, Win32cr::Foundation::HRESULT)
+    getter get_service_proxy_by_id : Proc(IWSDDeviceProxy*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_service_proxy_by_type : Proc(IWSDDeviceProxy*, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_endpoint_proxy : Proc(IWSDDeviceProxy*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @begin_get_metadata, @end_get_metadata, @get_host_metadata, @get_this_model_metadata, @get_this_device_metadata, @get_all_metadata, @get_service_proxy_by_id, @get_service_proxy_by_type, @get_endpoint_proxy)
+    end
+  end
 
   @[Extern]
-  record IWSDDeviceProxy, lpVtbl : IWSDDeviceProxyVtable* do
+  struct IWSDDeviceProxy
     GUID = LibC::GUID.new(0xeee0c031_u32, 0xc578_u16, 0x4c0e_u16, StaticArray[0x9a_u8, 0x3b_u8, 0x97_u8, 0x3c_u8, 0x35_u8, 0xf4_u8, 0x9_u8, 0xdb_u8])
+    getter lpVtbl : IWSDDeviceProxyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDDeviceProxy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2020,23 +2120,27 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDAsyncResultVtable,
-    query_interface : Proc(IWSDAsyncResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDAsyncResult*, UInt32),
-    release : Proc(IWSDAsyncResult*, UInt32),
-    set_callback : Proc(IWSDAsyncResult*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    set_wait_handle : Proc(IWSDAsyncResult*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    has_completed : Proc(IWSDAsyncResult*, Win32cr::Foundation::HRESULT),
-    get_async_state : Proc(IWSDAsyncResult*, Void**, Win32cr::Foundation::HRESULT),
-    abort : Proc(IWSDAsyncResult*, Win32cr::Foundation::HRESULT),
-    get_event : Proc(IWSDAsyncResult*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENT*, Win32cr::Foundation::HRESULT),
-    get_endpoint_proxy : Proc(IWSDAsyncResult*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDAsyncResultVtable
+    getter query_interface : Proc(IWSDAsyncResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDAsyncResult*, UInt32)
+    getter release : Proc(IWSDAsyncResult*, UInt32)
+    getter set_callback : Proc(IWSDAsyncResult*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_wait_handle : Proc(IWSDAsyncResult*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter has_completed : Proc(IWSDAsyncResult*, Win32cr::Foundation::HRESULT)
+    getter get_async_state : Proc(IWSDAsyncResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IWSDAsyncResult*, Win32cr::Foundation::HRESULT)
+    getter get_event : Proc(IWSDAsyncResult*, Win32cr::Devices::WebServicesOnDevices::WSD_EVENT*, Win32cr::Foundation::HRESULT)
+    getter get_endpoint_proxy : Proc(IWSDAsyncResult*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_callback, @set_wait_handle, @has_completed, @get_async_state, @abort, @get_event, @get_endpoint_proxy)
+    end
+  end
 
   @[Extern]
-  record IWSDAsyncResult, lpVtbl : IWSDAsyncResultVtable* do
+  struct IWSDAsyncResult
     GUID = LibC::GUID.new(0x11a9852a_u32, 0x8dd8_u16, 0x423e_u16, StaticArray[0xb5_u8, 0x37_u8, 0x93_u8, 0x56_u8, 0xdb_u8, 0x4f_u8, 0xbf_u8, 0xb8_u8])
+    getter lpVtbl : IWSDAsyncResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDAsyncResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2071,17 +2175,21 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDAsyncCallbackVtable,
-    query_interface : Proc(IWSDAsyncCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDAsyncCallback*, UInt32),
-    release : Proc(IWSDAsyncCallback*, UInt32),
-    async_operation_complete : Proc(IWSDAsyncCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDAsyncCallbackVtable
+    getter query_interface : Proc(IWSDAsyncCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDAsyncCallback*, UInt32)
+    getter release : Proc(IWSDAsyncCallback*, UInt32)
+    getter async_operation_complete : Proc(IWSDAsyncCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @async_operation_complete)
+    end
+  end
 
   @[Extern]
-  record IWSDAsyncCallback, lpVtbl : IWSDAsyncCallbackVtable* do
+  struct IWSDAsyncCallback
     GUID = LibC::GUID.new(0xa63e109d_u32, 0xce72_u16, 0x49e2_u16, StaticArray[0xba_u8, 0x98_u8, 0xe8_u8, 0x45_u8, 0xf5_u8, 0xee_u8, 0x16_u8, 0x66_u8])
+    getter lpVtbl : IWSDAsyncCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDAsyncCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2098,19 +2206,23 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDEventingStatusVtable,
-    query_interface : Proc(IWSDEventingStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDEventingStatus*, UInt32),
-    release : Proc(IWSDEventingStatus*, UInt32),
-    subscription_renewed : Proc(IWSDEventingStatus*, Win32cr::Foundation::PWSTR, Void),
-    subscription_renewal_failed : Proc(IWSDEventingStatus*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Void),
-    subscription_ended : Proc(IWSDEventingStatus*, Win32cr::Foundation::PWSTR, Void)
-
+  struct IWSDEventingStatusVtable
+    getter query_interface : Proc(IWSDEventingStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDEventingStatus*, UInt32)
+    getter release : Proc(IWSDEventingStatus*, UInt32)
+    getter subscription_renewed : Proc(IWSDEventingStatus*, Win32cr::Foundation::PWSTR, Void)
+    getter subscription_renewal_failed : Proc(IWSDEventingStatus*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT, Void)
+    getter subscription_ended : Proc(IWSDEventingStatus*, Win32cr::Foundation::PWSTR, Void)
+    def initialize(@query_interface, @add_ref, @release, @subscription_renewed, @subscription_renewal_failed, @subscription_ended)
+    end
+  end
 
   @[Extern]
-  record IWSDEventingStatus, lpVtbl : IWSDEventingStatusVtable* do
+  struct IWSDEventingStatus
     GUID = LibC::GUID.new(0x49b17f52_u32, 0x637a_u16, 0x407a_u16, StaticArray[0xae_u8, 0x99_u8, 0xfb_u8, 0xe8_u8, 0x2a_u8, 0x4d_u8, 0x38_u8, 0xc0_u8])
+    getter lpVtbl : IWSDEventingStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDEventingStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2133,28 +2245,32 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDDeviceHostVtable,
-    query_interface : Proc(IWSDDeviceHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDDeviceHost*, UInt32),
-    release : Proc(IWSDDeviceHost*, UInt32),
-    init : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Void*, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    start : Proc(IWSDDeviceHost*, UInt64, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Void*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWSDDeviceHost*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IWSDDeviceHost*, Win32cr::Foundation::HRESULT),
-    register_port_type : Proc(IWSDDeviceHost*, Win32cr::Devices::WebServicesOnDevices::WSD_PORT_TYPE*, Win32cr::Foundation::HRESULT),
-    set_metadata : Proc(IWSDDeviceHost*, Win32cr::Devices::WebServicesOnDevices::WSD_THIS_MODEL_METADATA*, Win32cr::Devices::WebServicesOnDevices::WSD_THIS_DEVICE_METADATA*, Win32cr::Devices::WebServicesOnDevices::WSD_HOST_METADATA*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST*, Win32cr::Foundation::HRESULT),
-    register_service : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    retire_service : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_dynamic_service : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_PORT_TYPE*, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Win32cr::Foundation::HRESULT),
-    remove_dynamic_service : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_service_discoverable : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    signal_event : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDDeviceHostVtable
+    getter query_interface : Proc(IWSDDeviceHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDDeviceHost*, UInt32)
+    getter release : Proc(IWSDDeviceHost*, UInt32)
+    getter init : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Void*, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IWSDDeviceHost*, UInt64, Win32cr::Devices::WebServicesOnDevices::WSD_URI_LIST*, Void*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWSDDeviceHost*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IWSDDeviceHost*, Win32cr::Foundation::HRESULT)
+    getter register_port_type : Proc(IWSDDeviceHost*, Win32cr::Devices::WebServicesOnDevices::WSD_PORT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_metadata : Proc(IWSDDeviceHost*, Win32cr::Devices::WebServicesOnDevices::WSD_THIS_MODEL_METADATA*, Win32cr::Devices::WebServicesOnDevices::WSD_THIS_DEVICE_METADATA*, Win32cr::Devices::WebServicesOnDevices::WSD_HOST_METADATA*, Win32cr::Devices::WebServicesOnDevices::WSD_METADATA_SECTION_LIST*, Win32cr::Foundation::HRESULT)
+    getter register_service : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter retire_service : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_dynamic_service : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::WebServicesOnDevices::WSD_PORT_TYPE*, Win32cr::Devices::WebServicesOnDevices::WSDXML_NAME*, Win32cr::Devices::WebServicesOnDevices::WSDXML_ELEMENT*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_dynamic_service : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_service_discoverable : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter signal_event : Proc(IWSDDeviceHost*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @start, @stop, @terminate, @register_port_type, @set_metadata, @register_service, @retire_service, @add_dynamic_service, @remove_dynamic_service, @set_service_discoverable, @signal_event)
+    end
+  end
 
   @[Extern]
-  record IWSDDeviceHost, lpVtbl : IWSDDeviceHostVtable* do
+  struct IWSDDeviceHost
     GUID = LibC::GUID.new(0x917fe891_u32, 0x3d13_u16, 0x4138_u16, StaticArray[0x98_u8, 0x9_u8, 0x93_u8, 0x4c_u8, 0x8a_u8, 0xbe_u8, 0xb1_u8, 0x2c_u8])
+    getter lpVtbl : IWSDDeviceHostVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDDeviceHost*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2204,17 +2320,21 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDDeviceHostNotifyVtable,
-    query_interface : Proc(IWSDDeviceHostNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDDeviceHostNotify*, UInt32),
-    release : Proc(IWSDDeviceHostNotify*, UInt32),
-    get_service : Proc(IWSDDeviceHostNotify*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWSDDeviceHostNotifyVtable
+    getter query_interface : Proc(IWSDDeviceHostNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDDeviceHostNotify*, UInt32)
+    getter release : Proc(IWSDDeviceHostNotify*, UInt32)
+    getter get_service : Proc(IWSDDeviceHostNotify*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_service)
+    end
+  end
 
   @[Extern]
-  record IWSDDeviceHostNotify, lpVtbl : IWSDDeviceHostNotifyVtable* do
+  struct IWSDDeviceHostNotify
     GUID = LibC::GUID.new(0xb5bee9f9_u32, 0xeeda_u16, 0x41fe_u16, StaticArray[0x96_u8, 0xf7_u8, 0xf4_u8, 0x5e_u8, 0x14_u8, 0x99_u8, 0xf_u8, 0xb0_u8])
+    getter lpVtbl : IWSDDeviceHostNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDDeviceHostNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2231,18 +2351,22 @@ module Win32cr::Devices::WebServicesOnDevices
   end
 
   @[Extern]
-
-  record IWSDServiceMessagingVtable,
-    query_interface : Proc(IWSDServiceMessaging*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSDServiceMessaging*, UInt32),
-    release : Proc(IWSDServiceMessaging*, UInt32),
-    send_response : Proc(IWSDServiceMessaging*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Void*, Win32cr::Foundation::HRESULT),
-    fault_request : Proc(IWSDServiceMessaging*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_HEADER*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_FAULT*, Win32cr::Foundation::HRESULT)
-
+  struct IWSDServiceMessagingVtable
+    getter query_interface : Proc(IWSDServiceMessaging*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSDServiceMessaging*, UInt32)
+    getter release : Proc(IWSDServiceMessaging*, UInt32)
+    getter send_response : Proc(IWSDServiceMessaging*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_OPERATION*, Void*, Win32cr::Foundation::HRESULT)
+    getter fault_request : Proc(IWSDServiceMessaging*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_HEADER*, Void*, Win32cr::Devices::WebServicesOnDevices::WSD_SOAP_FAULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @send_response, @fault_request)
+    end
+  end
 
   @[Extern]
-  record IWSDServiceMessaging, lpVtbl : IWSDServiceMessagingVtable* do
+  struct IWSDServiceMessaging
     GUID = LibC::GUID.new(0x94974cf4_u32, 0xcab_u16, 0x460d_u16, StaticArray[0xa3_u8, 0xf6_u8, 0x7a_u8, 0xa_u8, 0xd6_u8, 0x23_u8, 0xc0_u8, 0xe6_u8])
+    getter lpVtbl : IWSDServiceMessagingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSDServiceMessaging*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

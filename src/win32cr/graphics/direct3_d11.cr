@@ -4948,20 +4948,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DeviceChildVtable,
-    query_interface : Proc(ID3D11DeviceChild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DeviceChild*, UInt32),
-    release : Proc(ID3D11DeviceChild*, UInt32),
-    get_device : Proc(ID3D11DeviceChild*, Void**, Void),
-    get_private_data : Proc(ID3D11DeviceChild*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DeviceChild*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DeviceChild*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11DeviceChildVtable
+    getter query_interface : Proc(ID3D11DeviceChild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DeviceChild*, UInt32)
+    getter release : Proc(ID3D11DeviceChild*, UInt32)
+    getter get_device : Proc(ID3D11DeviceChild*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DeviceChild*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DeviceChild*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DeviceChild*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11DeviceChild, lpVtbl : ID3D11DeviceChildVtable* do
+  struct ID3D11DeviceChild
     GUID = LibC::GUID.new(0x1841e5c8_u32, 0x16b0_u16, 0x489b_u16, StaticArray[0xbc_u8, 0xc8_u8, 0x44_u8, 0xcf_u8, 0xb0_u8, 0xd5_u8, 0xde_u8, 0xae_u8])
+    getter lpVtbl : ID3D11DeviceChildVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DeviceChild*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4987,21 +4991,25 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DepthStencilStateVtable,
-    query_interface : Proc(ID3D11DepthStencilState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DepthStencilState*, UInt32),
-    release : Proc(ID3D11DepthStencilState*, UInt32),
-    get_device : Proc(ID3D11DepthStencilState*, Void**, Void),
-    get_private_data : Proc(ID3D11DepthStencilState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DepthStencilState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DepthStencilState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D11DepthStencilState*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void)
-
+  struct ID3D11DepthStencilStateVtable
+    getter query_interface : Proc(ID3D11DepthStencilState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DepthStencilState*, UInt32)
+    getter release : Proc(ID3D11DepthStencilState*, UInt32)
+    getter get_device : Proc(ID3D11DepthStencilState*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DepthStencilState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DepthStencilState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DepthStencilState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D11DepthStencilState*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11DepthStencilState, lpVtbl : ID3D11DepthStencilStateVtable* do
+  struct ID3D11DepthStencilState
     GUID = LibC::GUID.new(0x3823efb_u32, 0x8d8f_u16, 0x4e1c_u16, StaticArray[0x9a_u8, 0xa2_u8, 0xf6_u8, 0x4b_u8, 0xb2_u8, 0xcb_u8, 0xfd_u8, 0xf1_u8])
+    getter lpVtbl : ID3D11DepthStencilStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DepthStencilState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5030,21 +5038,25 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11BlendStateVtable,
-    query_interface : Proc(ID3D11BlendState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11BlendState*, UInt32),
-    release : Proc(ID3D11BlendState*, UInt32),
-    get_device : Proc(ID3D11BlendState*, Void**, Void),
-    get_private_data : Proc(ID3D11BlendState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11BlendState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11BlendState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D11BlendState*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void)
-
+  struct ID3D11BlendStateVtable
+    getter query_interface : Proc(ID3D11BlendState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11BlendState*, UInt32)
+    getter release : Proc(ID3D11BlendState*, UInt32)
+    getter get_device : Proc(ID3D11BlendState*, Void**, Void)
+    getter get_private_data : Proc(ID3D11BlendState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11BlendState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11BlendState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D11BlendState*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11BlendState, lpVtbl : ID3D11BlendStateVtable* do
+  struct ID3D11BlendState
     GUID = LibC::GUID.new(0x75b68faa_u32, 0x347d_u16, 0x4159_u16, StaticArray[0x8f_u8, 0x45_u8, 0xa0_u8, 0x64_u8, 0xf_u8, 0x1_u8, 0xcd_u8, 0x9a_u8])
+    getter lpVtbl : ID3D11BlendStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11BlendState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5073,21 +5085,25 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11RasterizerStateVtable,
-    query_interface : Proc(ID3D11RasterizerState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11RasterizerState*, UInt32),
-    release : Proc(ID3D11RasterizerState*, UInt32),
-    get_device : Proc(ID3D11RasterizerState*, Void**, Void),
-    get_private_data : Proc(ID3D11RasterizerState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11RasterizerState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11RasterizerState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D11RasterizerState*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void)
-
+  struct ID3D11RasterizerStateVtable
+    getter query_interface : Proc(ID3D11RasterizerState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11RasterizerState*, UInt32)
+    getter release : Proc(ID3D11RasterizerState*, UInt32)
+    getter get_device : Proc(ID3D11RasterizerState*, Void**, Void)
+    getter get_private_data : Proc(ID3D11RasterizerState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11RasterizerState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11RasterizerState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D11RasterizerState*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11RasterizerState, lpVtbl : ID3D11RasterizerStateVtable* do
+  struct ID3D11RasterizerState
     GUID = LibC::GUID.new(0x9bb4ab81_u32, 0xab1a_u16, 0x4d8f_u16, StaticArray[0xb5_u8, 0x6_u8, 0xfc_u8, 0x4_u8, 0x20_u8, 0xb_u8, 0x6e_u8, 0xe7_u8])
+    getter lpVtbl : ID3D11RasterizerStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11RasterizerState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5116,23 +5132,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ResourceVtable,
-    query_interface : Proc(ID3D11Resource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Resource*, UInt32),
-    release : Proc(ID3D11Resource*, UInt32),
-    get_device : Proc(ID3D11Resource*, Void**, Void),
-    get_private_data : Proc(ID3D11Resource*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Resource*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Resource*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D11Resource*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D11Resource*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D11Resource*, UInt32)
-
+  struct ID3D11ResourceVtable
+    getter query_interface : Proc(ID3D11Resource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Resource*, UInt32)
+    getter release : Proc(ID3D11Resource*, UInt32)
+    getter get_device : Proc(ID3D11Resource*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Resource*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Resource*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Resource*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D11Resource*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D11Resource*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D11Resource*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority)
+    end
+  end
 
   @[Extern]
-  record ID3D11Resource, lpVtbl : ID3D11ResourceVtable* do
+  struct ID3D11Resource
     GUID = LibC::GUID.new(0xdc8e63f3_u32, 0xd12b_u16, 0x4952_u16, StaticArray[0xb4_u8, 0x7b_u8, 0x5e_u8, 0x45_u8, 0x2_u8, 0x6a_u8, 0x86_u8, 0x2d_u8])
+    getter lpVtbl : ID3D11ResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Resource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5167,24 +5187,28 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11BufferVtable,
-    query_interface : Proc(ID3D11Buffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Buffer*, UInt32),
-    release : Proc(ID3D11Buffer*, UInt32),
-    get_device : Proc(ID3D11Buffer*, Void**, Void),
-    get_private_data : Proc(ID3D11Buffer*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Buffer*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Buffer*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D11Buffer*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D11Buffer*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D11Buffer*, UInt32),
-    get_desc : Proc(ID3D11Buffer*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Void)
-
+  struct ID3D11BufferVtable
+    getter query_interface : Proc(ID3D11Buffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Buffer*, UInt32)
+    getter release : Proc(ID3D11Buffer*, UInt32)
+    getter get_device : Proc(ID3D11Buffer*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Buffer*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Buffer*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Buffer*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D11Buffer*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D11Buffer*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D11Buffer*, UInt32)
+    getter get_desc : Proc(ID3D11Buffer*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11Buffer, lpVtbl : ID3D11BufferVtable* do
+  struct ID3D11Buffer
     GUID = LibC::GUID.new(0x48570b85_u32, 0xd1ee_u16, 0x4fcd_u16, StaticArray[0xa2_u8, 0x50_u8, 0xeb_u8, 0x35_u8, 0x7_u8, 0x22_u8, 0xb0_u8, 0x37_u8])
+    getter lpVtbl : ID3D11BufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Buffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5222,24 +5246,28 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Texture1DVtable,
-    query_interface : Proc(ID3D11Texture1D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Texture1D*, UInt32),
-    release : Proc(ID3D11Texture1D*, UInt32),
-    get_device : Proc(ID3D11Texture1D*, Void**, Void),
-    get_private_data : Proc(ID3D11Texture1D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Texture1D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Texture1D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D11Texture1D*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D11Texture1D*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D11Texture1D*, UInt32),
-    get_desc : Proc(ID3D11Texture1D*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Void)
-
+  struct ID3D11Texture1DVtable
+    getter query_interface : Proc(ID3D11Texture1D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Texture1D*, UInt32)
+    getter release : Proc(ID3D11Texture1D*, UInt32)
+    getter get_device : Proc(ID3D11Texture1D*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Texture1D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Texture1D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Texture1D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D11Texture1D*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D11Texture1D*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D11Texture1D*, UInt32)
+    getter get_desc : Proc(ID3D11Texture1D*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11Texture1D, lpVtbl : ID3D11Texture1DVtable* do
+  struct ID3D11Texture1D
     GUID = LibC::GUID.new(0xf8fb5c27_u32, 0xc6b3_u16, 0x4f75_u16, StaticArray[0xa4_u8, 0xc8_u8, 0x43_u8, 0x9a_u8, 0xf2_u8, 0xef_u8, 0x56_u8, 0x4c_u8])
+    getter lpVtbl : ID3D11Texture1DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Texture1D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5277,24 +5305,28 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Texture2DVtable,
-    query_interface : Proc(ID3D11Texture2D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Texture2D*, UInt32),
-    release : Proc(ID3D11Texture2D*, UInt32),
-    get_device : Proc(ID3D11Texture2D*, Void**, Void),
-    get_private_data : Proc(ID3D11Texture2D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Texture2D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Texture2D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D11Texture2D*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D11Texture2D*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D11Texture2D*, UInt32),
-    get_desc : Proc(ID3D11Texture2D*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Void)
-
+  struct ID3D11Texture2DVtable
+    getter query_interface : Proc(ID3D11Texture2D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Texture2D*, UInt32)
+    getter release : Proc(ID3D11Texture2D*, UInt32)
+    getter get_device : Proc(ID3D11Texture2D*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Texture2D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Texture2D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Texture2D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D11Texture2D*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D11Texture2D*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D11Texture2D*, UInt32)
+    getter get_desc : Proc(ID3D11Texture2D*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11Texture2D, lpVtbl : ID3D11Texture2DVtable* do
+  struct ID3D11Texture2D
     GUID = LibC::GUID.new(0x6f15aaf2_u32, 0xd208_u16, 0x4e89_u16, StaticArray[0x9a_u8, 0xb4_u8, 0x48_u8, 0x95_u8, 0x35_u8, 0xd3_u8, 0x4f_u8, 0x9c_u8])
+    getter lpVtbl : ID3D11Texture2DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Texture2D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5332,24 +5364,28 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Texture3DVtable,
-    query_interface : Proc(ID3D11Texture3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Texture3D*, UInt32),
-    release : Proc(ID3D11Texture3D*, UInt32),
-    get_device : Proc(ID3D11Texture3D*, Void**, Void),
-    get_private_data : Proc(ID3D11Texture3D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Texture3D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Texture3D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D11Texture3D*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D11Texture3D*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D11Texture3D*, UInt32),
-    get_desc : Proc(ID3D11Texture3D*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Void)
-
+  struct ID3D11Texture3DVtable
+    getter query_interface : Proc(ID3D11Texture3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Texture3D*, UInt32)
+    getter release : Proc(ID3D11Texture3D*, UInt32)
+    getter get_device : Proc(ID3D11Texture3D*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Texture3D*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Texture3D*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Texture3D*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D11Texture3D*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D11Texture3D*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D11Texture3D*, UInt32)
+    getter get_desc : Proc(ID3D11Texture3D*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11Texture3D, lpVtbl : ID3D11Texture3DVtable* do
+  struct ID3D11Texture3D
     GUID = LibC::GUID.new(0x37e866e_u32, 0xf56d_u16, 0x4357_u16, StaticArray[0xa8_u8, 0xaf_u8, 0x9d_u8, 0xab_u8, 0xbe_u8, 0x6e_u8, 0x25_u8, 0xe_u8])
+    getter lpVtbl : ID3D11Texture3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Texture3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5387,21 +5423,25 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ViewVtable,
-    query_interface : Proc(ID3D11View*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11View*, UInt32),
-    release : Proc(ID3D11View*, UInt32),
-    get_device : Proc(ID3D11View*, Void**, Void),
-    get_private_data : Proc(ID3D11View*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11View*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11View*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11View*, Void**, Void)
-
+  struct ID3D11ViewVtable
+    getter query_interface : Proc(ID3D11View*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11View*, UInt32)
+    getter release : Proc(ID3D11View*, UInt32)
+    getter get_device : Proc(ID3D11View*, Void**, Void)
+    getter get_private_data : Proc(ID3D11View*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11View*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11View*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11View*, Void**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource)
+    end
+  end
 
   @[Extern]
-  record ID3D11View, lpVtbl : ID3D11ViewVtable* do
+  struct ID3D11View
     GUID = LibC::GUID.new(0x839d1216_u32, 0xbb2e_u16, 0x412b_u16, StaticArray[0xb7_u8, 0xf4_u8, 0xa9_u8, 0xdb_u8, 0xeb_u8, 0xe0_u8, 0x8e_u8, 0xd1_u8])
+    getter lpVtbl : ID3D11ViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11View*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5430,22 +5470,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ShaderResourceViewVtable,
-    query_interface : Proc(ID3D11ShaderResourceView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ShaderResourceView*, UInt32),
-    release : Proc(ID3D11ShaderResourceView*, UInt32),
-    get_device : Proc(ID3D11ShaderResourceView*, Void**, Void),
-    get_private_data : Proc(ID3D11ShaderResourceView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11ShaderResourceView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11ShaderResourceView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11ShaderResourceView*, Void**, Void),
-    get_desc : Proc(ID3D11ShaderResourceView*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void)
-
+  struct ID3D11ShaderResourceViewVtable
+    getter query_interface : Proc(ID3D11ShaderResourceView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ShaderResourceView*, UInt32)
+    getter release : Proc(ID3D11ShaderResourceView*, UInt32)
+    getter get_device : Proc(ID3D11ShaderResourceView*, Void**, Void)
+    getter get_private_data : Proc(ID3D11ShaderResourceView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11ShaderResourceView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11ShaderResourceView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11ShaderResourceView*, Void**, Void)
+    getter get_desc : Proc(ID3D11ShaderResourceView*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11ShaderResourceView, lpVtbl : ID3D11ShaderResourceViewVtable* do
+  struct ID3D11ShaderResourceView
     GUID = LibC::GUID.new(0xb0e06fe0_u32, 0x8192_u16, 0x4e1a_u16, StaticArray[0xb1_u8, 0xca_u8, 0x36_u8, 0xd7_u8, 0x41_u8, 0x47_u8, 0x10_u8, 0xb2_u8])
+    getter lpVtbl : ID3D11ShaderResourceViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ShaderResourceView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5477,22 +5521,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11RenderTargetViewVtable,
-    query_interface : Proc(ID3D11RenderTargetView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11RenderTargetView*, UInt32),
-    release : Proc(ID3D11RenderTargetView*, UInt32),
-    get_device : Proc(ID3D11RenderTargetView*, Void**, Void),
-    get_private_data : Proc(ID3D11RenderTargetView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11RenderTargetView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11RenderTargetView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11RenderTargetView*, Void**, Void),
-    get_desc : Proc(ID3D11RenderTargetView*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void)
-
+  struct ID3D11RenderTargetViewVtable
+    getter query_interface : Proc(ID3D11RenderTargetView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11RenderTargetView*, UInt32)
+    getter release : Proc(ID3D11RenderTargetView*, UInt32)
+    getter get_device : Proc(ID3D11RenderTargetView*, Void**, Void)
+    getter get_private_data : Proc(ID3D11RenderTargetView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11RenderTargetView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11RenderTargetView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11RenderTargetView*, Void**, Void)
+    getter get_desc : Proc(ID3D11RenderTargetView*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11RenderTargetView, lpVtbl : ID3D11RenderTargetViewVtable* do
+  struct ID3D11RenderTargetView
     GUID = LibC::GUID.new(0xdfdba067_u32, 0xb8d_u16, 0x4865_u16, StaticArray[0x87_u8, 0x5b_u8, 0xd7_u8, 0xb4_u8, 0x51_u8, 0x6c_u8, 0xc1_u8, 0x64_u8])
+    getter lpVtbl : ID3D11RenderTargetViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11RenderTargetView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5524,22 +5572,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DepthStencilViewVtable,
-    query_interface : Proc(ID3D11DepthStencilView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DepthStencilView*, UInt32),
-    release : Proc(ID3D11DepthStencilView*, UInt32),
-    get_device : Proc(ID3D11DepthStencilView*, Void**, Void),
-    get_private_data : Proc(ID3D11DepthStencilView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DepthStencilView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DepthStencilView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11DepthStencilView*, Void**, Void),
-    get_desc : Proc(ID3D11DepthStencilView*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void)
-
+  struct ID3D11DepthStencilViewVtable
+    getter query_interface : Proc(ID3D11DepthStencilView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DepthStencilView*, UInt32)
+    getter release : Proc(ID3D11DepthStencilView*, UInt32)
+    getter get_device : Proc(ID3D11DepthStencilView*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DepthStencilView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DepthStencilView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DepthStencilView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11DepthStencilView*, Void**, Void)
+    getter get_desc : Proc(ID3D11DepthStencilView*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11DepthStencilView, lpVtbl : ID3D11DepthStencilViewVtable* do
+  struct ID3D11DepthStencilView
     GUID = LibC::GUID.new(0x9fdac92a_u32, 0x1876_u16, 0x48c3_u16, StaticArray[0xaf_u8, 0xad_u8, 0x25_u8, 0xb9_u8, 0x4f_u8, 0x84_u8, 0xa9_u8, 0xb6_u8])
+    getter lpVtbl : ID3D11DepthStencilViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DepthStencilView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5571,22 +5623,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11UnorderedAccessViewVtable,
-    query_interface : Proc(ID3D11UnorderedAccessView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11UnorderedAccessView*, UInt32),
-    release : Proc(ID3D11UnorderedAccessView*, UInt32),
-    get_device : Proc(ID3D11UnorderedAccessView*, Void**, Void),
-    get_private_data : Proc(ID3D11UnorderedAccessView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11UnorderedAccessView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11UnorderedAccessView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11UnorderedAccessView*, Void**, Void),
-    get_desc : Proc(ID3D11UnorderedAccessView*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void)
-
+  struct ID3D11UnorderedAccessViewVtable
+    getter query_interface : Proc(ID3D11UnorderedAccessView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11UnorderedAccessView*, UInt32)
+    getter release : Proc(ID3D11UnorderedAccessView*, UInt32)
+    getter get_device : Proc(ID3D11UnorderedAccessView*, Void**, Void)
+    getter get_private_data : Proc(ID3D11UnorderedAccessView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11UnorderedAccessView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11UnorderedAccessView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11UnorderedAccessView*, Void**, Void)
+    getter get_desc : Proc(ID3D11UnorderedAccessView*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11UnorderedAccessView, lpVtbl : ID3D11UnorderedAccessViewVtable* do
+  struct ID3D11UnorderedAccessView
     GUID = LibC::GUID.new(0x28acf509_u32, 0x7f5c_u16, 0x48f6_u16, StaticArray[0x86_u8, 0x11_u8, 0xf3_u8, 0x16_u8, 0x1_u8, 0xa_u8, 0x63_u8, 0x80_u8])
+    getter lpVtbl : ID3D11UnorderedAccessViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11UnorderedAccessView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5618,20 +5674,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VertexShaderVtable,
-    query_interface : Proc(ID3D11VertexShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VertexShader*, UInt32),
-    release : Proc(ID3D11VertexShader*, UInt32),
-    get_device : Proc(ID3D11VertexShader*, Void**, Void),
-    get_private_data : Proc(ID3D11VertexShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VertexShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VertexShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VertexShaderVtable
+    getter query_interface : Proc(ID3D11VertexShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VertexShader*, UInt32)
+    getter release : Proc(ID3D11VertexShader*, UInt32)
+    getter get_device : Proc(ID3D11VertexShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VertexShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VertexShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VertexShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11VertexShader, lpVtbl : ID3D11VertexShaderVtable* do
+  struct ID3D11VertexShader
     GUID = LibC::GUID.new(0x3b301d64_u32, 0xd678_u16, 0x4289_u16, StaticArray[0x88_u8, 0x97_u8, 0x22_u8, 0xf8_u8, 0x92_u8, 0x8b_u8, 0x72_u8, 0xf3_u8])
+    getter lpVtbl : ID3D11VertexShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VertexShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5657,20 +5717,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11HullShaderVtable,
-    query_interface : Proc(ID3D11HullShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11HullShader*, UInt32),
-    release : Proc(ID3D11HullShader*, UInt32),
-    get_device : Proc(ID3D11HullShader*, Void**, Void),
-    get_private_data : Proc(ID3D11HullShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11HullShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11HullShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11HullShaderVtable
+    getter query_interface : Proc(ID3D11HullShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11HullShader*, UInt32)
+    getter release : Proc(ID3D11HullShader*, UInt32)
+    getter get_device : Proc(ID3D11HullShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D11HullShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11HullShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11HullShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11HullShader, lpVtbl : ID3D11HullShaderVtable* do
+  struct ID3D11HullShader
     GUID = LibC::GUID.new(0x8e5c6061_u32, 0x628a_u16, 0x4c8e_u16, StaticArray[0x82_u8, 0x64_u8, 0xbb_u8, 0xe4_u8, 0x5c_u8, 0xb3_u8, 0xd5_u8, 0xdd_u8])
+    getter lpVtbl : ID3D11HullShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11HullShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5696,20 +5760,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DomainShaderVtable,
-    query_interface : Proc(ID3D11DomainShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DomainShader*, UInt32),
-    release : Proc(ID3D11DomainShader*, UInt32),
-    get_device : Proc(ID3D11DomainShader*, Void**, Void),
-    get_private_data : Proc(ID3D11DomainShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DomainShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DomainShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11DomainShaderVtable
+    getter query_interface : Proc(ID3D11DomainShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DomainShader*, UInt32)
+    getter release : Proc(ID3D11DomainShader*, UInt32)
+    getter get_device : Proc(ID3D11DomainShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DomainShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DomainShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DomainShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11DomainShader, lpVtbl : ID3D11DomainShaderVtable* do
+  struct ID3D11DomainShader
     GUID = LibC::GUID.new(0xf582c508_u32, 0xf36_u16, 0x490c_u16, StaticArray[0x99_u8, 0x77_u8, 0x31_u8, 0xee_u8, 0xce_u8, 0x26_u8, 0x8c_u8, 0xfa_u8])
+    getter lpVtbl : ID3D11DomainShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DomainShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5735,20 +5803,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11GeometryShaderVtable,
-    query_interface : Proc(ID3D11GeometryShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11GeometryShader*, UInt32),
-    release : Proc(ID3D11GeometryShader*, UInt32),
-    get_device : Proc(ID3D11GeometryShader*, Void**, Void),
-    get_private_data : Proc(ID3D11GeometryShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11GeometryShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11GeometryShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11GeometryShaderVtable
+    getter query_interface : Proc(ID3D11GeometryShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11GeometryShader*, UInt32)
+    getter release : Proc(ID3D11GeometryShader*, UInt32)
+    getter get_device : Proc(ID3D11GeometryShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D11GeometryShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11GeometryShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11GeometryShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11GeometryShader, lpVtbl : ID3D11GeometryShaderVtable* do
+  struct ID3D11GeometryShader
     GUID = LibC::GUID.new(0x38325b96_u32, 0xeffb_u16, 0x4022_u16, StaticArray[0xba_u8, 0x2_u8, 0x2e_u8, 0x79_u8, 0x5b_u8, 0x70_u8, 0x27_u8, 0x5c_u8])
+    getter lpVtbl : ID3D11GeometryShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11GeometryShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5774,20 +5846,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11PixelShaderVtable,
-    query_interface : Proc(ID3D11PixelShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11PixelShader*, UInt32),
-    release : Proc(ID3D11PixelShader*, UInt32),
-    get_device : Proc(ID3D11PixelShader*, Void**, Void),
-    get_private_data : Proc(ID3D11PixelShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11PixelShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11PixelShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11PixelShaderVtable
+    getter query_interface : Proc(ID3D11PixelShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11PixelShader*, UInt32)
+    getter release : Proc(ID3D11PixelShader*, UInt32)
+    getter get_device : Proc(ID3D11PixelShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D11PixelShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11PixelShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11PixelShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11PixelShader, lpVtbl : ID3D11PixelShaderVtable* do
+  struct ID3D11PixelShader
     GUID = LibC::GUID.new(0xea82e40d_u32, 0x51dc_u16, 0x4f33_u16, StaticArray[0x93_u8, 0xd4_u8, 0xdb_u8, 0x7c_u8, 0x91_u8, 0x25_u8, 0xae_u8, 0x8c_u8])
+    getter lpVtbl : ID3D11PixelShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11PixelShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5813,20 +5889,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ComputeShaderVtable,
-    query_interface : Proc(ID3D11ComputeShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ComputeShader*, UInt32),
-    release : Proc(ID3D11ComputeShader*, UInt32),
-    get_device : Proc(ID3D11ComputeShader*, Void**, Void),
-    get_private_data : Proc(ID3D11ComputeShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11ComputeShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11ComputeShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11ComputeShaderVtable
+    getter query_interface : Proc(ID3D11ComputeShader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ComputeShader*, UInt32)
+    getter release : Proc(ID3D11ComputeShader*, UInt32)
+    getter get_device : Proc(ID3D11ComputeShader*, Void**, Void)
+    getter get_private_data : Proc(ID3D11ComputeShader*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11ComputeShader*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11ComputeShader*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11ComputeShader, lpVtbl : ID3D11ComputeShaderVtable* do
+  struct ID3D11ComputeShader
     GUID = LibC::GUID.new(0x4f5b196e_u32, 0xc2bd_u16, 0x495e_u16, StaticArray[0xbd_u8, 0x1_u8, 0x1f_u8, 0xde_u8, 0xd3_u8, 0x8e_u8, 0x49_u8, 0x69_u8])
+    getter lpVtbl : ID3D11ComputeShaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ComputeShader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5852,20 +5932,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11InputLayoutVtable,
-    query_interface : Proc(ID3D11InputLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11InputLayout*, UInt32),
-    release : Proc(ID3D11InputLayout*, UInt32),
-    get_device : Proc(ID3D11InputLayout*, Void**, Void),
-    get_private_data : Proc(ID3D11InputLayout*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11InputLayout*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11InputLayout*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11InputLayoutVtable
+    getter query_interface : Proc(ID3D11InputLayout*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11InputLayout*, UInt32)
+    getter release : Proc(ID3D11InputLayout*, UInt32)
+    getter get_device : Proc(ID3D11InputLayout*, Void**, Void)
+    getter get_private_data : Proc(ID3D11InputLayout*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11InputLayout*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11InputLayout*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11InputLayout, lpVtbl : ID3D11InputLayoutVtable* do
+  struct ID3D11InputLayout
     GUID = LibC::GUID.new(0xe4819ddc_u32, 0x4cf0_u16, 0x4025_u16, StaticArray[0xbd_u8, 0x26_u8, 0x5d_u8, 0xe8_u8, 0x2a_u8, 0x3e_u8, 0x7_u8, 0xb7_u8])
+    getter lpVtbl : ID3D11InputLayoutVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11InputLayout*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5891,21 +5975,25 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11SamplerStateVtable,
-    query_interface : Proc(ID3D11SamplerState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11SamplerState*, UInt32),
-    release : Proc(ID3D11SamplerState*, UInt32),
-    get_device : Proc(ID3D11SamplerState*, Void**, Void),
-    get_private_data : Proc(ID3D11SamplerState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11SamplerState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11SamplerState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D11SamplerState*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void)
-
+  struct ID3D11SamplerStateVtable
+    getter query_interface : Proc(ID3D11SamplerState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11SamplerState*, UInt32)
+    getter release : Proc(ID3D11SamplerState*, UInt32)
+    getter get_device : Proc(ID3D11SamplerState*, Void**, Void)
+    getter get_private_data : Proc(ID3D11SamplerState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11SamplerState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11SamplerState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D11SamplerState*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11SamplerState, lpVtbl : ID3D11SamplerStateVtable* do
+  struct ID3D11SamplerState
     GUID = LibC::GUID.new(0xda6fea51_u32, 0x564c_u16, 0x4487_u16, StaticArray[0x98_u8, 0x10_u8, 0xf0_u8, 0xd0_u8, 0xf9_u8, 0xb4_u8, 0xe3_u8, 0xa5_u8])
+    getter lpVtbl : ID3D11SamplerStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11SamplerState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5934,21 +6022,25 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11AsynchronousVtable,
-    query_interface : Proc(ID3D11Asynchronous*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Asynchronous*, UInt32),
-    release : Proc(ID3D11Asynchronous*, UInt32),
-    get_device : Proc(ID3D11Asynchronous*, Void**, Void),
-    get_private_data : Proc(ID3D11Asynchronous*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Asynchronous*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Asynchronous*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D11Asynchronous*, UInt32)
-
+  struct ID3D11AsynchronousVtable
+    getter query_interface : Proc(ID3D11Asynchronous*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Asynchronous*, UInt32)
+    getter release : Proc(ID3D11Asynchronous*, UInt32)
+    getter get_device : Proc(ID3D11Asynchronous*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Asynchronous*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Asynchronous*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Asynchronous*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D11Asynchronous*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_data_size)
+    end
+  end
 
   @[Extern]
-  record ID3D11Asynchronous, lpVtbl : ID3D11AsynchronousVtable* do
+  struct ID3D11Asynchronous
     GUID = LibC::GUID.new(0x4b35d0cd_u32, 0x1e15_u16, 0x4258_u16, StaticArray[0x9c_u8, 0x98_u8, 0x1b_u8, 0x13_u8, 0x33_u8, 0xf6_u8, 0xdd_u8, 0x3b_u8])
+    getter lpVtbl : ID3D11AsynchronousVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Asynchronous*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5977,22 +6069,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11QueryVtable,
-    query_interface : Proc(ID3D11Query*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Query*, UInt32),
-    release : Proc(ID3D11Query*, UInt32),
-    get_device : Proc(ID3D11Query*, Void**, Void),
-    get_private_data : Proc(ID3D11Query*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Query*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Query*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D11Query*, UInt32),
-    get_desc : Proc(ID3D11Query*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void)
-
+  struct ID3D11QueryVtable
+    getter query_interface : Proc(ID3D11Query*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Query*, UInt32)
+    getter release : Proc(ID3D11Query*, UInt32)
+    getter get_device : Proc(ID3D11Query*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Query*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Query*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Query*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D11Query*, UInt32)
+    getter get_desc : Proc(ID3D11Query*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_data_size, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11Query, lpVtbl : ID3D11QueryVtable* do
+  struct ID3D11Query
     GUID = LibC::GUID.new(0xd6c00747_u32, 0x87b7_u16, 0x425e_u16, StaticArray[0xb8_u8, 0x4d_u8, 0x44_u8, 0xd1_u8, 0x8_u8, 0x56_u8, 0xa_u8, 0xfd_u8])
+    getter lpVtbl : ID3D11QueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Query*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6024,22 +6120,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11PredicateVtable,
-    query_interface : Proc(ID3D11Predicate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Predicate*, UInt32),
-    release : Proc(ID3D11Predicate*, UInt32),
-    get_device : Proc(ID3D11Predicate*, Void**, Void),
-    get_private_data : Proc(ID3D11Predicate*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Predicate*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Predicate*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D11Predicate*, UInt32),
-    get_desc : Proc(ID3D11Predicate*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void)
-
+  struct ID3D11PredicateVtable
+    getter query_interface : Proc(ID3D11Predicate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Predicate*, UInt32)
+    getter release : Proc(ID3D11Predicate*, UInt32)
+    getter get_device : Proc(ID3D11Predicate*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Predicate*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Predicate*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Predicate*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D11Predicate*, UInt32)
+    getter get_desc : Proc(ID3D11Predicate*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_data_size, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11Predicate, lpVtbl : ID3D11PredicateVtable* do
+  struct ID3D11Predicate
     GUID = LibC::GUID.new(0x9eb576dd_u32, 0x9f77_u16, 0x4d86_u16, StaticArray[0x81_u8, 0xaa_u8, 0x8b_u8, 0xab_u8, 0x5f_u8, 0xe4_u8, 0x90_u8, 0xe2_u8])
+    getter lpVtbl : ID3D11PredicateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Predicate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6071,22 +6171,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11CounterVtable,
-    query_interface : Proc(ID3D11Counter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Counter*, UInt32),
-    release : Proc(ID3D11Counter*, UInt32),
-    get_device : Proc(ID3D11Counter*, Void**, Void),
-    get_private_data : Proc(ID3D11Counter*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Counter*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Counter*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D11Counter*, UInt32),
-    get_desc : Proc(ID3D11Counter*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void)
-
+  struct ID3D11CounterVtable
+    getter query_interface : Proc(ID3D11Counter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Counter*, UInt32)
+    getter release : Proc(ID3D11Counter*, UInt32)
+    getter get_device : Proc(ID3D11Counter*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Counter*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Counter*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Counter*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D11Counter*, UInt32)
+    getter get_desc : Proc(ID3D11Counter*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_data_size, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11Counter, lpVtbl : ID3D11CounterVtable* do
+  struct ID3D11Counter
     GUID = LibC::GUID.new(0x6e8c49fb_u32, 0xa371_u16, 0x4770_u16, StaticArray[0xb4_u8, 0x40_u8, 0x29_u8, 0x8_u8, 0x60_u8, 0x22_u8, 0xb7_u8, 0x41_u8])
+    getter lpVtbl : ID3D11CounterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Counter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6118,24 +6222,28 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ClassInstanceVtable,
-    query_interface : Proc(ID3D11ClassInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ClassInstance*, UInt32),
-    release : Proc(ID3D11ClassInstance*, UInt32),
-    get_device : Proc(ID3D11ClassInstance*, Void**, Void),
-    get_private_data : Proc(ID3D11ClassInstance*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11ClassInstance*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11ClassInstance*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_class_linkage : Proc(ID3D11ClassInstance*, Void**, Void),
-    get_desc : Proc(ID3D11ClassInstance*, Win32cr::Graphics::Direct3D11::D3D11_CLASS_INSTANCE_DESC*, Void),
-    get_instance_name : Proc(ID3D11ClassInstance*, Win32cr::Foundation::PSTR, LibC::UIntPtrT*, Void),
-    get_type_name : Proc(ID3D11ClassInstance*, Win32cr::Foundation::PSTR, LibC::UIntPtrT*, Void)
-
+  struct ID3D11ClassInstanceVtable
+    getter query_interface : Proc(ID3D11ClassInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ClassInstance*, UInt32)
+    getter release : Proc(ID3D11ClassInstance*, UInt32)
+    getter get_device : Proc(ID3D11ClassInstance*, Void**, Void)
+    getter get_private_data : Proc(ID3D11ClassInstance*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11ClassInstance*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11ClassInstance*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_class_linkage : Proc(ID3D11ClassInstance*, Void**, Void)
+    getter get_desc : Proc(ID3D11ClassInstance*, Win32cr::Graphics::Direct3D11::D3D11_CLASS_INSTANCE_DESC*, Void)
+    getter get_instance_name : Proc(ID3D11ClassInstance*, Win32cr::Foundation::PSTR, LibC::UIntPtrT*, Void)
+    getter get_type_name : Proc(ID3D11ClassInstance*, Win32cr::Foundation::PSTR, LibC::UIntPtrT*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_class_linkage, @get_desc, @get_instance_name, @get_type_name)
+    end
+  end
 
   @[Extern]
-  record ID3D11ClassInstance, lpVtbl : ID3D11ClassInstanceVtable* do
+  struct ID3D11ClassInstance
     GUID = LibC::GUID.new(0xa6cd7faa_u32, 0xb0b7_u16, 0x4a2f_u16, StaticArray[0x94_u8, 0x36_u8, 0x86_u8, 0x62_u8, 0xa6_u8, 0x57_u8, 0x97_u8, 0xcb_u8])
+    getter lpVtbl : ID3D11ClassInstanceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ClassInstance*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6173,22 +6281,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ClassLinkageVtable,
-    query_interface : Proc(ID3D11ClassLinkage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ClassLinkage*, UInt32),
-    release : Proc(ID3D11ClassLinkage*, UInt32),
-    get_device : Proc(ID3D11ClassLinkage*, Void**, Void),
-    get_private_data : Proc(ID3D11ClassLinkage*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11ClassLinkage*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11ClassLinkage*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_class_instance : Proc(ID3D11ClassLinkage*, Win32cr::Foundation::PSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_class_instance : Proc(ID3D11ClassLinkage*, Win32cr::Foundation::PSTR, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11ClassLinkageVtable
+    getter query_interface : Proc(ID3D11ClassLinkage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ClassLinkage*, UInt32)
+    getter release : Proc(ID3D11ClassLinkage*, UInt32)
+    getter get_device : Proc(ID3D11ClassLinkage*, Void**, Void)
+    getter get_private_data : Proc(ID3D11ClassLinkage*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11ClassLinkage*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11ClassLinkage*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_class_instance : Proc(ID3D11ClassLinkage*, Win32cr::Foundation::PSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_instance : Proc(ID3D11ClassLinkage*, Win32cr::Foundation::PSTR, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_class_instance, @create_class_instance)
+    end
+  end
 
   @[Extern]
-  record ID3D11ClassLinkage, lpVtbl : ID3D11ClassLinkageVtable* do
+  struct ID3D11ClassLinkage
     GUID = LibC::GUID.new(0xddf57cba_u32, 0x9543_u16, 0x46e4_u16, StaticArray[0xa1_u8, 0x2b_u8, 0xf2_u8, 0x7_u8, 0xa0_u8, 0xfe_u8, 0x7f_u8, 0xed_u8])
+    getter lpVtbl : ID3D11ClassLinkageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ClassLinkage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6220,21 +6332,25 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11CommandListVtable,
-    query_interface : Proc(ID3D11CommandList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11CommandList*, UInt32),
-    release : Proc(ID3D11CommandList*, UInt32),
-    get_device : Proc(ID3D11CommandList*, Void**, Void),
-    get_private_data : Proc(ID3D11CommandList*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11CommandList*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11CommandList*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_context_flags : Proc(ID3D11CommandList*, UInt32)
-
+  struct ID3D11CommandListVtable
+    getter query_interface : Proc(ID3D11CommandList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11CommandList*, UInt32)
+    getter release : Proc(ID3D11CommandList*, UInt32)
+    getter get_device : Proc(ID3D11CommandList*, Void**, Void)
+    getter get_private_data : Proc(ID3D11CommandList*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11CommandList*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11CommandList*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_context_flags : Proc(ID3D11CommandList*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_context_flags)
+    end
+  end
 
   @[Extern]
-  record ID3D11CommandList, lpVtbl : ID3D11CommandListVtable* do
+  struct ID3D11CommandList
     GUID = LibC::GUID.new(0xa24bc4d1_u32, 0x769e_u16, 0x43f7_u16, StaticArray[0x80_u8, 0x13_u8, 0x98_u8, 0xff_u8, 0x56_u8, 0x6c_u8, 0x18_u8, 0xe2_u8])
+    getter lpVtbl : ID3D11CommandListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11CommandList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6263,128 +6379,132 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DeviceContextVtable,
-    query_interface : Proc(ID3D11DeviceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DeviceContext*, UInt32),
-    release : Proc(ID3D11DeviceContext*, UInt32),
-    get_device : Proc(ID3D11DeviceContext*, Void**, Void),
-    get_private_data : Proc(ID3D11DeviceContext*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DeviceContext*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DeviceContext*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    vs_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ps_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ps_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void),
-    ps_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    vs_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void),
-    draw_indexed : Proc(ID3D11DeviceContext*, UInt32, UInt32, Int32, Void),
-    draw : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void),
-    map : Proc(ID3D11DeviceContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D11DeviceContext*, Void*, UInt32, Void),
-    ps_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ia_set_input_layout : Proc(ID3D11DeviceContext*, Void*, Void),
-    ia_set_vertex_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_set_index_buffer : Proc(ID3D11DeviceContext*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void),
-    draw_indexed_instanced : Proc(ID3D11DeviceContext*, UInt32, UInt32, UInt32, Int32, UInt32, Void),
-    draw_instanced : Proc(ID3D11DeviceContext*, UInt32, UInt32, UInt32, UInt32, Void),
-    gs_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    gs_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void),
-    ia_set_primitive_topology : Proc(ID3D11DeviceContext*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void),
-    vs_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    vs_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    begin__ : Proc(ID3D11DeviceContext*, Void*, Void),
-    end__ : Proc(ID3D11DeviceContext*, Void*, Void),
-    get_data : Proc(ID3D11DeviceContext*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_predication : Proc(ID3D11DeviceContext*, Void*, Win32cr::Foundation::BOOL, Void),
-    gs_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    gs_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    om_set_render_targets : Proc(ID3D11DeviceContext*, UInt32, Void**, Void*, Void),
-    om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void),
-    om_set_blend_state : Proc(ID3D11DeviceContext*, Void*, Float32*, UInt32, Void),
-    om_set_depth_stencil_state : Proc(ID3D11DeviceContext*, Void*, UInt32, Void),
-    so_set_targets : Proc(ID3D11DeviceContext*, UInt32, Void**, UInt32*, Void),
-    draw_auto : Proc(ID3D11DeviceContext*, Void),
-    draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext*, Void*, UInt32, Void),
-    draw_instanced_indirect : Proc(ID3D11DeviceContext*, Void*, UInt32, Void),
-    dispatch : Proc(ID3D11DeviceContext*, UInt32, UInt32, UInt32, Void),
-    dispatch_indirect : Proc(ID3D11DeviceContext*, Void*, UInt32, Void),
-    rs_set_state : Proc(ID3D11DeviceContext*, Void*, Void),
-    rs_set_viewports : Proc(ID3D11DeviceContext*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_set_scissor_rects : Proc(ID3D11DeviceContext*, UInt32, Win32cr::Foundation::RECT*, Void),
-    copy_subresource_region : Proc(ID3D11DeviceContext*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void),
-    copy_resource : Proc(ID3D11DeviceContext*, Void*, Void*, Void),
-    update_subresource : Proc(ID3D11DeviceContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void),
-    copy_structure_count : Proc(ID3D11DeviceContext*, Void*, UInt32, Void*, Void),
-    clear_render_target_view : Proc(ID3D11DeviceContext*, Void*, Float32*, Void),
-    clear_unordered_access_view_uint : Proc(ID3D11DeviceContext*, Void*, UInt32*, Void),
-    clear_unordered_access_view_float : Proc(ID3D11DeviceContext*, Void*, Float32*, Void),
-    clear_depth_stencil_view : Proc(ID3D11DeviceContext*, Void*, UInt32, Float32, UInt8, Void),
-    generate_mips : Proc(ID3D11DeviceContext*, Void*, Void),
-    set_resource_min_lod : Proc(ID3D11DeviceContext*, Void*, Float32, Void),
-    get_resource_min_lod : Proc(ID3D11DeviceContext*, Void*, Float32),
-    resolve_subresource : Proc(ID3D11DeviceContext*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void),
-    execute_command_list : Proc(ID3D11DeviceContext*, Void*, Win32cr::Foundation::BOOL, Void),
-    hs_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    hs_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void),
-    hs_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    hs_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ds_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ds_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void),
-    ds_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ds_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    cs_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    cs_set_unordered_access_views : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, UInt32*, Void),
-    cs_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void),
-    cs_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    cs_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    vs_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ps_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ps_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void),
-    ps_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    vs_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void),
-    ps_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ia_get_input_layout : Proc(ID3D11DeviceContext*, Void**, Void),
-    ia_get_vertex_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_get_index_buffer : Proc(ID3D11DeviceContext*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void),
-    gs_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    gs_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void),
-    ia_get_primitive_topology : Proc(ID3D11DeviceContext*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void),
-    vs_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    vs_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    get_predication : Proc(ID3D11DeviceContext*, Void**, Win32cr::Foundation::BOOL*, Void),
-    gs_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    gs_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    om_get_render_targets : Proc(ID3D11DeviceContext*, UInt32, Void**, Void**, Void),
-    om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void),
-    om_get_blend_state : Proc(ID3D11DeviceContext*, Void**, Float32*, UInt32*, Void),
-    om_get_depth_stencil_state : Proc(ID3D11DeviceContext*, Void**, UInt32*, Void),
-    so_get_targets : Proc(ID3D11DeviceContext*, UInt32, Void**, Void),
-    rs_get_state : Proc(ID3D11DeviceContext*, Void**, Void),
-    rs_get_viewports : Proc(ID3D11DeviceContext*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_get_scissor_rects : Proc(ID3D11DeviceContext*, UInt32*, Win32cr::Foundation::RECT*, Void),
-    hs_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    hs_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void),
-    hs_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    hs_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ds_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ds_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void),
-    ds_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    ds_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    cs_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    cs_get_unordered_access_views : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    cs_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void),
-    cs_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    cs_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void),
-    clear_state : Proc(ID3D11DeviceContext*, Void),
-    flush : Proc(ID3D11DeviceContext*, Void),
-    get_type : Proc(ID3D11DeviceContext*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE),
-    get_context_flags : Proc(ID3D11DeviceContext*, UInt32),
-    finish_command_list : Proc(ID3D11DeviceContext*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11DeviceContextVtable
+    getter query_interface : Proc(ID3D11DeviceContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DeviceContext*, UInt32)
+    getter release : Proc(ID3D11DeviceContext*, UInt32)
+    getter get_device : Proc(ID3D11DeviceContext*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DeviceContext*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DeviceContext*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DeviceContext*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter vs_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void)
+    getter ps_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter vs_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void)
+    getter draw_indexed : Proc(ID3D11DeviceContext*, UInt32, UInt32, Int32, Void)
+    getter draw : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void)
+    getter map : Proc(ID3D11DeviceContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D11DeviceContext*, Void*, UInt32, Void)
+    getter ps_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ia_set_input_layout : Proc(ID3D11DeviceContext*, Void*, Void)
+    getter ia_set_vertex_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_set_index_buffer : Proc(ID3D11DeviceContext*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void)
+    getter draw_indexed_instanced : Proc(ID3D11DeviceContext*, UInt32, UInt32, UInt32, Int32, UInt32, Void)
+    getter draw_instanced : Proc(ID3D11DeviceContext*, UInt32, UInt32, UInt32, UInt32, Void)
+    getter gs_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter gs_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void)
+    getter ia_set_primitive_topology : Proc(ID3D11DeviceContext*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void)
+    getter vs_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter vs_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter begin__ : Proc(ID3D11DeviceContext*, Void*, Void)
+    getter end__ : Proc(ID3D11DeviceContext*, Void*, Void)
+    getter get_data : Proc(ID3D11DeviceContext*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_predication : Proc(ID3D11DeviceContext*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter gs_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter gs_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter om_set_render_targets : Proc(ID3D11DeviceContext*, UInt32, Void**, Void*, Void)
+    getter om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter om_set_blend_state : Proc(ID3D11DeviceContext*, Void*, Float32*, UInt32, Void)
+    getter om_set_depth_stencil_state : Proc(ID3D11DeviceContext*, Void*, UInt32, Void)
+    getter so_set_targets : Proc(ID3D11DeviceContext*, UInt32, Void**, UInt32*, Void)
+    getter draw_auto : Proc(ID3D11DeviceContext*, Void)
+    getter draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext*, Void*, UInt32, Void)
+    getter draw_instanced_indirect : Proc(ID3D11DeviceContext*, Void*, UInt32, Void)
+    getter dispatch : Proc(ID3D11DeviceContext*, UInt32, UInt32, UInt32, Void)
+    getter dispatch_indirect : Proc(ID3D11DeviceContext*, Void*, UInt32, Void)
+    getter rs_set_state : Proc(ID3D11DeviceContext*, Void*, Void)
+    getter rs_set_viewports : Proc(ID3D11DeviceContext*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_set_scissor_rects : Proc(ID3D11DeviceContext*, UInt32, Win32cr::Foundation::RECT*, Void)
+    getter copy_subresource_region : Proc(ID3D11DeviceContext*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
+    getter copy_resource : Proc(ID3D11DeviceContext*, Void*, Void*, Void)
+    getter update_subresource : Proc(ID3D11DeviceContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void)
+    getter copy_structure_count : Proc(ID3D11DeviceContext*, Void*, UInt32, Void*, Void)
+    getter clear_render_target_view : Proc(ID3D11DeviceContext*, Void*, Float32*, Void)
+    getter clear_unordered_access_view_uint : Proc(ID3D11DeviceContext*, Void*, UInt32*, Void)
+    getter clear_unordered_access_view_float : Proc(ID3D11DeviceContext*, Void*, Float32*, Void)
+    getter clear_depth_stencil_view : Proc(ID3D11DeviceContext*, Void*, UInt32, Float32, UInt8, Void)
+    getter generate_mips : Proc(ID3D11DeviceContext*, Void*, Void)
+    getter set_resource_min_lod : Proc(ID3D11DeviceContext*, Void*, Float32, Void)
+    getter get_resource_min_lod : Proc(ID3D11DeviceContext*, Void*, Float32)
+    getter resolve_subresource : Proc(ID3D11DeviceContext*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void)
+    getter execute_command_list : Proc(ID3D11DeviceContext*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter hs_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter hs_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void)
+    getter hs_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter hs_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void)
+    getter ds_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ds_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter cs_set_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter cs_set_unordered_access_views : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter cs_set_shader : Proc(ID3D11DeviceContext*, Void*, Void**, UInt32, Void)
+    getter cs_set_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter cs_set_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter vs_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void)
+    getter ps_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter vs_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void)
+    getter ps_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ia_get_input_layout : Proc(ID3D11DeviceContext*, Void**, Void)
+    getter ia_get_vertex_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_get_index_buffer : Proc(ID3D11DeviceContext*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void)
+    getter gs_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter gs_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void)
+    getter ia_get_primitive_topology : Proc(ID3D11DeviceContext*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void)
+    getter vs_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter vs_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter get_predication : Proc(ID3D11DeviceContext*, Void**, Win32cr::Foundation::BOOL*, Void)
+    getter gs_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter gs_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter om_get_render_targets : Proc(ID3D11DeviceContext*, UInt32, Void**, Void**, Void)
+    getter om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void)
+    getter om_get_blend_state : Proc(ID3D11DeviceContext*, Void**, Float32*, UInt32*, Void)
+    getter om_get_depth_stencil_state : Proc(ID3D11DeviceContext*, Void**, UInt32*, Void)
+    getter so_get_targets : Proc(ID3D11DeviceContext*, UInt32, Void**, Void)
+    getter rs_get_state : Proc(ID3D11DeviceContext*, Void**, Void)
+    getter rs_get_viewports : Proc(ID3D11DeviceContext*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_get_scissor_rects : Proc(ID3D11DeviceContext*, UInt32*, Win32cr::Foundation::RECT*, Void)
+    getter hs_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter hs_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void)
+    getter hs_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter hs_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void)
+    getter ds_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter ds_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader_resources : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter cs_get_unordered_access_views : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader : Proc(ID3D11DeviceContext*, Void**, Void**, UInt32*, Void)
+    getter cs_get_samplers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter cs_get_constant_buffers : Proc(ID3D11DeviceContext*, UInt32, UInt32, Void**, Void)
+    getter clear_state : Proc(ID3D11DeviceContext*, Void)
+    getter flush : Proc(ID3D11DeviceContext*, Void)
+    getter get_type : Proc(ID3D11DeviceContext*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE)
+    getter get_context_flags : Proc(ID3D11DeviceContext*, UInt32)
+    getter finish_command_list : Proc(ID3D11DeviceContext*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @vs_set_constant_buffers, @ps_set_shader_resources, @ps_set_shader, @ps_set_samplers, @vs_set_shader, @draw_indexed, @draw, @map, @unmap, @ps_set_constant_buffers, @ia_set_input_layout, @ia_set_vertex_buffers, @ia_set_index_buffer, @draw_indexed_instanced, @draw_instanced, @gs_set_constant_buffers, @gs_set_shader, @ia_set_primitive_topology, @vs_set_shader_resources, @vs_set_samplers, @begin__, @end__, @get_data, @set_predication, @gs_set_shader_resources, @gs_set_samplers, @om_set_render_targets, @om_set_render_targets_and_unordered_access_views, @om_set_blend_state, @om_set_depth_stencil_state, @so_set_targets, @draw_auto, @draw_indexed_instanced_indirect, @draw_instanced_indirect, @dispatch, @dispatch_indirect, @rs_set_state, @rs_set_viewports, @rs_set_scissor_rects, @copy_subresource_region, @copy_resource, @update_subresource, @copy_structure_count, @clear_render_target_view, @clear_unordered_access_view_uint, @clear_unordered_access_view_float, @clear_depth_stencil_view, @generate_mips, @set_resource_min_lod, @get_resource_min_lod, @resolve_subresource, @execute_command_list, @hs_set_shader_resources, @hs_set_shader, @hs_set_samplers, @hs_set_constant_buffers, @ds_set_shader_resources, @ds_set_shader, @ds_set_samplers, @ds_set_constant_buffers, @cs_set_shader_resources, @cs_set_unordered_access_views, @cs_set_shader, @cs_set_samplers, @cs_set_constant_buffers, @vs_get_constant_buffers, @ps_get_shader_resources, @ps_get_shader, @ps_get_samplers, @vs_get_shader, @ps_get_constant_buffers, @ia_get_input_layout, @ia_get_vertex_buffers, @ia_get_index_buffer, @gs_get_constant_buffers, @gs_get_shader, @ia_get_primitive_topology, @vs_get_shader_resources, @vs_get_samplers, @get_predication, @gs_get_shader_resources, @gs_get_samplers, @om_get_render_targets, @om_get_render_targets_and_unordered_access_views, @om_get_blend_state, @om_get_depth_stencil_state, @so_get_targets, @rs_get_state, @rs_get_viewports, @rs_get_scissor_rects, @hs_get_shader_resources, @hs_get_shader, @hs_get_samplers, @hs_get_constant_buffers, @ds_get_shader_resources, @ds_get_shader, @ds_get_samplers, @ds_get_constant_buffers, @cs_get_shader_resources, @cs_get_unordered_access_views, @cs_get_shader, @cs_get_samplers, @cs_get_constant_buffers, @clear_state, @flush, @get_type, @get_context_flags, @finish_command_list)
+    end
+  end
 
   @[Extern]
-  record ID3D11DeviceContext, lpVtbl : ID3D11DeviceContextVtable* do
+  struct ID3D11DeviceContext
     GUID = LibC::GUID.new(0xc0bfa96c_u32, 0xe089_u16, 0x44fb_u16, StaticArray[0x8e_u8, 0xaf_u8, 0x26_u8, 0xf8_u8, 0x79_u8, 0x61_u8, 0x90_u8, 0xda_u8])
+    getter lpVtbl : ID3D11DeviceContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DeviceContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6734,22 +6854,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoDecoderVtable,
-    query_interface : Proc(ID3D11VideoDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoDecoder*, UInt32),
-    release : Proc(ID3D11VideoDecoder*, UInt32),
-    get_device : Proc(ID3D11VideoDecoder*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoDecoder*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoDecoder*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoDecoder*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_creation_parameters : Proc(ID3D11VideoDecoder*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Foundation::HRESULT),
-    get_driver_handle : Proc(ID3D11VideoDecoder*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VideoDecoderVtable
+    getter query_interface : Proc(ID3D11VideoDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoDecoder*, UInt32)
+    getter release : Proc(ID3D11VideoDecoder*, UInt32)
+    getter get_device : Proc(ID3D11VideoDecoder*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoDecoder*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoDecoder*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoDecoder*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_creation_parameters : Proc(ID3D11VideoDecoder*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Foundation::HRESULT)
+    getter get_driver_handle : Proc(ID3D11VideoDecoder*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_creation_parameters, @get_driver_handle)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoDecoder, lpVtbl : ID3D11VideoDecoderVtable* do
+  struct ID3D11VideoDecoder
     GUID = LibC::GUID.new(0x3c9c5b51_u32, 0x995d_u16, 0x48d1_u16, StaticArray[0x9b_u8, 0x8d_u8, 0xfa_u8, 0x5c_u8, 0xae_u8, 0xde_u8, 0xd6_u8, 0x5c_u8])
+    getter lpVtbl : ID3D11VideoDecoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoDecoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6781,26 +6905,30 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoProcessorEnumeratorVtable,
-    query_interface : Proc(ID3D11VideoProcessorEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoProcessorEnumerator*, UInt32),
-    release : Proc(ID3D11VideoProcessorEnumerator*, UInt32),
-    get_device : Proc(ID3D11VideoProcessorEnumerator*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoProcessorEnumerator*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoProcessorEnumerator*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoProcessorEnumerator*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_video_processor_content_desc : Proc(ID3D11VideoProcessorEnumerator*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Win32cr::Foundation::HRESULT),
-    check_video_processor_format : Proc(ID3D11VideoProcessorEnumerator*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_processor_caps : Proc(ID3D11VideoProcessorEnumerator*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CAPS*, Win32cr::Foundation::HRESULT),
-    get_video_processor_rate_conversion_caps : Proc(ID3D11VideoProcessorEnumerator*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS*, Win32cr::Foundation::HRESULT),
-    get_video_processor_custom_rate : Proc(ID3D11VideoProcessorEnumerator*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CUSTOM_RATE*, Win32cr::Foundation::HRESULT),
-    get_video_processor_filter_range : Proc(ID3D11VideoProcessorEnumerator*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER_RANGE*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VideoProcessorEnumeratorVtable
+    getter query_interface : Proc(ID3D11VideoProcessorEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoProcessorEnumerator*, UInt32)
+    getter release : Proc(ID3D11VideoProcessorEnumerator*, UInt32)
+    getter get_device : Proc(ID3D11VideoProcessorEnumerator*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoProcessorEnumerator*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoProcessorEnumerator*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoProcessorEnumerator*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_content_desc : Proc(ID3D11VideoProcessorEnumerator*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_video_processor_format : Proc(ID3D11VideoProcessorEnumerator*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_caps : Proc(ID3D11VideoProcessorEnumerator*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CAPS*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_rate_conversion_caps : Proc(ID3D11VideoProcessorEnumerator*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_custom_rate : Proc(ID3D11VideoProcessorEnumerator*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CUSTOM_RATE*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_filter_range : Proc(ID3D11VideoProcessorEnumerator*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER_RANGE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_video_processor_content_desc, @check_video_processor_format, @get_video_processor_caps, @get_video_processor_rate_conversion_caps, @get_video_processor_custom_rate, @get_video_processor_filter_range)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoProcessorEnumerator, lpVtbl : ID3D11VideoProcessorEnumeratorVtable* do
+  struct ID3D11VideoProcessorEnumerator
     GUID = LibC::GUID.new(0x31627037_u32, 0x53ab_u16, 0x4200_u16, StaticArray[0x90_u8, 0x61_u8, 0x5_u8, 0xfa_u8, 0xa9_u8, 0xab_u8, 0x45_u8, 0xf9_u8])
+    getter lpVtbl : ID3D11VideoProcessorEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoProcessorEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6844,22 +6972,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoProcessorVtable,
-    query_interface : Proc(ID3D11VideoProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoProcessor*, UInt32),
-    release : Proc(ID3D11VideoProcessor*, UInt32),
-    get_device : Proc(ID3D11VideoProcessor*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoProcessor*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoProcessor*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoProcessor*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_content_desc : Proc(ID3D11VideoProcessor*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Void),
-    get_rate_conversion_caps : Proc(ID3D11VideoProcessor*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS*, Void)
-
+  struct ID3D11VideoProcessorVtable
+    getter query_interface : Proc(ID3D11VideoProcessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoProcessor*, UInt32)
+    getter release : Proc(ID3D11VideoProcessor*, UInt32)
+    getter get_device : Proc(ID3D11VideoProcessor*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoProcessor*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoProcessor*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoProcessor*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_content_desc : Proc(ID3D11VideoProcessor*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Void)
+    getter get_rate_conversion_caps : Proc(ID3D11VideoProcessor*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_content_desc, @get_rate_conversion_caps)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoProcessor, lpVtbl : ID3D11VideoProcessorVtable* do
+  struct ID3D11VideoProcessor
     GUID = LibC::GUID.new(0x1d7b0652_u32, 0x185f_u16, 0x41c6_u16, StaticArray[0x85_u8, 0xce_u8, 0xc_u8, 0x5b_u8, 0xe3_u8, 0xd4_u8, 0xae_u8, 0x6c_u8])
+    getter lpVtbl : ID3D11VideoProcessorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoProcessor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6891,23 +7023,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11AuthenticatedChannelVtable,
-    query_interface : Proc(ID3D11AuthenticatedChannel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11AuthenticatedChannel*, UInt32),
-    release : Proc(ID3D11AuthenticatedChannel*, UInt32),
-    get_device : Proc(ID3D11AuthenticatedChannel*, Void**, Void),
-    get_private_data : Proc(ID3D11AuthenticatedChannel*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11AuthenticatedChannel*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11AuthenticatedChannel*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_certificate_size : Proc(ID3D11AuthenticatedChannel*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_certificate : Proc(ID3D11AuthenticatedChannel*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_channel_handle : Proc(ID3D11AuthenticatedChannel*, Win32cr::Foundation::HANDLE*, Void)
-
+  struct ID3D11AuthenticatedChannelVtable
+    getter query_interface : Proc(ID3D11AuthenticatedChannel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11AuthenticatedChannel*, UInt32)
+    getter release : Proc(ID3D11AuthenticatedChannel*, UInt32)
+    getter get_device : Proc(ID3D11AuthenticatedChannel*, Void**, Void)
+    getter get_private_data : Proc(ID3D11AuthenticatedChannel*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11AuthenticatedChannel*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11AuthenticatedChannel*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_certificate_size : Proc(ID3D11AuthenticatedChannel*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_certificate : Proc(ID3D11AuthenticatedChannel*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_channel_handle : Proc(ID3D11AuthenticatedChannel*, Win32cr::Foundation::HANDLE*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_certificate_size, @get_certificate, @get_channel_handle)
+    end
+  end
 
   @[Extern]
-  record ID3D11AuthenticatedChannel, lpVtbl : ID3D11AuthenticatedChannelVtable* do
+  struct ID3D11AuthenticatedChannel
     GUID = LibC::GUID.new(0x3015a308_u32, 0xdcbd_u16, 0x47aa_u16, StaticArray[0xa7_u8, 0x47_u8, 0x19_u8, 0x24_u8, 0x86_u8, 0xd1_u8, 0x4d_u8, 0x4a_u8])
+    getter lpVtbl : ID3D11AuthenticatedChannelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11AuthenticatedChannel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6942,25 +7078,29 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11CryptoSessionVtable,
-    query_interface : Proc(ID3D11CryptoSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11CryptoSession*, UInt32),
-    release : Proc(ID3D11CryptoSession*, UInt32),
-    get_device : Proc(ID3D11CryptoSession*, Void**, Void),
-    get_private_data : Proc(ID3D11CryptoSession*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11CryptoSession*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11CryptoSession*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_crypto_type : Proc(ID3D11CryptoSession*, LibC::GUID*, Void),
-    get_decoder_profile : Proc(ID3D11CryptoSession*, LibC::GUID*, Void),
-    get_certificate_size : Proc(ID3D11CryptoSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_certificate : Proc(ID3D11CryptoSession*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_crypto_session_handle : Proc(ID3D11CryptoSession*, Win32cr::Foundation::HANDLE*, Void)
-
+  struct ID3D11CryptoSessionVtable
+    getter query_interface : Proc(ID3D11CryptoSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11CryptoSession*, UInt32)
+    getter release : Proc(ID3D11CryptoSession*, UInt32)
+    getter get_device : Proc(ID3D11CryptoSession*, Void**, Void)
+    getter get_private_data : Proc(ID3D11CryptoSession*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11CryptoSession*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11CryptoSession*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_crypto_type : Proc(ID3D11CryptoSession*, LibC::GUID*, Void)
+    getter get_decoder_profile : Proc(ID3D11CryptoSession*, LibC::GUID*, Void)
+    getter get_certificate_size : Proc(ID3D11CryptoSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_certificate : Proc(ID3D11CryptoSession*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_crypto_session_handle : Proc(ID3D11CryptoSession*, Win32cr::Foundation::HANDLE*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_crypto_type, @get_decoder_profile, @get_certificate_size, @get_certificate, @get_crypto_session_handle)
+    end
+  end
 
   @[Extern]
-  record ID3D11CryptoSession, lpVtbl : ID3D11CryptoSessionVtable* do
+  struct ID3D11CryptoSession
     GUID = LibC::GUID.new(0x9b32f9ad_u32, 0xbdcc_u16, 0x40a6_u16, StaticArray[0xa3_u8, 0x9d_u8, 0xd5_u8, 0xc8_u8, 0x65_u8, 0x84_u8, 0x57_u8, 0x20_u8])
+    getter lpVtbl : ID3D11CryptoSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11CryptoSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7001,22 +7141,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoDecoderOutputViewVtable,
-    query_interface : Proc(ID3D11VideoDecoderOutputView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoDecoderOutputView*, UInt32),
-    release : Proc(ID3D11VideoDecoderOutputView*, UInt32),
-    get_device : Proc(ID3D11VideoDecoderOutputView*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoDecoderOutputView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoDecoderOutputView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoDecoderOutputView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11VideoDecoderOutputView*, Void**, Void),
-    get_desc : Proc(ID3D11VideoDecoderOutputView*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC*, Void)
-
+  struct ID3D11VideoDecoderOutputViewVtable
+    getter query_interface : Proc(ID3D11VideoDecoderOutputView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoDecoderOutputView*, UInt32)
+    getter release : Proc(ID3D11VideoDecoderOutputView*, UInt32)
+    getter get_device : Proc(ID3D11VideoDecoderOutputView*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoDecoderOutputView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoDecoderOutputView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoDecoderOutputView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11VideoDecoderOutputView*, Void**, Void)
+    getter get_desc : Proc(ID3D11VideoDecoderOutputView*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoDecoderOutputView, lpVtbl : ID3D11VideoDecoderOutputViewVtable* do
+  struct ID3D11VideoDecoderOutputView
     GUID = LibC::GUID.new(0xc2931aea_u32, 0x2a85_u16, 0x4f20_u16, StaticArray[0x86_u8, 0xf_u8, 0xfb_u8, 0xa1_u8, 0xfd_u8, 0x25_u8, 0x6e_u8, 0x18_u8])
+    getter lpVtbl : ID3D11VideoDecoderOutputViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoDecoderOutputView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7048,22 +7192,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoProcessorInputViewVtable,
-    query_interface : Proc(ID3D11VideoProcessorInputView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoProcessorInputView*, UInt32),
-    release : Proc(ID3D11VideoProcessorInputView*, UInt32),
-    get_device : Proc(ID3D11VideoProcessorInputView*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoProcessorInputView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoProcessorInputView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoProcessorInputView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11VideoProcessorInputView*, Void**, Void),
-    get_desc : Proc(ID3D11VideoProcessorInputView*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC*, Void)
-
+  struct ID3D11VideoProcessorInputViewVtable
+    getter query_interface : Proc(ID3D11VideoProcessorInputView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoProcessorInputView*, UInt32)
+    getter release : Proc(ID3D11VideoProcessorInputView*, UInt32)
+    getter get_device : Proc(ID3D11VideoProcessorInputView*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoProcessorInputView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoProcessorInputView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoProcessorInputView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11VideoProcessorInputView*, Void**, Void)
+    getter get_desc : Proc(ID3D11VideoProcessorInputView*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoProcessorInputView, lpVtbl : ID3D11VideoProcessorInputViewVtable* do
+  struct ID3D11VideoProcessorInputView
     GUID = LibC::GUID.new(0x11ec5a5f_u32, 0x51dc_u16, 0x4945_u16, StaticArray[0xab_u8, 0x34_u8, 0x6e_u8, 0x8c_u8, 0x21_u8, 0x30_u8, 0xe_u8, 0xa5_u8])
+    getter lpVtbl : ID3D11VideoProcessorInputViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoProcessorInputView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7095,22 +7243,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoProcessorOutputViewVtable,
-    query_interface : Proc(ID3D11VideoProcessorOutputView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoProcessorOutputView*, UInt32),
-    release : Proc(ID3D11VideoProcessorOutputView*, UInt32),
-    get_device : Proc(ID3D11VideoProcessorOutputView*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoProcessorOutputView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoProcessorOutputView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoProcessorOutputView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11VideoProcessorOutputView*, Void**, Void),
-    get_desc : Proc(ID3D11VideoProcessorOutputView*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC*, Void)
-
+  struct ID3D11VideoProcessorOutputViewVtable
+    getter query_interface : Proc(ID3D11VideoProcessorOutputView*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoProcessorOutputView*, UInt32)
+    getter release : Proc(ID3D11VideoProcessorOutputView*, UInt32)
+    getter get_device : Proc(ID3D11VideoProcessorOutputView*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoProcessorOutputView*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoProcessorOutputView*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoProcessorOutputView*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11VideoProcessorOutputView*, Void**, Void)
+    getter get_desc : Proc(ID3D11VideoProcessorOutputView*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoProcessorOutputView, lpVtbl : ID3D11VideoProcessorOutputViewVtable* do
+  struct ID3D11VideoProcessorOutputView
     GUID = LibC::GUID.new(0xa048285e_u32, 0x25a9_u16, 0x4527_u16, StaticArray[0xbd_u8, 0x93_u8, 0xd6_u8, 0x8b_u8, 0x68_u8, 0xc4_u8, 0x42_u8, 0x54_u8])
+    getter lpVtbl : ID3D11VideoProcessorOutputViewVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoProcessorOutputView*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7142,78 +7294,82 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoContextVtable,
-    query_interface : Proc(ID3D11VideoContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoContext*, UInt32),
-    release : Proc(ID3D11VideoContext*, UInt32),
-    get_device : Proc(ID3D11VideoContext*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoContext*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoContext*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoContext*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_decoder_buffer : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    release_decoder_buffer : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, Win32cr::Foundation::HRESULT),
-    decoder_begin_frame : Proc(ID3D11VideoContext*, Void*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    decoder_end_frame : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::HRESULT),
-    submit_decoder_buffers : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC*, Win32cr::Foundation::HRESULT),
-    decoder_extension : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_EXTENSION*, Int32),
-    video_processor_set_output_target_rect : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_output_background_color : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void),
-    video_processor_set_output_color_space : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_set_output_alpha_fill_mode : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE, UInt32, Void),
-    video_processor_set_output_constriction : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::SIZE, Void),
-    video_processor_set_output_stereo_mode : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL, Void),
-    video_processor_set_output_extension : Proc(ID3D11VideoContext*, Void*, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_get_output_target_rect : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_output_background_color : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void),
-    video_processor_get_output_color_space : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_get_output_alpha_fill_mode : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE*, UInt32*, Void),
-    video_processor_get_output_constriction : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::SIZE*, Void),
-    video_processor_get_output_stereo_mode : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_output_extension : Proc(ID3D11VideoContext*, Void*, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_set_stream_frame_format : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT, Void),
-    video_processor_set_stream_color_space : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_set_stream_output_rate : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_set_stream_source_rect : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_stream_dest_rect : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_stream_alpha : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Void),
-    video_processor_set_stream_palette : Proc(ID3D11VideoContext*, Void*, UInt32, UInt32, UInt32*, Void),
-    video_processor_set_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_set_stream_luma_key : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Float32, Void),
-    video_processor_set_stream_stereo_format : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE, Int32, Void),
-    video_processor_set_stream_auto_processing_mode : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Void),
-    video_processor_set_stream_filter : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL, Int32, Void),
-    video_processor_set_stream_extension : Proc(ID3D11VideoContext*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_get_stream_frame_format : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT*, Void),
-    video_processor_get_stream_color_space : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_get_stream_output_rate : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_get_stream_source_rect : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_stream_dest_rect : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_stream_alpha : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Void),
-    video_processor_get_stream_palette : Proc(ID3D11VideoContext*, Void*, UInt32, UInt32, UInt32*, Void),
-    video_processor_get_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_get_stream_luma_key : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Float32*, Void),
-    video_processor_get_stream_stereo_format : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE*, Int32*, Void),
-    video_processor_get_stream_auto_processing_mode : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_stream_filter : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL*, Int32*, Void),
-    video_processor_get_stream_extension : Proc(ID3D11VideoContext*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_blt : Proc(ID3D11VideoContext*, Void*, Void*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM*, Win32cr::Foundation::HRESULT),
-    negotiate_crypto_session_key_exchange : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    encryption_blt : Proc(ID3D11VideoContext*, Void*, Void*, Void*, UInt32, Void*, Void),
-    decryption_blt : Proc(ID3D11VideoContext*, Void*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_ENCRYPTED_BLOCK_INFO*, UInt32, Void*, UInt32, Void*, Void),
-    start_session_key_refresh : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Void),
-    finish_session_key_refresh : Proc(ID3D11VideoContext*, Void*, Void),
-    get_encryption_blt_key : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    negotiate_authenticated_channel_key_exchange : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    query_authenticated_channel : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    configure_authenticated_channel : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CONFIGURE_OUTPUT*, Win32cr::Foundation::HRESULT),
-    video_processor_set_stream_rotation : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION, Void),
-    video_processor_get_stream_rotation : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION*, Void)
-
+  struct ID3D11VideoContextVtable
+    getter query_interface : Proc(ID3D11VideoContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoContext*, UInt32)
+    getter release : Proc(ID3D11VideoContext*, UInt32)
+    getter get_device : Proc(ID3D11VideoContext*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoContext*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoContext*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoContext*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_decoder_buffer : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_decoder_buffer : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, Win32cr::Foundation::HRESULT)
+    getter decoder_begin_frame : Proc(ID3D11VideoContext*, Void*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter decoder_end_frame : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::HRESULT)
+    getter submit_decoder_buffers : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC*, Win32cr::Foundation::HRESULT)
+    getter decoder_extension : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_EXTENSION*, Int32)
+    getter video_processor_set_output_target_rect : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_output_background_color : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void)
+    getter video_processor_set_output_color_space : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_set_output_alpha_fill_mode : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE, UInt32, Void)
+    getter video_processor_set_output_constriction : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::SIZE, Void)
+    getter video_processor_set_output_stereo_mode : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_set_output_extension : Proc(ID3D11VideoContext*, Void*, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_get_output_target_rect : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_output_background_color : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void)
+    getter video_processor_get_output_color_space : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_get_output_alpha_fill_mode : Proc(ID3D11VideoContext*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE*, UInt32*, Void)
+    getter video_processor_get_output_constriction : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::SIZE*, Void)
+    getter video_processor_get_output_stereo_mode : Proc(ID3D11VideoContext*, Void*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_output_extension : Proc(ID3D11VideoContext*, Void*, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_set_stream_frame_format : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT, Void)
+    getter video_processor_set_stream_color_space : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_set_stream_output_rate : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_set_stream_source_rect : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_stream_dest_rect : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_stream_alpha : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Void)
+    getter video_processor_set_stream_palette : Proc(ID3D11VideoContext*, Void*, UInt32, UInt32, UInt32*, Void)
+    getter video_processor_set_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_set_stream_luma_key : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Float32, Void)
+    getter video_processor_set_stream_stereo_format : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE, Int32, Void)
+    getter video_processor_set_stream_auto_processing_mode : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_set_stream_filter : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL, Int32, Void)
+    getter video_processor_set_stream_extension : Proc(ID3D11VideoContext*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_get_stream_frame_format : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT*, Void)
+    getter video_processor_get_stream_color_space : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_get_stream_output_rate : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_get_stream_source_rect : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_stream_dest_rect : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_stream_alpha : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Void)
+    getter video_processor_get_stream_palette : Proc(ID3D11VideoContext*, Void*, UInt32, UInt32, UInt32*, Void)
+    getter video_processor_get_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_get_stream_luma_key : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Float32*, Void)
+    getter video_processor_get_stream_stereo_format : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE*, Int32*, Void)
+    getter video_processor_get_stream_auto_processing_mode : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_stream_filter : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL*, Int32*, Void)
+    getter video_processor_get_stream_extension : Proc(ID3D11VideoContext*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_blt : Proc(ID3D11VideoContext*, Void*, Void*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM*, Win32cr::Foundation::HRESULT)
+    getter negotiate_crypto_session_key_exchange : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter encryption_blt : Proc(ID3D11VideoContext*, Void*, Void*, Void*, UInt32, Void*, Void)
+    getter decryption_blt : Proc(ID3D11VideoContext*, Void*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_ENCRYPTED_BLOCK_INFO*, UInt32, Void*, UInt32, Void*, Void)
+    getter start_session_key_refresh : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Void)
+    getter finish_session_key_refresh : Proc(ID3D11VideoContext*, Void*, Void)
+    getter get_encryption_blt_key : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter negotiate_authenticated_channel_key_exchange : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter query_authenticated_channel : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter configure_authenticated_channel : Proc(ID3D11VideoContext*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CONFIGURE_OUTPUT*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_stream_rotation : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION, Void)
+    getter video_processor_get_stream_rotation : Proc(ID3D11VideoContext*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_decoder_buffer, @release_decoder_buffer, @decoder_begin_frame, @decoder_end_frame, @submit_decoder_buffers, @decoder_extension, @video_processor_set_output_target_rect, @video_processor_set_output_background_color, @video_processor_set_output_color_space, @video_processor_set_output_alpha_fill_mode, @video_processor_set_output_constriction, @video_processor_set_output_stereo_mode, @video_processor_set_output_extension, @video_processor_get_output_target_rect, @video_processor_get_output_background_color, @video_processor_get_output_color_space, @video_processor_get_output_alpha_fill_mode, @video_processor_get_output_constriction, @video_processor_get_output_stereo_mode, @video_processor_get_output_extension, @video_processor_set_stream_frame_format, @video_processor_set_stream_color_space, @video_processor_set_stream_output_rate, @video_processor_set_stream_source_rect, @video_processor_set_stream_dest_rect, @video_processor_set_stream_alpha, @video_processor_set_stream_palette, @video_processor_set_stream_pixel_aspect_ratio, @video_processor_set_stream_luma_key, @video_processor_set_stream_stereo_format, @video_processor_set_stream_auto_processing_mode, @video_processor_set_stream_filter, @video_processor_set_stream_extension, @video_processor_get_stream_frame_format, @video_processor_get_stream_color_space, @video_processor_get_stream_output_rate, @video_processor_get_stream_source_rect, @video_processor_get_stream_dest_rect, @video_processor_get_stream_alpha, @video_processor_get_stream_palette, @video_processor_get_stream_pixel_aspect_ratio, @video_processor_get_stream_luma_key, @video_processor_get_stream_stereo_format, @video_processor_get_stream_auto_processing_mode, @video_processor_get_stream_filter, @video_processor_get_stream_extension, @video_processor_blt, @negotiate_crypto_session_key_exchange, @encryption_blt, @decryption_blt, @start_session_key_refresh, @finish_session_key_refresh, @get_encryption_blt_key, @negotiate_authenticated_channel_key_exchange, @query_authenticated_channel, @configure_authenticated_channel, @video_processor_set_stream_rotation, @video_processor_get_stream_rotation)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoContext, lpVtbl : ID3D11VideoContextVtable* do
+  struct ID3D11VideoContext
     GUID = LibC::GUID.new(0x61f21c45_u32, 0x3c0e_u16, 0x4a74_u16, StaticArray[0x9c_u8, 0xea_u8, 0x67_u8, 0x10_u8, 0xd_u8, 0x9a_u8, 0xd5_u8, 0xe4_u8])
+    getter lpVtbl : ID3D11VideoContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7413,33 +7569,37 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoDeviceVtable,
-    query_interface : Proc(ID3D11VideoDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoDevice*, UInt32),
-    release : Proc(ID3D11VideoDevice*, UInt32),
-    create_video_decoder : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor : Proc(ID3D11VideoDevice*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_authenticated_channel : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CHANNEL_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_crypto_session : Proc(ID3D11VideoDevice*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_decoder_output_view : Proc(ID3D11VideoDevice*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_input_view : Proc(ID3D11VideoDevice*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_output_view : Proc(ID3D11VideoDevice*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_enumerator : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    get_video_decoder_profile_count : Proc(ID3D11VideoDevice*, UInt32),
-    get_video_decoder_profile : Proc(ID3D11VideoDevice*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    check_video_decoder_format : Proc(ID3D11VideoDevice*, LibC::GUID*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_video_decoder_config_count : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_decoder_config : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Foundation::HRESULT),
-    get_content_protection_caps : Proc(ID3D11VideoDevice*, LibC::GUID*, LibC::GUID*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_CONTENT_PROTECTION_CAPS*, Win32cr::Foundation::HRESULT),
-    check_crypto_key_exchange : Proc(ID3D11VideoDevice*, LibC::GUID*, LibC::GUID*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoDevice*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoDevice*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VideoDeviceVtable
+    getter query_interface : Proc(ID3D11VideoDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoDevice*, UInt32)
+    getter release : Proc(ID3D11VideoDevice*, UInt32)
+    getter create_video_decoder : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor : Proc(ID3D11VideoDevice*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_authenticated_channel : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CHANNEL_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_crypto_session : Proc(ID3D11VideoDevice*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_decoder_output_view : Proc(ID3D11VideoDevice*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_input_view : Proc(ID3D11VideoDevice*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_output_view : Proc(ID3D11VideoDevice*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_enumerator : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_profile_count : Proc(ID3D11VideoDevice*, UInt32)
+    getter get_video_decoder_profile : Proc(ID3D11VideoDevice*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter check_video_decoder_format : Proc(ID3D11VideoDevice*, LibC::GUID*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_config_count : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_config : Proc(ID3D11VideoDevice*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Foundation::HRESULT)
+    getter get_content_protection_caps : Proc(ID3D11VideoDevice*, LibC::GUID*, LibC::GUID*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_CONTENT_PROTECTION_CAPS*, Win32cr::Foundation::HRESULT)
+    getter check_crypto_key_exchange : Proc(ID3D11VideoDevice*, LibC::GUID*, LibC::GUID*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoDevice*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoDevice*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_video_decoder, @create_video_processor, @create_authenticated_channel, @create_crypto_session, @create_video_decoder_output_view, @create_video_processor_input_view, @create_video_processor_output_view, @create_video_processor_enumerator, @get_video_decoder_profile_count, @get_video_decoder_profile, @check_video_decoder_format, @get_video_decoder_config_count, @get_video_decoder_config, @get_content_protection_caps, @check_crypto_key_exchange, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoDevice, lpVtbl : ID3D11VideoDeviceVtable* do
+  struct ID3D11VideoDevice
     GUID = LibC::GUID.new(0x10ec4d5b_u32, 0x975a_u16, 0x4689_u16, StaticArray[0xb9_u8, 0xe4_u8, 0xd0_u8, 0xaa_u8, 0xc3_u8, 0xf_u8, 0xe3_u8, 0x33_u8])
+    getter lpVtbl : ID3D11VideoDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7504,56 +7664,60 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DeviceVtable,
-    query_interface : Proc(ID3D11Device*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Device*, UInt32),
-    release : Proc(ID3D11Device*, UInt32),
-    create_buffer : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture1_d : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture2_d : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view : Proc(ID3D11Device*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view : Proc(ID3D11Device*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view : Proc(ID3D11Device*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_view : Proc(ID3D11Device*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_input_layout : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader_with_stream_output : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_hull_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_domain_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compute_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_class_linkage : Proc(ID3D11Device*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_state : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_sampler_state : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_query : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_predicate : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_counter : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_deferred_context : Proc(ID3D11Device*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource : Proc(ID3D11Device*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_format_support : Proc(ID3D11Device*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    check_multisample_quality_levels : Proc(ID3D11Device*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    check_counter_info : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void),
-    check_counter : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(ID3D11Device*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Device*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Device*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_feature_level : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL),
-    get_creation_flags : Proc(ID3D11Device*, UInt32),
-    get_device_removed_reason : Proc(ID3D11Device*, Win32cr::Foundation::HRESULT),
-    get_immediate_context : Proc(ID3D11Device*, Void**, Void),
-    set_exception_mode : Proc(ID3D11Device*, UInt32, Win32cr::Foundation::HRESULT),
-    get_exception_mode : Proc(ID3D11Device*, UInt32)
-
+  struct ID3D11DeviceVtable
+    getter query_interface : Proc(ID3D11Device*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Device*, UInt32)
+    getter release : Proc(ID3D11Device*, UInt32)
+    getter create_buffer : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture1_d : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view : Proc(ID3D11Device*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view : Proc(ID3D11Device*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view : Proc(ID3D11Device*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_view : Proc(ID3D11Device*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_input_layout : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader_with_stream_output : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hull_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_domain_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compute_shader : Proc(ID3D11Device*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_linkage : Proc(ID3D11Device*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_state : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sampler_state : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_predicate : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_counter : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_deferred_context : Proc(ID3D11Device*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource : Proc(ID3D11Device*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_format_support : Proc(ID3D11Device*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_multisample_quality_levels : Proc(ID3D11Device*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_counter_info : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void)
+    getter check_counter : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(ID3D11Device*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Device*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Device*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_feature_level : Proc(ID3D11Device*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL)
+    getter get_creation_flags : Proc(ID3D11Device*, UInt32)
+    getter get_device_removed_reason : Proc(ID3D11Device*, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context : Proc(ID3D11Device*, Void**, Void)
+    getter set_exception_mode : Proc(ID3D11Device*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_exception_mode : Proc(ID3D11Device*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @create_buffer, @create_texture1_d, @create_texture2_d, @create_texture3_d, @create_shader_resource_view, @create_unordered_access_view, @create_render_target_view, @create_depth_stencil_view, @create_input_layout, @create_vertex_shader, @create_geometry_shader, @create_geometry_shader_with_stream_output, @create_pixel_shader, @create_hull_shader, @create_domain_shader, @create_compute_shader, @create_class_linkage, @create_blend_state, @create_depth_stencil_state, @create_rasterizer_state, @create_sampler_state, @create_query, @create_predicate, @create_counter, @create_deferred_context, @open_shared_resource, @check_format_support, @check_multisample_quality_levels, @check_counter_info, @check_counter, @check_feature_support, @get_private_data, @set_private_data, @set_private_data_interface, @get_feature_level, @get_creation_flags, @get_device_removed_reason, @get_immediate_context, @set_exception_mode, @get_exception_mode)
+    end
+  end
 
   @[Extern]
-  record ID3D11Device, lpVtbl : ID3D11DeviceVtable* do
+  struct ID3D11Device
     GUID = LibC::GUID.new(0xdb6f6ddb_u32, 0xac77_u16, 0x4e88_u16, StaticArray[0x82_u8, 0x53_u8, 0x81_u8, 0x9d_u8, 0xf9_u8, 0xbb_u8, 0xf1_u8, 0x40_u8])
+    getter lpVtbl : ID3D11DeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Device*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7687,25 +7851,29 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DebugVtable,
-    query_interface : Proc(ID3D11Debug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Debug*, UInt32),
-    release : Proc(ID3D11Debug*, UInt32),
-    set_feature_mask : Proc(ID3D11Debug*, UInt32, Win32cr::Foundation::HRESULT),
-    get_feature_mask : Proc(ID3D11Debug*, UInt32),
-    set_present_per_render_op_delay : Proc(ID3D11Debug*, UInt32, Win32cr::Foundation::HRESULT),
-    get_present_per_render_op_delay : Proc(ID3D11Debug*, UInt32),
-    set_swap_chain : Proc(ID3D11Debug*, Void*, Win32cr::Foundation::HRESULT),
-    get_swap_chain : Proc(ID3D11Debug*, Void**, Win32cr::Foundation::HRESULT),
-    validate_context : Proc(ID3D11Debug*, Void*, Win32cr::Foundation::HRESULT),
-    report_live_device_objects : Proc(ID3D11Debug*, Win32cr::Graphics::Direct3D11::D3D11_RLDO_FLAGS, Win32cr::Foundation::HRESULT),
-    validate_context_for_dispatch : Proc(ID3D11Debug*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11DebugVtable
+    getter query_interface : Proc(ID3D11Debug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Debug*, UInt32)
+    getter release : Proc(ID3D11Debug*, UInt32)
+    getter set_feature_mask : Proc(ID3D11Debug*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_feature_mask : Proc(ID3D11Debug*, UInt32)
+    getter set_present_per_render_op_delay : Proc(ID3D11Debug*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_present_per_render_op_delay : Proc(ID3D11Debug*, UInt32)
+    getter set_swap_chain : Proc(ID3D11Debug*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_swap_chain : Proc(ID3D11Debug*, Void**, Win32cr::Foundation::HRESULT)
+    getter validate_context : Proc(ID3D11Debug*, Void*, Win32cr::Foundation::HRESULT)
+    getter report_live_device_objects : Proc(ID3D11Debug*, Win32cr::Graphics::Direct3D11::D3D11_RLDO_FLAGS, Win32cr::Foundation::HRESULT)
+    getter validate_context_for_dispatch : Proc(ID3D11Debug*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_feature_mask, @get_feature_mask, @set_present_per_render_op_delay, @get_present_per_render_op_delay, @set_swap_chain, @get_swap_chain, @validate_context, @report_live_device_objects, @validate_context_for_dispatch)
+    end
+  end
 
   @[Extern]
-  record ID3D11Debug, lpVtbl : ID3D11DebugVtable* do
+  struct ID3D11Debug
     GUID = LibC::GUID.new(0x79cf2233_u32, 0x7536_u16, 0x4948_u16, StaticArray[0x9d_u8, 0x36_u8, 0x1e_u8, 0x46_u8, 0x92_u8, 0xdc_u8, 0x57_u8, 0x60_u8])
+    getter lpVtbl : ID3D11DebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Debug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7746,18 +7914,22 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11SwitchToRefVtable,
-    query_interface : Proc(ID3D11SwitchToRef*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11SwitchToRef*, UInt32),
-    release : Proc(ID3D11SwitchToRef*, UInt32),
-    set_use_ref : Proc(ID3D11SwitchToRef*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    get_use_ref : Proc(ID3D11SwitchToRef*, Win32cr::Foundation::BOOL)
-
+  struct ID3D11SwitchToRefVtable
+    getter query_interface : Proc(ID3D11SwitchToRef*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11SwitchToRef*, UInt32)
+    getter release : Proc(ID3D11SwitchToRef*, UInt32)
+    getter set_use_ref : Proc(ID3D11SwitchToRef*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter get_use_ref : Proc(ID3D11SwitchToRef*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_use_ref, @get_use_ref)
+    end
+  end
 
   @[Extern]
-  record ID3D11SwitchToRef, lpVtbl : ID3D11SwitchToRefVtable* do
+  struct ID3D11SwitchToRef
     GUID = LibC::GUID.new(0x1ef337e3_u32, 0x58e7_u16, 0x4f83_u16, StaticArray[0xa6_u8, 0x92_u8, 0xdb_u8, 0x22_u8, 0x1f_u8, 0x5e_u8, 0xd4_u8, 0x7e_u8])
+    getter lpVtbl : ID3D11SwitchToRefVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11SwitchToRef*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7777,18 +7949,22 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11TracingDeviceVtable,
-    query_interface : Proc(ID3D11TracingDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11TracingDevice*, UInt32),
-    release : Proc(ID3D11TracingDevice*, UInt32),
-    set_shader_tracking_options_by_type : Proc(ID3D11TracingDevice*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_shader_tracking_options : Proc(ID3D11TracingDevice*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11TracingDeviceVtable
+    getter query_interface : Proc(ID3D11TracingDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11TracingDevice*, UInt32)
+    getter release : Proc(ID3D11TracingDevice*, UInt32)
+    getter set_shader_tracking_options_by_type : Proc(ID3D11TracingDevice*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_shader_tracking_options : Proc(ID3D11TracingDevice*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_shader_tracking_options_by_type, @set_shader_tracking_options)
+    end
+  end
 
   @[Extern]
-  record ID3D11TracingDevice, lpVtbl : ID3D11TracingDeviceVtable* do
+  struct ID3D11TracingDevice
     GUID = LibC::GUID.new(0x1911c771_u32, 0x1587_u16, 0x413e_u16, StaticArray[0xa7_u8, 0xe0_u8, 0xfb_u8, 0x26_u8, 0xc3_u8, 0xde_u8, 0x2_u8, 0x68_u8])
+    getter lpVtbl : ID3D11TracingDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11TracingDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7808,17 +7984,21 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11RefTrackingOptionsVtable,
-    query_interface : Proc(ID3D11RefTrackingOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11RefTrackingOptions*, UInt32),
-    release : Proc(ID3D11RefTrackingOptions*, UInt32),
-    set_tracking_options : Proc(ID3D11RefTrackingOptions*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11RefTrackingOptionsVtable
+    getter query_interface : Proc(ID3D11RefTrackingOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11RefTrackingOptions*, UInt32)
+    getter release : Proc(ID3D11RefTrackingOptions*, UInt32)
+    getter set_tracking_options : Proc(ID3D11RefTrackingOptions*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_tracking_options)
+    end
+  end
 
   @[Extern]
-  record ID3D11RefTrackingOptions, lpVtbl : ID3D11RefTrackingOptionsVtable* do
+  struct ID3D11RefTrackingOptions
     GUID = LibC::GUID.new(0x193dacdf_u32, 0xdb2_u16, 0x4c05_u16, StaticArray[0xa5_u8, 0x5c_u8, 0xef_u8, 0x6_u8, 0xca_u8, 0xc5_u8, 0x6f_u8, 0xd9_u8])
+    getter lpVtbl : ID3D11RefTrackingOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11RefTrackingOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7835,17 +8015,21 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11RefDefaultTrackingOptionsVtable,
-    query_interface : Proc(ID3D11RefDefaultTrackingOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11RefDefaultTrackingOptions*, UInt32),
-    release : Proc(ID3D11RefDefaultTrackingOptions*, UInt32),
-    set_tracking_options : Proc(ID3D11RefDefaultTrackingOptions*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11RefDefaultTrackingOptionsVtable
+    getter query_interface : Proc(ID3D11RefDefaultTrackingOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11RefDefaultTrackingOptions*, UInt32)
+    getter release : Proc(ID3D11RefDefaultTrackingOptions*, UInt32)
+    getter set_tracking_options : Proc(ID3D11RefDefaultTrackingOptions*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_tracking_options)
+    end
+  end
 
   @[Extern]
-  record ID3D11RefDefaultTrackingOptions, lpVtbl : ID3D11RefDefaultTrackingOptionsVtable* do
+  struct ID3D11RefDefaultTrackingOptions
     GUID = LibC::GUID.new(0x3916615_u32, 0xc644_u16, 0x418c_u16, StaticArray[0x9b_u8, 0xf4_u8, 0x75_u8, 0xdb_u8, 0x5b_u8, 0xe6_u8, 0x3c_u8, 0xa0_u8])
+    getter lpVtbl : ID3D11RefDefaultTrackingOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11RefDefaultTrackingOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7862,51 +8046,55 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11InfoQueueVtable,
-    query_interface : Proc(ID3D11InfoQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11InfoQueue*, UInt32),
-    release : Proc(ID3D11InfoQueue*, UInt32),
-    set_message_count_limit : Proc(ID3D11InfoQueue*, UInt64, Win32cr::Foundation::HRESULT),
-    clear_stored_messages : Proc(ID3D11InfoQueue*, Void),
-    get_message : Proc(ID3D11InfoQueue*, UInt64, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_num_messages_allowed_by_storage_filter : Proc(ID3D11InfoQueue*, UInt64),
-    get_num_messages_denied_by_storage_filter : Proc(ID3D11InfoQueue*, UInt64),
-    get_num_stored_messages : Proc(ID3D11InfoQueue*, UInt64),
-    get_num_stored_messages_allowed_by_retrieval_filter : Proc(ID3D11InfoQueue*, UInt64),
-    get_num_messages_discarded_by_message_count_limit : Proc(ID3D11InfoQueue*, UInt64),
-    get_message_count_limit : Proc(ID3D11InfoQueue*, UInt64),
-    add_storage_filter_entries : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    get_storage_filter : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    clear_storage_filter : Proc(ID3D11InfoQueue*, Void),
-    push_empty_storage_filter : Proc(ID3D11InfoQueue*, Win32cr::Foundation::HRESULT),
-    push_copy_of_storage_filter : Proc(ID3D11InfoQueue*, Win32cr::Foundation::HRESULT),
-    push_storage_filter : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    pop_storage_filter : Proc(ID3D11InfoQueue*, Void),
-    get_storage_filter_stack_size : Proc(ID3D11InfoQueue*, UInt32),
-    add_retrieval_filter_entries : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    get_retrieval_filter : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    clear_retrieval_filter : Proc(ID3D11InfoQueue*, Void),
-    push_empty_retrieval_filter : Proc(ID3D11InfoQueue*, Win32cr::Foundation::HRESULT),
-    push_copy_of_retrieval_filter : Proc(ID3D11InfoQueue*, Win32cr::Foundation::HRESULT),
-    push_retrieval_filter : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT),
-    pop_retrieval_filter : Proc(ID3D11InfoQueue*, Void),
-    get_retrieval_filter_stack_size : Proc(ID3D11InfoQueue*, UInt32),
-    add_message : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_CATEGORY, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_SEVERITY, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_ID, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    add_application_message : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_SEVERITY, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    set_break_on_category : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_break_on_severity : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_break_on_id : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_ID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_break_on_category : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL),
-    get_break_on_severity : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL),
-    get_break_on_id : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_ID, Win32cr::Foundation::BOOL),
-    set_mute_debug_output : Proc(ID3D11InfoQueue*, Win32cr::Foundation::BOOL, Void),
-    get_mute_debug_output : Proc(ID3D11InfoQueue*, Win32cr::Foundation::BOOL)
-
+  struct ID3D11InfoQueueVtable
+    getter query_interface : Proc(ID3D11InfoQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11InfoQueue*, UInt32)
+    getter release : Proc(ID3D11InfoQueue*, UInt32)
+    getter set_message_count_limit : Proc(ID3D11InfoQueue*, UInt64, Win32cr::Foundation::HRESULT)
+    getter clear_stored_messages : Proc(ID3D11InfoQueue*, Void)
+    getter get_message : Proc(ID3D11InfoQueue*, UInt64, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_num_messages_allowed_by_storage_filter : Proc(ID3D11InfoQueue*, UInt64)
+    getter get_num_messages_denied_by_storage_filter : Proc(ID3D11InfoQueue*, UInt64)
+    getter get_num_stored_messages : Proc(ID3D11InfoQueue*, UInt64)
+    getter get_num_stored_messages_allowed_by_retrieval_filter : Proc(ID3D11InfoQueue*, UInt64)
+    getter get_num_messages_discarded_by_message_count_limit : Proc(ID3D11InfoQueue*, UInt64)
+    getter get_message_count_limit : Proc(ID3D11InfoQueue*, UInt64)
+    getter add_storage_filter_entries : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter get_storage_filter : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter clear_storage_filter : Proc(ID3D11InfoQueue*, Void)
+    getter push_empty_storage_filter : Proc(ID3D11InfoQueue*, Win32cr::Foundation::HRESULT)
+    getter push_copy_of_storage_filter : Proc(ID3D11InfoQueue*, Win32cr::Foundation::HRESULT)
+    getter push_storage_filter : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter pop_storage_filter : Proc(ID3D11InfoQueue*, Void)
+    getter get_storage_filter_stack_size : Proc(ID3D11InfoQueue*, UInt32)
+    getter add_retrieval_filter_entries : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter get_retrieval_filter : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter clear_retrieval_filter : Proc(ID3D11InfoQueue*, Void)
+    getter push_empty_retrieval_filter : Proc(ID3D11InfoQueue*, Win32cr::Foundation::HRESULT)
+    getter push_copy_of_retrieval_filter : Proc(ID3D11InfoQueue*, Win32cr::Foundation::HRESULT)
+    getter push_retrieval_filter : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_INFO_QUEUE_FILTER*, Win32cr::Foundation::HRESULT)
+    getter pop_retrieval_filter : Proc(ID3D11InfoQueue*, Void)
+    getter get_retrieval_filter_stack_size : Proc(ID3D11InfoQueue*, UInt32)
+    getter add_message : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_CATEGORY, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_SEVERITY, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_ID, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter add_application_message : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_SEVERITY, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter set_break_on_category : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_break_on_severity : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_break_on_id : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_ID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_break_on_category : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_CATEGORY, Win32cr::Foundation::BOOL)
+    getter get_break_on_severity : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_SEVERITY, Win32cr::Foundation::BOOL)
+    getter get_break_on_id : Proc(ID3D11InfoQueue*, Win32cr::Graphics::Direct3D11::D3D11_MESSAGE_ID, Win32cr::Foundation::BOOL)
+    getter set_mute_debug_output : Proc(ID3D11InfoQueue*, Win32cr::Foundation::BOOL, Void)
+    getter get_mute_debug_output : Proc(ID3D11InfoQueue*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @set_message_count_limit, @clear_stored_messages, @get_message, @get_num_messages_allowed_by_storage_filter, @get_num_messages_denied_by_storage_filter, @get_num_stored_messages, @get_num_stored_messages_allowed_by_retrieval_filter, @get_num_messages_discarded_by_message_count_limit, @get_message_count_limit, @add_storage_filter_entries, @get_storage_filter, @clear_storage_filter, @push_empty_storage_filter, @push_copy_of_storage_filter, @push_storage_filter, @pop_storage_filter, @get_storage_filter_stack_size, @add_retrieval_filter_entries, @get_retrieval_filter, @clear_retrieval_filter, @push_empty_retrieval_filter, @push_copy_of_retrieval_filter, @push_retrieval_filter, @pop_retrieval_filter, @get_retrieval_filter_stack_size, @add_message, @add_application_message, @set_break_on_category, @set_break_on_severity, @set_break_on_id, @get_break_on_category, @get_break_on_severity, @get_break_on_id, @set_mute_debug_output, @get_mute_debug_output)
+    end
+  end
 
   @[Extern]
-  record ID3D11InfoQueue, lpVtbl : ID3D11InfoQueueVtable* do
+  struct ID3D11InfoQueue
     GUID = LibC::GUID.new(0x6543dbb6_u32, 0x1b48_u16, 0x42f5_u16, StaticArray[0xab_u8, 0x82_u8, 0xe9_u8, 0x7e_u8, 0xc7_u8, 0x43_u8, 0x26_u8, 0xf6_u8])
+    getter lpVtbl : ID3D11InfoQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11InfoQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8025,22 +8213,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11BlendState1Vtable,
-    query_interface : Proc(ID3D11BlendState1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11BlendState1*, UInt32),
-    release : Proc(ID3D11BlendState1*, UInt32),
-    get_device : Proc(ID3D11BlendState1*, Void**, Void),
-    get_private_data : Proc(ID3D11BlendState1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11BlendState1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11BlendState1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D11BlendState1*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void),
-    get_desc1 : Proc(ID3D11BlendState1*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void)
-
+  struct ID3D11BlendState1Vtable
+    getter query_interface : Proc(ID3D11BlendState1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11BlendState1*, UInt32)
+    getter release : Proc(ID3D11BlendState1*, UInt32)
+    getter get_device : Proc(ID3D11BlendState1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11BlendState1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11BlendState1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11BlendState1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D11BlendState1*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11BlendState1*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D11BlendState1, lpVtbl : ID3D11BlendState1Vtable* do
+  struct ID3D11BlendState1
     GUID = LibC::GUID.new(0xcc86fabe_u32, 0xda55_u16, 0x401d_u16, StaticArray[0x85_u8, 0xe7_u8, 0xe3_u8, 0xc9_u8, 0xde_u8, 0x28_u8, 0x77_u8, 0xe9_u8])
+    getter lpVtbl : ID3D11BlendState1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11BlendState1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8072,22 +8264,26 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11RasterizerState1Vtable,
-    query_interface : Proc(ID3D11RasterizerState1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11RasterizerState1*, UInt32),
-    release : Proc(ID3D11RasterizerState1*, UInt32),
-    get_device : Proc(ID3D11RasterizerState1*, Void**, Void),
-    get_private_data : Proc(ID3D11RasterizerState1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11RasterizerState1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11RasterizerState1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D11RasterizerState1*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void),
-    get_desc1 : Proc(ID3D11RasterizerState1*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void)
-
+  struct ID3D11RasterizerState1Vtable
+    getter query_interface : Proc(ID3D11RasterizerState1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11RasterizerState1*, UInt32)
+    getter release : Proc(ID3D11RasterizerState1*, UInt32)
+    getter get_device : Proc(ID3D11RasterizerState1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11RasterizerState1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11RasterizerState1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11RasterizerState1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D11RasterizerState1*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11RasterizerState1*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D11RasterizerState1, lpVtbl : ID3D11RasterizerState1Vtable* do
+  struct ID3D11RasterizerState1
     GUID = LibC::GUID.new(0x1217d7a6_u32, 0x5039_u16, 0x418c_u16, StaticArray[0xb0_u8, 0x42_u8, 0x9c_u8, 0xbe_u8, 0x25_u8, 0x6a_u8, 0xfd_u8, 0x6e_u8])
+    getter lpVtbl : ID3D11RasterizerState1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11RasterizerState1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8119,20 +8315,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3DDeviceContextStateVtable,
-    query_interface : Proc(ID3DDeviceContextState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3DDeviceContextState*, UInt32),
-    release : Proc(ID3DDeviceContextState*, UInt32),
-    get_device : Proc(ID3DDeviceContextState*, Void**, Void),
-    get_private_data : Proc(ID3DDeviceContextState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3DDeviceContextState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3DDeviceContextState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3DDeviceContextStateVtable
+    getter query_interface : Proc(ID3DDeviceContextState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3DDeviceContextState*, UInt32)
+    getter release : Proc(ID3DDeviceContextState*, UInt32)
+    getter get_device : Proc(ID3DDeviceContextState*, Void**, Void)
+    getter get_private_data : Proc(ID3DDeviceContextState*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3DDeviceContextState*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3DDeviceContextState*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface)
+    end
+  end
 
   @[Extern]
-  record ID3DDeviceContextState, lpVtbl : ID3DDeviceContextStateVtable* do
+  struct ID3DDeviceContextState
     GUID = LibC::GUID.new(0x5c1e0d8a_u32, 0x7c23_u16, 0x48f9_u16, StaticArray[0x8c_u8, 0x59_u8, 0xa9_u8, 0x29_u8, 0x58_u8, 0xce_u8, 0xff_u8, 0x11_u8])
+    getter lpVtbl : ID3DDeviceContextStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3DDeviceContextState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8158,147 +8358,151 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DeviceContext1Vtable,
-    query_interface : Proc(ID3D11DeviceContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DeviceContext1*, UInt32),
-    release : Proc(ID3D11DeviceContext1*, UInt32),
-    get_device : Proc(ID3D11DeviceContext1*, Void**, Void),
-    get_private_data : Proc(ID3D11DeviceContext1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DeviceContext1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DeviceContext1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    vs_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ps_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ps_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void),
-    ps_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    vs_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void),
-    draw_indexed : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Int32, Void),
-    draw : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void),
-    map : Proc(ID3D11DeviceContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void),
-    ps_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ia_set_input_layout : Proc(ID3D11DeviceContext1*, Void*, Void),
-    ia_set_vertex_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_set_index_buffer : Proc(ID3D11DeviceContext1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void),
-    draw_indexed_instanced : Proc(ID3D11DeviceContext1*, UInt32, UInt32, UInt32, Int32, UInt32, Void),
-    draw_instanced : Proc(ID3D11DeviceContext1*, UInt32, UInt32, UInt32, UInt32, Void),
-    gs_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    gs_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void),
-    ia_set_primitive_topology : Proc(ID3D11DeviceContext1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void),
-    vs_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    vs_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    begin__ : Proc(ID3D11DeviceContext1*, Void*, Void),
-    end__ : Proc(ID3D11DeviceContext1*, Void*, Void),
-    get_data : Proc(ID3D11DeviceContext1*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_predication : Proc(ID3D11DeviceContext1*, Void*, Win32cr::Foundation::BOOL, Void),
-    gs_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    gs_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    om_set_render_targets : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void*, Void),
-    om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void),
-    om_set_blend_state : Proc(ID3D11DeviceContext1*, Void*, Float32*, UInt32, Void),
-    om_set_depth_stencil_state : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void),
-    so_set_targets : Proc(ID3D11DeviceContext1*, UInt32, Void**, UInt32*, Void),
-    draw_auto : Proc(ID3D11DeviceContext1*, Void),
-    draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void),
-    draw_instanced_indirect : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void),
-    dispatch : Proc(ID3D11DeviceContext1*, UInt32, UInt32, UInt32, Void),
-    dispatch_indirect : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void),
-    rs_set_state : Proc(ID3D11DeviceContext1*, Void*, Void),
-    rs_set_viewports : Proc(ID3D11DeviceContext1*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_set_scissor_rects : Proc(ID3D11DeviceContext1*, UInt32, Win32cr::Foundation::RECT*, Void),
-    copy_subresource_region : Proc(ID3D11DeviceContext1*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void),
-    copy_resource : Proc(ID3D11DeviceContext1*, Void*, Void*, Void),
-    update_subresource : Proc(ID3D11DeviceContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void),
-    copy_structure_count : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void*, Void),
-    clear_render_target_view : Proc(ID3D11DeviceContext1*, Void*, Float32*, Void),
-    clear_unordered_access_view_uint : Proc(ID3D11DeviceContext1*, Void*, UInt32*, Void),
-    clear_unordered_access_view_float : Proc(ID3D11DeviceContext1*, Void*, Float32*, Void),
-    clear_depth_stencil_view : Proc(ID3D11DeviceContext1*, Void*, UInt32, Float32, UInt8, Void),
-    generate_mips : Proc(ID3D11DeviceContext1*, Void*, Void),
-    set_resource_min_lod : Proc(ID3D11DeviceContext1*, Void*, Float32, Void),
-    get_resource_min_lod : Proc(ID3D11DeviceContext1*, Void*, Float32),
-    resolve_subresource : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void),
-    execute_command_list : Proc(ID3D11DeviceContext1*, Void*, Win32cr::Foundation::BOOL, Void),
-    hs_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    hs_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void),
-    hs_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    hs_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ds_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ds_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void),
-    ds_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ds_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    cs_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    cs_set_unordered_access_views : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, Void),
-    cs_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void),
-    cs_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    cs_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    vs_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ps_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ps_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void),
-    ps_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    vs_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void),
-    ps_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ia_get_input_layout : Proc(ID3D11DeviceContext1*, Void**, Void),
-    ia_get_vertex_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_get_index_buffer : Proc(ID3D11DeviceContext1*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void),
-    gs_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    gs_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void),
-    ia_get_primitive_topology : Proc(ID3D11DeviceContext1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void),
-    vs_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    vs_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    get_predication : Proc(ID3D11DeviceContext1*, Void**, Win32cr::Foundation::BOOL*, Void),
-    gs_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    gs_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    om_get_render_targets : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void**, Void),
-    om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void),
-    om_get_blend_state : Proc(ID3D11DeviceContext1*, Void**, Float32*, UInt32*, Void),
-    om_get_depth_stencil_state : Proc(ID3D11DeviceContext1*, Void**, UInt32*, Void),
-    so_get_targets : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void),
-    rs_get_state : Proc(ID3D11DeviceContext1*, Void**, Void),
-    rs_get_viewports : Proc(ID3D11DeviceContext1*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_get_scissor_rects : Proc(ID3D11DeviceContext1*, UInt32*, Win32cr::Foundation::RECT*, Void),
-    hs_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    hs_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void),
-    hs_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    hs_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ds_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ds_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void),
-    ds_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    ds_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    cs_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    cs_get_unordered_access_views : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    cs_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void),
-    cs_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    cs_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void),
-    clear_state : Proc(ID3D11DeviceContext1*, Void),
-    flush : Proc(ID3D11DeviceContext1*, Void),
-    get_type : Proc(ID3D11DeviceContext1*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE),
-    get_context_flags : Proc(ID3D11DeviceContext1*, UInt32),
-    finish_command_list : Proc(ID3D11DeviceContext1*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    copy_subresource_region1 : Proc(ID3D11DeviceContext1*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, UInt32, Void),
-    update_subresource1 : Proc(ID3D11DeviceContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, UInt32, Void),
-    discard_resource : Proc(ID3D11DeviceContext1*, Void*, Void),
-    discard_view : Proc(ID3D11DeviceContext1*, Void*, Void),
-    vs_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    hs_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ds_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    gs_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ps_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    cs_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    vs_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    hs_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ds_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    gs_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ps_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    cs_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    swap_device_context_state : Proc(ID3D11DeviceContext1*, Void*, Void**, Void),
-    clear_view : Proc(ID3D11DeviceContext1*, Void*, Float32*, Win32cr::Foundation::RECT*, UInt32, Void),
-    discard_view1 : Proc(ID3D11DeviceContext1*, Void*, Win32cr::Foundation::RECT*, UInt32, Void)
-
+  struct ID3D11DeviceContext1Vtable
+    getter query_interface : Proc(ID3D11DeviceContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DeviceContext1*, UInt32)
+    getter release : Proc(ID3D11DeviceContext1*, UInt32)
+    getter get_device : Proc(ID3D11DeviceContext1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DeviceContext1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DeviceContext1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DeviceContext1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter vs_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void)
+    getter ps_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter vs_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void)
+    getter draw_indexed : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Int32, Void)
+    getter draw : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void)
+    getter map : Proc(ID3D11DeviceContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void)
+    getter ps_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ia_set_input_layout : Proc(ID3D11DeviceContext1*, Void*, Void)
+    getter ia_set_vertex_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_set_index_buffer : Proc(ID3D11DeviceContext1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void)
+    getter draw_indexed_instanced : Proc(ID3D11DeviceContext1*, UInt32, UInt32, UInt32, Int32, UInt32, Void)
+    getter draw_instanced : Proc(ID3D11DeviceContext1*, UInt32, UInt32, UInt32, UInt32, Void)
+    getter gs_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter gs_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void)
+    getter ia_set_primitive_topology : Proc(ID3D11DeviceContext1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void)
+    getter vs_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter vs_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter begin__ : Proc(ID3D11DeviceContext1*, Void*, Void)
+    getter end__ : Proc(ID3D11DeviceContext1*, Void*, Void)
+    getter get_data : Proc(ID3D11DeviceContext1*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_predication : Proc(ID3D11DeviceContext1*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter gs_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter gs_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter om_set_render_targets : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void*, Void)
+    getter om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter om_set_blend_state : Proc(ID3D11DeviceContext1*, Void*, Float32*, UInt32, Void)
+    getter om_set_depth_stencil_state : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void)
+    getter so_set_targets : Proc(ID3D11DeviceContext1*, UInt32, Void**, UInt32*, Void)
+    getter draw_auto : Proc(ID3D11DeviceContext1*, Void)
+    getter draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void)
+    getter draw_instanced_indirect : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void)
+    getter dispatch : Proc(ID3D11DeviceContext1*, UInt32, UInt32, UInt32, Void)
+    getter dispatch_indirect : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void)
+    getter rs_set_state : Proc(ID3D11DeviceContext1*, Void*, Void)
+    getter rs_set_viewports : Proc(ID3D11DeviceContext1*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_set_scissor_rects : Proc(ID3D11DeviceContext1*, UInt32, Win32cr::Foundation::RECT*, Void)
+    getter copy_subresource_region : Proc(ID3D11DeviceContext1*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
+    getter copy_resource : Proc(ID3D11DeviceContext1*, Void*, Void*, Void)
+    getter update_subresource : Proc(ID3D11DeviceContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void)
+    getter copy_structure_count : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void*, Void)
+    getter clear_render_target_view : Proc(ID3D11DeviceContext1*, Void*, Float32*, Void)
+    getter clear_unordered_access_view_uint : Proc(ID3D11DeviceContext1*, Void*, UInt32*, Void)
+    getter clear_unordered_access_view_float : Proc(ID3D11DeviceContext1*, Void*, Float32*, Void)
+    getter clear_depth_stencil_view : Proc(ID3D11DeviceContext1*, Void*, UInt32, Float32, UInt8, Void)
+    getter generate_mips : Proc(ID3D11DeviceContext1*, Void*, Void)
+    getter set_resource_min_lod : Proc(ID3D11DeviceContext1*, Void*, Float32, Void)
+    getter get_resource_min_lod : Proc(ID3D11DeviceContext1*, Void*, Float32)
+    getter resolve_subresource : Proc(ID3D11DeviceContext1*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void)
+    getter execute_command_list : Proc(ID3D11DeviceContext1*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter hs_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter hs_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void)
+    getter hs_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter hs_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void)
+    getter ds_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ds_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter cs_set_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter cs_set_unordered_access_views : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter cs_set_shader : Proc(ID3D11DeviceContext1*, Void*, Void**, UInt32, Void)
+    getter cs_set_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter cs_set_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter vs_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void)
+    getter ps_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter vs_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void)
+    getter ps_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ia_get_input_layout : Proc(ID3D11DeviceContext1*, Void**, Void)
+    getter ia_get_vertex_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_get_index_buffer : Proc(ID3D11DeviceContext1*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void)
+    getter gs_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter gs_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void)
+    getter ia_get_primitive_topology : Proc(ID3D11DeviceContext1*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void)
+    getter vs_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter vs_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter get_predication : Proc(ID3D11DeviceContext1*, Void**, Win32cr::Foundation::BOOL*, Void)
+    getter gs_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter gs_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter om_get_render_targets : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void**, Void)
+    getter om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void)
+    getter om_get_blend_state : Proc(ID3D11DeviceContext1*, Void**, Float32*, UInt32*, Void)
+    getter om_get_depth_stencil_state : Proc(ID3D11DeviceContext1*, Void**, UInt32*, Void)
+    getter so_get_targets : Proc(ID3D11DeviceContext1*, UInt32, Void**, Void)
+    getter rs_get_state : Proc(ID3D11DeviceContext1*, Void**, Void)
+    getter rs_get_viewports : Proc(ID3D11DeviceContext1*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_get_scissor_rects : Proc(ID3D11DeviceContext1*, UInt32*, Win32cr::Foundation::RECT*, Void)
+    getter hs_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter hs_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void)
+    getter hs_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter hs_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void)
+    getter ds_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter ds_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader_resources : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter cs_get_unordered_access_views : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader : Proc(ID3D11DeviceContext1*, Void**, Void**, UInt32*, Void)
+    getter cs_get_samplers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter cs_get_constant_buffers : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, Void)
+    getter clear_state : Proc(ID3D11DeviceContext1*, Void)
+    getter flush : Proc(ID3D11DeviceContext1*, Void)
+    getter get_type : Proc(ID3D11DeviceContext1*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE)
+    getter get_context_flags : Proc(ID3D11DeviceContext1*, UInt32)
+    getter finish_command_list : Proc(ID3D11DeviceContext1*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_subresource_region1 : Proc(ID3D11DeviceContext1*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, UInt32, Void)
+    getter update_subresource1 : Proc(ID3D11DeviceContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, UInt32, Void)
+    getter discard_resource : Proc(ID3D11DeviceContext1*, Void*, Void)
+    getter discard_view : Proc(ID3D11DeviceContext1*, Void*, Void)
+    getter vs_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter hs_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ds_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter gs_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ps_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter cs_set_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter vs_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter hs_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ds_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter gs_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ps_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter cs_get_constant_buffers1 : Proc(ID3D11DeviceContext1*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter swap_device_context_state : Proc(ID3D11DeviceContext1*, Void*, Void**, Void)
+    getter clear_view : Proc(ID3D11DeviceContext1*, Void*, Float32*, Win32cr::Foundation::RECT*, UInt32, Void)
+    getter discard_view1 : Proc(ID3D11DeviceContext1*, Void*, Win32cr::Foundation::RECT*, UInt32, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @vs_set_constant_buffers, @ps_set_shader_resources, @ps_set_shader, @ps_set_samplers, @vs_set_shader, @draw_indexed, @draw, @map, @unmap, @ps_set_constant_buffers, @ia_set_input_layout, @ia_set_vertex_buffers, @ia_set_index_buffer, @draw_indexed_instanced, @draw_instanced, @gs_set_constant_buffers, @gs_set_shader, @ia_set_primitive_topology, @vs_set_shader_resources, @vs_set_samplers, @begin__, @end__, @get_data, @set_predication, @gs_set_shader_resources, @gs_set_samplers, @om_set_render_targets, @om_set_render_targets_and_unordered_access_views, @om_set_blend_state, @om_set_depth_stencil_state, @so_set_targets, @draw_auto, @draw_indexed_instanced_indirect, @draw_instanced_indirect, @dispatch, @dispatch_indirect, @rs_set_state, @rs_set_viewports, @rs_set_scissor_rects, @copy_subresource_region, @copy_resource, @update_subresource, @copy_structure_count, @clear_render_target_view, @clear_unordered_access_view_uint, @clear_unordered_access_view_float, @clear_depth_stencil_view, @generate_mips, @set_resource_min_lod, @get_resource_min_lod, @resolve_subresource, @execute_command_list, @hs_set_shader_resources, @hs_set_shader, @hs_set_samplers, @hs_set_constant_buffers, @ds_set_shader_resources, @ds_set_shader, @ds_set_samplers, @ds_set_constant_buffers, @cs_set_shader_resources, @cs_set_unordered_access_views, @cs_set_shader, @cs_set_samplers, @cs_set_constant_buffers, @vs_get_constant_buffers, @ps_get_shader_resources, @ps_get_shader, @ps_get_samplers, @vs_get_shader, @ps_get_constant_buffers, @ia_get_input_layout, @ia_get_vertex_buffers, @ia_get_index_buffer, @gs_get_constant_buffers, @gs_get_shader, @ia_get_primitive_topology, @vs_get_shader_resources, @vs_get_samplers, @get_predication, @gs_get_shader_resources, @gs_get_samplers, @om_get_render_targets, @om_get_render_targets_and_unordered_access_views, @om_get_blend_state, @om_get_depth_stencil_state, @so_get_targets, @rs_get_state, @rs_get_viewports, @rs_get_scissor_rects, @hs_get_shader_resources, @hs_get_shader, @hs_get_samplers, @hs_get_constant_buffers, @ds_get_shader_resources, @ds_get_shader, @ds_get_samplers, @ds_get_constant_buffers, @cs_get_shader_resources, @cs_get_unordered_access_views, @cs_get_shader, @cs_get_samplers, @cs_get_constant_buffers, @clear_state, @flush, @get_type, @get_context_flags, @finish_command_list, @copy_subresource_region1, @update_subresource1, @discard_resource, @discard_view, @vs_set_constant_buffers1, @hs_set_constant_buffers1, @ds_set_constant_buffers1, @gs_set_constant_buffers1, @ps_set_constant_buffers1, @cs_set_constant_buffers1, @vs_get_constant_buffers1, @hs_get_constant_buffers1, @ds_get_constant_buffers1, @gs_get_constant_buffers1, @ps_get_constant_buffers1, @cs_get_constant_buffers1, @swap_device_context_state, @clear_view, @discard_view1)
+    end
+  end
 
   @[Extern]
-  record ID3D11DeviceContext1, lpVtbl : ID3D11DeviceContext1Vtable* do
+  struct ID3D11DeviceContext1
     GUID = LibC::GUID.new(0xbb2c6faa_u32, 0xb5fb_u16, 0x4082_u16, StaticArray[0x8e_u8, 0x6b_u8, 0x38_u8, 0x8b_u8, 0x8c_u8, 0xfa_u8, 0x90_u8, 0xe1_u8])
+    getter lpVtbl : ID3D11DeviceContext1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DeviceContext1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8705,92 +8909,96 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoContext1Vtable,
-    query_interface : Proc(ID3D11VideoContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoContext1*, UInt32),
-    release : Proc(ID3D11VideoContext1*, UInt32),
-    get_device : Proc(ID3D11VideoContext1*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoContext1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoContext1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoContext1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_decoder_buffer : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    release_decoder_buffer : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, Win32cr::Foundation::HRESULT),
-    decoder_begin_frame : Proc(ID3D11VideoContext1*, Void*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    decoder_end_frame : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::HRESULT),
-    submit_decoder_buffers : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC*, Win32cr::Foundation::HRESULT),
-    decoder_extension : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_EXTENSION*, Int32),
-    video_processor_set_output_target_rect : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_output_background_color : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void),
-    video_processor_set_output_color_space : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_set_output_alpha_fill_mode : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE, UInt32, Void),
-    video_processor_set_output_constriction : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::SIZE, Void),
-    video_processor_set_output_stereo_mode : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Void),
-    video_processor_set_output_extension : Proc(ID3D11VideoContext1*, Void*, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_get_output_target_rect : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_output_background_color : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void),
-    video_processor_get_output_color_space : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_get_output_alpha_fill_mode : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE*, UInt32*, Void),
-    video_processor_get_output_constriction : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::SIZE*, Void),
-    video_processor_get_output_stereo_mode : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_output_extension : Proc(ID3D11VideoContext1*, Void*, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_set_stream_frame_format : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT, Void),
-    video_processor_set_stream_color_space : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_set_stream_output_rate : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_set_stream_source_rect : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_stream_dest_rect : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_stream_alpha : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Void),
-    video_processor_set_stream_palette : Proc(ID3D11VideoContext1*, Void*, UInt32, UInt32, UInt32*, Void),
-    video_processor_set_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_set_stream_luma_key : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Float32, Void),
-    video_processor_set_stream_stereo_format : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE, Int32, Void),
-    video_processor_set_stream_auto_processing_mode : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Void),
-    video_processor_set_stream_filter : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL, Int32, Void),
-    video_processor_set_stream_extension : Proc(ID3D11VideoContext1*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_get_stream_frame_format : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT*, Void),
-    video_processor_get_stream_color_space : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_get_stream_output_rate : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_get_stream_source_rect : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_stream_dest_rect : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_stream_alpha : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Void),
-    video_processor_get_stream_palette : Proc(ID3D11VideoContext1*, Void*, UInt32, UInt32, UInt32*, Void),
-    video_processor_get_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_get_stream_luma_key : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Float32*, Void),
-    video_processor_get_stream_stereo_format : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE*, Int32*, Void),
-    video_processor_get_stream_auto_processing_mode : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_stream_filter : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL*, Int32*, Void),
-    video_processor_get_stream_extension : Proc(ID3D11VideoContext1*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_blt : Proc(ID3D11VideoContext1*, Void*, Void*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM*, Win32cr::Foundation::HRESULT),
-    negotiate_crypto_session_key_exchange : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    encryption_blt : Proc(ID3D11VideoContext1*, Void*, Void*, Void*, UInt32, Void*, Void),
-    decryption_blt : Proc(ID3D11VideoContext1*, Void*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_ENCRYPTED_BLOCK_INFO*, UInt32, Void*, UInt32, Void*, Void),
-    start_session_key_refresh : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Void),
-    finish_session_key_refresh : Proc(ID3D11VideoContext1*, Void*, Void),
-    get_encryption_blt_key : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    negotiate_authenticated_channel_key_exchange : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    query_authenticated_channel : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    configure_authenticated_channel : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CONFIGURE_OUTPUT*, Win32cr::Foundation::HRESULT),
-    video_processor_set_stream_rotation : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION, Void),
-    video_processor_get_stream_rotation : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION*, Void),
-    submit_decoder_buffers1 : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC1*, Win32cr::Foundation::HRESULT),
-    get_data_for_new_hardware_key : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    check_crypto_session_status : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_CRYPTO_SESSION_STATUS*, Win32cr::Foundation::HRESULT),
-    decoder_enable_downsampling : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, UInt32, Win32cr::Foundation::HRESULT),
-    decoder_update_downsampling : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT),
-    video_processor_set_output_color_space1 : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void),
-    video_processor_set_output_shader_usage : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Void),
-    video_processor_get_output_color_space1 : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void),
-    video_processor_get_output_shader_usage : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_set_stream_color_space1 : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void),
-    video_processor_set_stream_mirror : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void),
-    video_processor_get_stream_color_space1 : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void),
-    video_processor_get_stream_mirror : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_behavior_hints : Proc(ID3D11VideoContext1*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM_BEHAVIOR_HINT*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VideoContext1Vtable
+    getter query_interface : Proc(ID3D11VideoContext1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoContext1*, UInt32)
+    getter release : Proc(ID3D11VideoContext1*, UInt32)
+    getter get_device : Proc(ID3D11VideoContext1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoContext1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoContext1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoContext1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_decoder_buffer : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_decoder_buffer : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, Win32cr::Foundation::HRESULT)
+    getter decoder_begin_frame : Proc(ID3D11VideoContext1*, Void*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter decoder_end_frame : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::HRESULT)
+    getter submit_decoder_buffers : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC*, Win32cr::Foundation::HRESULT)
+    getter decoder_extension : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_EXTENSION*, Int32)
+    getter video_processor_set_output_target_rect : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_output_background_color : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void)
+    getter video_processor_set_output_color_space : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_set_output_alpha_fill_mode : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE, UInt32, Void)
+    getter video_processor_set_output_constriction : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::SIZE, Void)
+    getter video_processor_set_output_stereo_mode : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_set_output_extension : Proc(ID3D11VideoContext1*, Void*, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_get_output_target_rect : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_output_background_color : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void)
+    getter video_processor_get_output_color_space : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_get_output_alpha_fill_mode : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE*, UInt32*, Void)
+    getter video_processor_get_output_constriction : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::SIZE*, Void)
+    getter video_processor_get_output_stereo_mode : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_output_extension : Proc(ID3D11VideoContext1*, Void*, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_set_stream_frame_format : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT, Void)
+    getter video_processor_set_stream_color_space : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_set_stream_output_rate : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_set_stream_source_rect : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_stream_dest_rect : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_stream_alpha : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Void)
+    getter video_processor_set_stream_palette : Proc(ID3D11VideoContext1*, Void*, UInt32, UInt32, UInt32*, Void)
+    getter video_processor_set_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_set_stream_luma_key : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Float32, Void)
+    getter video_processor_set_stream_stereo_format : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE, Int32, Void)
+    getter video_processor_set_stream_auto_processing_mode : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_set_stream_filter : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL, Int32, Void)
+    getter video_processor_set_stream_extension : Proc(ID3D11VideoContext1*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_get_stream_frame_format : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT*, Void)
+    getter video_processor_get_stream_color_space : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_get_stream_output_rate : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_get_stream_source_rect : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_stream_dest_rect : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_stream_alpha : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Void)
+    getter video_processor_get_stream_palette : Proc(ID3D11VideoContext1*, Void*, UInt32, UInt32, UInt32*, Void)
+    getter video_processor_get_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_get_stream_luma_key : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Float32*, Void)
+    getter video_processor_get_stream_stereo_format : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE*, Int32*, Void)
+    getter video_processor_get_stream_auto_processing_mode : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_stream_filter : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL*, Int32*, Void)
+    getter video_processor_get_stream_extension : Proc(ID3D11VideoContext1*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_blt : Proc(ID3D11VideoContext1*, Void*, Void*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM*, Win32cr::Foundation::HRESULT)
+    getter negotiate_crypto_session_key_exchange : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter encryption_blt : Proc(ID3D11VideoContext1*, Void*, Void*, Void*, UInt32, Void*, Void)
+    getter decryption_blt : Proc(ID3D11VideoContext1*, Void*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_ENCRYPTED_BLOCK_INFO*, UInt32, Void*, UInt32, Void*, Void)
+    getter start_session_key_refresh : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Void)
+    getter finish_session_key_refresh : Proc(ID3D11VideoContext1*, Void*, Void)
+    getter get_encryption_blt_key : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter negotiate_authenticated_channel_key_exchange : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter query_authenticated_channel : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter configure_authenticated_channel : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CONFIGURE_OUTPUT*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_stream_rotation : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION, Void)
+    getter video_processor_get_stream_rotation : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION*, Void)
+    getter submit_decoder_buffers1 : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_data_for_new_hardware_key : Proc(ID3D11VideoContext1*, Void*, UInt32, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter check_crypto_session_status : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_CRYPTO_SESSION_STATUS*, Win32cr::Foundation::HRESULT)
+    getter decoder_enable_downsampling : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, UInt32, Win32cr::Foundation::HRESULT)
+    getter decoder_update_downsampling : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_output_color_space1 : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void)
+    getter video_processor_set_output_shader_usage : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_get_output_color_space1 : Proc(ID3D11VideoContext1*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void)
+    getter video_processor_get_output_shader_usage : Proc(ID3D11VideoContext1*, Void*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_set_stream_color_space1 : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void)
+    getter video_processor_set_stream_mirror : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_get_stream_color_space1 : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void)
+    getter video_processor_get_stream_mirror : Proc(ID3D11VideoContext1*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_behavior_hints : Proc(ID3D11VideoContext1*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM_BEHAVIOR_HINT*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_decoder_buffer, @release_decoder_buffer, @decoder_begin_frame, @decoder_end_frame, @submit_decoder_buffers, @decoder_extension, @video_processor_set_output_target_rect, @video_processor_set_output_background_color, @video_processor_set_output_color_space, @video_processor_set_output_alpha_fill_mode, @video_processor_set_output_constriction, @video_processor_set_output_stereo_mode, @video_processor_set_output_extension, @video_processor_get_output_target_rect, @video_processor_get_output_background_color, @video_processor_get_output_color_space, @video_processor_get_output_alpha_fill_mode, @video_processor_get_output_constriction, @video_processor_get_output_stereo_mode, @video_processor_get_output_extension, @video_processor_set_stream_frame_format, @video_processor_set_stream_color_space, @video_processor_set_stream_output_rate, @video_processor_set_stream_source_rect, @video_processor_set_stream_dest_rect, @video_processor_set_stream_alpha, @video_processor_set_stream_palette, @video_processor_set_stream_pixel_aspect_ratio, @video_processor_set_stream_luma_key, @video_processor_set_stream_stereo_format, @video_processor_set_stream_auto_processing_mode, @video_processor_set_stream_filter, @video_processor_set_stream_extension, @video_processor_get_stream_frame_format, @video_processor_get_stream_color_space, @video_processor_get_stream_output_rate, @video_processor_get_stream_source_rect, @video_processor_get_stream_dest_rect, @video_processor_get_stream_alpha, @video_processor_get_stream_palette, @video_processor_get_stream_pixel_aspect_ratio, @video_processor_get_stream_luma_key, @video_processor_get_stream_stereo_format, @video_processor_get_stream_auto_processing_mode, @video_processor_get_stream_filter, @video_processor_get_stream_extension, @video_processor_blt, @negotiate_crypto_session_key_exchange, @encryption_blt, @decryption_blt, @start_session_key_refresh, @finish_session_key_refresh, @get_encryption_blt_key, @negotiate_authenticated_channel_key_exchange, @query_authenticated_channel, @configure_authenticated_channel, @video_processor_set_stream_rotation, @video_processor_get_stream_rotation, @submit_decoder_buffers1, @get_data_for_new_hardware_key, @check_crypto_session_status, @decoder_enable_downsampling, @decoder_update_downsampling, @video_processor_set_output_color_space1, @video_processor_set_output_shader_usage, @video_processor_get_output_color_space1, @video_processor_get_output_shader_usage, @video_processor_set_stream_color_space1, @video_processor_set_stream_mirror, @video_processor_get_stream_color_space1, @video_processor_get_stream_mirror, @video_processor_get_behavior_hints)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoContext1, lpVtbl : ID3D11VideoContext1Vtable* do
+  struct ID3D11VideoContext1
     GUID = LibC::GUID.new(0xa7f026da_u32, 0xa5f8_u16, 0x4487_u16, StaticArray[0xa5_u8, 0x64_u8, 0x15_u8, 0xe3_u8, 0x43_u8, 0x57_u8, 0x65_u8, 0x1e_u8])
+    getter lpVtbl : ID3D11VideoContext1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoContext1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9032,37 +9240,41 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoDevice1Vtable,
-    query_interface : Proc(ID3D11VideoDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoDevice1*, UInt32),
-    release : Proc(ID3D11VideoDevice1*, UInt32),
-    create_video_decoder : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor : Proc(ID3D11VideoDevice1*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_authenticated_channel : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CHANNEL_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_crypto_session : Proc(ID3D11VideoDevice1*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_decoder_output_view : Proc(ID3D11VideoDevice1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_input_view : Proc(ID3D11VideoDevice1*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_output_view : Proc(ID3D11VideoDevice1*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_enumerator : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    get_video_decoder_profile_count : Proc(ID3D11VideoDevice1*, UInt32),
-    get_video_decoder_profile : Proc(ID3D11VideoDevice1*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    check_video_decoder_format : Proc(ID3D11VideoDevice1*, LibC::GUID*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_video_decoder_config_count : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_decoder_config : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Foundation::HRESULT),
-    get_content_protection_caps : Proc(ID3D11VideoDevice1*, LibC::GUID*, LibC::GUID*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_CONTENT_PROTECTION_CAPS*, Win32cr::Foundation::HRESULT),
-    check_crypto_key_exchange : Proc(ID3D11VideoDevice1*, LibC::GUID*, LibC::GUID*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoDevice1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoDevice1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_crypto_session_private_data_size : Proc(ID3D11VideoDevice1*, LibC::GUID*, LibC::GUID*, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_decoder_caps : Proc(ID3D11VideoDevice1*, LibC::GUID*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    check_video_decoder_downsampling : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    recommend_video_decoder_downsample_parameters : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VideoDevice1Vtable
+    getter query_interface : Proc(ID3D11VideoDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoDevice1*, UInt32)
+    getter release : Proc(ID3D11VideoDevice1*, UInt32)
+    getter create_video_decoder : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor : Proc(ID3D11VideoDevice1*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_authenticated_channel : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CHANNEL_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_crypto_session : Proc(ID3D11VideoDevice1*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_decoder_output_view : Proc(ID3D11VideoDevice1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_input_view : Proc(ID3D11VideoDevice1*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_output_view : Proc(ID3D11VideoDevice1*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_enumerator : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_profile_count : Proc(ID3D11VideoDevice1*, UInt32)
+    getter get_video_decoder_profile : Proc(ID3D11VideoDevice1*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter check_video_decoder_format : Proc(ID3D11VideoDevice1*, LibC::GUID*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_config_count : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_config : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Foundation::HRESULT)
+    getter get_content_protection_caps : Proc(ID3D11VideoDevice1*, LibC::GUID*, LibC::GUID*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_CONTENT_PROTECTION_CAPS*, Win32cr::Foundation::HRESULT)
+    getter check_crypto_key_exchange : Proc(ID3D11VideoDevice1*, LibC::GUID*, LibC::GUID*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoDevice1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoDevice1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_crypto_session_private_data_size : Proc(ID3D11VideoDevice1*, LibC::GUID*, LibC::GUID*, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_caps : Proc(ID3D11VideoDevice1*, LibC::GUID*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_video_decoder_downsampling : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter recommend_video_decoder_downsample_parameters : Proc(ID3D11VideoDevice1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_video_decoder, @create_video_processor, @create_authenticated_channel, @create_crypto_session, @create_video_decoder_output_view, @create_video_processor_input_view, @create_video_processor_output_view, @create_video_processor_enumerator, @get_video_decoder_profile_count, @get_video_decoder_profile, @check_video_decoder_format, @get_video_decoder_config_count, @get_video_decoder_config, @get_content_protection_caps, @check_crypto_key_exchange, @set_private_data, @set_private_data_interface, @get_crypto_session_private_data_size, @get_video_decoder_caps, @check_video_decoder_downsampling, @recommend_video_decoder_downsample_parameters)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoDevice1, lpVtbl : ID3D11VideoDevice1Vtable* do
+  struct ID3D11VideoDevice1
     GUID = LibC::GUID.new(0x29da1d51_u32, 0x1321_u16, 0x4454_u16, StaticArray[0x80_u8, 0x4b_u8, 0xf5_u8, 0xfc_u8, 0x9f_u8, 0x86_u8, 0x1f_u8, 0xf_u8])
+    getter lpVtbl : ID3D11VideoDevice1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoDevice1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9139,27 +9351,31 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoProcessorEnumerator1Vtable,
-    query_interface : Proc(ID3D11VideoProcessorEnumerator1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoProcessorEnumerator1*, UInt32),
-    release : Proc(ID3D11VideoProcessorEnumerator1*, UInt32),
-    get_device : Proc(ID3D11VideoProcessorEnumerator1*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoProcessorEnumerator1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoProcessorEnumerator1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoProcessorEnumerator1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_video_processor_content_desc : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Win32cr::Foundation::HRESULT),
-    check_video_processor_format : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_processor_caps : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CAPS*, Win32cr::Foundation::HRESULT),
-    get_video_processor_rate_conversion_caps : Proc(ID3D11VideoProcessorEnumerator1*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS*, Win32cr::Foundation::HRESULT),
-    get_video_processor_custom_rate : Proc(ID3D11VideoProcessorEnumerator1*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CUSTOM_RATE*, Win32cr::Foundation::HRESULT),
-    get_video_processor_filter_range : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER_RANGE*, Win32cr::Foundation::HRESULT),
-    check_video_processor_format_conversion : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VideoProcessorEnumerator1Vtable
+    getter query_interface : Proc(ID3D11VideoProcessorEnumerator1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoProcessorEnumerator1*, UInt32)
+    getter release : Proc(ID3D11VideoProcessorEnumerator1*, UInt32)
+    getter get_device : Proc(ID3D11VideoProcessorEnumerator1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoProcessorEnumerator1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoProcessorEnumerator1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoProcessorEnumerator1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_content_desc : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_video_processor_format : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_caps : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CAPS*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_rate_conversion_caps : Proc(ID3D11VideoProcessorEnumerator1*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_custom_rate : Proc(ID3D11VideoProcessorEnumerator1*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CUSTOM_RATE*, Win32cr::Foundation::HRESULT)
+    getter get_video_processor_filter_range : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER_RANGE*, Win32cr::Foundation::HRESULT)
+    getter check_video_processor_format_conversion : Proc(ID3D11VideoProcessorEnumerator1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_video_processor_content_desc, @check_video_processor_format, @get_video_processor_caps, @get_video_processor_rate_conversion_caps, @get_video_processor_custom_rate, @get_video_processor_filter_range, @check_video_processor_format_conversion)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoProcessorEnumerator1, lpVtbl : ID3D11VideoProcessorEnumerator1Vtable* do
+  struct ID3D11VideoProcessorEnumerator1
     GUID = LibC::GUID.new(0x465217f2_u32, 0x5568_u16, 0x43cf_u16, StaticArray[0xb5_u8, 0xb9_u8, 0xf6_u8, 0x1d_u8, 0x54_u8, 0x53_u8, 0x1c_u8, 0xa1_u8])
+    getter lpVtbl : ID3D11VideoProcessorEnumerator1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoProcessorEnumerator1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9206,63 +9422,67 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Device1Vtable,
-    query_interface : Proc(ID3D11Device1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Device1*, UInt32),
-    release : Proc(ID3D11Device1*, UInt32),
-    create_buffer : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture1_d : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture2_d : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view : Proc(ID3D11Device1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view : Proc(ID3D11Device1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view : Proc(ID3D11Device1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_view : Proc(ID3D11Device1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_input_layout : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader_with_stream_output : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_hull_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_domain_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compute_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_class_linkage : Proc(ID3D11Device1*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_state : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_sampler_state : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_query : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_predicate : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_counter : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_deferred_context : Proc(ID3D11Device1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource : Proc(ID3D11Device1*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_format_support : Proc(ID3D11Device1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    check_multisample_quality_levels : Proc(ID3D11Device1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    check_counter_info : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void),
-    check_counter : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(ID3D11Device1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Device1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Device1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_feature_level : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL),
-    get_creation_flags : Proc(ID3D11Device1*, UInt32),
-    get_device_removed_reason : Proc(ID3D11Device1*, Win32cr::Foundation::HRESULT),
-    get_immediate_context : Proc(ID3D11Device1*, Void**, Void),
-    set_exception_mode : Proc(ID3D11Device1*, UInt32, Win32cr::Foundation::HRESULT),
-    get_exception_mode : Proc(ID3D11Device1*, UInt32),
-    get_immediate_context1 : Proc(ID3D11Device1*, Void**, Void),
-    create_deferred_context1 : Proc(ID3D11Device1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state1 : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state1 : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_state : Proc(ID3D11Device1*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource1 : Proc(ID3D11Device1*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource_by_name : Proc(ID3D11Device1*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11Device1Vtable
+    getter query_interface : Proc(ID3D11Device1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Device1*, UInt32)
+    getter release : Proc(ID3D11Device1*, UInt32)
+    getter create_buffer : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture1_d : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view : Proc(ID3D11Device1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view : Proc(ID3D11Device1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view : Proc(ID3D11Device1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_view : Proc(ID3D11Device1*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_input_layout : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader_with_stream_output : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hull_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_domain_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compute_shader : Proc(ID3D11Device1*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_linkage : Proc(ID3D11Device1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_state : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sampler_state : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_predicate : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_counter : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_deferred_context : Proc(ID3D11Device1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource : Proc(ID3D11Device1*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_format_support : Proc(ID3D11Device1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_multisample_quality_levels : Proc(ID3D11Device1*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_counter_info : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void)
+    getter check_counter : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(ID3D11Device1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Device1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Device1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_feature_level : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL)
+    getter get_creation_flags : Proc(ID3D11Device1*, UInt32)
+    getter get_device_removed_reason : Proc(ID3D11Device1*, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context : Proc(ID3D11Device1*, Void**, Void)
+    getter set_exception_mode : Proc(ID3D11Device1*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_exception_mode : Proc(ID3D11Device1*, UInt32)
+    getter get_immediate_context1 : Proc(ID3D11Device1*, Void**, Void)
+    getter create_deferred_context1 : Proc(ID3D11Device1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state1 : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state1 : Proc(ID3D11Device1*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_state : Proc(ID3D11Device1*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource1 : Proc(ID3D11Device1*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource_by_name : Proc(ID3D11Device1*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_buffer, @create_texture1_d, @create_texture2_d, @create_texture3_d, @create_shader_resource_view, @create_unordered_access_view, @create_render_target_view, @create_depth_stencil_view, @create_input_layout, @create_vertex_shader, @create_geometry_shader, @create_geometry_shader_with_stream_output, @create_pixel_shader, @create_hull_shader, @create_domain_shader, @create_compute_shader, @create_class_linkage, @create_blend_state, @create_depth_stencil_state, @create_rasterizer_state, @create_sampler_state, @create_query, @create_predicate, @create_counter, @create_deferred_context, @open_shared_resource, @check_format_support, @check_multisample_quality_levels, @check_counter_info, @check_counter, @check_feature_support, @get_private_data, @set_private_data, @set_private_data_interface, @get_feature_level, @get_creation_flags, @get_device_removed_reason, @get_immediate_context, @set_exception_mode, @get_exception_mode, @get_immediate_context1, @create_deferred_context1, @create_blend_state1, @create_rasterizer_state1, @create_device_context_state, @open_shared_resource1, @open_shared_resource_by_name)
+    end
+  end
 
   @[Extern]
-  record ID3D11Device1, lpVtbl : ID3D11Device1Vtable* do
+  struct ID3D11Device1
     GUID = LibC::GUID.new(0xa04bfb29_u32, 0x8ef_u16, 0x43d6_u16, StaticArray[0xa4_u8, 0x9c_u8, 0xa9_u8, 0xbd_u8, 0xbd_u8, 0xcb_u8, 0xe6_u8, 0x86_u8])
+    getter lpVtbl : ID3D11Device1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Device1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9417,20 +9637,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3DUserDefinedAnnotationVtable,
-    query_interface : Proc(ID3DUserDefinedAnnotation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3DUserDefinedAnnotation*, UInt32),
-    release : Proc(ID3DUserDefinedAnnotation*, UInt32),
-    begin_event : Proc(ID3DUserDefinedAnnotation*, Win32cr::Foundation::PWSTR, Int32),
-    end_event : Proc(ID3DUserDefinedAnnotation*, Int32),
-    set_marker : Proc(ID3DUserDefinedAnnotation*, Win32cr::Foundation::PWSTR, Void),
-    get_status : Proc(ID3DUserDefinedAnnotation*, Win32cr::Foundation::BOOL)
-
+  struct ID3DUserDefinedAnnotationVtable
+    getter query_interface : Proc(ID3DUserDefinedAnnotation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3DUserDefinedAnnotation*, UInt32)
+    getter release : Proc(ID3DUserDefinedAnnotation*, UInt32)
+    getter begin_event : Proc(ID3DUserDefinedAnnotation*, Win32cr::Foundation::PWSTR, Int32)
+    getter end_event : Proc(ID3DUserDefinedAnnotation*, Int32)
+    getter set_marker : Proc(ID3DUserDefinedAnnotation*, Win32cr::Foundation::PWSTR, Void)
+    getter get_status : Proc(ID3DUserDefinedAnnotation*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @begin_event, @end_event, @set_marker, @get_status)
+    end
+  end
 
   @[Extern]
-  record ID3DUserDefinedAnnotation, lpVtbl : ID3DUserDefinedAnnotationVtable* do
+  struct ID3DUserDefinedAnnotation
     GUID = LibC::GUID.new(0xb2daad8b_u32, 0x3d4_u16, 0x4dbf_u16, StaticArray[0x95_u8, 0xeb_u8, 0x32_u8, 0xab_u8, 0x4b_u8, 0x63_u8, 0xd0_u8, 0xab_u8])
+    getter lpVtbl : ID3DUserDefinedAnnotationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3DUserDefinedAnnotation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9456,157 +9680,161 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DeviceContext2Vtable,
-    query_interface : Proc(ID3D11DeviceContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DeviceContext2*, UInt32),
-    release : Proc(ID3D11DeviceContext2*, UInt32),
-    get_device : Proc(ID3D11DeviceContext2*, Void**, Void),
-    get_private_data : Proc(ID3D11DeviceContext2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DeviceContext2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DeviceContext2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    vs_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ps_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ps_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void),
-    ps_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    vs_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void),
-    draw_indexed : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Int32, Void),
-    draw : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void),
-    map : Proc(ID3D11DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void),
-    ps_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ia_set_input_layout : Proc(ID3D11DeviceContext2*, Void*, Void),
-    ia_set_vertex_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_set_index_buffer : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void),
-    draw_indexed_instanced : Proc(ID3D11DeviceContext2*, UInt32, UInt32, UInt32, Int32, UInt32, Void),
-    draw_instanced : Proc(ID3D11DeviceContext2*, UInt32, UInt32, UInt32, UInt32, Void),
-    gs_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    gs_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void),
-    ia_set_primitive_topology : Proc(ID3D11DeviceContext2*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void),
-    vs_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    vs_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    begin__ : Proc(ID3D11DeviceContext2*, Void*, Void),
-    end__ : Proc(ID3D11DeviceContext2*, Void*, Void),
-    get_data : Proc(ID3D11DeviceContext2*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_predication : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Foundation::BOOL, Void),
-    gs_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    gs_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    om_set_render_targets : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void*, Void),
-    om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void),
-    om_set_blend_state : Proc(ID3D11DeviceContext2*, Void*, Float32*, UInt32, Void),
-    om_set_depth_stencil_state : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void),
-    so_set_targets : Proc(ID3D11DeviceContext2*, UInt32, Void**, UInt32*, Void),
-    draw_auto : Proc(ID3D11DeviceContext2*, Void),
-    draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void),
-    draw_instanced_indirect : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void),
-    dispatch : Proc(ID3D11DeviceContext2*, UInt32, UInt32, UInt32, Void),
-    dispatch_indirect : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void),
-    rs_set_state : Proc(ID3D11DeviceContext2*, Void*, Void),
-    rs_set_viewports : Proc(ID3D11DeviceContext2*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_set_scissor_rects : Proc(ID3D11DeviceContext2*, UInt32, Win32cr::Foundation::RECT*, Void),
-    copy_subresource_region : Proc(ID3D11DeviceContext2*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void),
-    copy_resource : Proc(ID3D11DeviceContext2*, Void*, Void*, Void),
-    update_subresource : Proc(ID3D11DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void),
-    copy_structure_count : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void*, Void),
-    clear_render_target_view : Proc(ID3D11DeviceContext2*, Void*, Float32*, Void),
-    clear_unordered_access_view_uint : Proc(ID3D11DeviceContext2*, Void*, UInt32*, Void),
-    clear_unordered_access_view_float : Proc(ID3D11DeviceContext2*, Void*, Float32*, Void),
-    clear_depth_stencil_view : Proc(ID3D11DeviceContext2*, Void*, UInt32, Float32, UInt8, Void),
-    generate_mips : Proc(ID3D11DeviceContext2*, Void*, Void),
-    set_resource_min_lod : Proc(ID3D11DeviceContext2*, Void*, Float32, Void),
-    get_resource_min_lod : Proc(ID3D11DeviceContext2*, Void*, Float32),
-    resolve_subresource : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void),
-    execute_command_list : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Foundation::BOOL, Void),
-    hs_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    hs_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void),
-    hs_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    hs_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ds_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ds_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void),
-    ds_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ds_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    cs_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    cs_set_unordered_access_views : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, Void),
-    cs_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void),
-    cs_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    cs_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    vs_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ps_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ps_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void),
-    ps_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    vs_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void),
-    ps_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ia_get_input_layout : Proc(ID3D11DeviceContext2*, Void**, Void),
-    ia_get_vertex_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_get_index_buffer : Proc(ID3D11DeviceContext2*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void),
-    gs_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    gs_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void),
-    ia_get_primitive_topology : Proc(ID3D11DeviceContext2*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void),
-    vs_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    vs_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    get_predication : Proc(ID3D11DeviceContext2*, Void**, Win32cr::Foundation::BOOL*, Void),
-    gs_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    gs_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    om_get_render_targets : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void**, Void),
-    om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void),
-    om_get_blend_state : Proc(ID3D11DeviceContext2*, Void**, Float32*, UInt32*, Void),
-    om_get_depth_stencil_state : Proc(ID3D11DeviceContext2*, Void**, UInt32*, Void),
-    so_get_targets : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void),
-    rs_get_state : Proc(ID3D11DeviceContext2*, Void**, Void),
-    rs_get_viewports : Proc(ID3D11DeviceContext2*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_get_scissor_rects : Proc(ID3D11DeviceContext2*, UInt32*, Win32cr::Foundation::RECT*, Void),
-    hs_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    hs_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void),
-    hs_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    hs_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ds_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ds_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void),
-    ds_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    ds_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    cs_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    cs_get_unordered_access_views : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    cs_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void),
-    cs_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    cs_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void),
-    clear_state : Proc(ID3D11DeviceContext2*, Void),
-    flush : Proc(ID3D11DeviceContext2*, Void),
-    get_type : Proc(ID3D11DeviceContext2*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE),
-    get_context_flags : Proc(ID3D11DeviceContext2*, UInt32),
-    finish_command_list : Proc(ID3D11DeviceContext2*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    copy_subresource_region1 : Proc(ID3D11DeviceContext2*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, UInt32, Void),
-    update_subresource1 : Proc(ID3D11DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, UInt32, Void),
-    discard_resource : Proc(ID3D11DeviceContext2*, Void*, Void),
-    discard_view : Proc(ID3D11DeviceContext2*, Void*, Void),
-    vs_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    hs_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ds_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    gs_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ps_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    cs_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    vs_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    hs_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ds_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    gs_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ps_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    cs_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    swap_device_context_state : Proc(ID3D11DeviceContext2*, Void*, Void**, Void),
-    clear_view : Proc(ID3D11DeviceContext2*, Void*, Float32*, Win32cr::Foundation::RECT*, UInt32, Void),
-    discard_view1 : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Foundation::RECT*, UInt32, Void),
-    update_tile_mappings : Proc(ID3D11DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, UInt32*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_tile_mappings : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_tiles : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt64, UInt32, Void),
-    update_tiles : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, Void),
-    resize_tile_pool : Proc(ID3D11DeviceContext2*, Void*, UInt64, Win32cr::Foundation::HRESULT),
-    tiled_resource_barrier : Proc(ID3D11DeviceContext2*, Void*, Void*, Void),
-    is_annotation_enabled : Proc(ID3D11DeviceContext2*, Win32cr::Foundation::BOOL),
-    set_marker_int : Proc(ID3D11DeviceContext2*, Win32cr::Foundation::PWSTR, Int32, Void),
-    begin_event_int : Proc(ID3D11DeviceContext2*, Win32cr::Foundation::PWSTR, Int32, Void),
-    end_event : Proc(ID3D11DeviceContext2*, Void)
-
+  struct ID3D11DeviceContext2Vtable
+    getter query_interface : Proc(ID3D11DeviceContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DeviceContext2*, UInt32)
+    getter release : Proc(ID3D11DeviceContext2*, UInt32)
+    getter get_device : Proc(ID3D11DeviceContext2*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DeviceContext2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DeviceContext2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DeviceContext2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter vs_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void)
+    getter ps_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter vs_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void)
+    getter draw_indexed : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Int32, Void)
+    getter draw : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void)
+    getter map : Proc(ID3D11DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void)
+    getter ps_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ia_set_input_layout : Proc(ID3D11DeviceContext2*, Void*, Void)
+    getter ia_set_vertex_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_set_index_buffer : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void)
+    getter draw_indexed_instanced : Proc(ID3D11DeviceContext2*, UInt32, UInt32, UInt32, Int32, UInt32, Void)
+    getter draw_instanced : Proc(ID3D11DeviceContext2*, UInt32, UInt32, UInt32, UInt32, Void)
+    getter gs_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter gs_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void)
+    getter ia_set_primitive_topology : Proc(ID3D11DeviceContext2*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void)
+    getter vs_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter vs_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter begin__ : Proc(ID3D11DeviceContext2*, Void*, Void)
+    getter end__ : Proc(ID3D11DeviceContext2*, Void*, Void)
+    getter get_data : Proc(ID3D11DeviceContext2*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_predication : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter gs_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter gs_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter om_set_render_targets : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void*, Void)
+    getter om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter om_set_blend_state : Proc(ID3D11DeviceContext2*, Void*, Float32*, UInt32, Void)
+    getter om_set_depth_stencil_state : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void)
+    getter so_set_targets : Proc(ID3D11DeviceContext2*, UInt32, Void**, UInt32*, Void)
+    getter draw_auto : Proc(ID3D11DeviceContext2*, Void)
+    getter draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void)
+    getter draw_instanced_indirect : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void)
+    getter dispatch : Proc(ID3D11DeviceContext2*, UInt32, UInt32, UInt32, Void)
+    getter dispatch_indirect : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void)
+    getter rs_set_state : Proc(ID3D11DeviceContext2*, Void*, Void)
+    getter rs_set_viewports : Proc(ID3D11DeviceContext2*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_set_scissor_rects : Proc(ID3D11DeviceContext2*, UInt32, Win32cr::Foundation::RECT*, Void)
+    getter copy_subresource_region : Proc(ID3D11DeviceContext2*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
+    getter copy_resource : Proc(ID3D11DeviceContext2*, Void*, Void*, Void)
+    getter update_subresource : Proc(ID3D11DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void)
+    getter copy_structure_count : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void*, Void)
+    getter clear_render_target_view : Proc(ID3D11DeviceContext2*, Void*, Float32*, Void)
+    getter clear_unordered_access_view_uint : Proc(ID3D11DeviceContext2*, Void*, UInt32*, Void)
+    getter clear_unordered_access_view_float : Proc(ID3D11DeviceContext2*, Void*, Float32*, Void)
+    getter clear_depth_stencil_view : Proc(ID3D11DeviceContext2*, Void*, UInt32, Float32, UInt8, Void)
+    getter generate_mips : Proc(ID3D11DeviceContext2*, Void*, Void)
+    getter set_resource_min_lod : Proc(ID3D11DeviceContext2*, Void*, Float32, Void)
+    getter get_resource_min_lod : Proc(ID3D11DeviceContext2*, Void*, Float32)
+    getter resolve_subresource : Proc(ID3D11DeviceContext2*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void)
+    getter execute_command_list : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter hs_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter hs_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void)
+    getter hs_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter hs_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void)
+    getter ds_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ds_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter cs_set_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter cs_set_unordered_access_views : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter cs_set_shader : Proc(ID3D11DeviceContext2*, Void*, Void**, UInt32, Void)
+    getter cs_set_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter cs_set_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter vs_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void)
+    getter ps_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter vs_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void)
+    getter ps_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ia_get_input_layout : Proc(ID3D11DeviceContext2*, Void**, Void)
+    getter ia_get_vertex_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_get_index_buffer : Proc(ID3D11DeviceContext2*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void)
+    getter gs_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter gs_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void)
+    getter ia_get_primitive_topology : Proc(ID3D11DeviceContext2*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void)
+    getter vs_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter vs_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter get_predication : Proc(ID3D11DeviceContext2*, Void**, Win32cr::Foundation::BOOL*, Void)
+    getter gs_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter gs_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter om_get_render_targets : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void**, Void)
+    getter om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void)
+    getter om_get_blend_state : Proc(ID3D11DeviceContext2*, Void**, Float32*, UInt32*, Void)
+    getter om_get_depth_stencil_state : Proc(ID3D11DeviceContext2*, Void**, UInt32*, Void)
+    getter so_get_targets : Proc(ID3D11DeviceContext2*, UInt32, Void**, Void)
+    getter rs_get_state : Proc(ID3D11DeviceContext2*, Void**, Void)
+    getter rs_get_viewports : Proc(ID3D11DeviceContext2*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_get_scissor_rects : Proc(ID3D11DeviceContext2*, UInt32*, Win32cr::Foundation::RECT*, Void)
+    getter hs_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter hs_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void)
+    getter hs_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter hs_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void)
+    getter ds_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter ds_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader_resources : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter cs_get_unordered_access_views : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader : Proc(ID3D11DeviceContext2*, Void**, Void**, UInt32*, Void)
+    getter cs_get_samplers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter cs_get_constant_buffers : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, Void)
+    getter clear_state : Proc(ID3D11DeviceContext2*, Void)
+    getter flush : Proc(ID3D11DeviceContext2*, Void)
+    getter get_type : Proc(ID3D11DeviceContext2*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE)
+    getter get_context_flags : Proc(ID3D11DeviceContext2*, UInt32)
+    getter finish_command_list : Proc(ID3D11DeviceContext2*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_subresource_region1 : Proc(ID3D11DeviceContext2*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, UInt32, Void)
+    getter update_subresource1 : Proc(ID3D11DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, UInt32, Void)
+    getter discard_resource : Proc(ID3D11DeviceContext2*, Void*, Void)
+    getter discard_view : Proc(ID3D11DeviceContext2*, Void*, Void)
+    getter vs_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter hs_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ds_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter gs_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ps_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter cs_set_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter vs_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter hs_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ds_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter gs_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ps_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter cs_get_constant_buffers1 : Proc(ID3D11DeviceContext2*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter swap_device_context_state : Proc(ID3D11DeviceContext2*, Void*, Void**, Void)
+    getter clear_view : Proc(ID3D11DeviceContext2*, Void*, Float32*, Win32cr::Foundation::RECT*, UInt32, Void)
+    getter discard_view1 : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Foundation::RECT*, UInt32, Void)
+    getter update_tile_mappings : Proc(ID3D11DeviceContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, UInt32*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_tile_mappings : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_tiles : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt64, UInt32, Void)
+    getter update_tiles : Proc(ID3D11DeviceContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, Void)
+    getter resize_tile_pool : Proc(ID3D11DeviceContext2*, Void*, UInt64, Win32cr::Foundation::HRESULT)
+    getter tiled_resource_barrier : Proc(ID3D11DeviceContext2*, Void*, Void*, Void)
+    getter is_annotation_enabled : Proc(ID3D11DeviceContext2*, Win32cr::Foundation::BOOL)
+    getter set_marker_int : Proc(ID3D11DeviceContext2*, Win32cr::Foundation::PWSTR, Int32, Void)
+    getter begin_event_int : Proc(ID3D11DeviceContext2*, Win32cr::Foundation::PWSTR, Int32, Void)
+    getter end_event : Proc(ID3D11DeviceContext2*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @vs_set_constant_buffers, @ps_set_shader_resources, @ps_set_shader, @ps_set_samplers, @vs_set_shader, @draw_indexed, @draw, @map, @unmap, @ps_set_constant_buffers, @ia_set_input_layout, @ia_set_vertex_buffers, @ia_set_index_buffer, @draw_indexed_instanced, @draw_instanced, @gs_set_constant_buffers, @gs_set_shader, @ia_set_primitive_topology, @vs_set_shader_resources, @vs_set_samplers, @begin__, @end__, @get_data, @set_predication, @gs_set_shader_resources, @gs_set_samplers, @om_set_render_targets, @om_set_render_targets_and_unordered_access_views, @om_set_blend_state, @om_set_depth_stencil_state, @so_set_targets, @draw_auto, @draw_indexed_instanced_indirect, @draw_instanced_indirect, @dispatch, @dispatch_indirect, @rs_set_state, @rs_set_viewports, @rs_set_scissor_rects, @copy_subresource_region, @copy_resource, @update_subresource, @copy_structure_count, @clear_render_target_view, @clear_unordered_access_view_uint, @clear_unordered_access_view_float, @clear_depth_stencil_view, @generate_mips, @set_resource_min_lod, @get_resource_min_lod, @resolve_subresource, @execute_command_list, @hs_set_shader_resources, @hs_set_shader, @hs_set_samplers, @hs_set_constant_buffers, @ds_set_shader_resources, @ds_set_shader, @ds_set_samplers, @ds_set_constant_buffers, @cs_set_shader_resources, @cs_set_unordered_access_views, @cs_set_shader, @cs_set_samplers, @cs_set_constant_buffers, @vs_get_constant_buffers, @ps_get_shader_resources, @ps_get_shader, @ps_get_samplers, @vs_get_shader, @ps_get_constant_buffers, @ia_get_input_layout, @ia_get_vertex_buffers, @ia_get_index_buffer, @gs_get_constant_buffers, @gs_get_shader, @ia_get_primitive_topology, @vs_get_shader_resources, @vs_get_samplers, @get_predication, @gs_get_shader_resources, @gs_get_samplers, @om_get_render_targets, @om_get_render_targets_and_unordered_access_views, @om_get_blend_state, @om_get_depth_stencil_state, @so_get_targets, @rs_get_state, @rs_get_viewports, @rs_get_scissor_rects, @hs_get_shader_resources, @hs_get_shader, @hs_get_samplers, @hs_get_constant_buffers, @ds_get_shader_resources, @ds_get_shader, @ds_get_samplers, @ds_get_constant_buffers, @cs_get_shader_resources, @cs_get_unordered_access_views, @cs_get_shader, @cs_get_samplers, @cs_get_constant_buffers, @clear_state, @flush, @get_type, @get_context_flags, @finish_command_list, @copy_subresource_region1, @update_subresource1, @discard_resource, @discard_view, @vs_set_constant_buffers1, @hs_set_constant_buffers1, @ds_set_constant_buffers1, @gs_set_constant_buffers1, @ps_set_constant_buffers1, @cs_set_constant_buffers1, @vs_get_constant_buffers1, @hs_get_constant_buffers1, @ds_get_constant_buffers1, @gs_get_constant_buffers1, @ps_get_constant_buffers1, @cs_get_constant_buffers1, @swap_device_context_state, @clear_view, @discard_view1, @update_tile_mappings, @copy_tile_mappings, @copy_tiles, @update_tiles, @resize_tile_pool, @tiled_resource_barrier, @is_annotation_enabled, @set_marker_int, @begin_event_int, @end_event)
+    end
+  end
 
   @[Extern]
-  record ID3D11DeviceContext2, lpVtbl : ID3D11DeviceContext2Vtable* do
+  struct ID3D11DeviceContext2
     GUID = LibC::GUID.new(0x420d5b32_u32, 0xb90c_u16, 0x4da4_u16, StaticArray[0xbe_u8, 0xf0_u8, 0x35_u8, 0x9f_u8, 0x6a_u8, 0x24_u8, 0xa8_u8, 0x3a_u8])
+    getter lpVtbl : ID3D11DeviceContext2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DeviceContext2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10043,67 +10271,71 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Device2Vtable,
-    query_interface : Proc(ID3D11Device2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Device2*, UInt32),
-    release : Proc(ID3D11Device2*, UInt32),
-    create_buffer : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture1_d : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture2_d : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view : Proc(ID3D11Device2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view : Proc(ID3D11Device2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view : Proc(ID3D11Device2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_view : Proc(ID3D11Device2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_input_layout : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader_with_stream_output : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_hull_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_domain_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compute_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_class_linkage : Proc(ID3D11Device2*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_state : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_sampler_state : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_query : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_predicate : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_counter : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_deferred_context : Proc(ID3D11Device2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource : Proc(ID3D11Device2*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_format_support : Proc(ID3D11Device2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    check_multisample_quality_levels : Proc(ID3D11Device2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    check_counter_info : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void),
-    check_counter : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(ID3D11Device2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Device2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Device2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_feature_level : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL),
-    get_creation_flags : Proc(ID3D11Device2*, UInt32),
-    get_device_removed_reason : Proc(ID3D11Device2*, Win32cr::Foundation::HRESULT),
-    get_immediate_context : Proc(ID3D11Device2*, Void**, Void),
-    set_exception_mode : Proc(ID3D11Device2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_exception_mode : Proc(ID3D11Device2*, UInt32),
-    get_immediate_context1 : Proc(ID3D11Device2*, Void**, Void),
-    create_deferred_context1 : Proc(ID3D11Device2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state1 : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state1 : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_state : Proc(ID3D11Device2*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource1 : Proc(ID3D11Device2*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource_by_name : Proc(ID3D11Device2*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_immediate_context2 : Proc(ID3D11Device2*, Void**, Void),
-    create_deferred_context2 : Proc(ID3D11Device2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_resource_tiling : Proc(ID3D11Device2*, Void*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_PACKED_MIP_DESC*, Win32cr::Graphics::Direct3D11::D3D11_TILE_SHAPE*, UInt32*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_TILING*, Void),
-    check_multisample_quality_levels1 : Proc(ID3D11Device2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11Device2Vtable
+    getter query_interface : Proc(ID3D11Device2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Device2*, UInt32)
+    getter release : Proc(ID3D11Device2*, UInt32)
+    getter create_buffer : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture1_d : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view : Proc(ID3D11Device2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view : Proc(ID3D11Device2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view : Proc(ID3D11Device2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_view : Proc(ID3D11Device2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_input_layout : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader_with_stream_output : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hull_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_domain_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compute_shader : Proc(ID3D11Device2*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_linkage : Proc(ID3D11Device2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_state : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sampler_state : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_predicate : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_counter : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_deferred_context : Proc(ID3D11Device2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource : Proc(ID3D11Device2*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_format_support : Proc(ID3D11Device2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_multisample_quality_levels : Proc(ID3D11Device2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_counter_info : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void)
+    getter check_counter : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(ID3D11Device2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Device2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Device2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_feature_level : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL)
+    getter get_creation_flags : Proc(ID3D11Device2*, UInt32)
+    getter get_device_removed_reason : Proc(ID3D11Device2*, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context : Proc(ID3D11Device2*, Void**, Void)
+    getter set_exception_mode : Proc(ID3D11Device2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_exception_mode : Proc(ID3D11Device2*, UInt32)
+    getter get_immediate_context1 : Proc(ID3D11Device2*, Void**, Void)
+    getter create_deferred_context1 : Proc(ID3D11Device2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state1 : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state1 : Proc(ID3D11Device2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_state : Proc(ID3D11Device2*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource1 : Proc(ID3D11Device2*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource_by_name : Proc(ID3D11Device2*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context2 : Proc(ID3D11Device2*, Void**, Void)
+    getter create_deferred_context2 : Proc(ID3D11Device2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_resource_tiling : Proc(ID3D11Device2*, Void*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_PACKED_MIP_DESC*, Win32cr::Graphics::Direct3D11::D3D11_TILE_SHAPE*, UInt32*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_TILING*, Void)
+    getter check_multisample_quality_levels1 : Proc(ID3D11Device2*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_buffer, @create_texture1_d, @create_texture2_d, @create_texture3_d, @create_shader_resource_view, @create_unordered_access_view, @create_render_target_view, @create_depth_stencil_view, @create_input_layout, @create_vertex_shader, @create_geometry_shader, @create_geometry_shader_with_stream_output, @create_pixel_shader, @create_hull_shader, @create_domain_shader, @create_compute_shader, @create_class_linkage, @create_blend_state, @create_depth_stencil_state, @create_rasterizer_state, @create_sampler_state, @create_query, @create_predicate, @create_counter, @create_deferred_context, @open_shared_resource, @check_format_support, @check_multisample_quality_levels, @check_counter_info, @check_counter, @check_feature_support, @get_private_data, @set_private_data, @set_private_data_interface, @get_feature_level, @get_creation_flags, @get_device_removed_reason, @get_immediate_context, @set_exception_mode, @get_exception_mode, @get_immediate_context1, @create_deferred_context1, @create_blend_state1, @create_rasterizer_state1, @create_device_context_state, @open_shared_resource1, @open_shared_resource_by_name, @get_immediate_context2, @create_deferred_context2, @get_resource_tiling, @check_multisample_quality_levels1)
+    end
+  end
 
   @[Extern]
-  record ID3D11Device2, lpVtbl : ID3D11Device2Vtable* do
+  struct ID3D11Device2
     GUID = LibC::GUID.new(0x9d06dffa_u32, 0xd1e5_u16, 0x4d07_u16, StaticArray[0x83_u8, 0xa8_u8, 0x1b_u8, 0xb1_u8, 0x23_u8, 0xf2_u8, 0xf8_u8, 0x41_u8])
+    getter lpVtbl : ID3D11Device2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Device2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10270,25 +10502,29 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Texture2D1Vtable,
-    query_interface : Proc(ID3D11Texture2D1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Texture2D1*, UInt32),
-    release : Proc(ID3D11Texture2D1*, UInt32),
-    get_device : Proc(ID3D11Texture2D1*, Void**, Void),
-    get_private_data : Proc(ID3D11Texture2D1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Texture2D1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Texture2D1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D11Texture2D1*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D11Texture2D1*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D11Texture2D1*, UInt32),
-    get_desc : Proc(ID3D11Texture2D1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Void),
-    get_desc1 : Proc(ID3D11Texture2D1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC1*, Void)
-
+  struct ID3D11Texture2D1Vtable
+    getter query_interface : Proc(ID3D11Texture2D1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Texture2D1*, UInt32)
+    getter release : Proc(ID3D11Texture2D1*, UInt32)
+    getter get_device : Proc(ID3D11Texture2D1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Texture2D1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Texture2D1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Texture2D1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D11Texture2D1*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D11Texture2D1*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D11Texture2D1*, UInt32)
+    getter get_desc : Proc(ID3D11Texture2D1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11Texture2D1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D11Texture2D1, lpVtbl : ID3D11Texture2D1Vtable* do
+  struct ID3D11Texture2D1
     GUID = LibC::GUID.new(0x51218251_u32, 0x1e33_u16, 0x4617_u16, StaticArray[0x9c_u8, 0xcb_u8, 0x4d_u8, 0x3a_u8, 0x43_u8, 0x67_u8, 0xe7_u8, 0xbb_u8])
+    getter lpVtbl : ID3D11Texture2D1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Texture2D1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10329,25 +10565,29 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Texture3D1Vtable,
-    query_interface : Proc(ID3D11Texture3D1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Texture3D1*, UInt32),
-    release : Proc(ID3D11Texture3D1*, UInt32),
-    get_device : Proc(ID3D11Texture3D1*, Void**, Void),
-    get_private_data : Proc(ID3D11Texture3D1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Texture3D1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Texture3D1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D11Texture3D1*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void),
-    set_eviction_priority : Proc(ID3D11Texture3D1*, UInt32, Void),
-    get_eviction_priority : Proc(ID3D11Texture3D1*, UInt32),
-    get_desc : Proc(ID3D11Texture3D1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Void),
-    get_desc1 : Proc(ID3D11Texture3D1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC1*, Void)
-
+  struct ID3D11Texture3D1Vtable
+    getter query_interface : Proc(ID3D11Texture3D1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Texture3D1*, UInt32)
+    getter release : Proc(ID3D11Texture3D1*, UInt32)
+    getter get_device : Proc(ID3D11Texture3D1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Texture3D1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Texture3D1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Texture3D1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D11Texture3D1*, Win32cr::Graphics::Direct3D11::D3D11_RESOURCE_DIMENSION*, Void)
+    getter set_eviction_priority : Proc(ID3D11Texture3D1*, UInt32, Void)
+    getter get_eviction_priority : Proc(ID3D11Texture3D1*, UInt32)
+    getter get_desc : Proc(ID3D11Texture3D1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11Texture3D1*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_type, @set_eviction_priority, @get_eviction_priority, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D11Texture3D1, lpVtbl : ID3D11Texture3D1Vtable* do
+  struct ID3D11Texture3D1
     GUID = LibC::GUID.new(0xc711683_u32, 0x2853_u16, 0x4846_u16, StaticArray[0x9b_u8, 0xb0_u8, 0xf3_u8, 0xe6_u8, 0x6_u8, 0x39_u8, 0xe4_u8, 0x6a_u8])
+    getter lpVtbl : ID3D11Texture3D1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Texture3D1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10388,23 +10628,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11RasterizerState2Vtable,
-    query_interface : Proc(ID3D11RasterizerState2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11RasterizerState2*, UInt32),
-    release : Proc(ID3D11RasterizerState2*, UInt32),
-    get_device : Proc(ID3D11RasterizerState2*, Void**, Void),
-    get_private_data : Proc(ID3D11RasterizerState2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11RasterizerState2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11RasterizerState2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_desc : Proc(ID3D11RasterizerState2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void),
-    get_desc1 : Proc(ID3D11RasterizerState2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void),
-    get_desc2 : Proc(ID3D11RasterizerState2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC2*, Void)
-
+  struct ID3D11RasterizerState2Vtable
+    getter query_interface : Proc(ID3D11RasterizerState2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11RasterizerState2*, UInt32)
+    getter release : Proc(ID3D11RasterizerState2*, UInt32)
+    getter get_device : Proc(ID3D11RasterizerState2*, Void**, Void)
+    getter get_private_data : Proc(ID3D11RasterizerState2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11RasterizerState2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11RasterizerState2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_desc : Proc(ID3D11RasterizerState2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11RasterizerState2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void)
+    getter get_desc2 : Proc(ID3D11RasterizerState2*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC2*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_desc, @get_desc1, @get_desc2)
+    end
+  end
 
   @[Extern]
-  record ID3D11RasterizerState2, lpVtbl : ID3D11RasterizerState2Vtable* do
+  struct ID3D11RasterizerState2
     GUID = LibC::GUID.new(0x6fbd02fb_u32, 0x209f_u16, 0x46c4_u16, StaticArray[0xb0_u8, 0x59_u8, 0x2e_u8, 0xd1_u8, 0x55_u8, 0x86_u8, 0xa6_u8, 0xac_u8])
+    getter lpVtbl : ID3D11RasterizerState2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11RasterizerState2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10439,23 +10683,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ShaderResourceView1Vtable,
-    query_interface : Proc(ID3D11ShaderResourceView1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ShaderResourceView1*, UInt32),
-    release : Proc(ID3D11ShaderResourceView1*, UInt32),
-    get_device : Proc(ID3D11ShaderResourceView1*, Void**, Void),
-    get_private_data : Proc(ID3D11ShaderResourceView1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11ShaderResourceView1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11ShaderResourceView1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11ShaderResourceView1*, Void**, Void),
-    get_desc : Proc(ID3D11ShaderResourceView1*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void),
-    get_desc1 : Proc(ID3D11ShaderResourceView1*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC1*, Void)
-
+  struct ID3D11ShaderResourceView1Vtable
+    getter query_interface : Proc(ID3D11ShaderResourceView1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ShaderResourceView1*, UInt32)
+    getter release : Proc(ID3D11ShaderResourceView1*, UInt32)
+    getter get_device : Proc(ID3D11ShaderResourceView1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11ShaderResourceView1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11ShaderResourceView1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11ShaderResourceView1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11ShaderResourceView1*, Void**, Void)
+    getter get_desc : Proc(ID3D11ShaderResourceView1*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11ShaderResourceView1*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D11ShaderResourceView1, lpVtbl : ID3D11ShaderResourceView1Vtable* do
+  struct ID3D11ShaderResourceView1
     GUID = LibC::GUID.new(0x91308b87_u32, 0x9040_u16, 0x411d_u16, StaticArray[0x8c_u8, 0x67_u8, 0xc3_u8, 0x92_u8, 0x53_u8, 0xce_u8, 0x38_u8, 0x2_u8])
+    getter lpVtbl : ID3D11ShaderResourceView1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ShaderResourceView1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10490,23 +10738,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11RenderTargetView1Vtable,
-    query_interface : Proc(ID3D11RenderTargetView1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11RenderTargetView1*, UInt32),
-    release : Proc(ID3D11RenderTargetView1*, UInt32),
-    get_device : Proc(ID3D11RenderTargetView1*, Void**, Void),
-    get_private_data : Proc(ID3D11RenderTargetView1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11RenderTargetView1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11RenderTargetView1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11RenderTargetView1*, Void**, Void),
-    get_desc : Proc(ID3D11RenderTargetView1*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void),
-    get_desc1 : Proc(ID3D11RenderTargetView1*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC1*, Void)
-
+  struct ID3D11RenderTargetView1Vtable
+    getter query_interface : Proc(ID3D11RenderTargetView1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11RenderTargetView1*, UInt32)
+    getter release : Proc(ID3D11RenderTargetView1*, UInt32)
+    getter get_device : Proc(ID3D11RenderTargetView1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11RenderTargetView1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11RenderTargetView1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11RenderTargetView1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11RenderTargetView1*, Void**, Void)
+    getter get_desc : Proc(ID3D11RenderTargetView1*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11RenderTargetView1*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D11RenderTargetView1, lpVtbl : ID3D11RenderTargetView1Vtable* do
+  struct ID3D11RenderTargetView1
     GUID = LibC::GUID.new(0xffbe2e23_u32, 0xf011_u16, 0x418a_u16, StaticArray[0xac_u8, 0x56_u8, 0x5c_u8, 0xee_u8, 0xd7_u8, 0xc5_u8, 0xb9_u8, 0x4b_u8])
+    getter lpVtbl : ID3D11RenderTargetView1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11RenderTargetView1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10541,23 +10793,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11UnorderedAccessView1Vtable,
-    query_interface : Proc(ID3D11UnorderedAccessView1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11UnorderedAccessView1*, UInt32),
-    release : Proc(ID3D11UnorderedAccessView1*, UInt32),
-    get_device : Proc(ID3D11UnorderedAccessView1*, Void**, Void),
-    get_private_data : Proc(ID3D11UnorderedAccessView1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11UnorderedAccessView1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11UnorderedAccessView1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_resource : Proc(ID3D11UnorderedAccessView1*, Void**, Void),
-    get_desc : Proc(ID3D11UnorderedAccessView1*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void),
-    get_desc1 : Proc(ID3D11UnorderedAccessView1*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC1*, Void)
-
+  struct ID3D11UnorderedAccessView1Vtable
+    getter query_interface : Proc(ID3D11UnorderedAccessView1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11UnorderedAccessView1*, UInt32)
+    getter release : Proc(ID3D11UnorderedAccessView1*, UInt32)
+    getter get_device : Proc(ID3D11UnorderedAccessView1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11UnorderedAccessView1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11UnorderedAccessView1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11UnorderedAccessView1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_resource : Proc(ID3D11UnorderedAccessView1*, Void**, Void)
+    getter get_desc : Proc(ID3D11UnorderedAccessView1*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11UnorderedAccessView1*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_resource, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D11UnorderedAccessView1, lpVtbl : ID3D11UnorderedAccessView1Vtable* do
+  struct ID3D11UnorderedAccessView1
     GUID = LibC::GUID.new(0x7b3b6153_u32, 0xa886_u16, 0x4544_u16, StaticArray[0xab_u8, 0x37_u8, 0x65_u8, 0x37_u8, 0xc8_u8, 0x50_u8, 0x4_u8, 0x3_u8])
+    getter lpVtbl : ID3D11UnorderedAccessView1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11UnorderedAccessView1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10592,23 +10848,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Query1Vtable,
-    query_interface : Proc(ID3D11Query1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Query1*, UInt32),
-    release : Proc(ID3D11Query1*, UInt32),
-    get_device : Proc(ID3D11Query1*, Void**, Void),
-    get_private_data : Proc(ID3D11Query1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Query1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Query1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_data_size : Proc(ID3D11Query1*, UInt32),
-    get_desc : Proc(ID3D11Query1*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void),
-    get_desc1 : Proc(ID3D11Query1*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC1*, Void)
-
+  struct ID3D11Query1Vtable
+    getter query_interface : Proc(ID3D11Query1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Query1*, UInt32)
+    getter release : Proc(ID3D11Query1*, UInt32)
+    getter get_device : Proc(ID3D11Query1*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Query1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Query1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Query1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_data_size : Proc(ID3D11Query1*, UInt32)
+    getter get_desc : Proc(ID3D11Query1*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void)
+    getter get_desc1 : Proc(ID3D11Query1*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC1*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_data_size, @get_desc, @get_desc1)
+    end
+  end
 
   @[Extern]
-  record ID3D11Query1, lpVtbl : ID3D11Query1Vtable* do
+  struct ID3D11Query1
     GUID = LibC::GUID.new(0x631b4766_u32, 0x36dc_u16, 0x461d_u16, StaticArray[0x8d_u8, 0xb6_u8, 0xc4_u8, 0x7e_u8, 0x13_u8, 0xe6_u8, 0x9_u8, 0x16_u8])
+    getter lpVtbl : ID3D11Query1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Query1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10643,160 +10903,164 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DeviceContext3Vtable,
-    query_interface : Proc(ID3D11DeviceContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DeviceContext3*, UInt32),
-    release : Proc(ID3D11DeviceContext3*, UInt32),
-    get_device : Proc(ID3D11DeviceContext3*, Void**, Void),
-    get_private_data : Proc(ID3D11DeviceContext3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DeviceContext3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DeviceContext3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    vs_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ps_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ps_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void),
-    ps_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    vs_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void),
-    draw_indexed : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Int32, Void),
-    draw : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void),
-    map : Proc(ID3D11DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void),
-    ps_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ia_set_input_layout : Proc(ID3D11DeviceContext3*, Void*, Void),
-    ia_set_vertex_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_set_index_buffer : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void),
-    draw_indexed_instanced : Proc(ID3D11DeviceContext3*, UInt32, UInt32, UInt32, Int32, UInt32, Void),
-    draw_instanced : Proc(ID3D11DeviceContext3*, UInt32, UInt32, UInt32, UInt32, Void),
-    gs_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    gs_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void),
-    ia_set_primitive_topology : Proc(ID3D11DeviceContext3*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void),
-    vs_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    vs_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    begin__ : Proc(ID3D11DeviceContext3*, Void*, Void),
-    end__ : Proc(ID3D11DeviceContext3*, Void*, Void),
-    get_data : Proc(ID3D11DeviceContext3*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_predication : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Foundation::BOOL, Void),
-    gs_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    gs_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    om_set_render_targets : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void*, Void),
-    om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void),
-    om_set_blend_state : Proc(ID3D11DeviceContext3*, Void*, Float32*, UInt32, Void),
-    om_set_depth_stencil_state : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void),
-    so_set_targets : Proc(ID3D11DeviceContext3*, UInt32, Void**, UInt32*, Void),
-    draw_auto : Proc(ID3D11DeviceContext3*, Void),
-    draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void),
-    draw_instanced_indirect : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void),
-    dispatch : Proc(ID3D11DeviceContext3*, UInt32, UInt32, UInt32, Void),
-    dispatch_indirect : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void),
-    rs_set_state : Proc(ID3D11DeviceContext3*, Void*, Void),
-    rs_set_viewports : Proc(ID3D11DeviceContext3*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_set_scissor_rects : Proc(ID3D11DeviceContext3*, UInt32, Win32cr::Foundation::RECT*, Void),
-    copy_subresource_region : Proc(ID3D11DeviceContext3*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void),
-    copy_resource : Proc(ID3D11DeviceContext3*, Void*, Void*, Void),
-    update_subresource : Proc(ID3D11DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void),
-    copy_structure_count : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void*, Void),
-    clear_render_target_view : Proc(ID3D11DeviceContext3*, Void*, Float32*, Void),
-    clear_unordered_access_view_uint : Proc(ID3D11DeviceContext3*, Void*, UInt32*, Void),
-    clear_unordered_access_view_float : Proc(ID3D11DeviceContext3*, Void*, Float32*, Void),
-    clear_depth_stencil_view : Proc(ID3D11DeviceContext3*, Void*, UInt32, Float32, UInt8, Void),
-    generate_mips : Proc(ID3D11DeviceContext3*, Void*, Void),
-    set_resource_min_lod : Proc(ID3D11DeviceContext3*, Void*, Float32, Void),
-    get_resource_min_lod : Proc(ID3D11DeviceContext3*, Void*, Float32),
-    resolve_subresource : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void),
-    execute_command_list : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Foundation::BOOL, Void),
-    hs_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    hs_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void),
-    hs_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    hs_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ds_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ds_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void),
-    ds_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ds_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    cs_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    cs_set_unordered_access_views : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, Void),
-    cs_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void),
-    cs_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    cs_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    vs_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ps_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ps_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void),
-    ps_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    vs_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void),
-    ps_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ia_get_input_layout : Proc(ID3D11DeviceContext3*, Void**, Void),
-    ia_get_vertex_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_get_index_buffer : Proc(ID3D11DeviceContext3*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void),
-    gs_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    gs_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void),
-    ia_get_primitive_topology : Proc(ID3D11DeviceContext3*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void),
-    vs_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    vs_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    get_predication : Proc(ID3D11DeviceContext3*, Void**, Win32cr::Foundation::BOOL*, Void),
-    gs_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    gs_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    om_get_render_targets : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void**, Void),
-    om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void),
-    om_get_blend_state : Proc(ID3D11DeviceContext3*, Void**, Float32*, UInt32*, Void),
-    om_get_depth_stencil_state : Proc(ID3D11DeviceContext3*, Void**, UInt32*, Void),
-    so_get_targets : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void),
-    rs_get_state : Proc(ID3D11DeviceContext3*, Void**, Void),
-    rs_get_viewports : Proc(ID3D11DeviceContext3*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_get_scissor_rects : Proc(ID3D11DeviceContext3*, UInt32*, Win32cr::Foundation::RECT*, Void),
-    hs_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    hs_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void),
-    hs_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    hs_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ds_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ds_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void),
-    ds_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    ds_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    cs_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    cs_get_unordered_access_views : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    cs_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void),
-    cs_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    cs_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void),
-    clear_state : Proc(ID3D11DeviceContext3*, Void),
-    flush : Proc(ID3D11DeviceContext3*, Void),
-    get_type : Proc(ID3D11DeviceContext3*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE),
-    get_context_flags : Proc(ID3D11DeviceContext3*, UInt32),
-    finish_command_list : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    copy_subresource_region1 : Proc(ID3D11DeviceContext3*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, UInt32, Void),
-    update_subresource1 : Proc(ID3D11DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, UInt32, Void),
-    discard_resource : Proc(ID3D11DeviceContext3*, Void*, Void),
-    discard_view : Proc(ID3D11DeviceContext3*, Void*, Void),
-    vs_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    hs_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ds_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    gs_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ps_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    cs_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    vs_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    hs_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ds_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    gs_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ps_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    cs_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    swap_device_context_state : Proc(ID3D11DeviceContext3*, Void*, Void**, Void),
-    clear_view : Proc(ID3D11DeviceContext3*, Void*, Float32*, Win32cr::Foundation::RECT*, UInt32, Void),
-    discard_view1 : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Foundation::RECT*, UInt32, Void),
-    update_tile_mappings : Proc(ID3D11DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, UInt32*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_tile_mappings : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_tiles : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt64, UInt32, Void),
-    update_tiles : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, Void),
-    resize_tile_pool : Proc(ID3D11DeviceContext3*, Void*, UInt64, Win32cr::Foundation::HRESULT),
-    tiled_resource_barrier : Proc(ID3D11DeviceContext3*, Void*, Void*, Void),
-    is_annotation_enabled : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::BOOL),
-    set_marker_int : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::PWSTR, Int32, Void),
-    begin_event_int : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::PWSTR, Int32, Void),
-    end_event : Proc(ID3D11DeviceContext3*, Void),
-    flush1 : Proc(ID3D11DeviceContext3*, Win32cr::Graphics::Direct3D11::D3D11_CONTEXT_TYPE, Win32cr::Foundation::HANDLE, Void),
-    set_hardware_protection_state : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::BOOL, Void),
-    get_hardware_protection_state : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::BOOL*, Void)
-
+  struct ID3D11DeviceContext3Vtable
+    getter query_interface : Proc(ID3D11DeviceContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DeviceContext3*, UInt32)
+    getter release : Proc(ID3D11DeviceContext3*, UInt32)
+    getter get_device : Proc(ID3D11DeviceContext3*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DeviceContext3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DeviceContext3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DeviceContext3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter vs_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void)
+    getter ps_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter vs_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void)
+    getter draw_indexed : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Int32, Void)
+    getter draw : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void)
+    getter map : Proc(ID3D11DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void)
+    getter ps_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ia_set_input_layout : Proc(ID3D11DeviceContext3*, Void*, Void)
+    getter ia_set_vertex_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_set_index_buffer : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void)
+    getter draw_indexed_instanced : Proc(ID3D11DeviceContext3*, UInt32, UInt32, UInt32, Int32, UInt32, Void)
+    getter draw_instanced : Proc(ID3D11DeviceContext3*, UInt32, UInt32, UInt32, UInt32, Void)
+    getter gs_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter gs_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void)
+    getter ia_set_primitive_topology : Proc(ID3D11DeviceContext3*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void)
+    getter vs_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter vs_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter begin__ : Proc(ID3D11DeviceContext3*, Void*, Void)
+    getter end__ : Proc(ID3D11DeviceContext3*, Void*, Void)
+    getter get_data : Proc(ID3D11DeviceContext3*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_predication : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter gs_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter gs_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter om_set_render_targets : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void*, Void)
+    getter om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter om_set_blend_state : Proc(ID3D11DeviceContext3*, Void*, Float32*, UInt32, Void)
+    getter om_set_depth_stencil_state : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void)
+    getter so_set_targets : Proc(ID3D11DeviceContext3*, UInt32, Void**, UInt32*, Void)
+    getter draw_auto : Proc(ID3D11DeviceContext3*, Void)
+    getter draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void)
+    getter draw_instanced_indirect : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void)
+    getter dispatch : Proc(ID3D11DeviceContext3*, UInt32, UInt32, UInt32, Void)
+    getter dispatch_indirect : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void)
+    getter rs_set_state : Proc(ID3D11DeviceContext3*, Void*, Void)
+    getter rs_set_viewports : Proc(ID3D11DeviceContext3*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_set_scissor_rects : Proc(ID3D11DeviceContext3*, UInt32, Win32cr::Foundation::RECT*, Void)
+    getter copy_subresource_region : Proc(ID3D11DeviceContext3*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
+    getter copy_resource : Proc(ID3D11DeviceContext3*, Void*, Void*, Void)
+    getter update_subresource : Proc(ID3D11DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void)
+    getter copy_structure_count : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void*, Void)
+    getter clear_render_target_view : Proc(ID3D11DeviceContext3*, Void*, Float32*, Void)
+    getter clear_unordered_access_view_uint : Proc(ID3D11DeviceContext3*, Void*, UInt32*, Void)
+    getter clear_unordered_access_view_float : Proc(ID3D11DeviceContext3*, Void*, Float32*, Void)
+    getter clear_depth_stencil_view : Proc(ID3D11DeviceContext3*, Void*, UInt32, Float32, UInt8, Void)
+    getter generate_mips : Proc(ID3D11DeviceContext3*, Void*, Void)
+    getter set_resource_min_lod : Proc(ID3D11DeviceContext3*, Void*, Float32, Void)
+    getter get_resource_min_lod : Proc(ID3D11DeviceContext3*, Void*, Float32)
+    getter resolve_subresource : Proc(ID3D11DeviceContext3*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void)
+    getter execute_command_list : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter hs_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter hs_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void)
+    getter hs_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter hs_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void)
+    getter ds_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ds_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter cs_set_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter cs_set_unordered_access_views : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter cs_set_shader : Proc(ID3D11DeviceContext3*, Void*, Void**, UInt32, Void)
+    getter cs_set_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter cs_set_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter vs_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void)
+    getter ps_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter vs_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void)
+    getter ps_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ia_get_input_layout : Proc(ID3D11DeviceContext3*, Void**, Void)
+    getter ia_get_vertex_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_get_index_buffer : Proc(ID3D11DeviceContext3*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void)
+    getter gs_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter gs_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void)
+    getter ia_get_primitive_topology : Proc(ID3D11DeviceContext3*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void)
+    getter vs_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter vs_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter get_predication : Proc(ID3D11DeviceContext3*, Void**, Win32cr::Foundation::BOOL*, Void)
+    getter gs_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter gs_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter om_get_render_targets : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void**, Void)
+    getter om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void)
+    getter om_get_blend_state : Proc(ID3D11DeviceContext3*, Void**, Float32*, UInt32*, Void)
+    getter om_get_depth_stencil_state : Proc(ID3D11DeviceContext3*, Void**, UInt32*, Void)
+    getter so_get_targets : Proc(ID3D11DeviceContext3*, UInt32, Void**, Void)
+    getter rs_get_state : Proc(ID3D11DeviceContext3*, Void**, Void)
+    getter rs_get_viewports : Proc(ID3D11DeviceContext3*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_get_scissor_rects : Proc(ID3D11DeviceContext3*, UInt32*, Win32cr::Foundation::RECT*, Void)
+    getter hs_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter hs_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void)
+    getter hs_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter hs_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void)
+    getter ds_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter ds_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader_resources : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter cs_get_unordered_access_views : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader : Proc(ID3D11DeviceContext3*, Void**, Void**, UInt32*, Void)
+    getter cs_get_samplers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter cs_get_constant_buffers : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, Void)
+    getter clear_state : Proc(ID3D11DeviceContext3*, Void)
+    getter flush : Proc(ID3D11DeviceContext3*, Void)
+    getter get_type : Proc(ID3D11DeviceContext3*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE)
+    getter get_context_flags : Proc(ID3D11DeviceContext3*, UInt32)
+    getter finish_command_list : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_subresource_region1 : Proc(ID3D11DeviceContext3*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, UInt32, Void)
+    getter update_subresource1 : Proc(ID3D11DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, UInt32, Void)
+    getter discard_resource : Proc(ID3D11DeviceContext3*, Void*, Void)
+    getter discard_view : Proc(ID3D11DeviceContext3*, Void*, Void)
+    getter vs_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter hs_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ds_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter gs_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ps_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter cs_set_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter vs_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter hs_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ds_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter gs_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ps_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter cs_get_constant_buffers1 : Proc(ID3D11DeviceContext3*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter swap_device_context_state : Proc(ID3D11DeviceContext3*, Void*, Void**, Void)
+    getter clear_view : Proc(ID3D11DeviceContext3*, Void*, Float32*, Win32cr::Foundation::RECT*, UInt32, Void)
+    getter discard_view1 : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Foundation::RECT*, UInt32, Void)
+    getter update_tile_mappings : Proc(ID3D11DeviceContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, UInt32*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_tile_mappings : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_tiles : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt64, UInt32, Void)
+    getter update_tiles : Proc(ID3D11DeviceContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, Void)
+    getter resize_tile_pool : Proc(ID3D11DeviceContext3*, Void*, UInt64, Win32cr::Foundation::HRESULT)
+    getter tiled_resource_barrier : Proc(ID3D11DeviceContext3*, Void*, Void*, Void)
+    getter is_annotation_enabled : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::BOOL)
+    getter set_marker_int : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::PWSTR, Int32, Void)
+    getter begin_event_int : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::PWSTR, Int32, Void)
+    getter end_event : Proc(ID3D11DeviceContext3*, Void)
+    getter flush1 : Proc(ID3D11DeviceContext3*, Win32cr::Graphics::Direct3D11::D3D11_CONTEXT_TYPE, Win32cr::Foundation::HANDLE, Void)
+    getter set_hardware_protection_state : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::BOOL, Void)
+    getter get_hardware_protection_state : Proc(ID3D11DeviceContext3*, Win32cr::Foundation::BOOL*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @vs_set_constant_buffers, @ps_set_shader_resources, @ps_set_shader, @ps_set_samplers, @vs_set_shader, @draw_indexed, @draw, @map, @unmap, @ps_set_constant_buffers, @ia_set_input_layout, @ia_set_vertex_buffers, @ia_set_index_buffer, @draw_indexed_instanced, @draw_instanced, @gs_set_constant_buffers, @gs_set_shader, @ia_set_primitive_topology, @vs_set_shader_resources, @vs_set_samplers, @begin__, @end__, @get_data, @set_predication, @gs_set_shader_resources, @gs_set_samplers, @om_set_render_targets, @om_set_render_targets_and_unordered_access_views, @om_set_blend_state, @om_set_depth_stencil_state, @so_set_targets, @draw_auto, @draw_indexed_instanced_indirect, @draw_instanced_indirect, @dispatch, @dispatch_indirect, @rs_set_state, @rs_set_viewports, @rs_set_scissor_rects, @copy_subresource_region, @copy_resource, @update_subresource, @copy_structure_count, @clear_render_target_view, @clear_unordered_access_view_uint, @clear_unordered_access_view_float, @clear_depth_stencil_view, @generate_mips, @set_resource_min_lod, @get_resource_min_lod, @resolve_subresource, @execute_command_list, @hs_set_shader_resources, @hs_set_shader, @hs_set_samplers, @hs_set_constant_buffers, @ds_set_shader_resources, @ds_set_shader, @ds_set_samplers, @ds_set_constant_buffers, @cs_set_shader_resources, @cs_set_unordered_access_views, @cs_set_shader, @cs_set_samplers, @cs_set_constant_buffers, @vs_get_constant_buffers, @ps_get_shader_resources, @ps_get_shader, @ps_get_samplers, @vs_get_shader, @ps_get_constant_buffers, @ia_get_input_layout, @ia_get_vertex_buffers, @ia_get_index_buffer, @gs_get_constant_buffers, @gs_get_shader, @ia_get_primitive_topology, @vs_get_shader_resources, @vs_get_samplers, @get_predication, @gs_get_shader_resources, @gs_get_samplers, @om_get_render_targets, @om_get_render_targets_and_unordered_access_views, @om_get_blend_state, @om_get_depth_stencil_state, @so_get_targets, @rs_get_state, @rs_get_viewports, @rs_get_scissor_rects, @hs_get_shader_resources, @hs_get_shader, @hs_get_samplers, @hs_get_constant_buffers, @ds_get_shader_resources, @ds_get_shader, @ds_get_samplers, @ds_get_constant_buffers, @cs_get_shader_resources, @cs_get_unordered_access_views, @cs_get_shader, @cs_get_samplers, @cs_get_constant_buffers, @clear_state, @flush, @get_type, @get_context_flags, @finish_command_list, @copy_subresource_region1, @update_subresource1, @discard_resource, @discard_view, @vs_set_constant_buffers1, @hs_set_constant_buffers1, @ds_set_constant_buffers1, @gs_set_constant_buffers1, @ps_set_constant_buffers1, @cs_set_constant_buffers1, @vs_get_constant_buffers1, @hs_get_constant_buffers1, @ds_get_constant_buffers1, @gs_get_constant_buffers1, @ps_get_constant_buffers1, @cs_get_constant_buffers1, @swap_device_context_state, @clear_view, @discard_view1, @update_tile_mappings, @copy_tile_mappings, @copy_tiles, @update_tiles, @resize_tile_pool, @tiled_resource_barrier, @is_annotation_enabled, @set_marker_int, @begin_event_int, @end_event, @flush1, @set_hardware_protection_state, @get_hardware_protection_state)
+    end
+  end
 
   @[Extern]
-  record ID3D11DeviceContext3, lpVtbl : ID3D11DeviceContext3Vtable* do
+  struct ID3D11DeviceContext3
     GUID = LibC::GUID.new(0xb4e3c01d_u32, 0xe79e_u16, 0x4637_u16, StaticArray[0x91_u8, 0xb2_u8, 0x51_u8, 0xe_u8, 0x9f_u8, 0x4c_u8, 0x9b_u8, 0x8f_u8])
+    getter lpVtbl : ID3D11DeviceContext3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DeviceContext3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11242,23 +11506,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11FenceVtable,
-    query_interface : Proc(ID3D11Fence*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Fence*, UInt32),
-    release : Proc(ID3D11Fence*, UInt32),
-    get_device : Proc(ID3D11Fence*, Void**, Void),
-    get_private_data : Proc(ID3D11Fence*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Fence*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Fence*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    create_shared_handle : Proc(ID3D11Fence*, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_completed_value : Proc(ID3D11Fence*, UInt64),
-    set_event_on_completion : Proc(ID3D11Fence*, UInt64, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11FenceVtable
+    getter query_interface : Proc(ID3D11Fence*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Fence*, UInt32)
+    getter release : Proc(ID3D11Fence*, UInt32)
+    getter get_device : Proc(ID3D11Fence*, Void**, Void)
+    getter get_private_data : Proc(ID3D11Fence*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Fence*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Fence*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_shared_handle : Proc(ID3D11Fence*, Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_completed_value : Proc(ID3D11Fence*, UInt64)
+    getter set_event_on_completion : Proc(ID3D11Fence*, UInt64, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @create_shared_handle, @get_completed_value, @set_event_on_completion)
+    end
+  end
 
   @[Extern]
-  record ID3D11Fence, lpVtbl : ID3D11FenceVtable* do
+  struct ID3D11Fence
     GUID = LibC::GUID.new(0xaffde9d1_u32, 0x1df7_u16, 0x4bb7_u16, StaticArray[0x8a_u8, 0x34_u8, 0xf_u8, 0x46_u8, 0x25_u8, 0x1d_u8, 0xab_u8, 0x80_u8])
+    getter lpVtbl : ID3D11FenceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Fence*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11293,162 +11561,166 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11DeviceContext4Vtable,
-    query_interface : Proc(ID3D11DeviceContext4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11DeviceContext4*, UInt32),
-    release : Proc(ID3D11DeviceContext4*, UInt32),
-    get_device : Proc(ID3D11DeviceContext4*, Void**, Void),
-    get_private_data : Proc(ID3D11DeviceContext4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11DeviceContext4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11DeviceContext4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    vs_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ps_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ps_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void),
-    ps_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    vs_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void),
-    draw_indexed : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Int32, Void),
-    draw : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void),
-    map : Proc(ID3D11DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT),
-    unmap : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void),
-    ps_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ia_set_input_layout : Proc(ID3D11DeviceContext4*, Void*, Void),
-    ia_set_vertex_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_set_index_buffer : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void),
-    draw_indexed_instanced : Proc(ID3D11DeviceContext4*, UInt32, UInt32, UInt32, Int32, UInt32, Void),
-    draw_instanced : Proc(ID3D11DeviceContext4*, UInt32, UInt32, UInt32, UInt32, Void),
-    gs_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    gs_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void),
-    ia_set_primitive_topology : Proc(ID3D11DeviceContext4*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void),
-    vs_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    vs_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    begin__ : Proc(ID3D11DeviceContext4*, Void*, Void),
-    end__ : Proc(ID3D11DeviceContext4*, Void*, Void),
-    get_data : Proc(ID3D11DeviceContext4*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_predication : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Foundation::BOOL, Void),
-    gs_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    gs_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    om_set_render_targets : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void*, Void),
-    om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void),
-    om_set_blend_state : Proc(ID3D11DeviceContext4*, Void*, Float32*, UInt32, Void),
-    om_set_depth_stencil_state : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void),
-    so_set_targets : Proc(ID3D11DeviceContext4*, UInt32, Void**, UInt32*, Void),
-    draw_auto : Proc(ID3D11DeviceContext4*, Void),
-    draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void),
-    draw_instanced_indirect : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void),
-    dispatch : Proc(ID3D11DeviceContext4*, UInt32, UInt32, UInt32, Void),
-    dispatch_indirect : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void),
-    rs_set_state : Proc(ID3D11DeviceContext4*, Void*, Void),
-    rs_set_viewports : Proc(ID3D11DeviceContext4*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_set_scissor_rects : Proc(ID3D11DeviceContext4*, UInt32, Win32cr::Foundation::RECT*, Void),
-    copy_subresource_region : Proc(ID3D11DeviceContext4*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void),
-    copy_resource : Proc(ID3D11DeviceContext4*, Void*, Void*, Void),
-    update_subresource : Proc(ID3D11DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void),
-    copy_structure_count : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void*, Void),
-    clear_render_target_view : Proc(ID3D11DeviceContext4*, Void*, Float32*, Void),
-    clear_unordered_access_view_uint : Proc(ID3D11DeviceContext4*, Void*, UInt32*, Void),
-    clear_unordered_access_view_float : Proc(ID3D11DeviceContext4*, Void*, Float32*, Void),
-    clear_depth_stencil_view : Proc(ID3D11DeviceContext4*, Void*, UInt32, Float32, UInt8, Void),
-    generate_mips : Proc(ID3D11DeviceContext4*, Void*, Void),
-    set_resource_min_lod : Proc(ID3D11DeviceContext4*, Void*, Float32, Void),
-    get_resource_min_lod : Proc(ID3D11DeviceContext4*, Void*, Float32),
-    resolve_subresource : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void),
-    execute_command_list : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Foundation::BOOL, Void),
-    hs_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    hs_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void),
-    hs_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    hs_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ds_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ds_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void),
-    ds_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ds_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    cs_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    cs_set_unordered_access_views : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, Void),
-    cs_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void),
-    cs_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    cs_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    vs_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ps_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ps_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void),
-    ps_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    vs_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void),
-    ps_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ia_get_input_layout : Proc(ID3D11DeviceContext4*, Void**, Void),
-    ia_get_vertex_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ia_get_index_buffer : Proc(ID3D11DeviceContext4*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void),
-    gs_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    gs_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void),
-    ia_get_primitive_topology : Proc(ID3D11DeviceContext4*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void),
-    vs_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    vs_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    get_predication : Proc(ID3D11DeviceContext4*, Void**, Win32cr::Foundation::BOOL*, Void),
-    gs_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    gs_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    om_get_render_targets : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void**, Void),
-    om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void),
-    om_get_blend_state : Proc(ID3D11DeviceContext4*, Void**, Float32*, UInt32*, Void),
-    om_get_depth_stencil_state : Proc(ID3D11DeviceContext4*, Void**, UInt32*, Void),
-    so_get_targets : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void),
-    rs_get_state : Proc(ID3D11DeviceContext4*, Void**, Void),
-    rs_get_viewports : Proc(ID3D11DeviceContext4*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void),
-    rs_get_scissor_rects : Proc(ID3D11DeviceContext4*, UInt32*, Win32cr::Foundation::RECT*, Void),
-    hs_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    hs_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void),
-    hs_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    hs_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ds_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ds_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void),
-    ds_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    ds_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    cs_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    cs_get_unordered_access_views : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    cs_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void),
-    cs_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    cs_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void),
-    clear_state : Proc(ID3D11DeviceContext4*, Void),
-    flush : Proc(ID3D11DeviceContext4*, Void),
-    get_type : Proc(ID3D11DeviceContext4*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE),
-    get_context_flags : Proc(ID3D11DeviceContext4*, UInt32),
-    finish_command_list : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    copy_subresource_region1 : Proc(ID3D11DeviceContext4*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, UInt32, Void),
-    update_subresource1 : Proc(ID3D11DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, UInt32, Void),
-    discard_resource : Proc(ID3D11DeviceContext4*, Void*, Void),
-    discard_view : Proc(ID3D11DeviceContext4*, Void*, Void),
-    vs_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    hs_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ds_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    gs_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ps_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    cs_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    vs_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    hs_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ds_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    gs_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    ps_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    cs_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void),
-    swap_device_context_state : Proc(ID3D11DeviceContext4*, Void*, Void**, Void),
-    clear_view : Proc(ID3D11DeviceContext4*, Void*, Float32*, Win32cr::Foundation::RECT*, UInt32, Void),
-    discard_view1 : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Foundation::RECT*, UInt32, Void),
-    update_tile_mappings : Proc(ID3D11DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, UInt32*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_tile_mappings : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, UInt32, Win32cr::Foundation::HRESULT),
-    copy_tiles : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt64, UInt32, Void),
-    update_tiles : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, Void),
-    resize_tile_pool : Proc(ID3D11DeviceContext4*, Void*, UInt64, Win32cr::Foundation::HRESULT),
-    tiled_resource_barrier : Proc(ID3D11DeviceContext4*, Void*, Void*, Void),
-    is_annotation_enabled : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::BOOL),
-    set_marker_int : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::PWSTR, Int32, Void),
-    begin_event_int : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::PWSTR, Int32, Void),
-    end_event : Proc(ID3D11DeviceContext4*, Void),
-    flush1 : Proc(ID3D11DeviceContext4*, Win32cr::Graphics::Direct3D11::D3D11_CONTEXT_TYPE, Win32cr::Foundation::HANDLE, Void),
-    set_hardware_protection_state : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::BOOL, Void),
-    get_hardware_protection_state : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::BOOL*, Void),
-    signal : Proc(ID3D11DeviceContext4*, Void*, UInt64, Win32cr::Foundation::HRESULT),
-    wait : Proc(ID3D11DeviceContext4*, Void*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11DeviceContext4Vtable
+    getter query_interface : Proc(ID3D11DeviceContext4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11DeviceContext4*, UInt32)
+    getter release : Proc(ID3D11DeviceContext4*, UInt32)
+    getter get_device : Proc(ID3D11DeviceContext4*, Void**, Void)
+    getter get_private_data : Proc(ID3D11DeviceContext4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11DeviceContext4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11DeviceContext4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter vs_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ps_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void)
+    getter ps_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter vs_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void)
+    getter draw_indexed : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Int32, Void)
+    getter draw : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void)
+    getter map : Proc(ID3D11DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAP, UInt32, Win32cr::Graphics::Direct3D11::D3D11_MAPPED_SUBRESOURCE*, Win32cr::Foundation::HRESULT)
+    getter unmap : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void)
+    getter ps_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ia_set_input_layout : Proc(ID3D11DeviceContext4*, Void*, Void)
+    getter ia_set_vertex_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_set_index_buffer : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Void)
+    getter draw_indexed_instanced : Proc(ID3D11DeviceContext4*, UInt32, UInt32, UInt32, Int32, UInt32, Void)
+    getter draw_instanced : Proc(ID3D11DeviceContext4*, UInt32, UInt32, UInt32, UInt32, Void)
+    getter gs_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter gs_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void)
+    getter ia_set_primitive_topology : Proc(ID3D11DeviceContext4*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY, Void)
+    getter vs_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter vs_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter begin__ : Proc(ID3D11DeviceContext4*, Void*, Void)
+    getter end__ : Proc(ID3D11DeviceContext4*, Void*, Void)
+    getter get_data : Proc(ID3D11DeviceContext4*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_predication : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter gs_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter gs_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter om_set_render_targets : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void*, Void)
+    getter om_set_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter om_set_blend_state : Proc(ID3D11DeviceContext4*, Void*, Float32*, UInt32, Void)
+    getter om_set_depth_stencil_state : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void)
+    getter so_set_targets : Proc(ID3D11DeviceContext4*, UInt32, Void**, UInt32*, Void)
+    getter draw_auto : Proc(ID3D11DeviceContext4*, Void)
+    getter draw_indexed_instanced_indirect : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void)
+    getter draw_instanced_indirect : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void)
+    getter dispatch : Proc(ID3D11DeviceContext4*, UInt32, UInt32, UInt32, Void)
+    getter dispatch_indirect : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void)
+    getter rs_set_state : Proc(ID3D11DeviceContext4*, Void*, Void)
+    getter rs_set_viewports : Proc(ID3D11DeviceContext4*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_set_scissor_rects : Proc(ID3D11DeviceContext4*, UInt32, Win32cr::Foundation::RECT*, Void)
+    getter copy_subresource_region : Proc(ID3D11DeviceContext4*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
+    getter copy_resource : Proc(ID3D11DeviceContext4*, Void*, Void*, Void)
+    getter update_subresource : Proc(ID3D11DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void)
+    getter copy_structure_count : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void*, Void)
+    getter clear_render_target_view : Proc(ID3D11DeviceContext4*, Void*, Float32*, Void)
+    getter clear_unordered_access_view_uint : Proc(ID3D11DeviceContext4*, Void*, UInt32*, Void)
+    getter clear_unordered_access_view_float : Proc(ID3D11DeviceContext4*, Void*, Float32*, Void)
+    getter clear_depth_stencil_view : Proc(ID3D11DeviceContext4*, Void*, UInt32, Float32, UInt8, Void)
+    getter generate_mips : Proc(ID3D11DeviceContext4*, Void*, Void)
+    getter set_resource_min_lod : Proc(ID3D11DeviceContext4*, Void*, Float32, Void)
+    getter get_resource_min_lod : Proc(ID3D11DeviceContext4*, Void*, Float32)
+    getter resolve_subresource : Proc(ID3D11DeviceContext4*, Void*, UInt32, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Void)
+    getter execute_command_list : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter hs_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter hs_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void)
+    getter hs_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter hs_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ds_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void)
+    getter ds_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ds_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter cs_set_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter cs_set_unordered_access_views : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, Void)
+    getter cs_set_shader : Proc(ID3D11DeviceContext4*, Void*, Void**, UInt32, Void)
+    getter cs_set_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter cs_set_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter vs_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ps_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void)
+    getter ps_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter vs_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void)
+    getter ps_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ia_get_input_layout : Proc(ID3D11DeviceContext4*, Void**, Void)
+    getter ia_get_vertex_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ia_get_index_buffer : Proc(ID3D11DeviceContext4*, Void**, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT*, UInt32*, Void)
+    getter gs_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter gs_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void)
+    getter ia_get_primitive_topology : Proc(ID3D11DeviceContext4*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY*, Void)
+    getter vs_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter vs_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter get_predication : Proc(ID3D11DeviceContext4*, Void**, Win32cr::Foundation::BOOL*, Void)
+    getter gs_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter gs_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter om_get_render_targets : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void**, Void)
+    getter om_get_render_targets_and_unordered_access_views : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void**, UInt32, UInt32, Void**, Void)
+    getter om_get_blend_state : Proc(ID3D11DeviceContext4*, Void**, Float32*, UInt32*, Void)
+    getter om_get_depth_stencil_state : Proc(ID3D11DeviceContext4*, Void**, UInt32*, Void)
+    getter so_get_targets : Proc(ID3D11DeviceContext4*, UInt32, Void**, Void)
+    getter rs_get_state : Proc(ID3D11DeviceContext4*, Void**, Void)
+    getter rs_get_viewports : Proc(ID3D11DeviceContext4*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_VIEWPORT*, Void)
+    getter rs_get_scissor_rects : Proc(ID3D11DeviceContext4*, UInt32*, Win32cr::Foundation::RECT*, Void)
+    getter hs_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter hs_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void)
+    getter hs_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter hs_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ds_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void)
+    getter ds_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter ds_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader_resources : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter cs_get_unordered_access_views : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter cs_get_shader : Proc(ID3D11DeviceContext4*, Void**, Void**, UInt32*, Void)
+    getter cs_get_samplers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter cs_get_constant_buffers : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, Void)
+    getter clear_state : Proc(ID3D11DeviceContext4*, Void)
+    getter flush : Proc(ID3D11DeviceContext4*, Void)
+    getter get_type : Proc(ID3D11DeviceContext4*, Win32cr::Graphics::Direct3D11::D3D11_DEVICE_CONTEXT_TYPE)
+    getter get_context_flags : Proc(ID3D11DeviceContext4*, UInt32)
+    getter finish_command_list : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_subresource_region1 : Proc(ID3D11DeviceContext4*, Void*, UInt32, UInt32, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, UInt32, Void)
+    getter update_subresource1 : Proc(ID3D11DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, UInt32, Void)
+    getter discard_resource : Proc(ID3D11DeviceContext4*, Void*, Void)
+    getter discard_view : Proc(ID3D11DeviceContext4*, Void*, Void)
+    getter vs_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter hs_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ds_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter gs_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ps_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter cs_set_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter vs_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter hs_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ds_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter gs_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter ps_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter cs_get_constant_buffers1 : Proc(ID3D11DeviceContext4*, UInt32, UInt32, Void**, UInt32*, UInt32*, Void)
+    getter swap_device_context_state : Proc(ID3D11DeviceContext4*, Void*, Void**, Void)
+    getter clear_view : Proc(ID3D11DeviceContext4*, Void*, Float32*, Win32cr::Foundation::RECT*, UInt32, Void)
+    getter discard_view1 : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Foundation::RECT*, UInt32, Void)
+    getter update_tile_mappings : Proc(ID3D11DeviceContext4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, UInt32*, UInt32*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_tile_mappings : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_tiles : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt64, UInt32, Void)
+    getter update_tiles : Proc(ID3D11DeviceContext4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_TILED_RESOURCE_COORDINATE*, Win32cr::Graphics::Direct3D11::D3D11_TILE_REGION_SIZE*, Void*, UInt32, Void)
+    getter resize_tile_pool : Proc(ID3D11DeviceContext4*, Void*, UInt64, Win32cr::Foundation::HRESULT)
+    getter tiled_resource_barrier : Proc(ID3D11DeviceContext4*, Void*, Void*, Void)
+    getter is_annotation_enabled : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::BOOL)
+    getter set_marker_int : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::PWSTR, Int32, Void)
+    getter begin_event_int : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::PWSTR, Int32, Void)
+    getter end_event : Proc(ID3D11DeviceContext4*, Void)
+    getter flush1 : Proc(ID3D11DeviceContext4*, Win32cr::Graphics::Direct3D11::D3D11_CONTEXT_TYPE, Win32cr::Foundation::HANDLE, Void)
+    getter set_hardware_protection_state : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::BOOL, Void)
+    getter get_hardware_protection_state : Proc(ID3D11DeviceContext4*, Win32cr::Foundation::BOOL*, Void)
+    getter signal : Proc(ID3D11DeviceContext4*, Void*, UInt64, Win32cr::Foundation::HRESULT)
+    getter wait : Proc(ID3D11DeviceContext4*, Void*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @vs_set_constant_buffers, @ps_set_shader_resources, @ps_set_shader, @ps_set_samplers, @vs_set_shader, @draw_indexed, @draw, @map, @unmap, @ps_set_constant_buffers, @ia_set_input_layout, @ia_set_vertex_buffers, @ia_set_index_buffer, @draw_indexed_instanced, @draw_instanced, @gs_set_constant_buffers, @gs_set_shader, @ia_set_primitive_topology, @vs_set_shader_resources, @vs_set_samplers, @begin__, @end__, @get_data, @set_predication, @gs_set_shader_resources, @gs_set_samplers, @om_set_render_targets, @om_set_render_targets_and_unordered_access_views, @om_set_blend_state, @om_set_depth_stencil_state, @so_set_targets, @draw_auto, @draw_indexed_instanced_indirect, @draw_instanced_indirect, @dispatch, @dispatch_indirect, @rs_set_state, @rs_set_viewports, @rs_set_scissor_rects, @copy_subresource_region, @copy_resource, @update_subresource, @copy_structure_count, @clear_render_target_view, @clear_unordered_access_view_uint, @clear_unordered_access_view_float, @clear_depth_stencil_view, @generate_mips, @set_resource_min_lod, @get_resource_min_lod, @resolve_subresource, @execute_command_list, @hs_set_shader_resources, @hs_set_shader, @hs_set_samplers, @hs_set_constant_buffers, @ds_set_shader_resources, @ds_set_shader, @ds_set_samplers, @ds_set_constant_buffers, @cs_set_shader_resources, @cs_set_unordered_access_views, @cs_set_shader, @cs_set_samplers, @cs_set_constant_buffers, @vs_get_constant_buffers, @ps_get_shader_resources, @ps_get_shader, @ps_get_samplers, @vs_get_shader, @ps_get_constant_buffers, @ia_get_input_layout, @ia_get_vertex_buffers, @ia_get_index_buffer, @gs_get_constant_buffers, @gs_get_shader, @ia_get_primitive_topology, @vs_get_shader_resources, @vs_get_samplers, @get_predication, @gs_get_shader_resources, @gs_get_samplers, @om_get_render_targets, @om_get_render_targets_and_unordered_access_views, @om_get_blend_state, @om_get_depth_stencil_state, @so_get_targets, @rs_get_state, @rs_get_viewports, @rs_get_scissor_rects, @hs_get_shader_resources, @hs_get_shader, @hs_get_samplers, @hs_get_constant_buffers, @ds_get_shader_resources, @ds_get_shader, @ds_get_samplers, @ds_get_constant_buffers, @cs_get_shader_resources, @cs_get_unordered_access_views, @cs_get_shader, @cs_get_samplers, @cs_get_constant_buffers, @clear_state, @flush, @get_type, @get_context_flags, @finish_command_list, @copy_subresource_region1, @update_subresource1, @discard_resource, @discard_view, @vs_set_constant_buffers1, @hs_set_constant_buffers1, @ds_set_constant_buffers1, @gs_set_constant_buffers1, @ps_set_constant_buffers1, @cs_set_constant_buffers1, @vs_get_constant_buffers1, @hs_get_constant_buffers1, @ds_get_constant_buffers1, @gs_get_constant_buffers1, @ps_get_constant_buffers1, @cs_get_constant_buffers1, @swap_device_context_state, @clear_view, @discard_view1, @update_tile_mappings, @copy_tile_mappings, @copy_tiles, @update_tiles, @resize_tile_pool, @tiled_resource_barrier, @is_annotation_enabled, @set_marker_int, @begin_event_int, @end_event, @flush1, @set_hardware_protection_state, @get_hardware_protection_state, @signal, @wait)
+    end
+  end
 
   @[Extern]
-  record ID3D11DeviceContext4, lpVtbl : ID3D11DeviceContext4Vtable* do
+  struct ID3D11DeviceContext4
     GUID = LibC::GUID.new(0x917600da_u32, 0xf58c_u16, 0x4c33_u16, StaticArray[0x98_u8, 0xd8_u8, 0x3e_u8, 0x15_u8, 0xb3_u8, 0x90_u8, 0xfa_u8, 0x24_u8])
+    getter lpVtbl : ID3D11DeviceContext4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11DeviceContext4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11900,78 +12172,82 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Device3Vtable,
-    query_interface : Proc(ID3D11Device3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Device3*, UInt32),
-    release : Proc(ID3D11Device3*, UInt32),
-    create_buffer : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture1_d : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture2_d : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_view : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_input_layout : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader_with_stream_output : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_hull_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_domain_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compute_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_class_linkage : Proc(ID3D11Device3*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_state : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_sampler_state : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_query : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_predicate : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_counter : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_deferred_context : Proc(ID3D11Device3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource : Proc(ID3D11Device3*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_format_support : Proc(ID3D11Device3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    check_multisample_quality_levels : Proc(ID3D11Device3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    check_counter_info : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void),
-    check_counter : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(ID3D11Device3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Device3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Device3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_feature_level : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL),
-    get_creation_flags : Proc(ID3D11Device3*, UInt32),
-    get_device_removed_reason : Proc(ID3D11Device3*, Win32cr::Foundation::HRESULT),
-    get_immediate_context : Proc(ID3D11Device3*, Void**, Void),
-    set_exception_mode : Proc(ID3D11Device3*, UInt32, Win32cr::Foundation::HRESULT),
-    get_exception_mode : Proc(ID3D11Device3*, UInt32),
-    get_immediate_context1 : Proc(ID3D11Device3*, Void**, Void),
-    create_deferred_context1 : Proc(ID3D11Device3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_state : Proc(ID3D11Device3*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource1 : Proc(ID3D11Device3*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource_by_name : Proc(ID3D11Device3*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_immediate_context2 : Proc(ID3D11Device3*, Void**, Void),
-    create_deferred_context2 : Proc(ID3D11Device3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_resource_tiling : Proc(ID3D11Device3*, Void*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_PACKED_MIP_DESC*, Win32cr::Graphics::Direct3D11::D3D11_TILE_SHAPE*, UInt32*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_TILING*, Void),
-    check_multisample_quality_levels1 : Proc(ID3D11Device3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    create_texture2_d1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state2 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC2*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view1 : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view1 : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view1 : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_query1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    get_immediate_context3 : Proc(ID3D11Device3*, Void**, Void),
-    create_deferred_context3 : Proc(ID3D11Device3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    write_to_subresource : Proc(ID3D11Device3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void),
-    read_from_subresource : Proc(ID3D11Device3*, Void*, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
-
+  struct ID3D11Device3Vtable
+    getter query_interface : Proc(ID3D11Device3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Device3*, UInt32)
+    getter release : Proc(ID3D11Device3*, UInt32)
+    getter create_buffer : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture1_d : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_view : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_input_layout : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader_with_stream_output : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hull_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_domain_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compute_shader : Proc(ID3D11Device3*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_linkage : Proc(ID3D11Device3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_state : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sampler_state : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_predicate : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_counter : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_deferred_context : Proc(ID3D11Device3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource : Proc(ID3D11Device3*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_format_support : Proc(ID3D11Device3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_multisample_quality_levels : Proc(ID3D11Device3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_counter_info : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void)
+    getter check_counter : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(ID3D11Device3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Device3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Device3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_feature_level : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL)
+    getter get_creation_flags : Proc(ID3D11Device3*, UInt32)
+    getter get_device_removed_reason : Proc(ID3D11Device3*, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context : Proc(ID3D11Device3*, Void**, Void)
+    getter set_exception_mode : Proc(ID3D11Device3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_exception_mode : Proc(ID3D11Device3*, UInt32)
+    getter get_immediate_context1 : Proc(ID3D11Device3*, Void**, Void)
+    getter create_deferred_context1 : Proc(ID3D11Device3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_state : Proc(ID3D11Device3*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource1 : Proc(ID3D11Device3*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource_by_name : Proc(ID3D11Device3*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context2 : Proc(ID3D11Device3*, Void**, Void)
+    getter create_deferred_context2 : Proc(ID3D11Device3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_resource_tiling : Proc(ID3D11Device3*, Void*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_PACKED_MIP_DESC*, Win32cr::Graphics::Direct3D11::D3D11_TILE_SHAPE*, UInt32*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_TILING*, Void)
+    getter check_multisample_quality_levels1 : Proc(ID3D11Device3*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state2 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view1 : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view1 : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view1 : Proc(ID3D11Device3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query1 : Proc(ID3D11Device3*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context3 : Proc(ID3D11Device3*, Void**, Void)
+    getter create_deferred_context3 : Proc(ID3D11Device3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter write_to_subresource : Proc(ID3D11Device3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void)
+    getter read_from_subresource : Proc(ID3D11Device3*, Void*, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
+    def initialize(@query_interface, @add_ref, @release, @create_buffer, @create_texture1_d, @create_texture2_d, @create_texture3_d, @create_shader_resource_view, @create_unordered_access_view, @create_render_target_view, @create_depth_stencil_view, @create_input_layout, @create_vertex_shader, @create_geometry_shader, @create_geometry_shader_with_stream_output, @create_pixel_shader, @create_hull_shader, @create_domain_shader, @create_compute_shader, @create_class_linkage, @create_blend_state, @create_depth_stencil_state, @create_rasterizer_state, @create_sampler_state, @create_query, @create_predicate, @create_counter, @create_deferred_context, @open_shared_resource, @check_format_support, @check_multisample_quality_levels, @check_counter_info, @check_counter, @check_feature_support, @get_private_data, @set_private_data, @set_private_data_interface, @get_feature_level, @get_creation_flags, @get_device_removed_reason, @get_immediate_context, @set_exception_mode, @get_exception_mode, @get_immediate_context1, @create_deferred_context1, @create_blend_state1, @create_rasterizer_state1, @create_device_context_state, @open_shared_resource1, @open_shared_resource_by_name, @get_immediate_context2, @create_deferred_context2, @get_resource_tiling, @check_multisample_quality_levels1, @create_texture2_d1, @create_texture3_d1, @create_rasterizer_state2, @create_shader_resource_view1, @create_unordered_access_view1, @create_render_target_view1, @create_query1, @get_immediate_context3, @create_deferred_context3, @write_to_subresource, @read_from_subresource)
+    end
+  end
 
   @[Extern]
-  record ID3D11Device3, lpVtbl : ID3D11Device3Vtable* do
+  struct ID3D11Device3
     GUID = LibC::GUID.new(0xa05c8c37_u32, 0xd2c6_u16, 0x4732_u16, StaticArray[0xb3_u8, 0xa0_u8, 0x9c_u8, 0xe0_u8, 0xb0_u8, 0xdc_u8, 0x9a_u8, 0xe6_u8])
+    getter lpVtbl : ID3D11Device3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Device3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12171,80 +12447,84 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Device4Vtable,
-    query_interface : Proc(ID3D11Device4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Device4*, UInt32),
-    release : Proc(ID3D11Device4*, UInt32),
-    create_buffer : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture1_d : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture2_d : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_view : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_input_layout : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader_with_stream_output : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_hull_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_domain_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compute_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_class_linkage : Proc(ID3D11Device4*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_state : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_sampler_state : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_query : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_predicate : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_counter : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_deferred_context : Proc(ID3D11Device4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource : Proc(ID3D11Device4*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_format_support : Proc(ID3D11Device4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    check_multisample_quality_levels : Proc(ID3D11Device4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    check_counter_info : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void),
-    check_counter : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(ID3D11Device4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Device4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Device4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_feature_level : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL),
-    get_creation_flags : Proc(ID3D11Device4*, UInt32),
-    get_device_removed_reason : Proc(ID3D11Device4*, Win32cr::Foundation::HRESULT),
-    get_immediate_context : Proc(ID3D11Device4*, Void**, Void),
-    set_exception_mode : Proc(ID3D11Device4*, UInt32, Win32cr::Foundation::HRESULT),
-    get_exception_mode : Proc(ID3D11Device4*, UInt32),
-    get_immediate_context1 : Proc(ID3D11Device4*, Void**, Void),
-    create_deferred_context1 : Proc(ID3D11Device4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_state : Proc(ID3D11Device4*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource1 : Proc(ID3D11Device4*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource_by_name : Proc(ID3D11Device4*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_immediate_context2 : Proc(ID3D11Device4*, Void**, Void),
-    create_deferred_context2 : Proc(ID3D11Device4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_resource_tiling : Proc(ID3D11Device4*, Void*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_PACKED_MIP_DESC*, Win32cr::Graphics::Direct3D11::D3D11_TILE_SHAPE*, UInt32*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_TILING*, Void),
-    check_multisample_quality_levels1 : Proc(ID3D11Device4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    create_texture2_d1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state2 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC2*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view1 : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view1 : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view1 : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_query1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    get_immediate_context3 : Proc(ID3D11Device4*, Void**, Void),
-    create_deferred_context3 : Proc(ID3D11Device4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    write_to_subresource : Proc(ID3D11Device4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void),
-    read_from_subresource : Proc(ID3D11Device4*, Void*, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void),
-    register_device_removed_event : Proc(ID3D11Device4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_device_removed : Proc(ID3D11Device4*, UInt32, Void)
-
+  struct ID3D11Device4Vtable
+    getter query_interface : Proc(ID3D11Device4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Device4*, UInt32)
+    getter release : Proc(ID3D11Device4*, UInt32)
+    getter create_buffer : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture1_d : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_view : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_input_layout : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader_with_stream_output : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hull_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_domain_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compute_shader : Proc(ID3D11Device4*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_linkage : Proc(ID3D11Device4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_state : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sampler_state : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_predicate : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_counter : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_deferred_context : Proc(ID3D11Device4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource : Proc(ID3D11Device4*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_format_support : Proc(ID3D11Device4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_multisample_quality_levels : Proc(ID3D11Device4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_counter_info : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void)
+    getter check_counter : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(ID3D11Device4*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Device4*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Device4*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_feature_level : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL)
+    getter get_creation_flags : Proc(ID3D11Device4*, UInt32)
+    getter get_device_removed_reason : Proc(ID3D11Device4*, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context : Proc(ID3D11Device4*, Void**, Void)
+    getter set_exception_mode : Proc(ID3D11Device4*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_exception_mode : Proc(ID3D11Device4*, UInt32)
+    getter get_immediate_context1 : Proc(ID3D11Device4*, Void**, Void)
+    getter create_deferred_context1 : Proc(ID3D11Device4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_state : Proc(ID3D11Device4*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource1 : Proc(ID3D11Device4*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource_by_name : Proc(ID3D11Device4*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context2 : Proc(ID3D11Device4*, Void**, Void)
+    getter create_deferred_context2 : Proc(ID3D11Device4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_resource_tiling : Proc(ID3D11Device4*, Void*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_PACKED_MIP_DESC*, Win32cr::Graphics::Direct3D11::D3D11_TILE_SHAPE*, UInt32*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_TILING*, Void)
+    getter check_multisample_quality_levels1 : Proc(ID3D11Device4*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state2 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view1 : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view1 : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view1 : Proc(ID3D11Device4*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query1 : Proc(ID3D11Device4*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context3 : Proc(ID3D11Device4*, Void**, Void)
+    getter create_deferred_context3 : Proc(ID3D11Device4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter write_to_subresource : Proc(ID3D11Device4*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void)
+    getter read_from_subresource : Proc(ID3D11Device4*, Void*, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
+    getter register_device_removed_event : Proc(ID3D11Device4*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_device_removed : Proc(ID3D11Device4*, UInt32, Void)
+    def initialize(@query_interface, @add_ref, @release, @create_buffer, @create_texture1_d, @create_texture2_d, @create_texture3_d, @create_shader_resource_view, @create_unordered_access_view, @create_render_target_view, @create_depth_stencil_view, @create_input_layout, @create_vertex_shader, @create_geometry_shader, @create_geometry_shader_with_stream_output, @create_pixel_shader, @create_hull_shader, @create_domain_shader, @create_compute_shader, @create_class_linkage, @create_blend_state, @create_depth_stencil_state, @create_rasterizer_state, @create_sampler_state, @create_query, @create_predicate, @create_counter, @create_deferred_context, @open_shared_resource, @check_format_support, @check_multisample_quality_levels, @check_counter_info, @check_counter, @check_feature_support, @get_private_data, @set_private_data, @set_private_data_interface, @get_feature_level, @get_creation_flags, @get_device_removed_reason, @get_immediate_context, @set_exception_mode, @get_exception_mode, @get_immediate_context1, @create_deferred_context1, @create_blend_state1, @create_rasterizer_state1, @create_device_context_state, @open_shared_resource1, @open_shared_resource_by_name, @get_immediate_context2, @create_deferred_context2, @get_resource_tiling, @check_multisample_quality_levels1, @create_texture2_d1, @create_texture3_d1, @create_rasterizer_state2, @create_shader_resource_view1, @create_unordered_access_view1, @create_render_target_view1, @create_query1, @get_immediate_context3, @create_deferred_context3, @write_to_subresource, @read_from_subresource, @register_device_removed_event, @unregister_device_removed)
+    end
+  end
 
   @[Extern]
-  record ID3D11Device4, lpVtbl : ID3D11Device4Vtable* do
+  struct ID3D11Device4
     GUID = LibC::GUID.new(0x8992ab71_u32, 0x2e6_u16, 0x4b8d_u16, StaticArray[0xba_u8, 0x48_u8, 0xb0_u8, 0x56_u8, 0xdc_u8, 0xda_u8, 0x42_u8, 0xc4_u8])
+    getter lpVtbl : ID3D11Device4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Device4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12450,82 +12730,86 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11Device5Vtable,
-    query_interface : Proc(ID3D11Device5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Device5*, UInt32),
-    release : Proc(ID3D11Device5*, UInt32),
-    create_buffer : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture1_d : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture2_d : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_view : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_input_layout : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    create_vertex_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_geometry_shader_with_stream_output : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_pixel_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_hull_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_domain_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_compute_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_class_linkage : Proc(ID3D11Device5*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_depth_stencil_state : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_sampler_state : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_query : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_predicate : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_counter : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_deferred_context : Proc(ID3D11Device5*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource : Proc(ID3D11Device5*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    check_format_support : Proc(ID3D11Device5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT),
-    check_multisample_quality_levels : Proc(ID3D11Device5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    check_counter_info : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void),
-    check_counter : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_private_data : Proc(ID3D11Device5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11Device5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11Device5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_feature_level : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL),
-    get_creation_flags : Proc(ID3D11Device5*, UInt32),
-    get_device_removed_reason : Proc(ID3D11Device5*, Win32cr::Foundation::HRESULT),
-    get_immediate_context : Proc(ID3D11Device5*, Void**, Void),
-    set_exception_mode : Proc(ID3D11Device5*, UInt32, Win32cr::Foundation::HRESULT),
-    get_exception_mode : Proc(ID3D11Device5*, UInt32),
-    get_immediate_context1 : Proc(ID3D11Device5*, Void**, Void),
-    create_deferred_context1 : Proc(ID3D11Device5*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_state1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_device_context_state : Proc(ID3D11Device5*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource1 : Proc(ID3D11Device5*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    open_shared_resource_by_name : Proc(ID3D11Device5*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_immediate_context2 : Proc(ID3D11Device5*, Void**, Void),
-    create_deferred_context2 : Proc(ID3D11Device5*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_resource_tiling : Proc(ID3D11Device5*, Void*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_PACKED_MIP_DESC*, Win32cr::Graphics::Direct3D11::D3D11_TILE_SHAPE*, UInt32*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_TILING*, Void),
-    check_multisample_quality_levels1 : Proc(ID3D11Device5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    create_texture2_d1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_texture3_d1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT),
-    create_rasterizer_state2 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC2*, Void**, Win32cr::Foundation::HRESULT),
-    create_shader_resource_view1 : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_unordered_access_view1 : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_render_target_view1 : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    create_query1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC1*, Void**, Win32cr::Foundation::HRESULT),
-    get_immediate_context3 : Proc(ID3D11Device5*, Void**, Void),
-    create_deferred_context3 : Proc(ID3D11Device5*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    write_to_subresource : Proc(ID3D11Device5*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void),
-    read_from_subresource : Proc(ID3D11Device5*, Void*, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void),
-    register_device_removed_event : Proc(ID3D11Device5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT),
-    unregister_device_removed : Proc(ID3D11Device5*, UInt32, Void),
-    open_shared_fence : Proc(ID3D11Device5*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_fence : Proc(ID3D11Device5*, UInt64, Win32cr::Graphics::Direct3D11::D3D11_FENCE_FLAG, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11Device5Vtable
+    getter query_interface : Proc(ID3D11Device5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Device5*, UInt32)
+    getter release : Proc(ID3D11Device5*, UInt32)
+    getter create_buffer : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_BUFFER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture1_d : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE1D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_view : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_input_layout : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_INPUT_ELEMENT_DESC*, UInt32, Void*, LibC::UIntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_vertex_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_geometry_shader_with_stream_output : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Win32cr::Graphics::Direct3D11::D3D11_SO_DECLARATION_ENTRY*, UInt32, UInt32*, UInt32, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_pixel_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hull_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_domain_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_compute_shader : Proc(ID3D11Device5*, Void*, LibC::UIntPtrT, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_class_linkage : Proc(ID3D11Device5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_depth_stencil_state : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_DEPTH_STENCIL_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_sampler_state : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_SAMPLER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_predicate : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_counter : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_deferred_context : Proc(ID3D11Device5*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource : Proc(ID3D11Device5*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_format_support : Proc(ID3D11Device5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_multisample_quality_levels : Proc(ID3D11Device5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_counter_info : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_INFO*, Void)
+    getter check_counter : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_COUNTER_TYPE*, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_private_data : Proc(ID3D11Device5*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11Device5*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11Device5*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_feature_level : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL)
+    getter get_creation_flags : Proc(ID3D11Device5*, UInt32)
+    getter get_device_removed_reason : Proc(ID3D11Device5*, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context : Proc(ID3D11Device5*, Void**, Void)
+    getter set_exception_mode : Proc(ID3D11Device5*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_exception_mode : Proc(ID3D11Device5*, UInt32)
+    getter get_immediate_context1 : Proc(ID3D11Device5*, Void**, Void)
+    getter create_deferred_context1 : Proc(ID3D11Device5*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_state1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_BLEND_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_device_context_state : Proc(ID3D11Device5*, UInt32, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, UInt32, UInt32, LibC::GUID*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource1 : Proc(ID3D11Device5*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter open_shared_resource_by_name : Proc(ID3D11Device5*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context2 : Proc(ID3D11Device5*, Void**, Void)
+    getter create_deferred_context2 : Proc(ID3D11Device5*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_resource_tiling : Proc(ID3D11Device5*, Void*, UInt32*, Win32cr::Graphics::Direct3D11::D3D11_PACKED_MIP_DESC*, Win32cr::Graphics::Direct3D11::D3D11_TILE_SHAPE*, UInt32*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_TILING*, Void)
+    getter check_multisample_quality_levels1 : Proc(ID3D11Device5*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_texture2_d1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE2D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_texture3_d1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_TEXTURE3D_DESC1*, Win32cr::Graphics::Direct3D11::D3D11_SUBRESOURCE_DATA*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rasterizer_state2 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_RASTERIZER_DESC2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shader_resource_view1 : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_RESOURCE_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_unordered_access_view1 : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_UNORDERED_ACCESS_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_render_target_view1 : Proc(ID3D11Device5*, Void*, Win32cr::Graphics::Direct3D11::D3D11_RENDER_TARGET_VIEW_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_query1 : Proc(ID3D11Device5*, Win32cr::Graphics::Direct3D11::D3D11_QUERY_DESC1*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_immediate_context3 : Proc(ID3D11Device5*, Void**, Void)
+    getter create_deferred_context3 : Proc(ID3D11Device5*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter write_to_subresource : Proc(ID3D11Device5*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void*, UInt32, UInt32, Void)
+    getter read_from_subresource : Proc(ID3D11Device5*, Void*, UInt32, UInt32, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_BOX*, Void)
+    getter register_device_removed_event : Proc(ID3D11Device5*, Win32cr::Foundation::HANDLE, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unregister_device_removed : Proc(ID3D11Device5*, UInt32, Void)
+    getter open_shared_fence : Proc(ID3D11Device5*, Win32cr::Foundation::HANDLE, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_fence : Proc(ID3D11Device5*, UInt64, Win32cr::Graphics::Direct3D11::D3D11_FENCE_FLAG, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_buffer, @create_texture1_d, @create_texture2_d, @create_texture3_d, @create_shader_resource_view, @create_unordered_access_view, @create_render_target_view, @create_depth_stencil_view, @create_input_layout, @create_vertex_shader, @create_geometry_shader, @create_geometry_shader_with_stream_output, @create_pixel_shader, @create_hull_shader, @create_domain_shader, @create_compute_shader, @create_class_linkage, @create_blend_state, @create_depth_stencil_state, @create_rasterizer_state, @create_sampler_state, @create_query, @create_predicate, @create_counter, @create_deferred_context, @open_shared_resource, @check_format_support, @check_multisample_quality_levels, @check_counter_info, @check_counter, @check_feature_support, @get_private_data, @set_private_data, @set_private_data_interface, @get_feature_level, @get_creation_flags, @get_device_removed_reason, @get_immediate_context, @set_exception_mode, @get_exception_mode, @get_immediate_context1, @create_deferred_context1, @create_blend_state1, @create_rasterizer_state1, @create_device_context_state, @open_shared_resource1, @open_shared_resource_by_name, @get_immediate_context2, @create_deferred_context2, @get_resource_tiling, @check_multisample_quality_levels1, @create_texture2_d1, @create_texture3_d1, @create_rasterizer_state2, @create_shader_resource_view1, @create_unordered_access_view1, @create_render_target_view1, @create_query1, @get_immediate_context3, @create_deferred_context3, @write_to_subresource, @read_from_subresource, @register_device_removed_event, @unregister_device_removed, @open_shared_fence, @create_fence)
+    end
+  end
 
   @[Extern]
-  record ID3D11Device5, lpVtbl : ID3D11Device5Vtable* do
+  struct ID3D11Device5
     GUID = LibC::GUID.new(0x8ffde202_u32, 0xa0e7_u16, 0x45df_u16, StaticArray[0x9e_u8, 0x1_u8, 0xe8_u8, 0x37_u8, 0x80_u8, 0x1b_u8, 0x5e_u8, 0xa0_u8])
+    getter lpVtbl : ID3D11Device5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Device5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12737,20 +13021,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11MultithreadVtable,
-    query_interface : Proc(ID3D11Multithread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Multithread*, UInt32),
-    release : Proc(ID3D11Multithread*, UInt32),
-    enter : Proc(ID3D11Multithread*, Void),
-    leave : Proc(ID3D11Multithread*, Void),
-    set_multithread_protected : Proc(ID3D11Multithread*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL),
-    get_multithread_protected : Proc(ID3D11Multithread*, Win32cr::Foundation::BOOL)
-
+  struct ID3D11MultithreadVtable
+    getter query_interface : Proc(ID3D11Multithread*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Multithread*, UInt32)
+    getter release : Proc(ID3D11Multithread*, UInt32)
+    getter enter : Proc(ID3D11Multithread*, Void)
+    getter leave : Proc(ID3D11Multithread*, Void)
+    getter set_multithread_protected : Proc(ID3D11Multithread*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL)
+    getter get_multithread_protected : Proc(ID3D11Multithread*, Win32cr::Foundation::BOOL)
+    def initialize(@query_interface, @add_ref, @release, @enter, @leave, @set_multithread_protected, @get_multithread_protected)
+    end
+  end
 
   @[Extern]
-  record ID3D11Multithread, lpVtbl : ID3D11MultithreadVtable* do
+  struct ID3D11Multithread
     GUID = LibC::GUID.new(0x9b7e4e00_u32, 0x342c_u16, 0x4106_u16, StaticArray[0xa1_u8, 0x9f_u8, 0x4f_u8, 0x27_u8, 0x4_u8, 0xf6_u8, 0x89_u8, 0xf0_u8])
+    getter lpVtbl : ID3D11MultithreadVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Multithread*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12776,96 +13064,100 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoContext2Vtable,
-    query_interface : Proc(ID3D11VideoContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoContext2*, UInt32),
-    release : Proc(ID3D11VideoContext2*, UInt32),
-    get_device : Proc(ID3D11VideoContext2*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoContext2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoContext2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoContext2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_decoder_buffer : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    release_decoder_buffer : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, Win32cr::Foundation::HRESULT),
-    decoder_begin_frame : Proc(ID3D11VideoContext2*, Void*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    decoder_end_frame : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::HRESULT),
-    submit_decoder_buffers : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC*, Win32cr::Foundation::HRESULT),
-    decoder_extension : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_EXTENSION*, Int32),
-    video_processor_set_output_target_rect : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_output_background_color : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void),
-    video_processor_set_output_color_space : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_set_output_alpha_fill_mode : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE, UInt32, Void),
-    video_processor_set_output_constriction : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::SIZE, Void),
-    video_processor_set_output_stereo_mode : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Void),
-    video_processor_set_output_extension : Proc(ID3D11VideoContext2*, Void*, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_get_output_target_rect : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_output_background_color : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void),
-    video_processor_get_output_color_space : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_get_output_alpha_fill_mode : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE*, UInt32*, Void),
-    video_processor_get_output_constriction : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::SIZE*, Void),
-    video_processor_get_output_stereo_mode : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_output_extension : Proc(ID3D11VideoContext2*, Void*, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_set_stream_frame_format : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT, Void),
-    video_processor_set_stream_color_space : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_set_stream_output_rate : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_set_stream_source_rect : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_stream_dest_rect : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_stream_alpha : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Void),
-    video_processor_set_stream_palette : Proc(ID3D11VideoContext2*, Void*, UInt32, UInt32, UInt32*, Void),
-    video_processor_set_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_set_stream_luma_key : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Float32, Void),
-    video_processor_set_stream_stereo_format : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE, Int32, Void),
-    video_processor_set_stream_auto_processing_mode : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Void),
-    video_processor_set_stream_filter : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL, Int32, Void),
-    video_processor_set_stream_extension : Proc(ID3D11VideoContext2*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_get_stream_frame_format : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT*, Void),
-    video_processor_get_stream_color_space : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_get_stream_output_rate : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_get_stream_source_rect : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_stream_dest_rect : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_stream_alpha : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Void),
-    video_processor_get_stream_palette : Proc(ID3D11VideoContext2*, Void*, UInt32, UInt32, UInt32*, Void),
-    video_processor_get_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_get_stream_luma_key : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Float32*, Void),
-    video_processor_get_stream_stereo_format : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE*, Int32*, Void),
-    video_processor_get_stream_auto_processing_mode : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_stream_filter : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL*, Int32*, Void),
-    video_processor_get_stream_extension : Proc(ID3D11VideoContext2*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_blt : Proc(ID3D11VideoContext2*, Void*, Void*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM*, Win32cr::Foundation::HRESULT),
-    negotiate_crypto_session_key_exchange : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    encryption_blt : Proc(ID3D11VideoContext2*, Void*, Void*, Void*, UInt32, Void*, Void),
-    decryption_blt : Proc(ID3D11VideoContext2*, Void*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_ENCRYPTED_BLOCK_INFO*, UInt32, Void*, UInt32, Void*, Void),
-    start_session_key_refresh : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Void),
-    finish_session_key_refresh : Proc(ID3D11VideoContext2*, Void*, Void),
-    get_encryption_blt_key : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    negotiate_authenticated_channel_key_exchange : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    query_authenticated_channel : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    configure_authenticated_channel : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CONFIGURE_OUTPUT*, Win32cr::Foundation::HRESULT),
-    video_processor_set_stream_rotation : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION, Void),
-    video_processor_get_stream_rotation : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION*, Void),
-    submit_decoder_buffers1 : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC1*, Win32cr::Foundation::HRESULT),
-    get_data_for_new_hardware_key : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    check_crypto_session_status : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_CRYPTO_SESSION_STATUS*, Win32cr::Foundation::HRESULT),
-    decoder_enable_downsampling : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, UInt32, Win32cr::Foundation::HRESULT),
-    decoder_update_downsampling : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT),
-    video_processor_set_output_color_space1 : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void),
-    video_processor_set_output_shader_usage : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Void),
-    video_processor_get_output_color_space1 : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void),
-    video_processor_get_output_shader_usage : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_set_stream_color_space1 : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void),
-    video_processor_set_stream_mirror : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void),
-    video_processor_get_stream_color_space1 : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void),
-    video_processor_get_stream_mirror : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_behavior_hints : Proc(ID3D11VideoContext2*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM_BEHAVIOR_HINT*, UInt32*, Win32cr::Foundation::HRESULT),
-    video_processor_set_output_hdr_meta_data : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Void),
-    video_processor_get_output_hdr_meta_data : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE*, UInt32, Void*, Void),
-    video_processor_set_stream_hdr_meta_data : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Void),
-    video_processor_get_stream_hdr_meta_data : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE*, UInt32, Void*, Void)
-
+  struct ID3D11VideoContext2Vtable
+    getter query_interface : Proc(ID3D11VideoContext2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoContext2*, UInt32)
+    getter release : Proc(ID3D11VideoContext2*, UInt32)
+    getter get_device : Proc(ID3D11VideoContext2*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoContext2*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoContext2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoContext2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_decoder_buffer : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_decoder_buffer : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, Win32cr::Foundation::HRESULT)
+    getter decoder_begin_frame : Proc(ID3D11VideoContext2*, Void*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter decoder_end_frame : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::HRESULT)
+    getter submit_decoder_buffers : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC*, Win32cr::Foundation::HRESULT)
+    getter decoder_extension : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_EXTENSION*, Int32)
+    getter video_processor_set_output_target_rect : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_output_background_color : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void)
+    getter video_processor_set_output_color_space : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_set_output_alpha_fill_mode : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE, UInt32, Void)
+    getter video_processor_set_output_constriction : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::SIZE, Void)
+    getter video_processor_set_output_stereo_mode : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_set_output_extension : Proc(ID3D11VideoContext2*, Void*, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_get_output_target_rect : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_output_background_color : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void)
+    getter video_processor_get_output_color_space : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_get_output_alpha_fill_mode : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE*, UInt32*, Void)
+    getter video_processor_get_output_constriction : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::SIZE*, Void)
+    getter video_processor_get_output_stereo_mode : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_output_extension : Proc(ID3D11VideoContext2*, Void*, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_set_stream_frame_format : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT, Void)
+    getter video_processor_set_stream_color_space : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_set_stream_output_rate : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_set_stream_source_rect : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_stream_dest_rect : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_stream_alpha : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Void)
+    getter video_processor_set_stream_palette : Proc(ID3D11VideoContext2*, Void*, UInt32, UInt32, UInt32*, Void)
+    getter video_processor_set_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_set_stream_luma_key : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Float32, Void)
+    getter video_processor_set_stream_stereo_format : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE, Int32, Void)
+    getter video_processor_set_stream_auto_processing_mode : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_set_stream_filter : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL, Int32, Void)
+    getter video_processor_set_stream_extension : Proc(ID3D11VideoContext2*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_get_stream_frame_format : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT*, Void)
+    getter video_processor_get_stream_color_space : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_get_stream_output_rate : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_get_stream_source_rect : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_stream_dest_rect : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_stream_alpha : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Void)
+    getter video_processor_get_stream_palette : Proc(ID3D11VideoContext2*, Void*, UInt32, UInt32, UInt32*, Void)
+    getter video_processor_get_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_get_stream_luma_key : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Float32*, Void)
+    getter video_processor_get_stream_stereo_format : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE*, Int32*, Void)
+    getter video_processor_get_stream_auto_processing_mode : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_stream_filter : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL*, Int32*, Void)
+    getter video_processor_get_stream_extension : Proc(ID3D11VideoContext2*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_blt : Proc(ID3D11VideoContext2*, Void*, Void*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM*, Win32cr::Foundation::HRESULT)
+    getter negotiate_crypto_session_key_exchange : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter encryption_blt : Proc(ID3D11VideoContext2*, Void*, Void*, Void*, UInt32, Void*, Void)
+    getter decryption_blt : Proc(ID3D11VideoContext2*, Void*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_ENCRYPTED_BLOCK_INFO*, UInt32, Void*, UInt32, Void*, Void)
+    getter start_session_key_refresh : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Void)
+    getter finish_session_key_refresh : Proc(ID3D11VideoContext2*, Void*, Void)
+    getter get_encryption_blt_key : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter negotiate_authenticated_channel_key_exchange : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter query_authenticated_channel : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter configure_authenticated_channel : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CONFIGURE_OUTPUT*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_stream_rotation : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION, Void)
+    getter video_processor_get_stream_rotation : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION*, Void)
+    getter submit_decoder_buffers1 : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_data_for_new_hardware_key : Proc(ID3D11VideoContext2*, Void*, UInt32, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter check_crypto_session_status : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_CRYPTO_SESSION_STATUS*, Win32cr::Foundation::HRESULT)
+    getter decoder_enable_downsampling : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, UInt32, Win32cr::Foundation::HRESULT)
+    getter decoder_update_downsampling : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_output_color_space1 : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void)
+    getter video_processor_set_output_shader_usage : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_get_output_color_space1 : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void)
+    getter video_processor_get_output_shader_usage : Proc(ID3D11VideoContext2*, Void*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_set_stream_color_space1 : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void)
+    getter video_processor_set_stream_mirror : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_get_stream_color_space1 : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void)
+    getter video_processor_get_stream_mirror : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_behavior_hints : Proc(ID3D11VideoContext2*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM_BEHAVIOR_HINT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_output_hdr_meta_data : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Void)
+    getter video_processor_get_output_hdr_meta_data : Proc(ID3D11VideoContext2*, Void*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE*, UInt32, Void*, Void)
+    getter video_processor_set_stream_hdr_meta_data : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Void)
+    getter video_processor_get_stream_hdr_meta_data : Proc(ID3D11VideoContext2*, Void*, UInt32, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE*, UInt32, Void*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_decoder_buffer, @release_decoder_buffer, @decoder_begin_frame, @decoder_end_frame, @submit_decoder_buffers, @decoder_extension, @video_processor_set_output_target_rect, @video_processor_set_output_background_color, @video_processor_set_output_color_space, @video_processor_set_output_alpha_fill_mode, @video_processor_set_output_constriction, @video_processor_set_output_stereo_mode, @video_processor_set_output_extension, @video_processor_get_output_target_rect, @video_processor_get_output_background_color, @video_processor_get_output_color_space, @video_processor_get_output_alpha_fill_mode, @video_processor_get_output_constriction, @video_processor_get_output_stereo_mode, @video_processor_get_output_extension, @video_processor_set_stream_frame_format, @video_processor_set_stream_color_space, @video_processor_set_stream_output_rate, @video_processor_set_stream_source_rect, @video_processor_set_stream_dest_rect, @video_processor_set_stream_alpha, @video_processor_set_stream_palette, @video_processor_set_stream_pixel_aspect_ratio, @video_processor_set_stream_luma_key, @video_processor_set_stream_stereo_format, @video_processor_set_stream_auto_processing_mode, @video_processor_set_stream_filter, @video_processor_set_stream_extension, @video_processor_get_stream_frame_format, @video_processor_get_stream_color_space, @video_processor_get_stream_output_rate, @video_processor_get_stream_source_rect, @video_processor_get_stream_dest_rect, @video_processor_get_stream_alpha, @video_processor_get_stream_palette, @video_processor_get_stream_pixel_aspect_ratio, @video_processor_get_stream_luma_key, @video_processor_get_stream_stereo_format, @video_processor_get_stream_auto_processing_mode, @video_processor_get_stream_filter, @video_processor_get_stream_extension, @video_processor_blt, @negotiate_crypto_session_key_exchange, @encryption_blt, @decryption_blt, @start_session_key_refresh, @finish_session_key_refresh, @get_encryption_blt_key, @negotiate_authenticated_channel_key_exchange, @query_authenticated_channel, @configure_authenticated_channel, @video_processor_set_stream_rotation, @video_processor_get_stream_rotation, @submit_decoder_buffers1, @get_data_for_new_hardware_key, @check_crypto_session_status, @decoder_enable_downsampling, @decoder_update_downsampling, @video_processor_set_output_color_space1, @video_processor_set_output_shader_usage, @video_processor_get_output_color_space1, @video_processor_get_output_shader_usage, @video_processor_set_stream_color_space1, @video_processor_set_stream_mirror, @video_processor_get_stream_color_space1, @video_processor_get_stream_mirror, @video_processor_get_behavior_hints, @video_processor_set_output_hdr_meta_data, @video_processor_get_output_hdr_meta_data, @video_processor_set_stream_hdr_meta_data, @video_processor_get_stream_hdr_meta_data)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoContext2, lpVtbl : ID3D11VideoContext2Vtable* do
+  struct ID3D11VideoContext2
     GUID = LibC::GUID.new(0xc4e7374c_u32, 0x6243_u16, 0x4d1b_u16, StaticArray[0xae_u8, 0x87_u8, 0x52_u8, 0xb4_u8, 0xf7_u8, 0x40_u8, 0xe2_u8, 0x61_u8])
+    getter lpVtbl : ID3D11VideoContext2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoContext2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13119,39 +13411,43 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoDevice2Vtable,
-    query_interface : Proc(ID3D11VideoDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoDevice2*, UInt32),
-    release : Proc(ID3D11VideoDevice2*, UInt32),
-    create_video_decoder : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor : Proc(ID3D11VideoDevice2*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_authenticated_channel : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CHANNEL_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    create_crypto_session : Proc(ID3D11VideoDevice2*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_decoder_output_view : Proc(ID3D11VideoDevice2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_input_view : Proc(ID3D11VideoDevice2*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_output_view : Proc(ID3D11VideoDevice2*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    create_video_processor_enumerator : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Void**, Win32cr::Foundation::HRESULT),
-    get_video_decoder_profile_count : Proc(ID3D11VideoDevice2*, UInt32),
-    get_video_decoder_profile : Proc(ID3D11VideoDevice2*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    check_video_decoder_format : Proc(ID3D11VideoDevice2*, LibC::GUID*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_video_decoder_config_count : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_decoder_config : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Foundation::HRESULT),
-    get_content_protection_caps : Proc(ID3D11VideoDevice2*, LibC::GUID*, LibC::GUID*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_CONTENT_PROTECTION_CAPS*, Win32cr::Foundation::HRESULT),
-    check_crypto_key_exchange : Proc(ID3D11VideoDevice2*, LibC::GUID*, LibC::GUID*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoDevice2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoDevice2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_crypto_session_private_data_size : Proc(ID3D11VideoDevice2*, LibC::GUID*, LibC::GUID*, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_decoder_caps : Proc(ID3D11VideoDevice2*, LibC::GUID*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT),
-    check_video_decoder_downsampling : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    recommend_video_decoder_downsample_parameters : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE_VIDEO, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    negotiate_crypto_session_key_exchange_mt : Proc(ID3D11VideoDevice2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_CRYPTO_SESSION_KEY_EXCHANGE_FLAGS, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VideoDevice2Vtable
+    getter query_interface : Proc(ID3D11VideoDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoDevice2*, UInt32)
+    getter release : Proc(ID3D11VideoDevice2*, UInt32)
+    getter create_video_decoder : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor : Proc(ID3D11VideoDevice2*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_authenticated_channel : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CHANNEL_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_crypto_session : Proc(ID3D11VideoDevice2*, LibC::GUID*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_decoder_output_view : Proc(ID3D11VideoDevice2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_input_view : Proc(ID3D11VideoDevice2*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_output_view : Proc(ID3D11VideoDevice2*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_video_processor_enumerator : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_CONTENT_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_profile_count : Proc(ID3D11VideoDevice2*, UInt32)
+    getter get_video_decoder_profile : Proc(ID3D11VideoDevice2*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter check_video_decoder_format : Proc(ID3D11VideoDevice2*, LibC::GUID*, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_config_count : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_config : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Foundation::HRESULT)
+    getter get_content_protection_caps : Proc(ID3D11VideoDevice2*, LibC::GUID*, LibC::GUID*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_CONTENT_PROTECTION_CAPS*, Win32cr::Foundation::HRESULT)
+    getter check_crypto_key_exchange : Proc(ID3D11VideoDevice2*, LibC::GUID*, LibC::GUID*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoDevice2*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoDevice2*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_crypto_session_private_data_size : Proc(ID3D11VideoDevice2*, LibC::GUID*, LibC::GUID*, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_decoder_caps : Proc(ID3D11VideoDevice2*, LibC::GUID*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, UInt32, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_video_decoder_downsampling : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter recommend_video_decoder_downsample_parameters : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_DESC*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_CONFIG*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(ID3D11VideoDevice2*, Win32cr::Graphics::Direct3D11::D3D11_FEATURE_VIDEO, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter negotiate_crypto_session_key_exchange_mt : Proc(ID3D11VideoDevice2*, Void*, Win32cr::Graphics::Direct3D11::D3D11_CRYPTO_SESSION_KEY_EXCHANGE_FLAGS, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_video_decoder, @create_video_processor, @create_authenticated_channel, @create_crypto_session, @create_video_decoder_output_view, @create_video_processor_input_view, @create_video_processor_output_view, @create_video_processor_enumerator, @get_video_decoder_profile_count, @get_video_decoder_profile, @check_video_decoder_format, @get_video_decoder_config_count, @get_video_decoder_config, @get_content_protection_caps, @check_crypto_key_exchange, @set_private_data, @set_private_data_interface, @get_crypto_session_private_data_size, @get_video_decoder_caps, @check_video_decoder_downsampling, @recommend_video_decoder_downsample_parameters, @check_feature_support, @negotiate_crypto_session_key_exchange_mt)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoDevice2, lpVtbl : ID3D11VideoDevice2Vtable* do
+  struct ID3D11VideoDevice2
     GUID = LibC::GUID.new(0x59c0cb01_u32, 0x35f0_u16, 0x4a70_u16, StaticArray[0x8f_u8, 0x67_u8, 0x87_u8, 0x90_u8, 0x5c_u8, 0x90_u8, 0x6a_u8, 0x53_u8])
+    getter lpVtbl : ID3D11VideoDevice2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoDevice2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13234,98 +13530,102 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11VideoContext3Vtable,
-    query_interface : Proc(ID3D11VideoContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11VideoContext3*, UInt32),
-    release : Proc(ID3D11VideoContext3*, UInt32),
-    get_device : Proc(ID3D11VideoContext3*, Void**, Void),
-    get_private_data : Proc(ID3D11VideoContext3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(ID3D11VideoContext3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(ID3D11VideoContext3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    get_decoder_buffer : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    release_decoder_buffer : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, Win32cr::Foundation::HRESULT),
-    decoder_begin_frame : Proc(ID3D11VideoContext3*, Void*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    decoder_end_frame : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::HRESULT),
-    submit_decoder_buffers : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC*, Win32cr::Foundation::HRESULT),
-    decoder_extension : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_EXTENSION*, Int32),
-    video_processor_set_output_target_rect : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_output_background_color : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void),
-    video_processor_set_output_color_space : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_set_output_alpha_fill_mode : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE, UInt32, Void),
-    video_processor_set_output_constriction : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::SIZE, Void),
-    video_processor_set_output_stereo_mode : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Void),
-    video_processor_set_output_extension : Proc(ID3D11VideoContext3*, Void*, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_get_output_target_rect : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_output_background_color : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void),
-    video_processor_get_output_color_space : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_get_output_alpha_fill_mode : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE*, UInt32*, Void),
-    video_processor_get_output_constriction : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::SIZE*, Void),
-    video_processor_get_output_stereo_mode : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_output_extension : Proc(ID3D11VideoContext3*, Void*, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_set_stream_frame_format : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT, Void),
-    video_processor_set_stream_color_space : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_set_stream_output_rate : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_set_stream_source_rect : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_stream_dest_rect : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void),
-    video_processor_set_stream_alpha : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Void),
-    video_processor_set_stream_palette : Proc(ID3D11VideoContext3*, Void*, UInt32, UInt32, UInt32*, Void),
-    video_processor_set_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_set_stream_luma_key : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Float32, Void),
-    video_processor_set_stream_stereo_format : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE, Int32, Void),
-    video_processor_set_stream_auto_processing_mode : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Void),
-    video_processor_set_stream_filter : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL, Int32, Void),
-    video_processor_set_stream_extension : Proc(ID3D11VideoContext3*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_get_stream_frame_format : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT*, Void),
-    video_processor_get_stream_color_space : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void),
-    video_processor_get_stream_output_rate : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_get_stream_source_rect : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_stream_dest_rect : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void),
-    video_processor_get_stream_alpha : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Void),
-    video_processor_get_stream_palette : Proc(ID3D11VideoContext3*, Void*, UInt32, UInt32, UInt32*, Void),
-    video_processor_get_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void),
-    video_processor_get_stream_luma_key : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Float32*, Void),
-    video_processor_get_stream_stereo_format : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE*, Int32*, Void),
-    video_processor_get_stream_auto_processing_mode : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_stream_filter : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL*, Int32*, Void),
-    video_processor_get_stream_extension : Proc(ID3D11VideoContext3*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32),
-    video_processor_blt : Proc(ID3D11VideoContext3*, Void*, Void*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM*, Win32cr::Foundation::HRESULT),
-    negotiate_crypto_session_key_exchange : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    encryption_blt : Proc(ID3D11VideoContext3*, Void*, Void*, Void*, UInt32, Void*, Void),
-    decryption_blt : Proc(ID3D11VideoContext3*, Void*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_ENCRYPTED_BLOCK_INFO*, UInt32, Void*, UInt32, Void*, Void),
-    start_session_key_refresh : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Void),
-    finish_session_key_refresh : Proc(ID3D11VideoContext3*, Void*, Void),
-    get_encryption_blt_key : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    negotiate_authenticated_channel_key_exchange : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    query_authenticated_channel : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    configure_authenticated_channel : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CONFIGURE_OUTPUT*, Win32cr::Foundation::HRESULT),
-    video_processor_set_stream_rotation : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION, Void),
-    video_processor_get_stream_rotation : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION*, Void),
-    submit_decoder_buffers1 : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC1*, Win32cr::Foundation::HRESULT),
-    get_data_for_new_hardware_key : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, UInt64*, Win32cr::Foundation::HRESULT),
-    check_crypto_session_status : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_CRYPTO_SESSION_STATUS*, Win32cr::Foundation::HRESULT),
-    decoder_enable_downsampling : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, UInt32, Win32cr::Foundation::HRESULT),
-    decoder_update_downsampling : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT),
-    video_processor_set_output_color_space1 : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void),
-    video_processor_set_output_shader_usage : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Void),
-    video_processor_get_output_color_space1 : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void),
-    video_processor_get_output_shader_usage : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_set_stream_color_space1 : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void),
-    video_processor_set_stream_mirror : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void),
-    video_processor_get_stream_color_space1 : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void),
-    video_processor_get_stream_mirror : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Void),
-    video_processor_get_behavior_hints : Proc(ID3D11VideoContext3*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM_BEHAVIOR_HINT*, UInt32*, Win32cr::Foundation::HRESULT),
-    video_processor_set_output_hdr_meta_data : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Void),
-    video_processor_get_output_hdr_meta_data : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE*, UInt32, Void*, Void),
-    video_processor_set_stream_hdr_meta_data : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Void),
-    video_processor_get_stream_hdr_meta_data : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE*, UInt32, Void*, Void),
-    decoder_begin_frame1 : Proc(ID3D11VideoContext3*, Void*, Void*, UInt32, Void*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    submit_decoder_buffers2 : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC2*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11VideoContext3Vtable
+    getter query_interface : Proc(ID3D11VideoContext3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11VideoContext3*, UInt32)
+    getter release : Proc(ID3D11VideoContext3*, UInt32)
+    getter get_device : Proc(ID3D11VideoContext3*, Void**, Void)
+    getter get_private_data : Proc(ID3D11VideoContext3*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(ID3D11VideoContext3*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(ID3D11VideoContext3*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_decoder_buffer : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_decoder_buffer : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_TYPE, Win32cr::Foundation::HRESULT)
+    getter decoder_begin_frame : Proc(ID3D11VideoContext3*, Void*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter decoder_end_frame : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::HRESULT)
+    getter submit_decoder_buffers : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC*, Win32cr::Foundation::HRESULT)
+    getter decoder_extension : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_EXTENSION*, Int32)
+    getter video_processor_set_output_target_rect : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_output_background_color : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void)
+    getter video_processor_set_output_color_space : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_set_output_alpha_fill_mode : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE, UInt32, Void)
+    getter video_processor_set_output_constriction : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::SIZE, Void)
+    getter video_processor_set_output_stereo_mode : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_set_output_extension : Proc(ID3D11VideoContext3*, Void*, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_get_output_target_rect : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_output_background_color : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_COLOR*, Void)
+    getter video_processor_get_output_color_space : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_get_output_alpha_fill_mode : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE*, UInt32*, Void)
+    getter video_processor_get_output_constriction : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::SIZE*, Void)
+    getter video_processor_get_output_stereo_mode : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_output_extension : Proc(ID3D11VideoContext3*, Void*, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_set_stream_frame_format : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT, Void)
+    getter video_processor_set_stream_color_space : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_set_stream_output_rate : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_set_stream_source_rect : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_stream_dest_rect : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_set_stream_alpha : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Void)
+    getter video_processor_set_stream_palette : Proc(ID3D11VideoContext3*, Void*, UInt32, UInt32, UInt32*, Void)
+    getter video_processor_set_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_set_stream_luma_key : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Float32, Float32, Void)
+    getter video_processor_set_stream_stereo_format : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE, Int32, Void)
+    getter video_processor_set_stream_auto_processing_mode : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_set_stream_filter : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL, Int32, Void)
+    getter video_processor_set_stream_extension : Proc(ID3D11VideoContext3*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_get_stream_frame_format : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_FRAME_FORMAT*, Void)
+    getter video_processor_get_stream_color_space : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_COLOR_SPACE*, Void)
+    getter video_processor_get_stream_output_rate : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_OUTPUT_RATE*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_get_stream_source_rect : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_stream_dest_rect : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::RECT*, Void)
+    getter video_processor_get_stream_alpha : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Void)
+    getter video_processor_get_stream_palette : Proc(ID3D11VideoContext3*, Void*, UInt32, UInt32, UInt32*, Void)
+    getter video_processor_get_stream_pixel_aspect_ratio : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Win32cr::Graphics::Dxgi::Common::DXGI_RATIONAL*, Void)
+    getter video_processor_get_stream_luma_key : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Float32*, Float32*, Void)
+    getter video_processor_get_stream_stereo_format : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FORMAT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE*, Int32*, Void)
+    getter video_processor_get_stream_auto_processing_mode : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_stream_filter : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_FILTER, Win32cr::Foundation::BOOL*, Int32*, Void)
+    getter video_processor_get_stream_extension : Proc(ID3D11VideoContext3*, Void*, UInt32, LibC::GUID*, UInt32, Void*, Int32)
+    getter video_processor_blt : Proc(ID3D11VideoContext3*, Void*, Void*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM*, Win32cr::Foundation::HRESULT)
+    getter negotiate_crypto_session_key_exchange : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter encryption_blt : Proc(ID3D11VideoContext3*, Void*, Void*, Void*, UInt32, Void*, Void)
+    getter decryption_blt : Proc(ID3D11VideoContext3*, Void*, Void*, Void*, Win32cr::Graphics::Direct3D11::D3D11_ENCRYPTED_BLOCK_INFO*, UInt32, Void*, UInt32, Void*, Void)
+    getter start_session_key_refresh : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Void)
+    getter finish_session_key_refresh : Proc(ID3D11VideoContext3*, Void*, Void)
+    getter get_encryption_blt_key : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter negotiate_authenticated_channel_key_exchange : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter query_authenticated_channel : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter configure_authenticated_channel : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, Win32cr::Graphics::Direct3D11::D3D11_AUTHENTICATED_CONFIGURE_OUTPUT*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_stream_rotation : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION, Void)
+    getter video_processor_get_stream_rotation : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_ROTATION*, Void)
+    getter submit_decoder_buffers1 : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC1*, Win32cr::Foundation::HRESULT)
+    getter get_data_for_new_hardware_key : Proc(ID3D11VideoContext3*, Void*, UInt32, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter check_crypto_session_status : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_CRYPTO_SESSION_STATUS*, Win32cr::Foundation::HRESULT)
+    getter decoder_enable_downsampling : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, UInt32, Win32cr::Foundation::HRESULT)
+    getter decoder_update_downsampling : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_SAMPLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_output_color_space1 : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void)
+    getter video_processor_set_output_shader_usage : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_get_output_color_space1 : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void)
+    getter video_processor_get_output_shader_usage : Proc(ID3D11VideoContext3*, Void*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_set_stream_color_space1 : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Void)
+    getter video_processor_set_stream_mirror : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Void)
+    getter video_processor_get_stream_color_space1 : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE*, Void)
+    getter video_processor_get_stream_mirror : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BOOL*, Void)
+    getter video_processor_get_behavior_hints : Proc(ID3D11VideoContext3*, Void*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_PROCESSOR_STREAM_BEHAVIOR_HINT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter video_processor_set_output_hdr_meta_data : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Void)
+    getter video_processor_get_output_hdr_meta_data : Proc(ID3D11VideoContext3*, Void*, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE*, UInt32, Void*, Void)
+    getter video_processor_set_stream_hdr_meta_data : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE, UInt32, Void*, Void)
+    getter video_processor_get_stream_hdr_meta_data : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Dxgi::DXGI_HDR_METADATA_TYPE*, UInt32, Void*, Void)
+    getter decoder_begin_frame1 : Proc(ID3D11VideoContext3*, Void*, Void*, UInt32, Void*, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter submit_decoder_buffers2 : Proc(ID3D11VideoContext3*, Void*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_VIDEO_DECODER_BUFFER_DESC2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device, @get_private_data, @set_private_data, @set_private_data_interface, @get_decoder_buffer, @release_decoder_buffer, @decoder_begin_frame, @decoder_end_frame, @submit_decoder_buffers, @decoder_extension, @video_processor_set_output_target_rect, @video_processor_set_output_background_color, @video_processor_set_output_color_space, @video_processor_set_output_alpha_fill_mode, @video_processor_set_output_constriction, @video_processor_set_output_stereo_mode, @video_processor_set_output_extension, @video_processor_get_output_target_rect, @video_processor_get_output_background_color, @video_processor_get_output_color_space, @video_processor_get_output_alpha_fill_mode, @video_processor_get_output_constriction, @video_processor_get_output_stereo_mode, @video_processor_get_output_extension, @video_processor_set_stream_frame_format, @video_processor_set_stream_color_space, @video_processor_set_stream_output_rate, @video_processor_set_stream_source_rect, @video_processor_set_stream_dest_rect, @video_processor_set_stream_alpha, @video_processor_set_stream_palette, @video_processor_set_stream_pixel_aspect_ratio, @video_processor_set_stream_luma_key, @video_processor_set_stream_stereo_format, @video_processor_set_stream_auto_processing_mode, @video_processor_set_stream_filter, @video_processor_set_stream_extension, @video_processor_get_stream_frame_format, @video_processor_get_stream_color_space, @video_processor_get_stream_output_rate, @video_processor_get_stream_source_rect, @video_processor_get_stream_dest_rect, @video_processor_get_stream_alpha, @video_processor_get_stream_palette, @video_processor_get_stream_pixel_aspect_ratio, @video_processor_get_stream_luma_key, @video_processor_get_stream_stereo_format, @video_processor_get_stream_auto_processing_mode, @video_processor_get_stream_filter, @video_processor_get_stream_extension, @video_processor_blt, @negotiate_crypto_session_key_exchange, @encryption_blt, @decryption_blt, @start_session_key_refresh, @finish_session_key_refresh, @get_encryption_blt_key, @negotiate_authenticated_channel_key_exchange, @query_authenticated_channel, @configure_authenticated_channel, @video_processor_set_stream_rotation, @video_processor_get_stream_rotation, @submit_decoder_buffers1, @get_data_for_new_hardware_key, @check_crypto_session_status, @decoder_enable_downsampling, @decoder_update_downsampling, @video_processor_set_output_color_space1, @video_processor_set_output_shader_usage, @video_processor_get_output_color_space1, @video_processor_get_output_shader_usage, @video_processor_set_stream_color_space1, @video_processor_set_stream_mirror, @video_processor_get_stream_color_space1, @video_processor_get_stream_mirror, @video_processor_get_behavior_hints, @video_processor_set_output_hdr_meta_data, @video_processor_get_output_hdr_meta_data, @video_processor_set_stream_hdr_meta_data, @video_processor_get_stream_hdr_meta_data, @decoder_begin_frame1, @submit_decoder_buffers2)
+    end
+  end
 
   @[Extern]
-  record ID3D11VideoContext3, lpVtbl : ID3D11VideoContext3Vtable* do
+  struct ID3D11VideoContext3
     GUID = LibC::GUID.new(0xa9e2faa0_u32, 0xcb39_u16, 0x418f_u16, StaticArray[0xa0_u8, 0xb7_u8, 0xd8_u8, 0xaa_u8, 0xd4_u8, 0xde_u8, 0x67_u8, 0x2e_u8])
+    getter lpVtbl : ID3D11VideoContext3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11VideoContext3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13585,24 +13885,28 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ShaderReflectionTypeVtable,
-    get_desc : Proc(ID3D11ShaderReflectionType*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_TYPE_DESC*, Win32cr::Foundation::HRESULT),
-    get_member_type_by_index : Proc(ID3D11ShaderReflectionType*, UInt32, Void*),
-    get_member_type_by_name : Proc(ID3D11ShaderReflectionType*, Win32cr::Foundation::PSTR, Void*),
-    get_member_type_name : Proc(ID3D11ShaderReflectionType*, UInt32, Win32cr::Foundation::PSTR),
-    is_equal : Proc(ID3D11ShaderReflectionType*, Void*, Win32cr::Foundation::HRESULT),
-    get_sub_type : Proc(ID3D11ShaderReflectionType*, Void*),
-    get_base_class : Proc(ID3D11ShaderReflectionType*, Void*),
-    get_num_interfaces : Proc(ID3D11ShaderReflectionType*, UInt32),
-    get_interface_by_index : Proc(ID3D11ShaderReflectionType*, UInt32, Void*),
-    is_of_type : Proc(ID3D11ShaderReflectionType*, Void*, Win32cr::Foundation::HRESULT),
-    implements_interface : Proc(ID3D11ShaderReflectionType*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11ShaderReflectionTypeVtable
+    getter get_desc : Proc(ID3D11ShaderReflectionType*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_TYPE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_member_type_by_index : Proc(ID3D11ShaderReflectionType*, UInt32, Void*)
+    getter get_member_type_by_name : Proc(ID3D11ShaderReflectionType*, Win32cr::Foundation::PSTR, Void*)
+    getter get_member_type_name : Proc(ID3D11ShaderReflectionType*, UInt32, Win32cr::Foundation::PSTR)
+    getter is_equal : Proc(ID3D11ShaderReflectionType*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_sub_type : Proc(ID3D11ShaderReflectionType*, Void*)
+    getter get_base_class : Proc(ID3D11ShaderReflectionType*, Void*)
+    getter get_num_interfaces : Proc(ID3D11ShaderReflectionType*, UInt32)
+    getter get_interface_by_index : Proc(ID3D11ShaderReflectionType*, UInt32, Void*)
+    getter is_of_type : Proc(ID3D11ShaderReflectionType*, Void*, Win32cr::Foundation::HRESULT)
+    getter implements_interface : Proc(ID3D11ShaderReflectionType*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@get_desc, @get_member_type_by_index, @get_member_type_by_name, @get_member_type_name, @is_equal, @get_sub_type, @get_base_class, @get_num_interfaces, @get_interface_by_index, @is_of_type, @implements_interface)
+    end
+  end
 
   @[Extern]
-  record ID3D11ShaderReflectionType, lpVtbl : ID3D11ShaderReflectionTypeVtable* do
+  struct ID3D11ShaderReflectionType
     GUID = LibC::GUID.new(0x6e6ffa6a_u32, 0x9bae_u16, 0x4613_u16, StaticArray[0xa5_u8, 0x1e_u8, 0x91_u8, 0x65_u8, 0x2d_u8, 0x50_u8, 0x8c_u8, 0x21_u8])
+    getter lpVtbl : ID3D11ShaderReflectionTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def get_desc(this : ID3D11ShaderReflectionType*, pDesc : Win32cr::Graphics::Direct3D11::D3D11_SHADER_TYPE_DESC*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_desc.call(this, pDesc)
     end
@@ -13640,17 +13944,21 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ShaderReflectionVariableVtable,
-    get_desc : Proc(ID3D11ShaderReflectionVariable*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_VARIABLE_DESC*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(ID3D11ShaderReflectionVariable*, Void*),
-    get_buffer : Proc(ID3D11ShaderReflectionVariable*, Void*),
-    get_interface_slot : Proc(ID3D11ShaderReflectionVariable*, UInt32, UInt32)
-
+  struct ID3D11ShaderReflectionVariableVtable
+    getter get_desc : Proc(ID3D11ShaderReflectionVariable*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_VARIABLE_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(ID3D11ShaderReflectionVariable*, Void*)
+    getter get_buffer : Proc(ID3D11ShaderReflectionVariable*, Void*)
+    getter get_interface_slot : Proc(ID3D11ShaderReflectionVariable*, UInt32, UInt32)
+    def initialize(@get_desc, @get_type, @get_buffer, @get_interface_slot)
+    end
+  end
 
   @[Extern]
-  record ID3D11ShaderReflectionVariable, lpVtbl : ID3D11ShaderReflectionVariableVtable* do
+  struct ID3D11ShaderReflectionVariable
     GUID = LibC::GUID.new(0x51f23923_u32, 0xf3e5_u16, 0x4bd1_u16, StaticArray[0x91_u8, 0xcb_u8, 0x60_u8, 0x61_u8, 0x77_u8, 0xd8_u8, 0xdb_u8, 0x4c_u8])
+    getter lpVtbl : ID3D11ShaderReflectionVariableVtable*
+    def initialize(@lpVtbl)
+    end
     def get_desc(this : ID3D11ShaderReflectionVariable*, pDesc : Win32cr::Graphics::Direct3D11::D3D11_SHADER_VARIABLE_DESC*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_desc.call(this, pDesc)
     end
@@ -13667,16 +13975,20 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ShaderReflectionConstantBufferVtable,
-    get_desc : Proc(ID3D11ShaderReflectionConstantBuffer*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_BUFFER_DESC*, Win32cr::Foundation::HRESULT),
-    get_variable_by_index : Proc(ID3D11ShaderReflectionConstantBuffer*, UInt32, Void*),
-    get_variable_by_name : Proc(ID3D11ShaderReflectionConstantBuffer*, Win32cr::Foundation::PSTR, Void*)
-
+  struct ID3D11ShaderReflectionConstantBufferVtable
+    getter get_desc : Proc(ID3D11ShaderReflectionConstantBuffer*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_BUFFER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_variable_by_index : Proc(ID3D11ShaderReflectionConstantBuffer*, UInt32, Void*)
+    getter get_variable_by_name : Proc(ID3D11ShaderReflectionConstantBuffer*, Win32cr::Foundation::PSTR, Void*)
+    def initialize(@get_desc, @get_variable_by_index, @get_variable_by_name)
+    end
+  end
 
   @[Extern]
-  record ID3D11ShaderReflectionConstantBuffer, lpVtbl : ID3D11ShaderReflectionConstantBufferVtable* do
+  struct ID3D11ShaderReflectionConstantBuffer
     GUID = LibC::GUID.new(0xeb62d63d_u32, 0x93dd_u16, 0x4318_u16, StaticArray[0x8a_u8, 0xe8_u8, 0xc6_u8, 0xf8_u8, 0x3a_u8, 0xd3_u8, 0x71_u8, 0xb8_u8])
+    getter lpVtbl : ID3D11ShaderReflectionConstantBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def get_desc(this : ID3D11ShaderReflectionConstantBuffer*, pDesc : Win32cr::Graphics::Direct3D11::D3D11_SHADER_BUFFER_DESC*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_desc.call(this, pDesc)
     end
@@ -13690,35 +14002,39 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ShaderReflectionVtable,
-    query_interface : Proc(ID3D11ShaderReflection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ShaderReflection*, UInt32),
-    release : Proc(ID3D11ShaderReflection*, UInt32),
-    get_desc : Proc(ID3D11ShaderReflection*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_DESC*, Win32cr::Foundation::HRESULT),
-    get_constant_buffer_by_index : Proc(ID3D11ShaderReflection*, UInt32, Void*),
-    get_constant_buffer_by_name : Proc(ID3D11ShaderReflection*, Win32cr::Foundation::PSTR, Void*),
-    get_resource_binding_desc : Proc(ID3D11ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT),
-    get_input_parameter_desc : Proc(ID3D11ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT),
-    get_output_parameter_desc : Proc(ID3D11ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT),
-    get_patch_constant_parameter_desc : Proc(ID3D11ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT),
-    get_variable_by_name : Proc(ID3D11ShaderReflection*, Win32cr::Foundation::PSTR, Void*),
-    get_resource_binding_desc_by_name : Proc(ID3D11ShaderReflection*, Win32cr::Foundation::PSTR, Win32cr::Graphics::Direct3D11::D3D11_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT),
-    get_mov_instruction_count : Proc(ID3D11ShaderReflection*, UInt32),
-    get_movc_instruction_count : Proc(ID3D11ShaderReflection*, UInt32),
-    get_conversion_instruction_count : Proc(ID3D11ShaderReflection*, UInt32),
-    get_bitwise_instruction_count : Proc(ID3D11ShaderReflection*, UInt32),
-    get_gs_input_primitive : Proc(ID3D11ShaderReflection*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE),
-    is_sample_frequency_shader : Proc(ID3D11ShaderReflection*, Win32cr::Foundation::BOOL),
-    get_num_interface_slots : Proc(ID3D11ShaderReflection*, UInt32),
-    get_min_feature_level : Proc(ID3D11ShaderReflection*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT),
-    get_thread_group_size : Proc(ID3D11ShaderReflection*, UInt32*, UInt32*, UInt32*, UInt32),
-    get_requires_flags : Proc(ID3D11ShaderReflection*, UInt64)
-
+  struct ID3D11ShaderReflectionVtable
+    getter query_interface : Proc(ID3D11ShaderReflection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ShaderReflection*, UInt32)
+    getter release : Proc(ID3D11ShaderReflection*, UInt32)
+    getter get_desc : Proc(ID3D11ShaderReflection*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_constant_buffer_by_index : Proc(ID3D11ShaderReflection*, UInt32, Void*)
+    getter get_constant_buffer_by_name : Proc(ID3D11ShaderReflection*, Win32cr::Foundation::PSTR, Void*)
+    getter get_resource_binding_desc : Proc(ID3D11ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_input_parameter_desc : Proc(ID3D11ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_output_parameter_desc : Proc(ID3D11ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_patch_constant_parameter_desc : Proc(ID3D11ShaderReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SIGNATURE_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_variable_by_name : Proc(ID3D11ShaderReflection*, Win32cr::Foundation::PSTR, Void*)
+    getter get_resource_binding_desc_by_name : Proc(ID3D11ShaderReflection*, Win32cr::Foundation::PSTR, Win32cr::Graphics::Direct3D11::D3D11_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_mov_instruction_count : Proc(ID3D11ShaderReflection*, UInt32)
+    getter get_movc_instruction_count : Proc(ID3D11ShaderReflection*, UInt32)
+    getter get_conversion_instruction_count : Proc(ID3D11ShaderReflection*, UInt32)
+    getter get_bitwise_instruction_count : Proc(ID3D11ShaderReflection*, UInt32)
+    getter get_gs_input_primitive : Proc(ID3D11ShaderReflection*, Win32cr::Graphics::Direct3D::D3D_PRIMITIVE)
+    getter is_sample_frequency_shader : Proc(ID3D11ShaderReflection*, Win32cr::Foundation::BOOL)
+    getter get_num_interface_slots : Proc(ID3D11ShaderReflection*, UInt32)
+    getter get_min_feature_level : Proc(ID3D11ShaderReflection*, Win32cr::Graphics::Direct3D::D3D_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter get_thread_group_size : Proc(ID3D11ShaderReflection*, UInt32*, UInt32*, UInt32*, UInt32)
+    getter get_requires_flags : Proc(ID3D11ShaderReflection*, UInt64)
+    def initialize(@query_interface, @add_ref, @release, @get_desc, @get_constant_buffer_by_index, @get_constant_buffer_by_name, @get_resource_binding_desc, @get_input_parameter_desc, @get_output_parameter_desc, @get_patch_constant_parameter_desc, @get_variable_by_name, @get_resource_binding_desc_by_name, @get_mov_instruction_count, @get_movc_instruction_count, @get_conversion_instruction_count, @get_bitwise_instruction_count, @get_gs_input_primitive, @is_sample_frequency_shader, @get_num_interface_slots, @get_min_feature_level, @get_thread_group_size, @get_requires_flags)
+    end
+  end
 
   @[Extern]
-  record ID3D11ShaderReflection, lpVtbl : ID3D11ShaderReflectionVtable* do
+  struct ID3D11ShaderReflection
     GUID = LibC::GUID.new(0x8d536ca1_u32, 0xcca_u16, 0x4956_u16, StaticArray[0xa8_u8, 0x37_u8, 0x78_u8, 0x69_u8, 0x63_u8, 0x75_u8, 0x55_u8, 0x84_u8])
+    getter lpVtbl : ID3D11ShaderReflectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ShaderReflection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13789,18 +14105,22 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11LibraryReflectionVtable,
-    query_interface : Proc(ID3D11LibraryReflection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11LibraryReflection*, UInt32),
-    release : Proc(ID3D11LibraryReflection*, UInt32),
-    get_desc : Proc(ID3D11LibraryReflection*, Win32cr::Graphics::Direct3D11::D3D11_LIBRARY_DESC*, Win32cr::Foundation::HRESULT),
-    get_function_by_index : Proc(ID3D11LibraryReflection*, Int32, Void*)
-
+  struct ID3D11LibraryReflectionVtable
+    getter query_interface : Proc(ID3D11LibraryReflection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11LibraryReflection*, UInt32)
+    getter release : Proc(ID3D11LibraryReflection*, UInt32)
+    getter get_desc : Proc(ID3D11LibraryReflection*, Win32cr::Graphics::Direct3D11::D3D11_LIBRARY_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_function_by_index : Proc(ID3D11LibraryReflection*, Int32, Void*)
+    def initialize(@query_interface, @add_ref, @release, @get_desc, @get_function_by_index)
+    end
+  end
 
   @[Extern]
-  record ID3D11LibraryReflection, lpVtbl : ID3D11LibraryReflectionVtable* do
+  struct ID3D11LibraryReflection
     GUID = LibC::GUID.new(0x54384f1b_u32, 0x5b3e_u16, 0x4bb7_u16, StaticArray[0xae_u8, 0x1_u8, 0x60_u8, 0xba_u8, 0x30_u8, 0x97_u8, 0xcb_u8, 0xb6_u8])
+    getter lpVtbl : ID3D11LibraryReflectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11LibraryReflection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13820,20 +14140,24 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11FunctionReflectionVtable,
-    get_desc : Proc(ID3D11FunctionReflection*, Win32cr::Graphics::Direct3D11::D3D11_FUNCTION_DESC*, Win32cr::Foundation::HRESULT),
-    get_constant_buffer_by_index : Proc(ID3D11FunctionReflection*, UInt32, Void*),
-    get_constant_buffer_by_name : Proc(ID3D11FunctionReflection*, Win32cr::Foundation::PSTR, Void*),
-    get_resource_binding_desc : Proc(ID3D11FunctionReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT),
-    get_variable_by_name : Proc(ID3D11FunctionReflection*, Win32cr::Foundation::PSTR, Void*),
-    get_resource_binding_desc_by_name : Proc(ID3D11FunctionReflection*, Win32cr::Foundation::PSTR, Win32cr::Graphics::Direct3D11::D3D11_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT),
-    get_function_parameter : Proc(ID3D11FunctionReflection*, Int32, Void*)
-
+  struct ID3D11FunctionReflectionVtable
+    getter get_desc : Proc(ID3D11FunctionReflection*, Win32cr::Graphics::Direct3D11::D3D11_FUNCTION_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_constant_buffer_by_index : Proc(ID3D11FunctionReflection*, UInt32, Void*)
+    getter get_constant_buffer_by_name : Proc(ID3D11FunctionReflection*, Win32cr::Foundation::PSTR, Void*)
+    getter get_resource_binding_desc : Proc(ID3D11FunctionReflection*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_variable_by_name : Proc(ID3D11FunctionReflection*, Win32cr::Foundation::PSTR, Void*)
+    getter get_resource_binding_desc_by_name : Proc(ID3D11FunctionReflection*, Win32cr::Foundation::PSTR, Win32cr::Graphics::Direct3D11::D3D11_SHADER_INPUT_BIND_DESC*, Win32cr::Foundation::HRESULT)
+    getter get_function_parameter : Proc(ID3D11FunctionReflection*, Int32, Void*)
+    def initialize(@get_desc, @get_constant_buffer_by_index, @get_constant_buffer_by_name, @get_resource_binding_desc, @get_variable_by_name, @get_resource_binding_desc_by_name, @get_function_parameter)
+    end
+  end
 
   @[Extern]
-  record ID3D11FunctionReflection, lpVtbl : ID3D11FunctionReflectionVtable* do
+  struct ID3D11FunctionReflection
     GUID = LibC::GUID.new(0x207bcecb_u32, 0xd683_u16, 0x4a06_u16, StaticArray[0xa8_u8, 0xa3_u8, 0x9b_u8, 0x14_u8, 0x9b_u8, 0x9f_u8, 0x73_u8, 0xa4_u8])
+    getter lpVtbl : ID3D11FunctionReflectionVtable*
+    def initialize(@lpVtbl)
+    end
     def get_desc(this : ID3D11FunctionReflection*, pDesc : Win32cr::Graphics::Direct3D11::D3D11_FUNCTION_DESC*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_desc.call(this, pDesc)
     end
@@ -13859,14 +14183,18 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11FunctionParameterReflectionVtable,
-    get_desc : Proc(ID3D11FunctionParameterReflection*, Win32cr::Graphics::Direct3D11::D3D11_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11FunctionParameterReflectionVtable
+    getter get_desc : Proc(ID3D11FunctionParameterReflection*, Win32cr::Graphics::Direct3D11::D3D11_PARAMETER_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@get_desc)
+    end
+  end
 
   @[Extern]
-  record ID3D11FunctionParameterReflection, lpVtbl : ID3D11FunctionParameterReflectionVtable* do
+  struct ID3D11FunctionParameterReflection
     GUID = LibC::GUID.new(0x42757488_u32, 0x334f_u16, 0x47fe_u16, StaticArray[0x98_u8, 0x2e_u8, 0x1a_u8, 0x65_u8, 0xd0_u8, 0x8c_u8, 0xc4_u8, 0x62_u8])
+    getter lpVtbl : ID3D11FunctionParameterReflectionVtable*
+    def initialize(@lpVtbl)
+    end
     def get_desc(this : ID3D11FunctionParameterReflection*, pDesc : Win32cr::Graphics::Direct3D11::D3D11_PARAMETER_DESC*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_desc.call(this, pDesc)
     end
@@ -13874,26 +14202,30 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ModuleInstanceVtable,
-    query_interface : Proc(ID3D11ModuleInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ModuleInstance*, UInt32),
-    release : Proc(ID3D11ModuleInstance*, UInt32),
-    bind_constant_buffer : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_constant_buffer_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_resource : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_resource_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_sampler : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_sampler_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_unordered_access_view : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_unordered_access_view_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_resource_as_unordered_access_view : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    bind_resource_as_unordered_access_view_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11ModuleInstanceVtable
+    getter query_interface : Proc(ID3D11ModuleInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ModuleInstance*, UInt32)
+    getter release : Proc(ID3D11ModuleInstance*, UInt32)
+    getter bind_constant_buffer : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_constant_buffer_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_resource : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_resource_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_sampler : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_sampler_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_unordered_access_view : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_unordered_access_view_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_resource_as_unordered_access_view : Proc(ID3D11ModuleInstance*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter bind_resource_as_unordered_access_view_by_name : Proc(ID3D11ModuleInstance*, Win32cr::Foundation::PSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @bind_constant_buffer, @bind_constant_buffer_by_name, @bind_resource, @bind_resource_by_name, @bind_sampler, @bind_sampler_by_name, @bind_unordered_access_view, @bind_unordered_access_view_by_name, @bind_resource_as_unordered_access_view, @bind_resource_as_unordered_access_view_by_name)
+    end
+  end
 
   @[Extern]
-  record ID3D11ModuleInstance, lpVtbl : ID3D11ModuleInstanceVtable* do
+  struct ID3D11ModuleInstance
     GUID = LibC::GUID.new(0x469e07f7_u32, 0x45a_u16, 0x48d5_u16, StaticArray[0xaa_u8, 0x12_u8, 0x68_u8, 0xa4_u8, 0x78_u8, 0xcd_u8, 0xf7_u8, 0x5d_u8])
+    getter lpVtbl : ID3D11ModuleInstanceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ModuleInstance*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13937,17 +14269,21 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ModuleVtable,
-    query_interface : Proc(ID3D11Module*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Module*, UInt32),
-    release : Proc(ID3D11Module*, UInt32),
-    create_instance : Proc(ID3D11Module*, Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11ModuleVtable
+    getter query_interface : Proc(ID3D11Module*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Module*, UInt32)
+    getter release : Proc(ID3D11Module*, UInt32)
+    getter create_instance : Proc(ID3D11Module*, Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_instance)
+    end
+  end
 
   @[Extern]
-  record ID3D11Module, lpVtbl : ID3D11ModuleVtable* do
+  struct ID3D11Module
     GUID = LibC::GUID.new(0xcac701ee_u32, 0x80fc_u16, 0x4122_u16, StaticArray[0x82_u8, 0x42_u8, 0x10_u8, 0xb3_u8, 0x9c_u8, 0x8c_u8, 0xec_u8, 0x34_u8])
+    getter lpVtbl : ID3D11ModuleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Module*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13964,19 +14300,23 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11LinkerVtable,
-    query_interface : Proc(ID3D11Linker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11Linker*, UInt32),
-    release : Proc(ID3D11Linker*, UInt32),
-    link : Proc(ID3D11Linker*, Void*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT),
-    use_library : Proc(ID3D11Linker*, Void*, Win32cr::Foundation::HRESULT),
-    add_clip_plane_from_c_buffer : Proc(ID3D11Linker*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11LinkerVtable
+    getter query_interface : Proc(ID3D11Linker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11Linker*, UInt32)
+    getter release : Proc(ID3D11Linker*, UInt32)
+    getter link : Proc(ID3D11Linker*, Void*, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, UInt32, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter use_library : Proc(ID3D11Linker*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_clip_plane_from_c_buffer : Proc(ID3D11Linker*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @link, @use_library, @add_clip_plane_from_c_buffer)
+    end
+  end
 
   @[Extern]
-  record ID3D11Linker, lpVtbl : ID3D11LinkerVtable* do
+  struct ID3D11Linker
     GUID = LibC::GUID.new(0x59a6cd0e_u32, 0xe10d_u16, 0x4c1f_u16, StaticArray[0x88_u8, 0xc0_u8, 0x63_u8, 0xab_u8, 0xa1_u8, 0xda_u8, 0xf3_u8, 0xe_u8])
+    getter lpVtbl : ID3D11LinkerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11Linker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13999,16 +14339,20 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11LinkingNodeVtable,
-    query_interface : Proc(ID3D11LinkingNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11LinkingNode*, UInt32),
-    release : Proc(ID3D11LinkingNode*, UInt32)
-
+  struct ID3D11LinkingNodeVtable
+    getter query_interface : Proc(ID3D11LinkingNode*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11LinkingNode*, UInt32)
+    getter release : Proc(ID3D11LinkingNode*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record ID3D11LinkingNode, lpVtbl : ID3D11LinkingNodeVtable* do
+  struct ID3D11LinkingNode
     GUID = LibC::GUID.new(0xd80dd70c_u32, 0x8d2f_u16, 0x4751_u16, StaticArray[0x94_u8, 0xa1_u8, 0x3_u8, 0xc7_u8, 0x9b_u8, 0x35_u8, 0x56_u8, 0xdb_u8])
+    getter lpVtbl : ID3D11LinkingNodeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11LinkingNode*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14022,24 +14366,28 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11FunctionLinkingGraphVtable,
-    query_interface : Proc(ID3D11FunctionLinkingGraph*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11FunctionLinkingGraph*, UInt32),
-    release : Proc(ID3D11FunctionLinkingGraph*, UInt32),
-    create_module_instance : Proc(ID3D11FunctionLinkingGraph*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    set_input_signature : Proc(ID3D11FunctionLinkingGraph*, Win32cr::Graphics::Direct3D11::D3D11_PARAMETER_DESC*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_output_signature : Proc(ID3D11FunctionLinkingGraph*, Win32cr::Graphics::Direct3D11::D3D11_PARAMETER_DESC*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    call_function : Proc(ID3D11FunctionLinkingGraph*, Win32cr::Foundation::PSTR, Void*, Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT),
-    pass_value : Proc(ID3D11FunctionLinkingGraph*, Void*, Int32, Void*, Int32, Win32cr::Foundation::HRESULT),
-    pass_value_with_swizzle : Proc(ID3D11FunctionLinkingGraph*, Void*, Int32, Win32cr::Foundation::PSTR, Void*, Int32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT),
-    get_last_error : Proc(ID3D11FunctionLinkingGraph*, Void**, Win32cr::Foundation::HRESULT),
-    generate_hlsl : Proc(ID3D11FunctionLinkingGraph*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11FunctionLinkingGraphVtable
+    getter query_interface : Proc(ID3D11FunctionLinkingGraph*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11FunctionLinkingGraph*, UInt32)
+    getter release : Proc(ID3D11FunctionLinkingGraph*, UInt32)
+    getter create_module_instance : Proc(ID3D11FunctionLinkingGraph*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter set_input_signature : Proc(ID3D11FunctionLinkingGraph*, Win32cr::Graphics::Direct3D11::D3D11_PARAMETER_DESC*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_output_signature : Proc(ID3D11FunctionLinkingGraph*, Win32cr::Graphics::Direct3D11::D3D11_PARAMETER_DESC*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter call_function : Proc(ID3D11FunctionLinkingGraph*, Win32cr::Foundation::PSTR, Void*, Win32cr::Foundation::PSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter pass_value : Proc(ID3D11FunctionLinkingGraph*, Void*, Int32, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter pass_value_with_swizzle : Proc(ID3D11FunctionLinkingGraph*, Void*, Int32, Win32cr::Foundation::PSTR, Void*, Int32, Win32cr::Foundation::PSTR, Win32cr::Foundation::HRESULT)
+    getter get_last_error : Proc(ID3D11FunctionLinkingGraph*, Void**, Win32cr::Foundation::HRESULT)
+    getter generate_hlsl : Proc(ID3D11FunctionLinkingGraph*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_module_instance, @set_input_signature, @set_output_signature, @call_function, @pass_value, @pass_value_with_swizzle, @get_last_error, @generate_hlsl)
+    end
+  end
 
   @[Extern]
-  record ID3D11FunctionLinkingGraph, lpVtbl : ID3D11FunctionLinkingGraphVtable* do
+  struct ID3D11FunctionLinkingGraph
     GUID = LibC::GUID.new(0x54133220_u32, 0x1ce8_u16, 0x43d3_u16, StaticArray[0x82_u8, 0x36_u8, 0x98_u8, 0x55_u8, 0xc5_u8, 0xce_u8, 0xec_u8, 0xff_u8])
+    getter lpVtbl : ID3D11FunctionLinkingGraphVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11FunctionLinkingGraph*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14077,24 +14425,28 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ShaderTraceVtable,
-    query_interface : Proc(ID3D11ShaderTrace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ShaderTrace*, UInt32),
-    release : Proc(ID3D11ShaderTrace*, UInt32),
-    trace_ready : Proc(ID3D11ShaderTrace*, UInt64*, Win32cr::Foundation::HRESULT),
-    reset_trace : Proc(ID3D11ShaderTrace*, Void),
-    get_trace_stats : Proc(ID3D11ShaderTrace*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_STATS*, Win32cr::Foundation::HRESULT),
-    ps_select_stamp : Proc(ID3D11ShaderTrace*, UInt32, Win32cr::Foundation::HRESULT),
-    get_initial_register_contents : Proc(ID3D11ShaderTrace*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_REGISTER*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_VALUE*, Win32cr::Foundation::HRESULT),
-    get_step : Proc(ID3D11ShaderTrace*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TRACE_STEP*, Win32cr::Foundation::HRESULT),
-    get_written_register : Proc(ID3D11ShaderTrace*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TRACE_REGISTER*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_VALUE*, Win32cr::Foundation::HRESULT),
-    get_read_register : Proc(ID3D11ShaderTrace*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TRACE_REGISTER*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_VALUE*, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11ShaderTraceVtable
+    getter query_interface : Proc(ID3D11ShaderTrace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ShaderTrace*, UInt32)
+    getter release : Proc(ID3D11ShaderTrace*, UInt32)
+    getter trace_ready : Proc(ID3D11ShaderTrace*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter reset_trace : Proc(ID3D11ShaderTrace*, Void)
+    getter get_trace_stats : Proc(ID3D11ShaderTrace*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_STATS*, Win32cr::Foundation::HRESULT)
+    getter ps_select_stamp : Proc(ID3D11ShaderTrace*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_initial_register_contents : Proc(ID3D11ShaderTrace*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_REGISTER*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_VALUE*, Win32cr::Foundation::HRESULT)
+    getter get_step : Proc(ID3D11ShaderTrace*, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TRACE_STEP*, Win32cr::Foundation::HRESULT)
+    getter get_written_register : Proc(ID3D11ShaderTrace*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TRACE_REGISTER*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_VALUE*, Win32cr::Foundation::HRESULT)
+    getter get_read_register : Proc(ID3D11ShaderTrace*, UInt32, UInt32, Win32cr::Graphics::Direct3D11::D3D11_TRACE_REGISTER*, Win32cr::Graphics::Direct3D11::D3D11_TRACE_VALUE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @trace_ready, @reset_trace, @get_trace_stats, @ps_select_stamp, @get_initial_register_contents, @get_step, @get_written_register, @get_read_register)
+    end
+  end
 
   @[Extern]
-  record ID3D11ShaderTrace, lpVtbl : ID3D11ShaderTraceVtable* do
+  struct ID3D11ShaderTrace
     GUID = LibC::GUID.new(0x36b013e6_u32, 0x2811_u16, 0x4845_u16, StaticArray[0xba_u8, 0xa7_u8, 0xd6_u8, 0x23_u8, 0xfe_u8, 0xd_u8, 0xf1_u8, 0x4_u8])
+    getter lpVtbl : ID3D11ShaderTraceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ShaderTrace*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14132,17 +14484,21 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3D11ShaderTraceFactoryVtable,
-    query_interface : Proc(ID3D11ShaderTraceFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3D11ShaderTraceFactory*, UInt32),
-    release : Proc(ID3D11ShaderTraceFactory*, UInt32),
-    create_shader_trace : Proc(ID3D11ShaderTraceFactory*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_TRACE_DESC*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3D11ShaderTraceFactoryVtable
+    getter query_interface : Proc(ID3D11ShaderTraceFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3D11ShaderTraceFactory*, UInt32)
+    getter release : Proc(ID3D11ShaderTraceFactory*, UInt32)
+    getter create_shader_trace : Proc(ID3D11ShaderTraceFactory*, Void*, Win32cr::Graphics::Direct3D11::D3D11_SHADER_TRACE_DESC*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_shader_trace)
+    end
+  end
 
   @[Extern]
-  record ID3D11ShaderTraceFactory, lpVtbl : ID3D11ShaderTraceFactoryVtable* do
+  struct ID3D11ShaderTraceFactory
     GUID = LibC::GUID.new(0x1fbad429_u32, 0x66ab_u16, 0x41cc_u16, StaticArray[0x96_u8, 0x17_u8, 0x66_u8, 0x7a_u8, 0xc1_u8, 0xe_u8, 0x44_u8, 0x59_u8])
+    getter lpVtbl : ID3D11ShaderTraceFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3D11ShaderTraceFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14159,19 +14515,23 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3DX11ScanVtable,
-    query_interface : Proc(ID3DX11Scan*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3DX11Scan*, UInt32),
-    release : Proc(ID3DX11Scan*, UInt32),
-    set_scan_direction : Proc(ID3DX11Scan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DIRECTION, Win32cr::Foundation::HRESULT),
-    scan : Proc(ID3DX11Scan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DATA_TYPE, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_OPCODE, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    multiscan : Proc(ID3DX11Scan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DATA_TYPE, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_OPCODE, UInt32, UInt32, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3DX11ScanVtable
+    getter query_interface : Proc(ID3DX11Scan*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3DX11Scan*, UInt32)
+    getter release : Proc(ID3DX11Scan*, UInt32)
+    getter set_scan_direction : Proc(ID3DX11Scan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter scan : Proc(ID3DX11Scan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DATA_TYPE, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_OPCODE, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter multiscan : Proc(ID3DX11Scan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DATA_TYPE, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_OPCODE, UInt32, UInt32, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_scan_direction, @scan, @multiscan)
+    end
+  end
 
   @[Extern]
-  record ID3DX11Scan, lpVtbl : ID3DX11ScanVtable* do
+  struct ID3DX11Scan
     GUID = LibC::GUID.new(0x5089b68f_u32, 0xe71d_u16, 0x4d38_u16, StaticArray[0xbe_u8, 0x8e_u8, 0xf3_u8, 0x63_u8, 0xb9_u8, 0x5a_u8, 0x94_u8, 0x5_u8])
+    getter lpVtbl : ID3DX11ScanVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3DX11Scan*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14194,18 +14554,22 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3DX11SegmentedScanVtable,
-    query_interface : Proc(ID3DX11SegmentedScan*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3DX11SegmentedScan*, UInt32),
-    release : Proc(ID3DX11SegmentedScan*, UInt32),
-    set_scan_direction : Proc(ID3DX11SegmentedScan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DIRECTION, Win32cr::Foundation::HRESULT),
-    seg_scan : Proc(ID3DX11SegmentedScan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DATA_TYPE, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_OPCODE, UInt32, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ID3DX11SegmentedScanVtable
+    getter query_interface : Proc(ID3DX11SegmentedScan*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3DX11SegmentedScan*, UInt32)
+    getter release : Proc(ID3DX11SegmentedScan*, UInt32)
+    getter set_scan_direction : Proc(ID3DX11SegmentedScan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DIRECTION, Win32cr::Foundation::HRESULT)
+    getter seg_scan : Proc(ID3DX11SegmentedScan*, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_DATA_TYPE, Win32cr::Graphics::Direct3D11::D3DX11_SCAN_OPCODE, UInt32, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_scan_direction, @seg_scan)
+    end
+  end
 
   @[Extern]
-  record ID3DX11SegmentedScan, lpVtbl : ID3DX11SegmentedScanVtable* do
+  struct ID3DX11SegmentedScan
     GUID = LibC::GUID.new(0xa915128c_u32, 0xd954_u16, 0x4c79_u16, StaticArray[0xbf_u8, 0xe1_u8, 0x64_u8, 0xdb_u8, 0x92_u8, 0x31_u8, 0x94_u8, 0xd6_u8])
+    getter lpVtbl : ID3DX11SegmentedScanVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3DX11SegmentedScan*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14225,23 +14589,27 @@ module Win32cr::Graphics::Direct3D11
   end
 
   @[Extern]
-
-  record ID3DX11FFTVtable,
-    query_interface : Proc(ID3DX11FFT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ID3DX11FFT*, UInt32),
-    release : Proc(ID3DX11FFT*, UInt32),
-    set_forward_scale : Proc(ID3DX11FFT*, Float32, Win32cr::Foundation::HRESULT),
-    get_forward_scale : Proc(ID3DX11FFT*, Float32),
-    set_inverse_scale : Proc(ID3DX11FFT*, Float32, Win32cr::Foundation::HRESULT),
-    get_inverse_scale : Proc(ID3DX11FFT*, Float32),
-    attach_buffers_and_precompute : Proc(ID3DX11FFT*, UInt32, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    forward_transform : Proc(ID3DX11FFT*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    inverse_transform : Proc(ID3DX11FFT*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ID3DX11FFTVtable
+    getter query_interface : Proc(ID3DX11FFT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ID3DX11FFT*, UInt32)
+    getter release : Proc(ID3DX11FFT*, UInt32)
+    getter set_forward_scale : Proc(ID3DX11FFT*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_forward_scale : Proc(ID3DX11FFT*, Float32)
+    getter set_inverse_scale : Proc(ID3DX11FFT*, Float32, Win32cr::Foundation::HRESULT)
+    getter get_inverse_scale : Proc(ID3DX11FFT*, Float32)
+    getter attach_buffers_and_precompute : Proc(ID3DX11FFT*, UInt32, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter forward_transform : Proc(ID3DX11FFT*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter inverse_transform : Proc(ID3DX11FFT*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_forward_scale, @get_forward_scale, @set_inverse_scale, @get_inverse_scale, @attach_buffers_and_precompute, @forward_transform, @inverse_transform)
+    end
+  end
 
   @[Extern]
-  record ID3DX11FFT, lpVtbl : ID3DX11FFTVtable* do
+  struct ID3DX11FFT
     GUID = LibC::GUID.new(0xb3f7a938_u32, 0x4c93_u16, 0x4310_u16, StaticArray[0xa6_u8, 0x75_u8, 0xb3_u8, 0xd_u8, 0x6d_u8, 0xe5_u8, 0x5_u8, 0x53_u8])
+    getter lpVtbl : ID3DX11FFTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ID3DX11FFT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

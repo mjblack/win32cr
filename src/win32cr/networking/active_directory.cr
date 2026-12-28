@@ -2521,19 +2521,23 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IQueryFormVtable,
-    query_interface : Proc(IQueryForm*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IQueryForm*, UInt32),
-    release : Proc(IQueryForm*, UInt32),
-    initialize__ : Proc(IQueryForm*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::HRESULT),
-    add_forms : Proc(IQueryForm*, Win32cr::Networking::ActiveDirectory::LPCQADDFORMSPROC, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    add_pages : Proc(IQueryForm*, Win32cr::Networking::ActiveDirectory::LPCQADDPAGESPROC, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-
+  struct IQueryFormVtable
+    getter query_interface : Proc(IQueryForm*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IQueryForm*, UInt32)
+    getter release : Proc(IQueryForm*, UInt32)
+    getter initialize__ : Proc(IQueryForm*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::HRESULT)
+    getter add_forms : Proc(IQueryForm*, Win32cr::Networking::ActiveDirectory::LPCQADDFORMSPROC, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter add_pages : Proc(IQueryForm*, Win32cr::Networking::ActiveDirectory::LPCQADDPAGESPROC, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @add_forms, @add_pages)
+    end
+  end
 
   @[Extern]
-  record IQueryForm, lpVtbl : IQueryFormVtable* do
+  struct IQueryForm
     GUID = LibC::GUID.new(0x8cfcee30_u32, 0x39bd_u16, 0x11d0_u16, StaticArray[0xb8_u8, 0xd1_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0xab_u8, 0x2d_u8, 0xbb_u8])
+    getter lpVtbl : IQueryFormVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IQueryForm*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2556,24 +2560,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IPersistQueryVtable,
-    query_interface : Proc(IPersistQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPersistQuery*, UInt32),
-    release : Proc(IPersistQuery*, UInt32),
-    get_class_id : Proc(IPersistQuery*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    write_string : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    read_string : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    write_int : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    read_int : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT),
-    write_struct : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    read_struct : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    clear : Proc(IPersistQuery*, Win32cr::Foundation::HRESULT)
-
+  struct IPersistQueryVtable
+    getter query_interface : Proc(IPersistQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPersistQuery*, UInt32)
+    getter release : Proc(IPersistQuery*, UInt32)
+    getter get_class_id : Proc(IPersistQuery*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter write_string : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter read_string : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter write_int : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter read_int : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter write_struct : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter read_struct : Proc(IPersistQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IPersistQuery*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @write_string, @read_string, @write_int, @read_int, @write_struct, @read_struct, @clear)
+    end
+  end
 
   @[Extern]
-  record IPersistQuery, lpVtbl : IPersistQueryVtable* do
+  struct IPersistQuery
     GUID = LibC::GUID.new(0x1a3114b8_u32, 0xa62e_u16, 0x11d0_u16, StaticArray[0xa6_u8, 0xc5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x6_u8, 0xaf_u8, 0x45_u8])
+    getter lpVtbl : IPersistQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPersistQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2611,17 +2619,21 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record ICommonQueryVtable,
-    query_interface : Proc(ICommonQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICommonQuery*, UInt32),
-    release : Proc(ICommonQuery*, UInt32),
-    open_query_window : Proc(ICommonQuery*, Win32cr::Foundation::HWND, Win32cr::Networking::ActiveDirectory::OPENQUERYWINDOW*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICommonQueryVtable
+    getter query_interface : Proc(ICommonQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICommonQuery*, UInt32)
+    getter release : Proc(ICommonQuery*, UInt32)
+    getter open_query_window : Proc(ICommonQuery*, Win32cr::Foundation::HWND, Win32cr::Networking::ActiveDirectory::OPENQUERYWINDOW*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @open_query_window)
+    end
+  end
 
   @[Extern]
-  record ICommonQuery, lpVtbl : ICommonQueryVtable* do
+  struct ICommonQuery
     GUID = LibC::GUID.new(0xab50dec0_u32, 0x6f1d_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0xc4_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xc1_u8, 0x6e_u8, 0x65_u8])
+    getter lpVtbl : ICommonQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICommonQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2638,33 +2650,37 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsVtable,
-    query_interface : Proc(IADs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADs*, UInt32),
-    release : Proc(IADs*, UInt32),
-    get_type_info_count : Proc(IADs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADs*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADs*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADs*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADs*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADs*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADs*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADs*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsVtable
+    getter query_interface : Proc(IADs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADs*, UInt32)
+    getter release : Proc(IADs*, UInt32)
+    getter get_type_info_count : Proc(IADs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADs*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADs*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADs*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADs*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADs*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADs*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADs*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex)
+    end
+  end
 
   @[Extern]
-  record IADs, lpVtbl : IADsVtable* do
+  struct IADs
     GUID = LibC::GUID.new(0xfd8256d0_u32, 0xfd15_u16, 0x11ce_u16, StaticArray[0xab_u8, 0xc4_u8, 0x2_u8, 0x60_u8, 0x8c_u8, 0x9e_u8, 0x75_u8, 0x53_u8])
+    getter lpVtbl : IADsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2729,31 +2745,35 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsContainerVtable,
-    query_interface : Proc(IADsContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsContainer*, UInt32),
-    release : Proc(IADsContainer*, UInt32),
-    get_type_info_count : Proc(IADsContainer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsContainer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsContainer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsContainer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IADsContainer*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IADsContainer*, Void**, Win32cr::Foundation::HRESULT),
-    get_Filter : Proc(IADsContainer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Filter : Proc(IADsContainer*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Hints : Proc(IADsContainer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Hints : Proc(IADsContainer*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_object : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    copy_here : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    move_here : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IADsContainerVtable
+    getter query_interface : Proc(IADsContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsContainer*, UInt32)
+    getter release : Proc(IADsContainer*, UInt32)
+    getter get_type_info_count : Proc(IADsContainer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsContainer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsContainer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsContainer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IADsContainer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IADsContainer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Filter : Proc(IADsContainer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Filter : Proc(IADsContainer*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Hints : Proc(IADsContainer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Hints : Proc(IADsContainer*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter copy_here : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter move_here : Proc(IADsContainer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Filter, @put_Filter, @get_Hints, @put_Hints, @get_object, @create, @delete, @copy_here, @move_here)
+    end
+  end
 
   @[Extern]
-  record IADsContainer, lpVtbl : IADsContainerVtable* do
+  struct IADsContainer
     GUID = LibC::GUID.new(0x1677d0_u32, 0xfd16_u16, 0x11ce_u16, StaticArray[0xab_u8, 0xc4_u8, 0x2_u8, 0x60_u8, 0x8c_u8, 0x9e_u8, 0x75_u8, 0x53_u8])
+    getter lpVtbl : IADsContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2812,24 +2832,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsCollectionVtable,
-    query_interface : Proc(IADsCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsCollection*, UInt32),
-    release : Proc(IADsCollection*, UInt32),
-    get_type_info_count : Proc(IADsCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IADsCollection*, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IADsCollection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    remove : Proc(IADsCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_object : Proc(IADsCollection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IADsCollectionVtable
+    getter query_interface : Proc(IADsCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsCollection*, UInt32)
+    getter release : Proc(IADsCollection*, UInt32)
+    getter get_type_info_count : Proc(IADsCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IADsCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IADsCollection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IADsCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_object : Proc(IADsCollection*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @add, @remove, @get_object)
+    end
+  end
 
   @[Extern]
-  record IADsCollection, lpVtbl : IADsCollectionVtable* do
+  struct IADsCollection
     GUID = LibC::GUID.new(0x72b945e0_u32, 0x253b_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2867,24 +2891,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsMembersVtable,
-    query_interface : Proc(IADsMembers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsMembers*, UInt32),
-    release : Proc(IADsMembers*, UInt32),
-    get_type_info_count : Proc(IADsMembers*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsMembers*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsMembers*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsMembers*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IADsMembers*, Int32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IADsMembers*, Void**, Win32cr::Foundation::HRESULT),
-    get_Filter : Proc(IADsMembers*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Filter : Proc(IADsMembers*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsMembersVtable
+    getter query_interface : Proc(IADsMembers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsMembers*, UInt32)
+    getter release : Proc(IADsMembers*, UInt32)
+    getter get_type_info_count : Proc(IADsMembers*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsMembers*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsMembers*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsMembers*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IADsMembers*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IADsMembers*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Filter : Proc(IADsMembers*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Filter : Proc(IADsMembers*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @get__NewEnum, @get_Filter, @put_Filter)
+    end
+  end
 
   @[Extern]
-  record IADsMembers, lpVtbl : IADsMembersVtable* do
+  struct IADsMembers
     GUID = LibC::GUID.new(0x451a0030_u32, 0x72ec_u16, 0x11cf_u16, StaticArray[0xb0_u8, 0x3b_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6e_u8, 0x9_u8, 0x75_u8])
+    getter lpVtbl : IADsMembersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsMembers*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2922,29 +2950,33 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPropertyListVtable,
-    query_interface : Proc(IADsPropertyList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPropertyList*, UInt32),
-    release : Proc(IADsPropertyList*, UInt32),
-    get_type_info_count : Proc(IADsPropertyList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPropertyList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPropertyList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPropertyList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PropertyCount : Proc(IADsPropertyList*, Int32*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IADsPropertyList*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IADsPropertyList*, Int32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IADsPropertyList*, Win32cr::Foundation::HRESULT),
-    item : Proc(IADsPropertyList*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_property_item : Proc(IADsPropertyList*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_property_item : Proc(IADsPropertyList*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    reset_property_item : Proc(IADsPropertyList*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    purge_property_list : Proc(IADsPropertyList*, Win32cr::Foundation::HRESULT)
-
+  struct IADsPropertyListVtable
+    getter query_interface : Proc(IADsPropertyList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPropertyList*, UInt32)
+    getter release : Proc(IADsPropertyList*, UInt32)
+    getter get_type_info_count : Proc(IADsPropertyList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPropertyList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPropertyList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPropertyList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PropertyCount : Proc(IADsPropertyList*, Int32*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IADsPropertyList*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IADsPropertyList*, Int32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IADsPropertyList*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IADsPropertyList*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_property_item : Proc(IADsPropertyList*, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_property_item : Proc(IADsPropertyList*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter reset_property_item : Proc(IADsPropertyList*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter purge_property_list : Proc(IADsPropertyList*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_PropertyCount, @next__, @skip, @reset, @item, @get_property_item, @put_property_item, @reset_property_item, @purge_property_list)
+    end
+  end
 
   @[Extern]
-  record IADsPropertyList, lpVtbl : IADsPropertyListVtable* do
+  struct IADsPropertyList
     GUID = LibC::GUID.new(0xc6f602b6_u32, 0x8f69_u16, 0x11d0_u16, StaticArray[0x85_u8, 0x28_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsPropertyListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPropertyList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2997,29 +3029,33 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPropertyEntryVtable,
-    query_interface : Proc(IADsPropertyEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPropertyEntry*, UInt32),
-    release : Proc(IADsPropertyEntry*, UInt32),
-    get_type_info_count : Proc(IADsPropertyEntry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPropertyEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPropertyEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPropertyEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IADsPropertyEntry*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsPropertyEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IADsPropertyEntry*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ADsType : Proc(IADsPropertyEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ADsType : Proc(IADsPropertyEntry*, Int32, Win32cr::Foundation::HRESULT),
-    get_ControlCode : Proc(IADsPropertyEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ControlCode : Proc(IADsPropertyEntry*, Int32, Win32cr::Foundation::HRESULT),
-    get_Values : Proc(IADsPropertyEntry*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Values : Proc(IADsPropertyEntry*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsPropertyEntryVtable
+    getter query_interface : Proc(IADsPropertyEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPropertyEntry*, UInt32)
+    getter release : Proc(IADsPropertyEntry*, UInt32)
+    getter get_type_info_count : Proc(IADsPropertyEntry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPropertyEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPropertyEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPropertyEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IADsPropertyEntry*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsPropertyEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IADsPropertyEntry*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ADsType : Proc(IADsPropertyEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ADsType : Proc(IADsPropertyEntry*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ControlCode : Proc(IADsPropertyEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ControlCode : Proc(IADsPropertyEntry*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Values : Proc(IADsPropertyEntry*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Values : Proc(IADsPropertyEntry*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @clear, @get_Name, @put_Name, @get_ADsType, @put_ADsType, @get_ControlCode, @put_ControlCode, @get_Values, @put_Values)
+    end
+  end
 
   @[Extern]
-  record IADsPropertyEntry, lpVtbl : IADsPropertyEntryVtable* do
+  struct IADsPropertyEntry
     GUID = LibC::GUID.new(0x5792c8e_u32, 0x941f_u16, 0x11d0_u16, StaticArray[0x85_u8, 0x29_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsPropertyEntryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPropertyEntry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3072,45 +3108,49 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPropertyValueVtable,
-    query_interface : Proc(IADsPropertyValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPropertyValue*, UInt32),
-    release : Proc(IADsPropertyValue*, UInt32),
-    get_type_info_count : Proc(IADsPropertyValue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPropertyValue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPropertyValue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPropertyValue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IADsPropertyValue*, Win32cr::Foundation::HRESULT),
-    get_ADsType : Proc(IADsPropertyValue*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ADsType : Proc(IADsPropertyValue*, Int32, Win32cr::Foundation::HRESULT),
-    get_DNString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DNString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CaseExactString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CaseExactString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CaseIgnoreString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CaseIgnoreString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PrintableString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PrintableString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NumericString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_NumericString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Boolean : Proc(IADsPropertyValue*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Boolean : Proc(IADsPropertyValue*, Int32, Win32cr::Foundation::HRESULT),
-    get_Integer : Proc(IADsPropertyValue*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Integer : Proc(IADsPropertyValue*, Int32, Win32cr::Foundation::HRESULT),
-    get_OctetString : Proc(IADsPropertyValue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_OctetString : Proc(IADsPropertyValue*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SecurityDescriptor : Proc(IADsPropertyValue*, Void**, Win32cr::Foundation::HRESULT),
-    put_SecurityDescriptor : Proc(IADsPropertyValue*, Void*, Win32cr::Foundation::HRESULT),
-    get_LargeInteger : Proc(IADsPropertyValue*, Void**, Win32cr::Foundation::HRESULT),
-    put_LargeInteger : Proc(IADsPropertyValue*, Void*, Win32cr::Foundation::HRESULT),
-    get_UTCTime : Proc(IADsPropertyValue*, Float64*, Win32cr::Foundation::HRESULT),
-    put_UTCTime : Proc(IADsPropertyValue*, Float64, Win32cr::Foundation::HRESULT)
-
+  struct IADsPropertyValueVtable
+    getter query_interface : Proc(IADsPropertyValue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPropertyValue*, UInt32)
+    getter release : Proc(IADsPropertyValue*, UInt32)
+    getter get_type_info_count : Proc(IADsPropertyValue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPropertyValue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPropertyValue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPropertyValue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IADsPropertyValue*, Win32cr::Foundation::HRESULT)
+    getter get_ADsType : Proc(IADsPropertyValue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ADsType : Proc(IADsPropertyValue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DNString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DNString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CaseExactString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CaseExactString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CaseIgnoreString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CaseIgnoreString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PrintableString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PrintableString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NumericString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_NumericString : Proc(IADsPropertyValue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Boolean : Proc(IADsPropertyValue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Boolean : Proc(IADsPropertyValue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Integer : Proc(IADsPropertyValue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Integer : Proc(IADsPropertyValue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_OctetString : Proc(IADsPropertyValue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_OctetString : Proc(IADsPropertyValue*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SecurityDescriptor : Proc(IADsPropertyValue*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_SecurityDescriptor : Proc(IADsPropertyValue*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_LargeInteger : Proc(IADsPropertyValue*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_LargeInteger : Proc(IADsPropertyValue*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_UTCTime : Proc(IADsPropertyValue*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_UTCTime : Proc(IADsPropertyValue*, Float64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @clear, @get_ADsType, @put_ADsType, @get_DNString, @put_DNString, @get_CaseExactString, @put_CaseExactString, @get_CaseIgnoreString, @put_CaseIgnoreString, @get_PrintableString, @put_PrintableString, @get_NumericString, @put_NumericString, @get_Boolean, @put_Boolean, @get_Integer, @put_Integer, @get_OctetString, @put_OctetString, @get_SecurityDescriptor, @put_SecurityDescriptor, @get_LargeInteger, @put_LargeInteger, @get_UTCTime, @put_UTCTime)
+    end
+  end
 
   @[Extern]
-  record IADsPropertyValue, lpVtbl : IADsPropertyValueVtable* do
+  struct IADsPropertyValue
     GUID = LibC::GUID.new(0x79fa9ad0_u32, 0xa97c_u16, 0x11d0_u16, StaticArray[0x85_u8, 0x34_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsPropertyValueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPropertyValue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3211,22 +3251,26 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPropertyValue2Vtable,
-    query_interface : Proc(IADsPropertyValue2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPropertyValue2*, UInt32),
-    release : Proc(IADsPropertyValue2*, UInt32),
-    get_type_info_count : Proc(IADsPropertyValue2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPropertyValue2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPropertyValue2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPropertyValue2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_object_property : Proc(IADsPropertyValue2*, Int32*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_object_property : Proc(IADsPropertyValue2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsPropertyValue2Vtable
+    getter query_interface : Proc(IADsPropertyValue2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPropertyValue2*, UInt32)
+    getter release : Proc(IADsPropertyValue2*, UInt32)
+    getter get_type_info_count : Proc(IADsPropertyValue2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPropertyValue2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPropertyValue2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPropertyValue2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_object_property : Proc(IADsPropertyValue2*, Int32*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_object_property : Proc(IADsPropertyValue2*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_object_property, @put_object_property)
+    end
+  end
 
   @[Extern]
-  record IADsPropertyValue2, lpVtbl : IADsPropertyValue2Vtable* do
+  struct IADsPropertyValue2
     GUID = LibC::GUID.new(0x306e831c_u32, 0x5bc7_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xb8_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsPropertyValue2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPropertyValue2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3258,21 +3302,25 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IPrivateDispatchVtable,
-    query_interface : Proc(IPrivateDispatch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrivateDispatch*, UInt32),
-    release : Proc(IPrivateDispatch*, UInt32),
-    adsi_initialize_dispatch_manager : Proc(IPrivateDispatch*, Int32, Win32cr::Foundation::HRESULT),
-    adsi_get_type_info_count : Proc(IPrivateDispatch*, UInt32*, Win32cr::Foundation::HRESULT),
-    adsi_get_type_info : Proc(IPrivateDispatch*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    adsi_get_i_ds_of_names : Proc(IPrivateDispatch*, LibC::GUID*, UInt16**, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    adsi_invoke : Proc(IPrivateDispatch*, Int32, LibC::GUID*, UInt32, UInt16, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPrivateDispatchVtable
+    getter query_interface : Proc(IPrivateDispatch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrivateDispatch*, UInt32)
+    getter release : Proc(IPrivateDispatch*, UInt32)
+    getter adsi_initialize_dispatch_manager : Proc(IPrivateDispatch*, Int32, Win32cr::Foundation::HRESULT)
+    getter adsi_get_type_info_count : Proc(IPrivateDispatch*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter adsi_get_type_info : Proc(IPrivateDispatch*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter adsi_get_i_ds_of_names : Proc(IPrivateDispatch*, LibC::GUID*, UInt16**, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter adsi_invoke : Proc(IPrivateDispatch*, Int32, LibC::GUID*, UInt32, UInt16, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @adsi_initialize_dispatch_manager, @adsi_get_type_info_count, @adsi_get_type_info, @adsi_get_i_ds_of_names, @adsi_invoke)
+    end
+  end
 
   @[Extern]
-  record IPrivateDispatch, lpVtbl : IPrivateDispatchVtable* do
+  struct IPrivateDispatch
     GUID = LibC::GUID.new(0x86ab4bbe_u32, 0x65f6_u16, 0x11d1_u16, StaticArray[0x8c_u8, 0x13_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IPrivateDispatchVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrivateDispatch*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3301,18 +3349,22 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IPrivateUnknownVtable,
-    query_interface : Proc(IPrivateUnknown*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrivateUnknown*, UInt32),
-    release : Proc(IPrivateUnknown*, UInt32),
-    adsi_initialize_object : Proc(IPrivateUnknown*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    adsi_release_object : Proc(IPrivateUnknown*, Win32cr::Foundation::HRESULT)
-
+  struct IPrivateUnknownVtable
+    getter query_interface : Proc(IPrivateUnknown*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrivateUnknown*, UInt32)
+    getter release : Proc(IPrivateUnknown*, UInt32)
+    getter adsi_initialize_object : Proc(IPrivateUnknown*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter adsi_release_object : Proc(IPrivateUnknown*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @adsi_initialize_object, @adsi_release_object)
+    end
+  end
 
   @[Extern]
-  record IPrivateUnknown, lpVtbl : IPrivateUnknownVtable* do
+  struct IPrivateUnknown
     GUID = LibC::GUID.new(0x89126bab_u32, 0x6ead_u16, 0x11d1_u16, StaticArray[0x8c_u8, 0x18_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IPrivateUnknownVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrivateUnknown*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3332,19 +3384,23 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsExtensionVtable,
-    query_interface : Proc(IADsExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsExtension*, UInt32),
-    release : Proc(IADsExtension*, UInt32),
-    operate : Proc(IADsExtension*, UInt32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    private_get_i_ds_of_names : Proc(IADsExtension*, LibC::GUID*, UInt16**, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    private_invoke : Proc(IADsExtension*, Int32, LibC::GUID*, UInt32, UInt16, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IADsExtensionVtable
+    getter query_interface : Proc(IADsExtension*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsExtension*, UInt32)
+    getter release : Proc(IADsExtension*, UInt32)
+    getter operate : Proc(IADsExtension*, UInt32, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter private_get_i_ds_of_names : Proc(IADsExtension*, LibC::GUID*, UInt16**, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter private_invoke : Proc(IADsExtension*, Int32, LibC::GUID*, UInt32, UInt16, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @operate, @private_get_i_ds_of_names, @private_invoke)
+    end
+  end
 
   @[Extern]
-  record IADsExtension, lpVtbl : IADsExtensionVtable* do
+  struct IADsExtension
     GUID = LibC::GUID.new(0x3d35553c_u32, 0xd2b0_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0x7b_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0x93_u8, 0xa0_u8])
+    getter lpVtbl : IADsExtensionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsExtension*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3367,21 +3423,25 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsDeleteOpsVtable,
-    query_interface : Proc(IADsDeleteOps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsDeleteOps*, UInt32),
-    release : Proc(IADsDeleteOps*, UInt32),
-    get_type_info_count : Proc(IADsDeleteOps*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsDeleteOps*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsDeleteOps*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsDeleteOps*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_object : Proc(IADsDeleteOps*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsDeleteOpsVtable
+    getter query_interface : Proc(IADsDeleteOps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsDeleteOps*, UInt32)
+    getter release : Proc(IADsDeleteOps*, UInt32)
+    getter get_type_info_count : Proc(IADsDeleteOps*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsDeleteOps*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsDeleteOps*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsDeleteOps*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_object : Proc(IADsDeleteOps*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @delete_object)
+    end
+  end
 
   @[Extern]
-  record IADsDeleteOps, lpVtbl : IADsDeleteOpsVtable* do
+  struct IADsDeleteOps
     GUID = LibC::GUID.new(0xb2bd0902_u32, 0x8878_u16, 0x11d1_u16, StaticArray[0x8c_u8, 0x21_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsDeleteOpsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsDeleteOps*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3410,35 +3470,39 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsNamespacesVtable,
-    query_interface : Proc(IADsNamespaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsNamespaces*, UInt32),
-    release : Proc(IADsNamespaces*, UInt32),
-    get_type_info_count : Proc(IADsNamespaces*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsNamespaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsNamespaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsNamespaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsNamespaces*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsNamespaces*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsNamespaces*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsNamespaces*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_DefaultContainer : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DefaultContainer : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsNamespacesVtable
+    getter query_interface : Proc(IADsNamespaces*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsNamespaces*, UInt32)
+    getter release : Proc(IADsNamespaces*, UInt32)
+    getter get_type_info_count : Proc(IADsNamespaces*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsNamespaces*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsNamespaces*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsNamespaces*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsNamespaces*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsNamespaces*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsNamespaces*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsNamespaces*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DefaultContainer : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultContainer : Proc(IADsNamespaces*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_DefaultContainer, @put_DefaultContainer)
+    end
+  end
 
   @[Extern]
-  record IADsNamespaces, lpVtbl : IADsNamespacesVtable* do
+  struct IADsNamespaces
     GUID = LibC::GUID.new(0x28b96ba0_u32, 0xb330_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0xad_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsNamespacesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsNamespaces*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3509,63 +3573,67 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsClassVtable,
-    query_interface : Proc(IADsClass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsClass*, UInt32),
-    release : Proc(IADsClass*, UInt32),
-    get_type_info_count : Proc(IADsClass*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsClass*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsClass*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsClass*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsClass*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsClass*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsClass*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_PrimaryInterface : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CLSID : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_CLSID : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OID : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OID : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Abstract : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Abstract : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Auxiliary : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Auxiliary : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_MandatoryProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_MandatoryProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_OptionalProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_OptionalProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_NamingProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_NamingProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DerivedFrom : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_DerivedFrom : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AuxDerivedFrom : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_AuxDerivedFrom : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PossibleSuperiors : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_PossibleSuperiors : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Containment : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Containment : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Container : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Container : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_HelpFileName : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HelpFileName : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HelpFileContext : Proc(IADsClass*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HelpFileContext : Proc(IADsClass*, Int32, Win32cr::Foundation::HRESULT),
-    qualifiers : Proc(IADsClass*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IADsClassVtable
+    getter query_interface : Proc(IADsClass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsClass*, UInt32)
+    getter release : Proc(IADsClass*, UInt32)
+    getter get_type_info_count : Proc(IADsClass*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsClass*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsClass*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsClass*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsClass*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsClass*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsClass*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PrimaryInterface : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CLSID : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_CLSID : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OID : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OID : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Abstract : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Abstract : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Auxiliary : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Auxiliary : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_MandatoryProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_MandatoryProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_OptionalProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_OptionalProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_NamingProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_NamingProperties : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DerivedFrom : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_DerivedFrom : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AuxDerivedFrom : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_AuxDerivedFrom : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PossibleSuperiors : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_PossibleSuperiors : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Containment : Proc(IADsClass*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Containment : Proc(IADsClass*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Container : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Container : Proc(IADsClass*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_HelpFileName : Proc(IADsClass*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HelpFileName : Proc(IADsClass*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HelpFileContext : Proc(IADsClass*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HelpFileContext : Proc(IADsClass*, Int32, Win32cr::Foundation::HRESULT)
+    getter qualifiers : Proc(IADsClass*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_PrimaryInterface, @get_CLSID, @put_CLSID, @get_OID, @put_OID, @get_Abstract, @put_Abstract, @get_Auxiliary, @put_Auxiliary, @get_MandatoryProperties, @put_MandatoryProperties, @get_OptionalProperties, @put_OptionalProperties, @get_NamingProperties, @put_NamingProperties, @get_DerivedFrom, @put_DerivedFrom, @get_AuxDerivedFrom, @put_AuxDerivedFrom, @get_PossibleSuperiors, @put_PossibleSuperiors, @get_Containment, @put_Containment, @get_Container, @put_Container, @get_HelpFileName, @put_HelpFileName, @get_HelpFileContext, @put_HelpFileContext, @qualifiers)
+    end
+  end
 
   @[Extern]
-  record IADsClass, lpVtbl : IADsClassVtable* do
+  struct IADsClass
     GUID = LibC::GUID.new(0xc8f93dd0_u32, 0x4ae0_u16, 0x11cf_u16, StaticArray[0x9e_u8, 0x73_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4a_u8, 0x56_u8, 0x91_u8])
+    getter lpVtbl : IADsClassVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsClass*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3720,44 +3788,48 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPropertyVtable,
-    query_interface : Proc(IADsProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsProperty*, UInt32),
-    release : Proc(IADsProperty*, UInt32),
-    get_type_info_count : Proc(IADsProperty*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsProperty*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsProperty*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsProperty*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsProperty*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_OID : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OID : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Syntax : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Syntax : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MaxRange : Proc(IADsProperty*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxRange : Proc(IADsProperty*, Int32, Win32cr::Foundation::HRESULT),
-    get_MinRange : Proc(IADsProperty*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MinRange : Proc(IADsProperty*, Int32, Win32cr::Foundation::HRESULT),
-    get_MultiValued : Proc(IADsProperty*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_MultiValued : Proc(IADsProperty*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    qualifiers : Proc(IADsProperty*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IADsPropertyVtable
+    getter query_interface : Proc(IADsProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsProperty*, UInt32)
+    getter release : Proc(IADsProperty*, UInt32)
+    getter get_type_info_count : Proc(IADsProperty*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsProperty*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsProperty*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsProperty*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsProperty*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsProperty*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsProperty*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_OID : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OID : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Syntax : Proc(IADsProperty*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Syntax : Proc(IADsProperty*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MaxRange : Proc(IADsProperty*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxRange : Proc(IADsProperty*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MinRange : Proc(IADsProperty*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MinRange : Proc(IADsProperty*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MultiValued : Proc(IADsProperty*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MultiValued : Proc(IADsProperty*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter qualifiers : Proc(IADsProperty*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_OID, @put_OID, @get_Syntax, @put_Syntax, @get_MaxRange, @put_MaxRange, @get_MinRange, @put_MinRange, @get_MultiValued, @put_MultiValued, @qualifiers)
+    end
+  end
 
   @[Extern]
-  record IADsProperty, lpVtbl : IADsPropertyVtable* do
+  struct IADsProperty
     GUID = LibC::GUID.new(0xc8f93dd3_u32, 0x4ae0_u16, 0x11cf_u16, StaticArray[0x9e_u8, 0x73_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4a_u8, 0x56_u8, 0x91_u8])
+    getter lpVtbl : IADsPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3855,35 +3927,39 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsSyntaxVtable,
-    query_interface : Proc(IADsSyntax*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsSyntax*, UInt32),
-    release : Proc(IADsSyntax*, UInt32),
-    get_type_info_count : Proc(IADsSyntax*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsSyntax*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsSyntax*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsSyntax*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsSyntax*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsSyntax*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsSyntax*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsSyntax*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsSyntax*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsSyntax*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsSyntax*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_OleAutoDataType : Proc(IADsSyntax*, Int32*, Win32cr::Foundation::HRESULT),
-    put_OleAutoDataType : Proc(IADsSyntax*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsSyntaxVtable
+    getter query_interface : Proc(IADsSyntax*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsSyntax*, UInt32)
+    getter release : Proc(IADsSyntax*, UInt32)
+    getter get_type_info_count : Proc(IADsSyntax*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsSyntax*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsSyntax*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsSyntax*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsSyntax*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsSyntax*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsSyntax*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsSyntax*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsSyntax*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsSyntax*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsSyntax*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsSyntax*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_OleAutoDataType : Proc(IADsSyntax*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_OleAutoDataType : Proc(IADsSyntax*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_OleAutoDataType, @put_OleAutoDataType)
+    end
+  end
 
   @[Extern]
-  record IADsSyntax, lpVtbl : IADsSyntaxVtable* do
+  struct IADsSyntax
     GUID = LibC::GUID.new(0xc8f93dd2_u32, 0x4ae0_u16, 0x11cf_u16, StaticArray[0x9e_u8, 0x73_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x4a_u8, 0x56_u8, 0x91_u8])
+    getter lpVtbl : IADsSyntaxVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsSyntax*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3954,41 +4030,45 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsLocalityVtable,
-    query_interface : Proc(IADsLocality*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsLocality*, UInt32),
-    release : Proc(IADsLocality*, UInt32),
-    get_type_info_count : Proc(IADsLocality*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsLocality*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsLocality*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsLocality*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsLocality*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsLocality*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsLocality*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsLocality*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalityName : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalityName : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PostalAddress : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PostalAddress : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SeeAlso : Proc(IADsLocality*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SeeAlso : Proc(IADsLocality*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsLocalityVtable
+    getter query_interface : Proc(IADsLocality*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsLocality*, UInt32)
+    getter release : Proc(IADsLocality*, UInt32)
+    getter get_type_info_count : Proc(IADsLocality*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsLocality*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsLocality*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsLocality*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsLocality*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsLocality*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsLocality*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsLocality*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalityName : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalityName : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PostalAddress : Proc(IADsLocality*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PostalAddress : Proc(IADsLocality*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SeeAlso : Proc(IADsLocality*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SeeAlso : Proc(IADsLocality*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_Description, @put_Description, @get_LocalityName, @put_LocalityName, @get_PostalAddress, @put_PostalAddress, @get_SeeAlso, @put_SeeAlso)
+    end
+  end
 
   @[Extern]
-  record IADsLocality, lpVtbl : IADsLocalityVtable* do
+  struct IADsLocality
     GUID = LibC::GUID.new(0xa05e03a2_u32, 0xeffe_u16, 0x11cf_u16, StaticArray[0x8a_u8, 0xbc_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsLocalityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsLocality*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4077,45 +4157,49 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsOVtable,
-    query_interface : Proc(IADsO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsO*, UInt32),
-    release : Proc(IADsO*, UInt32),
-    get_type_info_count : Proc(IADsO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsO*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsO*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsO*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsO*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsO*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsO*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsO*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalityName : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalityName : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PostalAddress : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PostalAddress : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TelephoneNumber : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TelephoneNumber : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FaxNumber : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FaxNumber : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SeeAlso : Proc(IADsO*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SeeAlso : Proc(IADsO*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsOVtable
+    getter query_interface : Proc(IADsO*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsO*, UInt32)
+    getter release : Proc(IADsO*, UInt32)
+    getter get_type_info_count : Proc(IADsO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsO*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsO*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsO*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsO*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsO*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsO*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsO*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalityName : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalityName : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PostalAddress : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PostalAddress : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TelephoneNumber : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TelephoneNumber : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FaxNumber : Proc(IADsO*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FaxNumber : Proc(IADsO*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SeeAlso : Proc(IADsO*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SeeAlso : Proc(IADsO*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_Description, @put_Description, @get_LocalityName, @put_LocalityName, @get_PostalAddress, @put_PostalAddress, @get_TelephoneNumber, @put_TelephoneNumber, @get_FaxNumber, @put_FaxNumber, @get_SeeAlso, @put_SeeAlso)
+    end
+  end
 
   @[Extern]
-  record IADsO, lpVtbl : IADsOVtable* do
+  struct IADsO
     GUID = LibC::GUID.new(0xa1cd2dc6_u32, 0xeffe_u16, 0x11cf_u16, StaticArray[0x8a_u8, 0xbc_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsOVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsO*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4216,47 +4300,51 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsOUVtable,
-    query_interface : Proc(IADsOU*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsOU*, UInt32),
-    release : Proc(IADsOU*, UInt32),
-    get_type_info_count : Proc(IADsOU*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsOU*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsOU*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsOU*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsOU*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsOU*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsOU*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsOU*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalityName : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LocalityName : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PostalAddress : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PostalAddress : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TelephoneNumber : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TelephoneNumber : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FaxNumber : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FaxNumber : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SeeAlso : Proc(IADsOU*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SeeAlso : Proc(IADsOU*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_BusinessCategory : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BusinessCategory : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsOUVtable
+    getter query_interface : Proc(IADsOU*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsOU*, UInt32)
+    getter release : Proc(IADsOU*, UInt32)
+    getter get_type_info_count : Proc(IADsOU*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsOU*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsOU*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsOU*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsOU*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsOU*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsOU*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsOU*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalityName : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LocalityName : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PostalAddress : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PostalAddress : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TelephoneNumber : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TelephoneNumber : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FaxNumber : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FaxNumber : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SeeAlso : Proc(IADsOU*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SeeAlso : Proc(IADsOU*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_BusinessCategory : Proc(IADsOU*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BusinessCategory : Proc(IADsOU*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_Description, @put_Description, @get_LocalityName, @put_LocalityName, @get_PostalAddress, @put_PostalAddress, @get_TelephoneNumber, @put_TelephoneNumber, @get_FaxNumber, @put_FaxNumber, @get_SeeAlso, @put_SeeAlso, @get_BusinessCategory, @put_BusinessCategory)
+    end
+  end
 
   @[Extern]
-  record IADsOU, lpVtbl : IADsOUVtable* do
+  struct IADsOU
     GUID = LibC::GUID.new(0xa2f733b8_u32, 0xeffe_u16, 0x11cf_u16, StaticArray[0x8a_u8, 0xbc_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsOUVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsOU*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4363,50 +4451,54 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsDomainVtable,
-    query_interface : Proc(IADsDomain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsDomain*, UInt32),
-    release : Proc(IADsDomain*, UInt32),
-    get_type_info_count : Proc(IADsDomain*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsDomain*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsDomain*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsDomain*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsDomain*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsDomain*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsDomain*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsDomain*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsDomain*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsDomain*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsDomain*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_IsWorkgroup : Proc(IADsDomain*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_MinPasswordLength : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MinPasswordLength : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT),
-    get_MinPasswordAge : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MinPasswordAge : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxPasswordAge : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxPasswordAge : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxBadPasswordsAllowed : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxBadPasswordsAllowed : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT),
-    get_PasswordHistoryLength : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PasswordHistoryLength : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT),
-    get_PasswordAttributes : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PasswordAttributes : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoUnlockInterval : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AutoUnlockInterval : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT),
-    get_LockoutObservationInterval : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LockoutObservationInterval : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsDomainVtable
+    getter query_interface : Proc(IADsDomain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsDomain*, UInt32)
+    getter release : Proc(IADsDomain*, UInt32)
+    getter get_type_info_count : Proc(IADsDomain*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsDomain*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsDomain*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsDomain*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsDomain*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsDomain*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsDomain*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsDomain*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsDomain*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsDomain*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsDomain*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsDomain*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsWorkgroup : Proc(IADsDomain*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_MinPasswordLength : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MinPasswordLength : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MinPasswordAge : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MinPasswordAge : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxPasswordAge : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxPasswordAge : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxBadPasswordsAllowed : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxBadPasswordsAllowed : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PasswordHistoryLength : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PasswordHistoryLength : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PasswordAttributes : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PasswordAttributes : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoUnlockInterval : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AutoUnlockInterval : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LockoutObservationInterval : Proc(IADsDomain*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LockoutObservationInterval : Proc(IADsDomain*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_IsWorkgroup, @get_MinPasswordLength, @put_MinPasswordLength, @get_MinPasswordAge, @put_MinPasswordAge, @get_MaxPasswordAge, @put_MaxPasswordAge, @get_MaxBadPasswordsAllowed, @put_MaxBadPasswordsAllowed, @get_PasswordHistoryLength, @put_PasswordHistoryLength, @get_PasswordAttributes, @put_PasswordAttributes, @get_AutoUnlockInterval, @put_AutoUnlockInterval, @get_LockoutObservationInterval, @put_LockoutObservationInterval)
+    end
+  end
 
   @[Extern]
-  record IADsDomain, lpVtbl : IADsDomainVtable* do
+  struct IADsDomain
     GUID = LibC::GUID.new(0xe4c220_u32, 0xfd16_u16, 0x11ce_u16, StaticArray[0xab_u8, 0xc4_u8, 0x2_u8, 0x60_u8, 0x8c_u8, 0x9e_u8, 0x75_u8, 0x53_u8])
+    getter lpVtbl : IADsDomainVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsDomain*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4522,65 +4614,69 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsComputerVtable,
-    query_interface : Proc(IADsComputer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsComputer*, UInt32),
-    release : Proc(IADsComputer*, UInt32),
-    get_type_info_count : Proc(IADsComputer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsComputer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsComputer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsComputer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsComputer*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsComputer*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsComputer*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsComputer*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_ComputerID : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Site : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Location : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Location : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PrimaryUser : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PrimaryUser : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Owner : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Owner : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Division : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Division : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Department : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Department : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Role : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Role : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OperatingSystem : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OperatingSystem : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OperatingSystemVersion : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OperatingSystemVersion : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Model : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Model : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Processor : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Processor : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ProcessorCount : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ProcessorCount : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MemorySize : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_MemorySize : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StorageCapacity : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StorageCapacity : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NetAddresses : Proc(IADsComputer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_NetAddresses : Proc(IADsComputer*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsComputerVtable
+    getter query_interface : Proc(IADsComputer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsComputer*, UInt32)
+    getter release : Proc(IADsComputer*, UInt32)
+    getter get_type_info_count : Proc(IADsComputer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsComputer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsComputer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsComputer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsComputer*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsComputer*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsComputer*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsComputer*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ComputerID : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Site : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Location : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Location : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PrimaryUser : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PrimaryUser : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Owner : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Owner : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Division : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Division : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Department : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Department : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Role : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Role : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OperatingSystem : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OperatingSystem : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OperatingSystemVersion : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OperatingSystemVersion : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Model : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Model : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Processor : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Processor : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ProcessorCount : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ProcessorCount : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MemorySize : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_MemorySize : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StorageCapacity : Proc(IADsComputer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StorageCapacity : Proc(IADsComputer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NetAddresses : Proc(IADsComputer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_NetAddresses : Proc(IADsComputer*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_ComputerID, @get_Site, @get_Description, @put_Description, @get_Location, @put_Location, @get_PrimaryUser, @put_PrimaryUser, @get_Owner, @put_Owner, @get_Division, @put_Division, @get_Department, @put_Department, @get_Role, @put_Role, @get_OperatingSystem, @put_OperatingSystem, @get_OperatingSystemVersion, @put_OperatingSystemVersion, @get_Model, @put_Model, @get_Processor, @put_Processor, @get_ProcessorCount, @put_ProcessorCount, @get_MemorySize, @put_MemorySize, @get_StorageCapacity, @put_StorageCapacity, @get_NetAddresses, @put_NetAddresses)
+    end
+  end
 
   @[Extern]
-  record IADsComputer, lpVtbl : IADsComputerVtable* do
+  struct IADsComputer
     GUID = LibC::GUID.new(0xefe3cc70_u32, 0x1d9f_u16, 0x11cf_u16, StaticArray[0xb1_u8, 0xf3_u8, 0x2_u8, 0x60_u8, 0x8c_u8, 0x9e_u8, 0x75_u8, 0x53_u8])
+    getter lpVtbl : IADsComputerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsComputer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4741,35 +4837,39 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsComputerOperationsVtable,
-    query_interface : Proc(IADsComputerOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsComputerOperations*, UInt32),
-    release : Proc(IADsComputerOperations*, UInt32),
-    get_type_info_count : Proc(IADsComputerOperations*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsComputerOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsComputerOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsComputerOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsComputerOperations*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsComputerOperations*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsComputerOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsComputerOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    status : Proc(IADsComputerOperations*, Void**, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IADsComputerOperations*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IADsComputerOperationsVtable
+    getter query_interface : Proc(IADsComputerOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsComputerOperations*, UInt32)
+    getter release : Proc(IADsComputerOperations*, UInt32)
+    getter get_type_info_count : Proc(IADsComputerOperations*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsComputerOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsComputerOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsComputerOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsComputerOperations*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsComputerOperations*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsComputerOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsComputerOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsComputerOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter status : Proc(IADsComputerOperations*, Void**, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IADsComputerOperations*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @status, @shutdown)
+    end
+  end
 
   @[Extern]
-  record IADsComputerOperations, lpVtbl : IADsComputerOperationsVtable* do
+  struct IADsComputerOperations
     GUID = LibC::GUID.new(0xef497680_u32, 0x1d9f_u16, 0x11cf_u16, StaticArray[0xb1_u8, 0xf3_u8, 0x2_u8, 0x60_u8, 0x8c_u8, 0x9e_u8, 0x75_u8, 0x53_u8])
+    getter lpVtbl : IADsComputerOperationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsComputerOperations*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4840,39 +4940,43 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsGroupVtable,
-    query_interface : Proc(IADsGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsGroup*, UInt32),
-    release : Proc(IADsGroup*, UInt32),
-    get_type_info_count : Proc(IADsGroup*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsGroup*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsGroup*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsGroup*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsGroup*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    members : Proc(IADsGroup*, Void**, Win32cr::Foundation::HRESULT),
-    is_member : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    add : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsGroupVtable
+    getter query_interface : Proc(IADsGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsGroup*, UInt32)
+    getter release : Proc(IADsGroup*, UInt32)
+    getter get_type_info_count : Proc(IADsGroup*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsGroup*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsGroup*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsGroup*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsGroup*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsGroup*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsGroup*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsGroup*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsGroup*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter members : Proc(IADsGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_member : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IADsGroup*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_Description, @put_Description, @members, @is_member, @add, @remove)
+    end
+  end
 
   @[Extern]
-  record IADsGroup, lpVtbl : IADsGroupVtable* do
+  struct IADsGroup
     GUID = LibC::GUID.new(0x27636b00_u32, 0x410f_u16, 0x11cf_u16, StaticArray[0xb1_u8, 0xff_u8, 0x2_u8, 0x60_u8, 0x8c_u8, 0x9e_u8, 0x75_u8, 0x53_u8])
+    getter lpVtbl : IADsGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4955,124 +5059,128 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsUserVtable,
-    query_interface : Proc(IADsUser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsUser*, UInt32),
-    release : Proc(IADsUser*, UInt32),
-    get_type_info_count : Proc(IADsUser*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsUser*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsUser*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsUser*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsUser*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsUser*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsUser*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_BadLoginAddress : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BadLoginCount : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LastLogin : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LastLogoff : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LastFailedLogin : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT),
-    get_PasswordLastChanged : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Division : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Division : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Department : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Department : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_EmployeeID : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EmployeeID : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FullName : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FullName : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FirstName : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_FirstName : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LastName : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LastName : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OtherName : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_OtherName : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NamePrefix : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_NamePrefix : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NameSuffix : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_NameSuffix : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Title : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Manager : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Manager : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_TelephoneHome : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_TelephoneHome : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_TelephoneMobile : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_TelephoneMobile : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_TelephoneNumber : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_TelephoneNumber : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_TelephonePager : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_TelephonePager : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_FaxNumber : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_FaxNumber : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_OfficeLocations : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_OfficeLocations : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PostalAddresses : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_PostalAddresses : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_PostalCodes : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_PostalCodes : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_SeeAlso : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_SeeAlso : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_AccountDisabled : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AccountDisabled : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AccountExpirationDate : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT),
-    put_AccountExpirationDate : Proc(IADsUser*, Float64, Win32cr::Foundation::HRESULT),
-    get_GraceLoginsAllowed : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT),
-    put_GraceLoginsAllowed : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT),
-    get_GraceLoginsRemaining : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT),
-    put_GraceLoginsRemaining : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT),
-    get_IsAccountLocked : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsAccountLocked : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LoginHours : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_LoginHours : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_LoginWorkstations : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_LoginWorkstations : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_MaxLogins : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxLogins : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT),
-    get_MaxStorage : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxStorage : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT),
-    get_PasswordExpirationDate : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT),
-    put_PasswordExpirationDate : Proc(IADsUser*, Float64, Win32cr::Foundation::HRESULT),
-    get_PasswordMinimumLength : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PasswordMinimumLength : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT),
-    get_PasswordRequired : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_PasswordRequired : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RequireUniquePassword : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_RequireUniquePassword : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EmailAddress : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_EmailAddress : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HomeDirectory : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HomeDirectory : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Languages : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Profile : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Profile : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LoginScript : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LoginScript : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Picture : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Picture : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_HomePage : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HomePage : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    groups : Proc(IADsUser*, Void**, Win32cr::Foundation::HRESULT),
-    set_password : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    change_password : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsUserVtable
+    getter query_interface : Proc(IADsUser*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsUser*, UInt32)
+    getter release : Proc(IADsUser*, UInt32)
+    getter get_type_info_count : Proc(IADsUser*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsUser*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsUser*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsUser*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsUser*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsUser*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsUser*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BadLoginAddress : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BadLoginCount : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LastLogin : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LastLogoff : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LastFailedLogin : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_PasswordLastChanged : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Division : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Division : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Department : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Department : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_EmployeeID : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EmployeeID : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FullName : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FullName : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FirstName : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_FirstName : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LastName : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LastName : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OtherName : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_OtherName : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NamePrefix : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_NamePrefix : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NameSuffix : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_NameSuffix : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Title : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Manager : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Manager : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_TelephoneHome : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_TelephoneHome : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_TelephoneMobile : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_TelephoneMobile : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_TelephoneNumber : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_TelephoneNumber : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_TelephonePager : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_TelephonePager : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_FaxNumber : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_FaxNumber : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_OfficeLocations : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_OfficeLocations : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PostalAddresses : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_PostalAddresses : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_PostalCodes : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_PostalCodes : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_SeeAlso : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_SeeAlso : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_AccountDisabled : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AccountDisabled : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AccountExpirationDate : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_AccountExpirationDate : Proc(IADsUser*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_GraceLoginsAllowed : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_GraceLoginsAllowed : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_GraceLoginsRemaining : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_GraceLoginsRemaining : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsAccountLocked : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsAccountLocked : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LoginHours : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_LoginHours : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_LoginWorkstations : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_LoginWorkstations : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_MaxLogins : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxLogins : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MaxStorage : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxStorage : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PasswordExpirationDate : Proc(IADsUser*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_PasswordExpirationDate : Proc(IADsUser*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_PasswordMinimumLength : Proc(IADsUser*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PasswordMinimumLength : Proc(IADsUser*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PasswordRequired : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_PasswordRequired : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RequireUniquePassword : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_RequireUniquePassword : Proc(IADsUser*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EmailAddress : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_EmailAddress : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HomeDirectory : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HomeDirectory : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Languages : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Profile : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Profile : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LoginScript : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LoginScript : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Picture : Proc(IADsUser*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Picture : Proc(IADsUser*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_HomePage : Proc(IADsUser*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HomePage : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter groups : Proc(IADsUser*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_password : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter change_password : Proc(IADsUser*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_BadLoginAddress, @get_BadLoginCount, @get_LastLogin, @get_LastLogoff, @get_LastFailedLogin, @get_PasswordLastChanged, @get_Description, @put_Description, @get_Division, @put_Division, @get_Department, @put_Department, @get_EmployeeID, @put_EmployeeID, @get_FullName, @put_FullName, @get_FirstName, @put_FirstName, @get_LastName, @put_LastName, @get_OtherName, @put_OtherName, @get_NamePrefix, @put_NamePrefix, @get_NameSuffix, @put_NameSuffix, @get_Title, @put_Title, @get_Manager, @put_Manager, @get_TelephoneHome, @put_TelephoneHome, @get_TelephoneMobile, @put_TelephoneMobile, @get_TelephoneNumber, @put_TelephoneNumber, @get_TelephonePager, @put_TelephonePager, @get_FaxNumber, @put_FaxNumber, @get_OfficeLocations, @put_OfficeLocations, @get_PostalAddresses, @put_PostalAddresses, @get_PostalCodes, @put_PostalCodes, @get_SeeAlso, @put_SeeAlso, @get_AccountDisabled, @put_AccountDisabled, @get_AccountExpirationDate, @put_AccountExpirationDate, @get_GraceLoginsAllowed, @put_GraceLoginsAllowed, @get_GraceLoginsRemaining, @put_GraceLoginsRemaining, @get_IsAccountLocked, @put_IsAccountLocked, @get_LoginHours, @put_LoginHours, @get_LoginWorkstations, @put_LoginWorkstations, @get_MaxLogins, @put_MaxLogins, @get_MaxStorage, @put_MaxStorage, @get_PasswordExpirationDate, @put_PasswordExpirationDate, @get_PasswordMinimumLength, @put_PasswordMinimumLength, @get_PasswordRequired, @put_PasswordRequired, @get_RequireUniquePassword, @put_RequireUniquePassword, @get_EmailAddress, @put_EmailAddress, @get_HomeDirectory, @put_HomeDirectory, @get_Languages, @put_Languages, @get_Profile, @put_Profile, @get_LoginScript, @put_LoginScript, @get_Picture, @put_Picture, @get_HomePage, @put_HomePage, @groups, @set_password, @change_password)
+    end
+  end
 
   @[Extern]
-  record IADsUser, lpVtbl : IADsUserVtable* do
+  struct IADsUser
     GUID = LibC::GUID.new(0x3e37e320_u32, 0x17e2_u16, 0x11cf_u16, StaticArray[0xab_u8, 0xc4_u8, 0x2_u8, 0x60_u8, 0x8c_u8, 0x9e_u8, 0x75_u8, 0x53_u8])
+    getter lpVtbl : IADsUserVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsUser*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5410,59 +5518,63 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPrintQueueVtable,
-    query_interface : Proc(IADsPrintQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPrintQueue*, UInt32),
-    release : Proc(IADsPrintQueue*, UInt32),
-    get_type_info_count : Proc(IADsPrintQueue*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPrintQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPrintQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPrintQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsPrintQueue*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsPrintQueue*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsPrintQueue*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_PrinterPath : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PrinterPath : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Model : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Model : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Datatype : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Datatype : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PrintProcessor : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PrintProcessor : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Location : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Location : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartTime : Proc(IADsPrintQueue*, Float64*, Win32cr::Foundation::HRESULT),
-    put_StartTime : Proc(IADsPrintQueue*, Float64, Win32cr::Foundation::HRESULT),
-    get_UntilTime : Proc(IADsPrintQueue*, Float64*, Win32cr::Foundation::HRESULT),
-    put_UntilTime : Proc(IADsPrintQueue*, Float64, Win32cr::Foundation::HRESULT),
-    get_DefaultJobPriority : Proc(IADsPrintQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DefaultJobPriority : Proc(IADsPrintQueue*, Int32, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IADsPrintQueue*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IADsPrintQueue*, Int32, Win32cr::Foundation::HRESULT),
-    get_BannerPage : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_BannerPage : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_PrintDevices : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_PrintDevices : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_NetAddresses : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_NetAddresses : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsPrintQueueVtable
+    getter query_interface : Proc(IADsPrintQueue*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPrintQueue*, UInt32)
+    getter release : Proc(IADsPrintQueue*, UInt32)
+    getter get_type_info_count : Proc(IADsPrintQueue*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPrintQueue*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPrintQueue*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPrintQueue*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsPrintQueue*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsPrintQueue*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsPrintQueue*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PrinterPath : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PrinterPath : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Model : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Model : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Datatype : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Datatype : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PrintProcessor : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PrintProcessor : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Location : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Location : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartTime : Proc(IADsPrintQueue*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_StartTime : Proc(IADsPrintQueue*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_UntilTime : Proc(IADsPrintQueue*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_UntilTime : Proc(IADsPrintQueue*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_DefaultJobPriority : Proc(IADsPrintQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultJobPriority : Proc(IADsPrintQueue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IADsPrintQueue*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IADsPrintQueue*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BannerPage : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_BannerPage : Proc(IADsPrintQueue*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_PrintDevices : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_PrintDevices : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_NetAddresses : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_NetAddresses : Proc(IADsPrintQueue*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_PrinterPath, @put_PrinterPath, @get_Model, @put_Model, @get_Datatype, @put_Datatype, @get_PrintProcessor, @put_PrintProcessor, @get_Description, @put_Description, @get_Location, @put_Location, @get_StartTime, @put_StartTime, @get_UntilTime, @put_UntilTime, @get_DefaultJobPriority, @put_DefaultJobPriority, @get_Priority, @put_Priority, @get_BannerPage, @put_BannerPage, @get_PrintDevices, @put_PrintDevices, @get_NetAddresses, @put_NetAddresses)
+    end
+  end
 
   @[Extern]
-  record IADsPrintQueue, lpVtbl : IADsPrintQueueVtable* do
+  struct IADsPrintQueue
     GUID = LibC::GUID.new(0xb15160d0_u32, 0x1226_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x85_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsPrintQueueVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPrintQueue*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5605,38 +5717,42 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPrintQueueOperationsVtable,
-    query_interface : Proc(IADsPrintQueueOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPrintQueueOperations*, UInt32),
-    release : Proc(IADsPrintQueueOperations*, UInt32),
-    get_type_info_count : Proc(IADsPrintQueueOperations*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPrintQueueOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPrintQueueOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPrintQueueOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsPrintQueueOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsPrintQueueOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IADsPrintQueueOperations*, Int32*, Win32cr::Foundation::HRESULT),
-    print_jobs : Proc(IADsPrintQueueOperations*, Void**, Win32cr::Foundation::HRESULT),
-    pause : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT),
-    purge : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT)
-
+  struct IADsPrintQueueOperationsVtable
+    getter query_interface : Proc(IADsPrintQueueOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPrintQueueOperations*, UInt32)
+    getter release : Proc(IADsPrintQueueOperations*, UInt32)
+    getter get_type_info_count : Proc(IADsPrintQueueOperations*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPrintQueueOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPrintQueueOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPrintQueueOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsPrintQueueOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsPrintQueueOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IADsPrintQueueOperations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter print_jobs : Proc(IADsPrintQueueOperations*, Void**, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT)
+    getter purge : Proc(IADsPrintQueueOperations*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_Status, @print_jobs, @pause, @resume, @purge)
+    end
+  end
 
   @[Extern]
-  record IADsPrintQueueOperations, lpVtbl : IADsPrintQueueOperationsVtable* do
+  struct IADsPrintQueueOperations
     GUID = LibC::GUID.new(0x124be5c0_u32, 0x156e_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x86_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsPrintQueueOperationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPrintQueueOperations*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5716,51 +5832,55 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPrintJobVtable,
-    query_interface : Proc(IADsPrintJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPrintJob*, UInt32),
-    release : Proc(IADsPrintJob*, UInt32),
-    get_type_info_count : Proc(IADsPrintJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPrintJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPrintJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPrintJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsPrintJob*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsPrintJob*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsPrintJob*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsPrintJob*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_HostPrintQueue : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_User : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserPath : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_TimeSubmitted : Proc(IADsPrintJob*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TotalPages : Proc(IADsPrintJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Size : Proc(IADsPrintJob*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IADsPrintJob*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IADsPrintJob*, Int32, Win32cr::Foundation::HRESULT),
-    get_StartTime : Proc(IADsPrintJob*, Float64*, Win32cr::Foundation::HRESULT),
-    put_StartTime : Proc(IADsPrintJob*, Float64, Win32cr::Foundation::HRESULT),
-    get_UntilTime : Proc(IADsPrintJob*, Float64*, Win32cr::Foundation::HRESULT),
-    put_UntilTime : Proc(IADsPrintJob*, Float64, Win32cr::Foundation::HRESULT),
-    get_Notify : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Notify : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_NotifyPath : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_NotifyPath : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsPrintJobVtable
+    getter query_interface : Proc(IADsPrintJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPrintJob*, UInt32)
+    getter release : Proc(IADsPrintJob*, UInt32)
+    getter get_type_info_count : Proc(IADsPrintJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPrintJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPrintJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPrintJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsPrintJob*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsPrintJob*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsPrintJob*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsPrintJob*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HostPrintQueue : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_User : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserPath : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_TimeSubmitted : Proc(IADsPrintJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TotalPages : Proc(IADsPrintJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Size : Proc(IADsPrintJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IADsPrintJob*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IADsPrintJob*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_StartTime : Proc(IADsPrintJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_StartTime : Proc(IADsPrintJob*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_UntilTime : Proc(IADsPrintJob*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_UntilTime : Proc(IADsPrintJob*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Notify : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Notify : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_NotifyPath : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_NotifyPath : Proc(IADsPrintJob*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_HostPrintQueue, @get_User, @get_UserPath, @get_TimeSubmitted, @get_TotalPages, @get_Size, @get_Description, @put_Description, @get_Priority, @put_Priority, @get_StartTime, @put_StartTime, @get_UntilTime, @put_UntilTime, @get_Notify, @put_Notify, @get_NotifyPath, @put_NotifyPath)
+    end
+  end
 
   @[Extern]
-  record IADsPrintJob, lpVtbl : IADsPrintJobVtable* do
+  struct IADsPrintJob
     GUID = LibC::GUID.new(0x32fb6780_u32, 0x1ed0_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsPrintJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPrintJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5879,40 +5999,44 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPrintJobOperationsVtable,
-    query_interface : Proc(IADsPrintJobOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPrintJobOperations*, UInt32),
-    release : Proc(IADsPrintJobOperations*, UInt32),
-    get_type_info_count : Proc(IADsPrintJobOperations*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPrintJobOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPrintJobOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPrintJobOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsPrintJobOperations*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsPrintJobOperations*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsPrintJobOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsPrintJobOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IADsPrintJobOperations*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TimeElapsed : Proc(IADsPrintJobOperations*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PagesPrinted : Proc(IADsPrintJobOperations*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Position : Proc(IADsPrintJobOperations*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Position : Proc(IADsPrintJobOperations*, Int32, Win32cr::Foundation::HRESULT),
-    pause : Proc(IADsPrintJobOperations*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IADsPrintJobOperations*, Win32cr::Foundation::HRESULT)
-
+  struct IADsPrintJobOperationsVtable
+    getter query_interface : Proc(IADsPrintJobOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPrintJobOperations*, UInt32)
+    getter release : Proc(IADsPrintJobOperations*, UInt32)
+    getter get_type_info_count : Proc(IADsPrintJobOperations*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPrintJobOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPrintJobOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPrintJobOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsPrintJobOperations*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsPrintJobOperations*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsPrintJobOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsPrintJobOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsPrintJobOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IADsPrintJobOperations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TimeElapsed : Proc(IADsPrintJobOperations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PagesPrinted : Proc(IADsPrintJobOperations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Position : Proc(IADsPrintJobOperations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Position : Proc(IADsPrintJobOperations*, Int32, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IADsPrintJobOperations*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IADsPrintJobOperations*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_Status, @get_TimeElapsed, @get_PagesPrinted, @get_Position, @put_Position, @pause, @resume)
+    end
+  end
 
   @[Extern]
-  record IADsPrintJobOperations, lpVtbl : IADsPrintJobOperationsVtable* do
+  struct IADsPrintJobOperations
     GUID = LibC::GUID.new(0x9a52db30_u32, 0x1ecf_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsPrintJobOperationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPrintJobOperations*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5998,57 +6122,61 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsServiceVtable,
-    query_interface : Proc(IADsService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsService*, UInt32),
-    release : Proc(IADsService*, UInt32),
-    get_type_info_count : Proc(IADsService*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsService*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsService*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsService*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsService*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_HostComputer : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HostComputer : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceType : Proc(IADsService*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ServiceType : Proc(IADsService*, Int32, Win32cr::Foundation::HRESULT),
-    get_StartType : Proc(IADsService*, Int32*, Win32cr::Foundation::HRESULT),
-    put_StartType : Proc(IADsService*, Int32, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Path : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartupParameters : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartupParameters : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ErrorControl : Proc(IADsService*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ErrorControl : Proc(IADsService*, Int32, Win32cr::Foundation::HRESULT),
-    get_LoadOrderGroup : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LoadOrderGroup : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceAccountName : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceAccountName : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceAccountPath : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceAccountPath : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Dependencies : Proc(IADsService*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Dependencies : Proc(IADsService*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsServiceVtable
+    getter query_interface : Proc(IADsService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsService*, UInt32)
+    getter release : Proc(IADsService*, UInt32)
+    getter get_type_info_count : Proc(IADsService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsService*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsService*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsService*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsService*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HostComputer : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HostComputer : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceType : Proc(IADsService*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceType : Proc(IADsService*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_StartType : Proc(IADsService*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_StartType : Proc(IADsService*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Path : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartupParameters : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartupParameters : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ErrorControl : Proc(IADsService*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ErrorControl : Proc(IADsService*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LoadOrderGroup : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LoadOrderGroup : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceAccountName : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceAccountName : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceAccountPath : Proc(IADsService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceAccountPath : Proc(IADsService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Dependencies : Proc(IADsService*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Dependencies : Proc(IADsService*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_HostComputer, @put_HostComputer, @get_DisplayName, @put_DisplayName, @get_Version, @put_Version, @get_ServiceType, @put_ServiceType, @get_StartType, @put_StartType, @get_Path, @put_Path, @get_StartupParameters, @put_StartupParameters, @get_ErrorControl, @put_ErrorControl, @get_LoadOrderGroup, @put_LoadOrderGroup, @get_ServiceAccountName, @put_ServiceAccountName, @get_ServiceAccountPath, @put_ServiceAccountPath, @get_Dependencies, @put_Dependencies)
+    end
+  end
 
   @[Extern]
-  record IADsService, lpVtbl : IADsServiceVtable* do
+  struct IADsService
     GUID = LibC::GUID.new(0x68af66e0_u32, 0x31ca_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x8a_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6185,39 +6313,43 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsServiceOperationsVtable,
-    query_interface : Proc(IADsServiceOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsServiceOperations*, UInt32),
-    release : Proc(IADsServiceOperations*, UInt32),
-    get_type_info_count : Proc(IADsServiceOperations*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsServiceOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsServiceOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsServiceOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsServiceOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsServiceOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IADsServiceOperations*, Int32*, Win32cr::Foundation::HRESULT),
-    start : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT),
-    continue : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT),
-    set_password : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsServiceOperationsVtable
+    getter query_interface : Proc(IADsServiceOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsServiceOperations*, UInt32)
+    getter release : Proc(IADsServiceOperations*, UInt32)
+    getter get_type_info_count : Proc(IADsServiceOperations*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsServiceOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsServiceOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsServiceOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsServiceOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsServiceOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IADsServiceOperations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter continue : Proc(IADsServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter set_password : Proc(IADsServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_Status, @start, @stop, @pause, @continue, @set_password)
+    end
+  end
 
   @[Extern]
-  record IADsServiceOperations, lpVtbl : IADsServiceOperationsVtable* do
+  struct IADsServiceOperations
     GUID = LibC::GUID.new(0x5d7b33f0_u32, 0x31ca_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x8a_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsServiceOperationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsServiceOperations*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6300,61 +6432,65 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsFileServiceVtable,
-    query_interface : Proc(IADsFileService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsFileService*, UInt32),
-    release : Proc(IADsFileService*, UInt32),
-    get_type_info_count : Proc(IADsFileService*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsFileService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsFileService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsFileService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsFileService*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsFileService*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsFileService*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsFileService*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_HostComputer : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HostComputer : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DisplayName : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DisplayName : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Version : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Version : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceType : Proc(IADsFileService*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ServiceType : Proc(IADsFileService*, Int32, Win32cr::Foundation::HRESULT),
-    get_StartType : Proc(IADsFileService*, Int32*, Win32cr::Foundation::HRESULT),
-    put_StartType : Proc(IADsFileService*, Int32, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Path : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_StartupParameters : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StartupParameters : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ErrorControl : Proc(IADsFileService*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ErrorControl : Proc(IADsFileService*, Int32, Win32cr::Foundation::HRESULT),
-    get_LoadOrderGroup : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_LoadOrderGroup : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceAccountName : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceAccountName : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ServiceAccountPath : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceAccountPath : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Dependencies : Proc(IADsFileService*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Dependencies : Proc(IADsFileService*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MaxUserCount : Proc(IADsFileService*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxUserCount : Proc(IADsFileService*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsFileServiceVtable
+    getter query_interface : Proc(IADsFileService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsFileService*, UInt32)
+    getter release : Proc(IADsFileService*, UInt32)
+    getter get_type_info_count : Proc(IADsFileService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsFileService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsFileService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsFileService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsFileService*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsFileService*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsFileService*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsFileService*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_HostComputer : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HostComputer : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DisplayName : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DisplayName : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Version : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Version : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceType : Proc(IADsFileService*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceType : Proc(IADsFileService*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_StartType : Proc(IADsFileService*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_StartType : Proc(IADsFileService*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Path : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_StartupParameters : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StartupParameters : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ErrorControl : Proc(IADsFileService*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ErrorControl : Proc(IADsFileService*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LoadOrderGroup : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LoadOrderGroup : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceAccountName : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceAccountName : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServiceAccountPath : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceAccountPath : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Dependencies : Proc(IADsFileService*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Dependencies : Proc(IADsFileService*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsFileService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsFileService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MaxUserCount : Proc(IADsFileService*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxUserCount : Proc(IADsFileService*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_HostComputer, @put_HostComputer, @get_DisplayName, @put_DisplayName, @get_Version, @put_Version, @get_ServiceType, @put_ServiceType, @get_StartType, @put_StartType, @get_Path, @put_Path, @get_StartupParameters, @put_StartupParameters, @get_ErrorControl, @put_ErrorControl, @get_LoadOrderGroup, @put_LoadOrderGroup, @get_ServiceAccountName, @put_ServiceAccountName, @get_ServiceAccountPath, @put_ServiceAccountPath, @get_Dependencies, @put_Dependencies, @get_Description, @put_Description, @get_MaxUserCount, @put_MaxUserCount)
+    end
+  end
 
   @[Extern]
-  record IADsFileService, lpVtbl : IADsFileServiceVtable* do
+  struct IADsFileService
     GUID = LibC::GUID.new(0xa89d1900_u32, 0x31ca_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x8a_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsFileServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsFileService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6503,41 +6639,45 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsFileServiceOperationsVtable,
-    query_interface : Proc(IADsFileServiceOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsFileServiceOperations*, UInt32),
-    release : Proc(IADsFileServiceOperations*, UInt32),
-    get_type_info_count : Proc(IADsFileServiceOperations*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsFileServiceOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsFileServiceOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsFileServiceOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsFileServiceOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsFileServiceOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_Status : Proc(IADsFileServiceOperations*, Int32*, Win32cr::Foundation::HRESULT),
-    start : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT),
-    continue : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT),
-    set_password : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    sessions : Proc(IADsFileServiceOperations*, Void**, Win32cr::Foundation::HRESULT),
-    resources : Proc(IADsFileServiceOperations*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IADsFileServiceOperationsVtable
+    getter query_interface : Proc(IADsFileServiceOperations*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsFileServiceOperations*, UInt32)
+    getter release : Proc(IADsFileServiceOperations*, UInt32)
+    getter get_type_info_count : Proc(IADsFileServiceOperations*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsFileServiceOperations*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsFileServiceOperations*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsFileServiceOperations*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsFileServiceOperations*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsFileServiceOperations*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Status : Proc(IADsFileServiceOperations*, Int32*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter continue : Proc(IADsFileServiceOperations*, Win32cr::Foundation::HRESULT)
+    getter set_password : Proc(IADsFileServiceOperations*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter sessions : Proc(IADsFileServiceOperations*, Void**, Win32cr::Foundation::HRESULT)
+    getter resources : Proc(IADsFileServiceOperations*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_Status, @start, @stop, @pause, @continue, @set_password, @sessions, @resources)
+    end
+  end
 
   @[Extern]
-  record IADsFileServiceOperations, lpVtbl : IADsFileServiceOperationsVtable* do
+  struct IADsFileServiceOperations
     GUID = LibC::GUID.new(0xa02ded10_u32, 0x31ca_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x8a_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsFileServiceOperationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsFileServiceOperations*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6626,42 +6766,46 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsFileShareVtable,
-    query_interface : Proc(IADsFileShare*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsFileShare*, UInt32),
-    release : Proc(IADsFileShare*, UInt32),
-    get_type_info_count : Proc(IADsFileShare*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsFileShare*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsFileShare*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsFileShare*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsFileShare*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsFileShare*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsFileShare*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsFileShare*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_CurrentUserCount : Proc(IADsFileShare*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Description : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HostComputer : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HostComputer : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Path : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_MaxUserCount : Proc(IADsFileShare*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxUserCount : Proc(IADsFileShare*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsFileShareVtable
+    getter query_interface : Proc(IADsFileShare*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsFileShare*, UInt32)
+    getter release : Proc(IADsFileShare*, UInt32)
+    getter get_type_info_count : Proc(IADsFileShare*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsFileShare*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsFileShare*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsFileShare*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsFileShare*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsFileShare*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsFileShare*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsFileShare*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CurrentUserCount : Proc(IADsFileShare*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Description : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HostComputer : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HostComputer : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IADsFileShare*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Path : Proc(IADsFileShare*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_MaxUserCount : Proc(IADsFileShare*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxUserCount : Proc(IADsFileShare*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_CurrentUserCount, @get_Description, @put_Description, @get_HostComputer, @put_HostComputer, @get_Path, @put_Path, @get_MaxUserCount, @put_MaxUserCount)
+    end
+  end
 
   @[Extern]
-  record IADsFileShare, lpVtbl : IADsFileShareVtable* do
+  struct IADsFileShare
     GUID = LibC::GUID.new(0xeb6dcaf0_u32, 0x4b83_u16, 0x11cf_u16, StaticArray[0xa9_u8, 0x95_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0xc1_u8, 0x49_u8])
+    getter lpVtbl : IADsFileShareVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsFileShare*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6753,39 +6897,43 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsSessionVtable,
-    query_interface : Proc(IADsSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsSession*, UInt32),
-    release : Proc(IADsSession*, UInt32),
-    get_type_info_count : Proc(IADsSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsSession*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsSession*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsSession*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsSession*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsSession*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsSession*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsSession*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_User : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserPath : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Computer : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ComputerPath : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ConnectTime : Proc(IADsSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IdleTime : Proc(IADsSession*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IADsSessionVtable
+    getter query_interface : Proc(IADsSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsSession*, UInt32)
+    getter release : Proc(IADsSession*, UInt32)
+    getter get_type_info_count : Proc(IADsSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsSession*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsSession*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsSession*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsSession*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsSession*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsSession*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsSession*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_User : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserPath : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Computer : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerPath : Proc(IADsSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ConnectTime : Proc(IADsSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IdleTime : Proc(IADsSession*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_User, @get_UserPath, @get_Computer, @get_ComputerPath, @get_ConnectTime, @get_IdleTime)
+    end
+  end
 
   @[Extern]
-  record IADsSession, lpVtbl : IADsSessionVtable* do
+  struct IADsSession
     GUID = LibC::GUID.new(0x398b7da0_u32, 0x4aab_u16, 0x11cf_u16, StaticArray[0xae_u8, 0x2c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6e_u8, 0xbf_u8, 0xb9_u8])
+    getter lpVtbl : IADsSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6868,37 +7016,41 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsResourceVtable,
-    query_interface : Proc(IADsResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsResource*, UInt32),
-    release : Proc(IADsResource*, UInt32),
-    get_type_info_count : Proc(IADsResource*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsResource*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsResource*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsResource*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Class : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GUID : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ADsPath : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Schema : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IADsResource*, Win32cr::Foundation::HRESULT),
-    set_info : Proc(IADsResource*, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsResource*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put : Proc(IADsResource*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsResource*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ex : Proc(IADsResource*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_info_ex : Proc(IADsResource*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    get_User : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserPath : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LockCount : Proc(IADsResource*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IADsResourceVtable
+    getter query_interface : Proc(IADsResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsResource*, UInt32)
+    getter release : Proc(IADsResource*, UInt32)
+    getter get_type_info_count : Proc(IADsResource*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsResource*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsResource*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsResource*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Class : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GUID : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ADsPath : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Schema : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IADsResource*, Win32cr::Foundation::HRESULT)
+    getter set_info : Proc(IADsResource*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsResource*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put : Proc(IADsResource*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsResource*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ex : Proc(IADsResource*, Int32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_info_ex : Proc(IADsResource*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter get_User : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserPath : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IADsResource*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LockCount : Proc(IADsResource*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_Class, @get_GUID, @get_ADsPath, @get_Parent, @get_Schema, @get_info, @set_info, @get, @put, @get_ex, @put_ex, @get_info_ex, @get_User, @get_UserPath, @get_Path, @get_LockCount)
+    end
+  end
 
   @[Extern]
-  record IADsResource, lpVtbl : IADsResourceVtable* do
+  struct IADsResource
     GUID = LibC::GUID.new(0x34a05b20_u32, 0x4aab_u16, 0x11cf_u16, StaticArray[0xae_u8, 0x2c_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6e_u8, 0xbf_u8, 0xb9_u8])
+    getter lpVtbl : IADsResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6975,21 +7127,25 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsOpenDSObjectVtable,
-    query_interface : Proc(IADsOpenDSObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsOpenDSObject*, UInt32),
-    release : Proc(IADsOpenDSObject*, UInt32),
-    get_type_info_count : Proc(IADsOpenDSObject*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsOpenDSObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsOpenDSObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsOpenDSObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open_ds_object : Proc(IADsOpenDSObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IADsOpenDSObjectVtable
+    getter query_interface : Proc(IADsOpenDSObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsOpenDSObject*, UInt32)
+    getter release : Proc(IADsOpenDSObject*, UInt32)
+    getter get_type_info_count : Proc(IADsOpenDSObject*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsOpenDSObject*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsOpenDSObject*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsOpenDSObject*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_ds_object : Proc(IADsOpenDSObject*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open_ds_object)
+    end
+  end
 
   @[Extern]
-  record IADsOpenDSObject, lpVtbl : IADsOpenDSObjectVtable* do
+  struct IADsOpenDSObject
     GUID = LibC::GUID.new(0xddf2891e_u32, 0xf9c_u16, 0x11d0_u16, StaticArray[0x8a_u8, 0xd4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsOpenDSObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsOpenDSObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7018,21 +7174,25 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDirectoryObjectVtable,
-    query_interface : Proc(IDirectoryObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectoryObject*, UInt32),
-    release : Proc(IDirectoryObject*, UInt32),
-    get_object_information : Proc(IDirectoryObject*, Win32cr::Networking::ActiveDirectory::ADS_OBJECT_INFO**, Win32cr::Foundation::HRESULT),
-    get_object_attributes : Proc(IDirectoryObject*, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Networking::ActiveDirectory::ADS_ATTR_INFO**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_object_attributes : Proc(IDirectoryObject*, Win32cr::Networking::ActiveDirectory::ADS_ATTR_INFO*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    create_ds_object : Proc(IDirectoryObject*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_ATTR_INFO*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    delete_ds_object : Proc(IDirectoryObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDirectoryObjectVtable
+    getter query_interface : Proc(IDirectoryObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectoryObject*, UInt32)
+    getter release : Proc(IDirectoryObject*, UInt32)
+    getter get_object_information : Proc(IDirectoryObject*, Win32cr::Networking::ActiveDirectory::ADS_OBJECT_INFO**, Win32cr::Foundation::HRESULT)
+    getter get_object_attributes : Proc(IDirectoryObject*, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Networking::ActiveDirectory::ADS_ATTR_INFO**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_object_attributes : Proc(IDirectoryObject*, Win32cr::Networking::ActiveDirectory::ADS_ATTR_INFO*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_ds_object : Proc(IDirectoryObject*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_ATTR_INFO*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_ds_object : Proc(IDirectoryObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_object_information, @get_object_attributes, @set_object_attributes, @create_ds_object, @delete_ds_object)
+    end
+  end
 
   @[Extern]
-  record IDirectoryObject, lpVtbl : IDirectoryObjectVtable* do
+  struct IDirectoryObject
     GUID = LibC::GUID.new(0xe798de2c_u32, 0x22e4_u16, 0x11d0_u16, StaticArray[0x84_u8, 0xfe_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IDirectoryObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectoryObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7061,26 +7221,30 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDirectorySearchVtable,
-    query_interface : Proc(IDirectorySearch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectorySearch*, UInt32),
-    release : Proc(IDirectorySearch*, UInt32),
-    set_search_preference : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCHPREF_INFO*, UInt32, Win32cr::Foundation::HRESULT),
-    execute_search : Proc(IDirectorySearch*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE*, Win32cr::Foundation::HRESULT),
-    abandon_search : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT),
-    get_first_row : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT),
-    get_next_row : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT),
-    get_previous_row : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT),
-    get_next_column_name : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_column : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_COLUMN*, Win32cr::Foundation::HRESULT),
-    free_column : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_COLUMN*, Win32cr::Foundation::HRESULT),
-    close_search_handle : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT)
-
+  struct IDirectorySearchVtable
+    getter query_interface : Proc(IDirectorySearch*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectorySearch*, UInt32)
+    getter release : Proc(IDirectorySearch*, UInt32)
+    getter set_search_preference : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCHPREF_INFO*, UInt32, Win32cr::Foundation::HRESULT)
+    getter execute_search : Proc(IDirectorySearch*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE*, Win32cr::Foundation::HRESULT)
+    getter abandon_search : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_first_row : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_next_row : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_previous_row : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT)
+    getter get_next_column_name : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_column : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_COLUMN*, Win32cr::Foundation::HRESULT)
+    getter free_column : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_COLUMN*, Win32cr::Foundation::HRESULT)
+    getter close_search_handle : Proc(IDirectorySearch*, Win32cr::Networking::ActiveDirectory::ADS_SEARCH_HANDLE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_search_preference, @execute_search, @abandon_search, @get_first_row, @get_next_row, @get_previous_row, @get_next_column_name, @get_column, @free_column, @close_search_handle)
+    end
+  end
 
   @[Extern]
-  record IDirectorySearch, lpVtbl : IDirectorySearchVtable* do
+  struct IDirectorySearch
     GUID = LibC::GUID.new(0x109ba8ec_u32, 0x92f0_u16, 0x11d0_u16, StaticArray[0xa7_u8, 0x90_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0xa8_u8])
+    getter lpVtbl : IDirectorySearchVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectorySearch*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7124,24 +7288,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDirectorySchemaMgmtVtable,
-    query_interface : Proc(IDirectorySchemaMgmt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectorySchemaMgmt*, UInt32),
-    release : Proc(IDirectorySchemaMgmt*, UInt32),
-    enum_attributes : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Networking::ActiveDirectory::ADS_ATTR_DEF**, UInt32*, Win32cr::Foundation::HRESULT),
-    create_attribute_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_ATTR_DEF*, Win32cr::Foundation::HRESULT),
-    write_attribute_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_ATTR_DEF*, Win32cr::Foundation::HRESULT),
-    delete_attribute_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_classes : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Networking::ActiveDirectory::ADS_CLASS_DEF**, UInt32*, Win32cr::Foundation::HRESULT),
-    write_class_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_CLASS_DEF*, Win32cr::Foundation::HRESULT),
-    create_class_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_CLASS_DEF*, Win32cr::Foundation::HRESULT),
-    delete_class_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDirectorySchemaMgmtVtable
+    getter query_interface : Proc(IDirectorySchemaMgmt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectorySchemaMgmt*, UInt32)
+    getter release : Proc(IDirectorySchemaMgmt*, UInt32)
+    getter enum_attributes : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Networking::ActiveDirectory::ADS_ATTR_DEF**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_attribute_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_ATTR_DEF*, Win32cr::Foundation::HRESULT)
+    getter write_attribute_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_ATTR_DEF*, Win32cr::Foundation::HRESULT)
+    getter delete_attribute_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_classes : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Networking::ActiveDirectory::ADS_CLASS_DEF**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter write_class_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_CLASS_DEF*, Win32cr::Foundation::HRESULT)
+    getter create_class_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADS_CLASS_DEF*, Win32cr::Foundation::HRESULT)
+    getter delete_class_definition : Proc(IDirectorySchemaMgmt*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_attributes, @create_attribute_definition, @write_attribute_definition, @delete_attribute_definition, @enum_classes, @write_class_definition, @create_class_definition, @delete_class_definition)
+    end
+  end
 
   @[Extern]
-  record IDirectorySchemaMgmt, lpVtbl : IDirectorySchemaMgmtVtable* do
+  struct IDirectorySchemaMgmt
     GUID = LibC::GUID.new(0x75db3b9c_u32, 0xa4d8_u16, 0x11d0_u16, StaticArray[0xa7_u8, 0x9c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0xa8_u8])
+    getter lpVtbl : IDirectorySchemaMgmtVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectorySchemaMgmt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7179,20 +7347,24 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsAggregateeVtable,
-    query_interface : Proc(IADsAggregatee*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsAggregatee*, UInt32),
-    release : Proc(IADsAggregatee*, UInt32),
-    connect_as_aggregatee : Proc(IADsAggregatee*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect_as_aggregatee : Proc(IADsAggregatee*, Win32cr::Foundation::HRESULT),
-    relinquish_interface : Proc(IADsAggregatee*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    restore_interface : Proc(IADsAggregatee*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IADsAggregateeVtable
+    getter query_interface : Proc(IADsAggregatee*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsAggregatee*, UInt32)
+    getter release : Proc(IADsAggregatee*, UInt32)
+    getter connect_as_aggregatee : Proc(IADsAggregatee*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect_as_aggregatee : Proc(IADsAggregatee*, Win32cr::Foundation::HRESULT)
+    getter relinquish_interface : Proc(IADsAggregatee*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter restore_interface : Proc(IADsAggregatee*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect_as_aggregatee, @disconnect_as_aggregatee, @relinquish_interface, @restore_interface)
+    end
+  end
 
   @[Extern]
-  record IADsAggregatee, lpVtbl : IADsAggregateeVtable* do
+  struct IADsAggregatee
     GUID = LibC::GUID.new(0x1346ce8c_u32, 0x9039_u16, 0x11d0_u16, StaticArray[0x85_u8, 0x28_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsAggregateeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsAggregatee*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7218,18 +7390,22 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsAggregatorVtable,
-    query_interface : Proc(IADsAggregator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsAggregator*, UInt32),
-    release : Proc(IADsAggregator*, UInt32),
-    connect_as_aggregator : Proc(IADsAggregator*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect_as_aggregator : Proc(IADsAggregator*, Win32cr::Foundation::HRESULT)
-
+  struct IADsAggregatorVtable
+    getter query_interface : Proc(IADsAggregator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsAggregator*, UInt32)
+    getter release : Proc(IADsAggregator*, UInt32)
+    getter connect_as_aggregator : Proc(IADsAggregator*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect_as_aggregator : Proc(IADsAggregator*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect_as_aggregator, @disconnect_as_aggregator)
+    end
+  end
 
   @[Extern]
-  record IADsAggregator, lpVtbl : IADsAggregatorVtable* do
+  struct IADsAggregator
     GUID = LibC::GUID.new(0x52db5fb0_u32, 0x941f_u16, 0x11d0_u16, StaticArray[0x85_u8, 0x29_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsAggregatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsAggregator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7249,34 +7425,38 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsAccessControlEntryVtable,
-    query_interface : Proc(IADsAccessControlEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsAccessControlEntry*, UInt32),
-    release : Proc(IADsAccessControlEntry*, UInt32),
-    get_type_info_count : Proc(IADsAccessControlEntry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsAccessControlEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsAccessControlEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsAccessControlEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AccessMask : Proc(IADsAccessControlEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AccessMask : Proc(IADsAccessControlEntry*, Int32, Win32cr::Foundation::HRESULT),
-    get_AceType : Proc(IADsAccessControlEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AceType : Proc(IADsAccessControlEntry*, Int32, Win32cr::Foundation::HRESULT),
-    get_AceFlags : Proc(IADsAccessControlEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AceFlags : Proc(IADsAccessControlEntry*, Int32, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(IADsAccessControlEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Flags : Proc(IADsAccessControlEntry*, Int32, Win32cr::Foundation::HRESULT),
-    get_ObjectType : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ObjectType : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_InheritedObjectType : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_InheritedObjectType : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Trustee : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Trustee : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsAccessControlEntryVtable
+    getter query_interface : Proc(IADsAccessControlEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsAccessControlEntry*, UInt32)
+    getter release : Proc(IADsAccessControlEntry*, UInt32)
+    getter get_type_info_count : Proc(IADsAccessControlEntry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsAccessControlEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsAccessControlEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsAccessControlEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AccessMask : Proc(IADsAccessControlEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AccessMask : Proc(IADsAccessControlEntry*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AceType : Proc(IADsAccessControlEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AceType : Proc(IADsAccessControlEntry*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AceFlags : Proc(IADsAccessControlEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AceFlags : Proc(IADsAccessControlEntry*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(IADsAccessControlEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Flags : Proc(IADsAccessControlEntry*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ObjectType : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ObjectType : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_InheritedObjectType : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_InheritedObjectType : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Trustee : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Trustee : Proc(IADsAccessControlEntry*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AccessMask, @put_AccessMask, @get_AceType, @put_AceType, @get_AceFlags, @put_AceFlags, @get_Flags, @put_Flags, @get_ObjectType, @put_ObjectType, @get_InheritedObjectType, @put_InheritedObjectType, @get_Trustee, @put_Trustee)
+    end
+  end
 
   @[Extern]
-  record IADsAccessControlEntry, lpVtbl : IADsAccessControlEntryVtable* do
+  struct IADsAccessControlEntry
     GUID = LibC::GUID.new(0xb4f3a14c_u32, 0x9bdd_u16, 0x11d0_u16, StaticArray[0x85_u8, 0x2c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsAccessControlEntryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsAccessControlEntry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7344,28 +7524,32 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsAccessControlListVtable,
-    query_interface : Proc(IADsAccessControlList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsAccessControlList*, UInt32),
-    release : Proc(IADsAccessControlList*, UInt32),
-    get_type_info_count : Proc(IADsAccessControlList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsAccessControlList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsAccessControlList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsAccessControlList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AclRevision : Proc(IADsAccessControlList*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AclRevision : Proc(IADsAccessControlList*, Int32, Win32cr::Foundation::HRESULT),
-    get_AceCount : Proc(IADsAccessControlList*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AceCount : Proc(IADsAccessControlList*, Int32, Win32cr::Foundation::HRESULT),
-    add_ace : Proc(IADsAccessControlList*, Void*, Win32cr::Foundation::HRESULT),
-    remove_ace : Proc(IADsAccessControlList*, Void*, Win32cr::Foundation::HRESULT),
-    copy_access_list : Proc(IADsAccessControlList*, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IADsAccessControlList*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IADsAccessControlListVtable
+    getter query_interface : Proc(IADsAccessControlList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsAccessControlList*, UInt32)
+    getter release : Proc(IADsAccessControlList*, UInt32)
+    getter get_type_info_count : Proc(IADsAccessControlList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsAccessControlList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsAccessControlList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsAccessControlList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AclRevision : Proc(IADsAccessControlList*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AclRevision : Proc(IADsAccessControlList*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AceCount : Proc(IADsAccessControlList*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AceCount : Proc(IADsAccessControlList*, Int32, Win32cr::Foundation::HRESULT)
+    getter add_ace : Proc(IADsAccessControlList*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_ace : Proc(IADsAccessControlList*, Void*, Win32cr::Foundation::HRESULT)
+    getter copy_access_list : Proc(IADsAccessControlList*, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IADsAccessControlList*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AclRevision, @put_AclRevision, @get_AceCount, @put_AceCount, @add_ace, @remove_ace, @copy_access_list, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IADsAccessControlList, lpVtbl : IADsAccessControlListVtable* do
+  struct IADsAccessControlList
     GUID = LibC::GUID.new(0xb7ee91cc_u32, 0x9bdd_u16, 0x11d0_u16, StaticArray[0x85_u8, 0x2c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsAccessControlListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsAccessControlList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7415,41 +7599,45 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsSecurityDescriptorVtable,
-    query_interface : Proc(IADsSecurityDescriptor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsSecurityDescriptor*, UInt32),
-    release : Proc(IADsSecurityDescriptor*, UInt32),
-    get_type_info_count : Proc(IADsSecurityDescriptor*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsSecurityDescriptor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsSecurityDescriptor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsSecurityDescriptor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Revision : Proc(IADsSecurityDescriptor*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Revision : Proc(IADsSecurityDescriptor*, Int32, Win32cr::Foundation::HRESULT),
-    get_Control : Proc(IADsSecurityDescriptor*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Control : Proc(IADsSecurityDescriptor*, Int32, Win32cr::Foundation::HRESULT),
-    get_Owner : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Owner : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_OwnerDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_OwnerDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Group : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Group : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_GroupDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_GroupDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DiscretionaryAcl : Proc(IADsSecurityDescriptor*, Void**, Win32cr::Foundation::HRESULT),
-    put_DiscretionaryAcl : Proc(IADsSecurityDescriptor*, Void*, Win32cr::Foundation::HRESULT),
-    get_DaclDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DaclDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SystemAcl : Proc(IADsSecurityDescriptor*, Void**, Win32cr::Foundation::HRESULT),
-    put_SystemAcl : Proc(IADsSecurityDescriptor*, Void*, Win32cr::Foundation::HRESULT),
-    get_SaclDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_SaclDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    copy_security_descriptor : Proc(IADsSecurityDescriptor*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IADsSecurityDescriptorVtable
+    getter query_interface : Proc(IADsSecurityDescriptor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsSecurityDescriptor*, UInt32)
+    getter release : Proc(IADsSecurityDescriptor*, UInt32)
+    getter get_type_info_count : Proc(IADsSecurityDescriptor*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsSecurityDescriptor*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsSecurityDescriptor*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsSecurityDescriptor*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Revision : Proc(IADsSecurityDescriptor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Revision : Proc(IADsSecurityDescriptor*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Control : Proc(IADsSecurityDescriptor*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Control : Proc(IADsSecurityDescriptor*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Owner : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Owner : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_OwnerDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_OwnerDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Group : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Group : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_GroupDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_GroupDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DiscretionaryAcl : Proc(IADsSecurityDescriptor*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_DiscretionaryAcl : Proc(IADsSecurityDescriptor*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DaclDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DaclDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SystemAcl : Proc(IADsSecurityDescriptor*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_SystemAcl : Proc(IADsSecurityDescriptor*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_SaclDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_SaclDefaulted : Proc(IADsSecurityDescriptor*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter copy_security_descriptor : Proc(IADsSecurityDescriptor*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Revision, @put_Revision, @get_Control, @put_Control, @get_Owner, @put_Owner, @get_OwnerDefaulted, @put_OwnerDefaulted, @get_Group, @put_Group, @get_GroupDefaulted, @put_GroupDefaulted, @get_DiscretionaryAcl, @put_DiscretionaryAcl, @get_DaclDefaulted, @put_DaclDefaulted, @get_SystemAcl, @put_SystemAcl, @get_SaclDefaulted, @put_SaclDefaulted, @copy_security_descriptor)
+    end
+  end
 
   @[Extern]
-  record IADsSecurityDescriptor, lpVtbl : IADsSecurityDescriptorVtable* do
+  struct IADsSecurityDescriptor
     GUID = LibC::GUID.new(0xb8c787ca_u32, 0x9bdd_u16, 0x11d0_u16, StaticArray[0x85_u8, 0x2c_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsSecurityDescriptorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsSecurityDescriptor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7538,24 +7726,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsLargeIntegerVtable,
-    query_interface : Proc(IADsLargeInteger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsLargeInteger*, UInt32),
-    release : Proc(IADsLargeInteger*, UInt32),
-    get_type_info_count : Proc(IADsLargeInteger*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsLargeInteger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsLargeInteger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsLargeInteger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_HighPart : Proc(IADsLargeInteger*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HighPart : Proc(IADsLargeInteger*, Int32, Win32cr::Foundation::HRESULT),
-    get_LowPart : Proc(IADsLargeInteger*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LowPart : Proc(IADsLargeInteger*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsLargeIntegerVtable
+    getter query_interface : Proc(IADsLargeInteger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsLargeInteger*, UInt32)
+    getter release : Proc(IADsLargeInteger*, UInt32)
+    getter get_type_info_count : Proc(IADsLargeInteger*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsLargeInteger*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsLargeInteger*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsLargeInteger*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_HighPart : Proc(IADsLargeInteger*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HighPart : Proc(IADsLargeInteger*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LowPart : Proc(IADsLargeInteger*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LowPart : Proc(IADsLargeInteger*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_HighPart, @put_HighPart, @get_LowPart, @put_LowPart)
+    end
+  end
 
   @[Extern]
-  record IADsLargeInteger, lpVtbl : IADsLargeIntegerVtable* do
+  struct IADsLargeInteger
     GUID = LibC::GUID.new(0x9068270b_u32, 0x939_u16, 0x11d1_u16, StaticArray[0x8b_u8, 0xe1_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0x3_u8])
+    getter lpVtbl : IADsLargeIntegerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsLargeInteger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7593,27 +7785,31 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsNameTranslateVtable,
-    query_interface : Proc(IADsNameTranslate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsNameTranslate*, UInt32),
-    release : Proc(IADsNameTranslate*, UInt32),
-    get_type_info_count : Proc(IADsNameTranslate*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsNameTranslate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsNameTranslate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsNameTranslate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_ChaseReferral : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::HRESULT),
-    init : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    init_ex : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_ex : Proc(IADsNameTranslate*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ex : Proc(IADsNameTranslate*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IADsNameTranslateVtable
+    getter query_interface : Proc(IADsNameTranslate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsNameTranslate*, UInt32)
+    getter release : Proc(IADsNameTranslate*, UInt32)
+    getter get_type_info_count : Proc(IADsNameTranslate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsNameTranslate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsNameTranslate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsNameTranslate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_ChaseReferral : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::HRESULT)
+    getter init : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter init_ex : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IADsNameTranslate*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_ex : Proc(IADsNameTranslate*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ex : Proc(IADsNameTranslate*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_ChaseReferral, @init, @init_ex, @set, @get, @set_ex, @get_ex)
+    end
+  end
 
   @[Extern]
-  record IADsNameTranslate, lpVtbl : IADsNameTranslateVtable* do
+  struct IADsNameTranslate
     GUID = LibC::GUID.new(0xb1b272a3_u32, 0x3625_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xa4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsNameTranslateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsNameTranslate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7660,22 +7856,26 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsCaseIgnoreListVtable,
-    query_interface : Proc(IADsCaseIgnoreList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsCaseIgnoreList*, UInt32),
-    release : Proc(IADsCaseIgnoreList*, UInt32),
-    get_type_info_count : Proc(IADsCaseIgnoreList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsCaseIgnoreList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsCaseIgnoreList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsCaseIgnoreList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CaseIgnoreList : Proc(IADsCaseIgnoreList*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_CaseIgnoreList : Proc(IADsCaseIgnoreList*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsCaseIgnoreListVtable
+    getter query_interface : Proc(IADsCaseIgnoreList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsCaseIgnoreList*, UInt32)
+    getter release : Proc(IADsCaseIgnoreList*, UInt32)
+    getter get_type_info_count : Proc(IADsCaseIgnoreList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsCaseIgnoreList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsCaseIgnoreList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsCaseIgnoreList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CaseIgnoreList : Proc(IADsCaseIgnoreList*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_CaseIgnoreList : Proc(IADsCaseIgnoreList*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CaseIgnoreList, @put_CaseIgnoreList)
+    end
+  end
 
   @[Extern]
-  record IADsCaseIgnoreList, lpVtbl : IADsCaseIgnoreListVtable* do
+  struct IADsCaseIgnoreList
     GUID = LibC::GUID.new(0x7b66b533_u32, 0x4680_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xb4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsCaseIgnoreListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsCaseIgnoreList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7707,24 +7907,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsFaxNumberVtable,
-    query_interface : Proc(IADsFaxNumber*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsFaxNumber*, UInt32),
-    release : Proc(IADsFaxNumber*, UInt32),
-    get_type_info_count : Proc(IADsFaxNumber*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsFaxNumber*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsFaxNumber*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsFaxNumber*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_TelephoneNumber : Proc(IADsFaxNumber*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_TelephoneNumber : Proc(IADsFaxNumber*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Parameters : Proc(IADsFaxNumber*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Parameters : Proc(IADsFaxNumber*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsFaxNumberVtable
+    getter query_interface : Proc(IADsFaxNumber*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsFaxNumber*, UInt32)
+    getter release : Proc(IADsFaxNumber*, UInt32)
+    getter get_type_info_count : Proc(IADsFaxNumber*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsFaxNumber*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsFaxNumber*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsFaxNumber*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_TelephoneNumber : Proc(IADsFaxNumber*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_TelephoneNumber : Proc(IADsFaxNumber*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Parameters : Proc(IADsFaxNumber*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Parameters : Proc(IADsFaxNumber*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_TelephoneNumber, @put_TelephoneNumber, @get_Parameters, @put_Parameters)
+    end
+  end
 
   @[Extern]
-  record IADsFaxNumber, lpVtbl : IADsFaxNumberVtable* do
+  struct IADsFaxNumber
     GUID = LibC::GUID.new(0xa910dea9_u32, 0x4680_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xb4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsFaxNumberVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsFaxNumber*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7762,24 +7966,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsNetAddressVtable,
-    query_interface : Proc(IADsNetAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsNetAddress*, UInt32),
-    release : Proc(IADsNetAddress*, UInt32),
-    get_type_info_count : Proc(IADsNetAddress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsNetAddress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsNetAddress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsNetAddress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AddressType : Proc(IADsNetAddress*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AddressType : Proc(IADsNetAddress*, Int32, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(IADsNetAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Address : Proc(IADsNetAddress*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsNetAddressVtable
+    getter query_interface : Proc(IADsNetAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsNetAddress*, UInt32)
+    getter release : Proc(IADsNetAddress*, UInt32)
+    getter get_type_info_count : Proc(IADsNetAddress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsNetAddress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsNetAddress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsNetAddress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AddressType : Proc(IADsNetAddress*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AddressType : Proc(IADsNetAddress*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(IADsNetAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Address : Proc(IADsNetAddress*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AddressType, @put_AddressType, @get_Address, @put_Address)
+    end
+  end
 
   @[Extern]
-  record IADsNetAddress, lpVtbl : IADsNetAddressVtable* do
+  struct IADsNetAddress
     GUID = LibC::GUID.new(0xb21a50a9_u32, 0x4080_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsNetAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsNetAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7817,22 +8025,26 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsOctetListVtable,
-    query_interface : Proc(IADsOctetList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsOctetList*, UInt32),
-    release : Proc(IADsOctetList*, UInt32),
-    get_type_info_count : Proc(IADsOctetList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsOctetList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsOctetList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsOctetList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_OctetList : Proc(IADsOctetList*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_OctetList : Proc(IADsOctetList*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsOctetListVtable
+    getter query_interface : Proc(IADsOctetList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsOctetList*, UInt32)
+    getter release : Proc(IADsOctetList*, UInt32)
+    getter get_type_info_count : Proc(IADsOctetList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsOctetList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsOctetList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsOctetList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_OctetList : Proc(IADsOctetList*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_OctetList : Proc(IADsOctetList*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_OctetList, @put_OctetList)
+    end
+  end
 
   @[Extern]
-  record IADsOctetList, lpVtbl : IADsOctetListVtable* do
+  struct IADsOctetList
     GUID = LibC::GUID.new(0x7b28b80f_u32, 0x4680_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xb4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsOctetListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsOctetList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7864,24 +8076,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsEmailVtable,
-    query_interface : Proc(IADsEmail*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsEmail*, UInt32),
-    release : Proc(IADsEmail*, UInt32),
-    get_type_info_count : Proc(IADsEmail*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsEmail*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsEmail*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsEmail*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IADsEmail*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(IADsEmail*, Int32, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(IADsEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Address : Proc(IADsEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsEmailVtable
+    getter query_interface : Proc(IADsEmail*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsEmail*, UInt32)
+    getter release : Proc(IADsEmail*, UInt32)
+    getter get_type_info_count : Proc(IADsEmail*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsEmail*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsEmail*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsEmail*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IADsEmail*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(IADsEmail*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(IADsEmail*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Address : Proc(IADsEmail*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @put_Type, @get_Address, @put_Address)
+    end
+  end
 
   @[Extern]
-  record IADsEmail, lpVtbl : IADsEmailVtable* do
+  struct IADsEmail
     GUID = LibC::GUID.new(0x97af011a_u32, 0x478e_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xb4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsEmailVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsEmail*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7919,26 +8135,30 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPathVtable,
-    query_interface : Proc(IADsPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPath*, UInt32),
-    release : Proc(IADsPath*, UInt32),
-    get_type_info_count : Proc(IADsPath*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPath*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPath*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPath*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IADsPath*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Type : Proc(IADsPath*, Int32, Win32cr::Foundation::HRESULT),
-    get_VolumeName : Proc(IADsPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_VolumeName : Proc(IADsPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IADsPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Path : Proc(IADsPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsPathVtable
+    getter query_interface : Proc(IADsPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPath*, UInt32)
+    getter release : Proc(IADsPath*, UInt32)
+    getter get_type_info_count : Proc(IADsPath*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPath*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPath*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPath*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IADsPath*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Type : Proc(IADsPath*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_VolumeName : Proc(IADsPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_VolumeName : Proc(IADsPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IADsPath*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Path : Proc(IADsPath*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @put_Type, @get_VolumeName, @put_VolumeName, @get_Path, @put_Path)
+    end
+  end
 
   @[Extern]
-  record IADsPath, lpVtbl : IADsPathVtable* do
+  struct IADsPath
     GUID = LibC::GUID.new(0xb287fcd5_u32, 0x4080_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsPathVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPath*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7982,30 +8202,34 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsReplicaPointerVtable,
-    query_interface : Proc(IADsReplicaPointer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsReplicaPointer*, UInt32),
-    release : Proc(IADsReplicaPointer*, UInt32),
-    get_type_info_count : Proc(IADsReplicaPointer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsReplicaPointer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsReplicaPointer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsReplicaPointer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ServerName : Proc(IADsReplicaPointer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServerName : Proc(IADsReplicaPointer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ReplicaType : Proc(IADsReplicaPointer*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ReplicaType : Proc(IADsReplicaPointer*, Int32, Win32cr::Foundation::HRESULT),
-    get_ReplicaNumber : Proc(IADsReplicaPointer*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ReplicaNumber : Proc(IADsReplicaPointer*, Int32, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IADsReplicaPointer*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Count : Proc(IADsReplicaPointer*, Int32, Win32cr::Foundation::HRESULT),
-    get_ReplicaAddressHints : Proc(IADsReplicaPointer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_ReplicaAddressHints : Proc(IADsReplicaPointer*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsReplicaPointerVtable
+    getter query_interface : Proc(IADsReplicaPointer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsReplicaPointer*, UInt32)
+    getter release : Proc(IADsReplicaPointer*, UInt32)
+    getter get_type_info_count : Proc(IADsReplicaPointer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsReplicaPointer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsReplicaPointer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsReplicaPointer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ServerName : Proc(IADsReplicaPointer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServerName : Proc(IADsReplicaPointer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ReplicaType : Proc(IADsReplicaPointer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ReplicaType : Proc(IADsReplicaPointer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ReplicaNumber : Proc(IADsReplicaPointer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ReplicaNumber : Proc(IADsReplicaPointer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IADsReplicaPointer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Count : Proc(IADsReplicaPointer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ReplicaAddressHints : Proc(IADsReplicaPointer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_ReplicaAddressHints : Proc(IADsReplicaPointer*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ServerName, @put_ServerName, @get_ReplicaType, @put_ReplicaType, @get_ReplicaNumber, @put_ReplicaNumber, @get_Count, @put_Count, @get_ReplicaAddressHints, @put_ReplicaAddressHints)
+    end
+  end
 
   @[Extern]
-  record IADsReplicaPointer, lpVtbl : IADsReplicaPointerVtable* do
+  struct IADsReplicaPointer
     GUID = LibC::GUID.new(0xf60fb803_u32, 0x4080_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsReplicaPointerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsReplicaPointer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8061,27 +8285,31 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsAclVtable,
-    query_interface : Proc(IADsAcl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsAcl*, UInt32),
-    release : Proc(IADsAcl*, UInt32),
-    get_type_info_count : Proc(IADsAcl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsAcl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsAcl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsAcl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ProtectedAttrName : Proc(IADsAcl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ProtectedAttrName : Proc(IADsAcl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SubjectName : Proc(IADsAcl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SubjectName : Proc(IADsAcl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Privileges : Proc(IADsAcl*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Privileges : Proc(IADsAcl*, Int32, Win32cr::Foundation::HRESULT),
-    copy_acl : Proc(IADsAcl*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IADsAclVtable
+    getter query_interface : Proc(IADsAcl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsAcl*, UInt32)
+    getter release : Proc(IADsAcl*, UInt32)
+    getter get_type_info_count : Proc(IADsAcl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsAcl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsAcl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsAcl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ProtectedAttrName : Proc(IADsAcl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ProtectedAttrName : Proc(IADsAcl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SubjectName : Proc(IADsAcl*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SubjectName : Proc(IADsAcl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Privileges : Proc(IADsAcl*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Privileges : Proc(IADsAcl*, Int32, Win32cr::Foundation::HRESULT)
+    getter copy_acl : Proc(IADsAcl*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ProtectedAttrName, @put_ProtectedAttrName, @get_SubjectName, @put_SubjectName, @get_Privileges, @put_Privileges, @copy_acl)
+    end
+  end
 
   @[Extern]
-  record IADsAcl, lpVtbl : IADsAclVtable* do
+  struct IADsAcl
     GUID = LibC::GUID.new(0x8452d3ab_u32, 0x869_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0x77_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsAclVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsAcl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8128,24 +8356,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsTimestampVtable,
-    query_interface : Proc(IADsTimestamp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsTimestamp*, UInt32),
-    release : Proc(IADsTimestamp*, UInt32),
-    get_type_info_count : Proc(IADsTimestamp*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsTimestamp*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsTimestamp*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsTimestamp*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_WholeSeconds : Proc(IADsTimestamp*, Int32*, Win32cr::Foundation::HRESULT),
-    put_WholeSeconds : Proc(IADsTimestamp*, Int32, Win32cr::Foundation::HRESULT),
-    get_EventID : Proc(IADsTimestamp*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EventID : Proc(IADsTimestamp*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsTimestampVtable
+    getter query_interface : Proc(IADsTimestamp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsTimestamp*, UInt32)
+    getter release : Proc(IADsTimestamp*, UInt32)
+    getter get_type_info_count : Proc(IADsTimestamp*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsTimestamp*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsTimestamp*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsTimestamp*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_WholeSeconds : Proc(IADsTimestamp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_WholeSeconds : Proc(IADsTimestamp*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EventID : Proc(IADsTimestamp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EventID : Proc(IADsTimestamp*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_WholeSeconds, @put_WholeSeconds, @get_EventID, @put_EventID)
+    end
+  end
 
   @[Extern]
-  record IADsTimestamp, lpVtbl : IADsTimestampVtable* do
+  struct IADsTimestamp
     GUID = LibC::GUID.new(0xb2f5a901_u32, 0x4080_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsTimestampVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsTimestamp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8183,22 +8415,26 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPostalAddressVtable,
-    query_interface : Proc(IADsPostalAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPostalAddress*, UInt32),
-    release : Proc(IADsPostalAddress*, UInt32),
-    get_type_info_count : Proc(IADsPostalAddress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPostalAddress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPostalAddress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPostalAddress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PostalAddress : Proc(IADsPostalAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_PostalAddress : Proc(IADsPostalAddress*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsPostalAddressVtable
+    getter query_interface : Proc(IADsPostalAddress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPostalAddress*, UInt32)
+    getter release : Proc(IADsPostalAddress*, UInt32)
+    getter get_type_info_count : Proc(IADsPostalAddress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPostalAddress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPostalAddress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPostalAddress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PostalAddress : Proc(IADsPostalAddress*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_PostalAddress : Proc(IADsPostalAddress*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_PostalAddress, @put_PostalAddress)
+    end
+  end
 
   @[Extern]
-  record IADsPostalAddress, lpVtbl : IADsPostalAddressVtable* do
+  struct IADsPostalAddress
     GUID = LibC::GUID.new(0x7adecf29_u32, 0x4680_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xb4_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsPostalAddressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPostalAddress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8230,24 +8466,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsBackLinkVtable,
-    query_interface : Proc(IADsBackLink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsBackLink*, UInt32),
-    release : Proc(IADsBackLink*, UInt32),
-    get_type_info_count : Proc(IADsBackLink*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsBackLink*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsBackLink*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsBackLink*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RemoteID : Proc(IADsBackLink*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RemoteID : Proc(IADsBackLink*, Int32, Win32cr::Foundation::HRESULT),
-    get_ObjectName : Proc(IADsBackLink*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ObjectName : Proc(IADsBackLink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsBackLinkVtable
+    getter query_interface : Proc(IADsBackLink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsBackLink*, UInt32)
+    getter release : Proc(IADsBackLink*, UInt32)
+    getter get_type_info_count : Proc(IADsBackLink*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsBackLink*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsBackLink*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsBackLink*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RemoteID : Proc(IADsBackLink*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RemoteID : Proc(IADsBackLink*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ObjectName : Proc(IADsBackLink*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ObjectName : Proc(IADsBackLink*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RemoteID, @put_RemoteID, @get_ObjectName, @put_ObjectName)
+    end
+  end
 
   @[Extern]
-  record IADsBackLink, lpVtbl : IADsBackLinkVtable* do
+  struct IADsBackLink
     GUID = LibC::GUID.new(0xfd1302bd_u32, 0x4080_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsBackLinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsBackLink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8285,26 +8525,30 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsTypedNameVtable,
-    query_interface : Proc(IADsTypedName*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsTypedName*, UInt32),
-    release : Proc(IADsTypedName*, UInt32),
-    get_type_info_count : Proc(IADsTypedName*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsTypedName*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsTypedName*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsTypedName*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ObjectName : Proc(IADsTypedName*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ObjectName : Proc(IADsTypedName*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Level : Proc(IADsTypedName*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Level : Proc(IADsTypedName*, Int32, Win32cr::Foundation::HRESULT),
-    get_Interval : Proc(IADsTypedName*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Interval : Proc(IADsTypedName*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsTypedNameVtable
+    getter query_interface : Proc(IADsTypedName*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsTypedName*, UInt32)
+    getter release : Proc(IADsTypedName*, UInt32)
+    getter get_type_info_count : Proc(IADsTypedName*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsTypedName*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsTypedName*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsTypedName*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ObjectName : Proc(IADsTypedName*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ObjectName : Proc(IADsTypedName*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Level : Proc(IADsTypedName*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Level : Proc(IADsTypedName*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Interval : Proc(IADsTypedName*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Interval : Proc(IADsTypedName*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ObjectName, @put_ObjectName, @get_Level, @put_Level, @get_Interval, @put_Interval)
+    end
+  end
 
   @[Extern]
-  record IADsTypedName, lpVtbl : IADsTypedNameVtable* do
+  struct IADsTypedName
     GUID = LibC::GUID.new(0xb371a349_u32, 0x4080_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsTypedNameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsTypedName*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8348,24 +8592,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsHoldVtable,
-    query_interface : Proc(IADsHold*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsHold*, UInt32),
-    release : Proc(IADsHold*, UInt32),
-    get_type_info_count : Proc(IADsHold*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsHold*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsHold*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsHold*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ObjectName : Proc(IADsHold*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ObjectName : Proc(IADsHold*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Amount : Proc(IADsHold*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Amount : Proc(IADsHold*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsHoldVtable
+    getter query_interface : Proc(IADsHold*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsHold*, UInt32)
+    getter release : Proc(IADsHold*, UInt32)
+    getter get_type_info_count : Proc(IADsHold*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsHold*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsHold*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsHold*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ObjectName : Proc(IADsHold*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ObjectName : Proc(IADsHold*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Amount : Proc(IADsHold*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Amount : Proc(IADsHold*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ObjectName, @put_ObjectName, @get_Amount, @put_Amount)
+    end
+  end
 
   @[Extern]
-  record IADsHold, lpVtbl : IADsHoldVtable* do
+  struct IADsHold
     GUID = LibC::GUID.new(0xb3eb3b37_u32, 0x4080_u16, 0x11d1_u16, StaticArray[0xa3_u8, 0xac_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsHoldVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsHold*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8403,22 +8651,26 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsObjectOptionsVtable,
-    query_interface : Proc(IADsObjectOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsObjectOptions*, UInt32),
-    release : Proc(IADsObjectOptions*, UInt32),
-    get_type_info_count : Proc(IADsObjectOptions*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsObjectOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsObjectOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsObjectOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_option : Proc(IADsObjectOptions*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_option : Proc(IADsObjectOptions*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IADsObjectOptionsVtable
+    getter query_interface : Proc(IADsObjectOptions*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsObjectOptions*, UInt32)
+    getter release : Proc(IADsObjectOptions*, UInt32)
+    getter get_type_info_count : Proc(IADsObjectOptions*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsObjectOptions*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsObjectOptions*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsObjectOptions*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_option : Proc(IADsObjectOptions*, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_option : Proc(IADsObjectOptions*, Int32, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_option, @set_option)
+    end
+  end
 
   @[Extern]
-  record IADsObjectOptions, lpVtbl : IADsObjectOptionsVtable* do
+  struct IADsObjectOptions
     GUID = LibC::GUID.new(0x46f14fda_u32, 0x232b_u16, 0x11d1_u16, StaticArray[0xa8_u8, 0x8_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xd5_u8, 0xa8_u8])
+    getter lpVtbl : IADsObjectOptionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsObjectOptions*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8450,31 +8702,35 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsPathnameVtable,
-    query_interface : Proc(IADsPathname*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsPathname*, UInt32),
-    release : Proc(IADsPathname*, UInt32),
-    get_type_info_count : Proc(IADsPathname*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsPathname*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsPathname*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsPathname*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    set : Proc(IADsPathname*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    set_display_type : Proc(IADsPathname*, Int32, Win32cr::Foundation::HRESULT),
-    retrieve : Proc(IADsPathname*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_num_elements : Proc(IADsPathname*, Int32*, Win32cr::Foundation::HRESULT),
-    get_element : Proc(IADsPathname*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_leaf_element : Proc(IADsPathname*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_leaf_element : Proc(IADsPathname*, Win32cr::Foundation::HRESULT),
-    copy_path : Proc(IADsPathname*, Void**, Win32cr::Foundation::HRESULT),
-    get_escaped_element : Proc(IADsPathname*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EscapedMode : Proc(IADsPathname*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EscapedMode : Proc(IADsPathname*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsPathnameVtable
+    getter query_interface : Proc(IADsPathname*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsPathname*, UInt32)
+    getter release : Proc(IADsPathname*, UInt32)
+    getter get_type_info_count : Proc(IADsPathname*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsPathname*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsPathname*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsPathname*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set : Proc(IADsPathname*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter set_display_type : Proc(IADsPathname*, Int32, Win32cr::Foundation::HRESULT)
+    getter retrieve : Proc(IADsPathname*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_num_elements : Proc(IADsPathname*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_element : Proc(IADsPathname*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_leaf_element : Proc(IADsPathname*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_leaf_element : Proc(IADsPathname*, Win32cr::Foundation::HRESULT)
+    getter copy_path : Proc(IADsPathname*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_escaped_element : Proc(IADsPathname*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EscapedMode : Proc(IADsPathname*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EscapedMode : Proc(IADsPathname*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @set, @set_display_type, @retrieve, @get_num_elements, @get_element, @add_leaf_element, @remove_leaf_element, @copy_path, @get_escaped_element, @get_EscapedMode, @put_EscapedMode)
+    end
+  end
 
   @[Extern]
-  record IADsPathname, lpVtbl : IADsPathnameVtable* do
+  struct IADsPathname
     GUID = LibC::GUID.new(0xd592aed4_u32, 0xf420_u16, 0x11d0_u16, StaticArray[0xa3_u8, 0x6e_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x50_u8, 0xdc_u8])
+    getter lpVtbl : IADsPathnameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsPathname*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8533,33 +8789,37 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsADSystemInfoVtable,
-    query_interface : Proc(IADsADSystemInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsADSystemInfo*, UInt32),
-    release : Proc(IADsADSystemInfo*, UInt32),
-    get_type_info_count : Proc(IADsADSystemInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsADSystemInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsADSystemInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsADSystemInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UserName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ComputerName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SiteName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DomainShortName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DomainDNSName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ForestDNSName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PDCRoleOwner : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SchemaRoleOwner : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsNativeMode : Proc(IADsADSystemInfo*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_any_dc_name : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_dc_site_name : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    refresh_schema_cache : Proc(IADsADSystemInfo*, Win32cr::Foundation::HRESULT),
-    get_trees : Proc(IADsADSystemInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IADsADSystemInfoVtable
+    getter query_interface : Proc(IADsADSystemInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsADSystemInfo*, UInt32)
+    getter release : Proc(IADsADSystemInfo*, UInt32)
+    getter get_type_info_count : Proc(IADsADSystemInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsADSystemInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsADSystemInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsADSystemInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UserName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SiteName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DomainShortName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DomainDNSName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ForestDNSName : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PDCRoleOwner : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SchemaRoleOwner : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsNativeMode : Proc(IADsADSystemInfo*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_any_dc_name : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_dc_site_name : Proc(IADsADSystemInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter refresh_schema_cache : Proc(IADsADSystemInfo*, Win32cr::Foundation::HRESULT)
+    getter get_trees : Proc(IADsADSystemInfo*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_UserName, @get_ComputerName, @get_SiteName, @get_DomainShortName, @get_DomainDNSName, @get_ForestDNSName, @get_PDCRoleOwner, @get_SchemaRoleOwner, @get_IsNativeMode, @get_any_dc_name, @get_dc_site_name, @refresh_schema_cache, @get_trees)
+    end
+  end
 
   @[Extern]
-  record IADsADSystemInfo, lpVtbl : IADsADSystemInfoVtable* do
+  struct IADsADSystemInfo
     GUID = LibC::GUID.new(0x5bb11929_u32, 0xafd1_u16, 0x11d2_u16, StaticArray[0x9c_u8, 0xb9_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x7a_u8, 0x36_u8, 0x9e_u8])
+    getter lpVtbl : IADsADSystemInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsADSystemInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8624,24 +8884,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsWinNTSystemInfoVtable,
-    query_interface : Proc(IADsWinNTSystemInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsWinNTSystemInfo*, UInt32),
-    release : Proc(IADsWinNTSystemInfo*, UInt32),
-    get_type_info_count : Proc(IADsWinNTSystemInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsWinNTSystemInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsWinNTSystemInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsWinNTSystemInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_UserName : Proc(IADsWinNTSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ComputerName : Proc(IADsWinNTSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DomainName : Proc(IADsWinNTSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PDC : Proc(IADsWinNTSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IADsWinNTSystemInfoVtable
+    getter query_interface : Proc(IADsWinNTSystemInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsWinNTSystemInfo*, UInt32)
+    getter release : Proc(IADsWinNTSystemInfo*, UInt32)
+    getter get_type_info_count : Proc(IADsWinNTSystemInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsWinNTSystemInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsWinNTSystemInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsWinNTSystemInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_UserName : Proc(IADsWinNTSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ComputerName : Proc(IADsWinNTSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DomainName : Proc(IADsWinNTSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PDC : Proc(IADsWinNTSystemInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_UserName, @get_ComputerName, @get_DomainName, @get_PDC)
+    end
+  end
 
   @[Extern]
-  record IADsWinNTSystemInfo, lpVtbl : IADsWinNTSystemInfoVtable* do
+  struct IADsWinNTSystemInfo
     GUID = LibC::GUID.new(0x6c6d65dc_u32, 0xafd1_u16, 0x11d2_u16, StaticArray[0x9c_u8, 0xb9_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x7a_u8, 0x36_u8, 0x9e_u8])
+    getter lpVtbl : IADsWinNTSystemInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsWinNTSystemInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8679,24 +8943,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsDNWithBinaryVtable,
-    query_interface : Proc(IADsDNWithBinary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsDNWithBinary*, UInt32),
-    release : Proc(IADsDNWithBinary*, UInt32),
-    get_type_info_count : Proc(IADsDNWithBinary*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsDNWithBinary*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsDNWithBinary*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsDNWithBinary*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BinaryValue : Proc(IADsDNWithBinary*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_BinaryValue : Proc(IADsDNWithBinary*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_DNString : Proc(IADsDNWithBinary*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DNString : Proc(IADsDNWithBinary*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsDNWithBinaryVtable
+    getter query_interface : Proc(IADsDNWithBinary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsDNWithBinary*, UInt32)
+    getter release : Proc(IADsDNWithBinary*, UInt32)
+    getter get_type_info_count : Proc(IADsDNWithBinary*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsDNWithBinary*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsDNWithBinary*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsDNWithBinary*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BinaryValue : Proc(IADsDNWithBinary*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_BinaryValue : Proc(IADsDNWithBinary*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_DNString : Proc(IADsDNWithBinary*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DNString : Proc(IADsDNWithBinary*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_BinaryValue, @put_BinaryValue, @get_DNString, @put_DNString)
+    end
+  end
 
   @[Extern]
-  record IADsDNWithBinary, lpVtbl : IADsDNWithBinaryVtable* do
+  struct IADsDNWithBinary
     GUID = LibC::GUID.new(0x7e99c0a2_u32, 0xf935_u16, 0x11d2_u16, StaticArray[0xba_u8, 0x96_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xd0_u8, 0xd1_u8])
+    getter lpVtbl : IADsDNWithBinaryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsDNWithBinary*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8734,24 +9002,28 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsDNWithStringVtable,
-    query_interface : Proc(IADsDNWithString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsDNWithString*, UInt32),
-    release : Proc(IADsDNWithString*, UInt32),
-    get_type_info_count : Proc(IADsDNWithString*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsDNWithString*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsDNWithString*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsDNWithString*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_StringValue : Proc(IADsDNWithString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_StringValue : Proc(IADsDNWithString*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DNString : Proc(IADsDNWithString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_DNString : Proc(IADsDNWithString*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IADsDNWithStringVtable
+    getter query_interface : Proc(IADsDNWithString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsDNWithString*, UInt32)
+    getter release : Proc(IADsDNWithString*, UInt32)
+    getter get_type_info_count : Proc(IADsDNWithString*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsDNWithString*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsDNWithString*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsDNWithString*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_StringValue : Proc(IADsDNWithString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_StringValue : Proc(IADsDNWithString*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DNString : Proc(IADsDNWithString*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DNString : Proc(IADsDNWithString*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_StringValue, @put_StringValue, @get_DNString, @put_DNString)
+    end
+  end
 
   @[Extern]
-  record IADsDNWithString, lpVtbl : IADsDNWithStringVtable* do
+  struct IADsDNWithString
     GUID = LibC::GUID.new(0x370df02e_u32, 0xf934_u16, 0x11d2_u16, StaticArray[0xba_u8, 0x96_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xd0_u8, 0xd1_u8])
+    getter lpVtbl : IADsDNWithStringVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsDNWithString*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8789,25 +9061,29 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IADsSecurityUtilityVtable,
-    query_interface : Proc(IADsSecurityUtility*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADsSecurityUtility*, UInt32),
-    release : Proc(IADsSecurityUtility*, UInt32),
-    get_type_info_count : Proc(IADsSecurityUtility*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IADsSecurityUtility*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IADsSecurityUtility*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IADsSecurityUtility*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_security_descriptor : Proc(IADsSecurityUtility*, Win32cr::System::Variant::VARIANT, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_security_descriptor : Proc(IADsSecurityUtility*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT),
-    convert_security_descriptor : Proc(IADsSecurityUtility*, Win32cr::System::Variant::VARIANT, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_SecurityMask : Proc(IADsSecurityUtility*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SecurityMask : Proc(IADsSecurityUtility*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IADsSecurityUtilityVtable
+    getter query_interface : Proc(IADsSecurityUtility*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADsSecurityUtility*, UInt32)
+    getter release : Proc(IADsSecurityUtility*, UInt32)
+    getter get_type_info_count : Proc(IADsSecurityUtility*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IADsSecurityUtility*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IADsSecurityUtility*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IADsSecurityUtility*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_security_descriptor : Proc(IADsSecurityUtility*, Win32cr::System::Variant::VARIANT, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_security_descriptor : Proc(IADsSecurityUtility*, Win32cr::System::Variant::VARIANT, Int32, Win32cr::System::Variant::VARIANT, Int32, Win32cr::Foundation::HRESULT)
+    getter convert_security_descriptor : Proc(IADsSecurityUtility*, Win32cr::System::Variant::VARIANT, Int32, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityMask : Proc(IADsSecurityUtility*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SecurityMask : Proc(IADsSecurityUtility*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_security_descriptor, @set_security_descriptor, @convert_security_descriptor, @get_SecurityMask, @put_SecurityMask)
+    end
+  end
 
   @[Extern]
-  record IADsSecurityUtility, lpVtbl : IADsSecurityUtilityVtable* do
+  struct IADsSecurityUtility
     GUID = LibC::GUID.new(0xa63251b2_u32, 0x5f21_u16, 0x474b_u16, StaticArray[0xab_u8, 0x52_u8, 0x4a_u8, 0x8e_u8, 0xfa_u8, 0xd1_u8, 0x8_u8, 0x95_u8])
+    getter lpVtbl : IADsSecurityUtilityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADsSecurityUtility*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8848,21 +9124,25 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsBrowseDomainTreeVtable,
-    query_interface : Proc(IDsBrowseDomainTree*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsBrowseDomainTree*, UInt32),
-    release : Proc(IDsBrowseDomainTree*, UInt32),
-    browse_to : Proc(IDsBrowseDomainTree*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::HRESULT),
-    get_domains : Proc(IDsBrowseDomainTree*, Win32cr::Networking::ActiveDirectory::DOMAIN_TREE**, UInt32, Win32cr::Foundation::HRESULT),
-    free_domains : Proc(IDsBrowseDomainTree*, Win32cr::Networking::ActiveDirectory::DOMAIN_TREE**, Win32cr::Foundation::HRESULT),
-    flush_cached_domains : Proc(IDsBrowseDomainTree*, Win32cr::Foundation::HRESULT),
-    set_computer : Proc(IDsBrowseDomainTree*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDsBrowseDomainTreeVtable
+    getter query_interface : Proc(IDsBrowseDomainTree*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsBrowseDomainTree*, UInt32)
+    getter release : Proc(IDsBrowseDomainTree*, UInt32)
+    getter browse_to : Proc(IDsBrowseDomainTree*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_domains : Proc(IDsBrowseDomainTree*, Win32cr::Networking::ActiveDirectory::DOMAIN_TREE**, UInt32, Win32cr::Foundation::HRESULT)
+    getter free_domains : Proc(IDsBrowseDomainTree*, Win32cr::Networking::ActiveDirectory::DOMAIN_TREE**, Win32cr::Foundation::HRESULT)
+    getter flush_cached_domains : Proc(IDsBrowseDomainTree*, Win32cr::Foundation::HRESULT)
+    getter set_computer : Proc(IDsBrowseDomainTree*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @browse_to, @get_domains, @free_domains, @flush_cached_domains, @set_computer)
+    end
+  end
 
   @[Extern]
-  record IDsBrowseDomainTree, lpVtbl : IDsBrowseDomainTreeVtable* do
+  struct IDsBrowseDomainTree
     GUID = LibC::GUID.new(0x7cabcf1e_u32, 0x78f5_u16, 0x11d2_u16, StaticArray[0x96_u8, 0xc_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xa3_u8, 0x1a_u8, 0x86_u8])
+    getter lpVtbl : IDsBrowseDomainTreeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsBrowseDomainTree*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8891,27 +9171,31 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsDisplaySpecifierVtable,
-    query_interface : Proc(IDsDisplaySpecifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsDisplaySpecifier*, UInt32),
-    release : Proc(IDsDisplaySpecifier*, UInt32),
-    set_server : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_language_id : Proc(IDsDisplaySpecifier*, UInt16, Win32cr::Foundation::HRESULT),
-    get_display_specifier : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_icon_location : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_icon : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, UInt32, Int32, Int32, Win32cr::UI::WindowsAndMessaging::HICON),
-    get_friendly_class_name : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    get_friendly_attribute_name : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    is_class_container : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL),
-    get_class_creation_info : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::DSCLASSCREATIONINFO**, Win32cr::Foundation::HRESULT),
-    enum_class_attributes : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::LPDSENUMATTRIBUTES, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    get_attribute_a_ds_type : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADSTYPE)
-
+  struct IDsDisplaySpecifierVtable
+    getter query_interface : Proc(IDsDisplaySpecifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsDisplaySpecifier*, UInt32)
+    getter release : Proc(IDsDisplaySpecifier*, UInt32)
+    getter set_server : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_language_id : Proc(IDsDisplaySpecifier*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_display_specifier : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_icon_location : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_icon : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, UInt32, Int32, Int32, Win32cr::UI::WindowsAndMessaging::HICON)
+    getter get_friendly_class_name : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter get_friendly_attribute_name : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_class_container : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL)
+    getter get_class_creation_info : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::DSCLASSCREATIONINFO**, Win32cr::Foundation::HRESULT)
+    getter enum_class_attributes : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::LPDSENUMATTRIBUTES, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter get_attribute_a_ds_type : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADSTYPE)
+    def initialize(@query_interface, @add_ref, @release, @set_server, @set_language_id, @get_display_specifier, @get_icon_location, @get_icon, @get_friendly_class_name, @get_friendly_attribute_name, @is_class_container, @get_class_creation_info, @enum_class_attributes, @get_attribute_a_ds_type)
+    end
+  end
 
   @[Extern]
-  record IDsDisplaySpecifier, lpVtbl : IDsDisplaySpecifierVtable* do
+  struct IDsDisplaySpecifier
     GUID = LibC::GUID.new(0x1ab4a8c0_u32, 0x6a0b_u16, 0x11d2_u16, StaticArray[0xad_u8, 0x49_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xa3_u8, 0x1a_u8, 0x86_u8])
+    getter lpVtbl : IDsDisplaySpecifierVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsDisplaySpecifier*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8958,18 +9242,22 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsObjectPickerVtable,
-    query_interface : Proc(IDsObjectPicker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsObjectPicker*, UInt32),
-    release : Proc(IDsObjectPicker*, UInt32),
-    initialize__ : Proc(IDsObjectPicker*, Win32cr::Networking::ActiveDirectory::DSOP_INIT_INFO*, Win32cr::Foundation::HRESULT),
-    invoke_dialog : Proc(IDsObjectPicker*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDsObjectPickerVtable
+    getter query_interface : Proc(IDsObjectPicker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsObjectPicker*, UInt32)
+    getter release : Proc(IDsObjectPicker*, UInt32)
+    getter initialize__ : Proc(IDsObjectPicker*, Win32cr::Networking::ActiveDirectory::DSOP_INIT_INFO*, Win32cr::Foundation::HRESULT)
+    getter invoke_dialog : Proc(IDsObjectPicker*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @invoke_dialog)
+    end
+  end
 
   @[Extern]
-  record IDsObjectPicker, lpVtbl : IDsObjectPickerVtable* do
+  struct IDsObjectPicker
     GUID = LibC::GUID.new(0xc87e64e_u32, 0x3b7a_u16, 0x11d2_u16, StaticArray[0xb9_u8, 0xe0_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd8_u8, 0xdb_u8, 0xf7_u8])
+    getter lpVtbl : IDsObjectPickerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsObjectPicker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8989,19 +9277,23 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsObjectPickerCredentialsVtable,
-    query_interface : Proc(IDsObjectPickerCredentials*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsObjectPickerCredentials*, UInt32),
-    release : Proc(IDsObjectPickerCredentials*, UInt32),
-    initialize__ : Proc(IDsObjectPickerCredentials*, Win32cr::Networking::ActiveDirectory::DSOP_INIT_INFO*, Win32cr::Foundation::HRESULT),
-    invoke_dialog : Proc(IDsObjectPickerCredentials*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IDsObjectPickerCredentials*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDsObjectPickerCredentialsVtable
+    getter query_interface : Proc(IDsObjectPickerCredentials*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsObjectPickerCredentials*, UInt32)
+    getter release : Proc(IDsObjectPickerCredentials*, UInt32)
+    getter initialize__ : Proc(IDsObjectPickerCredentials*, Win32cr::Networking::ActiveDirectory::DSOP_INIT_INFO*, Win32cr::Foundation::HRESULT)
+    getter invoke_dialog : Proc(IDsObjectPickerCredentials*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IDsObjectPickerCredentials*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @invoke_dialog, @set_credentials)
+    end
+  end
 
   @[Extern]
-  record IDsObjectPickerCredentials, lpVtbl : IDsObjectPickerCredentialsVtable* do
+  struct IDsObjectPickerCredentials
     GUID = LibC::GUID.new(0xe2d3ec9b_u32, 0xd041_u16, 0x445a_u16, StaticArray[0x8f_u8, 0x16_u8, 0x47_u8, 0x48_u8, 0xde_u8, 0x8f_u8, 0xb1_u8, 0xcf_u8])
+    getter lpVtbl : IDsObjectPickerCredentialsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsObjectPickerCredentials*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9024,18 +9316,22 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsAdminCreateObjVtable,
-    query_interface : Proc(IDsAdminCreateObj*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsAdminCreateObj*, UInt32),
-    release : Proc(IDsAdminCreateObj*, UInt32),
-    initialize__ : Proc(IDsAdminCreateObj*, Void*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    create_modal : Proc(IDsAdminCreateObj*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDsAdminCreateObjVtable
+    getter query_interface : Proc(IDsAdminCreateObj*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsAdminCreateObj*, UInt32)
+    getter release : Proc(IDsAdminCreateObj*, UInt32)
+    getter initialize__ : Proc(IDsAdminCreateObj*, Void*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter create_modal : Proc(IDsAdminCreateObj*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @create_modal)
+    end
+  end
 
   @[Extern]
-  record IDsAdminCreateObj, lpVtbl : IDsAdminCreateObjVtable* do
+  struct IDsAdminCreateObj
     GUID = LibC::GUID.new(0x53554a38_u32, 0xf902_u16, 0x11d2_u16, StaticArray[0x82_u8, 0xb9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x68_u8, 0x92_u8, 0x8b_u8])
+    getter lpVtbl : IDsAdminCreateObjVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsAdminCreateObj*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9055,18 +9351,22 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsAdminNewObjVtable,
-    query_interface : Proc(IDsAdminNewObj*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsAdminNewObj*, UInt32),
-    release : Proc(IDsAdminNewObj*, UInt32),
-    set_buttons : Proc(IDsAdminNewObj*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_page_counts : Proc(IDsAdminNewObj*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IDsAdminNewObjVtable
+    getter query_interface : Proc(IDsAdminNewObj*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsAdminNewObj*, UInt32)
+    getter release : Proc(IDsAdminNewObj*, UInt32)
+    getter set_buttons : Proc(IDsAdminNewObj*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_page_counts : Proc(IDsAdminNewObj*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_buttons, @get_page_counts)
+    end
+  end
 
   @[Extern]
-  record IDsAdminNewObj, lpVtbl : IDsAdminNewObjVtable* do
+  struct IDsAdminNewObj
     GUID = LibC::GUID.new(0xf2573587_u32, 0xe6fc_u16, 0x11d2_u16, StaticArray[0x82_u8, 0xaf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x68_u8, 0x92_u8, 0x8b_u8])
+    getter lpVtbl : IDsAdminNewObjVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsAdminNewObj*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9086,18 +9386,22 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsAdminNewObjPrimarySiteVtable,
-    query_interface : Proc(IDsAdminNewObjPrimarySite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsAdminNewObjPrimarySite*, UInt32),
-    release : Proc(IDsAdminNewObjPrimarySite*, UInt32),
-    create_new : Proc(IDsAdminNewObjPrimarySite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    commit : Proc(IDsAdminNewObjPrimarySite*, Win32cr::Foundation::HRESULT)
-
+  struct IDsAdminNewObjPrimarySiteVtable
+    getter query_interface : Proc(IDsAdminNewObjPrimarySite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsAdminNewObjPrimarySite*, UInt32)
+    getter release : Proc(IDsAdminNewObjPrimarySite*, UInt32)
+    getter create_new : Proc(IDsAdminNewObjPrimarySite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IDsAdminNewObjPrimarySite*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_new, @commit)
+    end
+  end
 
   @[Extern]
-  record IDsAdminNewObjPrimarySite, lpVtbl : IDsAdminNewObjPrimarySiteVtable* do
+  struct IDsAdminNewObjPrimarySite
     GUID = LibC::GUID.new(0xbe2b487e_u32, 0xf904_u16, 0x11d2_u16, StaticArray[0x82_u8, 0xb9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x68_u8, 0x92_u8, 0x8b_u8])
+    getter lpVtbl : IDsAdminNewObjPrimarySiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsAdminNewObjPrimarySite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9117,22 +9421,26 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsAdminNewObjExtVtable,
-    query_interface : Proc(IDsAdminNewObjExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsAdminNewObjExt*, UInt32),
-    release : Proc(IDsAdminNewObjExt*, UInt32),
-    initialize__ : Proc(IDsAdminNewObjExt*, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Networking::ActiveDirectory::DSA_NEWOBJ_DISPINFO*, Win32cr::Foundation::HRESULT),
-    add_pages : Proc(IDsAdminNewObjExt*, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT),
-    set_object : Proc(IDsAdminNewObjExt*, Void*, Win32cr::Foundation::HRESULT),
-    write_data : Proc(IDsAdminNewObjExt*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    on_error : Proc(IDsAdminNewObjExt*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    get_summary_info : Proc(IDsAdminNewObjExt*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDsAdminNewObjExtVtable
+    getter query_interface : Proc(IDsAdminNewObjExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsAdminNewObjExt*, UInt32)
+    getter release : Proc(IDsAdminNewObjExt*, UInt32)
+    getter initialize__ : Proc(IDsAdminNewObjExt*, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Networking::ActiveDirectory::DSA_NEWOBJ_DISPINFO*, Win32cr::Foundation::HRESULT)
+    getter add_pages : Proc(IDsAdminNewObjExt*, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter set_object : Proc(IDsAdminNewObjExt*, Void*, Win32cr::Foundation::HRESULT)
+    getter write_data : Proc(IDsAdminNewObjExt*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_error : Proc(IDsAdminNewObjExt*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_summary_info : Proc(IDsAdminNewObjExt*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @add_pages, @set_object, @write_data, @on_error, @get_summary_info)
+    end
+  end
 
   @[Extern]
-  record IDsAdminNewObjExt, lpVtbl : IDsAdminNewObjExtVtable* do
+  struct IDsAdminNewObjExt
     GUID = LibC::GUID.new(0x6088eae2_u32, 0xe7bf_u16, 0x11d2_u16, StaticArray[0x82_u8, 0xaf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x68_u8, 0x92_u8, 0x8b_u8])
+    getter lpVtbl : IDsAdminNewObjExtVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsAdminNewObjExt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9164,20 +9472,24 @@ module Win32cr::Networking::ActiveDirectory
   end
 
   @[Extern]
-
-  record IDsAdminNotifyHandlerVtable,
-    query_interface : Proc(IDsAdminNotifyHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDsAdminNotifyHandler*, UInt32),
-    release : Proc(IDsAdminNotifyHandler*, UInt32),
-    initialize__ : Proc(IDsAdminNotifyHandler*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    begin__ : Proc(IDsAdminNotifyHandler*, UInt32, Void*, Void*, UInt32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    notify : Proc(IDsAdminNotifyHandler*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IDsAdminNotifyHandler*, Win32cr::Foundation::HRESULT)
-
+  struct IDsAdminNotifyHandlerVtable
+    getter query_interface : Proc(IDsAdminNotifyHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDsAdminNotifyHandler*, UInt32)
+    getter release : Proc(IDsAdminNotifyHandler*, UInt32)
+    getter initialize__ : Proc(IDsAdminNotifyHandler*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter begin__ : Proc(IDsAdminNotifyHandler*, UInt32, Void*, Void*, UInt32*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IDsAdminNotifyHandler*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IDsAdminNotifyHandler*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @begin__, @notify, @end__)
+    end
+  end
 
   @[Extern]
-  record IDsAdminNotifyHandler, lpVtbl : IDsAdminNotifyHandlerVtable* do
+  struct IDsAdminNotifyHandler
     GUID = LibC::GUID.new(0xe4a2b8b3_u32, 0x5a18_u16, 0x11d2_u16, StaticArray[0x97_u8, 0xc1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa0_u8, 0x6d_u8, 0x2d_u8])
+    getter lpVtbl : IDsAdminNotifyHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDsAdminNotifyHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

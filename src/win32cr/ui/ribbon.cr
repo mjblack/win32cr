@@ -145,17 +145,21 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUISimplePropertySetVtable,
-    query_interface : Proc(IUISimplePropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUISimplePropertySet*, UInt32),
-    release : Proc(IUISimplePropertySet*, UInt32),
-    get_value : Proc(IUISimplePropertySet*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IUISimplePropertySetVtable
+    getter query_interface : Proc(IUISimplePropertySet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUISimplePropertySet*, UInt32)
+    getter release : Proc(IUISimplePropertySet*, UInt32)
+    getter get_value : Proc(IUISimplePropertySet*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_value)
+    end
+  end
 
   @[Extern]
-  record IUISimplePropertySet, lpVtbl : IUISimplePropertySetVtable* do
+  struct IUISimplePropertySet
     GUID = LibC::GUID.new(0xc205bb48_u32, 0x5b1c_u16, 0x4219_u16, StaticArray[0xa1_u8, 0x6_u8, 0x15_u8, 0xbd_u8, 0xa_u8, 0x5f_u8, 0x24_u8, 0xe2_u8])
+    getter lpVtbl : IUISimplePropertySetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUISimplePropertySet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -172,19 +176,23 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUIRibbonVtable,
-    query_interface : Proc(IUIRibbon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIRibbon*, UInt32),
-    release : Proc(IUIRibbon*, UInt32),
-    get_height : Proc(IUIRibbon*, UInt32*, Win32cr::Foundation::HRESULT),
-    load_settings_from_stream : Proc(IUIRibbon*, Void*, Win32cr::Foundation::HRESULT),
-    save_settings_to_stream : Proc(IUIRibbon*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIRibbonVtable
+    getter query_interface : Proc(IUIRibbon*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIRibbon*, UInt32)
+    getter release : Proc(IUIRibbon*, UInt32)
+    getter get_height : Proc(IUIRibbon*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter load_settings_from_stream : Proc(IUIRibbon*, Void*, Win32cr::Foundation::HRESULT)
+    getter save_settings_to_stream : Proc(IUIRibbon*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_height, @load_settings_from_stream, @save_settings_to_stream)
+    end
+  end
 
   @[Extern]
-  record IUIRibbon, lpVtbl : IUIRibbonVtable* do
+  struct IUIRibbon
     GUID = LibC::GUID.new(0x803982ab_u32, 0x370a_u16, 0x4f7e_u16, StaticArray[0xa9_u8, 0xe7_u8, 0x87_u8, 0x84_u8, 0x3_u8, 0x6a_u8, 0x6e_u8, 0x26_u8])
+    getter lpVtbl : IUIRibbonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIRibbon*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -207,25 +215,29 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUIFrameworkVtable,
-    query_interface : Proc(IUIFramework*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIFramework*, UInt32),
-    release : Proc(IUIFramework*, UInt32),
-    initialize__ : Proc(IUIFramework*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IUIFramework*, Win32cr::Foundation::HRESULT),
-    load_ui : Proc(IUIFramework*, Win32cr::Foundation::HINSTANCE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_view : Proc(IUIFramework*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_ui_command_property : Proc(IUIFramework*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_ui_command_property : Proc(IUIFramework*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    invalidate_ui_command : Proc(IUIFramework*, UInt32, Win32cr::UI::Ribbon::UI_INVALIDATIONS, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    flush_pending_invalidations : Proc(IUIFramework*, Win32cr::Foundation::HRESULT),
-    set_modes : Proc(IUIFramework*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IUIFrameworkVtable
+    getter query_interface : Proc(IUIFramework*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIFramework*, UInt32)
+    getter release : Proc(IUIFramework*, UInt32)
+    getter initialize__ : Proc(IUIFramework*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IUIFramework*, Win32cr::Foundation::HRESULT)
+    getter load_ui : Proc(IUIFramework*, Win32cr::Foundation::HINSTANCE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_view : Proc(IUIFramework*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ui_command_property : Proc(IUIFramework*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_ui_command_property : Proc(IUIFramework*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter invalidate_ui_command : Proc(IUIFramework*, UInt32, Win32cr::UI::Ribbon::UI_INVALIDATIONS, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter flush_pending_invalidations : Proc(IUIFramework*, Win32cr::Foundation::HRESULT)
+    getter set_modes : Proc(IUIFramework*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @destroy, @load_ui, @get_view, @get_ui_command_property, @set_ui_command_property, @invalidate_ui_command, @flush_pending_invalidations, @set_modes)
+    end
+  end
 
   @[Extern]
-  record IUIFramework, lpVtbl : IUIFrameworkVtable* do
+  struct IUIFramework
     GUID = LibC::GUID.new(0xf4f0385d_u32, 0x6872_u16, 0x43a8_u16, StaticArray[0xad_u8, 0x9_u8, 0x4c_u8, 0x33_u8, 0x9c_u8, 0xb3_u8, 0xf5_u8, 0xc5_u8])
+    getter lpVtbl : IUIFrameworkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIFramework*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -266,17 +278,21 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUIEventLoggerVtable,
-    query_interface : Proc(IUIEventLogger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIEventLogger*, UInt32),
-    release : Proc(IUIEventLogger*, UInt32),
-    on_ui_event : Proc(IUIEventLogger*, Win32cr::UI::Ribbon::UI_EVENTPARAMS*, Void)
-
+  struct IUIEventLoggerVtable
+    getter query_interface : Proc(IUIEventLogger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIEventLogger*, UInt32)
+    getter release : Proc(IUIEventLogger*, UInt32)
+    getter on_ui_event : Proc(IUIEventLogger*, Win32cr::UI::Ribbon::UI_EVENTPARAMS*, Void)
+    def initialize(@query_interface, @add_ref, @release, @on_ui_event)
+    end
+  end
 
   @[Extern]
-  record IUIEventLogger, lpVtbl : IUIEventLoggerVtable* do
+  struct IUIEventLogger
     GUID = LibC::GUID.new(0xec3e1034_u32, 0xdbf4_u16, 0x41a1_u16, StaticArray[0x95_u8, 0xd5_u8, 0x3_u8, 0xe0_u8, 0xf1_u8, 0x2_u8, 0x6e_u8, 0x5_u8])
+    getter lpVtbl : IUIEventLoggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIEventLogger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -293,17 +309,21 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUIEventingManagerVtable,
-    query_interface : Proc(IUIEventingManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIEventingManager*, UInt32),
-    release : Proc(IUIEventingManager*, UInt32),
-    set_event_logger : Proc(IUIEventingManager*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIEventingManagerVtable
+    getter query_interface : Proc(IUIEventingManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIEventingManager*, UInt32)
+    getter release : Proc(IUIEventingManager*, UInt32)
+    getter set_event_logger : Proc(IUIEventingManager*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_event_logger)
+    end
+  end
 
   @[Extern]
-  record IUIEventingManager, lpVtbl : IUIEventingManagerVtable* do
+  struct IUIEventingManager
     GUID = LibC::GUID.new(0x3be6ea7f_u32, 0x9a9b_u16, 0x4198_u16, StaticArray[0x93_u8, 0x68_u8, 0x9b_u8, 0xf_u8, 0x92_u8, 0x3b_u8, 0xd5_u8, 0x34_u8])
+    getter lpVtbl : IUIEventingManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIEventingManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -320,17 +340,21 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUIContextualUIVtable,
-    query_interface : Proc(IUIContextualUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIContextualUI*, UInt32),
-    release : Proc(IUIContextualUI*, UInt32),
-    show_at_location : Proc(IUIContextualUI*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IUIContextualUIVtable
+    getter query_interface : Proc(IUIContextualUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIContextualUI*, UInt32)
+    getter release : Proc(IUIContextualUI*, UInt32)
+    getter show_at_location : Proc(IUIContextualUI*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @show_at_location)
+    end
+  end
 
   @[Extern]
-  record IUIContextualUI, lpVtbl : IUIContextualUIVtable* do
+  struct IUIContextualUI
     GUID = LibC::GUID.new(0xeea11f37_u32, 0x7c46_u16, 0x437c_u16, StaticArray[0x8e_u8, 0x55_u8, 0xb5_u8, 0x21_u8, 0x22_u8, 0xb2_u8, 0x92_u8, 0x93_u8])
+    getter lpVtbl : IUIContextualUIVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIContextualUI*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -347,23 +371,27 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUICollectionVtable,
-    query_interface : Proc(IUICollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUICollection*, UInt32),
-    release : Proc(IUICollection*, UInt32),
-    get_count : Proc(IUICollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IUICollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IUICollection*, Void*, Win32cr::Foundation::HRESULT),
-    insert : Proc(IUICollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IUICollection*, UInt32, Win32cr::Foundation::HRESULT),
-    replace : Proc(IUICollection*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IUICollection*, Win32cr::Foundation::HRESULT)
-
+  struct IUICollectionVtable
+    getter query_interface : Proc(IUICollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUICollection*, UInt32)
+    getter release : Proc(IUICollection*, UInt32)
+    getter get_count : Proc(IUICollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IUICollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IUICollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter insert : Proc(IUICollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IUICollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter replace : Proc(IUICollection*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IUICollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_item, @add, @insert, @remove_at, @replace, @clear)
+    end
+  end
 
   @[Extern]
-  record IUICollection, lpVtbl : IUICollectionVtable* do
+  struct IUICollection
     GUID = LibC::GUID.new(0xdf4f45bf_u32, 0x6f9d_u16, 0x4dd7_u16, StaticArray[0x9d_u8, 0x68_u8, 0xd8_u8, 0xf9_u8, 0xcd_u8, 0x18_u8, 0xc4_u8, 0xdb_u8])
+    getter lpVtbl : IUICollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUICollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -398,17 +426,21 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUICollectionChangedEventVtable,
-    query_interface : Proc(IUICollectionChangedEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUICollectionChangedEvent*, UInt32),
-    release : Proc(IUICollectionChangedEvent*, UInt32),
-    on_changed : Proc(IUICollectionChangedEvent*, Win32cr::UI::Ribbon::UI_COLLECTIONCHANGE, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUICollectionChangedEventVtable
+    getter query_interface : Proc(IUICollectionChangedEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUICollectionChangedEvent*, UInt32)
+    getter release : Proc(IUICollectionChangedEvent*, UInt32)
+    getter on_changed : Proc(IUICollectionChangedEvent*, Win32cr::UI::Ribbon::UI_COLLECTIONCHANGE, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_changed)
+    end
+  end
 
   @[Extern]
-  record IUICollectionChangedEvent, lpVtbl : IUICollectionChangedEventVtable* do
+  struct IUICollectionChangedEvent
     GUID = LibC::GUID.new(0x6502ae91_u32, 0xa14d_u16, 0x44b5_u16, StaticArray[0xbb_u8, 0xd0_u8, 0x62_u8, 0xaa_u8, 0xcc_u8, 0x58_u8, 0x1d_u8, 0x52_u8])
+    getter lpVtbl : IUICollectionChangedEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUICollectionChangedEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -425,18 +457,22 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUICommandHandlerVtable,
-    query_interface : Proc(IUICommandHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUICommandHandler*, UInt32),
-    release : Proc(IUICommandHandler*, UInt32),
-    execute : Proc(IUICommandHandler*, UInt32, Win32cr::UI::Ribbon::UI_EXECUTIONVERB, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    update_property : Proc(IUICommandHandler*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IUICommandHandlerVtable
+    getter query_interface : Proc(IUICommandHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUICommandHandler*, UInt32)
+    getter release : Proc(IUICommandHandler*, UInt32)
+    getter execute : Proc(IUICommandHandler*, UInt32, Win32cr::UI::Ribbon::UI_EXECUTIONVERB, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter update_property : Proc(IUICommandHandler*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @execute, @update_property)
+    end
+  end
 
   @[Extern]
-  record IUICommandHandler, lpVtbl : IUICommandHandlerVtable* do
+  struct IUICommandHandler
     GUID = LibC::GUID.new(0x75ae0a2d_u32, 0xdc03_u16, 0x4c9f_u16, StaticArray[0x88_u8, 0x83_u8, 0x6_u8, 0x96_u8, 0x60_u8, 0xd0_u8, 0xbe_u8, 0xb6_u8])
+    getter lpVtbl : IUICommandHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUICommandHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -456,19 +492,23 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUIApplicationVtable,
-    query_interface : Proc(IUIApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIApplication*, UInt32),
-    release : Proc(IUIApplication*, UInt32),
-    on_view_changed : Proc(IUIApplication*, UInt32, Win32cr::UI::Ribbon::UI_VIEWTYPE, Void*, Win32cr::UI::Ribbon::UI_VIEWVERB, Int32, Win32cr::Foundation::HRESULT),
-    on_create_ui_command : Proc(IUIApplication*, UInt32, Win32cr::UI::Ribbon::UI_COMMANDTYPE, Void**, Win32cr::Foundation::HRESULT),
-    on_destroy_ui_command : Proc(IUIApplication*, UInt32, Win32cr::UI::Ribbon::UI_COMMANDTYPE, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUIApplicationVtable
+    getter query_interface : Proc(IUIApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIApplication*, UInt32)
+    getter release : Proc(IUIApplication*, UInt32)
+    getter on_view_changed : Proc(IUIApplication*, UInt32, Win32cr::UI::Ribbon::UI_VIEWTYPE, Void*, Win32cr::UI::Ribbon::UI_VIEWVERB, Int32, Win32cr::Foundation::HRESULT)
+    getter on_create_ui_command : Proc(IUIApplication*, UInt32, Win32cr::UI::Ribbon::UI_COMMANDTYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter on_destroy_ui_command : Proc(IUIApplication*, UInt32, Win32cr::UI::Ribbon::UI_COMMANDTYPE, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_view_changed, @on_create_ui_command, @on_destroy_ui_command)
+    end
+  end
 
   @[Extern]
-  record IUIApplication, lpVtbl : IUIApplicationVtable* do
+  struct IUIApplication
     GUID = LibC::GUID.new(0xd428903c_u32, 0x729a_u16, 0x491d_u16, StaticArray[0x91_u8, 0xd_u8, 0x68_u8, 0x2a_u8, 0x8_u8, 0xff_u8, 0x25_u8, 0x22_u8])
+    getter lpVtbl : IUIApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -491,17 +531,21 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUIImageVtable,
-    query_interface : Proc(IUIImage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIImage*, UInt32),
-    release : Proc(IUIImage*, UInt32),
-    get_bitmap : Proc(IUIImage*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
-
+  struct IUIImageVtable
+    getter query_interface : Proc(IUIImage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIImage*, UInt32)
+    getter release : Proc(IUIImage*, UInt32)
+    getter get_bitmap : Proc(IUIImage*, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_bitmap)
+    end
+  end
 
   @[Extern]
-  record IUIImage, lpVtbl : IUIImageVtable* do
+  struct IUIImage
     GUID = LibC::GUID.new(0x23c8c838_u32, 0x4de6_u16, 0x436b_u16, StaticArray[0xab_u8, 0x1_u8, 0x55_u8, 0x54_u8, 0xbb_u8, 0x7c_u8, 0x30_u8, 0xdd_u8])
+    getter lpVtbl : IUIImageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIImage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -518,17 +562,21 @@ module Win32cr::UI::Ribbon
   end
 
   @[Extern]
-
-  record IUIImageFromBitmapVtable,
-    query_interface : Proc(IUIImageFromBitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUIImageFromBitmap*, UInt32),
-    release : Proc(IUIImageFromBitmap*, UInt32),
-    create_image : Proc(IUIImageFromBitmap*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::UI::Ribbon::UI_OWNERSHIP, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUIImageFromBitmapVtable
+    getter query_interface : Proc(IUIImageFromBitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUIImageFromBitmap*, UInt32)
+    getter release : Proc(IUIImageFromBitmap*, UInt32)
+    getter create_image : Proc(IUIImageFromBitmap*, Win32cr::Graphics::Gdi::HBITMAP, Win32cr::UI::Ribbon::UI_OWNERSHIP, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_image)
+    end
+  end
 
   @[Extern]
-  record IUIImageFromBitmap, lpVtbl : IUIImageFromBitmapVtable* do
+  struct IUIImageFromBitmap
     GUID = LibC::GUID.new(0x18aba7f3_u32, 0x4c1c_u16, 0x4ba2_u16, StaticArray[0xbf_u8, 0x6c_u8, 0xf5_u8, 0xc3_u8, 0x32_u8, 0x6f_u8, 0xa8_u8, 0x16_u8])
+    getter lpVtbl : IUIImageFromBitmapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUIImageFromBitmap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

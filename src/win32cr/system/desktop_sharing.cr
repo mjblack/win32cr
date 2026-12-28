@@ -246,18 +246,22 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIDebugVtable,
-    query_interface : Proc(IRDPSRAPIDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIDebug*, UInt32),
-    release : Proc(IRDPSRAPIDebug*, UInt32),
-    put_CLXCmdLine : Proc(IRDPSRAPIDebug*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_CLXCmdLine : Proc(IRDPSRAPIDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIDebugVtable
+    getter query_interface : Proc(IRDPSRAPIDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIDebug*, UInt32)
+    getter release : Proc(IRDPSRAPIDebug*, UInt32)
+    getter put_CLXCmdLine : Proc(IRDPSRAPIDebug*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_CLXCmdLine : Proc(IRDPSRAPIDebug*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_CLXCmdLine, @get_CLXCmdLine)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIDebug, lpVtbl : IRDPSRAPIDebugVtable* do
+  struct IRDPSRAPIDebug
     GUID = LibC::GUID.new(0xaa1e42b5_u32, 0x496d_u16, 0x4ca4_u16, StaticArray[0xa6_u8, 0x90_u8, 0x34_u8, 0x8d_u8, 0xcb_u8, 0x2e_u8, 0xc4_u8, 0xad_u8])
+    getter lpVtbl : IRDPSRAPIDebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIDebug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -277,17 +281,21 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIPerfCounterLoggerVtable,
-    query_interface : Proc(IRDPSRAPIPerfCounterLogger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIPerfCounterLogger*, UInt32),
-    release : Proc(IRDPSRAPIPerfCounterLogger*, UInt32),
-    log_value : Proc(IRDPSRAPIPerfCounterLogger*, Int64, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIPerfCounterLoggerVtable
+    getter query_interface : Proc(IRDPSRAPIPerfCounterLogger*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIPerfCounterLogger*, UInt32)
+    getter release : Proc(IRDPSRAPIPerfCounterLogger*, UInt32)
+    getter log_value : Proc(IRDPSRAPIPerfCounterLogger*, Int64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @log_value)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIPerfCounterLogger, lpVtbl : IRDPSRAPIPerfCounterLoggerVtable* do
+  struct IRDPSRAPIPerfCounterLogger
     GUID = LibC::GUID.new(0x71c2533_u32, 0xfa4_u16, 0x4e8f_u16, StaticArray[0xae_u8, 0x83_u8, 0x9c_u8, 0x10_u8, 0xb4_u8, 0x30_u8, 0x5a_u8, 0xb5_u8])
+    getter lpVtbl : IRDPSRAPIPerfCounterLoggerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIPerfCounterLogger*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -304,17 +312,21 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIPerfCounterLoggingManagerVtable,
-    query_interface : Proc(IRDPSRAPIPerfCounterLoggingManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIPerfCounterLoggingManager*, UInt32),
-    release : Proc(IRDPSRAPIPerfCounterLoggingManager*, UInt32),
-    create_logger : Proc(IRDPSRAPIPerfCounterLoggingManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIPerfCounterLoggingManagerVtable
+    getter query_interface : Proc(IRDPSRAPIPerfCounterLoggingManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIPerfCounterLoggingManager*, UInt32)
+    getter release : Proc(IRDPSRAPIPerfCounterLoggingManager*, UInt32)
+    getter create_logger : Proc(IRDPSRAPIPerfCounterLoggingManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_logger)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIPerfCounterLoggingManager, lpVtbl : IRDPSRAPIPerfCounterLoggingManagerVtable* do
+  struct IRDPSRAPIPerfCounterLoggingManager
     GUID = LibC::GUID.new(0x9a512c86_u32, 0xac6e_u16, 0x4a8e_u16, StaticArray[0xb1_u8, 0xa4_u8, 0xfc_u8, 0xef_u8, 0x36_u8, 0x3f_u8, 0x6e_u8, 0x64_u8])
+    getter lpVtbl : IRDPSRAPIPerfCounterLoggingManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIPerfCounterLoggingManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -331,21 +343,25 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIAudioStreamVtable,
-    query_interface : Proc(IRDPSRAPIAudioStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIAudioStream*, UInt32),
-    release : Proc(IRDPSRAPIAudioStream*, UInt32),
-    initialize__ : Proc(IRDPSRAPIAudioStream*, Int64*, Win32cr::Foundation::HRESULT),
-    start : Proc(IRDPSRAPIAudioStream*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IRDPSRAPIAudioStream*, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IRDPSRAPIAudioStream*, UInt8**, UInt32*, UInt64*, Win32cr::Foundation::HRESULT),
-    free_buffer : Proc(IRDPSRAPIAudioStream*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIAudioStreamVtable
+    getter query_interface : Proc(IRDPSRAPIAudioStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIAudioStream*, UInt32)
+    getter release : Proc(IRDPSRAPIAudioStream*, UInt32)
+    getter initialize__ : Proc(IRDPSRAPIAudioStream*, Int64*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IRDPSRAPIAudioStream*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IRDPSRAPIAudioStream*, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IRDPSRAPIAudioStream*, UInt8**, UInt32*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter free_buffer : Proc(IRDPSRAPIAudioStream*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @start, @stop, @get_buffer, @free_buffer)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIAudioStream, lpVtbl : IRDPSRAPIAudioStreamVtable* do
+  struct IRDPSRAPIAudioStream
     GUID = LibC::GUID.new(0xe3e30ef9_u32, 0x89c6_u16, 0x4541_u16, StaticArray[0xba_u8, 0x3b_u8, 0x19_u8, 0x33_u8, 0x6a_u8, 0xc6_u8, 0xd3_u8, 0x1c_u8])
+    getter lpVtbl : IRDPSRAPIAudioStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIAudioStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -374,17 +390,21 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIClipboardUseEventsVtable,
-    query_interface : Proc(IRDPSRAPIClipboardUseEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIClipboardUseEvents*, UInt32),
-    release : Proc(IRDPSRAPIClipboardUseEvents*, UInt32),
-    on_paste_from_clipboard : Proc(IRDPSRAPIClipboardUseEvents*, UInt32, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIClipboardUseEventsVtable
+    getter query_interface : Proc(IRDPSRAPIClipboardUseEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIClipboardUseEvents*, UInt32)
+    getter release : Proc(IRDPSRAPIClipboardUseEvents*, UInt32)
+    getter on_paste_from_clipboard : Proc(IRDPSRAPIClipboardUseEvents*, UInt32, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_paste_from_clipboard)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIClipboardUseEvents, lpVtbl : IRDPSRAPIClipboardUseEventsVtable* do
+  struct IRDPSRAPIClipboardUseEvents
     GUID = LibC::GUID.new(0xd559f59a_u32, 0x7a27_u16, 0x4138_u16, StaticArray[0x87_u8, 0x63_u8, 0x24_u8, 0x7c_u8, 0xe5_u8, 0xf6_u8, 0x59_u8, 0xa8_u8])
+    getter lpVtbl : IRDPSRAPIClipboardUseEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIClipboardUseEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -401,27 +421,31 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIWindowVtable,
-    query_interface : Proc(IRDPSRAPIWindow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIWindow*, UInt32),
-    release : Proc(IRDPSRAPIWindow*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIWindow*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIWindow*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIWindow*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIWindow*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IRDPSRAPIWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Application : Proc(IRDPSRAPIWindow*, Void**, Win32cr::Foundation::HRESULT),
-    get_Shared : Proc(IRDPSRAPIWindow*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Shared : Proc(IRDPSRAPIWindow*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRDPSRAPIWindow*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    show : Proc(IRDPSRAPIWindow*, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(IRDPSRAPIWindow*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIWindowVtable
+    getter query_interface : Proc(IRDPSRAPIWindow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIWindow*, UInt32)
+    getter release : Proc(IRDPSRAPIWindow*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIWindow*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIWindow*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIWindow*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIWindow*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IRDPSRAPIWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Application : Proc(IRDPSRAPIWindow*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Shared : Proc(IRDPSRAPIWindow*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Shared : Proc(IRDPSRAPIWindow*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRDPSRAPIWindow*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter show : Proc(IRDPSRAPIWindow*, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(IRDPSRAPIWindow*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_Application, @get_Shared, @put_Shared, @get_Name, @show, @get_Flags)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIWindow, lpVtbl : IRDPSRAPIWindowVtable* do
+  struct IRDPSRAPIWindow
     GUID = LibC::GUID.new(0xbeafe0f9_u32, 0xc77b_u16, 0x4933_u16, StaticArray[0xba_u8, 0x9f_u8, 0xa2_u8, 0x4c_u8, 0xdd_u8, 0xcc_u8, 0x27_u8, 0xcf_u8])
+    getter lpVtbl : IRDPSRAPIWindowVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIWindow*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -468,22 +492,26 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIWindowListVtable,
-    query_interface : Proc(IRDPSRAPIWindowList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIWindowList*, UInt32),
-    release : Proc(IRDPSRAPIWindowList*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIWindowList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIWindowList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIWindowList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIWindowList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IRDPSRAPIWindowList*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IRDPSRAPIWindowList*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIWindowListVtable
+    getter query_interface : Proc(IRDPSRAPIWindowList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIWindowList*, UInt32)
+    getter release : Proc(IRDPSRAPIWindowList*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIWindowList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIWindowList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIWindowList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIWindowList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IRDPSRAPIWindowList*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IRDPSRAPIWindowList*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIWindowList, lpVtbl : IRDPSRAPIWindowListVtable* do
+  struct IRDPSRAPIWindowList
     GUID = LibC::GUID.new(0x8a05ce44_u32, 0x715a_u16, 0x4116_u16, StaticArray[0xa1_u8, 0x89_u8, 0xa1_u8, 0x18_u8, 0xf3_u8, 0xa_u8, 0x7_u8, 0xbd_u8])
+    getter lpVtbl : IRDPSRAPIWindowListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIWindowList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -515,26 +543,30 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIApplicationVtable,
-    query_interface : Proc(IRDPSRAPIApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIApplication*, UInt32),
-    release : Proc(IRDPSRAPIApplication*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIApplication*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Windows : Proc(IRDPSRAPIApplication*, Void**, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IRDPSRAPIApplication*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Shared : Proc(IRDPSRAPIApplication*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Shared : Proc(IRDPSRAPIApplication*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRDPSRAPIApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(IRDPSRAPIApplication*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIApplicationVtable
+    getter query_interface : Proc(IRDPSRAPIApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIApplication*, UInt32)
+    getter release : Proc(IRDPSRAPIApplication*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIApplication*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Windows : Proc(IRDPSRAPIApplication*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IRDPSRAPIApplication*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Shared : Proc(IRDPSRAPIApplication*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Shared : Proc(IRDPSRAPIApplication*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRDPSRAPIApplication*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(IRDPSRAPIApplication*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Windows, @get_Id, @get_Shared, @put_Shared, @get_Name, @get_Flags)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIApplication, lpVtbl : IRDPSRAPIApplicationVtable* do
+  struct IRDPSRAPIApplication
     GUID = LibC::GUID.new(0x41e7a09d_u32, 0xeb7a_u16, 0x436e_u16, StaticArray[0x93_u8, 0x5d_u8, 0x78_u8, 0xc_u8, 0xa2_u8, 0x62_u8, 0x83_u8, 0x24_u8])
+    getter lpVtbl : IRDPSRAPIApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -578,22 +610,26 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIApplicationListVtable,
-    query_interface : Proc(IRDPSRAPIApplicationList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIApplicationList*, UInt32),
-    release : Proc(IRDPSRAPIApplicationList*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIApplicationList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIApplicationList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIApplicationList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIApplicationList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IRDPSRAPIApplicationList*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IRDPSRAPIApplicationList*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIApplicationListVtable
+    getter query_interface : Proc(IRDPSRAPIApplicationList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIApplicationList*, UInt32)
+    getter release : Proc(IRDPSRAPIApplicationList*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIApplicationList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIApplicationList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIApplicationList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIApplicationList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IRDPSRAPIApplicationList*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IRDPSRAPIApplicationList*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIApplicationList, lpVtbl : IRDPSRAPIApplicationListVtable* do
+  struct IRDPSRAPIApplicationList
     GUID = LibC::GUID.new(0xd4b4aeb3_u32, 0x22dc_u16, 0x4837_u16, StaticArray[0xb3_u8, 0xb6_u8, 0x42_u8, 0xea_u8, 0x25_u8, 0x17_u8, 0x84_u8, 0x9a_u8])
+    getter lpVtbl : IRDPSRAPIApplicationListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIApplicationList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -625,24 +661,28 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIApplicationFilterVtable,
-    query_interface : Proc(IRDPSRAPIApplicationFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIApplicationFilter*, UInt32),
-    release : Proc(IRDPSRAPIApplicationFilter*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIApplicationFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIApplicationFilter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIApplicationFilter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIApplicationFilter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Applications : Proc(IRDPSRAPIApplicationFilter*, Void**, Win32cr::Foundation::HRESULT),
-    get_Windows : Proc(IRDPSRAPIApplicationFilter*, Void**, Win32cr::Foundation::HRESULT),
-    get_Enabled : Proc(IRDPSRAPIApplicationFilter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Enabled : Proc(IRDPSRAPIApplicationFilter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIApplicationFilterVtable
+    getter query_interface : Proc(IRDPSRAPIApplicationFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIApplicationFilter*, UInt32)
+    getter release : Proc(IRDPSRAPIApplicationFilter*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIApplicationFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIApplicationFilter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIApplicationFilter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIApplicationFilter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Applications : Proc(IRDPSRAPIApplicationFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Windows : Proc(IRDPSRAPIApplicationFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Enabled : Proc(IRDPSRAPIApplicationFilter*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Enabled : Proc(IRDPSRAPIApplicationFilter*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Applications, @get_Windows, @get_Enabled, @put_Enabled)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIApplicationFilter, lpVtbl : IRDPSRAPIApplicationFilterVtable* do
+  struct IRDPSRAPIApplicationFilter
     GUID = LibC::GUID.new(0xd20f10ca_u32, 0x6637_u16, 0x4f06_u16, StaticArray[0xb1_u8, 0xd5_u8, 0x27_u8, 0x7e_u8, 0xa7_u8, 0xe5_u8, 0x16_u8, 0xd_u8])
+    getter lpVtbl : IRDPSRAPIApplicationFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIApplicationFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -680,22 +720,26 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPISessionPropertiesVtable,
-    query_interface : Proc(IRDPSRAPISessionProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPISessionProperties*, UInt32),
-    release : Proc(IRDPSRAPISessionProperties*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPISessionProperties*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPISessionProperties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPISessionProperties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPISessionProperties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Property : Proc(IRDPSRAPISessionProperties*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_Property : Proc(IRDPSRAPISessionProperties*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPISessionPropertiesVtable
+    getter query_interface : Proc(IRDPSRAPISessionProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPISessionProperties*, UInt32)
+    getter release : Proc(IRDPSRAPISessionProperties*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPISessionProperties*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPISessionProperties*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPISessionProperties*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPISessionProperties*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Property : Proc(IRDPSRAPISessionProperties*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_Property : Proc(IRDPSRAPISessionProperties*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Property, @put_Property)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPISessionProperties, lpVtbl : IRDPSRAPISessionPropertiesVtable* do
+  struct IRDPSRAPISessionProperties
     GUID = LibC::GUID.new(0x339b24f2_u32, 0x9bc0_u16, 0x4f16_u16, StaticArray[0x9a_u8, 0xac_u8, 0xf1_u8, 0x65_u8, 0x43_u8, 0x3d_u8, 0x13_u8, 0xd4_u8])
+    getter lpVtbl : IRDPSRAPISessionPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPISessionProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -727,27 +771,31 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIInvitationVtable,
-    query_interface : Proc(IRDPSRAPIInvitation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIInvitation*, UInt32),
-    release : Proc(IRDPSRAPIInvitation*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIInvitation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIInvitation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIInvitation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIInvitation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ConnectionString : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_GroupName : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Password : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AttendeeLimit : Proc(IRDPSRAPIInvitation*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AttendeeLimit : Proc(IRDPSRAPIInvitation*, Int32, Win32cr::Foundation::HRESULT),
-    get_Revoked : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Revoked : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIInvitationVtable
+    getter query_interface : Proc(IRDPSRAPIInvitation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIInvitation*, UInt32)
+    getter release : Proc(IRDPSRAPIInvitation*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIInvitation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIInvitation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIInvitation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIInvitation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionString : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_GroupName : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Password : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AttendeeLimit : Proc(IRDPSRAPIInvitation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AttendeeLimit : Proc(IRDPSRAPIInvitation*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Revoked : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Revoked : Proc(IRDPSRAPIInvitation*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ConnectionString, @get_GroupName, @get_Password, @get_AttendeeLimit, @put_AttendeeLimit, @get_Revoked, @put_Revoked)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIInvitation, lpVtbl : IRDPSRAPIInvitationVtable* do
+  struct IRDPSRAPIInvitation
     GUID = LibC::GUID.new(0x4fac1d43_u32, 0xfc51_u16, 0x45bb_u16, StaticArray[0xb1_u8, 0xb4_u8, 0x2b_u8, 0x53_u8, 0xaa_u8, 0x56_u8, 0x2f_u8, 0xa3_u8])
+    getter lpVtbl : IRDPSRAPIInvitationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIInvitation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -794,24 +842,28 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIInvitationManagerVtable,
-    query_interface : Proc(IRDPSRAPIInvitationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIInvitationManager*, UInt32),
-    release : Proc(IRDPSRAPIInvitationManager*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIInvitationManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIInvitationManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIInvitationManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIInvitationManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IRDPSRAPIInvitationManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IRDPSRAPIInvitationManager*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IRDPSRAPIInvitationManager*, Int32*, Win32cr::Foundation::HRESULT),
-    create_invitation : Proc(IRDPSRAPIInvitationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIInvitationManagerVtable
+    getter query_interface : Proc(IRDPSRAPIInvitationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIInvitationManager*, UInt32)
+    getter release : Proc(IRDPSRAPIInvitationManager*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIInvitationManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIInvitationManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIInvitationManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIInvitationManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IRDPSRAPIInvitationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IRDPSRAPIInvitationManager*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IRDPSRAPIInvitationManager*, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_invitation : Proc(IRDPSRAPIInvitationManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @get_Count, @create_invitation)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIInvitationManager, lpVtbl : IRDPSRAPIInvitationManagerVtable* do
+  struct IRDPSRAPIInvitationManager
     GUID = LibC::GUID.new(0x4722b049_u32, 0x92c3_u16, 0x4c2d_u16, StaticArray[0x8a_u8, 0x65_u8, 0xf7_u8, 0x34_u8, 0x8f_u8, 0x64_u8, 0x4d_u8, 0xcf_u8])
+    getter lpVtbl : IRDPSRAPIInvitationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIInvitationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -849,25 +901,29 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPITcpConnectionInfoVtable,
-    query_interface : Proc(IRDPSRAPITcpConnectionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPITcpConnectionInfo*, UInt32),
-    release : Proc(IRDPSRAPITcpConnectionInfo*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPITcpConnectionInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPITcpConnectionInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPITcpConnectionInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPITcpConnectionInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Protocol : Proc(IRDPSRAPITcpConnectionInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LocalPort : Proc(IRDPSRAPITcpConnectionInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LocalIP : Proc(IRDPSRAPITcpConnectionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PeerPort : Proc(IRDPSRAPITcpConnectionInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PeerIP : Proc(IRDPSRAPITcpConnectionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPITcpConnectionInfoVtable
+    getter query_interface : Proc(IRDPSRAPITcpConnectionInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPITcpConnectionInfo*, UInt32)
+    getter release : Proc(IRDPSRAPITcpConnectionInfo*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPITcpConnectionInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPITcpConnectionInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPITcpConnectionInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPITcpConnectionInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Protocol : Proc(IRDPSRAPITcpConnectionInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LocalPort : Proc(IRDPSRAPITcpConnectionInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LocalIP : Proc(IRDPSRAPITcpConnectionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PeerPort : Proc(IRDPSRAPITcpConnectionInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PeerIP : Proc(IRDPSRAPITcpConnectionInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Protocol, @get_LocalPort, @get_LocalIP, @get_PeerPort, @get_PeerIP)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPITcpConnectionInfo, lpVtbl : IRDPSRAPITcpConnectionInfoVtable* do
+  struct IRDPSRAPITcpConnectionInfo
     GUID = LibC::GUID.new(0xf74049a4_u32, 0x3d06_u16, 0x4028_u16, StaticArray[0x81_u8, 0x93_u8, 0xa_u8, 0x8c_u8, 0x29_u8, 0xbc_u8, 0x24_u8, 0x52_u8])
+    getter lpVtbl : IRDPSRAPITcpConnectionInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPITcpConnectionInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -908,28 +964,32 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIAttendeeVtable,
-    query_interface : Proc(IRDPSRAPIAttendee*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIAttendee*, UInt32),
-    release : Proc(IRDPSRAPIAttendee*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIAttendee*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIAttendee*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIAttendee*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIAttendee*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IRDPSRAPIAttendee*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RemoteName : Proc(IRDPSRAPIAttendee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ControlLevel : Proc(IRDPSRAPIAttendee*, Win32cr::System::DesktopSharing::CTRL_LEVEL*, Win32cr::Foundation::HRESULT),
-    put_ControlLevel : Proc(IRDPSRAPIAttendee*, Win32cr::System::DesktopSharing::CTRL_LEVEL, Win32cr::Foundation::HRESULT),
-    get_Invitation : Proc(IRDPSRAPIAttendee*, Void**, Win32cr::Foundation::HRESULT),
-    terminate_connection : Proc(IRDPSRAPIAttendee*, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(IRDPSRAPIAttendee*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ConnectivityInfo : Proc(IRDPSRAPIAttendee*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIAttendeeVtable
+    getter query_interface : Proc(IRDPSRAPIAttendee*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIAttendee*, UInt32)
+    getter release : Proc(IRDPSRAPIAttendee*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIAttendee*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIAttendee*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIAttendee*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIAttendee*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IRDPSRAPIAttendee*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RemoteName : Proc(IRDPSRAPIAttendee*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ControlLevel : Proc(IRDPSRAPIAttendee*, Win32cr::System::DesktopSharing::CTRL_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter put_ControlLevel : Proc(IRDPSRAPIAttendee*, Win32cr::System::DesktopSharing::CTRL_LEVEL, Win32cr::Foundation::HRESULT)
+    getter get_Invitation : Proc(IRDPSRAPIAttendee*, Void**, Win32cr::Foundation::HRESULT)
+    getter terminate_connection : Proc(IRDPSRAPIAttendee*, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(IRDPSRAPIAttendee*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ConnectivityInfo : Proc(IRDPSRAPIAttendee*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Id, @get_RemoteName, @get_ControlLevel, @put_ControlLevel, @get_Invitation, @terminate_connection, @get_Flags, @get_ConnectivityInfo)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIAttendee, lpVtbl : IRDPSRAPIAttendeeVtable* do
+  struct IRDPSRAPIAttendee
     GUID = LibC::GUID.new(0xec0671b3_u32, 0x1b78_u16, 0x4b80_u16, StaticArray[0xa4_u8, 0x64_u8, 0x91_u8, 0x32_u8, 0x24_u8, 0x75_u8, 0x43_u8, 0xe3_u8])
+    getter lpVtbl : IRDPSRAPIAttendeeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIAttendee*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -979,22 +1039,26 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIAttendeeManagerVtable,
-    query_interface : Proc(IRDPSRAPIAttendeeManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIAttendeeManager*, UInt32),
-    release : Proc(IRDPSRAPIAttendeeManager*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIAttendeeManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIAttendeeManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIAttendeeManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIAttendeeManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IRDPSRAPIAttendeeManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IRDPSRAPIAttendeeManager*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIAttendeeManagerVtable
+    getter query_interface : Proc(IRDPSRAPIAttendeeManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIAttendeeManager*, UInt32)
+    getter release : Proc(IRDPSRAPIAttendeeManager*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIAttendeeManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIAttendeeManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIAttendeeManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIAttendeeManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IRDPSRAPIAttendeeManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IRDPSRAPIAttendeeManager*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIAttendeeManager, lpVtbl : IRDPSRAPIAttendeeManagerVtable* do
+  struct IRDPSRAPIAttendeeManager
     GUID = LibC::GUID.new(0xba3a37e8_u32, 0x33da_u16, 0x4749_u16, StaticArray[0x8d_u8, 0xa0_u8, 0x7_u8, 0xfa_u8, 0x34_u8, 0xda_u8, 0x79_u8, 0x44_u8])
+    getter lpVtbl : IRDPSRAPIAttendeeManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIAttendeeManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1026,23 +1090,27 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIAttendeeDisconnectInfoVtable,
-    query_interface : Proc(IRDPSRAPIAttendeeDisconnectInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIAttendeeDisconnectInfo*, UInt32),
-    release : Proc(IRDPSRAPIAttendeeDisconnectInfo*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIAttendeeDisconnectInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIAttendeeDisconnectInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIAttendeeDisconnectInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIAttendeeDisconnectInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Attendee : Proc(IRDPSRAPIAttendeeDisconnectInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_Reason : Proc(IRDPSRAPIAttendeeDisconnectInfo*, Win32cr::System::DesktopSharing::ATTENDEE_DISCONNECT_REASON*, Win32cr::Foundation::HRESULT),
-    get_Code : Proc(IRDPSRAPIAttendeeDisconnectInfo*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIAttendeeDisconnectInfoVtable
+    getter query_interface : Proc(IRDPSRAPIAttendeeDisconnectInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIAttendeeDisconnectInfo*, UInt32)
+    getter release : Proc(IRDPSRAPIAttendeeDisconnectInfo*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIAttendeeDisconnectInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIAttendeeDisconnectInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIAttendeeDisconnectInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIAttendeeDisconnectInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Attendee : Proc(IRDPSRAPIAttendeeDisconnectInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Reason : Proc(IRDPSRAPIAttendeeDisconnectInfo*, Win32cr::System::DesktopSharing::ATTENDEE_DISCONNECT_REASON*, Win32cr::Foundation::HRESULT)
+    getter get_Code : Proc(IRDPSRAPIAttendeeDisconnectInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Attendee, @get_Reason, @get_Code)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIAttendeeDisconnectInfo, lpVtbl : IRDPSRAPIAttendeeDisconnectInfoVtable* do
+  struct IRDPSRAPIAttendeeDisconnectInfo
     GUID = LibC::GUID.new(0xc187689f_u32, 0x447c_u16, 0x44a1_u16, StaticArray[0x9c_u8, 0x14_u8, 0xff_u8, 0xfb_u8, 0xb3_u8, 0xb7_u8, 0xec_u8, 0x17_u8])
+    getter lpVtbl : IRDPSRAPIAttendeeDisconnectInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIAttendeeDisconnectInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1077,25 +1145,29 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIVirtualChannelVtable,
-    query_interface : Proc(IRDPSRAPIVirtualChannel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIVirtualChannel*, UInt32),
-    release : Proc(IRDPSRAPIVirtualChannel*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIVirtualChannel*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIVirtualChannel*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIVirtualChannel*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIVirtualChannel*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    send_data : Proc(IRDPSRAPIVirtualChannel*, Win32cr::Foundation::BSTR, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    set_access : Proc(IRDPSRAPIVirtualChannel*, Int32, Win32cr::System::DesktopSharing::CHANNEL_ACCESS_ENUM, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRDPSRAPIVirtualChannel*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(IRDPSRAPIVirtualChannel*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IRDPSRAPIVirtualChannel*, Win32cr::System::DesktopSharing::CHANNEL_PRIORITY*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIVirtualChannelVtable
+    getter query_interface : Proc(IRDPSRAPIVirtualChannel*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIVirtualChannel*, UInt32)
+    getter release : Proc(IRDPSRAPIVirtualChannel*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIVirtualChannel*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIVirtualChannel*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIVirtualChannel*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIVirtualChannel*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_data : Proc(IRDPSRAPIVirtualChannel*, Win32cr::Foundation::BSTR, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_access : Proc(IRDPSRAPIVirtualChannel*, Int32, Win32cr::System::DesktopSharing::CHANNEL_ACCESS_ENUM, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRDPSRAPIVirtualChannel*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(IRDPSRAPIVirtualChannel*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IRDPSRAPIVirtualChannel*, Win32cr::System::DesktopSharing::CHANNEL_PRIORITY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @send_data, @set_access, @get_Name, @get_Flags, @get_Priority)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIVirtualChannel, lpVtbl : IRDPSRAPIVirtualChannelVtable* do
+  struct IRDPSRAPIVirtualChannel
     GUID = LibC::GUID.new(0x5e12f95_u32, 0x28b3_u16, 0x4c9a_u16, StaticArray[0x87_u8, 0x80_u8, 0xd0_u8, 0x24_u8, 0x85_u8, 0x74_u8, 0xa1_u8, 0xe0_u8])
+    getter lpVtbl : IRDPSRAPIVirtualChannelVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIVirtualChannel*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1136,23 +1208,27 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIVirtualChannelManagerVtable,
-    query_interface : Proc(IRDPSRAPIVirtualChannelManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIVirtualChannelManager*, UInt32),
-    release : Proc(IRDPSRAPIVirtualChannelManager*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIVirtualChannelManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIVirtualChannelManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIVirtualChannelManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIVirtualChannelManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IRDPSRAPIVirtualChannelManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IRDPSRAPIVirtualChannelManager*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    create_virtual_channel : Proc(IRDPSRAPIVirtualChannelManager*, Win32cr::Foundation::BSTR, Win32cr::System::DesktopSharing::CHANNEL_PRIORITY, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIVirtualChannelManagerVtable
+    getter query_interface : Proc(IRDPSRAPIVirtualChannelManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIVirtualChannelManager*, UInt32)
+    getter release : Proc(IRDPSRAPIVirtualChannelManager*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIVirtualChannelManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIVirtualChannelManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIVirtualChannelManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIVirtualChannelManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IRDPSRAPIVirtualChannelManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IRDPSRAPIVirtualChannelManager*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter create_virtual_channel : Proc(IRDPSRAPIVirtualChannelManager*, Win32cr::Foundation::BSTR, Win32cr::System::DesktopSharing::CHANNEL_PRIORITY, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @get_Item, @create_virtual_channel)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIVirtualChannelManager, lpVtbl : IRDPSRAPIVirtualChannelManagerVtable* do
+  struct IRDPSRAPIVirtualChannelManager
     GUID = LibC::GUID.new(0xd11c661_u32, 0x5d0d_u16, 0x4ee4_u16, StaticArray[0x89_u8, 0xdf_u8, 0x21_u8, 0x66_u8, 0xae_u8, 0x1f_u8, 0xdf_u8, 0xed_u8])
+    getter lpVtbl : IRDPSRAPIVirtualChannelManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIVirtualChannelManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1187,34 +1263,38 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIViewerVtable,
-    query_interface : Proc(IRDPSRAPIViewer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIViewer*, UInt32),
-    release : Proc(IRDPSRAPIViewer*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIViewer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIViewer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIViewer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIViewer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::HRESULT),
-    get_Attendees : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT),
-    get_Invitations : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT),
-    get_ApplicationFilter : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT),
-    get_VirtualChannelManager : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT),
-    put_SmartSizing : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SmartSizing : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    request_control : Proc(IRDPSRAPIViewer*, Win32cr::System::DesktopSharing::CTRL_LEVEL, Win32cr::Foundation::HRESULT),
-    put_DisconnectedText : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DisconnectedText : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    request_color_depth_change : Proc(IRDPSRAPIViewer*, Int32, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT),
-    start_reverse_connect_listener : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIViewerVtable
+    getter query_interface : Proc(IRDPSRAPIViewer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIViewer*, UInt32)
+    getter release : Proc(IRDPSRAPIViewer*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIViewer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIViewer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIViewer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIViewer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::HRESULT)
+    getter get_Attendees : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Invitations : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationFilter : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_VirtualChannelManager : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_SmartSizing : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SmartSizing : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter request_control : Proc(IRDPSRAPIViewer*, Win32cr::System::DesktopSharing::CTRL_LEVEL, Win32cr::Foundation::HRESULT)
+    getter put_DisconnectedText : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DisconnectedText : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter request_color_depth_change : Proc(IRDPSRAPIViewer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IRDPSRAPIViewer*, Void**, Win32cr::Foundation::HRESULT)
+    getter start_reverse_connect_listener : Proc(IRDPSRAPIViewer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @connect, @disconnect, @get_Attendees, @get_Invitations, @get_ApplicationFilter, @get_VirtualChannelManager, @put_SmartSizing, @get_SmartSizing, @request_control, @put_DisconnectedText, @get_DisconnectedText, @request_color_depth_change, @get_Properties, @start_reverse_connect_listener)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIViewer, lpVtbl : IRDPSRAPIViewerVtable* do
+  struct IRDPSRAPIViewer
     GUID = LibC::GUID.new(0xc6bfcd38_u32, 0x8ce9_u16, 0x404d_u16, StaticArray[0x8a_u8, 0xe8_u8, 0xf3_u8, 0x1d_u8, 0x0_u8, 0xc6_u8, 0x5c_u8, 0xb5_u8])
+    getter lpVtbl : IRDPSRAPIViewerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIViewer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1282,24 +1362,28 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPViewerInputSinkVtable,
-    query_interface : Proc(IRDPViewerInputSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPViewerInputSink*, UInt32),
-    release : Proc(IRDPViewerInputSink*, UInt32),
-    send_mouse_button_event : Proc(IRDPViewerInputSink*, Win32cr::System::DesktopSharing::RDPSRAPI_MOUSE_BUTTON_TYPE, Win32cr::Foundation::VARIANT_BOOL, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    send_mouse_move_event : Proc(IRDPViewerInputSink*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    send_mouse_wheel_event : Proc(IRDPViewerInputSink*, UInt16, Win32cr::Foundation::HRESULT),
-    send_keyboard_event : Proc(IRDPViewerInputSink*, Win32cr::System::DesktopSharing::RDPSRAPI_KBD_CODE_TYPE, UInt16, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    send_sync_event : Proc(IRDPViewerInputSink*, UInt32, Win32cr::Foundation::HRESULT),
-    begin_touch_frame : Proc(IRDPViewerInputSink*, Win32cr::Foundation::HRESULT),
-    add_touch_input : Proc(IRDPViewerInputSink*, UInt32, UInt32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    end_touch_frame : Proc(IRDPViewerInputSink*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPViewerInputSinkVtable
+    getter query_interface : Proc(IRDPViewerInputSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPViewerInputSink*, UInt32)
+    getter release : Proc(IRDPViewerInputSink*, UInt32)
+    getter send_mouse_button_event : Proc(IRDPViewerInputSink*, Win32cr::System::DesktopSharing::RDPSRAPI_MOUSE_BUTTON_TYPE, Win32cr::Foundation::VARIANT_BOOL, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter send_mouse_move_event : Proc(IRDPViewerInputSink*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter send_mouse_wheel_event : Proc(IRDPViewerInputSink*, UInt16, Win32cr::Foundation::HRESULT)
+    getter send_keyboard_event : Proc(IRDPViewerInputSink*, Win32cr::System::DesktopSharing::RDPSRAPI_KBD_CODE_TYPE, UInt16, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter send_sync_event : Proc(IRDPViewerInputSink*, UInt32, Win32cr::Foundation::HRESULT)
+    getter begin_touch_frame : Proc(IRDPViewerInputSink*, Win32cr::Foundation::HRESULT)
+    getter add_touch_input : Proc(IRDPViewerInputSink*, UInt32, UInt32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter end_touch_frame : Proc(IRDPViewerInputSink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @send_mouse_button_event, @send_mouse_move_event, @send_mouse_wheel_event, @send_keyboard_event, @send_sync_event, @begin_touch_frame, @add_touch_input, @end_touch_frame)
+    end
+  end
 
   @[Extern]
-  record IRDPViewerInputSink, lpVtbl : IRDPViewerInputSinkVtable* do
+  struct IRDPViewerInputSink
     GUID = LibC::GUID.new(0xbb590853_u32, 0xa6c5_u16, 0x4a7b_u16, StaticArray[0x8d_u8, 0xd4_u8, 0x76_u8, 0xb6_u8, 0x9e_u8, 0xea_u8, 0x12_u8, 0xd5_u8])
+    getter lpVtbl : IRDPViewerInputSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPViewerInputSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1337,24 +1421,28 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPIFrameBufferVtable,
-    query_interface : Proc(IRDPSRAPIFrameBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPIFrameBuffer*, UInt32),
-    release : Proc(IRDPSRAPIFrameBuffer*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPIFrameBuffer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPIFrameBuffer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPIFrameBuffer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPIFrameBuffer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(IRDPSRAPIFrameBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Height : Proc(IRDPSRAPIFrameBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Bpp : Proc(IRDPSRAPIFrameBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_frame_buffer_bits : Proc(IRDPSRAPIFrameBuffer*, Int32, Int32, Int32, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPIFrameBufferVtable
+    getter query_interface : Proc(IRDPSRAPIFrameBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPIFrameBuffer*, UInt32)
+    getter release : Proc(IRDPSRAPIFrameBuffer*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPIFrameBuffer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPIFrameBuffer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPIFrameBuffer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPIFrameBuffer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(IRDPSRAPIFrameBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Height : Proc(IRDPSRAPIFrameBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Bpp : Proc(IRDPSRAPIFrameBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_frame_buffer_bits : Proc(IRDPSRAPIFrameBuffer*, Int32, Int32, Int32, Int32, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Width, @get_Height, @get_Bpp, @get_frame_buffer_bits)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPIFrameBuffer, lpVtbl : IRDPSRAPIFrameBufferVtable* do
+  struct IRDPSRAPIFrameBuffer
     GUID = LibC::GUID.new(0x3d67e7d2_u32, 0xb27b_u16, 0x448e_u16, StaticArray[0x81_u8, 0xb3_u8, 0xc6_u8, 0x11_u8, 0xe_u8, 0xd8_u8, 0xb4_u8, 0xbe_u8])
+    getter lpVtbl : IRDPSRAPIFrameBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPIFrameBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1392,26 +1480,30 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPITransportStreamBufferVtable,
-    query_interface : Proc(IRDPSRAPITransportStreamBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPITransportStreamBuffer*, UInt32),
-    release : Proc(IRDPSRAPITransportStreamBuffer*, UInt32),
-    get_Storage : Proc(IRDPSRAPITransportStreamBuffer*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_StorageSize : Proc(IRDPSRAPITransportStreamBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PayloadSize : Proc(IRDPSRAPITransportStreamBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PayloadSize : Proc(IRDPSRAPITransportStreamBuffer*, Int32, Win32cr::Foundation::HRESULT),
-    get_PayloadOffset : Proc(IRDPSRAPITransportStreamBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PayloadOffset : Proc(IRDPSRAPITransportStreamBuffer*, Int32, Win32cr::Foundation::HRESULT),
-    get_Flags : Proc(IRDPSRAPITransportStreamBuffer*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Flags : Proc(IRDPSRAPITransportStreamBuffer*, Int32, Win32cr::Foundation::HRESULT),
-    get_Context : Proc(IRDPSRAPITransportStreamBuffer*, Void**, Win32cr::Foundation::HRESULT),
-    put_Context : Proc(IRDPSRAPITransportStreamBuffer*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPITransportStreamBufferVtable
+    getter query_interface : Proc(IRDPSRAPITransportStreamBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPITransportStreamBuffer*, UInt32)
+    getter release : Proc(IRDPSRAPITransportStreamBuffer*, UInt32)
+    getter get_Storage : Proc(IRDPSRAPITransportStreamBuffer*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_StorageSize : Proc(IRDPSRAPITransportStreamBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PayloadSize : Proc(IRDPSRAPITransportStreamBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PayloadSize : Proc(IRDPSRAPITransportStreamBuffer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PayloadOffset : Proc(IRDPSRAPITransportStreamBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PayloadOffset : Proc(IRDPSRAPITransportStreamBuffer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Flags : Proc(IRDPSRAPITransportStreamBuffer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Flags : Proc(IRDPSRAPITransportStreamBuffer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Context : Proc(IRDPSRAPITransportStreamBuffer*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Context : Proc(IRDPSRAPITransportStreamBuffer*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Storage, @get_StorageSize, @get_PayloadSize, @put_PayloadSize, @get_PayloadOffset, @put_PayloadOffset, @get_Flags, @put_Flags, @get_Context, @put_Context)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPITransportStreamBuffer, lpVtbl : IRDPSRAPITransportStreamBufferVtable* do
+  struct IRDPSRAPITransportStreamBuffer
     GUID = LibC::GUID.new(0x81c80290_u32, 0x5085_u16, 0x44b0_u16, StaticArray[0xb4_u8, 0x60_u8, 0xf8_u8, 0x65_u8, 0xc3_u8, 0x9c_u8, 0xb4_u8, 0xa9_u8])
+    getter lpVtbl : IRDPSRAPITransportStreamBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPITransportStreamBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1455,19 +1547,23 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPITransportStreamEventsVtable,
-    query_interface : Proc(IRDPSRAPITransportStreamEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPITransportStreamEvents*, UInt32),
-    release : Proc(IRDPSRAPITransportStreamEvents*, UInt32),
-    on_write_completed : Proc(IRDPSRAPITransportStreamEvents*, Void*, Void),
-    on_read_completed : Proc(IRDPSRAPITransportStreamEvents*, Void*, Void),
-    on_stream_closed : Proc(IRDPSRAPITransportStreamEvents*, Win32cr::Foundation::HRESULT, Void)
-
+  struct IRDPSRAPITransportStreamEventsVtable
+    getter query_interface : Proc(IRDPSRAPITransportStreamEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPITransportStreamEvents*, UInt32)
+    getter release : Proc(IRDPSRAPITransportStreamEvents*, UInt32)
+    getter on_write_completed : Proc(IRDPSRAPITransportStreamEvents*, Void*, Void)
+    getter on_read_completed : Proc(IRDPSRAPITransportStreamEvents*, Void*, Void)
+    getter on_stream_closed : Proc(IRDPSRAPITransportStreamEvents*, Win32cr::Foundation::HRESULT, Void)
+    def initialize(@query_interface, @add_ref, @release, @on_write_completed, @on_read_completed, @on_stream_closed)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPITransportStreamEvents, lpVtbl : IRDPSRAPITransportStreamEventsVtable* do
+  struct IRDPSRAPITransportStreamEvents
     GUID = LibC::GUID.new(0xea81c254_u32, 0xf5af_u16, 0x4e40_u16, StaticArray[0x98_u8, 0x2e_u8, 0x3e_u8, 0x63_u8, 0xbb_u8, 0x59_u8, 0x52_u8, 0x76_u8])
+    getter lpVtbl : IRDPSRAPITransportStreamEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPITransportStreamEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1490,22 +1586,26 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPITransportStreamVtable,
-    query_interface : Proc(IRDPSRAPITransportStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPITransportStream*, UInt32),
-    release : Proc(IRDPSRAPITransportStream*, UInt32),
-    alloc_buffer : Proc(IRDPSRAPITransportStream*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    free_buffer : Proc(IRDPSRAPITransportStream*, Void*, Win32cr::Foundation::HRESULT),
-    write_buffer : Proc(IRDPSRAPITransportStream*, Void*, Win32cr::Foundation::HRESULT),
-    read_buffer : Proc(IRDPSRAPITransportStream*, Void*, Win32cr::Foundation::HRESULT),
-    open : Proc(IRDPSRAPITransportStream*, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IRDPSRAPITransportStream*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPITransportStreamVtable
+    getter query_interface : Proc(IRDPSRAPITransportStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPITransportStream*, UInt32)
+    getter release : Proc(IRDPSRAPITransportStream*, UInt32)
+    getter alloc_buffer : Proc(IRDPSRAPITransportStream*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter free_buffer : Proc(IRDPSRAPITransportStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter write_buffer : Proc(IRDPSRAPITransportStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter read_buffer : Proc(IRDPSRAPITransportStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IRDPSRAPITransportStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IRDPSRAPITransportStream*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @alloc_buffer, @free_buffer, @write_buffer, @read_buffer, @open, @close)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPITransportStream, lpVtbl : IRDPSRAPITransportStreamVtable* do
+  struct IRDPSRAPITransportStream
     GUID = LibC::GUID.new(0x36cfa065_u32, 0x43bb_u16, 0x4ef7_u16, StaticArray[0xae_u8, 0xd7_u8, 0x9b_u8, 0x88_u8, 0xa5_u8, 0x5_u8, 0x30_u8, 0x36_u8])
+    getter lpVtbl : IRDPSRAPITransportStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPITransportStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1537,34 +1637,38 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPISharingSessionVtable,
-    query_interface : Proc(IRDPSRAPISharingSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPISharingSession*, UInt32),
-    release : Proc(IRDPSRAPISharingSession*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPISharingSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPISharingSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPISharingSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPISharingSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::HRESULT),
-    close : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::HRESULT),
-    put_ColorDepth : Proc(IRDPSRAPISharingSession*, Int32, Win32cr::Foundation::HRESULT),
-    get_ColorDepth : Proc(IRDPSRAPISharingSession*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_Attendees : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_Invitations : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_ApplicationFilter : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT),
-    get_VirtualChannelManager : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT),
-    pause : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::HRESULT),
-    connect_to_client : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_desktop_shared_rect : Proc(IRDPSRAPISharingSession*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_desktop_shared_rect : Proc(IRDPSRAPISharingSession*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPISharingSessionVtable
+    getter query_interface : Proc(IRDPSRAPISharingSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPISharingSession*, UInt32)
+    getter release : Proc(IRDPSRAPISharingSession*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPISharingSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPISharingSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPISharingSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPISharingSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::HRESULT)
+    getter put_ColorDepth : Proc(IRDPSRAPISharingSession*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ColorDepth : Proc(IRDPSRAPISharingSession*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Attendees : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Invitations : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationFilter : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_VirtualChannelManager : Proc(IRDPSRAPISharingSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::HRESULT)
+    getter connect_to_client : Proc(IRDPSRAPISharingSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_desktop_shared_rect : Proc(IRDPSRAPISharingSession*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_desktop_shared_rect : Proc(IRDPSRAPISharingSession*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open, @close, @put_ColorDepth, @get_ColorDepth, @get_Properties, @get_Attendees, @get_Invitations, @get_ApplicationFilter, @get_VirtualChannelManager, @pause, @resume, @connect_to_client, @set_desktop_shared_rect, @get_desktop_shared_rect)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPISharingSession, lpVtbl : IRDPSRAPISharingSessionVtable* do
+  struct IRDPSRAPISharingSession
     GUID = LibC::GUID.new(0xeeb20886_u32, 0xe470_u16, 0x4cf6_u16, StaticArray[0x84_u8, 0x2b_u8, 0x27_u8, 0x39_u8, 0xc0_u8, 0xec_u8, 0x5c_u8, 0xfb_u8])
+    getter lpVtbl : IRDPSRAPISharingSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPISharingSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1632,37 +1736,41 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSRAPISharingSession2Vtable,
-    query_interface : Proc(IRDPSRAPISharingSession2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSRAPISharingSession2*, UInt32),
-    release : Proc(IRDPSRAPISharingSession2*, UInt32),
-    get_type_info_count : Proc(IRDPSRAPISharingSession2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSRAPISharingSession2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSRAPISharingSession2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSRAPISharingSession2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    open : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::HRESULT),
-    close : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::HRESULT),
-    put_ColorDepth : Proc(IRDPSRAPISharingSession2*, Int32, Win32cr::Foundation::HRESULT),
-    get_ColorDepth : Proc(IRDPSRAPISharingSession2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Properties : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Attendees : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Invitations : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ApplicationFilter : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT),
-    get_VirtualChannelManager : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT),
-    pause : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::HRESULT),
-    connect_to_client : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_desktop_shared_rect : Proc(IRDPSRAPISharingSession2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_desktop_shared_rect : Proc(IRDPSRAPISharingSession2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    connect_using_transport_stream : Proc(IRDPSRAPISharingSession2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_FrameBuffer : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT),
-    send_control_level_change_response : Proc(IRDPSRAPISharingSession2*, Void*, Win32cr::System::DesktopSharing::CTRL_LEVEL, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSRAPISharingSession2Vtable
+    getter query_interface : Proc(IRDPSRAPISharingSession2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSRAPISharingSession2*, UInt32)
+    getter release : Proc(IRDPSRAPISharingSession2*, UInt32)
+    getter get_type_info_count : Proc(IRDPSRAPISharingSession2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSRAPISharingSession2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSRAPISharingSession2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSRAPISharingSession2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::HRESULT)
+    getter put_ColorDepth : Proc(IRDPSRAPISharingSession2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ColorDepth : Proc(IRDPSRAPISharingSession2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Properties : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Attendees : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Invitations : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ApplicationFilter : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_VirtualChannelManager : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::HRESULT)
+    getter connect_to_client : Proc(IRDPSRAPISharingSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_desktop_shared_rect : Proc(IRDPSRAPISharingSession2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_desktop_shared_rect : Proc(IRDPSRAPISharingSession2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter connect_using_transport_stream : Proc(IRDPSRAPISharingSession2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_FrameBuffer : Proc(IRDPSRAPISharingSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter send_control_level_change_response : Proc(IRDPSRAPISharingSession2*, Void*, Win32cr::System::DesktopSharing::CTRL_LEVEL, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @open, @close, @put_ColorDepth, @get_ColorDepth, @get_Properties, @get_Attendees, @get_Invitations, @get_ApplicationFilter, @get_VirtualChannelManager, @pause, @resume, @connect_to_client, @set_desktop_shared_rect, @get_desktop_shared_rect, @connect_using_transport_stream, @get_FrameBuffer, @send_control_level_change_response)
+    end
+  end
 
   @[Extern]
-  record IRDPSRAPISharingSession2, lpVtbl : IRDPSRAPISharingSession2Vtable* do
+  struct IRDPSRAPISharingSession2
     GUID = LibC::GUID.new(0xfee4ee57_u32, 0xe3e8_u16, 0x4205_u16, StaticArray[0x8f_u8, 0xb0_u8, 0x8f_u8, 0xd1_u8, 0xd0_u8, 0x67_u8, 0x5c_u8, 0x21_u8])
+    getter lpVtbl : IRDPSRAPISharingSession2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSRAPISharingSession2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1739,20 +1847,24 @@ module Win32cr::System::DesktopSharing
   end
 
   @[Extern]
-
-  record IRDPSessionEvents_Vtable,
-    query_interface : Proc(IRDPSessionEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRDPSessionEvents_*, UInt32),
-    release : Proc(IRDPSessionEvents_*, UInt32),
-    get_type_info_count : Proc(IRDPSessionEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRDPSessionEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRDPSessionEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRDPSessionEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IRDPSessionEvents_Vtable
+    getter query_interface : Proc(IRDPSessionEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRDPSessionEvents_*, UInt32)
+    getter release : Proc(IRDPSessionEvents_*, UInt32)
+    getter get_type_info_count : Proc(IRDPSessionEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRDPSessionEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRDPSessionEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRDPSessionEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IRDPSessionEvents_, lpVtbl : IRDPSessionEvents_Vtable* do
+  struct IRDPSessionEvents_
     GUID = LibC::GUID.new(0x98a97042_u32, 0x6698_u16, 0x40e9_u16, StaticArray[0x8e_u8, 0xfd_u8, 0xb3_u8, 0x20_u8, 0x9_u8, 0x90_u8, 0x0_u8, 0x4b_u8])
+    getter lpVtbl : IRDPSessionEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRDPSessionEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

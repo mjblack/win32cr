@@ -132,22 +132,26 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactManagerVtable,
-    query_interface : Proc(IContactManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactManager*, UInt32),
-    release : Proc(IContactManager*, UInt32),
-    initialize__ : Proc(IContactManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    load : Proc(IContactManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    merge_contact_i_ds : Proc(IContactManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_me_contact : Proc(IContactManager*, Void**, Win32cr::Foundation::HRESULT),
-    set_me_contact : Proc(IContactManager*, Void*, Win32cr::Foundation::HRESULT),
-    get_contact_collection : Proc(IContactManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IContactManagerVtable
+    getter query_interface : Proc(IContactManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactManager*, UInt32)
+    getter release : Proc(IContactManager*, UInt32)
+    getter initialize__ : Proc(IContactManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IContactManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter merge_contact_i_ds : Proc(IContactManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_me_contact : Proc(IContactManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_me_contact : Proc(IContactManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_contact_collection : Proc(IContactManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @load, @merge_contact_i_ds, @get_me_contact, @set_me_contact, @get_contact_collection)
+    end
+  end
 
   @[Extern]
-  record IContactManager, lpVtbl : IContactManagerVtable* do
+  struct IContactManager
     GUID = LibC::GUID.new(0xad553d98_u32, 0xdeb1_u16, 0x474a_u16, StaticArray[0x8e_u8, 0x17_u8, 0xfc_u8, 0xc_u8, 0x20_u8, 0x75_u8, 0xb7_u8, 0x38_u8])
+    getter lpVtbl : IContactManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -179,19 +183,23 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactCollectionVtable,
-    query_interface : Proc(IContactCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactCollection*, UInt32),
-    release : Proc(IContactCollection*, UInt32),
-    reset : Proc(IContactCollection*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IContactCollection*, Win32cr::Foundation::HRESULT),
-    get_current : Proc(IContactCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IContactCollectionVtable
+    getter query_interface : Proc(IContactCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactCollection*, UInt32)
+    getter release : Proc(IContactCollection*, UInt32)
+    getter reset : Proc(IContactCollection*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IContactCollection*, Win32cr::Foundation::HRESULT)
+    getter get_current : Proc(IContactCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reset, @next__, @get_current)
+    end
+  end
 
   @[Extern]
-  record IContactCollection, lpVtbl : IContactCollectionVtable* do
+  struct IContactCollection
     GUID = LibC::GUID.new(0xb6afa338_u32, 0xd779_u16, 0x11d9_u16, StaticArray[0x8b_u8, 0xde_u8, 0xf6_u8, 0x6b_u8, 0xad_u8, 0x1e_u8, 0x3f_u8, 0x3a_u8])
+    getter lpVtbl : IContactCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -214,29 +222,33 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactPropertiesVtable,
-    query_interface : Proc(IContactProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactProperties*, UInt32),
-    release : Proc(IContactProperties*, UInt32),
-    get_string : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_date : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_binary : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    get_labels : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_string : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_date : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT),
-    set_binary : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    set_labels : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    create_array_node : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_property : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    delete_array_node : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    delete_labels : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_collection : Proc(IContactProperties*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IContactPropertiesVtable
+    getter query_interface : Proc(IContactProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactProperties*, UInt32)
+    getter release : Proc(IContactProperties*, UInt32)
+    getter get_string : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_date : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_binary : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_labels : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_string : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_date : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT)
+    getter set_binary : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter set_labels : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter create_array_node : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_property : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_array_node : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_labels : Proc(IContactProperties*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_collection : Proc(IContactProperties*, Void**, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_string, @get_date, @get_binary, @get_labels, @set_string, @set_date, @set_binary, @set_labels, @create_array_node, @delete_property, @delete_array_node, @delete_labels, @get_property_collection)
+    end
+  end
 
   @[Extern]
-  record IContactProperties, lpVtbl : IContactPropertiesVtable* do
+  struct IContactProperties
     GUID = LibC::GUID.new(0x70dd27dd_u32, 0x5cbd_u16, 0x46e8_u16, StaticArray[0xbe_u8, 0xf0_u8, 0x23_u8, 0xb6_u8, 0xb3_u8, 0x46_u8, 0x28_u8, 0x8f_u8])
+    getter lpVtbl : IContactPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -289,19 +301,23 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactVtable,
-    query_interface : Proc(IContact*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContact*, UInt32),
-    release : Proc(IContact*, UInt32),
-    get_contact_id : Proc(IContact*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(IContact*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    commit_changes : Proc(IContact*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IContactVtable
+    getter query_interface : Proc(IContact*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContact*, UInt32)
+    getter release : Proc(IContact*, UInt32)
+    getter get_contact_id : Proc(IContact*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(IContact*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter commit_changes : Proc(IContact*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_contact_id, @get_path, @commit_changes)
+    end
+  end
 
   @[Extern]
-  record IContact, lpVtbl : IContactVtable* do
+  struct IContact
     GUID = LibC::GUID.new(0xf941b671_u32, 0xbda7_u16, 0x4f77_u16, StaticArray[0x88_u8, 0x4a_u8, 0xf4_u8, 0x64_u8, 0x62_u8, 0xf2_u8, 0x26_u8, 0xa7_u8])
+    getter lpVtbl : IContactVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContact*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -324,23 +340,27 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactPropertyCollectionVtable,
-    query_interface : Proc(IContactPropertyCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactPropertyCollection*, UInt32),
-    release : Proc(IContactPropertyCollection*, UInt32),
-    reset : Proc(IContactPropertyCollection*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IContactPropertyCollection*, Win32cr::Foundation::HRESULT),
-    get_property_name : Proc(IContactPropertyCollection*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_type : Proc(IContactPropertyCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_version : Proc(IContactPropertyCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_modification_date : Proc(IContactPropertyCollection*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_property_array_element_id : Proc(IContactPropertyCollection*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IContactPropertyCollectionVtable
+    getter query_interface : Proc(IContactPropertyCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactPropertyCollection*, UInt32)
+    getter release : Proc(IContactPropertyCollection*, UInt32)
+    getter reset : Proc(IContactPropertyCollection*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IContactPropertyCollection*, Win32cr::Foundation::HRESULT)
+    getter get_property_name : Proc(IContactPropertyCollection*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_type : Proc(IContactPropertyCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_version : Proc(IContactPropertyCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_modification_date : Proc(IContactPropertyCollection*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_property_array_element_id : Proc(IContactPropertyCollection*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reset, @next__, @get_property_name, @get_property_type, @get_property_version, @get_property_modification_date, @get_property_array_element_id)
+    end
+  end
 
   @[Extern]
-  record IContactPropertyCollection, lpVtbl : IContactPropertyCollectionVtable* do
+  struct IContactPropertyCollection
     GUID = LibC::GUID.new(0xffd3adf8_u32, 0xfa64_u16, 0x4328_u16, StaticArray[0xb1_u8, 0xb6_u8, 0x2e_u8, 0xd_u8, 0xb5_u8, 0x9_u8, 0xcb_u8, 0x3c_u8])
+    getter lpVtbl : IContactPropertyCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactPropertyCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -375,31 +395,35 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationManagerVtable,
-    query_interface : Proc(IContactAggregationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationManager*, UInt32),
-    release : Proc(IContactAggregationManager*, UInt32),
-    get_version_info : Proc(IContactAggregationManager*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    create_or_open_group : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Win32cr::System::Contacts::CONTACT_AGGREGATION_CREATE_OR_OPEN_OPTIONS, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT),
-    create_external_contact : Proc(IContactAggregationManager*, Void**, Win32cr::Foundation::HRESULT),
-    create_server_person : Proc(IContactAggregationManager*, Void**, Win32cr::Foundation::HRESULT),
-    create_server_contact_link : Proc(IContactAggregationManager*, Void**, Win32cr::Foundation::HRESULT),
-    flush : Proc(IContactAggregationManager*, Win32cr::Foundation::HRESULT),
-    open_aggregate_contact : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    open_contact : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    open_server_contact_link : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    open_server_person : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Contacts : Proc(IContactAggregationManager*, Win32cr::System::Contacts::CONTACT_AGGREGATION_COLLECTION_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_AggregateContacts : Proc(IContactAggregationManager*, Win32cr::System::Contacts::CONTACT_AGGREGATION_COLLECTION_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_Groups : Proc(IContactAggregationManager*, Win32cr::System::Contacts::CONTACT_AGGREGATION_COLLECTION_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_ServerPersons : Proc(IContactAggregationManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_ServerContactLinks : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationManagerVtable
+    getter query_interface : Proc(IContactAggregationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationManager*, UInt32)
+    getter release : Proc(IContactAggregationManager*, UInt32)
+    getter get_version_info : Proc(IContactAggregationManager*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter create_or_open_group : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Win32cr::System::Contacts::CONTACT_AGGREGATION_CREATE_OR_OPEN_OPTIONS, Win32cr::Foundation::BOOL*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_external_contact : Proc(IContactAggregationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_server_person : Proc(IContactAggregationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_server_contact_link : Proc(IContactAggregationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(IContactAggregationManager*, Win32cr::Foundation::HRESULT)
+    getter open_aggregate_contact : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter open_contact : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter open_server_contact_link : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter open_server_person : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Contacts : Proc(IContactAggregationManager*, Win32cr::System::Contacts::CONTACT_AGGREGATION_COLLECTION_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AggregateContacts : Proc(IContactAggregationManager*, Win32cr::System::Contacts::CONTACT_AGGREGATION_COLLECTION_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Groups : Proc(IContactAggregationManager*, Win32cr::System::Contacts::CONTACT_AGGREGATION_COLLECTION_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ServerPersons : Proc(IContactAggregationManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ServerContactLinks : Proc(IContactAggregationManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_version_info, @create_or_open_group, @create_external_contact, @create_server_person, @create_server_contact_link, @flush, @open_aggregate_contact, @open_contact, @open_server_contact_link, @open_server_person, @get_Contacts, @get_AggregateContacts, @get_Groups, @get_ServerPersons, @get_ServerContactLinks)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationManager, lpVtbl : IContactAggregationManagerVtable* do
+  struct IContactAggregationManager
     GUID = LibC::GUID.new(0x1d865989_u32, 0x4b1f_u16, 0x4b60_u16, StaticArray[0x8f_u8, 0x34_u8, 0xc2_u8, 0xad_u8, 0x46_u8, 0x8b_u8, 0x2b_u8, 0x50_u8])
+    getter lpVtbl : IContactAggregationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -458,34 +482,38 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationContactVtable,
-    query_interface : Proc(IContactAggregationContact*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationContact*, UInt32),
-    release : Proc(IContactAggregationContact*, UInt32),
-    delete : Proc(IContactAggregationContact*, Win32cr::Foundation::HRESULT),
-    save : Proc(IContactAggregationContact*, Win32cr::Foundation::HRESULT),
-    move_to_aggregate : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unlink : Proc(IContactAggregationContact*, Win32cr::Foundation::HRESULT),
-    get_AccountId : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_AccountId : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_AggregateId : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_IsMe : Proc(IContactAggregationContact*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsExternal : Proc(IContactAggregationContact*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_NetworkSourceId : Proc(IContactAggregationContact*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_NetworkSourceId : Proc(IContactAggregationContact*, UInt32, Win32cr::Foundation::HRESULT),
-    get_NetworkSourceIdString : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_NetworkSourceIdString : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_RemoteObjectId : Proc(IContactAggregationContact*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT),
-    put_RemoteObjectId : Proc(IContactAggregationContact*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT),
-    get_SyncIdentityHash : Proc(IContactAggregationContact*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT),
-    put_SyncIdentityHash : Proc(IContactAggregationContact*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationContactVtable
+    getter query_interface : Proc(IContactAggregationContact*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationContact*, UInt32)
+    getter release : Proc(IContactAggregationContact*, UInt32)
+    getter delete : Proc(IContactAggregationContact*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IContactAggregationContact*, Win32cr::Foundation::HRESULT)
+    getter move_to_aggregate : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unlink : Proc(IContactAggregationContact*, Win32cr::Foundation::HRESULT)
+    getter get_AccountId : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AccountId : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_AggregateId : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsMe : Proc(IContactAggregationContact*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsExternal : Proc(IContactAggregationContact*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_NetworkSourceId : Proc(IContactAggregationContact*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_NetworkSourceId : Proc(IContactAggregationContact*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_NetworkSourceIdString : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_NetworkSourceIdString : Proc(IContactAggregationContact*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemoteObjectId : Proc(IContactAggregationContact*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT)
+    getter put_RemoteObjectId : Proc(IContactAggregationContact*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT)
+    getter get_SyncIdentityHash : Proc(IContactAggregationContact*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT)
+    getter put_SyncIdentityHash : Proc(IContactAggregationContact*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @delete, @save, @move_to_aggregate, @unlink, @get_AccountId, @put_AccountId, @get_AggregateId, @get_Id, @get_IsMe, @get_IsExternal, @get_NetworkSourceId, @put_NetworkSourceId, @get_NetworkSourceIdString, @put_NetworkSourceIdString, @get_RemoteObjectId, @put_RemoteObjectId, @get_SyncIdentityHash, @put_SyncIdentityHash)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationContact, lpVtbl : IContactAggregationContactVtable* do
+  struct IContactAggregationContact
     GUID = LibC::GUID.new(0x1eb22e86_u32, 0x4c86_u16, 0x41f0_u16, StaticArray[0x9f_u8, 0x9f_u8, 0xc2_u8, 0x51_u8, 0xe9_u8, 0xfd_u8, 0xa6_u8, 0xc3_u8])
+    getter lpVtbl : IContactAggregationContactVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationContact*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -553,21 +581,25 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationContactCollectionVtable,
-    query_interface : Proc(IContactAggregationContactCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationContactCollection*, UInt32),
-    release : Proc(IContactAggregationContactCollection*, UInt32),
-    find_first : Proc(IContactAggregationContactCollection*, Void**, Win32cr::Foundation::HRESULT),
-    find_next : Proc(IContactAggregationContactCollection*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_by_identity_hash : Proc(IContactAggregationContactCollection*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IContactAggregationContactCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    find_first_by_remote_id : Proc(IContactAggregationContactCollection*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationContactCollectionVtable
+    getter query_interface : Proc(IContactAggregationContactCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationContactCollection*, UInt32)
+    getter release : Proc(IContactAggregationContactCollection*, UInt32)
+    getter find_first : Proc(IContactAggregationContactCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_next : Proc(IContactAggregationContactCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_by_identity_hash : Proc(IContactAggregationContactCollection*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IContactAggregationContactCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter find_first_by_remote_id : Proc(IContactAggregationContactCollection*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_first, @find_next, @find_first_by_identity_hash, @get_Count, @find_first_by_remote_id)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationContactCollection, lpVtbl : IContactAggregationContactCollectionVtable* do
+  struct IContactAggregationContactCollection
     GUID = LibC::GUID.new(0x826e66fa_u32, 0x81de_u16, 0x43ca_u16, StaticArray[0xa6_u8, 0xfb_u8, 0x8c_u8, 0x78_u8, 0x5c_u8, 0xd9_u8, 0x96_u8, 0xc6_u8])
+    getter lpVtbl : IContactAggregationContactCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationContactCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -596,25 +628,29 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationAggregateVtable,
-    query_interface : Proc(IContactAggregationAggregate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationAggregate*, UInt32),
-    release : Proc(IContactAggregationAggregate*, UInt32),
-    save : Proc(IContactAggregationAggregate*, Win32cr::Foundation::HRESULT),
-    get_component_items : Proc(IContactAggregationAggregate*, Void**, Win32cr::Foundation::HRESULT),
-    link : Proc(IContactAggregationAggregate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_Groups : Proc(IContactAggregationAggregate*, Win32cr::System::Contacts::CONTACT_AGGREGATION_COLLECTION_OPTIONS, Void**, Win32cr::Foundation::HRESULT),
-    get_AntiLink : Proc(IContactAggregationAggregate*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_AntiLink : Proc(IContactAggregationAggregate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_FavoriteOrder : Proc(IContactAggregationAggregate*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FavoriteOrder : Proc(IContactAggregationAggregate*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IContactAggregationAggregate*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationAggregateVtable
+    getter query_interface : Proc(IContactAggregationAggregate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationAggregate*, UInt32)
+    getter release : Proc(IContactAggregationAggregate*, UInt32)
+    getter save : Proc(IContactAggregationAggregate*, Win32cr::Foundation::HRESULT)
+    getter get_component_items : Proc(IContactAggregationAggregate*, Void**, Win32cr::Foundation::HRESULT)
+    getter link : Proc(IContactAggregationAggregate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_Groups : Proc(IContactAggregationAggregate*, Win32cr::System::Contacts::CONTACT_AGGREGATION_COLLECTION_OPTIONS, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AntiLink : Proc(IContactAggregationAggregate*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AntiLink : Proc(IContactAggregationAggregate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_FavoriteOrder : Proc(IContactAggregationAggregate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FavoriteOrder : Proc(IContactAggregationAggregate*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IContactAggregationAggregate*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @save, @get_component_items, @link, @get_Groups, @get_AntiLink, @put_AntiLink, @get_FavoriteOrder, @put_FavoriteOrder, @get_Id)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationAggregate, lpVtbl : IContactAggregationAggregateVtable* do
+  struct IContactAggregationAggregate
     GUID = LibC::GUID.new(0x7ed1c814_u32, 0xcd30_u16, 0x43c8_u16, StaticArray[0x9b_u8, 0x8d_u8, 0x2e_u8, 0x48_u8, 0x9e_u8, 0x53_u8, 0xd5_u8, 0x4b_u8])
+    getter lpVtbl : IContactAggregationAggregateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationAggregate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -655,20 +691,24 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationAggregateCollectionVtable,
-    query_interface : Proc(IContactAggregationAggregateCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationAggregateCollection*, UInt32),
-    release : Proc(IContactAggregationAggregateCollection*, UInt32),
-    find_first : Proc(IContactAggregationAggregateCollection*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_by_anti_link_id : Proc(IContactAggregationAggregateCollection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    find_next : Proc(IContactAggregationAggregateCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IContactAggregationAggregateCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationAggregateCollectionVtable
+    getter query_interface : Proc(IContactAggregationAggregateCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationAggregateCollection*, UInt32)
+    getter release : Proc(IContactAggregationAggregateCollection*, UInt32)
+    getter find_first : Proc(IContactAggregationAggregateCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_by_anti_link_id : Proc(IContactAggregationAggregateCollection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter find_next : Proc(IContactAggregationAggregateCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IContactAggregationAggregateCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_first, @find_first_by_anti_link_id, @find_next, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationAggregateCollection, lpVtbl : IContactAggregationAggregateCollectionVtable* do
+  struct IContactAggregationAggregateCollection
     GUID = LibC::GUID.new(0x2359f3a6_u32, 0x3a68_u16, 0x40af_u16, StaticArray[0x98_u8, 0xdb_u8, 0xf_u8, 0x9e_u8, 0xb1_u8, 0x43_u8, 0xc3_u8, 0xbb_u8])
+    getter lpVtbl : IContactAggregationAggregateCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationAggregateCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -694,26 +734,30 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationGroupVtable,
-    query_interface : Proc(IContactAggregationGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationGroup*, UInt32),
-    release : Proc(IContactAggregationGroup*, UInt32),
-    delete : Proc(IContactAggregationGroup*, Win32cr::Foundation::HRESULT),
-    save : Proc(IContactAggregationGroup*, Win32cr::Foundation::HRESULT),
-    add : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_Members : Proc(IContactAggregationGroup*, Void**, Win32cr::Foundation::HRESULT),
-    get_GlobalObjectId : Proc(IContactAggregationGroup*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    put_GlobalObjectId : Proc(IContactAggregationGroup*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_Name : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationGroupVtable
+    getter query_interface : Proc(IContactAggregationGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationGroup*, UInt32)
+    getter release : Proc(IContactAggregationGroup*, UInt32)
+    getter delete : Proc(IContactAggregationGroup*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IContactAggregationGroup*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_Members : Proc(IContactAggregationGroup*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_GlobalObjectId : Proc(IContactAggregationGroup*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter put_GlobalObjectId : Proc(IContactAggregationGroup*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Name : Proc(IContactAggregationGroup*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @delete, @save, @add, @remove, @get_Members, @get_GlobalObjectId, @put_GlobalObjectId, @get_Id, @get_Name, @put_Name)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationGroup, lpVtbl : IContactAggregationGroupVtable* do
+  struct IContactAggregationGroup
     GUID = LibC::GUID.new(0xc93c545f_u32, 0x1284_u16, 0x499b_u16, StaticArray[0x96_u8, 0xaf_u8, 0x7_u8, 0x37_u8, 0x2a_u8, 0xf4_u8, 0x73_u8, 0xe0_u8])
+    getter lpVtbl : IContactAggregationGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -757,20 +801,24 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationGroupCollectionVtable,
-    query_interface : Proc(IContactAggregationGroupCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationGroupCollection*, UInt32),
-    release : Proc(IContactAggregationGroupCollection*, UInt32),
-    find_first : Proc(IContactAggregationGroupCollection*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_by_global_object_id : Proc(IContactAggregationGroupCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    find_next : Proc(IContactAggregationGroupCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IContactAggregationGroupCollection*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationGroupCollectionVtable
+    getter query_interface : Proc(IContactAggregationGroupCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationGroupCollection*, UInt32)
+    getter release : Proc(IContactAggregationGroupCollection*, UInt32)
+    getter find_first : Proc(IContactAggregationGroupCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_by_global_object_id : Proc(IContactAggregationGroupCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_next : Proc(IContactAggregationGroupCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IContactAggregationGroupCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_first, @find_first_by_global_object_id, @find_next, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationGroupCollection, lpVtbl : IContactAggregationGroupCollectionVtable* do
+  struct IContactAggregationGroupCollection
     GUID = LibC::GUID.new(0x20a19a9c_u32, 0xd2f3_u16, 0x4b83_u16, StaticArray[0x91_u8, 0x43_u8, 0xbe_u8, 0xff_u8, 0xd2_u8, 0xcc_u8, 0x22_u8, 0x6d_u8])
+    getter lpVtbl : IContactAggregationGroupCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationGroupCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -796,33 +844,37 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationLinkVtable,
-    query_interface : Proc(IContactAggregationLink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationLink*, UInt32),
-    release : Proc(IContactAggregationLink*, UInt32),
-    delete : Proc(IContactAggregationLink*, Win32cr::Foundation::HRESULT),
-    save : Proc(IContactAggregationLink*, Win32cr::Foundation::HRESULT),
-    get_AccountId : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_AccountId : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_IsLinkResolved : Proc(IContactAggregationLink*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsLinkResolved : Proc(IContactAggregationLink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_NetworkSourceIdString : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_NetworkSourceIdString : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_RemoteObjectId : Proc(IContactAggregationLink*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT),
-    put_RemoteObjectId : Proc(IContactAggregationLink*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT),
-    get_ServerPerson : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_ServerPerson : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_ServerPersonBaseline : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_ServerPersonBaseline : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_SyncIdentityHash : Proc(IContactAggregationLink*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT),
-    put_SyncIdentityHash : Proc(IContactAggregationLink*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationLinkVtable
+    getter query_interface : Proc(IContactAggregationLink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationLink*, UInt32)
+    getter release : Proc(IContactAggregationLink*, UInt32)
+    getter delete : Proc(IContactAggregationLink*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IContactAggregationLink*, Win32cr::Foundation::HRESULT)
+    getter get_AccountId : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AccountId : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsLinkResolved : Proc(IContactAggregationLink*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsLinkResolved : Proc(IContactAggregationLink*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_NetworkSourceIdString : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_NetworkSourceIdString : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_RemoteObjectId : Proc(IContactAggregationLink*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT)
+    getter put_RemoteObjectId : Proc(IContactAggregationLink*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT)
+    getter get_ServerPerson : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServerPerson : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_ServerPersonBaseline : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServerPersonBaseline : Proc(IContactAggregationLink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_SyncIdentityHash : Proc(IContactAggregationLink*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT)
+    getter put_SyncIdentityHash : Proc(IContactAggregationLink*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @delete, @save, @get_AccountId, @put_AccountId, @get_Id, @get_IsLinkResolved, @put_IsLinkResolved, @get_NetworkSourceIdString, @put_NetworkSourceIdString, @get_RemoteObjectId, @put_RemoteObjectId, @get_ServerPerson, @put_ServerPerson, @get_ServerPersonBaseline, @put_ServerPersonBaseline, @get_SyncIdentityHash, @put_SyncIdentityHash)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationLink, lpVtbl : IContactAggregationLinkVtable* do
+  struct IContactAggregationLink
     GUID = LibC::GUID.new(0xb6813323_u32, 0xa183_u16, 0x4654_u16, StaticArray[0x86_u8, 0x27_u8, 0x79_u8, 0xb3_u8, 0xd_u8, 0xe3_u8, 0xa0_u8, 0xec_u8])
+    getter lpVtbl : IContactAggregationLinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationLink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -887,20 +939,24 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationLinkCollectionVtable,
-    query_interface : Proc(IContactAggregationLinkCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationLinkCollection*, UInt32),
-    release : Proc(IContactAggregationLinkCollection*, UInt32),
-    find_first : Proc(IContactAggregationLinkCollection*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_by_remote_id : Proc(IContactAggregationLinkCollection*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Void**, Win32cr::Foundation::HRESULT),
-    find_next : Proc(IContactAggregationLinkCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IContactAggregationLinkCollection*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationLinkCollectionVtable
+    getter query_interface : Proc(IContactAggregationLinkCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationLinkCollection*, UInt32)
+    getter release : Proc(IContactAggregationLinkCollection*, UInt32)
+    getter find_first : Proc(IContactAggregationLinkCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_by_remote_id : Proc(IContactAggregationLinkCollection*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_next : Proc(IContactAggregationLinkCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IContactAggregationLinkCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_first, @find_first_by_remote_id, @find_next, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationLinkCollection, lpVtbl : IContactAggregationLinkCollectionVtable* do
+  struct IContactAggregationLinkCollection
     GUID = LibC::GUID.new(0xf8bc0e93_u32, 0xfb55_u16, 0x4f28_u16, StaticArray[0xb9_u8, 0xfa_u8, 0xb1_u8, 0xc2_u8, 0x74_u8, 0x15_u8, 0x32_u8, 0x92_u8])
+    getter lpVtbl : IContactAggregationLinkCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationLinkCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -926,39 +982,43 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationServerPersonVtable,
-    query_interface : Proc(IContactAggregationServerPerson*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationServerPerson*, UInt32),
-    release : Proc(IContactAggregationServerPerson*, UInt32),
-    delete : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::HRESULT),
-    save : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::HRESULT),
-    get_AggregateId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_AggregateId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_AntiLink : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_AntiLink : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_AntiLinkBaseline : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_AntiLinkBaseline : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_FavoriteOrder : Proc(IContactAggregationServerPerson*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FavoriteOrder : Proc(IContactAggregationServerPerson*, UInt32, Win32cr::Foundation::HRESULT),
-    get_FavoriteOrderBaseline : Proc(IContactAggregationServerPerson*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FavoriteOrderBaseline : Proc(IContactAggregationServerPerson*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Groups : Proc(IContactAggregationServerPerson*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT),
-    put_Groups : Proc(IContactAggregationServerPerson*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT),
-    get_GroupsBaseline : Proc(IContactAggregationServerPerson*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT),
-    put_GroupsBaseline : Proc(IContactAggregationServerPerson*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_IsTombstone : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsTombstone : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_LinkedAggregateId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_LinkedAggregateId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_ObjectId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_ObjectId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationServerPersonVtable
+    getter query_interface : Proc(IContactAggregationServerPerson*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationServerPerson*, UInt32)
+    getter release : Proc(IContactAggregationServerPerson*, UInt32)
+    getter delete : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::HRESULT)
+    getter get_AggregateId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AggregateId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_AntiLink : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AntiLink : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_AntiLinkBaseline : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_AntiLinkBaseline : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_FavoriteOrder : Proc(IContactAggregationServerPerson*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FavoriteOrder : Proc(IContactAggregationServerPerson*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_FavoriteOrderBaseline : Proc(IContactAggregationServerPerson*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FavoriteOrderBaseline : Proc(IContactAggregationServerPerson*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Groups : Proc(IContactAggregationServerPerson*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT)
+    getter put_Groups : Proc(IContactAggregationServerPerson*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT)
+    getter get_GroupsBaseline : Proc(IContactAggregationServerPerson*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB**, Win32cr::Foundation::HRESULT)
+    getter put_GroupsBaseline : Proc(IContactAggregationServerPerson*, Win32cr::System::Contacts::CONTACT_AGGREGATION_BLOB*, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsTombstone : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsTombstone : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LinkedAggregateId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_LinkedAggregateId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_ObjectId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ObjectId : Proc(IContactAggregationServerPerson*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @delete, @save, @get_AggregateId, @put_AggregateId, @get_AntiLink, @put_AntiLink, @get_AntiLinkBaseline, @put_AntiLinkBaseline, @get_FavoriteOrder, @put_FavoriteOrder, @get_FavoriteOrderBaseline, @put_FavoriteOrderBaseline, @get_Groups, @put_Groups, @get_GroupsBaseline, @put_GroupsBaseline, @get_Id, @get_IsTombstone, @put_IsTombstone, @get_LinkedAggregateId, @put_LinkedAggregateId, @get_ObjectId, @put_ObjectId)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationServerPerson, lpVtbl : IContactAggregationServerPersonVtable* do
+  struct IContactAggregationServerPerson
     GUID = LibC::GUID.new(0x7fdc3d4b_u32, 0x1b82_u16, 0x4334_u16, StaticArray[0x85_u8, 0xc5_u8, 0x25_u8, 0x18_u8, 0x4e_u8, 0xe5_u8, 0xa5_u8, 0xf2_u8])
+    getter lpVtbl : IContactAggregationServerPersonVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationServerPerson*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1041,22 +1101,26 @@ module Win32cr::System::Contacts
   end
 
   @[Extern]
-
-  record IContactAggregationServerPersonCollectionVtable,
-    query_interface : Proc(IContactAggregationServerPersonCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IContactAggregationServerPersonCollection*, UInt32),
-    release : Proc(IContactAggregationServerPersonCollection*, UInt32),
-    find_first : Proc(IContactAggregationServerPersonCollection*, Void**, Win32cr::Foundation::HRESULT),
-    find_first_by_server_id : Proc(IContactAggregationServerPersonCollection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    find_first_by_aggregate_id : Proc(IContactAggregationServerPersonCollection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    find_first_by_linked_aggregate_id : Proc(IContactAggregationServerPersonCollection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    find_next : Proc(IContactAggregationServerPersonCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IContactAggregationServerPersonCollection*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IContactAggregationServerPersonCollectionVtable
+    getter query_interface : Proc(IContactAggregationServerPersonCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IContactAggregationServerPersonCollection*, UInt32)
+    getter release : Proc(IContactAggregationServerPersonCollection*, UInt32)
+    getter find_first : Proc(IContactAggregationServerPersonCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_by_server_id : Proc(IContactAggregationServerPersonCollection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_by_aggregate_id : Proc(IContactAggregationServerPersonCollection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter find_first_by_linked_aggregate_id : Proc(IContactAggregationServerPersonCollection*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter find_next : Proc(IContactAggregationServerPersonCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IContactAggregationServerPersonCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_first, @find_first_by_server_id, @find_first_by_aggregate_id, @find_first_by_linked_aggregate_id, @find_next, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IContactAggregationServerPersonCollection, lpVtbl : IContactAggregationServerPersonCollectionVtable* do
+  struct IContactAggregationServerPersonCollection
     GUID = LibC::GUID.new(0x4f730a4a_u32, 0x6604_u16, 0x47b6_u16, StaticArray[0xa9_u8, 0x87_u8, 0x66_u8, 0x9e_u8, 0xcf_u8, 0x1e_u8, 0x57_u8, 0x51_u8])
+    getter lpVtbl : IContactAggregationServerPersonCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IContactAggregationServerPersonCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -18,39 +18,39 @@ module Win32cr::NetworkManagement::WindowsFilteringPlatform
   alias IPSEC_DOSP_STATE_ENUM_HANDLE = Void*
   alias IPSEC_SA_CONTEXT_ENUM_HANDLE = Void*
   alias IPSEC_SA_ENUM_HANDLE = Void*
-  alias FWPM_PROVIDER_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CHANGE0*, Void)
+  alias FWPM_PROVIDER_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CHANGE0*, Nil)
 
-  alias FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_CHANGE0*, Void)
+  alias FWPM_PROVIDER_CONTEXT_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_PROVIDER_CONTEXT_CHANGE0*, Nil)
 
-  alias FWPM_SUBLAYER_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_CHANGE0*, Void)
+  alias FWPM_SUBLAYER_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SUBLAYER_CHANGE0*, Nil)
 
-  alias FWPM_CALLOUT_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_CHANGE0*, Void)
+  alias FWPM_CALLOUT_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CALLOUT_CHANGE0*, Nil)
 
-  alias FWPM_FILTER_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_CHANGE0*, Void)
+  alias FWPM_FILTER_CHANGE_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_FILTER_CHANGE0*, Nil)
 
-  alias IPSEC_SA_CONTEXT_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_CHANGE0*, Void)
+  alias IPSEC_SA_CONTEXT_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_CONTEXT_CHANGE0*, Nil)
 
-  alias IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0 = Proc(Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_TRAFFIC0*, Win32cr::Foundation::BOOL*, UInt32*, Void)
+  alias IPSEC_KEY_MANAGER_KEY_DICTATION_CHECK0 = Proc(Win32cr::NetworkManagement::WindowsFilteringPlatform::IKEEXT_TRAFFIC0*, Win32cr::Foundation::BOOL*, UInt32*, Nil)
 
   alias IPSEC_KEY_MANAGER_DICTATE_KEY0 = Proc(Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_DETAILS1*, Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_DETAILS1*, Win32cr::Foundation::BOOL*, UInt32)
 
-  alias IPSEC_KEY_MANAGER_NOTIFY_KEY0 = Proc(Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_DETAILS1*, Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_DETAILS1*, Void)
+  alias IPSEC_KEY_MANAGER_NOTIFY_KEY0 = Proc(Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_DETAILS1*, Win32cr::NetworkManagement::WindowsFilteringPlatform::IPSEC_SA_DETAILS1*, Nil)
 
-  alias FWPM_NET_EVENT_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT1*, Void)
+  alias FWPM_NET_EVENT_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT1*, Nil)
 
-  alias FWPM_NET_EVENT_CALLBACK1 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT2*, Void)
+  alias FWPM_NET_EVENT_CALLBACK1 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT2*, Nil)
 
-  alias FWPM_NET_EVENT_CALLBACK2 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT3*, Void)
+  alias FWPM_NET_EVENT_CALLBACK2 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT3*, Nil)
 
-  alias FWPM_NET_EVENT_CALLBACK3 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT4*, Void)
+  alias FWPM_NET_EVENT_CALLBACK3 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT4*, Nil)
 
-  alias FWPM_NET_EVENT_CALLBACK4 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT5*, Void)
+  alias FWPM_NET_EVENT_CALLBACK4 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_NET_EVENT5*, Nil)
 
-  alias FWPM_DYNAMIC_KEYWORD_CALLBACK0 = Proc(Void*, Void*, Void)
+  alias FWPM_DYNAMIC_KEYWORD_CALLBACK0 = Proc(Void*, Void*, Nil)
 
-  alias FWPM_SYSTEM_PORTS_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SYSTEM_PORTS0*, Void)
+  alias FWPM_SYSTEM_PORTS_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_SYSTEM_PORTS0*, Nil)
 
-  alias FWPM_CONNECTION_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION_EVENT_TYPE, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION0*, Void)
+  alias FWPM_CONNECTION_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION_EVENT_TYPE, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_CONNECTION0*, Nil)
 
   alias FWPM_VSWITCH_EVENT_CALLBACK0 = Proc(Void*, Win32cr::NetworkManagement::WindowsFilteringPlatform::FWPM_VSWITCH_EVENT0*, UInt32)
 

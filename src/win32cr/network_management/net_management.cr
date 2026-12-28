@@ -9,7 +9,7 @@ require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::NetManagement
   extend self
-  alias WORKERFUNCTION = Proc(Void*, Void)
+  alias WORKERFUNCTION = Proc(Void*, Nil)
 
   NERR_BASE = 2100_u32
   NERR_PasswordExpired = 2242_u32
@@ -5328,20 +5328,24 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record IEnumNetCfgBindingInterfaceVtable,
-    query_interface : Proc(IEnumNetCfgBindingInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetCfgBindingInterface*, UInt32),
-    release : Proc(IEnumNetCfgBindingInterface*, UInt32),
-    next__ : Proc(IEnumNetCfgBindingInterface*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetCfgBindingInterface*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetCfgBindingInterface*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetCfgBindingInterface*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetCfgBindingInterfaceVtable
+    getter query_interface : Proc(IEnumNetCfgBindingInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetCfgBindingInterface*, UInt32)
+    getter release : Proc(IEnumNetCfgBindingInterface*, UInt32)
+    getter next__ : Proc(IEnumNetCfgBindingInterface*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetCfgBindingInterface*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetCfgBindingInterface*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetCfgBindingInterface*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetCfgBindingInterface, lpVtbl : IEnumNetCfgBindingInterfaceVtable* do
+  struct IEnumNetCfgBindingInterface
     GUID = LibC::GUID.new(0xc0e8ae90_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : IEnumNetCfgBindingInterfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetCfgBindingInterface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5367,20 +5371,24 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record IEnumNetCfgBindingPathVtable,
-    query_interface : Proc(IEnumNetCfgBindingPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetCfgBindingPath*, UInt32),
-    release : Proc(IEnumNetCfgBindingPath*, UInt32),
-    next__ : Proc(IEnumNetCfgBindingPath*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetCfgBindingPath*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetCfgBindingPath*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetCfgBindingPath*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetCfgBindingPathVtable
+    getter query_interface : Proc(IEnumNetCfgBindingPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetCfgBindingPath*, UInt32)
+    getter release : Proc(IEnumNetCfgBindingPath*, UInt32)
+    getter next__ : Proc(IEnumNetCfgBindingPath*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetCfgBindingPath*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetCfgBindingPath*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetCfgBindingPath*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetCfgBindingPath, lpVtbl : IEnumNetCfgBindingPathVtable* do
+  struct IEnumNetCfgBindingPath
     GUID = LibC::GUID.new(0xc0e8ae91_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : IEnumNetCfgBindingPathVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetCfgBindingPath*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5406,20 +5414,24 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record IEnumNetCfgComponentVtable,
-    query_interface : Proc(IEnumNetCfgComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetCfgComponent*, UInt32),
-    release : Proc(IEnumNetCfgComponent*, UInt32),
-    next__ : Proc(IEnumNetCfgComponent*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetCfgComponent*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetCfgComponent*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetCfgComponent*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetCfgComponentVtable
+    getter query_interface : Proc(IEnumNetCfgComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetCfgComponent*, UInt32)
+    getter release : Proc(IEnumNetCfgComponent*, UInt32)
+    getter next__ : Proc(IEnumNetCfgComponent*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetCfgComponent*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetCfgComponent*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetCfgComponent*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetCfgComponent, lpVtbl : IEnumNetCfgComponentVtable* do
+  struct IEnumNetCfgComponent
     GUID = LibC::GUID.new(0xc0e8ae92_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : IEnumNetCfgComponentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetCfgComponent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5445,23 +5457,27 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgVtable,
-    query_interface : Proc(INetCfg*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfg*, UInt32),
-    release : Proc(INetCfg*, UInt32),
-    initialize__ : Proc(INetCfg*, Void*, Win32cr::Foundation::HRESULT),
-    uninitialize : Proc(INetCfg*, Win32cr::Foundation::HRESULT),
-    apply : Proc(INetCfg*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(INetCfg*, Win32cr::Foundation::HRESULT),
-    enum_components : Proc(INetCfg*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    find_component : Proc(INetCfg*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    query_net_cfg_class : Proc(INetCfg*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgVtable
+    getter query_interface : Proc(INetCfg*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfg*, UInt32)
+    getter release : Proc(INetCfg*, UInt32)
+    getter initialize__ : Proc(INetCfg*, Void*, Win32cr::Foundation::HRESULT)
+    getter uninitialize : Proc(INetCfg*, Win32cr::Foundation::HRESULT)
+    getter apply : Proc(INetCfg*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(INetCfg*, Win32cr::Foundation::HRESULT)
+    getter enum_components : Proc(INetCfg*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_component : Proc(INetCfg*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter query_net_cfg_class : Proc(INetCfg*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @uninitialize, @apply, @cancel, @enum_components, @find_component, @query_net_cfg_class)
+    end
+  end
 
   @[Extern]
-  record INetCfg, lpVtbl : INetCfgVtable* do
+  struct INetCfg
     GUID = LibC::GUID.new(0xc0e8ae93_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfg*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5496,19 +5512,23 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgLockVtable,
-    query_interface : Proc(INetCfgLock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgLock*, UInt32),
-    release : Proc(INetCfgLock*, UInt32),
-    acquire_write_lock : Proc(INetCfgLock*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    release_write_lock : Proc(INetCfgLock*, Win32cr::Foundation::HRESULT),
-    is_write_locked : Proc(INetCfgLock*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgLockVtable
+    getter query_interface : Proc(INetCfgLock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgLock*, UInt32)
+    getter release : Proc(INetCfgLock*, UInt32)
+    getter acquire_write_lock : Proc(INetCfgLock*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter release_write_lock : Proc(INetCfgLock*, Win32cr::Foundation::HRESULT)
+    getter is_write_locked : Proc(INetCfgLock*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @acquire_write_lock, @release_write_lock, @is_write_locked)
+    end
+  end
 
   @[Extern]
-  record INetCfgLock, lpVtbl : INetCfgLockVtable* do
+  struct INetCfgLock
     GUID = LibC::GUID.new(0xc0e8ae9f_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgLockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgLock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5531,19 +5551,23 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgBindingInterfaceVtable,
-    query_interface : Proc(INetCfgBindingInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgBindingInterface*, UInt32),
-    release : Proc(INetCfgBindingInterface*, UInt32),
-    get_name : Proc(INetCfgBindingInterface*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_upper_component : Proc(INetCfgBindingInterface*, Void**, Win32cr::Foundation::HRESULT),
-    get_lower_component : Proc(INetCfgBindingInterface*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgBindingInterfaceVtable
+    getter query_interface : Proc(INetCfgBindingInterface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgBindingInterface*, UInt32)
+    getter release : Proc(INetCfgBindingInterface*, UInt32)
+    getter get_name : Proc(INetCfgBindingInterface*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_upper_component : Proc(INetCfgBindingInterface*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_lower_component : Proc(INetCfgBindingInterface*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_upper_component, @get_lower_component)
+    end
+  end
 
   @[Extern]
-  record INetCfgBindingInterface, lpVtbl : INetCfgBindingInterfaceVtable* do
+  struct INetCfgBindingInterface
     GUID = LibC::GUID.new(0xc0e8ae94_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgBindingInterfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgBindingInterface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5566,24 +5590,28 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgBindingPathVtable,
-    query_interface : Proc(INetCfgBindingPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgBindingPath*, UInt32),
-    release : Proc(INetCfgBindingPath*, UInt32),
-    is_same_path_as : Proc(INetCfgBindingPath*, Void*, Win32cr::Foundation::HRESULT),
-    is_sub_path_of : Proc(INetCfgBindingPath*, Void*, Win32cr::Foundation::HRESULT),
-    is_enabled : Proc(INetCfgBindingPath*, Win32cr::Foundation::HRESULT),
-    enable : Proc(INetCfgBindingPath*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_path_token : Proc(INetCfgBindingPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_owner : Proc(INetCfgBindingPath*, Void**, Win32cr::Foundation::HRESULT),
-    get_depth : Proc(INetCfgBindingPath*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_binding_interfaces : Proc(INetCfgBindingPath*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgBindingPathVtable
+    getter query_interface : Proc(INetCfgBindingPath*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgBindingPath*, UInt32)
+    getter release : Proc(INetCfgBindingPath*, UInt32)
+    getter is_same_path_as : Proc(INetCfgBindingPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter is_sub_path_of : Proc(INetCfgBindingPath*, Void*, Win32cr::Foundation::HRESULT)
+    getter is_enabled : Proc(INetCfgBindingPath*, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(INetCfgBindingPath*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_path_token : Proc(INetCfgBindingPath*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_owner : Proc(INetCfgBindingPath*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_depth : Proc(INetCfgBindingPath*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_binding_interfaces : Proc(INetCfgBindingPath*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_same_path_as, @is_sub_path_of, @is_enabled, @enable, @get_path_token, @get_owner, @get_depth, @enum_binding_interfaces)
+    end
+  end
 
   @[Extern]
-  record INetCfgBindingPath, lpVtbl : INetCfgBindingPathVtable* do
+  struct INetCfgBindingPath
     GUID = LibC::GUID.new(0xc0e8ae96_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgBindingPathVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgBindingPath*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5621,18 +5649,22 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgClassVtable,
-    query_interface : Proc(INetCfgClass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgClass*, UInt32),
-    release : Proc(INetCfgClass*, UInt32),
-    find_component : Proc(INetCfgClass*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    enum_components : Proc(INetCfgClass*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgClassVtable
+    getter query_interface : Proc(INetCfgClass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgClass*, UInt32)
+    getter release : Proc(INetCfgClass*, UInt32)
+    getter find_component : Proc(INetCfgClass*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_components : Proc(INetCfgClass*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_component, @enum_components)
+    end
+  end
 
   @[Extern]
-  record INetCfgClass, lpVtbl : INetCfgClassVtable* do
+  struct INetCfgClass
     GUID = LibC::GUID.new(0xc0e8ae97_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgClassVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgClass*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5652,19 +5684,23 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgClassSetupVtable,
-    query_interface : Proc(INetCfgClassSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgClassSetup*, UInt32),
-    release : Proc(INetCfgClassSetup*, UInt32),
-    select_and_install : Proc(INetCfgClassSetup*, Win32cr::Foundation::HWND, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, Void**, Win32cr::Foundation::HRESULT),
-    install : Proc(INetCfgClassSetup*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    de_install : Proc(INetCfgClassSetup*, Void*, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgClassSetupVtable
+    getter query_interface : Proc(INetCfgClassSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgClassSetup*, UInt32)
+    getter release : Proc(INetCfgClassSetup*, UInt32)
+    getter select_and_install : Proc(INetCfgClassSetup*, Win32cr::Foundation::HWND, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, Void**, Win32cr::Foundation::HRESULT)
+    getter install : Proc(INetCfgClassSetup*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter de_install : Proc(INetCfgClassSetup*, Void*, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @select_and_install, @install, @de_install)
+    end
+  end
 
   @[Extern]
-  record INetCfgClassSetup, lpVtbl : INetCfgClassSetupVtable* do
+  struct INetCfgClassSetup
     GUID = LibC::GUID.new(0xc0e8ae9d_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgClassSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgClassSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5687,20 +5723,24 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgClassSetup2Vtable,
-    query_interface : Proc(INetCfgClassSetup2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgClassSetup2*, UInt32),
-    release : Proc(INetCfgClassSetup2*, UInt32),
-    select_and_install : Proc(INetCfgClassSetup2*, Win32cr::Foundation::HWND, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, Void**, Win32cr::Foundation::HRESULT),
-    install : Proc(INetCfgClassSetup2*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    de_install : Proc(INetCfgClassSetup2*, Void*, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    update_non_enumerated_component : Proc(INetCfgClassSetup2*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgClassSetup2Vtable
+    getter query_interface : Proc(INetCfgClassSetup2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgClassSetup2*, UInt32)
+    getter release : Proc(INetCfgClassSetup2*, UInt32)
+    getter select_and_install : Proc(INetCfgClassSetup2*, Win32cr::Foundation::HWND, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, Void**, Win32cr::Foundation::HRESULT)
+    getter install : Proc(INetCfgClassSetup2*, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter de_install : Proc(INetCfgClassSetup2*, Void*, Win32cr::NetworkManagement::NetManagement::OBO_TOKEN*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter update_non_enumerated_component : Proc(INetCfgClassSetup2*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @select_and_install, @install, @de_install, @update_non_enumerated_component)
+    end
+  end
 
   @[Extern]
-  record INetCfgClassSetup2, lpVtbl : INetCfgClassSetup2Vtable* do
+  struct INetCfgClassSetup2
     GUID = LibC::GUID.new(0xc0e8aea0_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgClassSetup2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgClassSetup2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5726,28 +5766,32 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentVtable,
-    query_interface : Proc(INetCfgComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponent*, UInt32),
-    release : Proc(INetCfgComponent*, UInt32),
-    get_display_name : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_display_name : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_help_text : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_id : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_characteristics : Proc(INetCfgComponent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_instance_guid : Proc(INetCfgComponent*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_pnp_dev_node_id : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_class_guid : Proc(INetCfgComponent*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_bind_name : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_device_status : Proc(INetCfgComponent*, UInt32*, Win32cr::Foundation::HRESULT),
-    open_param_key : Proc(INetCfgComponent*, Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT),
-    raise_property_ui : Proc(INetCfgComponent*, Win32cr::Foundation::HWND, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentVtable
+    getter query_interface : Proc(INetCfgComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponent*, UInt32)
+    getter release : Proc(INetCfgComponent*, UInt32)
+    getter get_display_name : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_display_name : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_help_text : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_characteristics : Proc(INetCfgComponent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_instance_guid : Proc(INetCfgComponent*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_pnp_dev_node_id : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_class_guid : Proc(INetCfgComponent*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_bind_name : Proc(INetCfgComponent*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_device_status : Proc(INetCfgComponent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_param_key : Proc(INetCfgComponent*, Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT)
+    getter raise_property_ui : Proc(INetCfgComponent*, Win32cr::Foundation::HWND, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_name, @set_display_name, @get_help_text, @get_id, @get_characteristics, @get_instance_guid, @get_pnp_dev_node_id, @get_class_guid, @get_bind_name, @get_device_status, @open_param_key, @raise_property_ui)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponent, lpVtbl : INetCfgComponentVtable* do
+  struct INetCfgComponent
     GUID = LibC::GUID.new(0xc0e8ae99_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgComponentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5797,24 +5841,28 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentBindingsVtable,
-    query_interface : Proc(INetCfgComponentBindings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponentBindings*, UInt32),
-    release : Proc(INetCfgComponentBindings*, UInt32),
-    bind_to : Proc(INetCfgComponentBindings*, Void*, Win32cr::Foundation::HRESULT),
-    unbind_from : Proc(INetCfgComponentBindings*, Void*, Win32cr::Foundation::HRESULT),
-    supports_binding_interface : Proc(INetCfgComponentBindings*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    is_bound_to : Proc(INetCfgComponentBindings*, Void*, Win32cr::Foundation::HRESULT),
-    is_bindable_to : Proc(INetCfgComponentBindings*, Void*, Win32cr::Foundation::HRESULT),
-    enum_binding_paths : Proc(INetCfgComponentBindings*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    move_before : Proc(INetCfgComponentBindings*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    move_after : Proc(INetCfgComponentBindings*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentBindingsVtable
+    getter query_interface : Proc(INetCfgComponentBindings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponentBindings*, UInt32)
+    getter release : Proc(INetCfgComponentBindings*, UInt32)
+    getter bind_to : Proc(INetCfgComponentBindings*, Void*, Win32cr::Foundation::HRESULT)
+    getter unbind_from : Proc(INetCfgComponentBindings*, Void*, Win32cr::Foundation::HRESULT)
+    getter supports_binding_interface : Proc(INetCfgComponentBindings*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter is_bound_to : Proc(INetCfgComponentBindings*, Void*, Win32cr::Foundation::HRESULT)
+    getter is_bindable_to : Proc(INetCfgComponentBindings*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_binding_paths : Proc(INetCfgComponentBindings*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter move_before : Proc(INetCfgComponentBindings*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter move_after : Proc(INetCfgComponentBindings*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @bind_to, @unbind_from, @supports_binding_interface, @is_bound_to, @is_bindable_to, @enum_binding_paths, @move_before, @move_after)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponentBindings, lpVtbl : INetCfgComponentBindingsVtable* do
+  struct INetCfgComponentBindings
     GUID = LibC::GUID.new(0xc0e8ae9e_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgComponentBindingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponentBindings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5852,20 +5900,24 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgSysPrepVtable,
-    query_interface : Proc(INetCfgSysPrep*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgSysPrep*, UInt32),
-    release : Proc(INetCfgSysPrep*, UInt32),
-    hr_setup_set_first_dword : Proc(INetCfgSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    hr_setup_set_first_string : Proc(INetCfgSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    hr_setup_set_first_string_as_bool : Proc(INetCfgSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    hr_setup_set_first_multi_sz_field : Proc(INetCfgSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgSysPrepVtable
+    getter query_interface : Proc(INetCfgSysPrep*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgSysPrep*, UInt32)
+    getter release : Proc(INetCfgSysPrep*, UInt32)
+    getter hr_setup_set_first_dword : Proc(INetCfgSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter hr_setup_set_first_string : Proc(INetCfgSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter hr_setup_set_first_string_as_bool : Proc(INetCfgSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter hr_setup_set_first_multi_sz_field : Proc(INetCfgSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @hr_setup_set_first_dword, @hr_setup_set_first_string, @hr_setup_set_first_string_as_bool, @hr_setup_set_first_multi_sz_field)
+    end
+  end
 
   @[Extern]
-  record INetCfgSysPrep, lpVtbl : INetCfgSysPrepVtable* do
+  struct INetCfgSysPrep
     GUID = LibC::GUID.new(0xc0e8ae98_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgSysPrepVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgSysPrep*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5891,17 +5943,21 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgPnpReconfigCallbackVtable,
-    query_interface : Proc(INetCfgPnpReconfigCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgPnpReconfigCallback*, UInt32),
-    release : Proc(INetCfgPnpReconfigCallback*, UInt32),
-    send_pnp_reconfig : Proc(INetCfgPnpReconfigCallback*, Win32cr::NetworkManagement::NetManagement::NCPNP_RECONFIG_LAYER, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgPnpReconfigCallbackVtable
+    getter query_interface : Proc(INetCfgPnpReconfigCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgPnpReconfigCallback*, UInt32)
+    getter release : Proc(INetCfgPnpReconfigCallback*, UInt32)
+    getter send_pnp_reconfig : Proc(INetCfgPnpReconfigCallback*, Win32cr::NetworkManagement::NetManagement::NCPNP_RECONFIG_LAYER, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @send_pnp_reconfig)
+    end
+  end
 
   @[Extern]
-  record INetCfgPnpReconfigCallback, lpVtbl : INetCfgPnpReconfigCallbackVtable* do
+  struct INetCfgPnpReconfigCallback
     GUID = LibC::GUID.new(0x8d84bd35_u32, 0xe227_u16, 0x11d2_u16, StaticArray[0xb7_u8, 0x0_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x8a_u8, 0x6a_u8, 0x85_u8])
+    getter lpVtbl : INetCfgPnpReconfigCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgPnpReconfigCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5918,20 +5974,24 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentControlVtable,
-    query_interface : Proc(INetCfgComponentControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponentControl*, UInt32),
-    release : Proc(INetCfgComponentControl*, UInt32),
-    initialize__ : Proc(INetCfgComponentControl*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    apply_registry_changes : Proc(INetCfgComponentControl*, Win32cr::Foundation::HRESULT),
-    apply_pnp_changes : Proc(INetCfgComponentControl*, Void*, Win32cr::Foundation::HRESULT),
-    cancel_changes : Proc(INetCfgComponentControl*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentControlVtable
+    getter query_interface : Proc(INetCfgComponentControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponentControl*, UInt32)
+    getter release : Proc(INetCfgComponentControl*, UInt32)
+    getter initialize__ : Proc(INetCfgComponentControl*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter apply_registry_changes : Proc(INetCfgComponentControl*, Win32cr::Foundation::HRESULT)
+    getter apply_pnp_changes : Proc(INetCfgComponentControl*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel_changes : Proc(INetCfgComponentControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @apply_registry_changes, @apply_pnp_changes, @cancel_changes)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponentControl, lpVtbl : INetCfgComponentControlVtable* do
+  struct INetCfgComponentControl
     GUID = LibC::GUID.new(0x932238df_u32, 0xbea1_u16, 0x11d0_u16, StaticArray[0x92_u8, 0x98_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9d_u8, 0xcf_u8])
+    getter lpVtbl : INetCfgComponentControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponentControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5957,20 +6017,24 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentSetupVtable,
-    query_interface : Proc(INetCfgComponentSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponentSetup*, UInt32),
-    release : Proc(INetCfgComponentSetup*, UInt32),
-    install : Proc(INetCfgComponentSetup*, UInt32, Win32cr::Foundation::HRESULT),
-    upgrade : Proc(INetCfgComponentSetup*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    read_answer_file : Proc(INetCfgComponentSetup*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    removing : Proc(INetCfgComponentSetup*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentSetupVtable
+    getter query_interface : Proc(INetCfgComponentSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponentSetup*, UInt32)
+    getter release : Proc(INetCfgComponentSetup*, UInt32)
+    getter install : Proc(INetCfgComponentSetup*, UInt32, Win32cr::Foundation::HRESULT)
+    getter upgrade : Proc(INetCfgComponentSetup*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter read_answer_file : Proc(INetCfgComponentSetup*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter removing : Proc(INetCfgComponentSetup*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @install, @upgrade, @read_answer_file, @removing)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponentSetup, lpVtbl : INetCfgComponentSetupVtable* do
+  struct INetCfgComponentSetup
     GUID = LibC::GUID.new(0x932238e3_u32, 0xbea1_u16, 0x11d0_u16, StaticArray[0x92_u8, 0x98_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9d_u8, 0xcf_u8])
+    getter lpVtbl : INetCfgComponentSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponentSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5996,22 +6060,26 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentPropertyUiVtable,
-    query_interface : Proc(INetCfgComponentPropertyUi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponentPropertyUi*, UInt32),
-    release : Proc(INetCfgComponentPropertyUi*, UInt32),
-    query_property_ui : Proc(INetCfgComponentPropertyUi*, Void*, Win32cr::Foundation::HRESULT),
-    set_context : Proc(INetCfgComponentPropertyUi*, Void*, Win32cr::Foundation::HRESULT),
-    merge_prop_pages : Proc(INetCfgComponentPropertyUi*, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    validate_properties : Proc(INetCfgComponentPropertyUi*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    apply_properties : Proc(INetCfgComponentPropertyUi*, Win32cr::Foundation::HRESULT),
-    cancel_properties : Proc(INetCfgComponentPropertyUi*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentPropertyUiVtable
+    getter query_interface : Proc(INetCfgComponentPropertyUi*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponentPropertyUi*, UInt32)
+    getter release : Proc(INetCfgComponentPropertyUi*, UInt32)
+    getter query_property_ui : Proc(INetCfgComponentPropertyUi*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_context : Proc(INetCfgComponentPropertyUi*, Void*, Win32cr::Foundation::HRESULT)
+    getter merge_prop_pages : Proc(INetCfgComponentPropertyUi*, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter validate_properties : Proc(INetCfgComponentPropertyUi*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter apply_properties : Proc(INetCfgComponentPropertyUi*, Win32cr::Foundation::HRESULT)
+    getter cancel_properties : Proc(INetCfgComponentPropertyUi*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_property_ui, @set_context, @merge_prop_pages, @validate_properties, @apply_properties, @cancel_properties)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponentPropertyUi, lpVtbl : INetCfgComponentPropertyUiVtable* do
+  struct INetCfgComponentPropertyUi
     GUID = LibC::GUID.new(0x932238e0_u32, 0xbea1_u16, 0x11d0_u16, StaticArray[0x92_u8, 0x98_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9d_u8, 0xcf_u8])
+    getter lpVtbl : INetCfgComponentPropertyUiVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponentPropertyUi*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6043,18 +6111,22 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentNotifyBindingVtable,
-    query_interface : Proc(INetCfgComponentNotifyBinding*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponentNotifyBinding*, UInt32),
-    release : Proc(INetCfgComponentNotifyBinding*, UInt32),
-    query_binding_path : Proc(INetCfgComponentNotifyBinding*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    notify_binding_path : Proc(INetCfgComponentNotifyBinding*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentNotifyBindingVtable
+    getter query_interface : Proc(INetCfgComponentNotifyBinding*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponentNotifyBinding*, UInt32)
+    getter release : Proc(INetCfgComponentNotifyBinding*, UInt32)
+    getter query_binding_path : Proc(INetCfgComponentNotifyBinding*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter notify_binding_path : Proc(INetCfgComponentNotifyBinding*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_binding_path, @notify_binding_path)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponentNotifyBinding, lpVtbl : INetCfgComponentNotifyBindingVtable* do
+  struct INetCfgComponentNotifyBinding
     GUID = LibC::GUID.new(0x932238e1_u32, 0xbea1_u16, 0x11d0_u16, StaticArray[0x92_u8, 0x98_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9d_u8, 0xcf_u8])
+    getter lpVtbl : INetCfgComponentNotifyBindingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponentNotifyBinding*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6074,20 +6146,24 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentNotifyGlobalVtable,
-    query_interface : Proc(INetCfgComponentNotifyGlobal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponentNotifyGlobal*, UInt32),
-    release : Proc(INetCfgComponentNotifyGlobal*, UInt32),
-    get_supported_notifications : Proc(INetCfgComponentNotifyGlobal*, UInt32*, Win32cr::Foundation::HRESULT),
-    sys_query_binding_path : Proc(INetCfgComponentNotifyGlobal*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    sys_notify_binding_path : Proc(INetCfgComponentNotifyGlobal*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    sys_notify_component : Proc(INetCfgComponentNotifyGlobal*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentNotifyGlobalVtable
+    getter query_interface : Proc(INetCfgComponentNotifyGlobal*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponentNotifyGlobal*, UInt32)
+    getter release : Proc(INetCfgComponentNotifyGlobal*, UInt32)
+    getter get_supported_notifications : Proc(INetCfgComponentNotifyGlobal*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter sys_query_binding_path : Proc(INetCfgComponentNotifyGlobal*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter sys_notify_binding_path : Proc(INetCfgComponentNotifyGlobal*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter sys_notify_component : Proc(INetCfgComponentNotifyGlobal*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_supported_notifications, @sys_query_binding_path, @sys_notify_binding_path, @sys_notify_component)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponentNotifyGlobal, lpVtbl : INetCfgComponentNotifyGlobalVtable* do
+  struct INetCfgComponentNotifyGlobal
     GUID = LibC::GUID.new(0x932238e2_u32, 0xbea1_u16, 0x11d0_u16, StaticArray[0x92_u8, 0x98_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9d_u8, 0xcf_u8])
+    getter lpVtbl : INetCfgComponentNotifyGlobalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponentNotifyGlobal*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6113,19 +6189,23 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentUpperEdgeVtable,
-    query_interface : Proc(INetCfgComponentUpperEdge*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponentUpperEdge*, UInt32),
-    release : Proc(INetCfgComponentUpperEdge*, UInt32),
-    get_interface_ids_for_adapter : Proc(INetCfgComponentUpperEdge*, Void*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    add_interfaces_to_adapter : Proc(INetCfgComponentUpperEdge*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    remove_interfaces_from_adapter : Proc(INetCfgComponentUpperEdge*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentUpperEdgeVtable
+    getter query_interface : Proc(INetCfgComponentUpperEdge*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponentUpperEdge*, UInt32)
+    getter release : Proc(INetCfgComponentUpperEdge*, UInt32)
+    getter get_interface_ids_for_adapter : Proc(INetCfgComponentUpperEdge*, Void*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter add_interfaces_to_adapter : Proc(INetCfgComponentUpperEdge*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_interfaces_from_adapter : Proc(INetCfgComponentUpperEdge*, Void*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_interface_ids_for_adapter, @add_interfaces_to_adapter, @remove_interfaces_from_adapter)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponentUpperEdge, lpVtbl : INetCfgComponentUpperEdgeVtable* do
+  struct INetCfgComponentUpperEdge
     GUID = LibC::GUID.new(0x932238e4_u32, 0xbea1_u16, 0x11d0_u16, StaticArray[0x92_u8, 0x98_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0x9d_u8, 0xcf_u8])
+    getter lpVtbl : INetCfgComponentUpperEdgeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponentUpperEdge*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6148,17 +6228,21 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetLanConnectionUiInfoVtable,
-    query_interface : Proc(INetLanConnectionUiInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetLanConnectionUiInfo*, UInt32),
-    release : Proc(INetLanConnectionUiInfo*, UInt32),
-    get_device_guid : Proc(INetLanConnectionUiInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct INetLanConnectionUiInfoVtable
+    getter query_interface : Proc(INetLanConnectionUiInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetLanConnectionUiInfo*, UInt32)
+    getter release : Proc(INetLanConnectionUiInfo*, UInt32)
+    getter get_device_guid : Proc(INetLanConnectionUiInfo*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_device_guid)
+    end
+  end
 
   @[Extern]
-  record INetLanConnectionUiInfo, lpVtbl : INetLanConnectionUiInfoVtable* do
+  struct INetLanConnectionUiInfo
     GUID = LibC::GUID.new(0xc08956a6_u32, 0x1cd3_u16, 0x11d1_u16, StaticArray[0xb1_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetLanConnectionUiInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetLanConnectionUiInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6175,17 +6259,21 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetRasConnectionIpUiInfoVtable,
-    query_interface : Proc(INetRasConnectionIpUiInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetRasConnectionIpUiInfo*, UInt32),
-    release : Proc(INetRasConnectionIpUiInfo*, UInt32),
-    get_ui_info : Proc(INetRasConnectionIpUiInfo*, Win32cr::NetworkManagement::NetManagement::RASCON_IPUI*, Win32cr::Foundation::HRESULT)
-
+  struct INetRasConnectionIpUiInfoVtable
+    getter query_interface : Proc(INetRasConnectionIpUiInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetRasConnectionIpUiInfo*, UInt32)
+    getter release : Proc(INetRasConnectionIpUiInfo*, UInt32)
+    getter get_ui_info : Proc(INetRasConnectionIpUiInfo*, Win32cr::NetworkManagement::NetManagement::RASCON_IPUI*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ui_info)
+    end
+  end
 
   @[Extern]
-  record INetRasConnectionIpUiInfo, lpVtbl : INetRasConnectionIpUiInfoVtable* do
+  struct INetRasConnectionIpUiInfo
     GUID = LibC::GUID.new(0xfaedcf58_u32, 0x31fe_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xd2_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetRasConnectionIpUiInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetRasConnectionIpUiInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6202,18 +6290,22 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record INetCfgComponentSysPrepVtable,
-    query_interface : Proc(INetCfgComponentSysPrep*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetCfgComponentSysPrep*, UInt32),
-    release : Proc(INetCfgComponentSysPrep*, UInt32),
-    save_adapter_parameters : Proc(INetCfgComponentSysPrep*, Void*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    restore_adapter_parameters : Proc(INetCfgComponentSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct INetCfgComponentSysPrepVtable
+    getter query_interface : Proc(INetCfgComponentSysPrep*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetCfgComponentSysPrep*, UInt32)
+    getter release : Proc(INetCfgComponentSysPrep*, UInt32)
+    getter save_adapter_parameters : Proc(INetCfgComponentSysPrep*, Void*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter restore_adapter_parameters : Proc(INetCfgComponentSysPrep*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @save_adapter_parameters, @restore_adapter_parameters)
+    end
+  end
 
   @[Extern]
-  record INetCfgComponentSysPrep, lpVtbl : INetCfgComponentSysPrepVtable* do
+  struct INetCfgComponentSysPrep
     GUID = LibC::GUID.new(0xc0e8ae9a_u32, 0x306e_u16, 0x11d1_u16, StaticArray[0xaa_u8, 0xcf_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0xc1_u8, 0x27_u8, 0xe_u8])
+    getter lpVtbl : INetCfgComponentSysPrepVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetCfgComponentSysPrep*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6233,18 +6325,22 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record IProvisioningDomainVtable,
-    query_interface : Proc(IProvisioningDomain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProvisioningDomain*, UInt32),
-    release : Proc(IProvisioningDomain*, UInt32),
-    add : Proc(IProvisioningDomain*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    query : Proc(IProvisioningDomain*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IProvisioningDomainVtable
+    getter query_interface : Proc(IProvisioningDomain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProvisioningDomain*, UInt32)
+    getter release : Proc(IProvisioningDomain*, UInt32)
+    getter add : Proc(IProvisioningDomain*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IProvisioningDomain*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @query)
+    end
+  end
 
   @[Extern]
-  record IProvisioningDomain, lpVtbl : IProvisioningDomainVtable* do
+  struct IProvisioningDomain
     GUID = LibC::GUID.new(0xc96fbd50_u32, 0x24dd_u16, 0x11d8_u16, StaticArray[0x89_u8, 0xfb_u8, 0x0_u8, 0x90_u8, 0x4b_u8, 0x2e_u8, 0xa9_u8, 0xc6_u8])
+    getter lpVtbl : IProvisioningDomainVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProvisioningDomain*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6264,17 +6360,21 @@ module Win32cr::NetworkManagement::NetManagement
   end
 
   @[Extern]
-
-  record IProvisioningProfileWirelessVtable,
-    query_interface : Proc(IProvisioningProfileWireless*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProvisioningProfileWireless*, UInt32),
-    release : Proc(IProvisioningProfileWireless*, UInt32),
-    create_profile : Proc(IProvisioningProfileWireless*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IProvisioningProfileWirelessVtable
+    getter query_interface : Proc(IProvisioningProfileWireless*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProvisioningProfileWireless*, UInt32)
+    getter release : Proc(IProvisioningProfileWireless*, UInt32)
+    getter create_profile : Proc(IProvisioningProfileWireless*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_profile)
+    end
+  end
 
   @[Extern]
-  record IProvisioningProfileWireless, lpVtbl : IProvisioningProfileWirelessVtable* do
+  struct IProvisioningProfileWireless
     GUID = LibC::GUID.new(0xc96fbd51_u32, 0x24dd_u16, 0x11d8_u16, StaticArray[0x89_u8, 0xfb_u8, 0x0_u8, 0x90_u8, 0x4b_u8, 0x2e_u8, 0xa9_u8, 0xc6_u8])
+    getter lpVtbl : IProvisioningProfileWirelessVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProvisioningProfileWireless*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

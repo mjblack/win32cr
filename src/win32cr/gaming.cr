@@ -5,11 +5,11 @@ require "./system/win_rt.cr"
 module Win32cr::Gaming
   extend self
   alias GAMING_FULL_SCREEN_EXPERIENCE_REGISTRATION = Void*
-  alias PGAMING_FULL_SCREEN_EXPERIENCE_CHANGE_ROUTINE = Proc(Void*, Void)
+  alias PGAMING_FULL_SCREEN_EXPERIENCE_CHANGE_ROUTINE = Proc(Void*, Nil)
 
-  alias GameUICompletionRoutine = Proc(Win32cr::Foundation::HRESULT, Void*, Void)
+  alias GameUICompletionRoutine = Proc(Win32cr::Foundation::HRESULT, Void*, Nil)
 
-  alias PlayerPickerUICompletionRoutine = Proc(Win32cr::Foundation::HRESULT, Void*, Win32cr::System::WinRT::HSTRING*, LibC::UIntPtrT, Void)
+  alias PlayerPickerUICompletionRoutine = Proc(Win32cr::Foundation::HRESULT, Void*, Win32cr::System::WinRT::HSTRING*, LibC::UIntPtrT, Nil)
 
   ID_GDF_XML_STR = "__GDF_XML"
   ID_GDF_THUMBNAIL_STR = "__GDF_THUMBNAIL"
@@ -94,20 +94,24 @@ module Win32cr::Gaming
   end
 
   @[Extern]
-
-  record IGameExplorerVtable,
-    query_interface : Proc(IGameExplorer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameExplorer*, UInt32),
-    release : Proc(IGameExplorer*, UInt32),
-    add_game : Proc(IGameExplorer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Gaming::GAME_INSTALL_SCOPE, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    remove_game : Proc(IGameExplorer*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    update_game : Proc(IGameExplorer*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    verify_access : Proc(IGameExplorer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IGameExplorerVtable
+    getter query_interface : Proc(IGameExplorer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameExplorer*, UInt32)
+    getter release : Proc(IGameExplorer*, UInt32)
+    getter add_game : Proc(IGameExplorer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Gaming::GAME_INSTALL_SCOPE, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter remove_game : Proc(IGameExplorer*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter update_game : Proc(IGameExplorer*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter verify_access : Proc(IGameExplorer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_game, @remove_game, @update_game, @verify_access)
+    end
+  end
 
   @[Extern]
-  record IGameExplorer, lpVtbl : IGameExplorerVtable* do
+  struct IGameExplorer
     GUID = LibC::GUID.new(0xe7b2fb72_u32, 0xd728_u16, 0x49b3_u16, StaticArray[0xa5_u8, 0xf2_u8, 0x18_u8, 0xeb_u8, 0xf5_u8, 0xf1_u8, 0x34_u8, 0x9e_u8])
+    getter lpVtbl : IGameExplorerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameExplorer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -133,28 +137,32 @@ module Win32cr::Gaming
   end
 
   @[Extern]
-
-  record IGameStatisticsVtable,
-    query_interface : Proc(IGameStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameStatistics*, UInt32),
-    release : Proc(IGameStatistics*, UInt32),
-    get_max_category_length : Proc(IGameStatistics*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_max_name_length : Proc(IGameStatistics*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_max_value_length : Proc(IGameStatistics*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_max_categories : Proc(IGameStatistics*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_max_stats_per_category : Proc(IGameStatistics*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_category_title : Proc(IGameStatistics*, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_category_title : Proc(IGameStatistics*, UInt16, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_statistic : Proc(IGameStatistics*, UInt16, UInt16, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_statistic : Proc(IGameStatistics*, UInt16, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    save : Proc(IGameStatistics*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_last_played_category : Proc(IGameStatistics*, UInt32, Win32cr::Foundation::HRESULT),
-    get_last_played_category : Proc(IGameStatistics*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IGameStatisticsVtable
+    getter query_interface : Proc(IGameStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameStatistics*, UInt32)
+    getter release : Proc(IGameStatistics*, UInt32)
+    getter get_max_category_length : Proc(IGameStatistics*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_max_name_length : Proc(IGameStatistics*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_max_value_length : Proc(IGameStatistics*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_max_categories : Proc(IGameStatistics*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_max_stats_per_category : Proc(IGameStatistics*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_category_title : Proc(IGameStatistics*, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_category_title : Proc(IGameStatistics*, UInt16, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_statistic : Proc(IGameStatistics*, UInt16, UInt16, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_statistic : Proc(IGameStatistics*, UInt16, UInt16, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IGameStatistics*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_last_played_category : Proc(IGameStatistics*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_last_played_category : Proc(IGameStatistics*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_max_category_length, @get_max_name_length, @get_max_value_length, @get_max_categories, @get_max_stats_per_category, @set_category_title, @get_category_title, @get_statistic, @set_statistic, @save, @set_last_played_category, @get_last_played_category)
+    end
+  end
 
   @[Extern]
-  record IGameStatistics, lpVtbl : IGameStatisticsVtable* do
+  struct IGameStatistics
     GUID = LibC::GUID.new(0x3887c9ca_u32, 0x4a0_u16, 0x42ae_u16, StaticArray[0xbc_u8, 0x4c_u8, 0x5f_u8, 0xa6_u8, 0xc7_u8, 0x72_u8, 0x11_u8, 0x45_u8])
+    getter lpVtbl : IGameStatisticsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameStatistics*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -204,18 +212,22 @@ module Win32cr::Gaming
   end
 
   @[Extern]
-
-  record IGameStatisticsMgrVtable,
-    query_interface : Proc(IGameStatisticsMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameStatisticsMgr*, UInt32),
-    release : Proc(IGameStatisticsMgr*, UInt32),
-    get_game_statistics : Proc(IGameStatisticsMgr*, Win32cr::Foundation::PWSTR, Win32cr::Gaming::GAMESTATS_OPEN_TYPE, Win32cr::Gaming::GAMESTATS_OPEN_RESULT*, Void**, Win32cr::Foundation::HRESULT),
-    remove_game_statistics : Proc(IGameStatisticsMgr*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IGameStatisticsMgrVtable
+    getter query_interface : Proc(IGameStatisticsMgr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameStatisticsMgr*, UInt32)
+    getter release : Proc(IGameStatisticsMgr*, UInt32)
+    getter get_game_statistics : Proc(IGameStatisticsMgr*, Win32cr::Foundation::PWSTR, Win32cr::Gaming::GAMESTATS_OPEN_TYPE, Win32cr::Gaming::GAMESTATS_OPEN_RESULT*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_game_statistics : Proc(IGameStatisticsMgr*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_game_statistics, @remove_game_statistics)
+    end
+  end
 
   @[Extern]
-  record IGameStatisticsMgr, lpVtbl : IGameStatisticsMgrVtable* do
+  struct IGameStatisticsMgr
     GUID = LibC::GUID.new(0xaff3ea11_u32, 0xe70e_u16, 0x407d_u16, StaticArray[0x95_u8, 0xdd_u8, 0x35_u8, 0xe6_u8, 0x12_u8, 0xc4_u8, 0x1c_u8, 0xe2_u8])
+    getter lpVtbl : IGameStatisticsMgrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameStatisticsMgr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -235,19 +247,23 @@ module Win32cr::Gaming
   end
 
   @[Extern]
-
-  record IGameExplorer2Vtable,
-    query_interface : Proc(IGameExplorer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGameExplorer2*, UInt32),
-    release : Proc(IGameExplorer2*, UInt32),
-    install_game : Proc(IGameExplorer2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Gaming::GAME_INSTALL_SCOPE, Win32cr::Foundation::HRESULT),
-    uninstall_game : Proc(IGameExplorer2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    check_access : Proc(IGameExplorer2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IGameExplorer2Vtable
+    getter query_interface : Proc(IGameExplorer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGameExplorer2*, UInt32)
+    getter release : Proc(IGameExplorer2*, UInt32)
+    getter install_game : Proc(IGameExplorer2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Gaming::GAME_INSTALL_SCOPE, Win32cr::Foundation::HRESULT)
+    getter uninstall_game : Proc(IGameExplorer2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter check_access : Proc(IGameExplorer2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @install_game, @uninstall_game, @check_access)
+    end
+  end
 
   @[Extern]
-  record IGameExplorer2, lpVtbl : IGameExplorer2Vtable* do
+  struct IGameExplorer2
     GUID = LibC::GUID.new(0x86874aa7_u32, 0xa1ed_u16, 0x450d_u16, StaticArray[0xa7_u8, 0xeb_u8, 0xb8_u8, 0x9e_u8, 0x20_u8, 0xb2_u8, 0xff_u8, 0xf3_u8])
+    getter lpVtbl : IGameExplorer2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGameExplorer2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -270,22 +286,26 @@ module Win32cr::Gaming
   end
 
   @[Extern]
-
-  record IXblIdpAuthManagerVtable,
-    query_interface : Proc(IXblIdpAuthManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXblIdpAuthManager*, UInt32),
-    release : Proc(IXblIdpAuthManager*, UInt32),
-    set_gamer_account : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_gamer_account : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_app_view_initialized : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_environment : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_sandbox : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_token_and_signature_with_token_result : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXblIdpAuthManagerVtable
+    getter query_interface : Proc(IXblIdpAuthManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXblIdpAuthManager*, UInt32)
+    getter release : Proc(IXblIdpAuthManager*, UInt32)
+    getter set_gamer_account : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_gamer_account : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_app_view_initialized : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_environment : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sandbox : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_token_and_signature_with_token_result : Proc(IXblIdpAuthManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_gamer_account, @get_gamer_account, @set_app_view_initialized, @get_environment, @get_sandbox, @get_token_and_signature_with_token_result)
+    end
+  end
 
   @[Extern]
-  record IXblIdpAuthManager, lpVtbl : IXblIdpAuthManagerVtable* do
+  struct IXblIdpAuthManager
     GUID = LibC::GUID.new(0xeb5ddb08_u32, 0x8bbf_u16, 0x449b_u16, StaticArray[0xac_u8, 0x21_u8, 0xb0_u8, 0x2d_u8, 0xde_u8, 0xb3_u8, 0xb1_u8, 0x36_u8])
+    getter lpVtbl : IXblIdpAuthManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXblIdpAuthManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -317,17 +337,21 @@ module Win32cr::Gaming
   end
 
   @[Extern]
-
-  record IXblIdpAuthManager2Vtable,
-    query_interface : Proc(IXblIdpAuthManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXblIdpAuthManager2*, UInt32),
-    release : Proc(IXblIdpAuthManager2*, UInt32),
-    get_userless_token_and_signature_with_token_result : Proc(IXblIdpAuthManager2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXblIdpAuthManager2Vtable
+    getter query_interface : Proc(IXblIdpAuthManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXblIdpAuthManager2*, UInt32)
+    getter release : Proc(IXblIdpAuthManager2*, UInt32)
+    getter get_userless_token_and_signature_with_token_result : Proc(IXblIdpAuthManager2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_userless_token_and_signature_with_token_result)
+    end
+  end
 
   @[Extern]
-  record IXblIdpAuthManager2, lpVtbl : IXblIdpAuthManager2Vtable* do
+  struct IXblIdpAuthManager2
     GUID = LibC::GUID.new(0xbf8c0950_u32, 0x8389_u16, 0x43dd_u16, StaticArray[0x9a_u8, 0x76_u8, 0xa1_u8, 0x97_u8, 0x28_u8, 0xec_u8, 0x5d_u8, 0xc5_u8])
+    getter lpVtbl : IXblIdpAuthManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXblIdpAuthManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -344,36 +368,40 @@ module Win32cr::Gaming
   end
 
   @[Extern]
-
-  record IXblIdpAuthTokenResultVtable,
-    query_interface : Proc(IXblIdpAuthTokenResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXblIdpAuthTokenResult*, UInt32),
-    release : Proc(IXblIdpAuthTokenResult*, UInt32),
-    get_status : Proc(IXblIdpAuthTokenResult*, Win32cr::Gaming::XBL_IDP_AUTH_TOKEN_STATUS*, Win32cr::Foundation::HRESULT),
-    get_error_code : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_token : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_signature : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_sandbox : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_environment : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_msa_account_id : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_xuid : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_gamertag : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_age_group : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_privileges : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_msa_target : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_msa_policy : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_msa_app_id : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_redirect : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_message : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_help_id : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_enforcement_bans : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_restrictions : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_title_restrictions : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IXblIdpAuthTokenResultVtable
+    getter query_interface : Proc(IXblIdpAuthTokenResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXblIdpAuthTokenResult*, UInt32)
+    getter release : Proc(IXblIdpAuthTokenResult*, UInt32)
+    getter get_status : Proc(IXblIdpAuthTokenResult*, Win32cr::Gaming::XBL_IDP_AUTH_TOKEN_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_error_code : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_token : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_signature : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sandbox : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_environment : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_msa_account_id : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_xuid : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_gamertag : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_age_group : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_privileges : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_msa_target : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_msa_policy : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_msa_app_id : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_redirect : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_message : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_help_id : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_enforcement_bans : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restrictions : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_title_restrictions : Proc(IXblIdpAuthTokenResult*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_status, @get_error_code, @get_token, @get_signature, @get_sandbox, @get_environment, @get_msa_account_id, @get_xuid, @get_gamertag, @get_age_group, @get_privileges, @get_msa_target, @get_msa_policy, @get_msa_app_id, @get_redirect, @get_message, @get_help_id, @get_enforcement_bans, @get_restrictions, @get_title_restrictions)
+    end
+  end
 
   @[Extern]
-  record IXblIdpAuthTokenResult, lpVtbl : IXblIdpAuthTokenResultVtable* do
+  struct IXblIdpAuthTokenResult
     GUID = LibC::GUID.new(0x46ce0225_u32, 0xf267_u16, 0x4d68_u16, StaticArray[0xb2_u8, 0x99_u8, 0xb2_u8, 0x76_u8, 0x25_u8, 0x52_u8, 0xde_u8, 0xc1_u8])
+    getter lpVtbl : IXblIdpAuthTokenResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXblIdpAuthTokenResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -447,19 +475,23 @@ module Win32cr::Gaming
   end
 
   @[Extern]
-
-  record IXblIdpAuthTokenResult2Vtable,
-    query_interface : Proc(IXblIdpAuthTokenResult2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXblIdpAuthTokenResult2*, UInt32),
-    release : Proc(IXblIdpAuthTokenResult2*, UInt32),
-    get_modern_gamertag : Proc(IXblIdpAuthTokenResult2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_modern_gamertag_suffix : Proc(IXblIdpAuthTokenResult2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_unique_modern_gamertag : Proc(IXblIdpAuthTokenResult2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IXblIdpAuthTokenResult2Vtable
+    getter query_interface : Proc(IXblIdpAuthTokenResult2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXblIdpAuthTokenResult2*, UInt32)
+    getter release : Proc(IXblIdpAuthTokenResult2*, UInt32)
+    getter get_modern_gamertag : Proc(IXblIdpAuthTokenResult2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_modern_gamertag_suffix : Proc(IXblIdpAuthTokenResult2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_unique_modern_gamertag : Proc(IXblIdpAuthTokenResult2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_modern_gamertag, @get_modern_gamertag_suffix, @get_unique_modern_gamertag)
+    end
+  end
 
   @[Extern]
-  record IXblIdpAuthTokenResult2, lpVtbl : IXblIdpAuthTokenResult2Vtable* do
+  struct IXblIdpAuthTokenResult2
     GUID = LibC::GUID.new(0x75d760b0_u32, 0x60b9_u16, 0x412d_u16, StaticArray[0x99_u8, 0x4f_u8, 0x26_u8, 0xb2_u8, 0xcd_u8, 0x5f_u8, 0x78_u8, 0x12_u8])
+    getter lpVtbl : IXblIdpAuthTokenResult2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXblIdpAuthTokenResult2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

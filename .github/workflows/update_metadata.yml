@@ -75,11 +75,17 @@ jobs:
       - name: Run specs
         run: crystal spec --error-trace
 
+      # This workflow commits without the pull request checks, so make sure here
+      # that new metadata does not break ARM64.
+      - name: Type-check all bindings for ARM64
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1 -Target aarch64-windows-msvc
+
       - name: Compile examples
         shell: pwsh
         run: |
           $failed = 0
-          foreach ($file in @("examples/com/file_open_dialog.cr", "examples/com/malloc.cr", "examples/messagebox/messagebox.cr", "examples/pipes.cr")) {
+          foreach ($file in @("examples/com/file_open_dialog.cr", "examples/com/malloc.cr", "examples/messagebox/messagebox.cr", "examples/pipes.cr", "examples/textbox.cr")) {
             Write-Host "== $file"
             crystal build --no-codegen $file
             if ($LASTEXITCODE -ne 0) { $failed++ }

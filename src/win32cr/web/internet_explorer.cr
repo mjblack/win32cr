@@ -619,26 +619,30 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IDocObjectServiceVtable,
-    query_interface : Proc(IDocObjectService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDocObjectService*, UInt32),
-    release : Proc(IDocObjectService*, UInt32),
-    fire_before_navigate2 : Proc(IDocObjectService*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fire_navigate_complete2 : Proc(IDocObjectService*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    fire_download_begin : Proc(IDocObjectService*, Win32cr::Foundation::HRESULT),
-    fire_download_complete : Proc(IDocObjectService*, Win32cr::Foundation::HRESULT),
-    fire_document_complete : Proc(IDocObjectService*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    update_desktop_component : Proc(IDocObjectService*, Void*, Win32cr::Foundation::HRESULT),
-    get_pending_url : Proc(IDocObjectService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    active_element_changed : Proc(IDocObjectService*, Void*, Win32cr::Foundation::HRESULT),
-    get_url_search_component : Proc(IDocObjectService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    is_error_url : Proc(IDocObjectService*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IDocObjectServiceVtable
+    getter query_interface : Proc(IDocObjectService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDocObjectService*, UInt32)
+    getter release : Proc(IDocObjectService*, UInt32)
+    getter fire_before_navigate2 : Proc(IDocObjectService*, Void*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fire_navigate_complete2 : Proc(IDocObjectService*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter fire_download_begin : Proc(IDocObjectService*, Win32cr::Foundation::HRESULT)
+    getter fire_download_complete : Proc(IDocObjectService*, Win32cr::Foundation::HRESULT)
+    getter fire_document_complete : Proc(IDocObjectService*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter update_desktop_component : Proc(IDocObjectService*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_pending_url : Proc(IDocObjectService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter active_element_changed : Proc(IDocObjectService*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_url_search_component : Proc(IDocObjectService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter is_error_url : Proc(IDocObjectService*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @fire_before_navigate2, @fire_navigate_complete2, @fire_download_begin, @fire_download_complete, @fire_document_complete, @update_desktop_component, @get_pending_url, @active_element_changed, @get_url_search_component, @is_error_url)
+    end
+  end
 
   @[Extern]
-  record IDocObjectService, lpVtbl : IDocObjectServiceVtable* do
+  struct IDocObjectService
     GUID = LibC::GUID.new(0x3050f801_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IDocObjectServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDocObjectService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -682,17 +686,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IDownloadManagerVtable,
-    query_interface : Proc(IDownloadManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadManager*, UInt32),
-    release : Proc(IDownloadManager*, UInt32),
-    download : Proc(IDownloadManager*, Void*, Void*, UInt32, Int32, Win32cr::System::Com::BINDINFO*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadManagerVtable
+    getter query_interface : Proc(IDownloadManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadManager*, UInt32)
+    getter release : Proc(IDownloadManager*, UInt32)
+    getter download : Proc(IDownloadManager*, Void*, Void*, UInt32, Int32, Win32cr::System::Com::BINDINFO*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @download)
+    end
+  end
 
   @[Extern]
-  record IDownloadManager, lpVtbl : IDownloadManagerVtable* do
+  struct IDownloadManager
     GUID = LibC::GUID.new(0x988934a4_u32, 0x64b_u16, 0x11d3_u16, StaticArray[0xbb_u8, 0x80_u8, 0x0_u8, 0x10_u8, 0x4b_u8, 0x35_u8, 0xe7_u8, 0xf9_u8])
+    getter lpVtbl : IDownloadManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -709,18 +717,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IExtensionValidationVtable,
-    query_interface : Proc(IExtensionValidation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IExtensionValidation*, UInt32),
-    release : Proc(IExtensionValidation*, UInt32),
-    validate : Proc(IExtensionValidation*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Void*, Void*, Win32cr::Web::InternetExplorer::ExtensionValidationContexts, Win32cr::Web::InternetExplorer::ExtensionValidationResults*, Win32cr::Foundation::HRESULT),
-    display_name : Proc(IExtensionValidation*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IExtensionValidationVtable
+    getter query_interface : Proc(IExtensionValidation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IExtensionValidation*, UInt32)
+    getter release : Proc(IExtensionValidation*, UInt32)
+    getter validate : Proc(IExtensionValidation*, LibC::GUID*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Void*, Void*, Win32cr::Web::InternetExplorer::ExtensionValidationContexts, Win32cr::Web::InternetExplorer::ExtensionValidationResults*, Win32cr::Foundation::HRESULT)
+    getter display_name : Proc(IExtensionValidation*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @validate, @display_name)
+    end
+  end
 
   @[Extern]
-  record IExtensionValidation, lpVtbl : IExtensionValidationVtable* do
+  struct IExtensionValidation
     GUID = LibC::GUID.new(0x7d33f73d_u32, 0x8525_u16, 0x4e0f_u16, StaticArray[0x87_u8, 0xdb_u8, 0x83_u8, 0x2_u8, 0x88_u8, 0xba_u8, 0xff_u8, 0x44_u8])
+    getter lpVtbl : IExtensionValidationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IExtensionValidation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -740,19 +752,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IHomePageSettingVtable,
-    query_interface : Proc(IHomePageSetting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHomePageSetting*, UInt32),
-    release : Proc(IHomePageSetting*, UInt32),
-    set_home_page : Proc(IHomePageSetting*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    is_home_page : Proc(IHomePageSetting*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_home_page_to_browser_default : Proc(IHomePageSetting*, Win32cr::Foundation::HRESULT)
-
+  struct IHomePageSettingVtable
+    getter query_interface : Proc(IHomePageSetting*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHomePageSetting*, UInt32)
+    getter release : Proc(IHomePageSetting*, UInt32)
+    getter set_home_page : Proc(IHomePageSetting*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter is_home_page : Proc(IHomePageSetting*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_home_page_to_browser_default : Proc(IHomePageSetting*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_home_page, @is_home_page, @set_home_page_to_browser_default)
+    end
+  end
 
   @[Extern]
-  record IHomePageSetting, lpVtbl : IHomePageSettingVtable* do
+  struct IHomePageSetting
     GUID = LibC::GUID.new(0xfdfc244f_u32, 0x18fa_u16, 0x4ff2_u16, StaticArray[0xb0_u8, 0x8e_u8, 0x1d_u8, 0x61_u8, 0x8f_u8, 0x3f_u8, 0xfb_u8, 0xe4_u8])
+    getter lpVtbl : IHomePageSettingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHomePageSetting*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -775,18 +791,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITargetNotifyVtable,
-    query_interface : Proc(ITargetNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetNotify*, UInt32),
-    release : Proc(ITargetNotify*, UInt32),
-    on_create : Proc(ITargetNotify*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    on_reuse : Proc(ITargetNotify*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITargetNotifyVtable
+    getter query_interface : Proc(ITargetNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetNotify*, UInt32)
+    getter release : Proc(ITargetNotify*, UInt32)
+    getter on_create : Proc(ITargetNotify*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_reuse : Proc(ITargetNotify*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_create, @on_reuse)
+    end
+  end
 
   @[Extern]
-  record ITargetNotify, lpVtbl : ITargetNotifyVtable* do
+  struct ITargetNotify
     GUID = LibC::GUID.new(0x863a99a0_u32, 0x21bc_u16, 0x11d0_u16, StaticArray[0x82_u8, 0xb4_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xc_u8, 0x29_u8, 0xc5_u8])
+    getter lpVtbl : ITargetNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -806,19 +826,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITargetNotify2Vtable,
-    query_interface : Proc(ITargetNotify2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetNotify2*, UInt32),
-    release : Proc(ITargetNotify2*, UInt32),
-    on_create : Proc(ITargetNotify2*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    on_reuse : Proc(ITargetNotify2*, Void*, Win32cr::Foundation::HRESULT),
-    get_option_string : Proc(ITargetNotify2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITargetNotify2Vtable
+    getter query_interface : Proc(ITargetNotify2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetNotify2*, UInt32)
+    getter release : Proc(ITargetNotify2*, UInt32)
+    getter on_create : Proc(ITargetNotify2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_reuse : Proc(ITargetNotify2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_option_string : Proc(ITargetNotify2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_create, @on_reuse, @get_option_string)
+    end
+  end
 
   @[Extern]
-  record ITargetNotify2, lpVtbl : ITargetNotify2Vtable* do
+  struct ITargetNotify2
     GUID = LibC::GUID.new(0x3050f6b1_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ITargetNotify2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetNotify2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -841,28 +865,32 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITargetFrame2Vtable,
-    query_interface : Proc(ITargetFrame2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetFrame2*, UInt32),
-    release : Proc(ITargetFrame2*, UInt32),
-    set_frame_name : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_frame_name : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_parent_frame : Proc(ITargetFrame2*, Void**, Win32cr::Foundation::HRESULT),
-    set_frame_src : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_frame_src : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_frames_container : Proc(ITargetFrame2*, Void**, Win32cr::Foundation::HRESULT),
-    set_frame_options : Proc(ITargetFrame2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_frame_options : Proc(ITargetFrame2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_frame_margins : Proc(ITargetFrame2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_frame_margins : Proc(ITargetFrame2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    find_frame : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_target_alias : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITargetFrame2Vtable
+    getter query_interface : Proc(ITargetFrame2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetFrame2*, UInt32)
+    getter release : Proc(ITargetFrame2*, UInt32)
+    getter set_frame_name : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_frame_name : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_parent_frame : Proc(ITargetFrame2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_frame_src : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_frame_src : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_frames_container : Proc(ITargetFrame2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_frame_options : Proc(ITargetFrame2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_frame_options : Proc(ITargetFrame2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_frame_margins : Proc(ITargetFrame2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_frame_margins : Proc(ITargetFrame2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_frame : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_target_alias : Proc(ITargetFrame2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_frame_name, @get_frame_name, @get_parent_frame, @set_frame_src, @get_frame_src, @get_frames_container, @set_frame_options, @get_frame_options, @set_frame_margins, @get_frame_margins, @find_frame, @get_target_alias)
+    end
+  end
 
   @[Extern]
-  record ITargetFrame2, lpVtbl : ITargetFrame2Vtable* do
+  struct ITargetFrame2
     GUID = LibC::GUID.new(0x86d52e11_u32, 0x94a8_u16, 0x11d0_u16, StaticArray[0x82_u8, 0xaf_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd5_u8, 0xae_u8, 0x38_u8])
+    getter lpVtbl : ITargetFrame2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetFrame2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -912,18 +940,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITargetContainerVtable,
-    query_interface : Proc(ITargetContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetContainer*, UInt32),
-    release : Proc(ITargetContainer*, UInt32),
-    get_frame_url : Proc(ITargetContainer*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_frames_container : Proc(ITargetContainer*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITargetContainerVtable
+    getter query_interface : Proc(ITargetContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetContainer*, UInt32)
+    getter release : Proc(ITargetContainer*, UInt32)
+    getter get_frame_url : Proc(ITargetContainer*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_frames_container : Proc(ITargetContainer*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_frame_url, @get_frames_container)
+    end
+  end
 
   @[Extern]
-  record ITargetContainer, lpVtbl : ITargetContainerVtable* do
+  struct ITargetContainer
     GUID = LibC::GUID.new(0x7847ec01_u32, 0x2bec_u16, 0x11d0_u16, StaticArray[0x82_u8, 0xb4_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xc_u8, 0x29_u8, 0xc5_u8])
+    getter lpVtbl : ITargetContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -943,30 +975,34 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITargetFrameVtable,
-    query_interface : Proc(ITargetFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetFrame*, UInt32),
-    release : Proc(ITargetFrame*, UInt32),
-    set_frame_name : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_frame_name : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_parent_frame : Proc(ITargetFrame*, Void**, Win32cr::Foundation::HRESULT),
-    find_frame : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_frame_src : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_frame_src : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_frames_container : Proc(ITargetFrame*, Void**, Win32cr::Foundation::HRESULT),
-    set_frame_options : Proc(ITargetFrame*, UInt32, Win32cr::Foundation::HRESULT),
-    get_frame_options : Proc(ITargetFrame*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_frame_margins : Proc(ITargetFrame*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_frame_margins : Proc(ITargetFrame*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    remote_navigate : Proc(ITargetFrame*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    on_child_frame_activate : Proc(ITargetFrame*, Void*, Win32cr::Foundation::HRESULT),
-    on_child_frame_deactivate : Proc(ITargetFrame*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITargetFrameVtable
+    getter query_interface : Proc(ITargetFrame*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetFrame*, UInt32)
+    getter release : Proc(ITargetFrame*, UInt32)
+    getter set_frame_name : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_frame_name : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_parent_frame : Proc(ITargetFrame*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_frame : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_frame_src : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_frame_src : Proc(ITargetFrame*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_frames_container : Proc(ITargetFrame*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_frame_options : Proc(ITargetFrame*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_frame_options : Proc(ITargetFrame*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_frame_margins : Proc(ITargetFrame*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_frame_margins : Proc(ITargetFrame*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remote_navigate : Proc(ITargetFrame*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter on_child_frame_activate : Proc(ITargetFrame*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_child_frame_deactivate : Proc(ITargetFrame*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_frame_name, @get_frame_name, @get_parent_frame, @find_frame, @set_frame_src, @get_frame_src, @get_frames_container, @set_frame_options, @get_frame_options, @set_frame_margins, @get_frame_margins, @remote_navigate, @on_child_frame_activate, @on_child_frame_deactivate)
+    end
+  end
 
   @[Extern]
-  record ITargetFrame, lpVtbl : ITargetFrameVtable* do
+  struct ITargetFrame
     GUID = LibC::GUID.new(0xd5f78c80_u32, 0x5252_u16, 0x11cf_u16, StaticArray[0x90_u8, 0xfa_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x42_u8, 0x10_u8, 0x6e_u8])
+    getter lpVtbl : ITargetFrameVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetFrame*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1022,17 +1058,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITargetEmbeddingVtable,
-    query_interface : Proc(ITargetEmbedding*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetEmbedding*, UInt32),
-    release : Proc(ITargetEmbedding*, UInt32),
-    get_target_frame : Proc(ITargetEmbedding*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITargetEmbeddingVtable
+    getter query_interface : Proc(ITargetEmbedding*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetEmbedding*, UInt32)
+    getter release : Proc(ITargetEmbedding*, UInt32)
+    getter get_target_frame : Proc(ITargetEmbedding*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_target_frame)
+    end
+  end
 
   @[Extern]
-  record ITargetEmbedding, lpVtbl : ITargetEmbeddingVtable* do
+  struct ITargetEmbedding
     GUID = LibC::GUID.new(0x548793c0_u32, 0x9e74_u16, 0x11cf_u16, StaticArray[0x96_u8, 0x55_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x3_u8, 0x49_u8, 0x23_u8])
+    getter lpVtbl : ITargetEmbeddingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetEmbedding*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1049,22 +1089,26 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITargetFramePrivVtable,
-    query_interface : Proc(ITargetFramePriv*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetFramePriv*, UInt32),
-    release : Proc(ITargetFramePriv*, UInt32),
-    find_frame_downwards : Proc(ITargetFramePriv*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_frame_in_context : Proc(ITargetFramePriv*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    on_child_frame_activate : Proc(ITargetFramePriv*, Void*, Win32cr::Foundation::HRESULT),
-    on_child_frame_deactivate : Proc(ITargetFramePriv*, Void*, Win32cr::Foundation::HRESULT),
-    navigate_hack : Proc(ITargetFramePriv*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    find_browser_by_index : Proc(ITargetFramePriv*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ITargetFramePrivVtable
+    getter query_interface : Proc(ITargetFramePriv*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetFramePriv*, UInt32)
+    getter release : Proc(ITargetFramePriv*, UInt32)
+    getter find_frame_downwards : Proc(ITargetFramePriv*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_frame_in_context : Proc(ITargetFramePriv*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter on_child_frame_activate : Proc(ITargetFramePriv*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_child_frame_deactivate : Proc(ITargetFramePriv*, Void*, Win32cr::Foundation::HRESULT)
+    getter navigate_hack : Proc(ITargetFramePriv*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter find_browser_by_index : Proc(ITargetFramePriv*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_frame_downwards, @find_frame_in_context, @on_child_frame_activate, @on_child_frame_deactivate, @navigate_hack, @find_browser_by_index)
+    end
+  end
 
   @[Extern]
-  record ITargetFramePriv, lpVtbl : ITargetFramePrivVtable* do
+  struct ITargetFramePriv
     GUID = LibC::GUID.new(0x9216e421_u32, 0x2bf5_u16, 0x11d0_u16, StaticArray[0x82_u8, 0xb4_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xc_u8, 0x29_u8, 0xc5_u8])
+    getter lpVtbl : ITargetFramePrivVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetFramePriv*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1096,23 +1140,27 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITargetFramePriv2Vtable,
-    query_interface : Proc(ITargetFramePriv2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetFramePriv2*, UInt32),
-    release : Proc(ITargetFramePriv2*, UInt32),
-    find_frame_downwards : Proc(ITargetFramePriv2*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    find_frame_in_context : Proc(ITargetFramePriv2*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    on_child_frame_activate : Proc(ITargetFramePriv2*, Void*, Win32cr::Foundation::HRESULT),
-    on_child_frame_deactivate : Proc(ITargetFramePriv2*, Void*, Win32cr::Foundation::HRESULT),
-    navigate_hack : Proc(ITargetFramePriv2*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    find_browser_by_index : Proc(ITargetFramePriv2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    aggregated_navigation2 : Proc(ITargetFramePriv2*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ITargetFramePriv2Vtable
+    getter query_interface : Proc(ITargetFramePriv2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetFramePriv2*, UInt32)
+    getter release : Proc(ITargetFramePriv2*, UInt32)
+    getter find_frame_downwards : Proc(ITargetFramePriv2*, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter find_frame_in_context : Proc(ITargetFramePriv2*, Win32cr::Foundation::PWSTR, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter on_child_frame_activate : Proc(ITargetFramePriv2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_child_frame_deactivate : Proc(ITargetFramePriv2*, Void*, Win32cr::Foundation::HRESULT)
+    getter navigate_hack : Proc(ITargetFramePriv2*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter find_browser_by_index : Proc(ITargetFramePriv2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter aggregated_navigation2 : Proc(ITargetFramePriv2*, UInt32, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_frame_downwards, @find_frame_in_context, @on_child_frame_activate, @on_child_frame_deactivate, @navigate_hack, @find_browser_by_index, @aggregated_navigation2)
+    end
+  end
 
   @[Extern]
-  record ITargetFramePriv2, lpVtbl : ITargetFramePriv2Vtable* do
+  struct ITargetFramePriv2
     GUID = LibC::GUID.new(0xb2c867e6_u32, 0x69d6_u16, 0x46f2_u16, StaticArray[0xa6_u8, 0x11_u8, 0xde_u8, 0xd9_u8, 0xa4_u8, 0xbd_u8, 0x7f_u8, 0xef_u8])
+    getter lpVtbl : ITargetFramePriv2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetFramePriv2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1147,18 +1195,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ISurfacePresenterFlipBufferVtable,
-    query_interface : Proc(ISurfacePresenterFlipBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISurfacePresenterFlipBuffer*, UInt32),
-    release : Proc(ISurfacePresenterFlipBuffer*, UInt32),
-    begin_draw : Proc(ISurfacePresenterFlipBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(ISurfacePresenterFlipBuffer*, Win32cr::Foundation::HRESULT)
-
+  struct ISurfacePresenterFlipBufferVtable
+    getter query_interface : Proc(ISurfacePresenterFlipBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISurfacePresenterFlipBuffer*, UInt32)
+    getter release : Proc(ISurfacePresenterFlipBuffer*, UInt32)
+    getter begin_draw : Proc(ISurfacePresenterFlipBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(ISurfacePresenterFlipBuffer*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw)
+    end
+  end
 
   @[Extern]
-  record ISurfacePresenterFlipBuffer, lpVtbl : ISurfacePresenterFlipBufferVtable* do
+  struct ISurfacePresenterFlipBuffer
     GUID = LibC::GUID.new(0xe43f4a08_u32, 0x8bbc_u16, 0x4665_u16, StaticArray[0xac_u8, 0x92_u8, 0xc5_u8, 0x5c_u8, 0xe6_u8, 0x1f_u8, 0xd7_u8, 0xe7_u8])
+    getter lpVtbl : ISurfacePresenterFlipBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISurfacePresenterFlipBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1178,18 +1230,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ISurfacePresenterFlipVtable,
-    query_interface : Proc(ISurfacePresenterFlip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISurfacePresenterFlip*, UInt32),
-    release : Proc(ISurfacePresenterFlip*, UInt32),
-    present : Proc(ISurfacePresenterFlip*, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(ISurfacePresenterFlip*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISurfacePresenterFlipVtable
+    getter query_interface : Proc(ISurfacePresenterFlip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISurfacePresenterFlip*, UInt32)
+    getter release : Proc(ISurfacePresenterFlip*, UInt32)
+    getter present : Proc(ISurfacePresenterFlip*, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(ISurfacePresenterFlip*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @present, @get_buffer)
+    end
+  end
 
   @[Extern]
-  record ISurfacePresenterFlip, lpVtbl : ISurfacePresenterFlipVtable* do
+  struct ISurfacePresenterFlip
     GUID = LibC::GUID.new(0x30510848_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ISurfacePresenterFlipVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISurfacePresenterFlip*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1209,17 +1265,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ISurfacePresenterFlip2Vtable,
-    query_interface : Proc(ISurfacePresenterFlip2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISurfacePresenterFlip2*, UInt32),
-    release : Proc(ISurfacePresenterFlip2*, UInt32),
-    set_rotation : Proc(ISurfacePresenterFlip2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT)
-
+  struct ISurfacePresenterFlip2Vtable
+    getter query_interface : Proc(ISurfacePresenterFlip2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISurfacePresenterFlip2*, UInt32)
+    getter release : Proc(ISurfacePresenterFlip2*, UInt32)
+    getter set_rotation : Proc(ISurfacePresenterFlip2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_rotation)
+    end
+  end
 
   @[Extern]
-  record ISurfacePresenterFlip2, lpVtbl : ISurfacePresenterFlip2Vtable* do
+  struct ISurfacePresenterFlip2
     GUID = LibC::GUID.new(0x30510865_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ISurfacePresenterFlip2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISurfacePresenterFlip2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1236,24 +1296,28 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IViewObjectPresentFlipSiteVtable,
-    query_interface : Proc(IViewObjectPresentFlipSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IViewObjectPresentFlipSite*, UInt32),
-    release : Proc(IViewObjectPresentFlipSite*, UInt32),
-    create_surface_presenter_flip : Proc(IViewObjectPresentFlipSite*, Void*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Web::MsHtml::VIEW_OBJECT_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    get_device_luid : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT),
-    enter_full_screen : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::HRESULT),
-    exit_full_screen : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::HRESULT),
-    is_full_screen : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_bounding_rect : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_metrics : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::POINT*, Win32cr::Foundation::SIZE*, Float32*, Float32*, Win32cr::Foundation::HRESULT),
-    get_full_screen_size : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
-
+  struct IViewObjectPresentFlipSiteVtable
+    getter query_interface : Proc(IViewObjectPresentFlipSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IViewObjectPresentFlipSite*, UInt32)
+    getter release : Proc(IViewObjectPresentFlipSite*, UInt32)
+    getter create_surface_presenter_flip : Proc(IViewObjectPresentFlipSite*, Void*, UInt32, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Web::MsHtml::VIEW_OBJECT_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_luid : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::LUID*, Win32cr::Foundation::HRESULT)
+    getter enter_full_screen : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::HRESULT)
+    getter exit_full_screen : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::HRESULT)
+    getter is_full_screen : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_bounding_rect : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_metrics : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::POINT*, Win32cr::Foundation::SIZE*, Float32*, Float32*, Win32cr::Foundation::HRESULT)
+    getter get_full_screen_size : Proc(IViewObjectPresentFlipSite*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_surface_presenter_flip, @get_device_luid, @enter_full_screen, @exit_full_screen, @is_full_screen, @get_bounding_rect, @get_metrics, @get_full_screen_size)
+    end
+  end
 
   @[Extern]
-  record IViewObjectPresentFlipSite, lpVtbl : IViewObjectPresentFlipSiteVtable* do
+  struct IViewObjectPresentFlipSite
     GUID = LibC::GUID.new(0x30510846_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IViewObjectPresentFlipSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IViewObjectPresentFlipSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1291,17 +1355,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IViewObjectPresentFlipSite2Vtable,
-    query_interface : Proc(IViewObjectPresentFlipSite2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IViewObjectPresentFlipSite2*, UInt32),
-    release : Proc(IViewObjectPresentFlipSite2*, UInt32),
-    get_rotation_for_current_output : Proc(IViewObjectPresentFlipSite2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT)
-
+  struct IViewObjectPresentFlipSite2Vtable
+    getter query_interface : Proc(IViewObjectPresentFlipSite2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IViewObjectPresentFlipSite2*, UInt32)
+    getter release : Proc(IViewObjectPresentFlipSite2*, UInt32)
+    getter get_rotation_for_current_output : Proc(IViewObjectPresentFlipSite2*, Win32cr::Graphics::Dxgi::Common::DXGI_MODE_ROTATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_rotation_for_current_output)
+    end
+  end
 
   @[Extern]
-  record IViewObjectPresentFlipSite2, lpVtbl : IViewObjectPresentFlipSite2Vtable* do
+  struct IViewObjectPresentFlipSite2
     GUID = LibC::GUID.new(0xaad0cbf1_u32, 0xe7fd_u16, 0x4f12_u16, StaticArray[0x89_u8, 0x2_u8, 0xc7_u8, 0x81_u8, 0x32_u8, 0xa8_u8, 0xe0_u8, 0x1d_u8])
+    getter lpVtbl : IViewObjectPresentFlipSite2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IViewObjectPresentFlipSite2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1318,19 +1386,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IViewObjectPresentFlipVtable,
-    query_interface : Proc(IViewObjectPresentFlip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IViewObjectPresentFlip*, UInt32),
-    release : Proc(IViewObjectPresentFlip*, UInt32),
-    notify_render : Proc(IViewObjectPresentFlip*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    render_object_to_bitmap : Proc(IViewObjectPresentFlip*, Void*, Win32cr::Foundation::HRESULT),
-    render_object_to_shared_buffer : Proc(IViewObjectPresentFlip*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IViewObjectPresentFlipVtable
+    getter query_interface : Proc(IViewObjectPresentFlip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IViewObjectPresentFlip*, UInt32)
+    getter release : Proc(IViewObjectPresentFlip*, UInt32)
+    getter notify_render : Proc(IViewObjectPresentFlip*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter render_object_to_bitmap : Proc(IViewObjectPresentFlip*, Void*, Win32cr::Foundation::HRESULT)
+    getter render_object_to_shared_buffer : Proc(IViewObjectPresentFlip*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify_render, @render_object_to_bitmap, @render_object_to_shared_buffer)
+    end
+  end
 
   @[Extern]
-  record IViewObjectPresentFlip, lpVtbl : IViewObjectPresentFlipVtable* do
+  struct IViewObjectPresentFlip
     GUID = LibC::GUID.new(0x30510847_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IViewObjectPresentFlipVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IViewObjectPresentFlip*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1353,17 +1425,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IViewObjectPresentFlip2Vtable,
-    query_interface : Proc(IViewObjectPresentFlip2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IViewObjectPresentFlip2*, UInt32),
-    release : Proc(IViewObjectPresentFlip2*, UInt32),
-    notify_leaving_view : Proc(IViewObjectPresentFlip2*, Win32cr::Foundation::HRESULT)
-
+  struct IViewObjectPresentFlip2Vtable
+    getter query_interface : Proc(IViewObjectPresentFlip2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IViewObjectPresentFlip2*, UInt32)
+    getter release : Proc(IViewObjectPresentFlip2*, UInt32)
+    getter notify_leaving_view : Proc(IViewObjectPresentFlip2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify_leaving_view)
+    end
+  end
 
   @[Extern]
-  record IViewObjectPresentFlip2, lpVtbl : IViewObjectPresentFlip2Vtable* do
+  struct IViewObjectPresentFlip2
     GUID = LibC::GUID.new(0x30510856_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IViewObjectPresentFlip2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IViewObjectPresentFlip2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1380,18 +1456,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IActiveXUIHandlerSite2Vtable,
-    query_interface : Proc(IActiveXUIHandlerSite2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveXUIHandlerSite2*, UInt32),
-    release : Proc(IActiveXUIHandlerSite2*, UInt32),
-    add_suspension_exemption : Proc(IActiveXUIHandlerSite2*, UInt64*, Win32cr::Foundation::HRESULT),
-    remove_suspension_exemption : Proc(IActiveXUIHandlerSite2*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IActiveXUIHandlerSite2Vtable
+    getter query_interface : Proc(IActiveXUIHandlerSite2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveXUIHandlerSite2*, UInt32)
+    getter release : Proc(IActiveXUIHandlerSite2*, UInt32)
+    getter add_suspension_exemption : Proc(IActiveXUIHandlerSite2*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter remove_suspension_exemption : Proc(IActiveXUIHandlerSite2*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_suspension_exemption, @remove_suspension_exemption)
+    end
+  end
 
   @[Extern]
-  record IActiveXUIHandlerSite2, lpVtbl : IActiveXUIHandlerSite2Vtable* do
+  struct IActiveXUIHandlerSite2
     GUID = LibC::GUID.new(0x7e3707b2_u32, 0xd087_u16, 0x4542_u16, StaticArray[0xac_u8, 0x1f_u8, 0xa0_u8, 0xd2_u8, 0xfc_u8, 0xd0_u8, 0x80_u8, 0xfd_u8])
+    getter lpVtbl : IActiveXUIHandlerSite2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveXUIHandlerSite2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1411,17 +1491,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ICaretPositionProviderVtable,
-    query_interface : Proc(ICaretPositionProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICaretPositionProvider*, UInt32),
-    release : Proc(ICaretPositionProvider*, UInt32),
-    get_caret_position : Proc(ICaretPositionProvider*, Win32cr::Foundation::POINT*, Float32*, Win32cr::Foundation::HRESULT)
-
+  struct ICaretPositionProviderVtable
+    getter query_interface : Proc(ICaretPositionProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICaretPositionProvider*, UInt32)
+    getter release : Proc(ICaretPositionProvider*, UInt32)
+    getter get_caret_position : Proc(ICaretPositionProvider*, Win32cr::Foundation::POINT*, Float32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_caret_position)
+    end
+  end
 
   @[Extern]
-  record ICaretPositionProvider, lpVtbl : ICaretPositionProviderVtable* do
+  struct ICaretPositionProvider
     GUID = LibC::GUID.new(0x58da43a2_u32, 0x108e_u16, 0x4d5b_u16, StaticArray[0x9f_u8, 0x75_u8, 0xe5_u8, 0xf7_u8, 0x4f_u8, 0x93_u8, 0xff_u8, 0xf5_u8])
+    getter lpVtbl : ICaretPositionProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICaretPositionProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1438,17 +1522,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITridentTouchInputVtable,
-    query_interface : Proc(ITridentTouchInput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITridentTouchInput*, UInt32),
-    release : Proc(ITridentTouchInput*, UInt32),
-    on_pointer_message : Proc(ITridentTouchInput*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ITridentTouchInputVtable
+    getter query_interface : Proc(ITridentTouchInput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITridentTouchInput*, UInt32)
+    getter release : Proc(ITridentTouchInput*, UInt32)
+    getter on_pointer_message : Proc(ITridentTouchInput*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_pointer_message)
+    end
+  end
 
   @[Extern]
-  record ITridentTouchInput, lpVtbl : ITridentTouchInputVtable* do
+  struct ITridentTouchInput
     GUID = LibC::GUID.new(0x30510850_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ITridentTouchInputVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITridentTouchInput*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1465,18 +1553,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITridentTouchInputSiteVtable,
-    query_interface : Proc(ITridentTouchInputSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITridentTouchInputSite*, UInt32),
-    release : Proc(ITridentTouchInputSite*, UInt32),
-    set_manipulation_mode : Proc(ITridentTouchInputSite*, Win32cr::Web::MsHtml::Stylemstouchaction, Win32cr::Foundation::HRESULT),
-    zoom_to_point : Proc(ITridentTouchInputSite*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ITridentTouchInputSiteVtable
+    getter query_interface : Proc(ITridentTouchInputSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITridentTouchInputSite*, UInt32)
+    getter release : Proc(ITridentTouchInputSite*, UInt32)
+    getter set_manipulation_mode : Proc(ITridentTouchInputSite*, Win32cr::Web::MsHtml::Stylemstouchaction, Win32cr::Foundation::HRESULT)
+    getter zoom_to_point : Proc(ITridentTouchInputSite*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_manipulation_mode, @zoom_to_point)
+    end
+  end
 
   @[Extern]
-  record ITridentTouchInputSite, lpVtbl : ITridentTouchInputSiteVtable* do
+  struct ITridentTouchInputSite
     GUID = LibC::GUID.new(0x30510849_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ITridentTouchInputSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITridentTouchInputSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1496,18 +1588,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IMediaActivityNotifySiteVtable,
-    query_interface : Proc(IMediaActivityNotifySite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaActivityNotifySite*, UInt32),
-    release : Proc(IMediaActivityNotifySite*, UInt32),
-    on_media_activity_started : Proc(IMediaActivityNotifySite*, Win32cr::Web::InternetExplorer::MEDIA_ACTIVITY_NOTIFY_TYPE, Win32cr::Foundation::HRESULT),
-    on_media_activity_stopped : Proc(IMediaActivityNotifySite*, Win32cr::Web::InternetExplorer::MEDIA_ACTIVITY_NOTIFY_TYPE, Win32cr::Foundation::HRESULT)
-
+  struct IMediaActivityNotifySiteVtable
+    getter query_interface : Proc(IMediaActivityNotifySite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaActivityNotifySite*, UInt32)
+    getter release : Proc(IMediaActivityNotifySite*, UInt32)
+    getter on_media_activity_started : Proc(IMediaActivityNotifySite*, Win32cr::Web::InternetExplorer::MEDIA_ACTIVITY_NOTIFY_TYPE, Win32cr::Foundation::HRESULT)
+    getter on_media_activity_stopped : Proc(IMediaActivityNotifySite*, Win32cr::Web::InternetExplorer::MEDIA_ACTIVITY_NOTIFY_TYPE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_media_activity_started, @on_media_activity_stopped)
+    end
+  end
 
   @[Extern]
-  record IMediaActivityNotifySite, lpVtbl : IMediaActivityNotifySiteVtable* do
+  struct IMediaActivityNotifySite
     GUID = LibC::GUID.new(0x8165cfef_u32, 0x179d_u16, 0x46c2_u16, StaticArray[0xbc_u8, 0x71_u8, 0x3f_u8, 0xa7_u8, 0x26_u8, 0xdc_u8, 0x1f_u8, 0x8d_u8])
+    getter lpVtbl : IMediaActivityNotifySiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaActivityNotifySite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1527,19 +1623,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IAudioSessionSiteVtable,
-    query_interface : Proc(IAudioSessionSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioSessionSite*, UInt32),
-    release : Proc(IAudioSessionSite*, UInt32),
-    get_audio_session_guid : Proc(IAudioSessionSite*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    on_audio_stream_created : Proc(IAudioSessionSite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_audio_stream_destroyed : Proc(IAudioSessionSite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAudioSessionSiteVtable
+    getter query_interface : Proc(IAudioSessionSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioSessionSite*, UInt32)
+    getter release : Proc(IAudioSessionSite*, UInt32)
+    getter get_audio_session_guid : Proc(IAudioSessionSite*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter on_audio_stream_created : Proc(IAudioSessionSite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_audio_stream_destroyed : Proc(IAudioSessionSite*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_audio_session_guid, @on_audio_stream_created, @on_audio_stream_destroyed)
+    end
+  end
 
   @[Extern]
-  record IAudioSessionSite, lpVtbl : IAudioSessionSiteVtable* do
+  struct IAudioSessionSite
     GUID = LibC::GUID.new(0xd7d8b684_u32, 0xd02d_u16, 0x4517_u16, StaticArray[0xb6_u8, 0xb7_u8, 0x19_u8, 0xe3_u8, 0xdf_u8, 0xe2_u8, 0x9c_u8, 0x45_u8])
+    getter lpVtbl : IAudioSessionSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioSessionSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1562,17 +1662,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IPrintTaskRequestHandlerVtable,
-    query_interface : Proc(IPrintTaskRequestHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrintTaskRequestHandler*, UInt32),
-    release : Proc(IPrintTaskRequestHandler*, UInt32),
-    handle_print_task_request : Proc(IPrintTaskRequestHandler*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPrintTaskRequestHandlerVtable
+    getter query_interface : Proc(IPrintTaskRequestHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrintTaskRequestHandler*, UInt32)
+    getter release : Proc(IPrintTaskRequestHandler*, UInt32)
+    getter handle_print_task_request : Proc(IPrintTaskRequestHandler*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_print_task_request)
+    end
+  end
 
   @[Extern]
-  record IPrintTaskRequestHandler, lpVtbl : IPrintTaskRequestHandlerVtable* do
+  struct IPrintTaskRequestHandler
     GUID = LibC::GUID.new(0x191cd340_u32, 0xcf36_u16, 0x44ff_u16, StaticArray[0xbd_u8, 0x53_u8, 0xd1_u8, 0xb7_u8, 0x1_u8, 0x79_u8, 0x9d_u8, 0x9b_u8])
+    getter lpVtbl : IPrintTaskRequestHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrintTaskRequestHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1589,17 +1693,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IPrintTaskRequestFactoryVtable,
-    query_interface : Proc(IPrintTaskRequestFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrintTaskRequestFactory*, UInt32),
-    release : Proc(IPrintTaskRequestFactory*, UInt32),
-    create_print_task_request : Proc(IPrintTaskRequestFactory*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPrintTaskRequestFactoryVtable
+    getter query_interface : Proc(IPrintTaskRequestFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrintTaskRequestFactory*, UInt32)
+    getter release : Proc(IPrintTaskRequestFactory*, UInt32)
+    getter create_print_task_request : Proc(IPrintTaskRequestFactory*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_print_task_request)
+    end
+  end
 
   @[Extern]
-  record IPrintTaskRequestFactory, lpVtbl : IPrintTaskRequestFactoryVtable* do
+  struct IPrintTaskRequestFactory
     GUID = LibC::GUID.new(0xbb516745_u32, 0x8c34_u16, 0x4f8b_u16, StaticArray[0x96_u8, 0x5_u8, 0x68_u8, 0x4d_u8, 0xcb_u8, 0x14_u8, 0x4b_u8, 0xe5_u8])
+    getter lpVtbl : IPrintTaskRequestFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrintTaskRequestFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1616,18 +1724,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IScrollableContextMenuVtable,
-    query_interface : Proc(IScrollableContextMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScrollableContextMenu*, UInt32),
-    release : Proc(IScrollableContextMenu*, UInt32),
-    add_item : Proc(IScrollableContextMenu*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    show_modal : Proc(IScrollableContextMenu*, Int32, Int32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IScrollableContextMenuVtable
+    getter query_interface : Proc(IScrollableContextMenu*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScrollableContextMenu*, UInt32)
+    getter release : Proc(IScrollableContextMenu*, UInt32)
+    getter add_item : Proc(IScrollableContextMenu*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter show_modal : Proc(IScrollableContextMenu*, Int32, Int32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_item, @show_modal)
+    end
+  end
 
   @[Extern]
-  record IScrollableContextMenu, lpVtbl : IScrollableContextMenuVtable* do
+  struct IScrollableContextMenu
     GUID = LibC::GUID.new(0x30510854_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IScrollableContextMenuVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScrollableContextMenu*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1647,20 +1759,24 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IScrollableContextMenu2Vtable,
-    query_interface : Proc(IScrollableContextMenu2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IScrollableContextMenu2*, UInt32),
-    release : Proc(IScrollableContextMenu2*, UInt32),
-    add_item : Proc(IScrollableContextMenu2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    show_modal : Proc(IScrollableContextMenu2*, Int32, Int32, UInt32*, Win32cr::Foundation::HRESULT),
-    add_separator : Proc(IScrollableContextMenu2*, Win32cr::Foundation::HRESULT),
-    set_placement : Proc(IScrollableContextMenu2*, Win32cr::Web::InternetExplorer::SCROLLABLECONTEXTMENU_PLACEMENT, Win32cr::Foundation::HRESULT)
-
+  struct IScrollableContextMenu2Vtable
+    getter query_interface : Proc(IScrollableContextMenu2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IScrollableContextMenu2*, UInt32)
+    getter release : Proc(IScrollableContextMenu2*, UInt32)
+    getter add_item : Proc(IScrollableContextMenu2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter show_modal : Proc(IScrollableContextMenu2*, Int32, Int32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_separator : Proc(IScrollableContextMenu2*, Win32cr::Foundation::HRESULT)
+    getter set_placement : Proc(IScrollableContextMenu2*, Win32cr::Web::InternetExplorer::SCROLLABLECONTEXTMENU_PLACEMENT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_item, @show_modal, @add_separator, @set_placement)
+    end
+  end
 
   @[Extern]
-  record IScrollableContextMenu2, lpVtbl : IScrollableContextMenu2Vtable* do
+  struct IScrollableContextMenu2
     GUID = LibC::GUID.new(0xf77e9056_u32, 0x8674_u16, 0x4936_u16, StaticArray[0x92_u8, 0x4c_u8, 0xe_u8, 0x4a_u8, 0x6_u8, 0xfa_u8, 0x63_u8, 0x4a_u8])
+    getter lpVtbl : IScrollableContextMenu2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IScrollableContextMenu2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1686,18 +1802,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IActiveXUIHandlerSiteVtable,
-    query_interface : Proc(IActiveXUIHandlerSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveXUIHandlerSite*, UInt32),
-    release : Proc(IActiveXUIHandlerSite*, UInt32),
-    create_scrollable_context_menu : Proc(IActiveXUIHandlerSite*, Void**, Win32cr::Foundation::HRESULT),
-    pick_file_and_get_result : Proc(IActiveXUIHandlerSite*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IActiveXUIHandlerSiteVtable
+    getter query_interface : Proc(IActiveXUIHandlerSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveXUIHandlerSite*, UInt32)
+    getter release : Proc(IActiveXUIHandlerSite*, UInt32)
+    getter create_scrollable_context_menu : Proc(IActiveXUIHandlerSite*, Void**, Win32cr::Foundation::HRESULT)
+    getter pick_file_and_get_result : Proc(IActiveXUIHandlerSite*, Void*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_scrollable_context_menu, @pick_file_and_get_result)
+    end
+  end
 
   @[Extern]
-  record IActiveXUIHandlerSite, lpVtbl : IActiveXUIHandlerSiteVtable* do
+  struct IActiveXUIHandlerSite
     GUID = LibC::GUID.new(0x30510853_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IActiveXUIHandlerSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveXUIHandlerSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1717,17 +1837,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IActiveXUIHandlerSite3Vtable,
-    query_interface : Proc(IActiveXUIHandlerSite3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IActiveXUIHandlerSite3*, UInt32),
-    release : Proc(IActiveXUIHandlerSite3*, UInt32),
-    message_box_w : Proc(IActiveXUIHandlerSite3*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IActiveXUIHandlerSite3Vtable
+    getter query_interface : Proc(IActiveXUIHandlerSite3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IActiveXUIHandlerSite3*, UInt32)
+    getter release : Proc(IActiveXUIHandlerSite3*, UInt32)
+    getter message_box_w : Proc(IActiveXUIHandlerSite3*, Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @message_box_w)
+    end
+  end
 
   @[Extern]
-  record IActiveXUIHandlerSite3, lpVtbl : IActiveXUIHandlerSite3Vtable* do
+  struct IActiveXUIHandlerSite3
     GUID = LibC::GUID.new(0x7904009a_u32, 0x1238_u16, 0x47f4_u16, StaticArray[0x90_u8, 0x1c_u8, 0x87_u8, 0x13_u8, 0x75_u8, 0xc3_u8, 0x46_u8, 0x8_u8])
+    getter lpVtbl : IActiveXUIHandlerSite3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IActiveXUIHandlerSite3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1744,21 +1868,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IEnumManagerFramesVtable,
-    query_interface : Proc(IEnumManagerFrames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumManagerFrames*, UInt32),
-    release : Proc(IEnumManagerFrames*, UInt32),
-    next__ : Proc(IEnumManagerFrames*, UInt32, Win32cr::Foundation::HWND**, UInt32*, Win32cr::Foundation::HRESULT),
-    count : Proc(IEnumManagerFrames*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumManagerFrames*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumManagerFrames*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumManagerFrames*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumManagerFramesVtable
+    getter query_interface : Proc(IEnumManagerFrames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumManagerFrames*, UInt32)
+    getter release : Proc(IEnumManagerFrames*, UInt32)
+    getter next__ : Proc(IEnumManagerFrames*, UInt32, Win32cr::Foundation::HWND**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter count : Proc(IEnumManagerFrames*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumManagerFrames*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumManagerFrames*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumManagerFrames*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @count, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumManagerFrames, lpVtbl : IEnumManagerFramesVtable* do
+  struct IEnumManagerFrames
     GUID = LibC::GUID.new(0x3caa826a_u32, 0x9b1f_u16, 0x4a79_u16, StaticArray[0xbc_u8, 0x81_u8, 0xf0_u8, 0x43_u8, 0xd_u8, 0xed_u8, 0x16_u8, 0x48_u8])
+    getter lpVtbl : IEnumManagerFramesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumManagerFrames*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1787,17 +1915,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IInternetExplorerManagerVtable,
-    query_interface : Proc(IInternetExplorerManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetExplorerManager*, UInt32),
-    release : Proc(IInternetExplorerManager*, UInt32),
-    create_object : Proc(IInternetExplorerManager*, UInt32, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInternetExplorerManagerVtable
+    getter query_interface : Proc(IInternetExplorerManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetExplorerManager*, UInt32)
+    getter release : Proc(IInternetExplorerManager*, UInt32)
+    getter create_object : Proc(IInternetExplorerManager*, UInt32, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_object)
+    end
+  end
 
   @[Extern]
-  record IInternetExplorerManager, lpVtbl : IInternetExplorerManagerVtable* do
+  struct IInternetExplorerManager
     GUID = LibC::GUID.new(0xacc84351_u32, 0x4ff_u16, 0x44f9_u16, StaticArray[0xb2_u8, 0x3f_u8, 0x65_u8, 0x5e_u8, 0xd1_u8, 0x68_u8, 0xc6_u8, 0xd5_u8])
+    getter lpVtbl : IInternetExplorerManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetExplorerManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1814,17 +1946,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IInternetExplorerManager2Vtable,
-    query_interface : Proc(IInternetExplorerManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInternetExplorerManager2*, UInt32),
-    release : Proc(IInternetExplorerManager2*, UInt32),
-    enum_frame_windows : Proc(IInternetExplorerManager2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInternetExplorerManager2Vtable
+    getter query_interface : Proc(IInternetExplorerManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInternetExplorerManager2*, UInt32)
+    getter release : Proc(IInternetExplorerManager2*, UInt32)
+    getter enum_frame_windows : Proc(IInternetExplorerManager2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enum_frame_windows)
+    end
+  end
 
   @[Extern]
-  record IInternetExplorerManager2, lpVtbl : IInternetExplorerManager2Vtable* do
+  struct IInternetExplorerManager2
     GUID = LibC::GUID.new(0xdfbb5136_u32, 0x9259_u16, 0x4895_u16, StaticArray[0xb4_u8, 0xa7_u8, 0xc1_u8, 0x93_u8, 0x44_u8, 0x29_u8, 0x91_u8, 0x9a_u8])
+    getter lpVtbl : IInternetExplorerManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInternetExplorerManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1841,23 +1977,27 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IIEWebDriverSiteVtable,
-    query_interface : Proc(IIEWebDriverSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIEWebDriverSite*, UInt32),
-    release : Proc(IIEWebDriverSite*, UInt32),
-    get_type_info_count : Proc(IIEWebDriverSite*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IIEWebDriverSite*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IIEWebDriverSite*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IIEWebDriverSite*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    window_operation : Proc(IIEWebDriverSite*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    detach_webdriver : Proc(IIEWebDriverSite*, Void*, Win32cr::Foundation::HRESULT),
-    get_capability_value : Proc(IIEWebDriverSite*, Void*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IIEWebDriverSiteVtable
+    getter query_interface : Proc(IIEWebDriverSite*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIEWebDriverSite*, UInt32)
+    getter release : Proc(IIEWebDriverSite*, UInt32)
+    getter get_type_info_count : Proc(IIEWebDriverSite*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IIEWebDriverSite*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IIEWebDriverSite*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IIEWebDriverSite*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter window_operation : Proc(IIEWebDriverSite*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter detach_webdriver : Proc(IIEWebDriverSite*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_capability_value : Proc(IIEWebDriverSite*, Void*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @window_operation, @detach_webdriver, @get_capability_value)
+    end
+  end
 
   @[Extern]
-  record IIEWebDriverSite, lpVtbl : IIEWebDriverSiteVtable* do
+  struct IIEWebDriverSite
     GUID = LibC::GUID.new(0xffb84444_u32, 0x453d_u16, 0x4fbc_u16, StaticArray[0x9f_u8, 0x9d_u8, 0x8d_u8, 0xb5_u8, 0xc4_u8, 0x71_u8, 0xec_u8, 0x75_u8])
+    getter lpVtbl : IIEWebDriverSiteVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIEWebDriverSite*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1892,21 +2032,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IIEWebDriverManagerVtable,
-    query_interface : Proc(IIEWebDriverManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIEWebDriverManager*, UInt32),
-    release : Proc(IIEWebDriverManager*, UInt32),
-    get_type_info_count : Proc(IIEWebDriverManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IIEWebDriverManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IIEWebDriverManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IIEWebDriverManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    execute_command : Proc(IIEWebDriverManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IIEWebDriverManagerVtable
+    getter query_interface : Proc(IIEWebDriverManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIEWebDriverManager*, UInt32)
+    getter release : Proc(IIEWebDriverManager*, UInt32)
+    getter get_type_info_count : Proc(IIEWebDriverManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IIEWebDriverManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IIEWebDriverManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IIEWebDriverManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter execute_command : Proc(IIEWebDriverManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @execute_command)
+    end
+  end
 
   @[Extern]
-  record IIEWebDriverManager, lpVtbl : IIEWebDriverManagerVtable* do
+  struct IIEWebDriverManager
     GUID = LibC::GUID.new(0xbd1dc630_u32, 0x6590_u16, 0x4ca2_u16, StaticArray[0xa2_u8, 0x93_u8, 0x6b_u8, 0xc7_u8, 0x2b_u8, 0x24_u8, 0x38_u8, 0xd8_u8])
+    getter lpVtbl : IIEWebDriverManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIEWebDriverManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1935,16 +2079,20 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IPeerFactoryVtable,
-    query_interface : Proc(IPeerFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPeerFactory*, UInt32),
-    release : Proc(IPeerFactory*, UInt32)
-
+  struct IPeerFactoryVtable
+    getter query_interface : Proc(IPeerFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPeerFactory*, UInt32)
+    getter release : Proc(IPeerFactory*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IPeerFactory, lpVtbl : IPeerFactoryVtable* do
+  struct IPeerFactory
     GUID = LibC::GUID.new(0x6663f9d3_u32, 0xb482_u16, 0x11d1_u16, StaticArray[0x89_u8, 0xc6_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xbf_u8, 0xc4_u8])
+    getter lpVtbl : IPeerFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPeerFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1958,23 +2106,27 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IHomePageVtable,
-    query_interface : Proc(IHomePage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHomePage*, UInt32),
-    release : Proc(IHomePage*, UInt32),
-    get_type_info_count : Proc(IHomePage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IHomePage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IHomePage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IHomePage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    navigateHomePage : Proc(IHomePage*, Win32cr::Foundation::HRESULT),
-    setHomePage : Proc(IHomePage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    isHomePage : Proc(IHomePage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IHomePageVtable
+    getter query_interface : Proc(IHomePage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHomePage*, UInt32)
+    getter release : Proc(IHomePage*, UInt32)
+    getter get_type_info_count : Proc(IHomePage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IHomePage*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IHomePage*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IHomePage*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter navigateHomePage : Proc(IHomePage*, Win32cr::Foundation::HRESULT)
+    getter setHomePage : Proc(IHomePage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter isHomePage : Proc(IHomePage*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @navigateHomePage, @setHomePage, @isHomePage)
+    end
+  end
 
   @[Extern]
-  record IHomePage, lpVtbl : IHomePageVtable* do
+  struct IHomePage
     GUID = LibC::GUID.new(0x766bf2af_u32, 0xd650_u16, 0x11d1_u16, StaticArray[0x98_u8, 0x11_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x1d_u8, 0x2e_u8])
+    getter lpVtbl : IHomePageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHomePage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2009,22 +2161,26 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IIntelliFormsVtable,
-    query_interface : Proc(IIntelliForms*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIntelliForms*, UInt32),
-    release : Proc(IIntelliForms*, UInt32),
-    get_type_info_count : Proc(IIntelliForms*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IIntelliForms*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IIntelliForms*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IIntelliForms*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_enabled : Proc(IIntelliForms*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enabled : Proc(IIntelliForms*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IIntelliFormsVtable
+    getter query_interface : Proc(IIntelliForms*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIntelliForms*, UInt32)
+    getter release : Proc(IIntelliForms*, UInt32)
+    getter get_type_info_count : Proc(IIntelliForms*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IIntelliForms*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IIntelliForms*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IIntelliForms*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_enabled : Proc(IIntelliForms*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enabled : Proc(IIntelliForms*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_enabled, @put_enabled)
+    end
+  end
 
   @[Extern]
-  record IIntelliForms, lpVtbl : IIntelliFormsVtable* do
+  struct IIntelliForms
     GUID = LibC::GUID.new(0x9b9f68e6_u32, 0x1aaa_u16, 0x11d2_u16, StaticArray[0xbc_u8, 0xa5_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x29_u8, 0xdb_u8])
+    getter lpVtbl : IIntelliFormsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIntelliForms*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2056,23 +2212,27 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IwfoldersVtable,
-    query_interface : Proc(Iwfolders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(Iwfolders*, UInt32),
-    release : Proc(Iwfolders*, UInt32),
-    get_type_info_count : Proc(Iwfolders*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(Iwfolders*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(Iwfolders*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(Iwfolders*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    navigate : Proc(Iwfolders*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    navigateFrame : Proc(Iwfolders*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    navigateNoSite : Proc(Iwfolders*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IwfoldersVtable
+    getter query_interface : Proc(Iwfolders*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(Iwfolders*, UInt32)
+    getter release : Proc(Iwfolders*, UInt32)
+    getter get_type_info_count : Proc(Iwfolders*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(Iwfolders*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(Iwfolders*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(Iwfolders*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter navigate : Proc(Iwfolders*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter navigateFrame : Proc(Iwfolders*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter navigateNoSite : Proc(Iwfolders*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @navigate, @navigateFrame, @navigateNoSite)
+    end
+  end
 
   @[Extern]
-  record Iwfolders, lpVtbl : IwfoldersVtable* do
+  struct Iwfolders
     GUID = LibC::GUID.new(0xbae31f98_u32, 0x1b81_u16, 0x11d2_u16, StaticArray[0xa9_u8, 0x7a_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xcb_u8, 0x2_u8])
+    getter lpVtbl : IwfoldersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : Iwfolders*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2107,21 +2267,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IAnchorClickVtable,
-    query_interface : Proc(IAnchorClick*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAnchorClick*, UInt32),
-    release : Proc(IAnchorClick*, UInt32),
-    get_type_info_count : Proc(IAnchorClick*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAnchorClick*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAnchorClick*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAnchorClick*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    proc_on_click : Proc(IAnchorClick*, Win32cr::Foundation::HRESULT)
-
+  struct IAnchorClickVtable
+    getter query_interface : Proc(IAnchorClick*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAnchorClick*, UInt32)
+    getter release : Proc(IAnchorClick*, UInt32)
+    getter get_type_info_count : Proc(IAnchorClick*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAnchorClick*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAnchorClick*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAnchorClick*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter proc_on_click : Proc(IAnchorClick*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @proc_on_click)
+    end
+  end
 
   @[Extern]
-  record IAnchorClick, lpVtbl : IAnchorClickVtable* do
+  struct IAnchorClick
     GUID = LibC::GUID.new(0x13d5413b_u32, 0x33b9_u16, 0x11d2_u16, StaticArray[0x95_u8, 0xa7_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8e_u8, 0xcb_u8, 0x2_u8])
+    getter lpVtbl : IAnchorClickVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAnchorClick*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2150,28 +2314,32 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IHTMLUserDataOMVtable,
-    query_interface : Proc(IHTMLUserDataOM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHTMLUserDataOM*, UInt32),
-    release : Proc(IHTMLUserDataOM*, UInt32),
-    get_type_info_count : Proc(IHTMLUserDataOM*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IHTMLUserDataOM*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IHTMLUserDataOM*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IHTMLUserDataOM*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_XMLDocument : Proc(IHTMLUserDataOM*, Void**, Win32cr::Foundation::HRESULT),
-    save : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    load : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getAttribute : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    setAttribute : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    removeAttribute : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    put_expires : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_expires : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IHTMLUserDataOMVtable
+    getter query_interface : Proc(IHTMLUserDataOM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHTMLUserDataOM*, UInt32)
+    getter release : Proc(IHTMLUserDataOM*, UInt32)
+    getter get_type_info_count : Proc(IHTMLUserDataOM*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IHTMLUserDataOM*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IHTMLUserDataOM*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IHTMLUserDataOM*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_XMLDocument : Proc(IHTMLUserDataOM*, Void**, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getAttribute : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter setAttribute : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter removeAttribute : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter put_expires : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_expires : Proc(IHTMLUserDataOM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_XMLDocument, @save, @load, @getAttribute, @setAttribute, @removeAttribute, @put_expires, @get_expires)
+    end
+  end
 
   @[Extern]
-  record IHTMLUserDataOM, lpVtbl : IHTMLUserDataOMVtable* do
+  struct IHTMLUserDataOM
     GUID = LibC::GUID.new(0x3050f48f_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IHTMLUserDataOMVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHTMLUserDataOM*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2221,24 +2389,28 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IHTMLPersistDataOMVtable,
-    query_interface : Proc(IHTMLPersistDataOM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHTMLPersistDataOM*, UInt32),
-    release : Proc(IHTMLPersistDataOM*, UInt32),
-    get_type_info_count : Proc(IHTMLPersistDataOM*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IHTMLPersistDataOM*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IHTMLPersistDataOM*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IHTMLPersistDataOM*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_XMLDocument : Proc(IHTMLPersistDataOM*, Void**, Win32cr::Foundation::HRESULT),
-    getAttribute : Proc(IHTMLPersistDataOM*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    setAttribute : Proc(IHTMLPersistDataOM*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    removeAttribute : Proc(IHTMLPersistDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IHTMLPersistDataOMVtable
+    getter query_interface : Proc(IHTMLPersistDataOM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHTMLPersistDataOM*, UInt32)
+    getter release : Proc(IHTMLPersistDataOM*, UInt32)
+    getter get_type_info_count : Proc(IHTMLPersistDataOM*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IHTMLPersistDataOM*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IHTMLPersistDataOM*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IHTMLPersistDataOM*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_XMLDocument : Proc(IHTMLPersistDataOM*, Void**, Win32cr::Foundation::HRESULT)
+    getter getAttribute : Proc(IHTMLPersistDataOM*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter setAttribute : Proc(IHTMLPersistDataOM*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter removeAttribute : Proc(IHTMLPersistDataOM*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_XMLDocument, @getAttribute, @setAttribute, @removeAttribute)
+    end
+  end
 
   @[Extern]
-  record IHTMLPersistDataOM, lpVtbl : IHTMLPersistDataOMVtable* do
+  struct IHTMLPersistDataOM
     GUID = LibC::GUID.new(0x3050f4c0_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IHTMLPersistDataOMVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHTMLPersistDataOM*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2276,19 +2448,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IHTMLPersistDataVtable,
-    query_interface : Proc(IHTMLPersistData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHTMLPersistData*, UInt32),
-    release : Proc(IHTMLPersistData*, UInt32),
-    save : Proc(IHTMLPersistData*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    load : Proc(IHTMLPersistData*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    queryType : Proc(IHTMLPersistData*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IHTMLPersistDataVtable
+    getter query_interface : Proc(IHTMLPersistData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHTMLPersistData*, UInt32)
+    getter release : Proc(IHTMLPersistData*, UInt32)
+    getter save : Proc(IHTMLPersistData*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IHTMLPersistData*, Void*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter queryType : Proc(IHTMLPersistData*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @save, @load, @queryType)
+    end
+  end
 
   @[Extern]
-  record IHTMLPersistData, lpVtbl : IHTMLPersistDataVtable* do
+  struct IHTMLPersistData
     GUID = LibC::GUID.new(0x3050f4c5_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IHTMLPersistDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHTMLPersistData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2311,21 +2487,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IDownloadBehaviorVtable,
-    query_interface : Proc(IDownloadBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadBehavior*, UInt32),
-    release : Proc(IDownloadBehavior*, UInt32),
-    get_type_info_count : Proc(IDownloadBehavior*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDownloadBehavior*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDownloadBehavior*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDownloadBehavior*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    startDownload : Proc(IDownloadBehavior*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadBehaviorVtable
+    getter query_interface : Proc(IDownloadBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadBehavior*, UInt32)
+    getter release : Proc(IDownloadBehavior*, UInt32)
+    getter get_type_info_count : Proc(IDownloadBehavior*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDownloadBehavior*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDownloadBehavior*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDownloadBehavior*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter startDownload : Proc(IDownloadBehavior*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @startDownload)
+    end
+  end
 
   @[Extern]
-  record IDownloadBehavior, lpVtbl : IDownloadBehaviorVtable* do
+  struct IDownloadBehavior
     GUID = LibC::GUID.new(0x3050f5bd_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IDownloadBehaviorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadBehavior*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2354,31 +2534,35 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ILayoutRectVtable,
-    query_interface : Proc(ILayoutRect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ILayoutRect*, UInt32),
-    release : Proc(ILayoutRect*, UInt32),
-    get_type_info_count : Proc(ILayoutRect*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ILayoutRect*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ILayoutRect*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ILayoutRect*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_nextRect : Proc(ILayoutRect*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_nextRect : Proc(ILayoutRect*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_contentSrc : Proc(ILayoutRect*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_contentSrc : Proc(ILayoutRect*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    put_honorPageBreaks : Proc(ILayoutRect*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_honorPageBreaks : Proc(ILayoutRect*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_honorPageRules : Proc(ILayoutRect*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_honorPageRules : Proc(ILayoutRect*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_nextRectElement : Proc(ILayoutRect*, Void*, Win32cr::Foundation::HRESULT),
-    get_nextRectElement : Proc(ILayoutRect*, Void**, Win32cr::Foundation::HRESULT),
-    get_contentDocument : Proc(ILayoutRect*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ILayoutRectVtable
+    getter query_interface : Proc(ILayoutRect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ILayoutRect*, UInt32)
+    getter release : Proc(ILayoutRect*, UInt32)
+    getter get_type_info_count : Proc(ILayoutRect*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ILayoutRect*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ILayoutRect*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ILayoutRect*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_nextRect : Proc(ILayoutRect*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_nextRect : Proc(ILayoutRect*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_contentSrc : Proc(ILayoutRect*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_contentSrc : Proc(ILayoutRect*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter put_honorPageBreaks : Proc(ILayoutRect*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_honorPageBreaks : Proc(ILayoutRect*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_honorPageRules : Proc(ILayoutRect*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_honorPageRules : Proc(ILayoutRect*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_nextRectElement : Proc(ILayoutRect*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_nextRectElement : Proc(ILayoutRect*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_contentDocument : Proc(ILayoutRect*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_nextRect, @get_nextRect, @put_contentSrc, @get_contentSrc, @put_honorPageBreaks, @get_honorPageBreaks, @put_honorPageRules, @get_honorPageRules, @put_nextRectElement, @get_nextRectElement, @get_contentDocument)
+    end
+  end
 
   @[Extern]
-  record ILayoutRect, lpVtbl : ILayoutRectVtable* do
+  struct ILayoutRect
     GUID = LibC::GUID.new(0x3050f665_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ILayoutRectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ILayoutRect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2437,20 +2621,24 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IDeviceRectVtable,
-    query_interface : Proc(IDeviceRect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDeviceRect*, UInt32),
-    release : Proc(IDeviceRect*, UInt32),
-    get_type_info_count : Proc(IDeviceRect*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDeviceRect*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDeviceRect*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDeviceRect*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDeviceRectVtable
+    getter query_interface : Proc(IDeviceRect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDeviceRect*, UInt32)
+    getter release : Proc(IDeviceRect*, UInt32)
+    getter get_type_info_count : Proc(IDeviceRect*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDeviceRect*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDeviceRect*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDeviceRect*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IDeviceRect, lpVtbl : IDeviceRectVtable* do
+  struct IDeviceRect
     GUID = LibC::GUID.new(0x3050f6d5_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IDeviceRectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDeviceRect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2476,42 +2664,46 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IHeaderFooterVtable,
-    query_interface : Proc(IHeaderFooter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHeaderFooter*, UInt32),
-    release : Proc(IHeaderFooter*, UInt32),
-    get_type_info_count : Proc(IHeaderFooter*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IHeaderFooter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IHeaderFooter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IHeaderFooter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_htmlHead : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_htmlFoot : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_textHead : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_textHead : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_textFoot : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_textFoot : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_page : Proc(IHeaderFooter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_page : Proc(IHeaderFooter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_pageTotal : Proc(IHeaderFooter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pageTotal : Proc(IHeaderFooter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_title : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_title : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_dateShort : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_dateShort : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_dateLong : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_dateLong : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_timeShort : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_timeShort : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_timeLong : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_timeLong : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IHeaderFooterVtable
+    getter query_interface : Proc(IHeaderFooter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHeaderFooter*, UInt32)
+    getter release : Proc(IHeaderFooter*, UInt32)
+    getter get_type_info_count : Proc(IHeaderFooter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IHeaderFooter*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IHeaderFooter*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IHeaderFooter*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_htmlHead : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_htmlFoot : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_textHead : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_textHead : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_textFoot : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_textFoot : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_page : Proc(IHeaderFooter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_page : Proc(IHeaderFooter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_pageTotal : Proc(IHeaderFooter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pageTotal : Proc(IHeaderFooter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_title : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_title : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_dateShort : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_dateShort : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_dateLong : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_dateLong : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_timeShort : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_timeShort : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_timeLong : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_timeLong : Proc(IHeaderFooter*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_htmlHead, @get_htmlFoot, @put_textHead, @get_textHead, @put_textFoot, @get_textFoot, @put_page, @get_page, @put_pageTotal, @get_pageTotal, @put_URL, @get_URL, @put_title, @get_title, @put_dateShort, @get_dateShort, @put_dateLong, @get_dateLong, @put_timeShort, @get_timeShort, @put_timeLong, @get_timeLong)
+    end
+  end
 
   @[Extern]
-  record IHeaderFooter, lpVtbl : IHeaderFooterVtable* do
+  struct IHeaderFooter
     GUID = LibC::GUID.new(0x3050f6ce_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IHeaderFooterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHeaderFooter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2603,44 +2795,48 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IHeaderFooter2Vtable,
-    query_interface : Proc(IHeaderFooter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IHeaderFooter2*, UInt32),
-    release : Proc(IHeaderFooter2*, UInt32),
-    get_type_info_count : Proc(IHeaderFooter2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IHeaderFooter2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IHeaderFooter2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IHeaderFooter2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_htmlHead : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_htmlFoot : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_textHead : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_textHead : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_textFoot : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_textFoot : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_page : Proc(IHeaderFooter2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_page : Proc(IHeaderFooter2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_pageTotal : Proc(IHeaderFooter2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_pageTotal : Proc(IHeaderFooter2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_title : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_title : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_dateShort : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_dateShort : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_dateLong : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_dateLong : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_timeShort : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_timeShort : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_timeLong : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_timeLong : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_font : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_font : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IHeaderFooter2Vtable
+    getter query_interface : Proc(IHeaderFooter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IHeaderFooter2*, UInt32)
+    getter release : Proc(IHeaderFooter2*, UInt32)
+    getter get_type_info_count : Proc(IHeaderFooter2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IHeaderFooter2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IHeaderFooter2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IHeaderFooter2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_htmlHead : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_htmlFoot : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_textHead : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_textHead : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_textFoot : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_textFoot : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_page : Proc(IHeaderFooter2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_page : Proc(IHeaderFooter2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_pageTotal : Proc(IHeaderFooter2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_pageTotal : Proc(IHeaderFooter2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_title : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_title : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_dateShort : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_dateShort : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_dateLong : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_dateLong : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_timeShort : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_timeShort : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_timeLong : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_timeLong : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_font : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_font : Proc(IHeaderFooter2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_htmlHead, @get_htmlFoot, @put_textHead, @get_textHead, @put_textFoot, @get_textFoot, @put_page, @get_page, @put_pageTotal, @get_pageTotal, @put_URL, @get_URL, @put_title, @get_title, @put_dateShort, @get_dateShort, @put_dateLong, @get_dateLong, @put_timeShort, @get_timeShort, @put_timeLong, @get_timeLong, @put_font, @get_font)
+    end
+  end
 
   @[Extern]
-  record IHeaderFooter2, lpVtbl : IHeaderFooter2Vtable* do
+  struct IHeaderFooter2
     GUID = LibC::GUID.new(0x305104a5_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : IHeaderFooter2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IHeaderFooter2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2738,19 +2934,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IOpenServiceActivityInputVtable,
-    query_interface : Proc(IOpenServiceActivityInput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpenServiceActivityInput*, UInt32),
-    release : Proc(IOpenServiceActivityInput*, UInt32),
-    get_variable : Proc(IOpenServiceActivityInput*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    has_variable : Proc(IOpenServiceActivityInput*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IOpenServiceActivityInput*, Win32cr::Web::InternetExplorer::OpenServiceActivityContentType*, Win32cr::Foundation::HRESULT)
-
+  struct IOpenServiceActivityInputVtable
+    getter query_interface : Proc(IOpenServiceActivityInput*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpenServiceActivityInput*, UInt32)
+    getter release : Proc(IOpenServiceActivityInput*, UInt32)
+    getter get_variable : Proc(IOpenServiceActivityInput*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter has_variable : Proc(IOpenServiceActivityInput*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IOpenServiceActivityInput*, Win32cr::Web::InternetExplorer::OpenServiceActivityContentType*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_variable, @has_variable, @get_type)
+    end
+  end
 
   @[Extern]
-  record IOpenServiceActivityInput, lpVtbl : IOpenServiceActivityInputVtable* do
+  struct IOpenServiceActivityInput
     GUID = LibC::GUID.new(0x75cb4db9_u32, 0x6da0_u16, 0x4da3_u16, StaticArray[0x83_u8, 0xce_u8, 0x42_u8, 0x2b_u8, 0x6a_u8, 0x43_u8, 0x33_u8, 0x46_u8])
+    getter lpVtbl : IOpenServiceActivityInputVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpenServiceActivityInput*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2773,18 +2973,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IOpenServiceActivityOutputContextVtable,
-    query_interface : Proc(IOpenServiceActivityOutputContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpenServiceActivityOutputContext*, UInt32),
-    release : Proc(IOpenServiceActivityOutputContext*, UInt32),
-    navigate : Proc(IOpenServiceActivityOutputContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    can_navigate : Proc(IOpenServiceActivityOutputContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IOpenServiceActivityOutputContextVtable
+    getter query_interface : Proc(IOpenServiceActivityOutputContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpenServiceActivityOutputContext*, UInt32)
+    getter release : Proc(IOpenServiceActivityOutputContext*, UInt32)
+    getter navigate : Proc(IOpenServiceActivityOutputContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter can_navigate : Proc(IOpenServiceActivityOutputContext*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @navigate, @can_navigate)
+    end
+  end
 
   @[Extern]
-  record IOpenServiceActivityOutputContext, lpVtbl : IOpenServiceActivityOutputContextVtable* do
+  struct IOpenServiceActivityOutputContext
     GUID = LibC::GUID.new(0xe289deab_u32, 0xf709_u16, 0x49a9_u16, StaticArray[0xb9_u8, 0x9e_u8, 0x28_u8, 0x23_u8, 0x64_u8, 0x7_u8, 0x45_u8, 0x71_u8])
+    getter lpVtbl : IOpenServiceActivityOutputContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpenServiceActivityOutputContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2804,19 +3008,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IOpenServiceVtable,
-    query_interface : Proc(IOpenService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpenService*, UInt32),
-    release : Proc(IOpenService*, UInt32),
-    is_default : Proc(IOpenService*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_default : Proc(IOpenService*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IOpenService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IOpenServiceVtable
+    getter query_interface : Proc(IOpenService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpenService*, UInt32)
+    getter release : Proc(IOpenService*, UInt32)
+    getter is_default : Proc(IOpenService*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_default : Proc(IOpenService*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IOpenService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_default, @set_default, @get_id)
+    end
+  end
 
   @[Extern]
-  record IOpenService, lpVtbl : IOpenServiceVtable* do
+  struct IOpenService
     GUID = LibC::GUID.new(0xc2952ed1_u32, 0x6a89_u16, 0x4606_u16, StaticArray[0x92_u8, 0x5f_u8, 0x1e_u8, 0xd8_u8, 0xb4_u8, 0xbe_u8, 0x6_u8, 0x30_u8])
+    getter lpVtbl : IOpenServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpenService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2839,19 +3047,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IOpenServiceManagerVtable,
-    query_interface : Proc(IOpenServiceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpenServiceManager*, UInt32),
-    release : Proc(IOpenServiceManager*, UInt32),
-    install_service : Proc(IOpenServiceManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    uninstall_service : Proc(IOpenServiceManager*, Void*, Win32cr::Foundation::HRESULT),
-    get_service_by_id : Proc(IOpenServiceManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpenServiceManagerVtable
+    getter query_interface : Proc(IOpenServiceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpenServiceManager*, UInt32)
+    getter release : Proc(IOpenServiceManager*, UInt32)
+    getter install_service : Proc(IOpenServiceManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter uninstall_service : Proc(IOpenServiceManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_service_by_id : Proc(IOpenServiceManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @install_service, @uninstall_service, @get_service_by_id)
+    end
+  end
 
   @[Extern]
-  record IOpenServiceManager, lpVtbl : IOpenServiceManagerVtable* do
+  struct IOpenServiceManager
     GUID = LibC::GUID.new(0x5664125f_u32, 0x4e10_u16, 0x4e90_u16, StaticArray[0x98_u8, 0xe4_u8, 0xe4_u8, 0x51_u8, 0x3d_u8, 0x95_u8, 0x5a_u8, 0x14_u8])
+    getter lpVtbl : IOpenServiceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpenServiceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2874,37 +3086,41 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IOpenServiceActivityVtable,
-    query_interface : Proc(IOpenServiceActivity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpenServiceActivity*, UInt32),
-    release : Proc(IOpenServiceActivity*, UInt32),
-    is_default : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_default : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    execute : Proc(IOpenServiceActivity*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    can_execute : Proc(IOpenServiceActivity*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    can_execute_type : Proc(IOpenServiceActivity*, Win32cr::Web::InternetExplorer::OpenServiceActivityContentType, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    preview : Proc(IOpenServiceActivity*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    can_preview : Proc(IOpenServiceActivity*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    can_preview_type : Proc(IOpenServiceActivity*, Win32cr::Web::InternetExplorer::OpenServiceActivityContentType, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_status_text : Proc(IOpenServiceActivity*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_homepage_url : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_category_name : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_icon_path : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_icon : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT),
-    get_description_file_path : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_download_url : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_install_url : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    is_enabled : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_enabled : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IOpenServiceActivityVtable
+    getter query_interface : Proc(IOpenServiceActivity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpenServiceActivity*, UInt32)
+    getter release : Proc(IOpenServiceActivity*, UInt32)
+    getter is_default : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_default : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter execute : Proc(IOpenServiceActivity*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter can_execute : Proc(IOpenServiceActivity*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter can_execute_type : Proc(IOpenServiceActivity*, Win32cr::Web::InternetExplorer::OpenServiceActivityContentType, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter preview : Proc(IOpenServiceActivity*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter can_preview : Proc(IOpenServiceActivity*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter can_preview_type : Proc(IOpenServiceActivity*, Win32cr::Web::InternetExplorer::OpenServiceActivityContentType, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_status_text : Proc(IOpenServiceActivity*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_homepage_url : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_category_name : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_icon_path : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_icon : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
+    getter get_description_file_path : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_download_url : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_install_url : Proc(IOpenServiceActivity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter is_enabled : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_enabled : Proc(IOpenServiceActivity*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_default, @set_default, @get_id, @execute, @can_execute, @can_execute_type, @preview, @can_preview, @can_preview_type, @get_status_text, @get_homepage_url, @get_display_name, @get_description, @get_category_name, @get_icon_path, @get_icon, @get_description_file_path, @get_download_url, @get_install_url, @is_enabled, @set_enabled)
+    end
+  end
 
   @[Extern]
-  record IOpenServiceActivity, lpVtbl : IOpenServiceActivityVtable* do
+  struct IOpenServiceActivity
     GUID = LibC::GUID.new(0x13645c88_u32, 0x221a_u16, 0x4905_u16, StaticArray[0x8e_u8, 0xd1_u8, 0x4f_u8, 0x51_u8, 0x12_u8, 0xcf_u8, 0xc1_u8, 0x8_u8])
+    getter lpVtbl : IOpenServiceActivityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpenServiceActivity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2981,20 +3197,24 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IEnumOpenServiceActivityVtable,
-    query_interface : Proc(IEnumOpenServiceActivity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumOpenServiceActivity*, UInt32),
-    release : Proc(IEnumOpenServiceActivity*, UInt32),
-    next__ : Proc(IEnumOpenServiceActivity*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumOpenServiceActivity*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumOpenServiceActivity*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumOpenServiceActivity*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumOpenServiceActivityVtable
+    getter query_interface : Proc(IEnumOpenServiceActivity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumOpenServiceActivity*, UInt32)
+    getter release : Proc(IEnumOpenServiceActivity*, UInt32)
+    getter next__ : Proc(IEnumOpenServiceActivity*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumOpenServiceActivity*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumOpenServiceActivity*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumOpenServiceActivity*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumOpenServiceActivity, lpVtbl : IEnumOpenServiceActivityVtable* do
+  struct IEnumOpenServiceActivity
     GUID = LibC::GUID.new(0xa436d7d2_u32, 0x17c3_u16, 0x4ef4_u16, StaticArray[0xa1_u8, 0xe8_u8, 0x5c_u8, 0x86_u8, 0xfa_u8, 0xff_u8, 0x26_u8, 0xc0_u8])
+    getter lpVtbl : IEnumOpenServiceActivityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumOpenServiceActivity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3020,21 +3240,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IOpenServiceActivityCategoryVtable,
-    query_interface : Proc(IOpenServiceActivityCategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpenServiceActivityCategory*, UInt32),
-    release : Proc(IOpenServiceActivityCategory*, UInt32),
-    has_default_activity : Proc(IOpenServiceActivityCategory*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_default_activity : Proc(IOpenServiceActivityCategory*, Void**, Win32cr::Foundation::HRESULT),
-    set_default_activity : Proc(IOpenServiceActivityCategory*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IOpenServiceActivityCategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_activity_enumerator : Proc(IOpenServiceActivityCategory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOpenServiceActivityCategoryVtable
+    getter query_interface : Proc(IOpenServiceActivityCategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpenServiceActivityCategory*, UInt32)
+    getter release : Proc(IOpenServiceActivityCategory*, UInt32)
+    getter has_default_activity : Proc(IOpenServiceActivityCategory*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_default_activity : Proc(IOpenServiceActivityCategory*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_default_activity : Proc(IOpenServiceActivityCategory*, Void*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IOpenServiceActivityCategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_activity_enumerator : Proc(IOpenServiceActivityCategory*, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @has_default_activity, @get_default_activity, @set_default_activity, @get_name, @get_activity_enumerator)
+    end
+  end
 
   @[Extern]
-  record IOpenServiceActivityCategory, lpVtbl : IOpenServiceActivityCategoryVtable* do
+  struct IOpenServiceActivityCategory
     GUID = LibC::GUID.new(0x850af9d6_u32, 0x7309_u16, 0x40b5_u16, StaticArray[0xbd_u8, 0xb8_u8, 0x78_u8, 0x6c_u8, 0x10_u8, 0x6b_u8, 0x21_u8, 0x53_u8])
+    getter lpVtbl : IOpenServiceActivityCategoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpenServiceActivityCategory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3063,20 +3287,24 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IEnumOpenServiceActivityCategoryVtable,
-    query_interface : Proc(IEnumOpenServiceActivityCategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumOpenServiceActivityCategory*, UInt32),
-    release : Proc(IEnumOpenServiceActivityCategory*, UInt32),
-    next__ : Proc(IEnumOpenServiceActivityCategory*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumOpenServiceActivityCategory*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumOpenServiceActivityCategory*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumOpenServiceActivityCategory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumOpenServiceActivityCategoryVtable
+    getter query_interface : Proc(IEnumOpenServiceActivityCategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumOpenServiceActivityCategory*, UInt32)
+    getter release : Proc(IEnumOpenServiceActivityCategory*, UInt32)
+    getter next__ : Proc(IEnumOpenServiceActivityCategory*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumOpenServiceActivityCategory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumOpenServiceActivityCategory*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumOpenServiceActivityCategory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumOpenServiceActivityCategory, lpVtbl : IEnumOpenServiceActivityCategoryVtable* do
+  struct IEnumOpenServiceActivityCategory
     GUID = LibC::GUID.new(0x33627a56_u32, 0x8c9a_u16, 0x4430_u16, StaticArray[0x8f_u8, 0xd1_u8, 0xb5_u8, 0xf5_u8, 0xc7_u8, 0x71_u8, 0xaf_u8, 0xb6_u8])
+    getter lpVtbl : IEnumOpenServiceActivityCategoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumOpenServiceActivityCategory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3102,20 +3330,24 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IOpenServiceActivityManagerVtable,
-    query_interface : Proc(IOpenServiceActivityManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOpenServiceActivityManager*, UInt32),
-    release : Proc(IOpenServiceActivityManager*, UInt32),
-    get_category_enumerator : Proc(IOpenServiceActivityManager*, Win32cr::Web::InternetExplorer::OpenServiceActivityContentType, Void**, Win32cr::Foundation::HRESULT),
-    get_activity_by_id : Proc(IOpenServiceActivityManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_activity_by_homepage_and_category : Proc(IOpenServiceActivityManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_version_cookie : Proc(IOpenServiceActivityManager*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IOpenServiceActivityManagerVtable
+    getter query_interface : Proc(IOpenServiceActivityManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOpenServiceActivityManager*, UInt32)
+    getter release : Proc(IOpenServiceActivityManager*, UInt32)
+    getter get_category_enumerator : Proc(IOpenServiceActivityManager*, Win32cr::Web::InternetExplorer::OpenServiceActivityContentType, Void**, Win32cr::Foundation::HRESULT)
+    getter get_activity_by_id : Proc(IOpenServiceActivityManager*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_activity_by_homepage_and_category : Proc(IOpenServiceActivityManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_version_cookie : Proc(IOpenServiceActivityManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_category_enumerator, @get_activity_by_id, @get_activity_by_homepage_and_category, @get_version_cookie)
+    end
+  end
 
   @[Extern]
-  record IOpenServiceActivityManager, lpVtbl : IOpenServiceActivityManagerVtable* do
+  struct IOpenServiceActivityManager
     GUID = LibC::GUID.new(0x8a2d0a9d_u32, 0xe920_u16, 0x4bdc_u16, StaticArray[0xa2_u8, 0x91_u8, 0xd3_u8, 0xf_u8, 0x65_u8, 0xb_u8, 0xc4_u8, 0xf1_u8])
+    getter lpVtbl : IOpenServiceActivityManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOpenServiceActivityManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3141,21 +3373,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IPersistHistoryVtable,
-    query_interface : Proc(IPersistHistory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPersistHistory*, UInt32),
-    release : Proc(IPersistHistory*, UInt32),
-    get_class_id : Proc(IPersistHistory*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    load_history : Proc(IPersistHistory*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    save_history : Proc(IPersistHistory*, Void*, Win32cr::Foundation::HRESULT),
-    set_position_cookie : Proc(IPersistHistory*, UInt32, Win32cr::Foundation::HRESULT),
-    get_position_cookie : Proc(IPersistHistory*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPersistHistoryVtable
+    getter query_interface : Proc(IPersistHistory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPersistHistory*, UInt32)
+    getter release : Proc(IPersistHistory*, UInt32)
+    getter get_class_id : Proc(IPersistHistory*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter load_history : Proc(IPersistHistory*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter save_history : Proc(IPersistHistory*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_position_cookie : Proc(IPersistHistory*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_position_cookie : Proc(IPersistHistory*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @load_history, @save_history, @set_position_cookie, @get_position_cookie)
+    end
+  end
 
   @[Extern]
-  record IPersistHistory, lpVtbl : IPersistHistoryVtable* do
+  struct IPersistHistory
     GUID = LibC::GUID.new(0x91a565c1_u32, 0xe38f_u16, 0x11d0_u16, StaticArray[0x94_u8, 0xbf_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0x5c_u8, 0xbf_u8])
+    getter lpVtbl : IPersistHistoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPersistHistory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3184,21 +3420,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IEnumSTATURLVtable,
-    query_interface : Proc(IEnumSTATURL*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumSTATURL*, UInt32),
-    release : Proc(IEnumSTATURL*, UInt32),
-    next__ : Proc(IEnumSTATURL*, UInt32, Win32cr::Web::InternetExplorer::STATURL*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumSTATURL*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumSTATURL*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumSTATURL*, Void**, Win32cr::Foundation::HRESULT),
-    set_filter : Proc(IEnumSTATURL*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumSTATURLVtable
+    getter query_interface : Proc(IEnumSTATURL*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumSTATURL*, UInt32)
+    getter release : Proc(IEnumSTATURL*, UInt32)
+    getter next__ : Proc(IEnumSTATURL*, UInt32, Win32cr::Web::InternetExplorer::STATURL*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumSTATURL*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumSTATURL*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumSTATURL*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_filter : Proc(IEnumSTATURL*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @set_filter)
+    end
+  end
 
   @[Extern]
-  record IEnumSTATURL, lpVtbl : IEnumSTATURLVtable* do
+  struct IEnumSTATURL
     GUID = LibC::GUID.new(0x3c374a42_u32, 0xbae4_u16, 0x11cf_u16, StaticArray[0xbf_u8, 0x7d_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x69_u8, 0x46_u8, 0xee_u8])
+    getter lpVtbl : IEnumSTATURLVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumSTATURL*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3227,21 +3467,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IUrlHistoryStgVtable,
-    query_interface : Proc(IUrlHistoryStg*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUrlHistoryStg*, UInt32),
-    release : Proc(IUrlHistoryStg*, UInt32),
-    add_url : Proc(IUrlHistoryStg*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    delete_url : Proc(IUrlHistoryStg*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    query_url : Proc(IUrlHistoryStg*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Web::InternetExplorer::STATURL*, Win32cr::Foundation::HRESULT),
-    bind_to_object : Proc(IUrlHistoryStg*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_urls : Proc(IUrlHistoryStg*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUrlHistoryStgVtable
+    getter query_interface : Proc(IUrlHistoryStg*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUrlHistoryStg*, UInt32)
+    getter release : Proc(IUrlHistoryStg*, UInt32)
+    getter add_url : Proc(IUrlHistoryStg*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_url : Proc(IUrlHistoryStg*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_url : Proc(IUrlHistoryStg*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Web::InternetExplorer::STATURL*, Win32cr::Foundation::HRESULT)
+    getter bind_to_object : Proc(IUrlHistoryStg*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_urls : Proc(IUrlHistoryStg*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_url, @delete_url, @query_url, @bind_to_object, @enum_urls)
+    end
+  end
 
   @[Extern]
-  record IUrlHistoryStg, lpVtbl : IUrlHistoryStgVtable* do
+  struct IUrlHistoryStg
     GUID = LibC::GUID.new(0x3c374a41_u32, 0xbae4_u16, 0x11cf_u16, StaticArray[0xbf_u8, 0x7d_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x69_u8, 0x46_u8, 0xee_u8])
+    getter lpVtbl : IUrlHistoryStgVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUrlHistoryStg*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3270,23 +3514,27 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IUrlHistoryStg2Vtable,
-    query_interface : Proc(IUrlHistoryStg2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUrlHistoryStg2*, UInt32),
-    release : Proc(IUrlHistoryStg2*, UInt32),
-    add_url : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    delete_url : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    query_url : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Web::InternetExplorer::STATURL*, Win32cr::Foundation::HRESULT),
-    bind_to_object : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_urls : Proc(IUrlHistoryStg2*, Void**, Win32cr::Foundation::HRESULT),
-    add_url_and_notify : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Void*, Void*, Win32cr::Foundation::HRESULT),
-    clear_history : Proc(IUrlHistoryStg2*, Win32cr::Foundation::HRESULT)
-
+  struct IUrlHistoryStg2Vtable
+    getter query_interface : Proc(IUrlHistoryStg2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUrlHistoryStg2*, UInt32)
+    getter release : Proc(IUrlHistoryStg2*, UInt32)
+    getter add_url : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_url : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_url : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Web::InternetExplorer::STATURL*, Win32cr::Foundation::HRESULT)
+    getter bind_to_object : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_urls : Proc(IUrlHistoryStg2*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_url_and_notify : Proc(IUrlHistoryStg2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter clear_history : Proc(IUrlHistoryStg2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_url, @delete_url, @query_url, @bind_to_object, @enum_urls, @add_url_and_notify, @clear_history)
+    end
+  end
 
   @[Extern]
-  record IUrlHistoryStg2, lpVtbl : IUrlHistoryStg2Vtable* do
+  struct IUrlHistoryStg2
     GUID = LibC::GUID.new(0xafa0dc11_u32, 0xc313_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x1a_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd5_u8, 0xae_u8, 0x38_u8])
+    getter lpVtbl : IUrlHistoryStg2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUrlHistoryStg2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3321,18 +3569,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IUrlHistoryNotifyVtable,
-    query_interface : Proc(IUrlHistoryNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUrlHistoryNotify*, UInt32),
-    release : Proc(IUrlHistoryNotify*, UInt32),
-    query_status : Proc(IUrlHistoryNotify*, LibC::GUID*, UInt32, Win32cr::System::Ole::OLECMD*, Win32cr::System::Ole::OLECMDTEXT*, Win32cr::Foundation::HRESULT),
-    exec : Proc(IUrlHistoryNotify*, LibC::GUID*, UInt32, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IUrlHistoryNotifyVtable
+    getter query_interface : Proc(IUrlHistoryNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUrlHistoryNotify*, UInt32)
+    getter release : Proc(IUrlHistoryNotify*, UInt32)
+    getter query_status : Proc(IUrlHistoryNotify*, LibC::GUID*, UInt32, Win32cr::System::Ole::OLECMD*, Win32cr::System::Ole::OLECMDTEXT*, Win32cr::Foundation::HRESULT)
+    getter exec : Proc(IUrlHistoryNotify*, LibC::GUID*, UInt32, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_status, @exec)
+    end
+  end
 
   @[Extern]
-  record IUrlHistoryNotify, lpVtbl : IUrlHistoryNotifyVtable* do
+  struct IUrlHistoryNotify
     GUID = LibC::GUID.new(0xbc40bec1_u32, 0xc493_u16, 0x11d0_u16, StaticArray[0x83_u8, 0x1b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd5_u8, 0xae_u8, 0x38_u8])
+    getter lpVtbl : IUrlHistoryNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUrlHistoryNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3352,21 +3604,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IWebBrowserEventsServiceVtable,
-    query_interface : Proc(IWebBrowserEventsService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWebBrowserEventsService*, UInt32),
-    release : Proc(IWebBrowserEventsService*, UInt32),
-    fire_before_navigate2_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    fire_navigate_complete2_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::HRESULT),
-    fire_download_begin_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::HRESULT),
-    fire_download_complete_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::HRESULT),
-    fire_document_complete_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::HRESULT)
-
+  struct IWebBrowserEventsServiceVtable
+    getter query_interface : Proc(IWebBrowserEventsService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWebBrowserEventsService*, UInt32)
+    getter release : Proc(IWebBrowserEventsService*, UInt32)
+    getter fire_before_navigate2_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter fire_navigate_complete2_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::HRESULT)
+    getter fire_download_begin_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::HRESULT)
+    getter fire_download_complete_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::HRESULT)
+    getter fire_document_complete_event : Proc(IWebBrowserEventsService*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @fire_before_navigate2_event, @fire_navigate_complete2_event, @fire_download_begin_event, @fire_download_complete_event, @fire_document_complete_event)
+    end
+  end
 
   @[Extern]
-  record IWebBrowserEventsService, lpVtbl : IWebBrowserEventsServiceVtable* do
+  struct IWebBrowserEventsService
     GUID = LibC::GUID.new(0x54a8f188_u32, 0x9ebd_u16, 0x4795_u16, StaticArray[0xad_u8, 0x16_u8, 0x9b_u8, 0x49_u8, 0x45_u8, 0x11_u8, 0x96_u8, 0x36_u8])
+    getter lpVtbl : IWebBrowserEventsServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWebBrowserEventsService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3395,17 +3651,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IWebBrowserEventsUrlServiceVtable,
-    query_interface : Proc(IWebBrowserEventsUrlService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWebBrowserEventsUrlService*, UInt32),
-    release : Proc(IWebBrowserEventsUrlService*, UInt32),
-    get_url_for_events : Proc(IWebBrowserEventsUrlService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWebBrowserEventsUrlServiceVtable
+    getter query_interface : Proc(IWebBrowserEventsUrlService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWebBrowserEventsUrlService*, UInt32)
+    getter release : Proc(IWebBrowserEventsUrlService*, UInt32)
+    getter get_url_for_events : Proc(IWebBrowserEventsUrlService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_url_for_events)
+    end
+  end
 
   @[Extern]
-  record IWebBrowserEventsUrlService, lpVtbl : IWebBrowserEventsUrlServiceVtable* do
+  struct IWebBrowserEventsUrlService
     GUID = LibC::GUID.new(0x87cc5d04_u32, 0xeafa_u16, 0x4833_u16, StaticArray[0x98_u8, 0x20_u8, 0x8f_u8, 0x98_u8, 0x65_u8, 0x30_u8, 0xcc_u8, 0x0_u8])
+    getter lpVtbl : IWebBrowserEventsUrlServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWebBrowserEventsUrlService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3422,19 +3682,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITimerServiceVtable,
-    query_interface : Proc(ITimerService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITimerService*, UInt32),
-    release : Proc(ITimerService*, UInt32),
-    create_timer : Proc(ITimerService*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_named_timer : Proc(ITimerService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_named_timer_reference : Proc(ITimerService*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ITimerServiceVtable
+    getter query_interface : Proc(ITimerService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITimerService*, UInt32)
+    getter release : Proc(ITimerService*, UInt32)
+    getter create_timer : Proc(ITimerService*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_named_timer : Proc(ITimerService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_named_timer_reference : Proc(ITimerService*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_timer, @get_named_timer, @set_named_timer_reference)
+    end
+  end
 
   @[Extern]
-  record ITimerService, lpVtbl : ITimerServiceVtable* do
+  struct ITimerService
     GUID = LibC::GUID.new(0x3050f35f_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ITimerServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITimerService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3457,20 +3721,24 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITimerVtable,
-    query_interface : Proc(ITimer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITimer*, UInt32),
-    release : Proc(ITimer*, UInt32),
-    advise : Proc(ITimer*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(ITimer*, UInt32, Win32cr::Foundation::HRESULT),
-    freeze : Proc(ITimer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_time : Proc(ITimer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ITimerVtable
+    getter query_interface : Proc(ITimer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITimer*, UInt32)
+    getter release : Proc(ITimer*, UInt32)
+    getter advise : Proc(ITimer*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(ITimer*, UInt32, Win32cr::Foundation::HRESULT)
+    getter freeze : Proc(ITimer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_time : Proc(ITimer*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise, @unadvise, @freeze, @get_time)
+    end
+  end
 
   @[Extern]
-  record ITimer, lpVtbl : ITimerVtable* do
+  struct ITimer
     GUID = LibC::GUID.new(0x3050f360_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ITimerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITimer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3496,21 +3764,25 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITimerExVtable,
-    query_interface : Proc(ITimerEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITimerEx*, UInt32),
-    release : Proc(ITimerEx*, UInt32),
-    advise : Proc(ITimerEx*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(ITimerEx*, UInt32, Win32cr::Foundation::HRESULT),
-    freeze : Proc(ITimerEx*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_time : Proc(ITimerEx*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_mode : Proc(ITimerEx*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ITimerExVtable
+    getter query_interface : Proc(ITimerEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITimerEx*, UInt32)
+    getter release : Proc(ITimerEx*, UInt32)
+    getter advise : Proc(ITimerEx*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT, UInt32, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(ITimerEx*, UInt32, Win32cr::Foundation::HRESULT)
+    getter freeze : Proc(ITimerEx*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_time : Proc(ITimerEx*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_mode : Proc(ITimerEx*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise, @unadvise, @freeze, @get_time, @set_mode)
+    end
+  end
 
   @[Extern]
-  record ITimerEx, lpVtbl : ITimerExVtable* do
+  struct ITimerEx
     GUID = LibC::GUID.new(0x30510414_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ITimerExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITimerEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3539,17 +3811,21 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ITimerSinkVtable,
-    query_interface : Proc(ITimerSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITimerSink*, UInt32),
-    release : Proc(ITimerSink*, UInt32),
-    on_timer : Proc(ITimerSink*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct ITimerSinkVtable
+    getter query_interface : Proc(ITimerSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITimerSink*, UInt32)
+    getter release : Proc(ITimerSink*, UInt32)
+    getter on_timer : Proc(ITimerSink*, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_timer)
+    end
+  end
 
   @[Extern]
-  record ITimerSink, lpVtbl : ITimerSinkVtable* do
+  struct ITimerSink
     GUID = LibC::GUID.new(0x3050f361_u32, 0x98b5_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0x82_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0xce_u8, 0xb_u8])
+    getter lpVtbl : ITimerSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITimerSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3566,19 +3842,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IMapMIMEToCLSIDVtable,
-    query_interface : Proc(IMapMIMEToCLSID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMapMIMEToCLSID*, UInt32),
-    release : Proc(IMapMIMEToCLSID*, UInt32),
-    enable_default_mappings : Proc(IMapMIMEToCLSID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    map_mime_to_clsid : Proc(IMapMIMEToCLSID*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_mapping : Proc(IMapMIMEToCLSID*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IMapMIMEToCLSIDVtable
+    getter query_interface : Proc(IMapMIMEToCLSID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMapMIMEToCLSID*, UInt32)
+    getter release : Proc(IMapMIMEToCLSID*, UInt32)
+    getter enable_default_mappings : Proc(IMapMIMEToCLSID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter map_mime_to_clsid : Proc(IMapMIMEToCLSID*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_mapping : Proc(IMapMIMEToCLSID*, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable_default_mappings, @map_mime_to_clsid, @set_mapping)
+    end
+  end
 
   @[Extern]
-  record IMapMIMEToCLSID, lpVtbl : IMapMIMEToCLSIDVtable* do
+  struct IMapMIMEToCLSID
     GUID = LibC::GUID.new(0xd9e89500_u32, 0x30fa_u16, 0x11d0_u16, StaticArray[0xb7_u8, 0x24_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6c_u8, 0x1a_u8, 0x1_u8])
+    getter lpVtbl : IMapMIMEToCLSIDVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMapMIMEToCLSID*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3601,19 +3881,23 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IImageDecodeFilterVtable,
-    query_interface : Proc(IImageDecodeFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImageDecodeFilter*, UInt32),
-    release : Proc(IImageDecodeFilter*, UInt32),
-    initialize__ : Proc(IImageDecodeFilter*, Void*, Win32cr::Foundation::HRESULT),
-    process : Proc(IImageDecodeFilter*, Void*, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IImageDecodeFilter*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IImageDecodeFilterVtable
+    getter query_interface : Proc(IImageDecodeFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImageDecodeFilter*, UInt32)
+    getter release : Proc(IImageDecodeFilter*, UInt32)
+    getter initialize__ : Proc(IImageDecodeFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter process : Proc(IImageDecodeFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IImageDecodeFilter*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @process, @terminate)
+    end
+  end
 
   @[Extern]
-  record IImageDecodeFilter, lpVtbl : IImageDecodeFilterVtable* do
+  struct IImageDecodeFilter
     GUID = LibC::GUID.new(0xa3ccedf3_u32, 0x2de2_u16, 0x11d0_u16, StaticArray[0x86_u8, 0xf4_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x13_u8, 0xf7_u8, 0x50_u8])
+    getter lpVtbl : IImageDecodeFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImageDecodeFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3636,22 +3920,26 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IImageDecodeEventSinkVtable,
-    query_interface : Proc(IImageDecodeEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImageDecodeEventSink*, UInt32),
-    release : Proc(IImageDecodeEventSink*, UInt32),
-    get_surface : Proc(IImageDecodeEventSink*, Int32, Int32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    on_begin_decode : Proc(IImageDecodeEventSink*, UInt32*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    on_bits_complete : Proc(IImageDecodeEventSink*, Win32cr::Foundation::HRESULT),
-    on_decode_complete : Proc(IImageDecodeEventSink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_palette : Proc(IImageDecodeEventSink*, Win32cr::Foundation::HRESULT),
-    on_progress : Proc(IImageDecodeEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IImageDecodeEventSinkVtable
+    getter query_interface : Proc(IImageDecodeEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImageDecodeEventSink*, UInt32)
+    getter release : Proc(IImageDecodeEventSink*, UInt32)
+    getter get_surface : Proc(IImageDecodeEventSink*, Int32, Int32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter on_begin_decode : Proc(IImageDecodeEventSink*, UInt32*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter on_bits_complete : Proc(IImageDecodeEventSink*, Win32cr::Foundation::HRESULT)
+    getter on_decode_complete : Proc(IImageDecodeEventSink*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_palette : Proc(IImageDecodeEventSink*, Win32cr::Foundation::HRESULT)
+    getter on_progress : Proc(IImageDecodeEventSink*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_surface, @on_begin_decode, @on_bits_complete, @on_decode_complete, @on_palette, @on_progress)
+    end
+  end
 
   @[Extern]
-  record IImageDecodeEventSink, lpVtbl : IImageDecodeEventSinkVtable* do
+  struct IImageDecodeEventSink
     GUID = LibC::GUID.new(0xbaa342a0_u32, 0x2ded_u16, 0x11d0_u16, StaticArray[0x86_u8, 0xf4_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x13_u8, 0xf7_u8, 0x50_u8])
+    getter lpVtbl : IImageDecodeEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImageDecodeEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3683,23 +3971,27 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IImageDecodeEventSink2Vtable,
-    query_interface : Proc(IImageDecodeEventSink2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImageDecodeEventSink2*, UInt32),
-    release : Proc(IImageDecodeEventSink2*, UInt32),
-    get_surface : Proc(IImageDecodeEventSink2*, Int32, Int32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    on_begin_decode : Proc(IImageDecodeEventSink2*, UInt32*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    on_bits_complete : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::HRESULT),
-    on_decode_complete : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    on_palette : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::HRESULT),
-    on_progress : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_alpha_premult_required : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IImageDecodeEventSink2Vtable
+    getter query_interface : Proc(IImageDecodeEventSink2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImageDecodeEventSink2*, UInt32)
+    getter release : Proc(IImageDecodeEventSink2*, UInt32)
+    getter get_surface : Proc(IImageDecodeEventSink2*, Int32, Int32, LibC::GUID*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter on_begin_decode : Proc(IImageDecodeEventSink2*, UInt32*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter on_bits_complete : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::HRESULT)
+    getter on_decode_complete : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter on_palette : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::HRESULT)
+    getter on_progress : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_alpha_premult_required : Proc(IImageDecodeEventSink2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_surface, @on_begin_decode, @on_bits_complete, @on_decode_complete, @on_palette, @on_progress, @is_alpha_premult_required)
+    end
+  end
 
   @[Extern]
-  record IImageDecodeEventSink2, lpVtbl : IImageDecodeEventSink2Vtable* do
+  struct IImageDecodeEventSink2
     GUID = LibC::GUID.new(0x8ebd8a57_u32, 0x8a96_u16, 0x48c9_u16, StaticArray[0x84_u8, 0xa6_u8, 0x96_u8, 0x2e_u8, 0x2d_u8, 0xb9_u8, 0xc9_u8, 0x31_u8])
+    getter lpVtbl : IImageDecodeEventSink2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImageDecodeEventSink2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3734,18 +4026,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record ISniffStreamVtable,
-    query_interface : Proc(ISniffStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISniffStream*, UInt32),
-    release : Proc(ISniffStream*, UInt32),
-    init : Proc(ISniffStream*, Void*, Win32cr::Foundation::HRESULT),
-    peek : Proc(ISniffStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISniffStreamVtable
+    getter query_interface : Proc(ISniffStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISniffStream*, UInt32)
+    getter release : Proc(ISniffStream*, UInt32)
+    getter init : Proc(ISniffStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter peek : Proc(ISniffStream*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @peek)
+    end
+  end
 
   @[Extern]
-  record ISniffStream, lpVtbl : ISniffStreamVtable* do
+  struct ISniffStream
     GUID = LibC::GUID.new(0x4ef17940_u32, 0x30e0_u16, 0x11d0_u16, StaticArray[0xb7_u8, 0x24_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6c_u8, 0x1a_u8, 0x1_u8])
+    getter lpVtbl : ISniffStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISniffStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3765,18 +4061,22 @@ module Win32cr::Web::InternetExplorer
   end
 
   @[Extern]
-
-  record IDithererImplVtable,
-    query_interface : Proc(IDithererImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDithererImpl*, UInt32),
-    release : Proc(IDithererImpl*, UInt32),
-    set_dest_color_table : Proc(IDithererImpl*, UInt32, Win32cr::Graphics::Gdi::RGBQUAD*, Win32cr::Foundation::HRESULT),
-    set_event_sink : Proc(IDithererImpl*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDithererImplVtable
+    getter query_interface : Proc(IDithererImpl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDithererImpl*, UInt32)
+    getter release : Proc(IDithererImpl*, UInt32)
+    getter set_dest_color_table : Proc(IDithererImpl*, UInt32, Win32cr::Graphics::Gdi::RGBQUAD*, Win32cr::Foundation::HRESULT)
+    getter set_event_sink : Proc(IDithererImpl*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_dest_color_table, @set_event_sink)
+    end
+  end
 
   @[Extern]
-  record IDithererImpl, lpVtbl : IDithererImplVtable* do
+  struct IDithererImpl
     GUID = LibC::GUID.new(0x7c48e840_u32, 0x3910_u16, 0x11d0_u16, StaticArray[0x86_u8, 0xfc_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x13_u8, 0xf7_u8, 0x50_u8])
+    getter lpVtbl : IDithererImplVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDithererImpl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

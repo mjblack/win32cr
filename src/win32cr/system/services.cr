@@ -7,25 +7,25 @@ module Win32cr::System::Services
   alias SC_HANDLE = Void*
   alias SERVICE_STATUS_HANDLE = Void*
   alias PSC_NOTIFICATION_REGISTRATION = LibC::IntPtrT
-  alias SERVICE_MAIN_FUNCTIONW = Proc(UInt32, Win32cr::Foundation::PWSTR*, Void)
+  alias SERVICE_MAIN_FUNCTIONW = Proc(UInt32, Win32cr::Foundation::PWSTR*, Nil)
 
-  alias SERVICE_MAIN_FUNCTIONA = Proc(UInt32, Int8**, Void)
+  alias SERVICE_MAIN_FUNCTIONA = Proc(UInt32, Int8**, Nil)
 
-  alias LPSERVICE_MAIN_FUNCTIONW = Proc(UInt32, Win32cr::Foundation::PWSTR*, Void)
+  alias LPSERVICE_MAIN_FUNCTIONW = Proc(UInt32, Win32cr::Foundation::PWSTR*, Nil)
 
-  alias LPSERVICE_MAIN_FUNCTIONA = Proc(UInt32, Win32cr::Foundation::PSTR*, Void)
+  alias LPSERVICE_MAIN_FUNCTIONA = Proc(UInt32, Win32cr::Foundation::PSTR*, Nil)
 
-  alias HANDLER_FUNCTION = Proc(UInt32, Void)
+  alias HANDLER_FUNCTION = Proc(UInt32, Nil)
 
   alias HANDLER_FUNCTION_EX = Proc(UInt32, UInt32, Void*, Void*, UInt32)
 
-  alias LPHANDLER_FUNCTION = Proc(UInt32, Void)
+  alias LPHANDLER_FUNCTION = Proc(UInt32, Nil)
 
   alias LPHANDLER_FUNCTION_EX = Proc(UInt32, UInt32, Void*, Void*, UInt32)
 
-  alias PFN_SC_NOTIFY_CALLBACK = Proc(Void*, Void)
+  alias PFN_SC_NOTIFY_CALLBACK = Proc(Void*, Nil)
 
-  alias PSC_NOTIFICATION_CALLBACK = Proc(UInt32, Void*, Void)
+  alias PSC_NOTIFICATION_CALLBACK = Proc(UInt32, Void*, Nil)
 
   SERVICE_ALL_ACCESS = 983551_u32
   SC_MANAGER_ALL_ACCESS = 983103_u32

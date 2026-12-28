@@ -264,7 +264,7 @@ module Win32cr::Storage::Packaging::Appx
     PackageInfo3Type_PackageInfoGeneration = 16_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PACKAGE_ID
     property reserved : UInt32
@@ -279,7 +279,7 @@ module Win32cr::Storage::Packaging::Appx
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PACKAGE_INFO
     property reserved : UInt32
@@ -424,21 +424,25 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxFactoryVtable,
-    query_interface : Proc(IAppxFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxFactory*, UInt32),
-    release : Proc(IAppxFactory*, UInt32),
-    create_package_writer : Proc(IAppxFactory*, Void*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_SETTINGS*, Void**, Win32cr::Foundation::HRESULT),
-    create_package_reader : Proc(IAppxFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_manifest_reader : Proc(IAppxFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_block_map_reader : Proc(IAppxFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_validated_block_map_reader : Proc(IAppxFactory*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxFactoryVtable
+    getter query_interface : Proc(IAppxFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxFactory*, UInt32)
+    getter release : Proc(IAppxFactory*, UInt32)
+    getter create_package_writer : Proc(IAppxFactory*, Void*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_SETTINGS*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_package_reader : Proc(IAppxFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_manifest_reader : Proc(IAppxFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_block_map_reader : Proc(IAppxFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_validated_block_map_reader : Proc(IAppxFactory*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_package_writer, @create_package_reader, @create_manifest_reader, @create_block_map_reader, @create_validated_block_map_reader)
+    end
+  end
 
   @[Extern]
-  record IAppxFactory, lpVtbl : IAppxFactoryVtable* do
+  struct IAppxFactory
     GUID = LibC::GUID.new(0xbeb94909_u32, 0xe451_u16, 0x438b_u16, StaticArray[0xb5_u8, 0xa7_u8, 0xd7_u8, 0x9e_u8, 0x76_u8, 0x7b_u8, 0x75_u8, 0xd8_u8])
+    getter lpVtbl : IAppxFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -467,19 +471,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxFactory2Vtable,
-    query_interface : Proc(IAppxFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxFactory2*, UInt32),
-    release : Proc(IAppxFactory2*, UInt32),
-    create_content_group_map_reader : Proc(IAppxFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_source_content_group_map_reader : Proc(IAppxFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_content_group_map_writer : Proc(IAppxFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxFactory2Vtable
+    getter query_interface : Proc(IAppxFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxFactory2*, UInt32)
+    getter release : Proc(IAppxFactory2*, UInt32)
+    getter create_content_group_map_reader : Proc(IAppxFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_source_content_group_map_reader : Proc(IAppxFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_content_group_map_writer : Proc(IAppxFactory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_content_group_map_reader, @create_source_content_group_map_reader, @create_content_group_map_writer)
+    end
+  end
 
   @[Extern]
-  record IAppxFactory2, lpVtbl : IAppxFactory2Vtable* do
+  struct IAppxFactory2
     GUID = LibC::GUID.new(0xf1346df2_u32, 0xc282_u16, 0x4e22_u16, StaticArray[0xb9_u8, 0x18_u8, 0x74_u8, 0x3a_u8, 0x92_u8, 0x9a_u8, 0x8d_u8, 0x55_u8])
+    getter lpVtbl : IAppxFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -502,19 +510,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxFactory3Vtable,
-    query_interface : Proc(IAppxFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxFactory3*, UInt32),
-    release : Proc(IAppxFactory3*, UInt32),
-    create_package_reader2 : Proc(IAppxFactory3*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_manifest_reader2 : Proc(IAppxFactory3*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_app_installer_reader : Proc(IAppxFactory3*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxFactory3Vtable
+    getter query_interface : Proc(IAppxFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxFactory3*, UInt32)
+    getter release : Proc(IAppxFactory3*, UInt32)
+    getter create_package_reader2 : Proc(IAppxFactory3*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_manifest_reader2 : Proc(IAppxFactory3*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_app_installer_reader : Proc(IAppxFactory3*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_package_reader2, @create_manifest_reader2, @create_app_installer_reader)
+    end
+  end
 
   @[Extern]
-  record IAppxFactory3, lpVtbl : IAppxFactory3Vtable* do
+  struct IAppxFactory3
     GUID = LibC::GUID.new(0x776b2c05_u32, 0xe21d_u16, 0x4e24_u16, StaticArray[0xba_u8, 0x1a_u8, 0xcd_u8, 0x52_u8, 0x9a_u8, 0x8b_u8, 0xfd_u8, 0xbb_u8])
+    getter lpVtbl : IAppxFactory3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxFactory3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -537,17 +549,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxFactory4Vtable,
-    query_interface : Proc(IAppxFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxFactory4*, UInt32),
-    release : Proc(IAppxFactory4*, UInt32),
-    create_package_reader_from_source_uri : Proc(IAppxFactory4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxFactory4Vtable
+    getter query_interface : Proc(IAppxFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxFactory4*, UInt32)
+    getter release : Proc(IAppxFactory4*, UInt32)
+    getter create_package_reader_from_source_uri : Proc(IAppxFactory4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_package_reader_from_source_uri)
+    end
+  end
 
   @[Extern]
-  record IAppxFactory4, lpVtbl : IAppxFactory4Vtable* do
+  struct IAppxFactory4
     GUID = LibC::GUID.new(0x92e50000_u32, 0x6934_u16, 0x4c8d_u16, StaticArray[0xb4_u8, 0x72_u8, 0x22_u8, 0x9d_u8, 0x43_u8, 0x1d_u8, 0xad_u8, 0xdf_u8])
+    getter lpVtbl : IAppxFactory4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxFactory4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -564,21 +580,25 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxPackageReaderVtable,
-    query_interface : Proc(IAppxPackageReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxPackageReader*, UInt32),
-    release : Proc(IAppxPackageReader*, UInt32),
-    get_block_map : Proc(IAppxPackageReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_footprint_file : Proc(IAppxPackageReader*, Win32cr::Storage::Packaging::Appx::APPX_FOOTPRINT_FILE_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_payload_file : Proc(IAppxPackageReader*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_payload_files : Proc(IAppxPackageReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_manifest : Proc(IAppxPackageReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxPackageReaderVtable
+    getter query_interface : Proc(IAppxPackageReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxPackageReader*, UInt32)
+    getter release : Proc(IAppxPackageReader*, UInt32)
+    getter get_block_map : Proc(IAppxPackageReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_footprint_file : Proc(IAppxPackageReader*, Win32cr::Storage::Packaging::Appx::APPX_FOOTPRINT_FILE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_payload_file : Proc(IAppxPackageReader*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_payload_files : Proc(IAppxPackageReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_manifest : Proc(IAppxPackageReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_block_map, @get_footprint_file, @get_payload_file, @get_payload_files, @get_manifest)
+    end
+  end
 
   @[Extern]
-  record IAppxPackageReader, lpVtbl : IAppxPackageReaderVtable* do
+  struct IAppxPackageReader
     GUID = LibC::GUID.new(0xb5c49650_u32, 0x99bc_u16, 0x481c_u16, StaticArray[0x9a_u8, 0x34_u8, 0x3d_u8, 0x53_u8, 0xa4_u8, 0x10_u8, 0x67_u8, 0x8_u8])
+    getter lpVtbl : IAppxPackageReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxPackageReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -607,18 +627,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxPackageWriterVtable,
-    query_interface : Proc(IAppxPackageWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxPackageWriter*, UInt32),
-    release : Proc(IAppxPackageWriter*, UInt32),
-    add_payload_file : Proc(IAppxPackageWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Appx::APPX_COMPRESSION_OPTION, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IAppxPackageWriter*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxPackageWriterVtable
+    getter query_interface : Proc(IAppxPackageWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxPackageWriter*, UInt32)
+    getter release : Proc(IAppxPackageWriter*, UInt32)
+    getter add_payload_file : Proc(IAppxPackageWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Appx::APPX_COMPRESSION_OPTION, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IAppxPackageWriter*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_payload_file, @close)
+    end
+  end
 
   @[Extern]
-  record IAppxPackageWriter, lpVtbl : IAppxPackageWriterVtable* do
+  struct IAppxPackageWriter
     GUID = LibC::GUID.new(0x9099e33b_u32, 0x246f_u16, 0x41e4_u16, StaticArray[0x88_u8, 0x1a_u8, 0x0_u8, 0x8e_u8, 0xb6_u8, 0x13_u8, 0xf8_u8, 0x58_u8])
+    getter lpVtbl : IAppxPackageWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxPackageWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -638,17 +662,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxPackageWriter2Vtable,
-    query_interface : Proc(IAppxPackageWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxPackageWriter2*, UInt32),
-    release : Proc(IAppxPackageWriter2*, UInt32),
-    close : Proc(IAppxPackageWriter2*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxPackageWriter2Vtable
+    getter query_interface : Proc(IAppxPackageWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxPackageWriter2*, UInt32)
+    getter release : Proc(IAppxPackageWriter2*, UInt32)
+    getter close : Proc(IAppxPackageWriter2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @close)
+    end
+  end
 
   @[Extern]
-  record IAppxPackageWriter2, lpVtbl : IAppxPackageWriter2Vtable* do
+  struct IAppxPackageWriter2
     GUID = LibC::GUID.new(0x2cf5c4fd_u32, 0xe54c_u16, 0x4ea5_u16, StaticArray[0xba_u8, 0x4e_u8, 0xf8_u8, 0xc4_u8, 0xb1_u8, 0x5_u8, 0xa8_u8, 0xc8_u8])
+    getter lpVtbl : IAppxPackageWriter2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxPackageWriter2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -665,17 +693,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxPackageWriter3Vtable,
-    query_interface : Proc(IAppxPackageWriter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxPackageWriter3*, UInt32),
-    release : Proc(IAppxPackageWriter3*, UInt32),
-    add_payload_files : Proc(IAppxPackageWriter3*, UInt32, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_WRITER_PAYLOAD_STREAM*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IAppxPackageWriter3Vtable
+    getter query_interface : Proc(IAppxPackageWriter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxPackageWriter3*, UInt32)
+    getter release : Proc(IAppxPackageWriter3*, UInt32)
+    getter add_payload_files : Proc(IAppxPackageWriter3*, UInt32, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_WRITER_PAYLOAD_STREAM*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_payload_files)
+    end
+  end
 
   @[Extern]
-  record IAppxPackageWriter3, lpVtbl : IAppxPackageWriter3Vtable* do
+  struct IAppxPackageWriter3
     GUID = LibC::GUID.new(0xa83aacd3_u32, 0x41c0_u16, 0x4501_u16, StaticArray[0xb8_u8, 0xa3_u8, 0x74_u8, 0x16_u8, 0x4f_u8, 0x50_u8, 0xb2_u8, 0xfd_u8])
+    getter lpVtbl : IAppxPackageWriter3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxPackageWriter3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -692,21 +724,25 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxFileVtable,
-    query_interface : Proc(IAppxFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxFile*, UInt32),
-    release : Proc(IAppxFile*, UInt32),
-    get_compression_option : Proc(IAppxFile*, Win32cr::Storage::Packaging::Appx::APPX_COMPRESSION_OPTION*, Win32cr::Foundation::HRESULT),
-    get_content_type : Proc(IAppxFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IAppxFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IAppxFile*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAppxFile*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxFileVtable
+    getter query_interface : Proc(IAppxFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxFile*, UInt32)
+    getter release : Proc(IAppxFile*, UInt32)
+    getter get_compression_option : Proc(IAppxFile*, Win32cr::Storage::Packaging::Appx::APPX_COMPRESSION_OPTION*, Win32cr::Foundation::HRESULT)
+    getter get_content_type : Proc(IAppxFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IAppxFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IAppxFile*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAppxFile*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_compression_option, @get_content_type, @get_name, @get_size, @get_stream)
+    end
+  end
 
   @[Extern]
-  record IAppxFile, lpVtbl : IAppxFileVtable* do
+  struct IAppxFile
     GUID = LibC::GUID.new(0x91df827b_u32, 0x94fd_u16, 0x468f_u16, StaticArray[0x82_u8, 0x7b_u8, 0x57_u8, 0xf4_u8, 0x1b_u8, 0x2f_u8, 0x6f_u8, 0x2e_u8])
+    getter lpVtbl : IAppxFileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxFile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -735,22 +771,26 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxFile2Vtable,
-    query_interface : Proc(IAppxFile2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxFile2*, UInt32),
-    release : Proc(IAppxFile2*, UInt32),
-    get_compression_option : Proc(IAppxFile2*, Win32cr::Storage::Packaging::Appx::APPX_COMPRESSION_OPTION*, Win32cr::Foundation::HRESULT),
-    get_content_type : Proc(IAppxFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IAppxFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IAppxFile2*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAppxFile2*, Void**, Win32cr::Foundation::HRESULT),
-    get_block_size : Proc(IAppxFile2*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxFile2Vtable
+    getter query_interface : Proc(IAppxFile2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxFile2*, UInt32)
+    getter release : Proc(IAppxFile2*, UInt32)
+    getter get_compression_option : Proc(IAppxFile2*, Win32cr::Storage::Packaging::Appx::APPX_COMPRESSION_OPTION*, Win32cr::Foundation::HRESULT)
+    getter get_content_type : Proc(IAppxFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IAppxFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IAppxFile2*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAppxFile2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_block_size : Proc(IAppxFile2*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_compression_option, @get_content_type, @get_name, @get_size, @get_stream, @get_block_size)
+    end
+  end
 
   @[Extern]
-  record IAppxFile2, lpVtbl : IAppxFile2Vtable* do
+  struct IAppxFile2
     GUID = LibC::GUID.new(0xc830b3c_u32, 0x40e9_u16, 0x11ee_u16, StaticArray[0xbe_u8, 0x56_u8, 0x2_u8, 0x42_u8, 0xac_u8, 0x12_u8, 0x0_u8, 0x2_u8])
+    getter lpVtbl : IAppxFile2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxFile2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -782,19 +822,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxFilesEnumeratorVtable,
-    query_interface : Proc(IAppxFilesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxFilesEnumerator*, UInt32),
-    release : Proc(IAppxFilesEnumerator*, UInt32),
-    get_current : Proc(IAppxFilesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxFilesEnumeratorVtable
+    getter query_interface : Proc(IAppxFilesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxFilesEnumerator*, UInt32)
+    getter release : Proc(IAppxFilesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxFilesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxFilesEnumerator, lpVtbl : IAppxFilesEnumeratorVtable* do
+  struct IAppxFilesEnumerator
     GUID = LibC::GUID.new(0xf007eeaf_u32, 0x9831_u16, 0x411c_u16, StaticArray[0x98_u8, 0x47_u8, 0x91_u8, 0x7c_u8, 0xdc_u8, 0x62_u8, 0xd1_u8, 0xfe_u8])
+    getter lpVtbl : IAppxFilesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxFilesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -817,20 +861,24 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBlockMapReaderVtable,
-    query_interface : Proc(IAppxBlockMapReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBlockMapReader*, UInt32),
-    release : Proc(IAppxBlockMapReader*, UInt32),
-    get_file : Proc(IAppxBlockMapReader*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_files : Proc(IAppxBlockMapReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_hash_method : Proc(IAppxBlockMapReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAppxBlockMapReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBlockMapReaderVtable
+    getter query_interface : Proc(IAppxBlockMapReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBlockMapReader*, UInt32)
+    getter release : Proc(IAppxBlockMapReader*, UInt32)
+    getter get_file : Proc(IAppxBlockMapReader*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_files : Proc(IAppxBlockMapReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_hash_method : Proc(IAppxBlockMapReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAppxBlockMapReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_file, @get_files, @get_hash_method, @get_stream)
+    end
+  end
 
   @[Extern]
-  record IAppxBlockMapReader, lpVtbl : IAppxBlockMapReaderVtable* do
+  struct IAppxBlockMapReader
     GUID = LibC::GUID.new(0x5efec991_u32, 0xbca3_u16, 0x42d1_u16, StaticArray[0x9e_u8, 0xc2_u8, 0xe9_u8, 0x2d_u8, 0x60_u8, 0x9e_u8, 0xc2_u8, 0x2a_u8])
+    getter lpVtbl : IAppxBlockMapReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBlockMapReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -856,21 +904,25 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBlockMapFileVtable,
-    query_interface : Proc(IAppxBlockMapFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBlockMapFile*, UInt32),
-    release : Proc(IAppxBlockMapFile*, UInt32),
-    get_blocks : Proc(IAppxBlockMapFile*, Void**, Win32cr::Foundation::HRESULT),
-    get_local_file_header_size : Proc(IAppxBlockMapFile*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IAppxBlockMapFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_uncompressed_size : Proc(IAppxBlockMapFile*, UInt64*, Win32cr::Foundation::HRESULT),
-    validate_file_hash : Proc(IAppxBlockMapFile*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBlockMapFileVtable
+    getter query_interface : Proc(IAppxBlockMapFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBlockMapFile*, UInt32)
+    getter release : Proc(IAppxBlockMapFile*, UInt32)
+    getter get_blocks : Proc(IAppxBlockMapFile*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_local_file_header_size : Proc(IAppxBlockMapFile*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IAppxBlockMapFile*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_uncompressed_size : Proc(IAppxBlockMapFile*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter validate_file_hash : Proc(IAppxBlockMapFile*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_blocks, @get_local_file_header_size, @get_name, @get_uncompressed_size, @validate_file_hash)
+    end
+  end
 
   @[Extern]
-  record IAppxBlockMapFile, lpVtbl : IAppxBlockMapFileVtable* do
+  struct IAppxBlockMapFile
     GUID = LibC::GUID.new(0x277672ac_u32, 0x4f63_u16, 0x42c1_u16, StaticArray[0x8a_u8, 0xbc_u8, 0xbe_u8, 0xae_u8, 0x36_u8, 0x0_u8, 0xeb_u8, 0x59_u8])
+    getter lpVtbl : IAppxBlockMapFileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBlockMapFile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -899,22 +951,26 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBlockMapFile2Vtable,
-    query_interface : Proc(IAppxBlockMapFile2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBlockMapFile2*, UInt32),
-    release : Proc(IAppxBlockMapFile2*, UInt32),
-    get_blocks : Proc(IAppxBlockMapFile2*, Void**, Win32cr::Foundation::HRESULT),
-    get_local_file_header_size : Proc(IAppxBlockMapFile2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IAppxBlockMapFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_uncompressed_size : Proc(IAppxBlockMapFile2*, UInt64*, Win32cr::Foundation::HRESULT),
-    validate_file_hash : Proc(IAppxBlockMapFile2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_block_size : Proc(IAppxBlockMapFile2*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBlockMapFile2Vtable
+    getter query_interface : Proc(IAppxBlockMapFile2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBlockMapFile2*, UInt32)
+    getter release : Proc(IAppxBlockMapFile2*, UInt32)
+    getter get_blocks : Proc(IAppxBlockMapFile2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_local_file_header_size : Proc(IAppxBlockMapFile2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IAppxBlockMapFile2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_uncompressed_size : Proc(IAppxBlockMapFile2*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter validate_file_hash : Proc(IAppxBlockMapFile2*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_block_size : Proc(IAppxBlockMapFile2*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_blocks, @get_local_file_header_size, @get_name, @get_uncompressed_size, @validate_file_hash, @get_block_size)
+    end
+  end
 
   @[Extern]
-  record IAppxBlockMapFile2, lpVtbl : IAppxBlockMapFile2Vtable* do
+  struct IAppxBlockMapFile2
     GUID = LibC::GUID.new(0x54785f78_u32, 0x40e9_u16, 0x11ee_u16, StaticArray[0xbe_u8, 0x56_u8, 0x2_u8, 0x42_u8, 0xac_u8, 0x12_u8, 0x0_u8, 0x2_u8])
+    getter lpVtbl : IAppxBlockMapFile2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBlockMapFile2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -946,19 +1002,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBlockMapFilesEnumeratorVtable,
-    query_interface : Proc(IAppxBlockMapFilesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBlockMapFilesEnumerator*, UInt32),
-    release : Proc(IAppxBlockMapFilesEnumerator*, UInt32),
-    get_current : Proc(IAppxBlockMapFilesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxBlockMapFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxBlockMapFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBlockMapFilesEnumeratorVtable
+    getter query_interface : Proc(IAppxBlockMapFilesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBlockMapFilesEnumerator*, UInt32)
+    getter release : Proc(IAppxBlockMapFilesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxBlockMapFilesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxBlockMapFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxBlockMapFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxBlockMapFilesEnumerator, lpVtbl : IAppxBlockMapFilesEnumeratorVtable* do
+  struct IAppxBlockMapFilesEnumerator
     GUID = LibC::GUID.new(0x2b856a2_u32, 0x4262_u16, 0x4070_u16, StaticArray[0xba_u8, 0xcb_u8, 0x1a_u8, 0x8c_u8, 0xbb_u8, 0xc4_u8, 0x23_u8, 0x5_u8])
+    getter lpVtbl : IAppxBlockMapFilesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBlockMapFilesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -981,18 +1041,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBlockMapBlockVtable,
-    query_interface : Proc(IAppxBlockMapBlock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBlockMapBlock*, UInt32),
-    release : Proc(IAppxBlockMapBlock*, UInt32),
-    get_hash : Proc(IAppxBlockMapBlock*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_compressed_size : Proc(IAppxBlockMapBlock*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBlockMapBlockVtable
+    getter query_interface : Proc(IAppxBlockMapBlock*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBlockMapBlock*, UInt32)
+    getter release : Proc(IAppxBlockMapBlock*, UInt32)
+    getter get_hash : Proc(IAppxBlockMapBlock*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_compressed_size : Proc(IAppxBlockMapBlock*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_hash, @get_compressed_size)
+    end
+  end
 
   @[Extern]
-  record IAppxBlockMapBlock, lpVtbl : IAppxBlockMapBlockVtable* do
+  struct IAppxBlockMapBlock
     GUID = LibC::GUID.new(0x75cf3930_u32, 0x3244_u16, 0x4fe0_u16, StaticArray[0xa8_u8, 0xc8_u8, 0xe0_u8, 0xbc_u8, 0xb2_u8, 0x70_u8, 0xb8_u8, 0x89_u8])
+    getter lpVtbl : IAppxBlockMapBlockVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBlockMapBlock*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1012,19 +1076,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBlockMapBlocksEnumeratorVtable,
-    query_interface : Proc(IAppxBlockMapBlocksEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBlockMapBlocksEnumerator*, UInt32),
-    release : Proc(IAppxBlockMapBlocksEnumerator*, UInt32),
-    get_current : Proc(IAppxBlockMapBlocksEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxBlockMapBlocksEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxBlockMapBlocksEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBlockMapBlocksEnumeratorVtable
+    getter query_interface : Proc(IAppxBlockMapBlocksEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBlockMapBlocksEnumerator*, UInt32)
+    getter release : Proc(IAppxBlockMapBlocksEnumerator*, UInt32)
+    getter get_current : Proc(IAppxBlockMapBlocksEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxBlockMapBlocksEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxBlockMapBlocksEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxBlockMapBlocksEnumerator, lpVtbl : IAppxBlockMapBlocksEnumeratorVtable* do
+  struct IAppxBlockMapBlocksEnumerator
     GUID = LibC::GUID.new(0x6b429b5b_u32, 0x36ef_u16, 0x479e_u16, StaticArray[0xb9_u8, 0xeb_u8, 0xc_u8, 0x14_u8, 0x82_u8, 0xb4_u8, 0x9e_u8, 0x16_u8])
+    getter lpVtbl : IAppxBlockMapBlocksEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBlockMapBlocksEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1047,25 +1115,29 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestReaderVtable,
-    query_interface : Proc(IAppxManifestReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestReader*, UInt32),
-    release : Proc(IAppxManifestReader*, UInt32),
-    get_package_id : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_package_dependencies : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IAppxManifestReader*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    get_resources : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_capabilities : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_prerequisite : Proc(IAppxManifestReader*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT),
-    get_applications : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestReaderVtable
+    getter query_interface : Proc(IAppxManifestReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestReader*, UInt32)
+    getter release : Proc(IAppxManifestReader*, UInt32)
+    getter get_package_id : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_package_dependencies : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IAppxManifestReader*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter get_resources : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_capabilities : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_prerequisite : Proc(IAppxManifestReader*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_applications : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAppxManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_id, @get_properties, @get_package_dependencies, @get_capabilities, @get_resources, @get_device_capabilities, @get_prerequisite, @get_applications, @get_stream)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestReader, lpVtbl : IAppxManifestReaderVtable* do
+  struct IAppxManifestReader
     GUID = LibC::GUID.new(0x4e1bd148_u32, 0x55a0_u16, 0x4480_u16, StaticArray[0xa3_u8, 0xd1_u8, 0x15_u8, 0x54_u8, 0x47_u8, 0x10_u8, 0x63_u8, 0x7c_u8])
+    getter lpVtbl : IAppxManifestReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1106,26 +1178,30 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestReader2Vtable,
-    query_interface : Proc(IAppxManifestReader2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestReader2*, UInt32),
-    release : Proc(IAppxManifestReader2*, UInt32),
-    get_package_id : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT),
-    get_package_dependencies : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IAppxManifestReader2*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    get_resources : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_capabilities : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT),
-    get_prerequisite : Proc(IAppxManifestReader2*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT),
-    get_applications : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT),
-    get_qualified_resources : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestReader2Vtable
+    getter query_interface : Proc(IAppxManifestReader2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestReader2*, UInt32)
+    getter release : Proc(IAppxManifestReader2*, UInt32)
+    getter get_package_id : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_package_dependencies : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IAppxManifestReader2*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter get_resources : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_capabilities : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_prerequisite : Proc(IAppxManifestReader2*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_applications : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_qualified_resources : Proc(IAppxManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_id, @get_properties, @get_package_dependencies, @get_capabilities, @get_resources, @get_device_capabilities, @get_prerequisite, @get_applications, @get_stream, @get_qualified_resources)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestReader2, lpVtbl : IAppxManifestReader2Vtable* do
+  struct IAppxManifestReader2
     GUID = LibC::GUID.new(0xd06f67bc_u32, 0xb31d_u16, 0x4eba_u16, StaticArray[0xa8_u8, 0xaf_u8, 0x63_u8, 0x8e_u8, 0x73_u8, 0xe7_u8, 0x7b_u8, 0x4d_u8])
+    getter lpVtbl : IAppxManifestReader2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestReader2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1169,28 +1245,32 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestReader3Vtable,
-    query_interface : Proc(IAppxManifestReader3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestReader3*, UInt32),
-    release : Proc(IAppxManifestReader3*, UInt32),
-    get_package_id : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT),
-    get_package_dependencies : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IAppxManifestReader3*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    get_resources : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_capabilities : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT),
-    get_prerequisite : Proc(IAppxManifestReader3*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT),
-    get_applications : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT),
-    get_qualified_resources : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT),
-    get_capabilities_by_capability_class : Proc(IAppxManifestReader3*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITY_CLASS_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_target_device_families : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestReader3Vtable
+    getter query_interface : Proc(IAppxManifestReader3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestReader3*, UInt32)
+    getter release : Proc(IAppxManifestReader3*, UInt32)
+    getter get_package_id : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_package_dependencies : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IAppxManifestReader3*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter get_resources : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_capabilities : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_prerequisite : Proc(IAppxManifestReader3*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_applications : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_qualified_resources : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_capabilities_by_capability_class : Proc(IAppxManifestReader3*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITY_CLASS_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_target_device_families : Proc(IAppxManifestReader3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_id, @get_properties, @get_package_dependencies, @get_capabilities, @get_resources, @get_device_capabilities, @get_prerequisite, @get_applications, @get_stream, @get_qualified_resources, @get_capabilities_by_capability_class, @get_target_device_families)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestReader3, lpVtbl : IAppxManifestReader3Vtable* do
+  struct IAppxManifestReader3
     GUID = LibC::GUID.new(0xc43825ab_u32, 0x69b7_u16, 0x400a_u16, StaticArray[0x97_u8, 0x9_u8, 0xcc_u8, 0x37_u8, 0xf5_u8, 0xa7_u8, 0x2d_u8, 0x24_u8])
+    getter lpVtbl : IAppxManifestReader3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestReader3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1240,29 +1320,33 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestReader4Vtable,
-    query_interface : Proc(IAppxManifestReader4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestReader4*, UInt32),
-    release : Proc(IAppxManifestReader4*, UInt32),
-    get_package_id : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_package_dependencies : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IAppxManifestReader4*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITIES*, Win32cr::Foundation::HRESULT),
-    get_resources : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_capabilities : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_prerequisite : Proc(IAppxManifestReader4*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT),
-    get_applications : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_qualified_resources : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_capabilities_by_capability_class : Proc(IAppxManifestReader4*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITY_CLASS_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_target_device_families : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT),
-    get_optional_package_info : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestReader4Vtable
+    getter query_interface : Proc(IAppxManifestReader4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestReader4*, UInt32)
+    getter release : Proc(IAppxManifestReader4*, UInt32)
+    getter get_package_id : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_package_dependencies : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IAppxManifestReader4*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITIES*, Win32cr::Foundation::HRESULT)
+    getter get_resources : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_capabilities : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_prerequisite : Proc(IAppxManifestReader4*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_applications : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_qualified_resources : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_capabilities_by_capability_class : Proc(IAppxManifestReader4*, Win32cr::Storage::Packaging::Appx::APPX_CAPABILITY_CLASS_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_target_device_families : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_optional_package_info : Proc(IAppxManifestReader4*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_id, @get_properties, @get_package_dependencies, @get_capabilities, @get_resources, @get_device_capabilities, @get_prerequisite, @get_applications, @get_stream, @get_qualified_resources, @get_capabilities_by_capability_class, @get_target_device_families, @get_optional_package_info)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestReader4, lpVtbl : IAppxManifestReader4Vtable* do
+  struct IAppxManifestReader4
     GUID = LibC::GUID.new(0x4579bb7c_u32, 0x741d_u16, 0x4161_u16, StaticArray[0xb5_u8, 0xa1_u8, 0x47_u8, 0xbd_u8, 0x3b_u8, 0x78_u8, 0xad_u8, 0x9b_u8])
+    getter lpVtbl : IAppxManifestReader4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestReader4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1315,17 +1399,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestReader5Vtable,
-    query_interface : Proc(IAppxManifestReader5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestReader5*, UInt32),
-    release : Proc(IAppxManifestReader5*, UInt32),
-    get_main_package_dependencies : Proc(IAppxManifestReader5*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestReader5Vtable
+    getter query_interface : Proc(IAppxManifestReader5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestReader5*, UInt32)
+    getter release : Proc(IAppxManifestReader5*, UInt32)
+    getter get_main_package_dependencies : Proc(IAppxManifestReader5*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_main_package_dependencies)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestReader5, lpVtbl : IAppxManifestReader5Vtable* do
+  struct IAppxManifestReader5
     GUID = LibC::GUID.new(0x8d7ae132_u32, 0xa690_u16, 0x4c00_u16, StaticArray[0xb7_u8, 0x5a_u8, 0x6a_u8, 0xae_u8, 0x1f_u8, 0xea_u8, 0xac_u8, 0x80_u8])
+    getter lpVtbl : IAppxManifestReader5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestReader5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1342,17 +1430,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestReader6Vtable,
-    query_interface : Proc(IAppxManifestReader6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestReader6*, UInt32),
-    release : Proc(IAppxManifestReader6*, UInt32),
-    get_is_non_qualified_resource_package : Proc(IAppxManifestReader6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestReader6Vtable
+    getter query_interface : Proc(IAppxManifestReader6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestReader6*, UInt32)
+    getter release : Proc(IAppxManifestReader6*, UInt32)
+    getter get_is_non_qualified_resource_package : Proc(IAppxManifestReader6*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_is_non_qualified_resource_package)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestReader6, lpVtbl : IAppxManifestReader6Vtable* do
+  struct IAppxManifestReader6
     GUID = LibC::GUID.new(0x34deaca4_u32, 0xd3c0_u16, 0x4e3e_u16, StaticArray[0xb3_u8, 0x12_u8, 0xe4_u8, 0x26_u8, 0x25_u8, 0xe3_u8, 0x80_u8, 0x7e_u8])
+    getter lpVtbl : IAppxManifestReader6Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestReader6*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1369,19 +1461,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestReader7Vtable,
-    query_interface : Proc(IAppxManifestReader7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestReader7*, UInt32),
-    release : Proc(IAppxManifestReader7*, UInt32),
-    get_driver_dependencies : Proc(IAppxManifestReader7*, Void**, Win32cr::Foundation::HRESULT),
-    get_os_package_dependencies : Proc(IAppxManifestReader7*, Void**, Win32cr::Foundation::HRESULT),
-    get_host_runtime_dependencies : Proc(IAppxManifestReader7*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestReader7Vtable
+    getter query_interface : Proc(IAppxManifestReader7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestReader7*, UInt32)
+    getter release : Proc(IAppxManifestReader7*, UInt32)
+    getter get_driver_dependencies : Proc(IAppxManifestReader7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_os_package_dependencies : Proc(IAppxManifestReader7*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_host_runtime_dependencies : Proc(IAppxManifestReader7*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_driver_dependencies, @get_os_package_dependencies, @get_host_runtime_dependencies)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestReader7, lpVtbl : IAppxManifestReader7Vtable* do
+  struct IAppxManifestReader7
     GUID = LibC::GUID.new(0x8efe6f27_u32, 0xce0_u16, 0x4988_u16, StaticArray[0xb3_u8, 0x2d_u8, 0x73_u8, 0x8e_u8, 0xb6_u8, 0x3d_u8, 0xb3_u8, 0xb7_u8])
+    getter lpVtbl : IAppxManifestReader7Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestReader7*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1404,19 +1500,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestDriverDependenciesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestDriverDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestDriverDependenciesEnumerator*, UInt32),
-    release : Proc(IAppxManifestDriverDependenciesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestDriverDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestDriverDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestDriverDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestDriverDependenciesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestDriverDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestDriverDependenciesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestDriverDependenciesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestDriverDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestDriverDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestDriverDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestDriverDependenciesEnumerator, lpVtbl : IAppxManifestDriverDependenciesEnumeratorVtable* do
+  struct IAppxManifestDriverDependenciesEnumerator
     GUID = LibC::GUID.new(0xfe039db2_u32, 0x467f_u16, 0x4755_u16, StaticArray[0x84_u8, 0x4_u8, 0x8f_u8, 0x5e_u8, 0xb6_u8, 0x86_u8, 0x5b_u8, 0x33_u8])
+    getter lpVtbl : IAppxManifestDriverDependenciesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestDriverDependenciesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1439,17 +1539,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestDriverDependencyVtable,
-    query_interface : Proc(IAppxManifestDriverDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestDriverDependency*, UInt32),
-    release : Proc(IAppxManifestDriverDependency*, UInt32),
-    get_driver_constraints : Proc(IAppxManifestDriverDependency*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestDriverDependencyVtable
+    getter query_interface : Proc(IAppxManifestDriverDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestDriverDependency*, UInt32)
+    getter release : Proc(IAppxManifestDriverDependency*, UInt32)
+    getter get_driver_constraints : Proc(IAppxManifestDriverDependency*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_driver_constraints)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestDriverDependency, lpVtbl : IAppxManifestDriverDependencyVtable* do
+  struct IAppxManifestDriverDependency
     GUID = LibC::GUID.new(0x1210cb94_u32, 0x5a92_u16, 0x4602_u16, StaticArray[0xbe_u8, 0x24_u8, 0x79_u8, 0xf3_u8, 0x18_u8, 0xaf_u8, 0x4a_u8, 0xf9_u8])
+    getter lpVtbl : IAppxManifestDriverDependencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestDriverDependency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1466,19 +1570,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestDriverConstraintsEnumeratorVtable,
-    query_interface : Proc(IAppxManifestDriverConstraintsEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestDriverConstraintsEnumerator*, UInt32),
-    release : Proc(IAppxManifestDriverConstraintsEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestDriverConstraintsEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestDriverConstraintsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestDriverConstraintsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestDriverConstraintsEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestDriverConstraintsEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestDriverConstraintsEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestDriverConstraintsEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestDriverConstraintsEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestDriverConstraintsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestDriverConstraintsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestDriverConstraintsEnumerator, lpVtbl : IAppxManifestDriverConstraintsEnumeratorVtable* do
+  struct IAppxManifestDriverConstraintsEnumerator
     GUID = LibC::GUID.new(0xd402b2d1_u32, 0xf600_u16, 0x49e0_u16, StaticArray[0x95_u8, 0xe6_u8, 0x97_u8, 0x5d_u8, 0x8d_u8, 0xa1_u8, 0x3d_u8, 0x89_u8])
+    getter lpVtbl : IAppxManifestDriverConstraintsEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestDriverConstraintsEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1501,19 +1609,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestDriverConstraintVtable,
-    query_interface : Proc(IAppxManifestDriverConstraint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestDriverConstraint*, UInt32),
-    release : Proc(IAppxManifestDriverConstraint*, UInt32),
-    get_name : Proc(IAppxManifestDriverConstraint*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_min_version : Proc(IAppxManifestDriverConstraint*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_min_date : Proc(IAppxManifestDriverConstraint*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestDriverConstraintVtable
+    getter query_interface : Proc(IAppxManifestDriverConstraint*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestDriverConstraint*, UInt32)
+    getter release : Proc(IAppxManifestDriverConstraint*, UInt32)
+    getter get_name : Proc(IAppxManifestDriverConstraint*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_min_version : Proc(IAppxManifestDriverConstraint*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_min_date : Proc(IAppxManifestDriverConstraint*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_min_version, @get_min_date)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestDriverConstraint, lpVtbl : IAppxManifestDriverConstraintVtable* do
+  struct IAppxManifestDriverConstraint
     GUID = LibC::GUID.new(0xc031bee4_u32, 0xbbcc_u16, 0x48ea_u16, StaticArray[0xa2_u8, 0x37_u8, 0xc3_u8, 0x40_u8, 0x45_u8, 0xc8_u8, 0xa_u8, 0x7_u8])
+    getter lpVtbl : IAppxManifestDriverConstraintVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestDriverConstraint*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1536,19 +1648,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestOSPackageDependenciesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestOSPackageDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestOSPackageDependenciesEnumerator*, UInt32),
-    release : Proc(IAppxManifestOSPackageDependenciesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestOSPackageDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestOSPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestOSPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestOSPackageDependenciesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestOSPackageDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestOSPackageDependenciesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestOSPackageDependenciesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestOSPackageDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestOSPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestOSPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestOSPackageDependenciesEnumerator, lpVtbl : IAppxManifestOSPackageDependenciesEnumeratorVtable* do
+  struct IAppxManifestOSPackageDependenciesEnumerator
     GUID = LibC::GUID.new(0xb84e2fc3_u32, 0xf8ec_u16, 0x4bc1_u16, StaticArray[0x8a_u8, 0xe2_u8, 0x15_u8, 0x63_u8, 0x46_u8, 0xf5_u8, 0xff_u8, 0xea_u8])
+    getter lpVtbl : IAppxManifestOSPackageDependenciesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestOSPackageDependenciesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1571,18 +1687,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestOSPackageDependencyVtable,
-    query_interface : Proc(IAppxManifestOSPackageDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestOSPackageDependency*, UInt32),
-    release : Proc(IAppxManifestOSPackageDependency*, UInt32),
-    get_name : Proc(IAppxManifestOSPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IAppxManifestOSPackageDependency*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestOSPackageDependencyVtable
+    getter query_interface : Proc(IAppxManifestOSPackageDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestOSPackageDependency*, UInt32)
+    getter release : Proc(IAppxManifestOSPackageDependency*, UInt32)
+    getter get_name : Proc(IAppxManifestOSPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IAppxManifestOSPackageDependency*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_version)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestOSPackageDependency, lpVtbl : IAppxManifestOSPackageDependencyVtable* do
+  struct IAppxManifestOSPackageDependency
     GUID = LibC::GUID.new(0x154995ee_u32, 0x54a6_u16, 0x4f14_u16, StaticArray[0xac_u8, 0x97_u8, 0xd8_u8, 0xcf_u8, 0x5_u8, 0x19_u8, 0x64_u8, 0x4b_u8])
+    getter lpVtbl : IAppxManifestOSPackageDependencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestOSPackageDependency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1602,19 +1722,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestHostRuntimeDependenciesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, UInt32),
-    release : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestHostRuntimeDependenciesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestHostRuntimeDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestHostRuntimeDependenciesEnumerator, lpVtbl : IAppxManifestHostRuntimeDependenciesEnumeratorVtable* do
+  struct IAppxManifestHostRuntimeDependenciesEnumerator
     GUID = LibC::GUID.new(0x6427a646_u32, 0x7f49_u16, 0x433e_u16, StaticArray[0xb1_u8, 0xa6_u8, 0xd_u8, 0xa3_u8, 0x9_u8, 0xf6_u8, 0x88_u8, 0x5a_u8])
+    getter lpVtbl : IAppxManifestHostRuntimeDependenciesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestHostRuntimeDependenciesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1637,19 +1761,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestHostRuntimeDependencyVtable,
-    query_interface : Proc(IAppxManifestHostRuntimeDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestHostRuntimeDependency*, UInt32),
-    release : Proc(IAppxManifestHostRuntimeDependency*, UInt32),
-    get_name : Proc(IAppxManifestHostRuntimeDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_publisher : Proc(IAppxManifestHostRuntimeDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_min_version : Proc(IAppxManifestHostRuntimeDependency*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestHostRuntimeDependencyVtable
+    getter query_interface : Proc(IAppxManifestHostRuntimeDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestHostRuntimeDependency*, UInt32)
+    getter release : Proc(IAppxManifestHostRuntimeDependency*, UInt32)
+    getter get_name : Proc(IAppxManifestHostRuntimeDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_publisher : Proc(IAppxManifestHostRuntimeDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_min_version : Proc(IAppxManifestHostRuntimeDependency*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_publisher, @get_min_version)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestHostRuntimeDependency, lpVtbl : IAppxManifestHostRuntimeDependencyVtable* do
+  struct IAppxManifestHostRuntimeDependency
     GUID = LibC::GUID.new(0x3455d234_u32, 0x8414_u16, 0x410d_u16, StaticArray[0x95_u8, 0xc7_u8, 0x7b_u8, 0x35_u8, 0x25_u8, 0x5b_u8, 0x83_u8, 0x91_u8])
+    getter lpVtbl : IAppxManifestHostRuntimeDependencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestHostRuntimeDependency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1672,17 +1800,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestHostRuntimeDependency2Vtable,
-    query_interface : Proc(IAppxManifestHostRuntimeDependency2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestHostRuntimeDependency2*, UInt32),
-    release : Proc(IAppxManifestHostRuntimeDependency2*, UInt32),
-    get_package_family_name : Proc(IAppxManifestHostRuntimeDependency2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestHostRuntimeDependency2Vtable
+    getter query_interface : Proc(IAppxManifestHostRuntimeDependency2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestHostRuntimeDependency2*, UInt32)
+    getter release : Proc(IAppxManifestHostRuntimeDependency2*, UInt32)
+    getter get_package_family_name : Proc(IAppxManifestHostRuntimeDependency2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_family_name)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestHostRuntimeDependency2, lpVtbl : IAppxManifestHostRuntimeDependency2Vtable* do
+  struct IAppxManifestHostRuntimeDependency2
     GUID = LibC::GUID.new(0xc26f23a8_u32, 0xee10_u16, 0x4ad6_u16, StaticArray[0xb8_u8, 0x98_u8, 0x2b_u8, 0x4d_u8, 0x7a_u8, 0xeb_u8, 0xfe_u8, 0x6a_u8])
+    getter lpVtbl : IAppxManifestHostRuntimeDependency2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestHostRuntimeDependency2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1699,18 +1831,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestOptionalPackageInfoVtable,
-    query_interface : Proc(IAppxManifestOptionalPackageInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestOptionalPackageInfo*, UInt32),
-    release : Proc(IAppxManifestOptionalPackageInfo*, UInt32),
-    get_is_optional_package : Proc(IAppxManifestOptionalPackageInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_main_package_name : Proc(IAppxManifestOptionalPackageInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestOptionalPackageInfoVtable
+    getter query_interface : Proc(IAppxManifestOptionalPackageInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestOptionalPackageInfo*, UInt32)
+    getter release : Proc(IAppxManifestOptionalPackageInfo*, UInt32)
+    getter get_is_optional_package : Proc(IAppxManifestOptionalPackageInfo*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_main_package_name : Proc(IAppxManifestOptionalPackageInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_is_optional_package, @get_main_package_name)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestOptionalPackageInfo, lpVtbl : IAppxManifestOptionalPackageInfoVtable* do
+  struct IAppxManifestOptionalPackageInfo
     GUID = LibC::GUID.new(0x2634847d_u32, 0x5b5d_u16, 0x4fe5_u16, StaticArray[0xa2_u8, 0x43_u8, 0x0_u8, 0x2f_u8, 0xf9_u8, 0x5e_u8, 0xdc_u8, 0x7e_u8])
+    getter lpVtbl : IAppxManifestOptionalPackageInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestOptionalPackageInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1730,19 +1866,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestMainPackageDependenciesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestMainPackageDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestMainPackageDependenciesEnumerator*, UInt32),
-    release : Proc(IAppxManifestMainPackageDependenciesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestMainPackageDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestMainPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestMainPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestMainPackageDependenciesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestMainPackageDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestMainPackageDependenciesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestMainPackageDependenciesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestMainPackageDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestMainPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestMainPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestMainPackageDependenciesEnumerator, lpVtbl : IAppxManifestMainPackageDependenciesEnumeratorVtable* do
+  struct IAppxManifestMainPackageDependenciesEnumerator
     GUID = LibC::GUID.new(0xa99c4f00_u32, 0x51d2_u16, 0x4f0f_u16, StaticArray[0xba_u8, 0x46_u8, 0x7e_u8, 0xd5_u8, 0x25_u8, 0x5e_u8, 0xbd_u8, 0xff_u8])
+    getter lpVtbl : IAppxManifestMainPackageDependenciesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestMainPackageDependenciesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1765,19 +1905,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestMainPackageDependencyVtable,
-    query_interface : Proc(IAppxManifestMainPackageDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestMainPackageDependency*, UInt32),
-    release : Proc(IAppxManifestMainPackageDependency*, UInt32),
-    get_name : Proc(IAppxManifestMainPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_publisher : Proc(IAppxManifestMainPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_package_family_name : Proc(IAppxManifestMainPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestMainPackageDependencyVtable
+    getter query_interface : Proc(IAppxManifestMainPackageDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestMainPackageDependency*, UInt32)
+    getter release : Proc(IAppxManifestMainPackageDependency*, UInt32)
+    getter get_name : Proc(IAppxManifestMainPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_publisher : Proc(IAppxManifestMainPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_package_family_name : Proc(IAppxManifestMainPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_publisher, @get_package_family_name)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestMainPackageDependency, lpVtbl : IAppxManifestMainPackageDependencyVtable* do
+  struct IAppxManifestMainPackageDependency
     GUID = LibC::GUID.new(0x5d0611c_u32, 0xbc29_u16, 0x46d5_u16, StaticArray[0x97_u8, 0xe2_u8, 0x84_u8, 0xb9_u8, 0xc7_u8, 0x9b_u8, 0xd8_u8, 0xae_u8])
+    getter lpVtbl : IAppxManifestMainPackageDependencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestMainPackageDependency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1800,24 +1944,28 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestPackageIdVtable,
-    query_interface : Proc(IAppxManifestPackageId*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestPackageId*, UInt32),
-    release : Proc(IAppxManifestPackageId*, UInt32),
-    get_name : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_architecture : Proc(IAppxManifestPackageId*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_ARCHITECTURE*, Win32cr::Foundation::HRESULT),
-    get_publisher : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IAppxManifestPackageId*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_resource_id : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    compare_publisher : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_package_full_name : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_package_family_name : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestPackageIdVtable
+    getter query_interface : Proc(IAppxManifestPackageId*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestPackageId*, UInt32)
+    getter release : Proc(IAppxManifestPackageId*, UInt32)
+    getter get_name : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_architecture : Proc(IAppxManifestPackageId*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_ARCHITECTURE*, Win32cr::Foundation::HRESULT)
+    getter get_publisher : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IAppxManifestPackageId*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_resource_id : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter compare_publisher : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_package_full_name : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_package_family_name : Proc(IAppxManifestPackageId*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_architecture, @get_publisher, @get_version, @get_resource_id, @compare_publisher, @get_package_full_name, @get_package_family_name)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestPackageId, lpVtbl : IAppxManifestPackageIdVtable* do
+  struct IAppxManifestPackageId
     GUID = LibC::GUID.new(0x283ce2d7_u32, 0x7153_u16, 0x4a91_u16, StaticArray[0x96_u8, 0x49_u8, 0x7a_u8, 0xf_u8, 0x72_u8, 0x40_u8, 0x94_u8, 0x5f_u8])
+    getter lpVtbl : IAppxManifestPackageIdVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestPackageId*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1855,25 +2003,29 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestPackageId2Vtable,
-    query_interface : Proc(IAppxManifestPackageId2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestPackageId2*, UInt32),
-    release : Proc(IAppxManifestPackageId2*, UInt32),
-    get_name : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_architecture : Proc(IAppxManifestPackageId2*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_ARCHITECTURE*, Win32cr::Foundation::HRESULT),
-    get_publisher : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IAppxManifestPackageId2*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_resource_id : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    compare_publisher : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_package_full_name : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_package_family_name : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_architecture2 : Proc(IAppxManifestPackageId2*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_ARCHITECTURE2*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestPackageId2Vtable
+    getter query_interface : Proc(IAppxManifestPackageId2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestPackageId2*, UInt32)
+    getter release : Proc(IAppxManifestPackageId2*, UInt32)
+    getter get_name : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_architecture : Proc(IAppxManifestPackageId2*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_ARCHITECTURE*, Win32cr::Foundation::HRESULT)
+    getter get_publisher : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IAppxManifestPackageId2*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_resource_id : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter compare_publisher : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_package_full_name : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_package_family_name : Proc(IAppxManifestPackageId2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_architecture2 : Proc(IAppxManifestPackageId2*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_ARCHITECTURE2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_architecture, @get_publisher, @get_version, @get_resource_id, @compare_publisher, @get_package_full_name, @get_package_family_name, @get_architecture2)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestPackageId2, lpVtbl : IAppxManifestPackageId2Vtable* do
+  struct IAppxManifestPackageId2
     GUID = LibC::GUID.new(0x2256999d_u32, 0xd617_u16, 0x42f1_u16, StaticArray[0x88_u8, 0xe_u8, 0xb_u8, 0xa4_u8, 0x54_u8, 0x23_u8, 0x19_u8, 0xd5_u8])
+    getter lpVtbl : IAppxManifestPackageId2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestPackageId2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1914,18 +2066,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestPropertiesVtable,
-    query_interface : Proc(IAppxManifestProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestProperties*, UInt32),
-    release : Proc(IAppxManifestProperties*, UInt32),
-    get_bool_value : Proc(IAppxManifestProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_string_value : Proc(IAppxManifestProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestPropertiesVtable
+    getter query_interface : Proc(IAppxManifestProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestProperties*, UInt32)
+    getter release : Proc(IAppxManifestProperties*, UInt32)
+    getter get_bool_value : Proc(IAppxManifestProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_string_value : Proc(IAppxManifestProperties*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_bool_value, @get_string_value)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestProperties, lpVtbl : IAppxManifestPropertiesVtable* do
+  struct IAppxManifestProperties
     GUID = LibC::GUID.new(0x3faf64d_u32, 0xf26f_u16, 0x4b2c_u16, StaticArray[0xaa_u8, 0xf7_u8, 0x8f_u8, 0xe7_u8, 0x78_u8, 0x9b_u8, 0x8b_u8, 0xca_u8])
+    getter lpVtbl : IAppxManifestPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1945,19 +2101,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestTargetDeviceFamiliesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, UInt32),
-    release : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestTargetDeviceFamiliesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestTargetDeviceFamiliesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestTargetDeviceFamiliesEnumerator, lpVtbl : IAppxManifestTargetDeviceFamiliesEnumeratorVtable* do
+  struct IAppxManifestTargetDeviceFamiliesEnumerator
     GUID = LibC::GUID.new(0x36537f36_u32, 0x27a4_u16, 0x4788_u16, StaticArray[0x88_u8, 0xc0_u8, 0x73_u8, 0x38_u8, 0x19_u8, 0x57_u8, 0x50_u8, 0x17_u8])
+    getter lpVtbl : IAppxManifestTargetDeviceFamiliesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestTargetDeviceFamiliesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1980,19 +2140,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestTargetDeviceFamilyVtable,
-    query_interface : Proc(IAppxManifestTargetDeviceFamily*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestTargetDeviceFamily*, UInt32),
-    release : Proc(IAppxManifestTargetDeviceFamily*, UInt32),
-    get_name : Proc(IAppxManifestTargetDeviceFamily*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_min_version : Proc(IAppxManifestTargetDeviceFamily*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_max_version_tested : Proc(IAppxManifestTargetDeviceFamily*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestTargetDeviceFamilyVtable
+    getter query_interface : Proc(IAppxManifestTargetDeviceFamily*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestTargetDeviceFamily*, UInt32)
+    getter release : Proc(IAppxManifestTargetDeviceFamily*, UInt32)
+    getter get_name : Proc(IAppxManifestTargetDeviceFamily*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_min_version : Proc(IAppxManifestTargetDeviceFamily*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_max_version_tested : Proc(IAppxManifestTargetDeviceFamily*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_min_version, @get_max_version_tested)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestTargetDeviceFamily, lpVtbl : IAppxManifestTargetDeviceFamilyVtable* do
+  struct IAppxManifestTargetDeviceFamily
     GUID = LibC::GUID.new(0x9091b09b_u32, 0xc8d5_u16, 0x4f31_u16, StaticArray[0x86_u8, 0x87_u8, 0xa3_u8, 0x38_u8, 0x25_u8, 0x9f_u8, 0xae_u8, 0xfb_u8])
+    getter lpVtbl : IAppxManifestTargetDeviceFamilyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestTargetDeviceFamily*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2015,19 +2179,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestPackageDependenciesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestPackageDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestPackageDependenciesEnumerator*, UInt32),
-    release : Proc(IAppxManifestPackageDependenciesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestPackageDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestPackageDependenciesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestPackageDependenciesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestPackageDependenciesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestPackageDependenciesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestPackageDependenciesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestPackageDependenciesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestPackageDependenciesEnumerator, lpVtbl : IAppxManifestPackageDependenciesEnumeratorVtable* do
+  struct IAppxManifestPackageDependenciesEnumerator
     GUID = LibC::GUID.new(0xb43bbcf9_u32, 0x65a6_u16, 0x42dd_u16, StaticArray[0xba_u8, 0xc0_u8, 0x8c_u8, 0x67_u8, 0x41_u8, 0xe7_u8, 0xf5_u8, 0xa4_u8])
+    getter lpVtbl : IAppxManifestPackageDependenciesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestPackageDependenciesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2050,19 +2218,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestPackageDependencyVtable,
-    query_interface : Proc(IAppxManifestPackageDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestPackageDependency*, UInt32),
-    release : Proc(IAppxManifestPackageDependency*, UInt32),
-    get_name : Proc(IAppxManifestPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_publisher : Proc(IAppxManifestPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_min_version : Proc(IAppxManifestPackageDependency*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestPackageDependencyVtable
+    getter query_interface : Proc(IAppxManifestPackageDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestPackageDependency*, UInt32)
+    getter release : Proc(IAppxManifestPackageDependency*, UInt32)
+    getter get_name : Proc(IAppxManifestPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_publisher : Proc(IAppxManifestPackageDependency*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_min_version : Proc(IAppxManifestPackageDependency*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_publisher, @get_min_version)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestPackageDependency, lpVtbl : IAppxManifestPackageDependencyVtable* do
+  struct IAppxManifestPackageDependency
     GUID = LibC::GUID.new(0xe4946b59_u32, 0x733e_u16, 0x43f0_u16, StaticArray[0xa7_u8, 0x24_u8, 0x3b_u8, 0xde_u8, 0x4c_u8, 0x12_u8, 0x85_u8, 0xa0_u8])
+    getter lpVtbl : IAppxManifestPackageDependencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestPackageDependency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2085,20 +2257,24 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestPackageDependency2Vtable,
-    query_interface : Proc(IAppxManifestPackageDependency2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestPackageDependency2*, UInt32),
-    release : Proc(IAppxManifestPackageDependency2*, UInt32),
-    get_name : Proc(IAppxManifestPackageDependency2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_publisher : Proc(IAppxManifestPackageDependency2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_min_version : Proc(IAppxManifestPackageDependency2*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_max_major_version_tested : Proc(IAppxManifestPackageDependency2*, UInt16*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestPackageDependency2Vtable
+    getter query_interface : Proc(IAppxManifestPackageDependency2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestPackageDependency2*, UInt32)
+    getter release : Proc(IAppxManifestPackageDependency2*, UInt32)
+    getter get_name : Proc(IAppxManifestPackageDependency2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_publisher : Proc(IAppxManifestPackageDependency2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_min_version : Proc(IAppxManifestPackageDependency2*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_max_major_version_tested : Proc(IAppxManifestPackageDependency2*, UInt16*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_publisher, @get_min_version, @get_max_major_version_tested)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestPackageDependency2, lpVtbl : IAppxManifestPackageDependency2Vtable* do
+  struct IAppxManifestPackageDependency2
     GUID = LibC::GUID.new(0xdda0b713_u32, 0xf3ff_u16, 0x49d3_u16, StaticArray[0x89_u8, 0x8a_u8, 0x27_u8, 0x86_u8, 0x78_u8, 0xc_u8, 0x5d_u8, 0x98_u8])
+    getter lpVtbl : IAppxManifestPackageDependency2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestPackageDependency2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2124,17 +2300,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestPackageDependency3Vtable,
-    query_interface : Proc(IAppxManifestPackageDependency3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestPackageDependency3*, UInt32),
-    release : Proc(IAppxManifestPackageDependency3*, UInt32),
-    get_is_optional : Proc(IAppxManifestPackageDependency3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestPackageDependency3Vtable
+    getter query_interface : Proc(IAppxManifestPackageDependency3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestPackageDependency3*, UInt32)
+    getter release : Proc(IAppxManifestPackageDependency3*, UInt32)
+    getter get_is_optional : Proc(IAppxManifestPackageDependency3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_is_optional)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestPackageDependency3, lpVtbl : IAppxManifestPackageDependency3Vtable* do
+  struct IAppxManifestPackageDependency3
     GUID = LibC::GUID.new(0x1ac56374_u32, 0x6198_u16, 0x4d6b_u16, StaticArray[0x92_u8, 0xe4_u8, 0x74_u8, 0x9d_u8, 0x5a_u8, 0xb8_u8, 0xa8_u8, 0x95_u8])
+    getter lpVtbl : IAppxManifestPackageDependency3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestPackageDependency3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2151,19 +2331,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestResourcesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestResourcesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestResourcesEnumerator*, UInt32),
-    release : Proc(IAppxManifestResourcesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestResourcesEnumerator*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestResourcesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestResourcesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestResourcesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestResourcesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestResourcesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestResourcesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestResourcesEnumerator*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestResourcesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestResourcesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestResourcesEnumerator, lpVtbl : IAppxManifestResourcesEnumeratorVtable* do
+  struct IAppxManifestResourcesEnumerator
     GUID = LibC::GUID.new(0xde4dfbbd_u32, 0x881a_u16, 0x48bb_u16, StaticArray[0x85_u8, 0x8c_u8, 0xd6_u8, 0xf2_u8, 0xba_u8, 0xea_u8, 0xe6_u8, 0xed_u8])
+    getter lpVtbl : IAppxManifestResourcesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestResourcesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2186,19 +2370,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestDeviceCapabilitiesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, UInt32),
-    release : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestDeviceCapabilitiesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestDeviceCapabilitiesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestDeviceCapabilitiesEnumerator, lpVtbl : IAppxManifestDeviceCapabilitiesEnumeratorVtable* do
+  struct IAppxManifestDeviceCapabilitiesEnumerator
     GUID = LibC::GUID.new(0x30204541_u32, 0x427b_u16, 0x4a1c_u16, StaticArray[0xba_u8, 0xcf_u8, 0x65_u8, 0x5b_u8, 0xf4_u8, 0x63_u8, 0xa5_u8, 0x40_u8])
+    getter lpVtbl : IAppxManifestDeviceCapabilitiesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestDeviceCapabilitiesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2221,19 +2409,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestCapabilitiesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestCapabilitiesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestCapabilitiesEnumerator*, UInt32),
-    release : Proc(IAppxManifestCapabilitiesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestCapabilitiesEnumerator*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestCapabilitiesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestCapabilitiesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestCapabilitiesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestCapabilitiesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestCapabilitiesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestCapabilitiesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestCapabilitiesEnumerator*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestCapabilitiesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestCapabilitiesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestCapabilitiesEnumerator, lpVtbl : IAppxManifestCapabilitiesEnumeratorVtable* do
+  struct IAppxManifestCapabilitiesEnumerator
     GUID = LibC::GUID.new(0x11d22258_u32, 0xf470_u16, 0x42c1_u16, StaticArray[0xb2_u8, 0x91_u8, 0x83_u8, 0x61_u8, 0xc5_u8, 0x43_u8, 0x7e_u8, 0x41_u8])
+    getter lpVtbl : IAppxManifestCapabilitiesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestCapabilitiesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2256,19 +2448,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestApplicationsEnumeratorVtable,
-    query_interface : Proc(IAppxManifestApplicationsEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestApplicationsEnumerator*, UInt32),
-    release : Proc(IAppxManifestApplicationsEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestApplicationsEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestApplicationsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestApplicationsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestApplicationsEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestApplicationsEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestApplicationsEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestApplicationsEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestApplicationsEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestApplicationsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestApplicationsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestApplicationsEnumerator, lpVtbl : IAppxManifestApplicationsEnumeratorVtable* do
+  struct IAppxManifestApplicationsEnumerator
     GUID = LibC::GUID.new(0x9eb8a55a_u32, 0xf04b_u16, 0x4d0d_u16, StaticArray[0x80_u8, 0x8d_u8, 0x68_u8, 0x61_u8, 0x85_u8, 0xd4_u8, 0x84_u8, 0x7a_u8])
+    getter lpVtbl : IAppxManifestApplicationsEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestApplicationsEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2291,18 +2487,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestApplicationVtable,
-    query_interface : Proc(IAppxManifestApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestApplication*, UInt32),
-    release : Proc(IAppxManifestApplication*, UInt32),
-    get_string_value : Proc(IAppxManifestApplication*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_app_user_model_id : Proc(IAppxManifestApplication*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestApplicationVtable
+    getter query_interface : Proc(IAppxManifestApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestApplication*, UInt32)
+    getter release : Proc(IAppxManifestApplication*, UInt32)
+    getter get_string_value : Proc(IAppxManifestApplication*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_app_user_model_id : Proc(IAppxManifestApplication*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_string_value, @get_app_user_model_id)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestApplication, lpVtbl : IAppxManifestApplicationVtable* do
+  struct IAppxManifestApplication
     GUID = LibC::GUID.new(0x5da89bf4_u32, 0x3773_u16, 0x46be_u16, StaticArray[0xb6_u8, 0x50_u8, 0x7e_u8, 0x74_u8, 0x48_u8, 0x63_u8, 0xb7_u8, 0xe8_u8])
+    getter lpVtbl : IAppxManifestApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2322,19 +2522,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestQualifiedResourcesEnumeratorVtable,
-    query_interface : Proc(IAppxManifestQualifiedResourcesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestQualifiedResourcesEnumerator*, UInt32),
-    release : Proc(IAppxManifestQualifiedResourcesEnumerator*, UInt32),
-    get_current : Proc(IAppxManifestQualifiedResourcesEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxManifestQualifiedResourcesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxManifestQualifiedResourcesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestQualifiedResourcesEnumeratorVtable
+    getter query_interface : Proc(IAppxManifestQualifiedResourcesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestQualifiedResourcesEnumerator*, UInt32)
+    getter release : Proc(IAppxManifestQualifiedResourcesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxManifestQualifiedResourcesEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxManifestQualifiedResourcesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxManifestQualifiedResourcesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestQualifiedResourcesEnumerator, lpVtbl : IAppxManifestQualifiedResourcesEnumeratorVtable* do
+  struct IAppxManifestQualifiedResourcesEnumerator
     GUID = LibC::GUID.new(0x8ef6adfe_u32, 0x3762_u16, 0x4a8f_u16, StaticArray[0x93_u8, 0x73_u8, 0x2f_u8, 0xc5_u8, 0xd4_u8, 0x44_u8, 0xc8_u8, 0xd2_u8])
+    getter lpVtbl : IAppxManifestQualifiedResourcesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestQualifiedResourcesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2357,19 +2561,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxManifestQualifiedResourceVtable,
-    query_interface : Proc(IAppxManifestQualifiedResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxManifestQualifiedResource*, UInt32),
-    release : Proc(IAppxManifestQualifiedResource*, UInt32),
-    get_language : Proc(IAppxManifestQualifiedResource*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_scale : Proc(IAppxManifestQualifiedResource*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_dx_feature_level : Proc(IAppxManifestQualifiedResource*, Win32cr::Storage::Packaging::Appx::DX_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxManifestQualifiedResourceVtable
+    getter query_interface : Proc(IAppxManifestQualifiedResource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxManifestQualifiedResource*, UInt32)
+    getter release : Proc(IAppxManifestQualifiedResource*, UInt32)
+    getter get_language : Proc(IAppxManifestQualifiedResource*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_scale : Proc(IAppxManifestQualifiedResource*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_dx_feature_level : Proc(IAppxManifestQualifiedResource*, Win32cr::Storage::Packaging::Appx::DX_FEATURE_LEVEL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_language, @get_scale, @get_dx_feature_level)
+    end
+  end
 
   @[Extern]
-  record IAppxManifestQualifiedResource, lpVtbl : IAppxManifestQualifiedResourceVtable* do
+  struct IAppxManifestQualifiedResource
     GUID = LibC::GUID.new(0x3b53a497_u32, 0x3c5c_u16, 0x48d1_u16, StaticArray[0x9e_u8, 0xa3_u8, 0xbb_u8, 0x7e_u8, 0xac_u8, 0x8c_u8, 0xd7_u8, 0xd4_u8])
+    getter lpVtbl : IAppxManifestQualifiedResourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxManifestQualifiedResource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2392,19 +2600,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleFactoryVtable,
-    query_interface : Proc(IAppxBundleFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleFactory*, UInt32),
-    release : Proc(IAppxBundleFactory*, UInt32),
-    create_bundle_writer : Proc(IAppxBundleFactory*, Void*, UInt64, Void**, Win32cr::Foundation::HRESULT),
-    create_bundle_reader : Proc(IAppxBundleFactory*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_bundle_manifest_reader : Proc(IAppxBundleFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleFactoryVtable
+    getter query_interface : Proc(IAppxBundleFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleFactory*, UInt32)
+    getter release : Proc(IAppxBundleFactory*, UInt32)
+    getter create_bundle_writer : Proc(IAppxBundleFactory*, Void*, UInt64, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bundle_reader : Proc(IAppxBundleFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_bundle_manifest_reader : Proc(IAppxBundleFactory*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_bundle_writer, @create_bundle_reader, @create_bundle_manifest_reader)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleFactory, lpVtbl : IAppxBundleFactoryVtable* do
+  struct IAppxBundleFactory
     GUID = LibC::GUID.new(0xbba65864_u32, 0x965f_u16, 0x4a5f_u16, StaticArray[0x85_u8, 0x5f_u8, 0xf0_u8, 0x74_u8, 0xbd_u8, 0xbf_u8, 0x3a_u8, 0x7b_u8])
+    getter lpVtbl : IAppxBundleFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2427,17 +2639,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleFactory2Vtable,
-    query_interface : Proc(IAppxBundleFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleFactory2*, UInt32),
-    release : Proc(IAppxBundleFactory2*, UInt32),
-    create_bundle_reader2 : Proc(IAppxBundleFactory2*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleFactory2Vtable
+    getter query_interface : Proc(IAppxBundleFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleFactory2*, UInt32)
+    getter release : Proc(IAppxBundleFactory2*, UInt32)
+    getter create_bundle_reader2 : Proc(IAppxBundleFactory2*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_bundle_reader2)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleFactory2, lpVtbl : IAppxBundleFactory2Vtable* do
+  struct IAppxBundleFactory2
     GUID = LibC::GUID.new(0x7325b83d_u32, 0x185_u16, 0x42c4_u16, StaticArray[0x82_u8, 0xac_u8, 0xbe_u8, 0x34_u8, 0xab_u8, 0x1a_u8, 0x2a_u8, 0x8a_u8])
+    getter lpVtbl : IAppxBundleFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2454,17 +2670,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleFactory3Vtable,
-    query_interface : Proc(IAppxBundleFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleFactory3*, UInt32),
-    release : Proc(IAppxBundleFactory3*, UInt32),
-    create_bundle_reader_from_source_uri : Proc(IAppxBundleFactory3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleFactory3Vtable
+    getter query_interface : Proc(IAppxBundleFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleFactory3*, UInt32)
+    getter release : Proc(IAppxBundleFactory3*, UInt32)
+    getter create_bundle_reader_from_source_uri : Proc(IAppxBundleFactory3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_bundle_reader_from_source_uri)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleFactory3, lpVtbl : IAppxBundleFactory3Vtable* do
+  struct IAppxBundleFactory3
     GUID = LibC::GUID.new(0xd11ea6b6_u32, 0x3909_u16, 0x4376_u16, StaticArray[0xb7_u8, 0xc4_u8, 0x10_u8, 0xd5_u8, 0xf_u8, 0x5c_u8, 0xf3_u8, 0xae_u8])
+    getter lpVtbl : IAppxBundleFactory3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleFactory3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2481,18 +2701,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleWriterVtable,
-    query_interface : Proc(IAppxBundleWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleWriter*, UInt32),
-    release : Proc(IAppxBundleWriter*, UInt32),
-    add_payload_package : Proc(IAppxBundleWriter*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IAppxBundleWriter*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleWriterVtable
+    getter query_interface : Proc(IAppxBundleWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleWriter*, UInt32)
+    getter release : Proc(IAppxBundleWriter*, UInt32)
+    getter add_payload_package : Proc(IAppxBundleWriter*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IAppxBundleWriter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_payload_package, @close)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleWriter, lpVtbl : IAppxBundleWriterVtable* do
+  struct IAppxBundleWriter
     GUID = LibC::GUID.new(0xec446fe8_u32, 0xbfec_u16, 0x4c64_u16, StaticArray[0xab_u8, 0x4f_u8, 0x49_u8, 0xf0_u8, 0x38_u8, 0xf0_u8, 0xc6_u8, 0xd2_u8])
+    getter lpVtbl : IAppxBundleWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2512,17 +2736,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleWriter2Vtable,
-    query_interface : Proc(IAppxBundleWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleWriter2*, UInt32),
-    release : Proc(IAppxBundleWriter2*, UInt32),
-    add_external_package_reference : Proc(IAppxBundleWriter2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleWriter2Vtable
+    getter query_interface : Proc(IAppxBundleWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleWriter2*, UInt32)
+    getter release : Proc(IAppxBundleWriter2*, UInt32)
+    getter add_external_package_reference : Proc(IAppxBundleWriter2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_external_package_reference)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleWriter2, lpVtbl : IAppxBundleWriter2Vtable* do
+  struct IAppxBundleWriter2
     GUID = LibC::GUID.new(0x6d8fe971_u32, 0x1cc_u16, 0x49a0_u16, StaticArray[0xb6_u8, 0x85_u8, 0x23_u8, 0x38_u8, 0x51_u8, 0x27_u8, 0x99_u8, 0x62_u8])
+    getter lpVtbl : IAppxBundleWriter2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleWriter2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2539,18 +2767,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleWriter3Vtable,
-    query_interface : Proc(IAppxBundleWriter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleWriter3*, UInt32),
-    release : Proc(IAppxBundleWriter3*, UInt32),
-    add_package_reference : Proc(IAppxBundleWriter3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IAppxBundleWriter3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleWriter3Vtable
+    getter query_interface : Proc(IAppxBundleWriter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleWriter3*, UInt32)
+    getter release : Proc(IAppxBundleWriter3*, UInt32)
+    getter add_package_reference : Proc(IAppxBundleWriter3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IAppxBundleWriter3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_package_reference, @close)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleWriter3, lpVtbl : IAppxBundleWriter3Vtable* do
+  struct IAppxBundleWriter3
     GUID = LibC::GUID.new(0xad711152_u32, 0xf969_u16, 0x4193_u16, StaticArray[0x82_u8, 0xd5_u8, 0x9d_u8, 0xdf_u8, 0x27_u8, 0x86_u8, 0xd2_u8, 0x1a_u8])
+    getter lpVtbl : IAppxBundleWriter3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleWriter3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2570,19 +2802,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleWriter4Vtable,
-    query_interface : Proc(IAppxBundleWriter4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleWriter4*, UInt32),
-    release : Proc(IAppxBundleWriter4*, UInt32),
-    add_payload_package : Proc(IAppxBundleWriter4*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    add_package_reference : Proc(IAppxBundleWriter4*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    add_external_package_reference : Proc(IAppxBundleWriter4*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleWriter4Vtable
+    getter query_interface : Proc(IAppxBundleWriter4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleWriter4*, UInt32)
+    getter release : Proc(IAppxBundleWriter4*, UInt32)
+    getter add_payload_package : Proc(IAppxBundleWriter4*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter add_package_reference : Proc(IAppxBundleWriter4*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter add_external_package_reference : Proc(IAppxBundleWriter4*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_payload_package, @add_package_reference, @add_external_package_reference)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleWriter4, lpVtbl : IAppxBundleWriter4Vtable* do
+  struct IAppxBundleWriter4
     GUID = LibC::GUID.new(0x9cd9d523_u32, 0x5009_u16, 0x4c01_u16, StaticArray[0x98_u8, 0x82_u8, 0xdc_u8, 0x2_u8, 0x9f_u8, 0xbd_u8, 0x47_u8, 0xa3_u8])
+    getter lpVtbl : IAppxBundleWriter4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleWriter4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2605,21 +2841,25 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleReaderVtable,
-    query_interface : Proc(IAppxBundleReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleReader*, UInt32),
-    release : Proc(IAppxBundleReader*, UInt32),
-    get_footprint_file : Proc(IAppxBundleReader*, Win32cr::Storage::Packaging::Appx::APPX_BUNDLE_FOOTPRINT_FILE_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    get_block_map : Proc(IAppxBundleReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_manifest : Proc(IAppxBundleReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_payload_packages : Proc(IAppxBundleReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_payload_package : Proc(IAppxBundleReader*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleReaderVtable
+    getter query_interface : Proc(IAppxBundleReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleReader*, UInt32)
+    getter release : Proc(IAppxBundleReader*, UInt32)
+    getter get_footprint_file : Proc(IAppxBundleReader*, Win32cr::Storage::Packaging::Appx::APPX_BUNDLE_FOOTPRINT_FILE_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_block_map : Proc(IAppxBundleReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_manifest : Proc(IAppxBundleReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_payload_packages : Proc(IAppxBundleReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_payload_package : Proc(IAppxBundleReader*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_footprint_file, @get_block_map, @get_manifest, @get_payload_packages, @get_payload_package)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleReader, lpVtbl : IAppxBundleReaderVtable* do
+  struct IAppxBundleReader
     GUID = LibC::GUID.new(0xdd75b8c0_u32, 0xba76_u16, 0x43b0_u16, StaticArray[0xae_u8, 0xf_u8, 0x68_u8, 0x65_u8, 0x6a_u8, 0x1d_u8, 0xc5_u8, 0xc8_u8])
+    getter lpVtbl : IAppxBundleReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2648,17 +2888,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleReader2Vtable,
-    query_interface : Proc(IAppxBundleReader2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleReader2*, UInt32),
-    release : Proc(IAppxBundleReader2*, UInt32),
-    get_payload_package_reader : Proc(IAppxBundleReader2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleReader2Vtable
+    getter query_interface : Proc(IAppxBundleReader2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleReader2*, UInt32)
+    getter release : Proc(IAppxBundleReader2*, UInt32)
+    getter get_payload_package_reader : Proc(IAppxBundleReader2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_payload_package_reader)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleReader2, lpVtbl : IAppxBundleReader2Vtable* do
+  struct IAppxBundleReader2
     GUID = LibC::GUID.new(0x98262195_u32, 0xd63a_u16, 0x4c10_u16, StaticArray[0xb4_u8, 0xcf_u8, 0xdd_u8, 0x72_u8, 0xe0_u8, 0x61_u8, 0xba_u8, 0x87_u8])
+    getter lpVtbl : IAppxBundleReader2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleReader2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2675,19 +2919,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestReaderVtable,
-    query_interface : Proc(IAppxBundleManifestReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestReader*, UInt32),
-    release : Proc(IAppxBundleManifestReader*, UInt32),
-    get_package_id : Proc(IAppxBundleManifestReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_package_info_items : Proc(IAppxBundleManifestReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream : Proc(IAppxBundleManifestReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestReaderVtable
+    getter query_interface : Proc(IAppxBundleManifestReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestReader*, UInt32)
+    getter release : Proc(IAppxBundleManifestReader*, UInt32)
+    getter get_package_id : Proc(IAppxBundleManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_package_info_items : Proc(IAppxBundleManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream : Proc(IAppxBundleManifestReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_id, @get_package_info_items, @get_stream)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestReader, lpVtbl : IAppxBundleManifestReaderVtable* do
+  struct IAppxBundleManifestReader
     GUID = LibC::GUID.new(0xcf0ebbc1_u32, 0xcc99_u16, 0x4106_u16, StaticArray[0x91_u8, 0xeb_u8, 0xe6_u8, 0x74_u8, 0x62_u8, 0xe0_u8, 0x4f_u8, 0xb0_u8])
+    getter lpVtbl : IAppxBundleManifestReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2710,17 +2958,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestReader2Vtable,
-    query_interface : Proc(IAppxBundleManifestReader2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestReader2*, UInt32),
-    release : Proc(IAppxBundleManifestReader2*, UInt32),
-    get_optional_bundles : Proc(IAppxBundleManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestReader2Vtable
+    getter query_interface : Proc(IAppxBundleManifestReader2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestReader2*, UInt32)
+    getter release : Proc(IAppxBundleManifestReader2*, UInt32)
+    getter get_optional_bundles : Proc(IAppxBundleManifestReader2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_optional_bundles)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestReader2, lpVtbl : IAppxBundleManifestReader2Vtable* do
+  struct IAppxBundleManifestReader2
     GUID = LibC::GUID.new(0x5517df70_u32, 0x33f_u16, 0x4af2_u16, StaticArray[0x82_u8, 0x13_u8, 0x87_u8, 0xd7_u8, 0x66_u8, 0x80_u8, 0x5c_u8, 0x2_u8])
+    getter lpVtbl : IAppxBundleManifestReader2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestReader2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2737,19 +2989,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestPackageInfoEnumeratorVtable,
-    query_interface : Proc(IAppxBundleManifestPackageInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestPackageInfoEnumerator*, UInt32),
-    release : Proc(IAppxBundleManifestPackageInfoEnumerator*, UInt32),
-    get_current : Proc(IAppxBundleManifestPackageInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxBundleManifestPackageInfoEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxBundleManifestPackageInfoEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestPackageInfoEnumeratorVtable
+    getter query_interface : Proc(IAppxBundleManifestPackageInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestPackageInfoEnumerator*, UInt32)
+    getter release : Proc(IAppxBundleManifestPackageInfoEnumerator*, UInt32)
+    getter get_current : Proc(IAppxBundleManifestPackageInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxBundleManifestPackageInfoEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxBundleManifestPackageInfoEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestPackageInfoEnumerator, lpVtbl : IAppxBundleManifestPackageInfoEnumeratorVtable* do
+  struct IAppxBundleManifestPackageInfoEnumerator
     GUID = LibC::GUID.new(0xf9b856ee_u32, 0x49a6_u16, 0x4e19_u16, StaticArray[0xb2_u8, 0xb0_u8, 0x6a_u8, 0x24_u8, 0x6_u8, 0xd6_u8, 0x3a_u8, 0x32_u8])
+    getter lpVtbl : IAppxBundleManifestPackageInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestPackageInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2772,22 +3028,26 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestPackageInfoVtable,
-    query_interface : Proc(IAppxBundleManifestPackageInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestPackageInfo*, UInt32),
-    release : Proc(IAppxBundleManifestPackageInfo*, UInt32),
-    get_package_type : Proc(IAppxBundleManifestPackageInfo*, Win32cr::Storage::Packaging::Appx::APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_package_id : Proc(IAppxBundleManifestPackageInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_file_name : Proc(IAppxBundleManifestPackageInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_offset : Proc(IAppxBundleManifestPackageInfo*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IAppxBundleManifestPackageInfo*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_resources : Proc(IAppxBundleManifestPackageInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestPackageInfoVtable
+    getter query_interface : Proc(IAppxBundleManifestPackageInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestPackageInfo*, UInt32)
+    getter release : Proc(IAppxBundleManifestPackageInfo*, UInt32)
+    getter get_package_type : Proc(IAppxBundleManifestPackageInfo*, Win32cr::Storage::Packaging::Appx::APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_package_id : Proc(IAppxBundleManifestPackageInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_name : Proc(IAppxBundleManifestPackageInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_offset : Proc(IAppxBundleManifestPackageInfo*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IAppxBundleManifestPackageInfo*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_resources : Proc(IAppxBundleManifestPackageInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_type, @get_package_id, @get_file_name, @get_offset, @get_size, @get_resources)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestPackageInfo, lpVtbl : IAppxBundleManifestPackageInfoVtable* do
+  struct IAppxBundleManifestPackageInfo
     GUID = LibC::GUID.new(0x54cd06c1_u32, 0x268f_u16, 0x40bb_u16, StaticArray[0x8e_u8, 0xd2_u8, 0x75_u8, 0x7a_u8, 0x9e_u8, 0xba_u8, 0xec_u8, 0x8d_u8])
+    getter lpVtbl : IAppxBundleManifestPackageInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestPackageInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2819,19 +3079,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestPackageInfo2Vtable,
-    query_interface : Proc(IAppxBundleManifestPackageInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestPackageInfo2*, UInt32),
-    release : Proc(IAppxBundleManifestPackageInfo2*, UInt32),
-    get_is_package_reference : Proc(IAppxBundleManifestPackageInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_is_non_qualified_resource_package : Proc(IAppxBundleManifestPackageInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_is_default_applicable_package : Proc(IAppxBundleManifestPackageInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestPackageInfo2Vtable
+    getter query_interface : Proc(IAppxBundleManifestPackageInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestPackageInfo2*, UInt32)
+    getter release : Proc(IAppxBundleManifestPackageInfo2*, UInt32)
+    getter get_is_package_reference : Proc(IAppxBundleManifestPackageInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_is_non_qualified_resource_package : Proc(IAppxBundleManifestPackageInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_is_default_applicable_package : Proc(IAppxBundleManifestPackageInfo2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_is_package_reference, @get_is_non_qualified_resource_package, @get_is_default_applicable_package)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestPackageInfo2, lpVtbl : IAppxBundleManifestPackageInfo2Vtable* do
+  struct IAppxBundleManifestPackageInfo2
     GUID = LibC::GUID.new(0x44c2acbc_u32, 0xb2cf_u16, 0x4ccb_u16, StaticArray[0xbb_u8, 0xdb_u8, 0x9c_u8, 0x6d_u8, 0xa8_u8, 0xc3_u8, 0xbc_u8, 0x9e_u8])
+    getter lpVtbl : IAppxBundleManifestPackageInfo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestPackageInfo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2854,17 +3118,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestPackageInfo3Vtable,
-    query_interface : Proc(IAppxBundleManifestPackageInfo3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestPackageInfo3*, UInt32),
-    release : Proc(IAppxBundleManifestPackageInfo3*, UInt32),
-    get_target_device_families : Proc(IAppxBundleManifestPackageInfo3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestPackageInfo3Vtable
+    getter query_interface : Proc(IAppxBundleManifestPackageInfo3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestPackageInfo3*, UInt32)
+    getter release : Proc(IAppxBundleManifestPackageInfo3*, UInt32)
+    getter get_target_device_families : Proc(IAppxBundleManifestPackageInfo3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_target_device_families)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestPackageInfo3, lpVtbl : IAppxBundleManifestPackageInfo3Vtable* do
+  struct IAppxBundleManifestPackageInfo3
     GUID = LibC::GUID.new(0x6ba74b98_u32, 0xbb74_u16, 0x4296_u16, StaticArray[0x80_u8, 0xd0_u8, 0x5f_u8, 0x42_u8, 0x56_u8, 0xa9_u8, 0x96_u8, 0x75_u8])
+    getter lpVtbl : IAppxBundleManifestPackageInfo3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestPackageInfo3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2881,17 +3149,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestPackageInfo4Vtable,
-    query_interface : Proc(IAppxBundleManifestPackageInfo4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestPackageInfo4*, UInt32),
-    release : Proc(IAppxBundleManifestPackageInfo4*, UInt32),
-    get_is_stub : Proc(IAppxBundleManifestPackageInfo4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestPackageInfo4Vtable
+    getter query_interface : Proc(IAppxBundleManifestPackageInfo4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestPackageInfo4*, UInt32)
+    getter release : Proc(IAppxBundleManifestPackageInfo4*, UInt32)
+    getter get_is_stub : Proc(IAppxBundleManifestPackageInfo4*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_is_stub)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestPackageInfo4, lpVtbl : IAppxBundleManifestPackageInfo4Vtable* do
+  struct IAppxBundleManifestPackageInfo4
     GUID = LibC::GUID.new(0x5da6f13d_u32, 0xa8a7_u16, 0x4532_u16, StaticArray[0x85_u8, 0x7c_u8, 0x13_u8, 0x93_u8, 0xd6_u8, 0x59_u8, 0x37_u8, 0x1d_u8])
+    getter lpVtbl : IAppxBundleManifestPackageInfo4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestPackageInfo4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2908,19 +3180,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestOptionalBundleInfoEnumeratorVtable,
-    query_interface : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, UInt32),
-    release : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, UInt32),
-    get_current : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestOptionalBundleInfoEnumeratorVtable
+    getter query_interface : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, UInt32)
+    getter release : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, UInt32)
+    getter get_current : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxBundleManifestOptionalBundleInfoEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestOptionalBundleInfoEnumerator, lpVtbl : IAppxBundleManifestOptionalBundleInfoEnumeratorVtable* do
+  struct IAppxBundleManifestOptionalBundleInfoEnumerator
     GUID = LibC::GUID.new(0x9a178793_u32, 0xf97e_u16, 0x46ac_u16, StaticArray[0xaa_u8, 0xca_u8, 0xdd_u8, 0x5b_u8, 0xa4_u8, 0xc1_u8, 0x77_u8, 0xc8_u8])
+    getter lpVtbl : IAppxBundleManifestOptionalBundleInfoEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestOptionalBundleInfoEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2943,19 +3219,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxBundleManifestOptionalBundleInfoVtable,
-    query_interface : Proc(IAppxBundleManifestOptionalBundleInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxBundleManifestOptionalBundleInfo*, UInt32),
-    release : Proc(IAppxBundleManifestOptionalBundleInfo*, UInt32),
-    get_package_id : Proc(IAppxBundleManifestOptionalBundleInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_file_name : Proc(IAppxBundleManifestOptionalBundleInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_package_info_items : Proc(IAppxBundleManifestOptionalBundleInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxBundleManifestOptionalBundleInfoVtable
+    getter query_interface : Proc(IAppxBundleManifestOptionalBundleInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxBundleManifestOptionalBundleInfo*, UInt32)
+    getter release : Proc(IAppxBundleManifestOptionalBundleInfo*, UInt32)
+    getter get_package_id : Proc(IAppxBundleManifestOptionalBundleInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_file_name : Proc(IAppxBundleManifestOptionalBundleInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_package_info_items : Proc(IAppxBundleManifestOptionalBundleInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_package_id, @get_file_name, @get_package_info_items)
+    end
+  end
 
   @[Extern]
-  record IAppxBundleManifestOptionalBundleInfo, lpVtbl : IAppxBundleManifestOptionalBundleInfoVtable* do
+  struct IAppxBundleManifestOptionalBundleInfo
     GUID = LibC::GUID.new(0x515bf2e8_u32, 0xbcb0_u16, 0x4d69_u16, StaticArray[0x8c_u8, 0x48_u8, 0xe3_u8, 0x83_u8, 0x14_u8, 0x7b_u8, 0x6e_u8, 0x12_u8])
+    getter lpVtbl : IAppxBundleManifestOptionalBundleInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxBundleManifestOptionalBundleInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2978,19 +3258,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxContentGroupFilesEnumeratorVtable,
-    query_interface : Proc(IAppxContentGroupFilesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxContentGroupFilesEnumerator*, UInt32),
-    release : Proc(IAppxContentGroupFilesEnumerator*, UInt32),
-    get_current : Proc(IAppxContentGroupFilesEnumerator*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxContentGroupFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxContentGroupFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxContentGroupFilesEnumeratorVtable
+    getter query_interface : Proc(IAppxContentGroupFilesEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxContentGroupFilesEnumerator*, UInt32)
+    getter release : Proc(IAppxContentGroupFilesEnumerator*, UInt32)
+    getter get_current : Proc(IAppxContentGroupFilesEnumerator*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxContentGroupFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxContentGroupFilesEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxContentGroupFilesEnumerator, lpVtbl : IAppxContentGroupFilesEnumeratorVtable* do
+  struct IAppxContentGroupFilesEnumerator
     GUID = LibC::GUID.new(0x1a09a2fd_u32, 0x7440_u16, 0x44eb_u16, StaticArray[0x8c_u8, 0x84_u8, 0x84_u8, 0x82_u8, 0x5_u8, 0xa6_u8, 0xa1_u8, 0xcc_u8])
+    getter lpVtbl : IAppxContentGroupFilesEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxContentGroupFilesEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3013,18 +3297,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxContentGroupVtable,
-    query_interface : Proc(IAppxContentGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxContentGroup*, UInt32),
-    release : Proc(IAppxContentGroup*, UInt32),
-    get_name : Proc(IAppxContentGroup*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_files : Proc(IAppxContentGroup*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxContentGroupVtable
+    getter query_interface : Proc(IAppxContentGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxContentGroup*, UInt32)
+    getter release : Proc(IAppxContentGroup*, UInt32)
+    getter get_name : Proc(IAppxContentGroup*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_files : Proc(IAppxContentGroup*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_files)
+    end
+  end
 
   @[Extern]
-  record IAppxContentGroup, lpVtbl : IAppxContentGroupVtable* do
+  struct IAppxContentGroup
     GUID = LibC::GUID.new(0x328f6468_u32, 0xc04f_u16, 0x4e3c_u16, StaticArray[0xb6_u8, 0xfa_u8, 0x6b_u8, 0x8d_u8, 0x27_u8, 0xf3_u8, 0x0_u8, 0x3a_u8])
+    getter lpVtbl : IAppxContentGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxContentGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3044,19 +3332,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxContentGroupsEnumeratorVtable,
-    query_interface : Proc(IAppxContentGroupsEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxContentGroupsEnumerator*, UInt32),
-    release : Proc(IAppxContentGroupsEnumerator*, UInt32),
-    get_current : Proc(IAppxContentGroupsEnumerator*, Void**, Win32cr::Foundation::HRESULT),
-    get_has_current : Proc(IAppxContentGroupsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IAppxContentGroupsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxContentGroupsEnumeratorVtable
+    getter query_interface : Proc(IAppxContentGroupsEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxContentGroupsEnumerator*, UInt32)
+    getter release : Proc(IAppxContentGroupsEnumerator*, UInt32)
+    getter get_current : Proc(IAppxContentGroupsEnumerator*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_has_current : Proc(IAppxContentGroupsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IAppxContentGroupsEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current, @get_has_current, @move_next)
+    end
+  end
 
   @[Extern]
-  record IAppxContentGroupsEnumerator, lpVtbl : IAppxContentGroupsEnumeratorVtable* do
+  struct IAppxContentGroupsEnumerator
     GUID = LibC::GUID.new(0x3264e477_u32, 0x16d1_u16, 0x4d63_u16, StaticArray[0x82_u8, 0x3e_u8, 0x7d_u8, 0x29_u8, 0x84_u8, 0x69_u8, 0x66_u8, 0x34_u8])
+    getter lpVtbl : IAppxContentGroupsEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxContentGroupsEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3079,18 +3371,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxContentGroupMapReaderVtable,
-    query_interface : Proc(IAppxContentGroupMapReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxContentGroupMapReader*, UInt32),
-    release : Proc(IAppxContentGroupMapReader*, UInt32),
-    get_required_group : Proc(IAppxContentGroupMapReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_automatic_groups : Proc(IAppxContentGroupMapReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxContentGroupMapReaderVtable
+    getter query_interface : Proc(IAppxContentGroupMapReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxContentGroupMapReader*, UInt32)
+    getter release : Proc(IAppxContentGroupMapReader*, UInt32)
+    getter get_required_group : Proc(IAppxContentGroupMapReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_automatic_groups : Proc(IAppxContentGroupMapReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_required_group, @get_automatic_groups)
+    end
+  end
 
   @[Extern]
-  record IAppxContentGroupMapReader, lpVtbl : IAppxContentGroupMapReaderVtable* do
+  struct IAppxContentGroupMapReader
     GUID = LibC::GUID.new(0x418726d8_u32, 0xdd99_u16, 0x4f5d_u16, StaticArray[0x98_u8, 0x86_u8, 0x15_u8, 0x7a_u8, 0xdd_u8, 0x20_u8, 0xde_u8, 0x1_u8])
+    getter lpVtbl : IAppxContentGroupMapReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxContentGroupMapReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3110,18 +3406,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxSourceContentGroupMapReaderVtable,
-    query_interface : Proc(IAppxSourceContentGroupMapReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxSourceContentGroupMapReader*, UInt32),
-    release : Proc(IAppxSourceContentGroupMapReader*, UInt32),
-    get_required_group : Proc(IAppxSourceContentGroupMapReader*, Void**, Win32cr::Foundation::HRESULT),
-    get_automatic_groups : Proc(IAppxSourceContentGroupMapReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxSourceContentGroupMapReaderVtable
+    getter query_interface : Proc(IAppxSourceContentGroupMapReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxSourceContentGroupMapReader*, UInt32)
+    getter release : Proc(IAppxSourceContentGroupMapReader*, UInt32)
+    getter get_required_group : Proc(IAppxSourceContentGroupMapReader*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_automatic_groups : Proc(IAppxSourceContentGroupMapReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_required_group, @get_automatic_groups)
+    end
+  end
 
   @[Extern]
-  record IAppxSourceContentGroupMapReader, lpVtbl : IAppxSourceContentGroupMapReaderVtable* do
+  struct IAppxSourceContentGroupMapReader
     GUID = LibC::GUID.new(0xf329791d_u32, 0x540b_u16, 0x4a9f_u16, StaticArray[0xbc_u8, 0x75_u8, 0x32_u8, 0x82_u8, 0xb7_u8, 0xd7_u8, 0x31_u8, 0x93_u8])
+    getter lpVtbl : IAppxSourceContentGroupMapReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxSourceContentGroupMapReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3141,19 +3441,23 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxContentGroupMapWriterVtable,
-    query_interface : Proc(IAppxContentGroupMapWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxContentGroupMapWriter*, UInt32),
-    release : Proc(IAppxContentGroupMapWriter*, UInt32),
-    add_automatic_group : Proc(IAppxContentGroupMapWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_automatic_file : Proc(IAppxContentGroupMapWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    close : Proc(IAppxContentGroupMapWriter*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxContentGroupMapWriterVtable
+    getter query_interface : Proc(IAppxContentGroupMapWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxContentGroupMapWriter*, UInt32)
+    getter release : Proc(IAppxContentGroupMapWriter*, UInt32)
+    getter add_automatic_group : Proc(IAppxContentGroupMapWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_automatic_file : Proc(IAppxContentGroupMapWriter*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IAppxContentGroupMapWriter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_automatic_group, @add_automatic_file, @close)
+    end
+  end
 
   @[Extern]
-  record IAppxContentGroupMapWriter, lpVtbl : IAppxContentGroupMapWriterVtable* do
+  struct IAppxContentGroupMapWriter
     GUID = LibC::GUID.new(0xd07ab776_u32, 0xa9de_u16, 0x4798_u16, StaticArray[0x8c_u8, 0x14_u8, 0x3d_u8, 0xb3_u8, 0x1e_u8, 0x68_u8, 0x7c_u8, 0x78_u8])
+    getter lpVtbl : IAppxContentGroupMapWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxContentGroupMapWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3176,18 +3480,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxPackagingDiagnosticEventSinkVtable,
-    query_interface : Proc(IAppxPackagingDiagnosticEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxPackagingDiagnosticEventSink*, UInt32),
-    release : Proc(IAppxPackagingDiagnosticEventSink*, UInt32),
-    report_context_change : Proc(IAppxPackagingDiagnosticEventSink*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGING_CONTEXT_CHANGE_TYPE, Int32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    report_error : Proc(IAppxPackagingDiagnosticEventSink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAppxPackagingDiagnosticEventSinkVtable
+    getter query_interface : Proc(IAppxPackagingDiagnosticEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxPackagingDiagnosticEventSink*, UInt32)
+    getter release : Proc(IAppxPackagingDiagnosticEventSink*, UInt32)
+    getter report_context_change : Proc(IAppxPackagingDiagnosticEventSink*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGING_CONTEXT_CHANGE_TYPE, Int32, Win32cr::Foundation::PSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter report_error : Proc(IAppxPackagingDiagnosticEventSink*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @report_context_change, @report_error)
+    end
+  end
 
   @[Extern]
-  record IAppxPackagingDiagnosticEventSink, lpVtbl : IAppxPackagingDiagnosticEventSinkVtable* do
+  struct IAppxPackagingDiagnosticEventSink
     GUID = LibC::GUID.new(0x17239d47_u32, 0x6adb_u16, 0x45d2_u16, StaticArray[0x80_u8, 0xf6_u8, 0xf9_u8, 0xcb_u8, 0xc3_u8, 0xbf_u8, 0x5_u8, 0x9d_u8])
+    getter lpVtbl : IAppxPackagingDiagnosticEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxPackagingDiagnosticEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3207,17 +3515,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxPackagingDiagnosticEventSinkManagerVtable,
-    query_interface : Proc(IAppxPackagingDiagnosticEventSinkManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxPackagingDiagnosticEventSinkManager*, UInt32),
-    release : Proc(IAppxPackagingDiagnosticEventSinkManager*, UInt32),
-    set_sink_for_process : Proc(IAppxPackagingDiagnosticEventSinkManager*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxPackagingDiagnosticEventSinkManagerVtable
+    getter query_interface : Proc(IAppxPackagingDiagnosticEventSinkManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxPackagingDiagnosticEventSinkManager*, UInt32)
+    getter release : Proc(IAppxPackagingDiagnosticEventSinkManager*, UInt32)
+    getter set_sink_for_process : Proc(IAppxPackagingDiagnosticEventSinkManager*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_sink_for_process)
+    end
+  end
 
   @[Extern]
-  record IAppxPackagingDiagnosticEventSinkManager, lpVtbl : IAppxPackagingDiagnosticEventSinkManagerVtable* do
+  struct IAppxPackagingDiagnosticEventSinkManager
     GUID = LibC::GUID.new(0x369648fa_u32, 0xa7eb_u16, 0x4909_u16, StaticArray[0xa1_u8, 0x5d_u8, 0x69_u8, 0x54_u8, 0xa0_u8, 0x78_u8, 0xf1_u8, 0x8a_u8])
+    getter lpVtbl : IAppxPackagingDiagnosticEventSinkManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxPackagingDiagnosticEventSinkManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3234,17 +3546,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxAppInstallerReaderVtable,
-    query_interface : Proc(IAppxAppInstallerReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxAppInstallerReader*, UInt32),
-    release : Proc(IAppxAppInstallerReader*, UInt32),
-    get_xml_dom : Proc(IAppxAppInstallerReader*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxAppInstallerReaderVtable
+    getter query_interface : Proc(IAppxAppInstallerReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxAppInstallerReader*, UInt32)
+    getter release : Proc(IAppxAppInstallerReader*, UInt32)
+    getter get_xml_dom : Proc(IAppxAppInstallerReader*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_xml_dom)
+    end
+  end
 
   @[Extern]
-  record IAppxAppInstallerReader, lpVtbl : IAppxAppInstallerReaderVtable* do
+  struct IAppxAppInstallerReader
     GUID = LibC::GUID.new(0xf35bc38c_u32, 0x1d2f_u16, 0x43db_u16, StaticArray[0xa1_u8, 0xf4_u8, 0x58_u8, 0x64_u8, 0x30_u8, 0xd1_u8, 0xfe_u8, 0xd2_u8])
+    getter lpVtbl : IAppxAppInstallerReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxAppInstallerReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3261,17 +3577,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxDigestProviderVtable,
-    query_interface : Proc(IAppxDigestProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxDigestProvider*, UInt32),
-    release : Proc(IAppxDigestProvider*, UInt32),
-    get_digest : Proc(IAppxDigestProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxDigestProviderVtable
+    getter query_interface : Proc(IAppxDigestProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxDigestProvider*, UInt32)
+    getter release : Proc(IAppxDigestProvider*, UInt32)
+    getter get_digest : Proc(IAppxDigestProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_digest)
+    end
+  end
 
   @[Extern]
-  record IAppxDigestProvider, lpVtbl : IAppxDigestProviderVtable* do
+  struct IAppxDigestProvider
     GUID = LibC::GUID.new(0x9fe2702b_u32, 0x7640_u16, 0x4659_u16, StaticArray[0x8e_u8, 0x6c_u8, 0x34_u8, 0x9e_u8, 0x43_u8, 0xc4_u8, 0xcd_u8, 0xbd_u8])
+    getter lpVtbl : IAppxDigestProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxDigestProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3288,24 +3608,28 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptionFactoryVtable,
-    query_interface : Proc(IAppxEncryptionFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptionFactory*, UInt32),
-    release : Proc(IAppxEncryptionFactory*, UInt32),
-    encrypt_package : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Win32cr::Foundation::HRESULT),
-    decrypt_package : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::HRESULT),
-    create_encrypted_package_writer : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT),
-    create_encrypted_package_reader : Proc(IAppxEncryptionFactory*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Void**, Win32cr::Foundation::HRESULT),
-    encrypt_bundle : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Win32cr::Foundation::HRESULT),
-    decrypt_bundle : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::HRESULT),
-    create_encrypted_bundle_writer : Proc(IAppxEncryptionFactory*, Void*, UInt64, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT),
-    create_encrypted_bundle_reader : Proc(IAppxEncryptionFactory*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptionFactoryVtable
+    getter query_interface : Proc(IAppxEncryptionFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptionFactory*, UInt32)
+    getter release : Proc(IAppxEncryptionFactory*, UInt32)
+    getter encrypt_package : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Win32cr::Foundation::HRESULT)
+    getter decrypt_package : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::HRESULT)
+    getter create_encrypted_package_writer : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_encrypted_package_reader : Proc(IAppxEncryptionFactory*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Void**, Win32cr::Foundation::HRESULT)
+    getter encrypt_bundle : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Win32cr::Foundation::HRESULT)
+    getter decrypt_bundle : Proc(IAppxEncryptionFactory*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::HRESULT)
+    getter create_encrypted_bundle_writer : Proc(IAppxEncryptionFactory*, Void*, UInt64, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_encrypted_bundle_reader : Proc(IAppxEncryptionFactory*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @encrypt_package, @decrypt_package, @create_encrypted_package_writer, @create_encrypted_package_reader, @encrypt_bundle, @decrypt_bundle, @create_encrypted_bundle_writer, @create_encrypted_bundle_reader)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptionFactory, lpVtbl : IAppxEncryptionFactoryVtable* do
+  struct IAppxEncryptionFactory
     GUID = LibC::GUID.new(0x80e8e04d_u32, 0x8c88_u16, 0x44ae_u16, StaticArray[0xa0_u8, 0x11_u8, 0x7c_u8, 0xad_u8, 0xf6_u8, 0xfb_u8, 0x2e_u8, 0x72_u8])
+    getter lpVtbl : IAppxEncryptionFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptionFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3343,17 +3667,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptionFactory2Vtable,
-    query_interface : Proc(IAppxEncryptionFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptionFactory2*, UInt32),
-    release : Proc(IAppxEncryptionFactory2*, UInt32),
-    create_encrypted_package_writer : Proc(IAppxEncryptionFactory2*, Void*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptionFactory2Vtable
+    getter query_interface : Proc(IAppxEncryptionFactory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptionFactory2*, UInt32)
+    getter release : Proc(IAppxEncryptionFactory2*, UInt32)
+    getter create_encrypted_package_writer : Proc(IAppxEncryptionFactory2*, Void*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_encrypted_package_writer)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptionFactory2, lpVtbl : IAppxEncryptionFactory2Vtable* do
+  struct IAppxEncryptionFactory2
     GUID = LibC::GUID.new(0xc1b11eee_u32, 0xc4ba_u16, 0x4ab2_u16, StaticArray[0xa5_u8, 0x5d_u8, 0xd0_u8, 0x15_u8, 0xfe_u8, 0x8f_u8, 0xf6_u8, 0x4f_u8])
+    getter lpVtbl : IAppxEncryptionFactory2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptionFactory2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3370,20 +3698,24 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptionFactory3Vtable,
-    query_interface : Proc(IAppxEncryptionFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptionFactory3*, UInt32),
-    release : Proc(IAppxEncryptionFactory3*, UInt32),
-    encrypt_package : Proc(IAppxEncryptionFactory3*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Win32cr::Foundation::HRESULT),
-    create_encrypted_package_writer : Proc(IAppxEncryptionFactory3*, Void*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT),
-    encrypt_bundle : Proc(IAppxEncryptionFactory3*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Win32cr::Foundation::HRESULT),
-    create_encrypted_bundle_writer : Proc(IAppxEncryptionFactory3*, Void*, UInt64, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptionFactory3Vtable
+    getter query_interface : Proc(IAppxEncryptionFactory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptionFactory3*, UInt32)
+    getter release : Proc(IAppxEncryptionFactory3*, UInt32)
+    getter encrypt_package : Proc(IAppxEncryptionFactory3*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Win32cr::Foundation::HRESULT)
+    getter create_encrypted_package_writer : Proc(IAppxEncryptionFactory3*, Void*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT)
+    getter encrypt_bundle : Proc(IAppxEncryptionFactory3*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Win32cr::Foundation::HRESULT)
+    getter create_encrypted_bundle_writer : Proc(IAppxEncryptionFactory3*, Void*, UInt64, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @encrypt_package, @create_encrypted_package_writer, @encrypt_bundle, @create_encrypted_bundle_writer)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptionFactory3, lpVtbl : IAppxEncryptionFactory3Vtable* do
+  struct IAppxEncryptionFactory3
     GUID = LibC::GUID.new(0x9edca37_u32, 0xcd64_u16, 0x47d6_u16, StaticArray[0xb7_u8, 0xe8_u8, 0x1c_u8, 0xb1_u8, 0x1d_u8, 0x4f_u8, 0x7e_u8, 0x5_u8])
+    getter lpVtbl : IAppxEncryptionFactory3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptionFactory3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3409,17 +3741,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptionFactory4Vtable,
-    query_interface : Proc(IAppxEncryptionFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptionFactory4*, UInt32),
-    release : Proc(IAppxEncryptionFactory4*, UInt32),
-    encrypt_package : Proc(IAppxEncryptionFactory4*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptionFactory4Vtable
+    getter query_interface : Proc(IAppxEncryptionFactory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptionFactory4*, UInt32)
+    getter release : Proc(IAppxEncryptionFactory4*, UInt32)
+    getter encrypt_package : Proc(IAppxEncryptionFactory4*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_EXEMPTIONS*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @encrypt_package)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptionFactory4, lpVtbl : IAppxEncryptionFactory4Vtable* do
+  struct IAppxEncryptionFactory4
     GUID = LibC::GUID.new(0xa879611f_u32, 0x12fd_u16, 0x41fe_u16, StaticArray[0x85_u8, 0xd5_u8, 0x6_u8, 0xae_u8, 0x77_u8, 0x9b_u8, 0xba_u8, 0xf5_u8])
+    getter lpVtbl : IAppxEncryptionFactory4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptionFactory4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3436,18 +3772,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptionFactory5Vtable,
-    query_interface : Proc(IAppxEncryptionFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptionFactory5*, UInt32),
-    release : Proc(IAppxEncryptionFactory5*, UInt32),
-    create_encrypted_package_reader2 : Proc(IAppxEncryptionFactory5*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_encrypted_bundle_reader2 : Proc(IAppxEncryptionFactory5*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptionFactory5Vtable
+    getter query_interface : Proc(IAppxEncryptionFactory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptionFactory5*, UInt32)
+    getter release : Proc(IAppxEncryptionFactory5*, UInt32)
+    getter create_encrypted_package_reader2 : Proc(IAppxEncryptionFactory5*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_encrypted_bundle_reader2 : Proc(IAppxEncryptionFactory5*, Void*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_encrypted_package_reader2, @create_encrypted_bundle_reader2)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptionFactory5, lpVtbl : IAppxEncryptionFactory5Vtable* do
+  struct IAppxEncryptionFactory5
     GUID = LibC::GUID.new(0x68d6e77a_u32, 0xf446_u16, 0x480f_u16, StaticArray[0xb0_u8, 0xf0_u8, 0xd9_u8, 0x1a_u8, 0x24_u8, 0xc6_u8, 0x7_u8, 0x46_u8])
+    getter lpVtbl : IAppxEncryptionFactory5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptionFactory5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3467,18 +3807,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptedPackageWriterVtable,
-    query_interface : Proc(IAppxEncryptedPackageWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptedPackageWriter*, UInt32),
-    release : Proc(IAppxEncryptedPackageWriter*, UInt32),
-    add_payload_file_encrypted : Proc(IAppxEncryptedPackageWriter*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Appx::APPX_COMPRESSION_OPTION, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IAppxEncryptedPackageWriter*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptedPackageWriterVtable
+    getter query_interface : Proc(IAppxEncryptedPackageWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptedPackageWriter*, UInt32)
+    getter release : Proc(IAppxEncryptedPackageWriter*, UInt32)
+    getter add_payload_file_encrypted : Proc(IAppxEncryptedPackageWriter*, Win32cr::Foundation::PWSTR, Win32cr::Storage::Packaging::Appx::APPX_COMPRESSION_OPTION, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IAppxEncryptedPackageWriter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_payload_file_encrypted, @close)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptedPackageWriter, lpVtbl : IAppxEncryptedPackageWriterVtable* do
+  struct IAppxEncryptedPackageWriter
     GUID = LibC::GUID.new(0xf43d0b0b_u32, 0x1379_u16, 0x40e2_u16, StaticArray[0x9b_u8, 0x29_u8, 0x68_u8, 0x2e_u8, 0xa2_u8, 0xbf_u8, 0x42_u8, 0xaf_u8])
+    getter lpVtbl : IAppxEncryptedPackageWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptedPackageWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3498,17 +3842,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptedPackageWriter2Vtable,
-    query_interface : Proc(IAppxEncryptedPackageWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptedPackageWriter2*, UInt32),
-    release : Proc(IAppxEncryptedPackageWriter2*, UInt32),
-    add_payload_files_encrypted : Proc(IAppxEncryptedPackageWriter2*, UInt32, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_WRITER_PAYLOAD_STREAM*, UInt64, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptedPackageWriter2Vtable
+    getter query_interface : Proc(IAppxEncryptedPackageWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptedPackageWriter2*, UInt32)
+    getter release : Proc(IAppxEncryptedPackageWriter2*, UInt32)
+    getter add_payload_files_encrypted : Proc(IAppxEncryptedPackageWriter2*, UInt32, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_WRITER_PAYLOAD_STREAM*, UInt64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_payload_files_encrypted)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptedPackageWriter2, lpVtbl : IAppxEncryptedPackageWriter2Vtable* do
+  struct IAppxEncryptedPackageWriter2
     GUID = LibC::GUID.new(0x3e475447_u32, 0x3a25_u16, 0x40b5_u16, StaticArray[0x8a_u8, 0xd2_u8, 0xf9_u8, 0x53_u8, 0xae_u8, 0x50_u8, 0xc9_u8, 0x2d_u8])
+    getter lpVtbl : IAppxEncryptedPackageWriter2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptedPackageWriter2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3525,18 +3873,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptedBundleWriterVtable,
-    query_interface : Proc(IAppxEncryptedBundleWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptedBundleWriter*, UInt32),
-    release : Proc(IAppxEncryptedBundleWriter*, UInt32),
-    add_payload_package_encrypted : Proc(IAppxEncryptedBundleWriter*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    close : Proc(IAppxEncryptedBundleWriter*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptedBundleWriterVtable
+    getter query_interface : Proc(IAppxEncryptedBundleWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptedBundleWriter*, UInt32)
+    getter release : Proc(IAppxEncryptedBundleWriter*, UInt32)
+    getter add_payload_package_encrypted : Proc(IAppxEncryptedBundleWriter*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IAppxEncryptedBundleWriter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_payload_package_encrypted, @close)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptedBundleWriter, lpVtbl : IAppxEncryptedBundleWriterVtable* do
+  struct IAppxEncryptedBundleWriter
     GUID = LibC::GUID.new(0x80b0902f_u32, 0x7bf0_u16, 0x4117_u16, StaticArray[0xb8_u8, 0xc6_u8, 0x42_u8, 0x79_u8, 0xef_u8, 0x81_u8, 0xee_u8, 0x77_u8])
+    getter lpVtbl : IAppxEncryptedBundleWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptedBundleWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3556,17 +3908,21 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptedBundleWriter2Vtable,
-    query_interface : Proc(IAppxEncryptedBundleWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptedBundleWriter2*, UInt32),
-    release : Proc(IAppxEncryptedBundleWriter2*, UInt32),
-    add_external_package_reference : Proc(IAppxEncryptedBundleWriter2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptedBundleWriter2Vtable
+    getter query_interface : Proc(IAppxEncryptedBundleWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptedBundleWriter2*, UInt32)
+    getter release : Proc(IAppxEncryptedBundleWriter2*, UInt32)
+    getter add_external_package_reference : Proc(IAppxEncryptedBundleWriter2*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_external_package_reference)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptedBundleWriter2, lpVtbl : IAppxEncryptedBundleWriter2Vtable* do
+  struct IAppxEncryptedBundleWriter2
     GUID = LibC::GUID.new(0xe644be82_u32, 0xf0fa_u16, 0x42b8_u16, StaticArray[0xa9_u8, 0x56_u8, 0x8d_u8, 0x1c_u8, 0xb4_u8, 0x8e_u8, 0xe3_u8, 0x79_u8])
+    getter lpVtbl : IAppxEncryptedBundleWriter2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptedBundleWriter2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3583,18 +3939,22 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxEncryptedBundleWriter3Vtable,
-    query_interface : Proc(IAppxEncryptedBundleWriter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxEncryptedBundleWriter3*, UInt32),
-    release : Proc(IAppxEncryptedBundleWriter3*, UInt32),
-    add_payload_package_encrypted : Proc(IAppxEncryptedBundleWriter3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    add_external_package_reference : Proc(IAppxEncryptedBundleWriter3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IAppxEncryptedBundleWriter3Vtable
+    getter query_interface : Proc(IAppxEncryptedBundleWriter3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxEncryptedBundleWriter3*, UInt32)
+    getter release : Proc(IAppxEncryptedBundleWriter3*, UInt32)
+    getter add_payload_package_encrypted : Proc(IAppxEncryptedBundleWriter3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter add_external_package_reference : Proc(IAppxEncryptedBundleWriter3*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_payload_package_encrypted, @add_external_package_reference)
+    end
+  end
 
   @[Extern]
-  record IAppxEncryptedBundleWriter3, lpVtbl : IAppxEncryptedBundleWriter3Vtable* do
+  struct IAppxEncryptedBundleWriter3
     GUID = LibC::GUID.new(0xd34deb3_u32, 0x5cae_u16, 0x4dd3_u16, StaticArray[0x97_u8, 0x7c_u8, 0x50_u8, 0x49_u8, 0x32_u8, 0xa5_u8, 0x1d_u8, 0x31_u8])
+    getter lpVtbl : IAppxEncryptedBundleWriter3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxEncryptedBundleWriter3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3614,22 +3974,26 @@ module Win32cr::Storage::Packaging::Appx
   end
 
   @[Extern]
-
-  record IAppxPackageEditorVtable,
-    query_interface : Proc(IAppxPackageEditor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAppxPackageEditor*, UInt32),
-    release : Proc(IAppxPackageEditor*, UInt32),
-    set_working_directory : Proc(IAppxPackageEditor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    create_delta_package : Proc(IAppxPackageEditor*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    create_delta_package_using_baseline_block_map : Proc(IAppxPackageEditor*, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    update_package : Proc(IAppxPackageEditor*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION, Win32cr::Foundation::HRESULT),
-    update_encrypted_package : Proc(IAppxPackageEditor*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::HRESULT),
-    update_package_manifest : Proc(IAppxPackageEditor*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS, Win32cr::Foundation::HRESULT)
-
+  struct IAppxPackageEditorVtable
+    getter query_interface : Proc(IAppxPackageEditor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAppxPackageEditor*, UInt32)
+    getter release : Proc(IAppxPackageEditor*, UInt32)
+    getter set_working_directory : Proc(IAppxPackageEditor*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter create_delta_package : Proc(IAppxPackageEditor*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_delta_package_using_baseline_block_map : Proc(IAppxPackageEditor*, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter update_package : Proc(IAppxPackageEditor*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION, Win32cr::Foundation::HRESULT)
+    getter update_encrypted_package : Proc(IAppxPackageEditor*, Void*, Void*, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_OPTION, Win32cr::Storage::Packaging::Appx::APPX_ENCRYPTED_PACKAGE_SETTINGS2*, Win32cr::Storage::Packaging::Appx::APPX_KEY_INFO*, Win32cr::Foundation::HRESULT)
+    getter update_package_manifest : Proc(IAppxPackageEditor*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::Storage::Packaging::Appx::APPX_PACKAGE_EDITOR_UPDATE_PACKAGE_MANIFEST_OPTIONS, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_working_directory, @create_delta_package, @create_delta_package_using_baseline_block_map, @update_package, @update_encrypted_package, @update_package_manifest)
+    end
+  end
 
   @[Extern]
-  record IAppxPackageEditor, lpVtbl : IAppxPackageEditorVtable* do
+  struct IAppxPackageEditor
     GUID = LibC::GUID.new(0xe2adb6dc_u32, 0x5e71_u16, 0x4416_u16, StaticArray[0x86_u8, 0xb6_u8, 0x86_u8, 0xe5_u8, 0xf5_u8, 0x29_u8, 0x1a_u8, 0x6b_u8])
+    getter lpVtbl : IAppxPackageEditorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAppxPackageEditor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

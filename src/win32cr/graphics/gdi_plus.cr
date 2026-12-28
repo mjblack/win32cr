@@ -28,11 +28,11 @@ module Win32cr::Graphics::GdiPlus
 
   alias EnumerateMetafileProc = Proc(Win32cr::Graphics::GdiPlus::EmfPlusRecordType, UInt32, UInt32, UInt8*, Void*, Win32cr::Foundation::BOOL)
 
-  alias DebugEventProc = Proc(Win32cr::Graphics::GdiPlus::DebugEventLevel, Win32cr::Foundation::PSTR, Void)
+  alias DebugEventProc = Proc(Win32cr::Graphics::GdiPlus::DebugEventLevel, Win32cr::Foundation::PSTR, Nil)
 
   alias NotificationHookProc = Proc(LibC::UIntPtrT*, Win32cr::Graphics::GdiPlus::Status)
 
-  alias NotificationUnhookProc = Proc(LibC::UIntPtrT, Void)
+  alias NotificationUnhookProc = Proc(LibC::UIntPtrT, Nil)
 
   GDIP_EMFPLUS_RECORD_BASE = 16384_u32
   GDIP_WMF_RECORD_BASE = 65536_u32
@@ -1810,14 +1810,18 @@ module Win32cr::Graphics::GdiPlus
   end
 
   @[Extern]
-
-  record GdiplusAbortVtable,
-    abort : Proc(GdiplusAbort*, Win32cr::Foundation::HRESULT)
-
+  struct GdiplusAbortVtable
+    getter abort : Proc(GdiplusAbort*, Win32cr::Foundation::HRESULT)
+    def initialize(@abort)
+    end
+  end
 
   @[Extern]
-  record GdiplusAbort, lpVtbl : GdiplusAbortVtable* do
+  struct GdiplusAbort
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : GdiplusAbortVtable*
+    def initialize(@lpVtbl)
+    end
     def abort(this : GdiplusAbort*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.abort.call(this)
     end
@@ -1825,19 +1829,23 @@ module Win32cr::Graphics::GdiPlus
   end
 
   @[Extern]
-
-  record IImageBytesVtable,
-    query_interface : Proc(IImageBytes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImageBytes*, UInt32),
-    release : Proc(IImageBytes*, UInt32),
-    count_bytes : Proc(IImageBytes*, UInt32*, Win32cr::Foundation::HRESULT),
-    lock_bytes : Proc(IImageBytes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    unlock_bytes : Proc(IImageBytes*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IImageBytesVtable
+    getter query_interface : Proc(IImageBytes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImageBytes*, UInt32)
+    getter release : Proc(IImageBytes*, UInt32)
+    getter count_bytes : Proc(IImageBytes*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter lock_bytes : Proc(IImageBytes*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter unlock_bytes : Proc(IImageBytes*, Void*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @count_bytes, @lock_bytes, @unlock_bytes)
+    end
+  end
 
   @[Extern]
-  record IImageBytes, lpVtbl : IImageBytesVtable* do
+  struct IImageBytes
     GUID = LibC::GUID.new(0x25d1823_u32, 0x6c7d_u16, 0x447b_u16, StaticArray[0xbb_u8, 0xdb_u8, 0xa3_u8, 0xcb_u8, 0xc3_u8, 0xdf_u8, 0xa2_u8, 0xfc_u8])
+    getter lpVtbl : IImageBytesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImageBytes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

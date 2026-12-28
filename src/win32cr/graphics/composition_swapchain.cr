@@ -55,18 +55,22 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentationBufferVtable,
-    query_interface : Proc(IPresentationBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentationBuffer*, UInt32),
-    release : Proc(IPresentationBuffer*, UInt32),
-    get_available_event : Proc(IPresentationBuffer*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    is_available : Proc(IPresentationBuffer*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IPresentationBufferVtable
+    getter query_interface : Proc(IPresentationBuffer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentationBuffer*, UInt32)
+    getter release : Proc(IPresentationBuffer*, UInt32)
+    getter get_available_event : Proc(IPresentationBuffer*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter is_available : Proc(IPresentationBuffer*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_available_event, @is_available)
+    end
+  end
 
   @[Extern]
-  record IPresentationBuffer, lpVtbl : IPresentationBufferVtable* do
+  struct IPresentationBuffer
     GUID = LibC::GUID.new(0x2e217d3a_u32, 0x5abb_u16, 0x4138_u16, StaticArray[0x9a_u8, 0x13_u8, 0xa7_u8, 0x75_u8, 0x59_u8, 0x3c_u8, 0x89_u8, 0xca_u8])
+    getter lpVtbl : IPresentationBufferVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentationBuffer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -86,17 +90,21 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentationContentVtable,
-    query_interface : Proc(IPresentationContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentationContent*, UInt32),
-    release : Proc(IPresentationContent*, UInt32),
-    set_tag : Proc(IPresentationContent*, LibC::UIntPtrT, Void)
-
+  struct IPresentationContentVtable
+    getter query_interface : Proc(IPresentationContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentationContent*, UInt32)
+    getter release : Proc(IPresentationContent*, UInt32)
+    getter set_tag : Proc(IPresentationContent*, LibC::UIntPtrT, Void)
+    def initialize(@query_interface, @add_ref, @release, @set_tag)
+    end
+  end
 
   @[Extern]
-  record IPresentationContent, lpVtbl : IPresentationContentVtable* do
+  struct IPresentationContent
     GUID = LibC::GUID.new(0x5668bb79_u32, 0x3d8e_u16, 0x415c_u16, StaticArray[0xb2_u8, 0x15_u8, 0xf3_u8, 0x80_u8, 0x20_u8, 0xf2_u8, 0xd2_u8, 0x52_u8])
+    getter lpVtbl : IPresentationContentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentationContent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -113,25 +121,29 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentationSurfaceVtable,
-    query_interface : Proc(IPresentationSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentationSurface*, UInt32),
-    release : Proc(IPresentationSurface*, UInt32),
-    set_tag : Proc(IPresentationSurface*, LibC::UIntPtrT, Void),
-    set_buffer : Proc(IPresentationSurface*, Void*, Win32cr::Foundation::HRESULT),
-    set_color_space : Proc(IPresentationSurface*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT),
-    set_alpha_mode : Proc(IPresentationSurface*, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Win32cr::Foundation::HRESULT),
-    set_source_rect : Proc(IPresentationSurface*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(IPresentationSurface*, Win32cr::Graphics::CompositionSwapchain::PresentationTransform*, Win32cr::Foundation::HRESULT),
-    restrict_to_output : Proc(IPresentationSurface*, Void*, Win32cr::Foundation::HRESULT),
-    set_disable_readback : Proc(IPresentationSurface*, UInt8, Win32cr::Foundation::HRESULT),
-    set_letterboxing_margins : Proc(IPresentationSurface*, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IPresentationSurfaceVtable
+    getter query_interface : Proc(IPresentationSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentationSurface*, UInt32)
+    getter release : Proc(IPresentationSurface*, UInt32)
+    getter set_tag : Proc(IPresentationSurface*, LibC::UIntPtrT, Void)
+    getter set_buffer : Proc(IPresentationSurface*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_color_space : Proc(IPresentationSurface*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT)
+    getter set_alpha_mode : Proc(IPresentationSurface*, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Win32cr::Foundation::HRESULT)
+    getter set_source_rect : Proc(IPresentationSurface*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(IPresentationSurface*, Win32cr::Graphics::CompositionSwapchain::PresentationTransform*, Win32cr::Foundation::HRESULT)
+    getter restrict_to_output : Proc(IPresentationSurface*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_disable_readback : Proc(IPresentationSurface*, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_letterboxing_margins : Proc(IPresentationSurface*, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_tag, @set_buffer, @set_color_space, @set_alpha_mode, @set_source_rect, @set_transform, @restrict_to_output, @set_disable_readback, @set_letterboxing_margins)
+    end
+  end
 
   @[Extern]
-  record IPresentationSurface, lpVtbl : IPresentationSurfaceVtable* do
+  struct IPresentationSurface
     GUID = LibC::GUID.new(0x956710fb_u32, 0xea40_u16, 0x4eba_u16, StaticArray[0xa3_u8, 0xeb_u8, 0x43_u8, 0x75_u8, 0xa0_u8, 0xeb_u8, 0x4e_u8, 0xdc_u8])
+    getter lpVtbl : IPresentationSurfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentationSurface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -172,26 +184,30 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentationSurface2Vtable,
-    query_interface : Proc(IPresentationSurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentationSurface2*, UInt32),
-    release : Proc(IPresentationSurface2*, UInt32),
-    set_tag : Proc(IPresentationSurface2*, LibC::UIntPtrT, Void),
-    set_buffer : Proc(IPresentationSurface2*, Void*, Win32cr::Foundation::HRESULT),
-    set_color_space : Proc(IPresentationSurface2*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT),
-    set_alpha_mode : Proc(IPresentationSurface2*, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Win32cr::Foundation::HRESULT),
-    set_source_rect : Proc(IPresentationSurface2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_transform : Proc(IPresentationSurface2*, Win32cr::Graphics::CompositionSwapchain::PresentationTransform*, Win32cr::Foundation::HRESULT),
-    restrict_to_output : Proc(IPresentationSurface2*, Void*, Win32cr::Foundation::HRESULT),
-    set_disable_readback : Proc(IPresentationSurface2*, UInt8, Win32cr::Foundation::HRESULT),
-    set_letterboxing_margins : Proc(IPresentationSurface2*, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    set_is_hdr_content : Proc(IPresentationSurface2*, UInt8, Void)
-
+  struct IPresentationSurface2Vtable
+    getter query_interface : Proc(IPresentationSurface2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentationSurface2*, UInt32)
+    getter release : Proc(IPresentationSurface2*, UInt32)
+    getter set_tag : Proc(IPresentationSurface2*, LibC::UIntPtrT, Void)
+    getter set_buffer : Proc(IPresentationSurface2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_color_space : Proc(IPresentationSurface2*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT)
+    getter set_alpha_mode : Proc(IPresentationSurface2*, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Win32cr::Foundation::HRESULT)
+    getter set_source_rect : Proc(IPresentationSurface2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_transform : Proc(IPresentationSurface2*, Win32cr::Graphics::CompositionSwapchain::PresentationTransform*, Win32cr::Foundation::HRESULT)
+    getter restrict_to_output : Proc(IPresentationSurface2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_disable_readback : Proc(IPresentationSurface2*, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_letterboxing_margins : Proc(IPresentationSurface2*, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_is_hdr_content : Proc(IPresentationSurface2*, UInt8, Void)
+    def initialize(@query_interface, @add_ref, @release, @set_tag, @set_buffer, @set_color_space, @set_alpha_mode, @set_source_rect, @set_transform, @restrict_to_output, @set_disable_readback, @set_letterboxing_margins, @set_is_hdr_content)
+    end
+  end
 
   @[Extern]
-  record IPresentationSurface2, lpVtbl : IPresentationSurface2Vtable* do
+  struct IPresentationSurface2
     GUID = LibC::GUID.new(0x95609569_u32, 0xc5f0_u16, 0x47f9_u16, StaticArray[0x88_u8, 0x4_u8, 0x53_u8, 0x45_u8, 0xf2_u8, 0xe2_u8, 0x76_u8, 0x7e_u8])
+    getter lpVtbl : IPresentationSurface2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentationSurface2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -235,18 +251,22 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentStatisticsVtable,
-    query_interface : Proc(IPresentStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentStatistics*, UInt32),
-    release : Proc(IPresentStatistics*, UInt32),
-    get_present_id : Proc(IPresentStatistics*, UInt64),
-    get_kind : Proc(IPresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind)
-
+  struct IPresentStatisticsVtable
+    getter query_interface : Proc(IPresentStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentStatistics*, UInt32)
+    getter release : Proc(IPresentStatistics*, UInt32)
+    getter get_present_id : Proc(IPresentStatistics*, UInt64)
+    getter get_kind : Proc(IPresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind)
+    def initialize(@query_interface, @add_ref, @release, @get_present_id, @get_kind)
+    end
+  end
 
   @[Extern]
-  record IPresentStatistics, lpVtbl : IPresentStatisticsVtable* do
+  struct IPresentStatistics
     GUID = LibC::GUID.new(0xb44b8bda_u32, 0x7282_u16, 0x495d_u16, StaticArray[0x9d_u8, 0xd7_u8, 0xce_u8, 0xad_u8, 0xd8_u8, 0xb4_u8, 0xbb_u8, 0x86_u8])
+    getter lpVtbl : IPresentStatisticsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentStatistics*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -266,29 +286,33 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentationManagerVtable,
-    query_interface : Proc(IPresentationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentationManager*, UInt32),
-    release : Proc(IPresentationManager*, UInt32),
-    add_buffer_from_resource : Proc(IPresentationManager*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_presentation_surface : Proc(IPresentationManager*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT),
-    get_next_present_id : Proc(IPresentationManager*, UInt64),
-    set_target_time : Proc(IPresentationManager*, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime, Win32cr::Foundation::HRESULT),
-    set_preferred_present_duration : Proc(IPresentationManager*, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime, Win32cr::Foundation::HRESULT),
-    force_v_sync_interrupt : Proc(IPresentationManager*, UInt8, Win32cr::Foundation::HRESULT),
-    present : Proc(IPresentationManager*, Win32cr::Foundation::HRESULT),
-    get_present_retiring_fence : Proc(IPresentationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    cancel_presents_from : Proc(IPresentationManager*, UInt64, Win32cr::Foundation::HRESULT),
-    get_lost_event : Proc(IPresentationManager*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    get_present_statistics_available_event : Proc(IPresentationManager*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    enable_present_statistics_kind : Proc(IPresentationManager*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind, UInt8, Win32cr::Foundation::HRESULT),
-    get_next_present_statistics : Proc(IPresentationManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPresentationManagerVtable
+    getter query_interface : Proc(IPresentationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentationManager*, UInt32)
+    getter release : Proc(IPresentationManager*, UInt32)
+    getter add_buffer_from_resource : Proc(IPresentationManager*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_presentation_surface : Proc(IPresentationManager*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter get_next_present_id : Proc(IPresentationManager*, UInt64)
+    getter set_target_time : Proc(IPresentationManager*, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime, Win32cr::Foundation::HRESULT)
+    getter set_preferred_present_duration : Proc(IPresentationManager*, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime, Win32cr::Foundation::HRESULT)
+    getter force_v_sync_interrupt : Proc(IPresentationManager*, UInt8, Win32cr::Foundation::HRESULT)
+    getter present : Proc(IPresentationManager*, Win32cr::Foundation::HRESULT)
+    getter get_present_retiring_fence : Proc(IPresentationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter cancel_presents_from : Proc(IPresentationManager*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_lost_event : Proc(IPresentationManager*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter get_present_statistics_available_event : Proc(IPresentationManager*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter enable_present_statistics_kind : Proc(IPresentationManager*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind, UInt8, Win32cr::Foundation::HRESULT)
+    getter get_next_present_statistics : Proc(IPresentationManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_buffer_from_resource, @create_presentation_surface, @get_next_present_id, @set_target_time, @set_preferred_present_duration, @force_v_sync_interrupt, @present, @get_present_retiring_fence, @cancel_presents_from, @get_lost_event, @get_present_statistics_available_event, @enable_present_statistics_kind, @get_next_present_statistics)
+    end
+  end
 
   @[Extern]
-  record IPresentationManager, lpVtbl : IPresentationManagerVtable* do
+  struct IPresentationManager
     GUID = LibC::GUID.new(0xfb562f82_u32, 0x6292_u16, 0x470a_u16, StaticArray[0x88_u8, 0xb1_u8, 0x84_u8, 0x36_u8, 0x61_u8, 0xe7_u8, 0xf2_u8, 0xc_u8])
+    getter lpVtbl : IPresentationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -341,19 +365,23 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentationFactoryVtable,
-    query_interface : Proc(IPresentationFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentationFactory*, UInt32),
-    release : Proc(IPresentationFactory*, UInt32),
-    is_presentation_supported : Proc(IPresentationFactory*, UInt8),
-    is_presentation_supported_with_independent_flip : Proc(IPresentationFactory*, UInt8),
-    create_presentation_manager : Proc(IPresentationFactory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPresentationFactoryVtable
+    getter query_interface : Proc(IPresentationFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentationFactory*, UInt32)
+    getter release : Proc(IPresentationFactory*, UInt32)
+    getter is_presentation_supported : Proc(IPresentationFactory*, UInt8)
+    getter is_presentation_supported_with_independent_flip : Proc(IPresentationFactory*, UInt8)
+    getter create_presentation_manager : Proc(IPresentationFactory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_presentation_supported, @is_presentation_supported_with_independent_flip, @create_presentation_manager)
+    end
+  end
 
   @[Extern]
-  record IPresentationFactory, lpVtbl : IPresentationFactoryVtable* do
+  struct IPresentationFactory
     GUID = LibC::GUID.new(0x8fb37b58_u32, 0x1d74_u16, 0x4f64_u16, StaticArray[0xa4_u8, 0x9c_u8, 0x1f_u8, 0x97_u8, 0xa8_u8, 0xa_u8, 0x2e_u8, 0xc0_u8])
+    getter lpVtbl : IPresentationFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentationFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -376,16 +404,20 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentationFactory_SupportHdrAwareVtable,
-    query_interface : Proc(IPresentationFactory_SupportHdrAware*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentationFactory_SupportHdrAware*, UInt32),
-    release : Proc(IPresentationFactory_SupportHdrAware*, UInt32)
-
+  struct IPresentationFactory_SupportHdrAwareVtable
+    getter query_interface : Proc(IPresentationFactory_SupportHdrAware*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentationFactory_SupportHdrAware*, UInt32)
+    getter release : Proc(IPresentationFactory_SupportHdrAware*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IPresentationFactory_SupportHdrAware, lpVtbl : IPresentationFactory_SupportHdrAwareVtable* do
+  struct IPresentationFactory_SupportHdrAware
     GUID = LibC::GUID.new(0x2bd0b885_u32, 0xa16f_u16, 0x4bd9_u16, StaticArray[0xa5_u8, 0x9a_u8, 0xd0_u8, 0x73_u8, 0xe0_u8, 0x69_u8, 0xd4_u8, 0x16_u8])
+    getter lpVtbl : IPresentationFactory_SupportHdrAwareVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentationFactory_SupportHdrAware*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -399,20 +431,24 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IPresentStatusPresentStatisticsVtable,
-    query_interface : Proc(IPresentStatusPresentStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPresentStatusPresentStatistics*, UInt32),
-    release : Proc(IPresentStatusPresentStatistics*, UInt32),
-    get_present_id : Proc(IPresentStatusPresentStatistics*, UInt64),
-    get_kind : Proc(IPresentStatusPresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind),
-    get_composition_frame_id : Proc(IPresentStatusPresentStatistics*, UInt64),
-    get_present_status : Proc(IPresentStatusPresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatus)
-
+  struct IPresentStatusPresentStatisticsVtable
+    getter query_interface : Proc(IPresentStatusPresentStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPresentStatusPresentStatistics*, UInt32)
+    getter release : Proc(IPresentStatusPresentStatistics*, UInt32)
+    getter get_present_id : Proc(IPresentStatusPresentStatistics*, UInt64)
+    getter get_kind : Proc(IPresentStatusPresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind)
+    getter get_composition_frame_id : Proc(IPresentStatusPresentStatistics*, UInt64)
+    getter get_present_status : Proc(IPresentStatusPresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatus)
+    def initialize(@query_interface, @add_ref, @release, @get_present_id, @get_kind, @get_composition_frame_id, @get_present_status)
+    end
+  end
 
   @[Extern]
-  record IPresentStatusPresentStatistics, lpVtbl : IPresentStatusPresentStatisticsVtable* do
+  struct IPresentStatusPresentStatistics
     GUID = LibC::GUID.new(0xc9ed2a41_u32, 0x79cb_u16, 0x435e_u16, StaticArray[0x96_u8, 0x4e_u8, 0xc8_u8, 0x55_u8, 0x30_u8, 0x55_u8, 0x42_u8, 0xc_u8])
+    getter lpVtbl : IPresentStatusPresentStatisticsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPresentStatusPresentStatistics*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -438,21 +474,25 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record ICompositionFramePresentStatisticsVtable,
-    query_interface : Proc(ICompositionFramePresentStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICompositionFramePresentStatistics*, UInt32),
-    release : Proc(ICompositionFramePresentStatistics*, UInt32),
-    get_present_id : Proc(ICompositionFramePresentStatistics*, UInt64),
-    get_kind : Proc(ICompositionFramePresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind),
-    get_content_tag : Proc(ICompositionFramePresentStatistics*, LibC::UIntPtrT),
-    get_composition_frame_id : Proc(ICompositionFramePresentStatistics*, UInt64),
-    get_display_instance_array : Proc(ICompositionFramePresentStatistics*, UInt32*, Win32cr::Graphics::CompositionSwapchain::CompositionFrameDisplayInstance**, Void)
-
+  struct ICompositionFramePresentStatisticsVtable
+    getter query_interface : Proc(ICompositionFramePresentStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICompositionFramePresentStatistics*, UInt32)
+    getter release : Proc(ICompositionFramePresentStatistics*, UInt32)
+    getter get_present_id : Proc(ICompositionFramePresentStatistics*, UInt64)
+    getter get_kind : Proc(ICompositionFramePresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind)
+    getter get_content_tag : Proc(ICompositionFramePresentStatistics*, LibC::UIntPtrT)
+    getter get_composition_frame_id : Proc(ICompositionFramePresentStatistics*, UInt64)
+    getter get_display_instance_array : Proc(ICompositionFramePresentStatistics*, UInt32*, Win32cr::Graphics::CompositionSwapchain::CompositionFrameDisplayInstance**, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_present_id, @get_kind, @get_content_tag, @get_composition_frame_id, @get_display_instance_array)
+    end
+  end
 
   @[Extern]
-  record ICompositionFramePresentStatistics, lpVtbl : ICompositionFramePresentStatisticsVtable* do
+  struct ICompositionFramePresentStatistics
     GUID = LibC::GUID.new(0xab41d127_u32, 0xc101_u16, 0x4c0a_u16, StaticArray[0x91_u8, 0x1d_u8, 0xf9_u8, 0xf2_u8, 0xe9_u8, 0xd0_u8, 0x8e_u8, 0x64_u8])
+    getter lpVtbl : ICompositionFramePresentStatisticsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICompositionFramePresentStatistics*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -481,23 +521,27 @@ module Win32cr::Graphics::CompositionSwapchain
   end
 
   @[Extern]
-
-  record IIndependentFlipFramePresentStatisticsVtable,
-    query_interface : Proc(IIndependentFlipFramePresentStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIndependentFlipFramePresentStatistics*, UInt32),
-    release : Proc(IIndependentFlipFramePresentStatistics*, UInt32),
-    get_present_id : Proc(IIndependentFlipFramePresentStatistics*, UInt64),
-    get_kind : Proc(IIndependentFlipFramePresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind),
-    get_output_adapter_luid : Proc(IIndependentFlipFramePresentStatistics*, Win32cr::Foundation::LUID),
-    get_output_vid_pn_source_id : Proc(IIndependentFlipFramePresentStatistics*, UInt32),
-    get_content_tag : Proc(IIndependentFlipFramePresentStatistics*, LibC::UIntPtrT),
-    get_displayed_time : Proc(IIndependentFlipFramePresentStatistics*, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime),
-    get_present_duration : Proc(IIndependentFlipFramePresentStatistics*, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime)
-
+  struct IIndependentFlipFramePresentStatisticsVtable
+    getter query_interface : Proc(IIndependentFlipFramePresentStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIndependentFlipFramePresentStatistics*, UInt32)
+    getter release : Proc(IIndependentFlipFramePresentStatistics*, UInt32)
+    getter get_present_id : Proc(IIndependentFlipFramePresentStatistics*, UInt64)
+    getter get_kind : Proc(IIndependentFlipFramePresentStatistics*, Win32cr::Graphics::CompositionSwapchain::PresentStatisticsKind)
+    getter get_output_adapter_luid : Proc(IIndependentFlipFramePresentStatistics*, Win32cr::Foundation::LUID)
+    getter get_output_vid_pn_source_id : Proc(IIndependentFlipFramePresentStatistics*, UInt32)
+    getter get_content_tag : Proc(IIndependentFlipFramePresentStatistics*, LibC::UIntPtrT)
+    getter get_displayed_time : Proc(IIndependentFlipFramePresentStatistics*, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime)
+    getter get_present_duration : Proc(IIndependentFlipFramePresentStatistics*, Win32cr::Graphics::CompositionSwapchain::SystemInterruptTime)
+    def initialize(@query_interface, @add_ref, @release, @get_present_id, @get_kind, @get_output_adapter_luid, @get_output_vid_pn_source_id, @get_content_tag, @get_displayed_time, @get_present_duration)
+    end
+  end
 
   @[Extern]
-  record IIndependentFlipFramePresentStatistics, lpVtbl : IIndependentFlipFramePresentStatisticsVtable* do
+  struct IIndependentFlipFramePresentStatistics
     GUID = LibC::GUID.new(0x8c93be27_u32, 0xad94_u16, 0x4da0_u16, StaticArray[0x8f_u8, 0xd4_u8, 0x24_u8, 0x13_u8, 0x13_u8, 0x2d_u8, 0x12_u8, 0x4e_u8])
+    getter lpVtbl : IIndependentFlipFramePresentStatisticsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIndependentFlipFramePresentStatistics*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

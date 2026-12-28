@@ -18,7 +18,7 @@ module Win32cr::Storage::ProjectedFileSystem
 
   alias PRJ_NOTIFICATION_CB = Proc(Win32cr::Storage::ProjectedFileSystem::PRJ_CALLBACK_DATA*, Win32cr::Foundation::BOOLEAN, Win32cr::Storage::ProjectedFileSystem::PRJ_NOTIFICATION, Win32cr::Foundation::PWSTR, Win32cr::Storage::ProjectedFileSystem::PRJ_NOTIFICATION_PARAMETERS*, Win32cr::Foundation::HRESULT)
 
-  alias PRJ_CANCEL_COMMAND_CB = Proc(Win32cr::Storage::ProjectedFileSystem::PRJ_CALLBACK_DATA*, Void)
+  alias PRJ_CANCEL_COMMAND_CB = Proc(Win32cr::Storage::ProjectedFileSystem::PRJ_CALLBACK_DATA*, Nil)
 
 
   @[Flags]

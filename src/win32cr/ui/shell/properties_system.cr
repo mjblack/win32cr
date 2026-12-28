@@ -277,17 +277,21 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IInitializeWithFileVtable,
-    query_interface : Proc(IInitializeWithFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInitializeWithFile*, UInt32),
-    release : Proc(IInitializeWithFile*, UInt32),
-    initialize__ : Proc(IInitializeWithFile*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInitializeWithFileVtable
+    getter query_interface : Proc(IInitializeWithFile*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInitializeWithFile*, UInt32)
+    getter release : Proc(IInitializeWithFile*, UInt32)
+    getter initialize__ : Proc(IInitializeWithFile*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IInitializeWithFile, lpVtbl : IInitializeWithFileVtable* do
+  struct IInitializeWithFile
     GUID = LibC::GUID.new(0xb7d14566_u32, 0x509_u16, 0x4cce_u16, StaticArray[0xa7_u8, 0x1f_u8, 0xa_u8, 0x55_u8, 0x42_u8, 0x33_u8, 0xbd_u8, 0x9b_u8])
+    getter lpVtbl : IInitializeWithFileVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInitializeWithFile*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -304,17 +308,21 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IInitializeWithStreamVtable,
-    query_interface : Proc(IInitializeWithStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInitializeWithStream*, UInt32),
-    release : Proc(IInitializeWithStream*, UInt32),
-    initialize__ : Proc(IInitializeWithStream*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IInitializeWithStreamVtable
+    getter query_interface : Proc(IInitializeWithStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInitializeWithStream*, UInt32)
+    getter release : Proc(IInitializeWithStream*, UInt32)
+    getter initialize__ : Proc(IInitializeWithStream*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IInitializeWithStream, lpVtbl : IInitializeWithStreamVtable* do
+  struct IInitializeWithStream
     GUID = LibC::GUID.new(0xb824b49d_u32, 0x22ac_u16, 0x4161_u16, StaticArray[0xac_u8, 0x8a_u8, 0x99_u8, 0x16_u8, 0xe8_u8, 0xfa_u8, 0x3f_u8, 0x7f_u8])
+    getter lpVtbl : IInitializeWithStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInitializeWithStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -331,21 +339,25 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyStoreVtable,
-    query_interface : Proc(IPropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyStore*, UInt32),
-    release : Proc(IPropertyStore*, UInt32),
-    get_count : Proc(IPropertyStore*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPropertyStore*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IPropertyStore*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IPropertyStore*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IPropertyStore*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyStoreVtable
+    getter query_interface : Proc(IPropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyStore*, UInt32)
+    getter release : Proc(IPropertyStore*, UInt32)
+    getter get_count : Proc(IPropertyStore*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPropertyStore*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IPropertyStore*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IPropertyStore*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IPropertyStore*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @get_value, @set_value, @commit)
+    end
+  end
 
   @[Extern]
-  record IPropertyStore, lpVtbl : IPropertyStoreVtable* do
+  struct IPropertyStore
     GUID = LibC::GUID.new(0x886d8eeb_u32, 0x8cf2_u16, 0x4446_u16, StaticArray[0x8d_u8, 0x2_u8, 0xcd_u8, 0xba_u8, 0x1d_u8, 0xbd_u8, 0xcf_u8, 0x99_u8])
+    getter lpVtbl : IPropertyStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -374,20 +386,24 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record INamedPropertyStoreVtable,
-    query_interface : Proc(INamedPropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INamedPropertyStore*, UInt32),
-    release : Proc(INamedPropertyStore*, UInt32),
-    get_named_value : Proc(INamedPropertyStore*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_named_value : Proc(INamedPropertyStore*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_name_count : Proc(INamedPropertyStore*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name_at : Proc(INamedPropertyStore*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct INamedPropertyStoreVtable
+    getter query_interface : Proc(INamedPropertyStore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INamedPropertyStore*, UInt32)
+    getter release : Proc(INamedPropertyStore*, UInt32)
+    getter get_named_value : Proc(INamedPropertyStore*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_named_value : Proc(INamedPropertyStore*, Win32cr::Foundation::PWSTR, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_name_count : Proc(INamedPropertyStore*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name_at : Proc(INamedPropertyStore*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_named_value, @set_named_value, @get_name_count, @get_name_at)
+    end
+  end
 
   @[Extern]
-  record INamedPropertyStore, lpVtbl : INamedPropertyStoreVtable* do
+  struct INamedPropertyStore
     GUID = LibC::GUID.new(0x71604b0f_u32, 0x97b0_u16, 0x4764_u16, StaticArray[0x85_u8, 0x77_u8, 0x2f_u8, 0x13_u8, 0xe9_u8, 0x8a_u8, 0x14_u8, 0x22_u8])
+    getter lpVtbl : INamedPropertyStoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INamedPropertyStore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -413,18 +429,22 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IObjectWithPropertyKeyVtable,
-    query_interface : Proc(IObjectWithPropertyKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IObjectWithPropertyKey*, UInt32),
-    release : Proc(IObjectWithPropertyKey*, UInt32),
-    set_property_key : Proc(IObjectWithPropertyKey*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_property_key : Proc(IObjectWithPropertyKey*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
-
+  struct IObjectWithPropertyKeyVtable
+    getter query_interface : Proc(IObjectWithPropertyKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IObjectWithPropertyKey*, UInt32)
+    getter release : Proc(IObjectWithPropertyKey*, UInt32)
+    getter set_property_key : Proc(IObjectWithPropertyKey*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_property_key : Proc(IObjectWithPropertyKey*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_property_key, @get_property_key)
+    end
+  end
 
   @[Extern]
-  record IObjectWithPropertyKey, lpVtbl : IObjectWithPropertyKeyVtable* do
+  struct IObjectWithPropertyKey
     GUID = LibC::GUID.new(0xfc0ca0a7_u32, 0xc316_u16, 0x4fd2_u16, StaticArray[0x90_u8, 0x31_u8, 0x3e_u8, 0x62_u8, 0x8e_u8, 0x6d_u8, 0x4f_u8, 0x23_u8])
+    getter lpVtbl : IObjectWithPropertyKeyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IObjectWithPropertyKey*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -444,19 +464,23 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyChangeVtable,
-    query_interface : Proc(IPropertyChange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyChange*, UInt32),
-    release : Proc(IPropertyChange*, UInt32),
-    set_property_key : Proc(IPropertyChange*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_property_key : Proc(IPropertyChange*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    apply_to_prop_variant : Proc(IPropertyChange*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyChangeVtable
+    getter query_interface : Proc(IPropertyChange*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyChange*, UInt32)
+    getter release : Proc(IPropertyChange*, UInt32)
+    getter set_property_key : Proc(IPropertyChange*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_property_key : Proc(IPropertyChange*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter apply_to_prop_variant : Proc(IPropertyChange*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_property_key, @get_property_key, @apply_to_prop_variant)
+    end
+  end
 
   @[Extern]
-  record IPropertyChange, lpVtbl : IPropertyChangeVtable* do
+  struct IPropertyChange
     GUID = LibC::GUID.new(0xf917bc8a_u32, 0x1bba_u16, 0x4478_u16, StaticArray[0xa2_u8, 0x45_u8, 0x1b_u8, 0xde_u8, 0x3_u8, 0xeb_u8, 0x94_u8, 0x31_u8])
+    getter lpVtbl : IPropertyChangeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyChange*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -479,23 +503,27 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyChangeArrayVtable,
-    query_interface : Proc(IPropertyChangeArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyChangeArray*, UInt32),
-    release : Proc(IPropertyChangeArray*, UInt32),
-    get_count : Proc(IPropertyChangeArray*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPropertyChangeArray*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    insert_at : Proc(IPropertyChangeArray*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    append : Proc(IPropertyChangeArray*, Void*, Win32cr::Foundation::HRESULT),
-    append_or_replace : Proc(IPropertyChangeArray*, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IPropertyChangeArray*, UInt32, Win32cr::Foundation::HRESULT),
-    is_key_in_array : Proc(IPropertyChangeArray*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyChangeArrayVtable
+    getter query_interface : Proc(IPropertyChangeArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyChangeArray*, UInt32)
+    getter release : Proc(IPropertyChangeArray*, UInt32)
+    getter get_count : Proc(IPropertyChangeArray*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPropertyChangeArray*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter insert_at : Proc(IPropertyChangeArray*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter append : Proc(IPropertyChangeArray*, Void*, Win32cr::Foundation::HRESULT)
+    getter append_or_replace : Proc(IPropertyChangeArray*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IPropertyChangeArray*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_key_in_array : Proc(IPropertyChangeArray*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @insert_at, @append, @append_or_replace, @remove_at, @is_key_in_array)
+    end
+  end
 
   @[Extern]
-  record IPropertyChangeArray, lpVtbl : IPropertyChangeArrayVtable* do
+  struct IPropertyChangeArray
     GUID = LibC::GUID.new(0x380f5cad_u32, 0x1b5e_u16, 0x42f2_u16, StaticArray[0x80_u8, 0x5d_u8, 0x63_u8, 0x7f_u8, 0xd3_u8, 0x92_u8, 0xd3_u8, 0x1e_u8])
+    getter lpVtbl : IPropertyChangeArrayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyChangeArray*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -530,17 +558,21 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyStoreCapabilitiesVtable,
-    query_interface : Proc(IPropertyStoreCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyStoreCapabilities*, UInt32),
-    release : Proc(IPropertyStoreCapabilities*, UInt32),
-    is_property_writable : Proc(IPropertyStoreCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyStoreCapabilitiesVtable
+    getter query_interface : Proc(IPropertyStoreCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyStoreCapabilities*, UInt32)
+    getter release : Proc(IPropertyStoreCapabilities*, UInt32)
+    getter is_property_writable : Proc(IPropertyStoreCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_property_writable)
+    end
+  end
 
   @[Extern]
-  record IPropertyStoreCapabilities, lpVtbl : IPropertyStoreCapabilitiesVtable* do
+  struct IPropertyStoreCapabilities
     GUID = LibC::GUID.new(0xc8e2d566_u32, 0x186e_u16, 0x4d49_u16, StaticArray[0xbf_u8, 0x41_u8, 0x69_u8, 0x9_u8, 0xea_u8, 0xd5_u8, 0x6a_u8, 0xcc_u8])
+    getter lpVtbl : IPropertyStoreCapabilitiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyStoreCapabilities*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -557,25 +589,29 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyStoreCacheVtable,
-    query_interface : Proc(IPropertyStoreCache*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyStoreCache*, UInt32),
-    release : Proc(IPropertyStoreCache*, UInt32),
-    get_count : Proc(IPropertyStoreCache*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPropertyStoreCache*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IPropertyStoreCache*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::UI::Shell::PropertiesSystem::PSC_STATE*, Win32cr::Foundation::HRESULT),
-    get_value_and_state : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PSC_STATE*, Win32cr::Foundation::HRESULT),
-    set_state : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::UI::Shell::PropertiesSystem::PSC_STATE, Win32cr::Foundation::HRESULT),
-    set_value_and_state : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PSC_STATE, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyStoreCacheVtable
+    getter query_interface : Proc(IPropertyStoreCache*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyStoreCache*, UInt32)
+    getter release : Proc(IPropertyStoreCache*, UInt32)
+    getter get_count : Proc(IPropertyStoreCache*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPropertyStoreCache*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IPropertyStoreCache*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::UI::Shell::PropertiesSystem::PSC_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_value_and_state : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PSC_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::UI::Shell::PropertiesSystem::PSC_STATE, Win32cr::Foundation::HRESULT)
+    getter set_value_and_state : Proc(IPropertyStoreCache*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PSC_STATE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @get_value, @set_value, @commit, @get_state, @get_value_and_state, @set_state, @set_value_and_state)
+    end
+  end
 
   @[Extern]
-  record IPropertyStoreCache, lpVtbl : IPropertyStoreCacheVtable* do
+  struct IPropertyStoreCache
     GUID = LibC::GUID.new(0x3017056d_u32, 0x9a91_u16, 0x4e90_u16, StaticArray[0x93_u8, 0x7d_u8, 0x74_u8, 0x6c_u8, 0x72_u8, 0xab_u8, 0xbf_u8, 0x4f_u8])
+    getter lpVtbl : IPropertyStoreCacheVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyStoreCache*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -616,21 +652,25 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyEnumTypeVtable,
-    query_interface : Proc(IPropertyEnumType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyEnumType*, UInt32),
-    release : Proc(IPropertyEnumType*, UInt32),
-    get_enum_type : Proc(IPropertyEnumType*, Win32cr::UI::Shell::PropertiesSystem::PROPENUMTYPE*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IPropertyEnumType*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_range_min_value : Proc(IPropertyEnumType*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_range_set_value : Proc(IPropertyEnumType*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_display_text : Proc(IPropertyEnumType*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyEnumTypeVtable
+    getter query_interface : Proc(IPropertyEnumType*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyEnumType*, UInt32)
+    getter release : Proc(IPropertyEnumType*, UInt32)
+    getter get_enum_type : Proc(IPropertyEnumType*, Win32cr::UI::Shell::PropertiesSystem::PROPENUMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IPropertyEnumType*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_range_min_value : Proc(IPropertyEnumType*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_range_set_value : Proc(IPropertyEnumType*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_display_text : Proc(IPropertyEnumType*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_enum_type, @get_value, @get_range_min_value, @get_range_set_value, @get_display_text)
+    end
+  end
 
   @[Extern]
-  record IPropertyEnumType, lpVtbl : IPropertyEnumTypeVtable* do
+  struct IPropertyEnumType
     GUID = LibC::GUID.new(0x11e1fbf9_u32, 0x2d56_u16, 0x4a6b_u16, StaticArray[0x8d_u8, 0xb3_u8, 0x7c_u8, 0xd1_u8, 0x93_u8, 0xa4_u8, 0x71_u8, 0xf2_u8])
+    getter lpVtbl : IPropertyEnumTypeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyEnumType*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -659,22 +699,26 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyEnumType2Vtable,
-    query_interface : Proc(IPropertyEnumType2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyEnumType2*, UInt32),
-    release : Proc(IPropertyEnumType2*, UInt32),
-    get_enum_type : Proc(IPropertyEnumType2*, Win32cr::UI::Shell::PropertiesSystem::PROPENUMTYPE*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IPropertyEnumType2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_range_min_value : Proc(IPropertyEnumType2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_range_set_value : Proc(IPropertyEnumType2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_display_text : Proc(IPropertyEnumType2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_image_reference : Proc(IPropertyEnumType2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyEnumType2Vtable
+    getter query_interface : Proc(IPropertyEnumType2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyEnumType2*, UInt32)
+    getter release : Proc(IPropertyEnumType2*, UInt32)
+    getter get_enum_type : Proc(IPropertyEnumType2*, Win32cr::UI::Shell::PropertiesSystem::PROPENUMTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IPropertyEnumType2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_range_min_value : Proc(IPropertyEnumType2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_range_set_value : Proc(IPropertyEnumType2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_display_text : Proc(IPropertyEnumType2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_image_reference : Proc(IPropertyEnumType2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_enum_type, @get_value, @get_range_min_value, @get_range_set_value, @get_display_text, @get_image_reference)
+    end
+  end
 
   @[Extern]
-  record IPropertyEnumType2, lpVtbl : IPropertyEnumType2Vtable* do
+  struct IPropertyEnumType2
     GUID = LibC::GUID.new(0x9b6e051c_u32, 0x5ddd_u16, 0x4321_u16, StaticArray[0x90_u8, 0x70_u8, 0xfe_u8, 0x2a_u8, 0xcb_u8, 0x55_u8, 0xe7_u8, 0x94_u8])
+    getter lpVtbl : IPropertyEnumType2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyEnumType2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -706,20 +750,24 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyEnumTypeListVtable,
-    query_interface : Proc(IPropertyEnumTypeList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyEnumTypeList*, UInt32),
-    release : Proc(IPropertyEnumTypeList*, UInt32),
-    get_count : Proc(IPropertyEnumTypeList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPropertyEnumTypeList*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_condition_at : Proc(IPropertyEnumTypeList*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    find_matching_index : Proc(IPropertyEnumTypeList*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyEnumTypeListVtable
+    getter query_interface : Proc(IPropertyEnumTypeList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyEnumTypeList*, UInt32)
+    getter release : Proc(IPropertyEnumTypeList*, UInt32)
+    getter get_count : Proc(IPropertyEnumTypeList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPropertyEnumTypeList*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_condition_at : Proc(IPropertyEnumTypeList*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_matching_index : Proc(IPropertyEnumTypeList*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @get_condition_at, @find_matching_index)
+    end
+  end
 
   @[Extern]
-  record IPropertyEnumTypeList, lpVtbl : IPropertyEnumTypeListVtable* do
+  struct IPropertyEnumTypeList
     GUID = LibC::GUID.new(0xa99400f4_u32, 0x3d84_u16, 0x4557_u16, StaticArray[0x94_u8, 0xba_u8, 0x12_u8, 0x42_u8, 0xfb_u8, 0x2c_u8, 0xc9_u8, 0xa6_u8])
+    getter lpVtbl : IPropertyEnumTypeListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyEnumTypeList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -745,37 +793,41 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyDescriptionVtable,
-    query_interface : Proc(IPropertyDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyDescription*, UInt32),
-    release : Proc(IPropertyDescription*, UInt32),
-    get_property_key : Proc(IPropertyDescription*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IPropertyDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_property_type : Proc(IPropertyDescription*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IPropertyDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_edit_invitation : Proc(IPropertyDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_type_flags : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_view_flags : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_default_column_width : Proc(IPropertyDescription*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_display_type : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT),
-    get_column_state : Proc(IPropertyDescription*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_grouping_range : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT),
-    get_relative_description_type : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_relative_description : Proc(IPropertyDescription*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_sort_description : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT),
-    get_sort_description_label : Proc(IPropertyDescription*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_aggregation_type : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_condition_type : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT),
-    get_enum_type_list : Proc(IPropertyDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    coerce_to_canonical_value : Proc(IPropertyDescription*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    format_for_display : Proc(IPropertyDescription*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_value_canonical : Proc(IPropertyDescription*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyDescriptionVtable
+    getter query_interface : Proc(IPropertyDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyDescription*, UInt32)
+    getter release : Proc(IPropertyDescription*, UInt32)
+    getter get_property_key : Proc(IPropertyDescription*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IPropertyDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property_type : Proc(IPropertyDescription*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IPropertyDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_edit_invitation : Proc(IPropertyDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_type_flags : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_view_flags : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_default_column_width : Proc(IPropertyDescription*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_display_type : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_column_state : Proc(IPropertyDescription*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_grouping_range : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description_type : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description : Proc(IPropertyDescription*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description_label : Proc(IPropertyDescription*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_aggregation_type : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_condition_type : Proc(IPropertyDescription*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter get_enum_type_list : Proc(IPropertyDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter coerce_to_canonical_value : Proc(IPropertyDescription*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter format_for_display : Proc(IPropertyDescription*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_value_canonical : Proc(IPropertyDescription*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_key, @get_canonical_name, @get_property_type, @get_display_name, @get_edit_invitation, @get_type_flags, @get_view_flags, @get_default_column_width, @get_display_type, @get_column_state, @get_grouping_range, @get_relative_description_type, @get_relative_description, @get_sort_description, @get_sort_description_label, @get_aggregation_type, @get_condition_type, @get_enum_type_list, @coerce_to_canonical_value, @format_for_display, @is_value_canonical)
+    end
+  end
 
   @[Extern]
-  record IPropertyDescription, lpVtbl : IPropertyDescriptionVtable* do
+  struct IPropertyDescription
     GUID = LibC::GUID.new(0x6f79d558_u32, 0x3e96_u16, 0x4549_u16, StaticArray[0xa1_u8, 0xd1_u8, 0x7d_u8, 0x75_u8, 0xd2_u8, 0x28_u8, 0x88_u8, 0x14_u8])
+    getter lpVtbl : IPropertyDescriptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyDescription*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -852,38 +904,42 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyDescription2Vtable,
-    query_interface : Proc(IPropertyDescription2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyDescription2*, UInt32),
-    release : Proc(IPropertyDescription2*, UInt32),
-    get_property_key : Proc(IPropertyDescription2*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IPropertyDescription2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_property_type : Proc(IPropertyDescription2*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IPropertyDescription2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_edit_invitation : Proc(IPropertyDescription2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_type_flags : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_view_flags : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_default_column_width : Proc(IPropertyDescription2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_display_type : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT),
-    get_column_state : Proc(IPropertyDescription2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_grouping_range : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT),
-    get_relative_description_type : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_relative_description : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_sort_description : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT),
-    get_sort_description_label : Proc(IPropertyDescription2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_aggregation_type : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_condition_type : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT),
-    get_enum_type_list : Proc(IPropertyDescription2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    coerce_to_canonical_value : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    format_for_display : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_value_canonical : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_image_reference_for_value : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyDescription2Vtable
+    getter query_interface : Proc(IPropertyDescription2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyDescription2*, UInt32)
+    getter release : Proc(IPropertyDescription2*, UInt32)
+    getter get_property_key : Proc(IPropertyDescription2*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IPropertyDescription2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property_type : Proc(IPropertyDescription2*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IPropertyDescription2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_edit_invitation : Proc(IPropertyDescription2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_type_flags : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_view_flags : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_default_column_width : Proc(IPropertyDescription2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_display_type : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_column_state : Proc(IPropertyDescription2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_grouping_range : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description_type : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description_label : Proc(IPropertyDescription2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_aggregation_type : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_condition_type : Proc(IPropertyDescription2*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter get_enum_type_list : Proc(IPropertyDescription2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter coerce_to_canonical_value : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter format_for_display : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_value_canonical : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_image_reference_for_value : Proc(IPropertyDescription2*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_key, @get_canonical_name, @get_property_type, @get_display_name, @get_edit_invitation, @get_type_flags, @get_view_flags, @get_default_column_width, @get_display_type, @get_column_state, @get_grouping_range, @get_relative_description_type, @get_relative_description, @get_sort_description, @get_sort_description_label, @get_aggregation_type, @get_condition_type, @get_enum_type_list, @coerce_to_canonical_value, @format_for_display, @is_value_canonical, @get_image_reference_for_value)
+    end
+  end
 
   @[Extern]
-  record IPropertyDescription2, lpVtbl : IPropertyDescription2Vtable* do
+  struct IPropertyDescription2
     GUID = LibC::GUID.new(0x57d2eded_u32, 0x5062_u16, 0x400e_u16, StaticArray[0xb1_u8, 0x7_u8, 0x5d_u8, 0xae_u8, 0x79_u8, 0xfe_u8, 0x57_u8, 0xa6_u8])
+    getter lpVtbl : IPropertyDescription2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyDescription2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -963,39 +1019,43 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyDescriptionAliasInfoVtable,
-    query_interface : Proc(IPropertyDescriptionAliasInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyDescriptionAliasInfo*, UInt32),
-    release : Proc(IPropertyDescriptionAliasInfo*, UInt32),
-    get_property_key : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_property_type : Proc(IPropertyDescriptionAliasInfo*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_edit_invitation : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_type_flags : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_view_flags : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_default_column_width : Proc(IPropertyDescriptionAliasInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_display_type : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT),
-    get_column_state : Proc(IPropertyDescriptionAliasInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_grouping_range : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT),
-    get_relative_description_type : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_relative_description : Proc(IPropertyDescriptionAliasInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_sort_description : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT),
-    get_sort_description_label : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_aggregation_type : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_condition_type : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT),
-    get_enum_type_list : Proc(IPropertyDescriptionAliasInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    coerce_to_canonical_value : Proc(IPropertyDescriptionAliasInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    format_for_display : Proc(IPropertyDescriptionAliasInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_value_canonical : Proc(IPropertyDescriptionAliasInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_sort_by_alias : Proc(IPropertyDescriptionAliasInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_additional_sort_by_aliases : Proc(IPropertyDescriptionAliasInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyDescriptionAliasInfoVtable
+    getter query_interface : Proc(IPropertyDescriptionAliasInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyDescriptionAliasInfo*, UInt32)
+    getter release : Proc(IPropertyDescriptionAliasInfo*, UInt32)
+    getter get_property_key : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property_type : Proc(IPropertyDescriptionAliasInfo*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_edit_invitation : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_type_flags : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_view_flags : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_default_column_width : Proc(IPropertyDescriptionAliasInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_display_type : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_column_state : Proc(IPropertyDescriptionAliasInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_grouping_range : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description_type : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description : Proc(IPropertyDescriptionAliasInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description_label : Proc(IPropertyDescriptionAliasInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_aggregation_type : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_condition_type : Proc(IPropertyDescriptionAliasInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter get_enum_type_list : Proc(IPropertyDescriptionAliasInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter coerce_to_canonical_value : Proc(IPropertyDescriptionAliasInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter format_for_display : Proc(IPropertyDescriptionAliasInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_value_canonical : Proc(IPropertyDescriptionAliasInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_sort_by_alias : Proc(IPropertyDescriptionAliasInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_additional_sort_by_aliases : Proc(IPropertyDescriptionAliasInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_key, @get_canonical_name, @get_property_type, @get_display_name, @get_edit_invitation, @get_type_flags, @get_view_flags, @get_default_column_width, @get_display_type, @get_column_state, @get_grouping_range, @get_relative_description_type, @get_relative_description, @get_sort_description, @get_sort_description_label, @get_aggregation_type, @get_condition_type, @get_enum_type_list, @coerce_to_canonical_value, @format_for_display, @is_value_canonical, @get_sort_by_alias, @get_additional_sort_by_aliases)
+    end
+  end
 
   @[Extern]
-  record IPropertyDescriptionAliasInfo, lpVtbl : IPropertyDescriptionAliasInfoVtable* do
+  struct IPropertyDescriptionAliasInfo
     GUID = LibC::GUID.new(0xf67104fc_u32, 0x2af9_u16, 0x46fd_u16, StaticArray[0xb3_u8, 0x2d_u8, 0x24_u8, 0x3c_u8, 0x14_u8, 0x4_u8, 0xf3_u8, 0xd1_u8])
+    getter lpVtbl : IPropertyDescriptionAliasInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyDescriptionAliasInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1078,41 +1138,45 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyDescriptionSearchInfoVtable,
-    query_interface : Proc(IPropertyDescriptionSearchInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyDescriptionSearchInfo*, UInt32),
-    release : Proc(IPropertyDescriptionSearchInfo*, UInt32),
-    get_property_key : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_property_type : Proc(IPropertyDescriptionSearchInfo*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_edit_invitation : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_type_flags : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_view_flags : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_default_column_width : Proc(IPropertyDescriptionSearchInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_display_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT),
-    get_column_state : Proc(IPropertyDescriptionSearchInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_grouping_range : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT),
-    get_relative_description_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_relative_description : Proc(IPropertyDescriptionSearchInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_sort_description : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT),
-    get_sort_description_label : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_aggregation_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_condition_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT),
-    get_enum_type_list : Proc(IPropertyDescriptionSearchInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    coerce_to_canonical_value : Proc(IPropertyDescriptionSearchInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    format_for_display : Proc(IPropertyDescriptionSearchInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_value_canonical : Proc(IPropertyDescriptionSearchInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_search_info_flags : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SEARCHINFO_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_column_index_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_COLUMNINDEX_TYPE*, Win32cr::Foundation::HRESULT),
-    get_projection_string : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_max_size : Proc(IPropertyDescriptionSearchInfo*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyDescriptionSearchInfoVtable
+    getter query_interface : Proc(IPropertyDescriptionSearchInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyDescriptionSearchInfo*, UInt32)
+    getter release : Proc(IPropertyDescriptionSearchInfo*, UInt32)
+    getter get_property_key : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property_type : Proc(IPropertyDescriptionSearchInfo*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_edit_invitation : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_type_flags : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_view_flags : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_default_column_width : Proc(IPropertyDescriptionSearchInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_display_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_column_state : Proc(IPropertyDescriptionSearchInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_grouping_range : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description : Proc(IPropertyDescriptionSearchInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description_label : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_aggregation_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_condition_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter get_enum_type_list : Proc(IPropertyDescriptionSearchInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter coerce_to_canonical_value : Proc(IPropertyDescriptionSearchInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter format_for_display : Proc(IPropertyDescriptionSearchInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_value_canonical : Proc(IPropertyDescriptionSearchInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_search_info_flags : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SEARCHINFO_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_column_index_type : Proc(IPropertyDescriptionSearchInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_COLUMNINDEX_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_projection_string : Proc(IPropertyDescriptionSearchInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_max_size : Proc(IPropertyDescriptionSearchInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_key, @get_canonical_name, @get_property_type, @get_display_name, @get_edit_invitation, @get_type_flags, @get_view_flags, @get_default_column_width, @get_display_type, @get_column_state, @get_grouping_range, @get_relative_description_type, @get_relative_description, @get_sort_description, @get_sort_description_label, @get_aggregation_type, @get_condition_type, @get_enum_type_list, @coerce_to_canonical_value, @format_for_display, @is_value_canonical, @get_search_info_flags, @get_column_index_type, @get_projection_string, @get_max_size)
+    end
+  end
 
   @[Extern]
-  record IPropertyDescriptionSearchInfo, lpVtbl : IPropertyDescriptionSearchInfoVtable* do
+  struct IPropertyDescriptionSearchInfo
     GUID = LibC::GUID.new(0x78f91bd_u32, 0x29a2_u16, 0x440f_u16, StaticArray[0x92_u8, 0x4e_u8, 0x46_u8, 0xa2_u8, 0x91_u8, 0x52_u8, 0x45_u8, 0x20_u8])
+    getter lpVtbl : IPropertyDescriptionSearchInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyDescriptionSearchInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1201,38 +1265,42 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyDescriptionRelatedPropertyInfoVtable,
-    query_interface : Proc(IPropertyDescriptionRelatedPropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt32),
-    release : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt32),
-    get_property_key : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_canonical_name : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_property_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt16*, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_edit_invitation : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_type_flags : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_view_flags : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT),
-    get_default_column_width : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_display_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT),
-    get_column_state : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_grouping_range : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT),
-    get_relative_description_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_relative_description : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_sort_description : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT),
-    get_sort_description_label : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_aggregation_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT),
-    get_condition_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT),
-    get_enum_type_list : Proc(IPropertyDescriptionRelatedPropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    coerce_to_canonical_value : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    format_for_display : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_value_canonical : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_related_property : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyDescriptionRelatedPropertyInfoVtable
+    getter query_interface : Proc(IPropertyDescriptionRelatedPropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt32)
+    getter release : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt32)
+    getter get_property_key : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_canonical_name : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_property_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_edit_invitation : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_type_flags : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_TYPE_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_view_flags : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_VIEW_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter get_default_column_width : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_display_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_DISPLAYTYPE*, Win32cr::Foundation::HRESULT)
+    getter get_column_state : Proc(IPropertyDescriptionRelatedPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_grouping_range : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_GROUPING_RANGE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_RELATIVEDESCRIPTION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_relative_description : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_SORTDESCRIPTION*, Win32cr::Foundation::HRESULT)
+    getter get_sort_description_label : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_aggregation_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_AGGREGATION_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_condition_type : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_CONDITION_TYPE*, Win32cr::System::Search::Common::CONDITION_OPERATION*, Win32cr::Foundation::HRESULT)
+    getter get_enum_type_list : Proc(IPropertyDescriptionRelatedPropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter coerce_to_canonical_value : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter format_for_display : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_value_canonical : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_related_property : Proc(IPropertyDescriptionRelatedPropertyInfo*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_key, @get_canonical_name, @get_property_type, @get_display_name, @get_edit_invitation, @get_type_flags, @get_view_flags, @get_default_column_width, @get_display_type, @get_column_state, @get_grouping_range, @get_relative_description_type, @get_relative_description, @get_sort_description, @get_sort_description_label, @get_aggregation_type, @get_condition_type, @get_enum_type_list, @coerce_to_canonical_value, @format_for_display, @is_value_canonical, @get_related_property)
+    end
+  end
 
   @[Extern]
-  record IPropertyDescriptionRelatedPropertyInfo, lpVtbl : IPropertyDescriptionRelatedPropertyInfoVtable* do
+  struct IPropertyDescriptionRelatedPropertyInfo
     GUID = LibC::GUID.new(0x507393f4_u32, 0x2a3d_u16, 0x4a60_u16, StaticArray[0xb5_u8, 0x9e_u8, 0xd9_u8, 0xc7_u8, 0x57_u8, 0x16_u8, 0xc2_u8, 0xdd_u8])
+    getter lpVtbl : IPropertyDescriptionRelatedPropertyInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyDescriptionRelatedPropertyInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1312,25 +1380,29 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertySystemVtable,
-    query_interface : Proc(IPropertySystem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertySystem*, UInt32),
-    release : Proc(IPropertySystem*, UInt32),
-    get_property_description : Proc(IPropertySystem*, Win32cr::Foundation::PROPERTYKEY*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_description_by_name : Proc(IPropertySystem*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_description_list_from_string : Proc(IPropertySystem*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enumerate_property_descriptions : Proc(IPropertySystem*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_ENUMFILTER, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    format_for_display : Proc(IPropertySystem*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    format_for_display_alloc : Proc(IPropertySystem*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    register_property_schema : Proc(IPropertySystem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_property_schema : Proc(IPropertySystem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    refresh_property_schema : Proc(IPropertySystem*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertySystemVtable
+    getter query_interface : Proc(IPropertySystem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertySystem*, UInt32)
+    getter release : Proc(IPropertySystem*, UInt32)
+    getter get_property_description : Proc(IPropertySystem*, Win32cr::Foundation::PROPERTYKEY*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_description_by_name : Proc(IPropertySystem*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_description_list_from_string : Proc(IPropertySystem*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enumerate_property_descriptions : Proc(IPropertySystem*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_ENUMFILTER, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter format_for_display : Proc(IPropertySystem*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter format_for_display_alloc : Proc(IPropertySystem*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPDESC_FORMAT_FLAGS, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter register_property_schema : Proc(IPropertySystem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_property_schema : Proc(IPropertySystem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter refresh_property_schema : Proc(IPropertySystem*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_description, @get_property_description_by_name, @get_property_description_list_from_string, @enumerate_property_descriptions, @format_for_display, @format_for_display_alloc, @register_property_schema, @unregister_property_schema, @refresh_property_schema)
+    end
+  end
 
   @[Extern]
-  record IPropertySystem, lpVtbl : IPropertySystemVtable* do
+  struct IPropertySystem
     GUID = LibC::GUID.new(0xca724e8a_u32, 0xc3e6_u16, 0x442b_u16, StaticArray[0x88_u8, 0xa4_u8, 0x6f_u8, 0xb0_u8, 0xdb_u8, 0x80_u8, 0x35_u8, 0xa3_u8])
+    getter lpVtbl : IPropertySystemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertySystem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1371,18 +1443,22 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyDescriptionListVtable,
-    query_interface : Proc(IPropertyDescriptionList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyDescriptionList*, UInt32),
-    release : Proc(IPropertyDescriptionList*, UInt32),
-    get_count : Proc(IPropertyDescriptionList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IPropertyDescriptionList*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyDescriptionListVtable
+    getter query_interface : Proc(IPropertyDescriptionList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyDescriptionList*, UInt32)
+    getter release : Proc(IPropertyDescriptionList*, UInt32)
+    getter get_count : Proc(IPropertyDescriptionList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IPropertyDescriptionList*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at)
+    end
+  end
 
   @[Extern]
-  record IPropertyDescriptionList, lpVtbl : IPropertyDescriptionListVtable* do
+  struct IPropertyDescriptionList
     GUID = LibC::GUID.new(0x1f9fc1d0_u32, 0xc39b_u16, 0x4b26_u16, StaticArray[0x81_u8, 0x7f_u8, 0x1_u8, 0x19_u8, 0x67_u8, 0xd3_u8, 0x44_u8, 0xe_u8])
+    getter lpVtbl : IPropertyDescriptionListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyDescriptionList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1402,18 +1478,22 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyStoreFactoryVtable,
-    query_interface : Proc(IPropertyStoreFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyStoreFactory*, UInt32),
-    release : Proc(IPropertyStoreFactory*, UInt32),
-    get_property_store : Proc(IPropertyStoreFactory*, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_store_for_keys : Proc(IPropertyStoreFactory*, Win32cr::Foundation::PROPERTYKEY*, UInt32, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyStoreFactoryVtable
+    getter query_interface : Proc(IPropertyStoreFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyStoreFactory*, UInt32)
+    getter release : Proc(IPropertyStoreFactory*, UInt32)
+    getter get_property_store : Proc(IPropertyStoreFactory*, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_store_for_keys : Proc(IPropertyStoreFactory*, Win32cr::Foundation::PROPERTYKEY*, UInt32, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_store, @get_property_store_for_keys)
+    end
+  end
 
   @[Extern]
-  record IPropertyStoreFactory, lpVtbl : IPropertyStoreFactoryVtable* do
+  struct IPropertyStoreFactory
     GUID = LibC::GUID.new(0xbc110b6d_u32, 0x57e8_u16, 0x4148_u16, StaticArray[0xa9_u8, 0xc6_u8, 0x91_u8, 0x1_u8, 0x5a_u8, 0xb2_u8, 0xf3_u8, 0xa5_u8])
+    getter lpVtbl : IPropertyStoreFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyStoreFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1433,19 +1513,23 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IDelayedPropertyStoreFactoryVtable,
-    query_interface : Proc(IDelayedPropertyStoreFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDelayedPropertyStoreFactory*, UInt32),
-    release : Proc(IDelayedPropertyStoreFactory*, UInt32),
-    get_property_store : Proc(IDelayedPropertyStoreFactory*, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_store_for_keys : Proc(IDelayedPropertyStoreFactory*, Win32cr::Foundation::PROPERTYKEY*, UInt32, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_delayed_property_store : Proc(IDelayedPropertyStoreFactory*, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDelayedPropertyStoreFactoryVtable
+    getter query_interface : Proc(IDelayedPropertyStoreFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDelayedPropertyStoreFactory*, UInt32)
+    getter release : Proc(IDelayedPropertyStoreFactory*, UInt32)
+    getter get_property_store : Proc(IDelayedPropertyStoreFactory*, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_store_for_keys : Proc(IDelayedPropertyStoreFactory*, Win32cr::Foundation::PROPERTYKEY*, UInt32, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_delayed_property_store : Proc(IDelayedPropertyStoreFactory*, Win32cr::UI::Shell::PropertiesSystem::GETPROPERTYSTOREFLAGS, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_store, @get_property_store_for_keys, @get_delayed_property_store)
+    end
+  end
 
   @[Extern]
-  record IDelayedPropertyStoreFactory, lpVtbl : IDelayedPropertyStoreFactoryVtable* do
+  struct IDelayedPropertyStoreFactory
     GUID = LibC::GUID.new(0x40d4577f_u32, 0xe237_u16, 0x4bdb_u16, StaticArray[0xbd_u8, 0x69_u8, 0x58_u8, 0xf0_u8, 0x89_u8, 0x43_u8, 0x1b_u8, 0x6a_u8])
+    getter lpVtbl : IDelayedPropertyStoreFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDelayedPropertyStoreFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1468,19 +1552,23 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPersistSerializedPropStorageVtable,
-    query_interface : Proc(IPersistSerializedPropStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPersistSerializedPropStorage*, UInt32),
-    release : Proc(IPersistSerializedPropStorage*, UInt32),
-    set_flags : Proc(IPersistSerializedPropStorage*, Int32, Win32cr::Foundation::HRESULT),
-    set_property_storage : Proc(IPersistSerializedPropStorage*, Win32cr::UI::Shell::PropertiesSystem::PCUSERIALIZEDPROPSTORAGE, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_storage : Proc(IPersistSerializedPropStorage*, Win32cr::UI::Shell::PropertiesSystem::SERIALIZEDPROPSTORAGE**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPersistSerializedPropStorageVtable
+    getter query_interface : Proc(IPersistSerializedPropStorage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPersistSerializedPropStorage*, UInt32)
+    getter release : Proc(IPersistSerializedPropStorage*, UInt32)
+    getter set_flags : Proc(IPersistSerializedPropStorage*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_property_storage : Proc(IPersistSerializedPropStorage*, Win32cr::UI::Shell::PropertiesSystem::PCUSERIALIZEDPROPSTORAGE, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_storage : Proc(IPersistSerializedPropStorage*, Win32cr::UI::Shell::PropertiesSystem::SERIALIZEDPROPSTORAGE**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_flags, @set_property_storage, @get_property_storage)
+    end
+  end
 
   @[Extern]
-  record IPersistSerializedPropStorage, lpVtbl : IPersistSerializedPropStorageVtable* do
+  struct IPersistSerializedPropStorage
     GUID = LibC::GUID.new(0xe318ad57_u32, 0xaa0_u16, 0x450f_u16, StaticArray[0xac_u8, 0xa5_u8, 0x6f_u8, 0xab_u8, 0x71_u8, 0x3_u8, 0xd9_u8, 0x17_u8])
+    getter lpVtbl : IPersistSerializedPropStorageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPersistSerializedPropStorage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1503,21 +1591,25 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPersistSerializedPropStorage2Vtable,
-    query_interface : Proc(IPersistSerializedPropStorage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPersistSerializedPropStorage2*, UInt32),
-    release : Proc(IPersistSerializedPropStorage2*, UInt32),
-    set_flags : Proc(IPersistSerializedPropStorage2*, Int32, Win32cr::Foundation::HRESULT),
-    set_property_storage : Proc(IPersistSerializedPropStorage2*, Win32cr::UI::Shell::PropertiesSystem::PCUSERIALIZEDPROPSTORAGE, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_storage : Proc(IPersistSerializedPropStorage2*, Win32cr::UI::Shell::PropertiesSystem::SERIALIZEDPROPSTORAGE**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_storage_size : Proc(IPersistSerializedPropStorage2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property_storage_buffer : Proc(IPersistSerializedPropStorage2*, Win32cr::UI::Shell::PropertiesSystem::SERIALIZEDPROPSTORAGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPersistSerializedPropStorage2Vtable
+    getter query_interface : Proc(IPersistSerializedPropStorage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPersistSerializedPropStorage2*, UInt32)
+    getter release : Proc(IPersistSerializedPropStorage2*, UInt32)
+    getter set_flags : Proc(IPersistSerializedPropStorage2*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_property_storage : Proc(IPersistSerializedPropStorage2*, Win32cr::UI::Shell::PropertiesSystem::PCUSERIALIZEDPROPSTORAGE, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_storage : Proc(IPersistSerializedPropStorage2*, Win32cr::UI::Shell::PropertiesSystem::SERIALIZEDPROPSTORAGE**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_storage_size : Proc(IPersistSerializedPropStorage2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property_storage_buffer : Proc(IPersistSerializedPropStorage2*, Win32cr::UI::Shell::PropertiesSystem::SERIALIZEDPROPSTORAGE*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_flags, @set_property_storage, @get_property_storage, @get_property_storage_size, @get_property_storage_buffer)
+    end
+  end
 
   @[Extern]
-  record IPersistSerializedPropStorage2, lpVtbl : IPersistSerializedPropStorage2Vtable* do
+  struct IPersistSerializedPropStorage2
     GUID = LibC::GUID.new(0x77effa68_u32, 0x4f98_u16, 0x4366_u16, StaticArray[0xba_u8, 0x72_u8, 0x57_u8, 0x3b_u8, 0x3d_u8, 0x88_u8, 0x5_u8, 0x71_u8])
+    getter lpVtbl : IPersistSerializedPropStorage2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPersistSerializedPropStorage2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1546,17 +1638,21 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertySystemChangeNotifyVtable,
-    query_interface : Proc(IPropertySystemChangeNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertySystemChangeNotify*, UInt32),
-    release : Proc(IPropertySystemChangeNotify*, UInt32),
-    schema_refreshed : Proc(IPropertySystemChangeNotify*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertySystemChangeNotifyVtable
+    getter query_interface : Proc(IPropertySystemChangeNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertySystemChangeNotify*, UInt32)
+    getter release : Proc(IPropertySystemChangeNotify*, UInt32)
+    getter schema_refreshed : Proc(IPropertySystemChangeNotify*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @schema_refreshed)
+    end
+  end
 
   @[Extern]
-  record IPropertySystemChangeNotify, lpVtbl : IPropertySystemChangeNotifyVtable* do
+  struct IPropertySystemChangeNotify
     GUID = LibC::GUID.new(0xfa955fd9_u32, 0x38be_u16, 0x4879_u16, StaticArray[0xa6_u8, 0xce_u8, 0x82_u8, 0x4c_u8, 0xf5_u8, 0x2d_u8, 0x60_u8, 0x9f_u8])
+    getter lpVtbl : IPropertySystemChangeNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertySystemChangeNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1573,17 +1669,21 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record ICreateObjectVtable,
-    query_interface : Proc(ICreateObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICreateObject*, UInt32),
-    release : Proc(ICreateObject*, UInt32),
-    create_object : Proc(ICreateObject*, LibC::GUID*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICreateObjectVtable
+    getter query_interface : Proc(ICreateObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICreateObject*, UInt32)
+    getter release : Proc(ICreateObject*, UInt32)
+    getter create_object : Proc(ICreateObject*, LibC::GUID*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_object)
+    end
+  end
 
   @[Extern]
-  record ICreateObject, lpVtbl : ICreateObjectVtable* do
+  struct ICreateObject
     GUID = LibC::GUID.new(0x75121952_u32, 0xe0d0_u16, 0x43e5_u16, StaticArray[0x93_u8, 0x80_u8, 0x1d_u8, 0x80_u8, 0x48_u8, 0x3a_u8, 0xcf_u8, 0x72_u8])
+    getter lpVtbl : ICreateObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICreateObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1600,24 +1700,28 @@ module Win32cr::UI::Shell::PropertiesSystem
   end
 
   @[Extern]
-
-  record IPropertyUIVtable,
-    query_interface : Proc(IPropertyUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyUI*, UInt32),
-    release : Proc(IPropertyUI*, UInt32),
-    parse_property_name : Proc(IPropertyUI*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_cannonical_name : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_display_name : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::UI::Shell::PropertiesSystem::PROPERTYUI_NAME_FLAGS, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_property_description : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_default_width : Proc(IPropertyUI*, LibC::GUID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::UI::Shell::PropertiesSystem::PROPERTYUI_FLAGS*, Win32cr::Foundation::HRESULT),
-    format_for_display : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPERTYUI_FORMAT_FLAGS, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_help_info : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyUIVtable
+    getter query_interface : Proc(IPropertyUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyUI*, UInt32)
+    getter release : Proc(IPropertyUI*, UInt32)
+    getter parse_property_name : Proc(IPropertyUI*, Win32cr::Foundation::PWSTR, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_cannonical_name : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_display_name : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::UI::Shell::PropertiesSystem::PROPERTYUI_NAME_FLAGS, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_property_description : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_default_width : Proc(IPropertyUI*, LibC::GUID*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::UI::Shell::PropertiesSystem::PROPERTYUI_FLAGS*, Win32cr::Foundation::HRESULT)
+    getter format_for_display : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::UI::Shell::PropertiesSystem::PROPERTYUI_FORMAT_FLAGS, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_help_info : Proc(IPropertyUI*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @parse_property_name, @get_cannonical_name, @get_display_name, @get_property_description, @get_default_width, @get_flags, @format_for_display, @get_help_info)
+    end
+  end
 
   @[Extern]
-  record IPropertyUI, lpVtbl : IPropertyUIVtable* do
+  struct IPropertyUI
     GUID = LibC::GUID.new(0x757a7d9f_u32, 0x919a_u16, 0x4118_u16, StaticArray[0x99_u8, 0xd7_u8, 0xdb_u8, 0xb2_u8, 0x8_u8, 0xc8_u8, 0xcc_u8, 0x66_u8])
+    getter lpVtbl : IPropertyUIVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyUI*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

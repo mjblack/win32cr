@@ -61,5 +61,6 @@
     "api-ms-win-wsl-api-l1-1-0",
     "api-ms-win-core-sysinfo-l1-2-4",
     "api-ms-win-core-sysinfo-l1-2-0",
-    "api-ms-win-core-sysinfo-l1-2-3"
+    "api-ms-win-core-sysinfo-l1-2-3",
+    "vertdll"
 ]

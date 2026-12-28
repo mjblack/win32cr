@@ -430,19 +430,23 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionDiscoveryNotificationVtable,
-    query_interface : Proc(IFunctionDiscoveryNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionDiscoveryNotification*, UInt32),
-    release : Proc(IFunctionDiscoveryNotification*, UInt32),
-    on_update : Proc(IFunctionDiscoveryNotification*, Win32cr::Devices::FunctionDiscovery::QueryUpdateAction, UInt64, Void*, Win32cr::Foundation::HRESULT),
-    on_error : Proc(IFunctionDiscoveryNotification*, Win32cr::Foundation::HRESULT, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    on_event : Proc(IFunctionDiscoveryNotification*, UInt32, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionDiscoveryNotificationVtable
+    getter query_interface : Proc(IFunctionDiscoveryNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionDiscoveryNotification*, UInt32)
+    getter release : Proc(IFunctionDiscoveryNotification*, UInt32)
+    getter on_update : Proc(IFunctionDiscoveryNotification*, Win32cr::Devices::FunctionDiscovery::QueryUpdateAction, UInt64, Void*, Win32cr::Foundation::HRESULT)
+    getter on_error : Proc(IFunctionDiscoveryNotification*, Win32cr::Foundation::HRESULT, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter on_event : Proc(IFunctionDiscoveryNotification*, UInt32, UInt64, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_update, @on_error, @on_event)
+    end
+  end
 
   @[Extern]
-  record IFunctionDiscoveryNotification, lpVtbl : IFunctionDiscoveryNotificationVtable* do
+  struct IFunctionDiscoveryNotification
     GUID = LibC::GUID.new(0x5f6c1ba8_u32, 0x5330_u16, 0x422e_u16, StaticArray[0xa3_u8, 0x68_u8, 0x57_u8, 0x2b_u8, 0x24_u8, 0x4d_u8, 0x3f_u8, 0x87_u8])
+    getter lpVtbl : IFunctionDiscoveryNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionDiscoveryNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -465,22 +469,26 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionDiscoveryVtable,
-    query_interface : Proc(IFunctionDiscovery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionDiscovery*, UInt32),
-    release : Proc(IFunctionDiscovery*, UInt32),
-    get_instance_collection : Proc(IFunctionDiscovery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_instance : Proc(IFunctionDiscovery*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_instance_collection_query : Proc(IFunctionDiscovery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void*, UInt64*, Void**, Win32cr::Foundation::HRESULT),
-    create_instance_query : Proc(IFunctionDiscovery*, Win32cr::Foundation::PWSTR, Void*, UInt64*, Void**, Win32cr::Foundation::HRESULT),
-    add_instance : Proc(IFunctionDiscovery*, Win32cr::Devices::FunctionDiscovery::SystemVisibilityFlags, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_instance : Proc(IFunctionDiscovery*, Win32cr::Devices::FunctionDiscovery::SystemVisibilityFlags, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionDiscoveryVtable
+    getter query_interface : Proc(IFunctionDiscovery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionDiscovery*, UInt32)
+    getter release : Proc(IFunctionDiscovery*, UInt32)
+    getter get_instance_collection : Proc(IFunctionDiscovery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_instance : Proc(IFunctionDiscovery*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance_collection_query : Proc(IFunctionDiscovery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Void*, UInt64*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance_query : Proc(IFunctionDiscovery*, Win32cr::Foundation::PWSTR, Void*, UInt64*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_instance : Proc(IFunctionDiscovery*, Win32cr::Devices::FunctionDiscovery::SystemVisibilityFlags, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_instance : Proc(IFunctionDiscovery*, Win32cr::Devices::FunctionDiscovery::SystemVisibilityFlags, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_instance_collection, @get_instance, @create_instance_collection_query, @create_instance_query, @add_instance, @remove_instance)
+    end
+  end
 
   @[Extern]
-  record IFunctionDiscovery, lpVtbl : IFunctionDiscoveryVtable* do
+  struct IFunctionDiscovery
     GUID = LibC::GUID.new(0x4df99b70_u32, 0xe148_u16, 0x4432_u16, StaticArray[0xb0_u8, 0x4_u8, 0x4c_u8, 0x9e_u8, 0xeb_u8, 0x53_u8, 0x5a_u8, 0x5e_u8])
+    getter lpVtbl : IFunctionDiscoveryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionDiscovery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -512,21 +520,25 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionInstanceVtable,
-    query_interface : Proc(IFunctionInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionInstance*, UInt32),
-    release : Proc(IFunctionInstance*, UInt32),
-    query_service : Proc(IFunctionInstance*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IFunctionInstance*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_provider_instance_id : Proc(IFunctionInstance*, UInt16**, Win32cr::Foundation::HRESULT),
-    open_property_store : Proc(IFunctionInstance*, Win32cr::System::Com::STGM, Void**, Win32cr::Foundation::HRESULT),
-    get_category : Proc(IFunctionInstance*, UInt16**, UInt16**, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionInstanceVtable
+    getter query_interface : Proc(IFunctionInstance*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionInstance*, UInt32)
+    getter release : Proc(IFunctionInstance*, UInt32)
+    getter query_service : Proc(IFunctionInstance*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IFunctionInstance*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_provider_instance_id : Proc(IFunctionInstance*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter open_property_store : Proc(IFunctionInstance*, Win32cr::System::Com::STGM, Void**, Win32cr::Foundation::HRESULT)
+    getter get_category : Proc(IFunctionInstance*, UInt16**, UInt16**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_service, @get_id, @get_provider_instance_id, @open_property_store, @get_category)
+    end
+  end
 
   @[Extern]
-  record IFunctionInstance, lpVtbl : IFunctionInstanceVtable* do
+  struct IFunctionInstance
     GUID = LibC::GUID.new(0x33591c10_u32, 0xbed_u16, 0x4f02_u16, StaticArray[0xb0_u8, 0xab_u8, 0x15_u8, 0x30_u8, 0xd5_u8, 0x53_u8, 0x3e_u8, 0xe9_u8])
+    getter lpVtbl : IFunctionInstanceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionInstance*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -555,23 +567,27 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionInstanceCollectionVtable,
-    query_interface : Proc(IFunctionInstanceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionInstanceCollection*, UInt32),
-    release : Proc(IFunctionInstanceCollection*, UInt32),
-    get_count : Proc(IFunctionInstanceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get : Proc(IFunctionInstanceCollection*, Win32cr::Foundation::PWSTR, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IFunctionInstanceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IFunctionInstanceCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IFunctionInstanceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFunctionInstanceCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_all : Proc(IFunctionInstanceCollection*, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionInstanceCollectionVtable
+    getter query_interface : Proc(IFunctionInstanceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionInstanceCollection*, UInt32)
+    getter release : Proc(IFunctionInstanceCollection*, UInt32)
+    getter get_count : Proc(IFunctionInstanceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IFunctionInstanceCollection*, Win32cr::Foundation::PWSTR, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IFunctionInstanceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IFunctionInstanceCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IFunctionInstanceCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFunctionInstanceCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_all : Proc(IFunctionInstanceCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get, @item, @add, @remove, @delete, @delete_all)
+    end
+  end
 
   @[Extern]
-  record IFunctionInstanceCollection, lpVtbl : IFunctionInstanceCollectionVtable* do
+  struct IFunctionInstanceCollection
     GUID = LibC::GUID.new(0xf0a3d895_u32, 0x855c_u16, 0x42a2_u16, StaticArray[0x94_u8, 0x8d_u8, 0x2f_u8, 0x97_u8, 0xd4_u8, 0x50_u8, 0xec_u8, 0xb1_u8])
+    getter lpVtbl : IFunctionInstanceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionInstanceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -606,23 +622,27 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IPropertyStoreCollectionVtable,
-    query_interface : Proc(IPropertyStoreCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPropertyStoreCollection*, UInt32),
-    release : Proc(IPropertyStoreCollection*, UInt32),
-    get_count : Proc(IPropertyStoreCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get : Proc(IPropertyStoreCollection*, Win32cr::Foundation::PWSTR, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    item : Proc(IPropertyStoreCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(IPropertyStoreCollection*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(IPropertyStoreCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPropertyStoreCollection*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_all : Proc(IPropertyStoreCollection*, Win32cr::Foundation::HRESULT)
-
+  struct IPropertyStoreCollectionVtable
+    getter query_interface : Proc(IPropertyStoreCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPropertyStoreCollection*, UInt32)
+    getter release : Proc(IPropertyStoreCollection*, UInt32)
+    getter get_count : Proc(IPropertyStoreCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IPropertyStoreCollection*, Win32cr::Foundation::PWSTR, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IPropertyStoreCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IPropertyStoreCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IPropertyStoreCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPropertyStoreCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_all : Proc(IPropertyStoreCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get, @item, @add, @remove, @delete, @delete_all)
+    end
+  end
 
   @[Extern]
-  record IPropertyStoreCollection, lpVtbl : IPropertyStoreCollectionVtable* do
+  struct IPropertyStoreCollection
     GUID = LibC::GUID.new(0xd14d9c30_u32, 0x12d2_u16, 0x42d8_u16, StaticArray[0xbc_u8, 0xe4_u8, 0xc6_u8, 0xc_u8, 0x2b_u8, 0xb2_u8, 0x26_u8, 0xfa_u8])
+    getter lpVtbl : IPropertyStoreCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPropertyStoreCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -657,17 +677,21 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionInstanceQueryVtable,
-    query_interface : Proc(IFunctionInstanceQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionInstanceQuery*, UInt32),
-    release : Proc(IFunctionInstanceQuery*, UInt32),
-    execute : Proc(IFunctionInstanceQuery*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionInstanceQueryVtable
+    getter query_interface : Proc(IFunctionInstanceQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionInstanceQuery*, UInt32)
+    getter release : Proc(IFunctionInstanceQuery*, UInt32)
+    getter execute : Proc(IFunctionInstanceQuery*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @execute)
+    end
+  end
 
   @[Extern]
-  record IFunctionInstanceQuery, lpVtbl : IFunctionInstanceQueryVtable* do
+  struct IFunctionInstanceQuery
     GUID = LibC::GUID.new(0x6242bc6b_u32, 0x90ec_u16, 0x4b37_u16, StaticArray[0xbb_u8, 0x46_u8, 0xe2_u8, 0x29_u8, 0xfd_u8, 0x84_u8, 0xed_u8, 0x95_u8])
+    getter lpVtbl : IFunctionInstanceQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionInstanceQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -684,19 +708,23 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionInstanceCollectionQueryVtable,
-    query_interface : Proc(IFunctionInstanceCollectionQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionInstanceCollectionQuery*, UInt32),
-    release : Proc(IFunctionInstanceCollectionQuery*, UInt32),
-    add_query_constraint : Proc(IFunctionInstanceCollectionQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_property_constraint : Proc(IFunctionInstanceCollectionQuery*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Devices::FunctionDiscovery::PropertyConstraint, Win32cr::Foundation::HRESULT),
-    execute : Proc(IFunctionInstanceCollectionQuery*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionInstanceCollectionQueryVtable
+    getter query_interface : Proc(IFunctionInstanceCollectionQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionInstanceCollectionQuery*, UInt32)
+    getter release : Proc(IFunctionInstanceCollectionQuery*, UInt32)
+    getter add_query_constraint : Proc(IFunctionInstanceCollectionQuery*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_property_constraint : Proc(IFunctionInstanceCollectionQuery*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Devices::FunctionDiscovery::PropertyConstraint, Win32cr::Foundation::HRESULT)
+    getter execute : Proc(IFunctionInstanceCollectionQuery*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_query_constraint, @add_property_constraint, @execute)
+    end
+  end
 
   @[Extern]
-  record IFunctionInstanceCollectionQuery, lpVtbl : IFunctionInstanceCollectionQueryVtable* do
+  struct IFunctionInstanceCollectionQuery
     GUID = LibC::GUID.new(0x57cc6fd2_u32, 0xc09a_u16, 0x4289_u16, StaticArray[0xbb_u8, 0x72_u8, 0x25_u8, 0xf0_u8, 0x41_u8, 0x42_u8, 0x5_u8, 0x8e_u8])
+    getter lpVtbl : IFunctionInstanceCollectionQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionInstanceCollectionQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -719,24 +747,28 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionDiscoveryProviderVtable,
-    query_interface : Proc(IFunctionDiscoveryProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionDiscoveryProvider*, UInt32),
-    release : Proc(IFunctionDiscoveryProvider*, UInt32),
-    initialize__ : Proc(IFunctionDiscoveryProvider*, Void*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    query : Proc(IFunctionDiscoveryProvider*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_query : Proc(IFunctionDiscoveryProvider*, Win32cr::Foundation::HRESULT),
-    instance_property_store_validate_access : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, UInt32, Win32cr::Foundation::HRESULT),
-    instance_property_store_open : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    instance_property_store_flush : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    instance_query_service : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    instance_released : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionDiscoveryProviderVtable
+    getter query_interface : Proc(IFunctionDiscoveryProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionDiscoveryProvider*, UInt32)
+    getter release : Proc(IFunctionDiscoveryProvider*, UInt32)
+    getter initialize__ : Proc(IFunctionDiscoveryProvider*, Void*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IFunctionDiscoveryProvider*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_query : Proc(IFunctionDiscoveryProvider*, Win32cr::Foundation::HRESULT)
+    getter instance_property_store_validate_access : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, UInt32, Win32cr::Foundation::HRESULT)
+    getter instance_property_store_open : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter instance_property_store_flush : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter instance_query_service : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter instance_released : Proc(IFunctionDiscoveryProvider*, Void*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @query, @end_query, @instance_property_store_validate_access, @instance_property_store_open, @instance_property_store_flush, @instance_query_service, @instance_released)
+    end
+  end
 
   @[Extern]
-  record IFunctionDiscoveryProvider, lpVtbl : IFunctionDiscoveryProviderVtable* do
+  struct IFunctionDiscoveryProvider
     GUID = LibC::GUID.new(0xdcde394f_u32, 0x1478_u16, 0x4813_u16, StaticArray[0xa4_u8, 0x2_u8, 0xf6_u8, 0xfb_u8, 0x10_u8, 0x65_u8, 0x72_u8, 0x22_u8])
+    getter lpVtbl : IFunctionDiscoveryProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionDiscoveryProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -774,20 +806,24 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IProviderPropertiesVtable,
-    query_interface : Proc(IProviderProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProviderProperties*, UInt32),
-    release : Proc(IProviderProperties*, UInt32),
-    get_count : Proc(IProviderProperties*, Void*, LibC::IntPtrT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(IProviderProperties*, Void*, LibC::IntPtrT, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IProviderProperties*, Void*, LibC::IntPtrT, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IProviderProperties*, Void*, LibC::IntPtrT, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IProviderPropertiesVtable
+    getter query_interface : Proc(IProviderProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProviderProperties*, UInt32)
+    getter release : Proc(IProviderProperties*, UInt32)
+    getter get_count : Proc(IProviderProperties*, Void*, LibC::IntPtrT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(IProviderProperties*, Void*, LibC::IntPtrT, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IProviderProperties*, Void*, LibC::IntPtrT, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IProviderProperties*, Void*, LibC::IntPtrT, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at, @get_value, @set_value)
+    end
+  end
 
   @[Extern]
-  record IProviderProperties, lpVtbl : IProviderPropertiesVtable* do
+  struct IProviderProperties
     GUID = LibC::GUID.new(0xcf986ea6_u32, 0x3b5f_u16, 0x4c5f_u16, StaticArray[0xb8_u8, 0x8a_u8, 0x2f_u8, 0x8b_u8, 0x20_u8, 0xce_u8, 0xef_u8, 0x17_u8])
+    getter lpVtbl : IProviderPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProviderProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -813,18 +849,22 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IProviderPublishingVtable,
-    query_interface : Proc(IProviderPublishing*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProviderPublishing*, UInt32),
-    release : Proc(IProviderPublishing*, UInt32),
-    create_instance : Proc(IProviderPublishing*, Win32cr::Devices::FunctionDiscovery::SystemVisibilityFlags, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_instance : Proc(IProviderPublishing*, Win32cr::Devices::FunctionDiscovery::SystemVisibilityFlags, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IProviderPublishingVtable
+    getter query_interface : Proc(IProviderPublishing*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProviderPublishing*, UInt32)
+    getter release : Proc(IProviderPublishing*, UInt32)
+    getter create_instance : Proc(IProviderPublishing*, Win32cr::Devices::FunctionDiscovery::SystemVisibilityFlags, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_instance : Proc(IProviderPublishing*, Win32cr::Devices::FunctionDiscovery::SystemVisibilityFlags, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_instance, @remove_instance)
+    end
+  end
 
   @[Extern]
-  record IProviderPublishing, lpVtbl : IProviderPublishingVtable* do
+  struct IProviderPublishing
     GUID = LibC::GUID.new(0xcd1b9a04_u32, 0x206c_u16, 0x4a05_u16, StaticArray[0xa0_u8, 0xc8_u8, 0x16_u8, 0x35_u8, 0xa2_u8, 0x1a_u8, 0x2b_u8, 0x7c_u8])
+    getter lpVtbl : IProviderPublishingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProviderPublishing*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -844,19 +884,23 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionDiscoveryProviderFactoryVtable,
-    query_interface : Proc(IFunctionDiscoveryProviderFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionDiscoveryProviderFactory*, UInt32),
-    release : Proc(IFunctionDiscoveryProviderFactory*, UInt32),
-    create_property_store : Proc(IFunctionDiscoveryProviderFactory*, Void**, Win32cr::Foundation::HRESULT),
-    create_instance : Proc(IFunctionDiscoveryProviderFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::IntPtrT, Void*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_function_instance_collection : Proc(IFunctionDiscoveryProviderFactory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionDiscoveryProviderFactoryVtable
+    getter query_interface : Proc(IFunctionDiscoveryProviderFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionDiscoveryProviderFactory*, UInt32)
+    getter release : Proc(IFunctionDiscoveryProviderFactory*, UInt32)
+    getter create_property_store : Proc(IFunctionDiscoveryProviderFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_instance : Proc(IFunctionDiscoveryProviderFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::IntPtrT, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_function_instance_collection : Proc(IFunctionDiscoveryProviderFactory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_property_store, @create_instance, @create_function_instance_collection)
+    end
+  end
 
   @[Extern]
-  record IFunctionDiscoveryProviderFactory, lpVtbl : IFunctionDiscoveryProviderFactoryVtable* do
+  struct IFunctionDiscoveryProviderFactory
     GUID = LibC::GUID.new(0x86443ff0_u32, 0x1ad5_u16, 0x4e68_u16, StaticArray[0xa4_u8, 0x5a_u8, 0x40_u8, 0xc2_u8, 0xc3_u8, 0x29_u8, 0xde_u8, 0x3b_u8])
+    getter lpVtbl : IFunctionDiscoveryProviderFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionDiscoveryProviderFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -879,20 +923,24 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionDiscoveryProviderQueryVtable,
-    query_interface : Proc(IFunctionDiscoveryProviderQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionDiscoveryProviderQuery*, UInt32),
-    release : Proc(IFunctionDiscoveryProviderQuery*, UInt32),
-    is_instance_query : Proc(IFunctionDiscoveryProviderQuery*, Win32cr::Foundation::BOOL*, UInt16**, Win32cr::Foundation::HRESULT),
-    is_subcategory_query : Proc(IFunctionDiscoveryProviderQuery*, Win32cr::Foundation::BOOL*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_query_constraints : Proc(IFunctionDiscoveryProviderQuery*, Void**, Win32cr::Foundation::HRESULT),
-    get_property_constraints : Proc(IFunctionDiscoveryProviderQuery*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionDiscoveryProviderQueryVtable
+    getter query_interface : Proc(IFunctionDiscoveryProviderQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionDiscoveryProviderQuery*, UInt32)
+    getter release : Proc(IFunctionDiscoveryProviderQuery*, UInt32)
+    getter is_instance_query : Proc(IFunctionDiscoveryProviderQuery*, Win32cr::Foundation::BOOL*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter is_subcategory_query : Proc(IFunctionDiscoveryProviderQuery*, Win32cr::Foundation::BOOL*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_query_constraints : Proc(IFunctionDiscoveryProviderQuery*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_property_constraints : Proc(IFunctionDiscoveryProviderQuery*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_instance_query, @is_subcategory_query, @get_query_constraints, @get_property_constraints)
+    end
+  end
 
   @[Extern]
-  record IFunctionDiscoveryProviderQuery, lpVtbl : IFunctionDiscoveryProviderQueryVtable* do
+  struct IFunctionDiscoveryProviderQuery
     GUID = LibC::GUID.new(0x6876ea98_u32, 0xbaec_u16, 0x46db_u16, StaticArray[0xbc_u8, 0x20_u8, 0x75_u8, 0xa7_u8, 0x6e_u8, 0x26_u8, 0x7a_u8, 0x3a_u8])
+    getter lpVtbl : IFunctionDiscoveryProviderQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionDiscoveryProviderQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -918,22 +966,26 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IProviderQueryConstraintCollectionVtable,
-    query_interface : Proc(IProviderQueryConstraintCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProviderQueryConstraintCollection*, UInt32),
-    release : Proc(IProviderQueryConstraintCollection*, UInt32),
-    get_count : Proc(IProviderQueryConstraintCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get : Proc(IProviderQueryConstraintCollection*, Win32cr::Foundation::PWSTR, UInt16**, Win32cr::Foundation::HRESULT),
-    item : Proc(IProviderQueryConstraintCollection*, UInt32, UInt16**, UInt16**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IProviderQueryConstraintCollection*, UInt16**, UInt16**, Win32cr::Foundation::HRESULT),
-    skip : Proc(IProviderQueryConstraintCollection*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IProviderQueryConstraintCollection*, Win32cr::Foundation::HRESULT)
-
+  struct IProviderQueryConstraintCollectionVtable
+    getter query_interface : Proc(IProviderQueryConstraintCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProviderQueryConstraintCollection*, UInt32)
+    getter release : Proc(IProviderQueryConstraintCollection*, UInt32)
+    getter get_count : Proc(IProviderQueryConstraintCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IProviderQueryConstraintCollection*, Win32cr::Foundation::PWSTR, UInt16**, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IProviderQueryConstraintCollection*, UInt32, UInt16**, UInt16**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IProviderQueryConstraintCollection*, UInt16**, UInt16**, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IProviderQueryConstraintCollection*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IProviderQueryConstraintCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get, @item, @next__, @skip, @reset)
+    end
+  end
 
   @[Extern]
-  record IProviderQueryConstraintCollection, lpVtbl : IProviderQueryConstraintCollectionVtable* do
+  struct IProviderQueryConstraintCollection
     GUID = LibC::GUID.new(0x9c243e11_u32, 0x3261_u16, 0x4bcd_u16, StaticArray[0xb9_u8, 0x22_u8, 0x84_u8, 0xa8_u8, 0x73_u8, 0xd4_u8, 0x60_u8, 0xae_u8])
+    getter lpVtbl : IProviderQueryConstraintCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProviderQueryConstraintCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -965,22 +1017,26 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IProviderPropertyConstraintCollectionVtable,
-    query_interface : Proc(IProviderPropertyConstraintCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProviderPropertyConstraintCollection*, UInt32),
-    release : Proc(IProviderPropertyConstraintCollection*, UInt32),
-    get_count : Proc(IProviderPropertyConstraintCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get : Proc(IProviderPropertyConstraintCollection*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IProviderPropertyConstraintCollection*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IProviderPropertyConstraintCollection*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IProviderPropertyConstraintCollection*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IProviderPropertyConstraintCollection*, Win32cr::Foundation::HRESULT)
-
+  struct IProviderPropertyConstraintCollectionVtable
+    getter query_interface : Proc(IProviderPropertyConstraintCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProviderPropertyConstraintCollection*, UInt32)
+    getter release : Proc(IProviderPropertyConstraintCollection*, UInt32)
+    getter get_count : Proc(IProviderPropertyConstraintCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IProviderPropertyConstraintCollection*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IProviderPropertyConstraintCollection*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IProviderPropertyConstraintCollection*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IProviderPropertyConstraintCollection*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IProviderPropertyConstraintCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get, @item, @next__, @skip, @reset)
+    end
+  end
 
   @[Extern]
-  record IProviderPropertyConstraintCollection, lpVtbl : IProviderPropertyConstraintCollectionVtable* do
+  struct IProviderPropertyConstraintCollection
     GUID = LibC::GUID.new(0xf4fae42f_u32, 0x5778_u16, 0x4a13_u16, StaticArray[0x85_u8, 0x40_u8, 0xb5_u8, 0xfd_u8, 0x8c_u8, 0x13_u8, 0x98_u8, 0xdd_u8])
+    getter lpVtbl : IProviderPropertyConstraintCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProviderPropertyConstraintCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1012,17 +1068,21 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IFunctionDiscoveryServiceProviderVtable,
-    query_interface : Proc(IFunctionDiscoveryServiceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFunctionDiscoveryServiceProvider*, UInt32),
-    release : Proc(IFunctionDiscoveryServiceProvider*, UInt32),
-    initialize__ : Proc(IFunctionDiscoveryServiceProvider*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFunctionDiscoveryServiceProviderVtable
+    getter query_interface : Proc(IFunctionDiscoveryServiceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFunctionDiscoveryServiceProvider*, UInt32)
+    getter release : Proc(IFunctionDiscoveryServiceProvider*, UInt32)
+    getter initialize__ : Proc(IFunctionDiscoveryServiceProvider*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__)
+    end
+  end
 
   @[Extern]
-  record IFunctionDiscoveryServiceProvider, lpVtbl : IFunctionDiscoveryServiceProviderVtable* do
+  struct IFunctionDiscoveryServiceProvider
     GUID = LibC::GUID.new(0x4c81ed02_u32, 0x1b04_u16, 0x43f2_u16, StaticArray[0xa4_u8, 0x51_u8, 0x69_u8, 0x96_u8, 0x6c_u8, 0xbc_u8, 0xd1_u8, 0xc2_u8])
+    getter lpVtbl : IFunctionDiscoveryServiceProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFunctionDiscoveryServiceProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1039,19 +1099,23 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IPNPXAssociationVtable,
-    query_interface : Proc(IPNPXAssociation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPNPXAssociation*, UInt32),
-    release : Proc(IPNPXAssociation*, UInt32),
-    associate : Proc(IPNPXAssociation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unassociate : Proc(IPNPXAssociation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPNPXAssociation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IPNPXAssociationVtable
+    getter query_interface : Proc(IPNPXAssociation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPNPXAssociation*, UInt32)
+    getter release : Proc(IPNPXAssociation*, UInt32)
+    getter associate : Proc(IPNPXAssociation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unassociate : Proc(IPNPXAssociation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPNPXAssociation*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @associate, @unassociate, @delete)
+    end
+  end
 
   @[Extern]
-  record IPNPXAssociation, lpVtbl : IPNPXAssociationVtable* do
+  struct IPNPXAssociation
     GUID = LibC::GUID.new(0xbd7e521_u32, 0x4da6_u16, 0x42d5_u16, StaticArray[0x81_u8, 0xba_u8, 0x19_u8, 0x81_u8, 0xb6_u8, 0xb9_u8, 0x40_u8, 0x75_u8])
+    getter lpVtbl : IPNPXAssociationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPNPXAssociation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1074,19 +1138,23 @@ module Win32cr::Devices::FunctionDiscovery
   end
 
   @[Extern]
-
-  record IPNPXDeviceAssociationVtable,
-    query_interface : Proc(IPNPXDeviceAssociation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPNPXDeviceAssociation*, UInt32),
-    release : Proc(IPNPXDeviceAssociation*, UInt32),
-    associate : Proc(IPNPXDeviceAssociation*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    unassociate : Proc(IPNPXDeviceAssociation*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IPNPXDeviceAssociation*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IPNPXDeviceAssociationVtable
+    getter query_interface : Proc(IPNPXDeviceAssociation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPNPXDeviceAssociation*, UInt32)
+    getter release : Proc(IPNPXDeviceAssociation*, UInt32)
+    getter associate : Proc(IPNPXDeviceAssociation*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter unassociate : Proc(IPNPXDeviceAssociation*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IPNPXDeviceAssociation*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @associate, @unassociate, @delete)
+    end
+  end
 
   @[Extern]
-  record IPNPXDeviceAssociation, lpVtbl : IPNPXDeviceAssociationVtable* do
+  struct IPNPXDeviceAssociation
     GUID = LibC::GUID.new(0xeed366d0_u32, 0x35b8_u16, 0x4fc5_u16, StaticArray[0x8d_u8, 0x20_u8, 0x7e_u8, 0x5b_u8, 0xd3_u8, 0x1f_u8, 0x6d_u8, 0xed_u8])
+    getter lpVtbl : IPNPXDeviceAssociationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPNPXDeviceAssociation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

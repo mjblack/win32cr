@@ -21,7 +21,7 @@ require "./../../libc_bridge.cr"
 
 module Win32cr::System::Diagnostics::Debug
   extend self
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   alias PGET_RUNTIME_FUNCTION_CALLBACK = Proc(UInt64, Void*, Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*)
   {% end %}
 
@@ -33,7 +33,7 @@ module Win32cr::System::Diagnostics::Debug
 
   alias LPTOP_LEVEL_EXCEPTION_FILTER = Proc(Win32cr::System::Diagnostics::Debug::EXCEPTION_POINTERS*, Int32)
 
-  alias PWAITCHAINCALLBACK = Proc(Void*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::Debug::WAITCHAIN_NODE_INFO*, Win32cr::Foundation::BOOL*, Void)
+  alias PWAITCHAINCALLBACK = Proc(Void*, LibC::UIntPtrT, UInt32, UInt32*, Win32cr::System::Diagnostics::Debug::WAITCHAIN_NODE_INFO*, Win32cr::Foundation::BOOL*, Nil)
 
   alias PCOGETCALLSTATE = Proc(Int32, UInt32*, Win32cr::Foundation::HRESULT)
 
@@ -223,7 +223,7 @@ module Win32cr::System::Diagnostics::Debug
 
   alias WHEA_ERROR_SOURCE_INITIALIZE_DEVICE_DRIVER = Proc(Void*, UInt32, Win32cr::Foundation::NTSTATUS)
 
-  alias WHEA_ERROR_SOURCE_UNINITIALIZE_DEVICE_DRIVER = Proc(Void*, Void)
+  alias WHEA_ERROR_SOURCE_UNINITIALIZE_DEVICE_DRIVER = Proc(Void*, Nil)
 
   alias WHEA_ERROR_SOURCE_CORRECT_DEVICE_DRIVER = Proc(Void*, UInt32*, Win32cr::Foundation::NTSTATUS)
 
@@ -2056,7 +2056,7 @@ module Win32cr::System::Diagnostics::Debug
     EX_PROP_INFO_DEBUGEXTPROP = 4096_i32
   end
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct CONTEXT
     property context_flags : Win32cr::System::Diagnostics::Debug::CONTEXT_FLAGS
@@ -2125,7 +2125,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct DISPATCHER_CONTEXT
     property control_pc : LibC::UIntPtrT
@@ -2145,7 +2145,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct KNONVOLATILE_CONTEXT_POINTERS
     property x19 : UInt64*
@@ -2173,7 +2173,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct UNWIND_HISTORY_TABLE_ENTRY
     property image_base : LibC::UIntPtrT
@@ -2183,7 +2183,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct MINIDUMP_THREAD_CALLBACK
     property thread_id : UInt32
@@ -2198,7 +2198,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:arm) %}
+  {% if flag?(:aarch64) %}
   @[Extern]
   struct MINIDUMP_THREAD_EX_CALLBACK
     property thread_id : UInt32
@@ -2335,7 +2335,7 @@ module Win32cr::System::Diagnostics::Debug
     end
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct XSAVE_FORMAT
     property control_word : UInt16
@@ -2359,7 +2359,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct XSTATE_CONTEXT
     property mask : UInt64
@@ -2570,7 +2570,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct UNWIND_HISTORY_TABLE
     property count : UInt32
@@ -2586,7 +2586,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MINIDUMP_EXCEPTION_INFORMATION
     property thread_id : UInt32
@@ -2597,7 +2597,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MINIDUMP_USER_STREAM
     property type__ : UInt32
@@ -2608,7 +2608,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MINIDUMP_USER_STREAM_INFORMATION
     property user_stream_count : UInt32
@@ -2618,7 +2618,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MINIDUMP_CALLBACK_INFORMATION
     property callback_routine : Win32cr::System::Diagnostics::Debug::MINIDUMP_CALLBACK_ROUTINE
@@ -2628,7 +2628,7 @@ module Win32cr::System::Diagnostics::Debug
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct LOADED_IMAGE
     property module_name : Win32cr::Foundation::PSTR
@@ -6452,18 +6452,22 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IObjectSafetyVtable,
-    query_interface : Proc(IObjectSafety*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IObjectSafety*, UInt32),
-    release : Proc(IObjectSafety*, UInt32),
-    get_interface_safety_options : Proc(IObjectSafety*, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_interface_safety_options : Proc(IObjectSafety*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IObjectSafetyVtable
+    getter query_interface : Proc(IObjectSafety*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IObjectSafety*, UInt32)
+    getter release : Proc(IObjectSafety*, UInt32)
+    getter get_interface_safety_options : Proc(IObjectSafety*, LibC::GUID*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_interface_safety_options : Proc(IObjectSafety*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_interface_safety_options, @set_interface_safety_options)
+    end
+  end
 
   @[Extern]
-  record IObjectSafety, lpVtbl : IObjectSafetyVtable* do
+  struct IObjectSafety
     GUID = LibC::GUID.new(0xcb5bdc81_u32, 0x93c1_u16, 0x11cf_u16, StaticArray[0x8f_u8, 0x20_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x2c_u8, 0xd0_u8, 0x64_u8])
+    getter lpVtbl : IObjectSafetyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IObjectSafety*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6483,21 +6487,25 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IDebugPropertyVtable,
-    query_interface : Proc(IDebugProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugProperty*, UInt32),
-    release : Proc(IDebugProperty*, UInt32),
-    get_property_info : Proc(IDebugProperty*, UInt32, UInt32, Win32cr::System::Diagnostics::Debug::DebugPropertyInfo*, Win32cr::Foundation::HRESULT),
-    get_extended_info : Proc(IDebugProperty*, UInt32, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_value_as_string : Proc(IDebugProperty*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    enum_members : Proc(IDebugProperty*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDebugProperty*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugPropertyVtable
+    getter query_interface : Proc(IDebugProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugProperty*, UInt32)
+    getter release : Proc(IDebugProperty*, UInt32)
+    getter get_property_info : Proc(IDebugProperty*, UInt32, UInt32, Win32cr::System::Diagnostics::Debug::DebugPropertyInfo*, Win32cr::Foundation::HRESULT)
+    getter get_extended_info : Proc(IDebugProperty*, UInt32, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value_as_string : Proc(IDebugProperty*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_members : Proc(IDebugProperty*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDebugProperty*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_info, @get_extended_info, @set_value_as_string, @enum_members, @get_parent)
+    end
+  end
 
   @[Extern]
-  record IDebugProperty, lpVtbl : IDebugPropertyVtable* do
+  struct IDebugProperty
     GUID = LibC::GUID.new(0x51973c50_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6526,21 +6534,25 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IEnumDebugPropertyInfoVtable,
-    query_interface : Proc(IEnumDebugPropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDebugPropertyInfo*, UInt32),
-    release : Proc(IEnumDebugPropertyInfo*, UInt32),
-    next__ : Proc(IEnumDebugPropertyInfo*, UInt32, Win32cr::System::Diagnostics::Debug::DebugPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDebugPropertyInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDebugPropertyInfo*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDebugPropertyInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumDebugPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDebugPropertyInfoVtable
+    getter query_interface : Proc(IEnumDebugPropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDebugPropertyInfo*, UInt32)
+    getter release : Proc(IEnumDebugPropertyInfo*, UInt32)
+    getter next__ : Proc(IEnumDebugPropertyInfo*, UInt32, Win32cr::System::Diagnostics::Debug::DebugPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDebugPropertyInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDebugPropertyInfo*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDebugPropertyInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumDebugPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumDebugPropertyInfo, lpVtbl : IEnumDebugPropertyInfoVtable* do
+  struct IEnumDebugPropertyInfo
     GUID = LibC::GUID.new(0x51973c51_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IEnumDebugPropertyInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDebugPropertyInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6569,23 +6581,27 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IDebugExtendedPropertyVtable,
-    query_interface : Proc(IDebugExtendedProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugExtendedProperty*, UInt32),
-    release : Proc(IDebugExtendedProperty*, UInt32),
-    get_property_info : Proc(IDebugExtendedProperty*, UInt32, UInt32, Win32cr::System::Diagnostics::Debug::DebugPropertyInfo*, Win32cr::Foundation::HRESULT),
-    get_extended_info : Proc(IDebugExtendedProperty*, UInt32, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_value_as_string : Proc(IDebugExtendedProperty*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    enum_members : Proc(IDebugExtendedProperty*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_parent : Proc(IDebugExtendedProperty*, Void**, Win32cr::Foundation::HRESULT),
-    get_extended_property_info : Proc(IDebugExtendedProperty*, UInt32, UInt32, Win32cr::System::Diagnostics::Debug::ExtendedDebugPropertyInfo*, Win32cr::Foundation::HRESULT),
-    enum_extended_members : Proc(IDebugExtendedProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDebugExtendedPropertyVtable
+    getter query_interface : Proc(IDebugExtendedProperty*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugExtendedProperty*, UInt32)
+    getter release : Proc(IDebugExtendedProperty*, UInt32)
+    getter get_property_info : Proc(IDebugExtendedProperty*, UInt32, UInt32, Win32cr::System::Diagnostics::Debug::DebugPropertyInfo*, Win32cr::Foundation::HRESULT)
+    getter get_extended_info : Proc(IDebugExtendedProperty*, UInt32, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value_as_string : Proc(IDebugExtendedProperty*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_members : Proc(IDebugExtendedProperty*, UInt32, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_parent : Proc(IDebugExtendedProperty*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_extended_property_info : Proc(IDebugExtendedProperty*, UInt32, UInt32, Win32cr::System::Diagnostics::Debug::ExtendedDebugPropertyInfo*, Win32cr::Foundation::HRESULT)
+    getter enum_extended_members : Proc(IDebugExtendedProperty*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_property_info, @get_extended_info, @set_value_as_string, @enum_members, @get_parent, @get_extended_property_info, @enum_extended_members)
+    end
+  end
 
   @[Extern]
-  record IDebugExtendedProperty, lpVtbl : IDebugExtendedPropertyVtable* do
+  struct IDebugExtendedProperty
     GUID = LibC::GUID.new(0x51973c52_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugExtendedPropertyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugExtendedProperty*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6620,21 +6636,25 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IEnumDebugExtendedPropertyInfoVtable,
-    query_interface : Proc(IEnumDebugExtendedPropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumDebugExtendedPropertyInfo*, UInt32),
-    release : Proc(IEnumDebugExtendedPropertyInfo*, UInt32),
-    next__ : Proc(IEnumDebugExtendedPropertyInfo*, UInt32, Win32cr::System::Diagnostics::Debug::ExtendedDebugPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumDebugExtendedPropertyInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumDebugExtendedPropertyInfo*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumDebugExtendedPropertyInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IEnumDebugExtendedPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnumDebugExtendedPropertyInfoVtable
+    getter query_interface : Proc(IEnumDebugExtendedPropertyInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumDebugExtendedPropertyInfo*, UInt32)
+    getter release : Proc(IEnumDebugExtendedPropertyInfo*, UInt32)
+    getter next__ : Proc(IEnumDebugExtendedPropertyInfo*, UInt32, Win32cr::System::Diagnostics::Debug::ExtendedDebugPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumDebugExtendedPropertyInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumDebugExtendedPropertyInfo*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumDebugExtendedPropertyInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IEnumDebugExtendedPropertyInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone, @get_count)
+    end
+  end
 
   @[Extern]
-  record IEnumDebugExtendedPropertyInfo, lpVtbl : IEnumDebugExtendedPropertyInfoVtable* do
+  struct IEnumDebugExtendedPropertyInfo
     GUID = LibC::GUID.new(0x51973c53_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IEnumDebugExtendedPropertyInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumDebugExtendedPropertyInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6663,20 +6683,24 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IPerPropertyBrowsing2Vtable,
-    query_interface : Proc(IPerPropertyBrowsing2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPerPropertyBrowsing2*, UInt32),
-    release : Proc(IPerPropertyBrowsing2*, UInt32),
-    get_display_string : Proc(IPerPropertyBrowsing2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    map_property_to_page : Proc(IPerPropertyBrowsing2*, Int32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_predefined_strings : Proc(IPerPropertyBrowsing2*, Int32, Win32cr::System::Ole::CALPOLESTR*, Win32cr::System::Ole::CADWORD*, Win32cr::Foundation::HRESULT),
-    set_predefined_value : Proc(IPerPropertyBrowsing2*, Int32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IPerPropertyBrowsing2Vtable
+    getter query_interface : Proc(IPerPropertyBrowsing2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPerPropertyBrowsing2*, UInt32)
+    getter release : Proc(IPerPropertyBrowsing2*, UInt32)
+    getter get_display_string : Proc(IPerPropertyBrowsing2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter map_property_to_page : Proc(IPerPropertyBrowsing2*, Int32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_predefined_strings : Proc(IPerPropertyBrowsing2*, Int32, Win32cr::System::Ole::CALPOLESTR*, Win32cr::System::Ole::CADWORD*, Win32cr::Foundation::HRESULT)
+    getter set_predefined_value : Proc(IPerPropertyBrowsing2*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_display_string, @map_property_to_page, @get_predefined_strings, @set_predefined_value)
+    end
+  end
 
   @[Extern]
-  record IPerPropertyBrowsing2, lpVtbl : IPerPropertyBrowsing2Vtable* do
+  struct IPerPropertyBrowsing2
     GUID = LibC::GUID.new(0x51973c54_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IPerPropertyBrowsing2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPerPropertyBrowsing2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6702,17 +6726,21 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IDebugPropertyEnumType_AllVtable,
-    query_interface : Proc(IDebugPropertyEnumType_All*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugPropertyEnumType_All*, UInt32),
-    release : Proc(IDebugPropertyEnumType_All*, UInt32),
-    get_name : Proc(IDebugPropertyEnumType_All*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugPropertyEnumType_AllVtable
+    getter query_interface : Proc(IDebugPropertyEnumType_All*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugPropertyEnumType_All*, UInt32)
+    getter release : Proc(IDebugPropertyEnumType_All*, UInt32)
+    getter get_name : Proc(IDebugPropertyEnumType_All*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name)
+    end
+  end
 
   @[Extern]
-  record IDebugPropertyEnumType_All, lpVtbl : IDebugPropertyEnumType_AllVtable* do
+  struct IDebugPropertyEnumType_All
     GUID = LibC::GUID.new(0x51973c55_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugPropertyEnumType_AllVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugPropertyEnumType_All*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6729,17 +6757,21 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IDebugPropertyEnumType_LocalsVtable,
-    query_interface : Proc(IDebugPropertyEnumType_Locals*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugPropertyEnumType_Locals*, UInt32),
-    release : Proc(IDebugPropertyEnumType_Locals*, UInt32),
-    get_name : Proc(IDebugPropertyEnumType_Locals*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugPropertyEnumType_LocalsVtable
+    getter query_interface : Proc(IDebugPropertyEnumType_Locals*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugPropertyEnumType_Locals*, UInt32)
+    getter release : Proc(IDebugPropertyEnumType_Locals*, UInt32)
+    getter get_name : Proc(IDebugPropertyEnumType_Locals*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name)
+    end
+  end
 
   @[Extern]
-  record IDebugPropertyEnumType_Locals, lpVtbl : IDebugPropertyEnumType_LocalsVtable* do
+  struct IDebugPropertyEnumType_Locals
     GUID = LibC::GUID.new(0x51973c56_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugPropertyEnumType_LocalsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugPropertyEnumType_Locals*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6756,17 +6788,21 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IDebugPropertyEnumType_ArgumentsVtable,
-    query_interface : Proc(IDebugPropertyEnumType_Arguments*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugPropertyEnumType_Arguments*, UInt32),
-    release : Proc(IDebugPropertyEnumType_Arguments*, UInt32),
-    get_name : Proc(IDebugPropertyEnumType_Arguments*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugPropertyEnumType_ArgumentsVtable
+    getter query_interface : Proc(IDebugPropertyEnumType_Arguments*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugPropertyEnumType_Arguments*, UInt32)
+    getter release : Proc(IDebugPropertyEnumType_Arguments*, UInt32)
+    getter get_name : Proc(IDebugPropertyEnumType_Arguments*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name)
+    end
+  end
 
   @[Extern]
-  record IDebugPropertyEnumType_Arguments, lpVtbl : IDebugPropertyEnumType_ArgumentsVtable* do
+  struct IDebugPropertyEnumType_Arguments
     GUID = LibC::GUID.new(0x51973c57_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugPropertyEnumType_ArgumentsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugPropertyEnumType_Arguments*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6783,17 +6819,21 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IDebugPropertyEnumType_LocalsPlusArgsVtable,
-    query_interface : Proc(IDebugPropertyEnumType_LocalsPlusArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugPropertyEnumType_LocalsPlusArgs*, UInt32),
-    release : Proc(IDebugPropertyEnumType_LocalsPlusArgs*, UInt32),
-    get_name : Proc(IDebugPropertyEnumType_LocalsPlusArgs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugPropertyEnumType_LocalsPlusArgsVtable
+    getter query_interface : Proc(IDebugPropertyEnumType_LocalsPlusArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugPropertyEnumType_LocalsPlusArgs*, UInt32)
+    getter release : Proc(IDebugPropertyEnumType_LocalsPlusArgs*, UInt32)
+    getter get_name : Proc(IDebugPropertyEnumType_LocalsPlusArgs*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name)
+    end
+  end
 
   @[Extern]
-  record IDebugPropertyEnumType_LocalsPlusArgs, lpVtbl : IDebugPropertyEnumType_LocalsPlusArgsVtable* do
+  struct IDebugPropertyEnumType_LocalsPlusArgs
     GUID = LibC::GUID.new(0x51973c58_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugPropertyEnumType_LocalsPlusArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugPropertyEnumType_LocalsPlusArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6810,17 +6850,21 @@ module Win32cr::System::Diagnostics::Debug
   end
 
   @[Extern]
-
-  record IDebugPropertyEnumType_RegistersVtable,
-    query_interface : Proc(IDebugPropertyEnumType_Registers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDebugPropertyEnumType_Registers*, UInt32),
-    release : Proc(IDebugPropertyEnumType_Registers*, UInt32),
-    get_name : Proc(IDebugPropertyEnumType_Registers*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDebugPropertyEnumType_RegistersVtable
+    getter query_interface : Proc(IDebugPropertyEnumType_Registers*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDebugPropertyEnumType_Registers*, UInt32)
+    getter release : Proc(IDebugPropertyEnumType_Registers*, UInt32)
+    getter get_name : Proc(IDebugPropertyEnumType_Registers*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name)
+    end
+  end
 
   @[Extern]
-  record IDebugPropertyEnumType_Registers, lpVtbl : IDebugPropertyEnumType_RegistersVtable* do
+  struct IDebugPropertyEnumType_Registers
     GUID = LibC::GUID.new(0x51973c59_u32, 0xcb0c_u16, 0x11d0_u16, StaticArray[0xb5_u8, 0xc9_u8, 0x0_u8, 0xa0_u8, 0x24_u8, 0x4a_u8, 0xe_u8, 0x7a_u8])
+    getter lpVtbl : IDebugPropertyEnumType_RegistersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDebugPropertyEnumType_Registers*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6836,7 +6880,7 @@ module Win32cr::System::Diagnostics::Debug
 
   end
 
-{% if flag?(:arm) %}
+{% if flag?(:aarch64) %}
   def rtlAddFunctionTable(function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, base_address : LibC::UIntPtrT) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
     C.RtlAddFunctionTable(function_table, entry_count, base_address)
@@ -6844,7 +6888,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:arm) %}
+{% if flag?(:aarch64) %}
   def rtlDeleteFunctionTable(function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
     C.RtlDeleteFunctionTable(function_table)
@@ -6852,7 +6896,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:arm) %}
+{% if flag?(:aarch64) %}
   def rtlInstallFunctionTableCallback(table_identifier : UInt64, base_address : UInt64, length : UInt32, callback : Win32cr::System::Diagnostics::Debug::PGET_RUNTIME_FUNCTION_CALLBACK, context : Void*, out_of_process_callback_dll : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOLEAN
     {% if !flag?(:docs) %}
     C.RtlInstallFunctionTableCallback(table_identifier, base_address, length, callback, context, out_of_process_callback_dll)
@@ -6860,7 +6904,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:arm) %}
+{% if flag?(:aarch64) %}
   def rtlAddGrowableFunctionTable(dynamic_table : Void**, function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, maximum_entry_count : UInt32, range_base : LibC::UIntPtrT, range_end : LibC::UIntPtrT) : UInt32
     {% if !flag?(:docs) %}
     C.RtlAddGrowableFunctionTable(dynamic_table, function_table, entry_count, maximum_entry_count, range_base, range_end)
@@ -6868,7 +6912,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:arm) %}
+{% if flag?(:aarch64) %}
   def rtlLookupFunctionEntry(control_pc : LibC::UIntPtrT, image_base : LibC::UIntPtrT*, history_table : Win32cr::System::Diagnostics::Debug::UNWIND_HISTORY_TABLE*) : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*
     {% if !flag?(:docs) %}
     C.RtlLookupFunctionEntry(control_pc, image_base, history_table)
@@ -6876,7 +6920,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:arm) %}
+{% if flag?(:aarch64) %}
   def rtlVirtualUnwind(handler_type : Win32cr::System::Diagnostics::Debug::RTL_VIRTUAL_UNWIND_HANDLER_TYPE, image_base : LibC::UIntPtrT, control_pc : LibC::UIntPtrT, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, handler_data : Void**, establisher_frame : LibC::UIntPtrT*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*) : Win32cr::System::Kernel::EXCEPTION_ROUTINE
     {% if !flag?(:docs) %}
     C.RtlVirtualUnwind(handler_type, image_base, control_pc, function_entry, context_record, handler_data, establisher_frame, context_pointers)
@@ -6884,7 +6928,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:arm) %}
+{% if flag?(:aarch64) %}
   def rtlVirtualUnwind2(handler_type : UInt32, image_base : LibC::UIntPtrT, control_pc : LibC::UIntPtrT, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, machine_frame_unwound : Win32cr::Foundation::BOOLEAN*, handler_data : Void**, establisher_frame : LibC::UIntPtrT*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*, low_limit : LibC::UIntPtrT*, high_limit : LibC::UIntPtrT*, handler_routine : Win32cr::System::Kernel::EXCEPTION_ROUTINE*, unwind_flags : UInt32) : UInt32
     {% if !flag?(:docs) %}
     C.RtlVirtualUnwind2(handler_type, image_base, control_pc, function_entry, context_record, machine_frame_unwound, handler_data, establisher_frame, context_pointers, low_limit, high_limit, handler_routine, unwind_flags)
@@ -6967,7 +7011,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlGrowFunctionTable(dynamic_table : Void*, new_entry_count : UInt32) : Void
     {% if !flag?(:docs) %}
     C.RtlGrowFunctionTable(dynamic_table, new_entry_count)
@@ -6975,7 +7019,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlDeleteGrowableFunctionTable(dynamic_table : Void*) : Void
     {% if !flag?(:docs) %}
     C.RtlDeleteGrowableFunctionTable(dynamic_table)
@@ -6991,7 +7035,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def rtlUnwindEx(target_frame : Void*, target_ip : Void*, exception_record : Win32cr::System::Diagnostics::Debug::EXCEPTION_RECORD*, return_value : Void*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, history_table : Win32cr::System::Diagnostics::Debug::UNWIND_HISTORY_TABLE*) : Void
     {% if !flag?(:docs) %}
     C.RtlUnwindEx(target_frame, target_ip, exception_record, return_value, context_record, history_table)
@@ -7015,7 +7059,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def checkSumMappedFile(base_address : Void*, file_length : UInt32, header_sum : UInt32*, check_sum : UInt32*) : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*
     {% if !flag?(:docs) %}
     C.CheckSumMappedFile(base_address, file_length, header_sum, check_sum)
@@ -7023,7 +7067,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def getImageConfigInformation(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, image_config_information : Win32cr::System::Diagnostics::Debug::IMAGE_LOAD_CONFIG_DIRECTORY64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.GetImageConfigInformation(loaded_image, image_config_information)
@@ -7031,7 +7075,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def setImageConfigInformation(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, image_config_information : Win32cr::System::Diagnostics::Debug::IMAGE_LOAD_CONFIG_DIRECTORY64*) : Win32cr::Foundation::BOOL
     {% if !flag?(:docs) %}
     C.SetImageConfigInformation(loaded_image, image_config_information)
@@ -7039,7 +7083,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def imageNtHeader(base : Void*) : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*
     {% if !flag?(:docs) %}
     C.ImageNtHeader(base)
@@ -7047,7 +7091,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def imageRvaToSection(nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*, base : Void*, rva : UInt32) : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER*
     {% if !flag?(:docs) %}
     C.ImageRvaToSection(nt_headers, base, rva)
@@ -7055,7 +7099,7 @@ module Win32cr::System::Diagnostics::Debug
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def imageRvaToVa(nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*, base : Void*, rva : UInt32, last_rva_section : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER**) : Void*
     {% if !flag?(:docs) %}
     C.ImageRvaToVa(nt_headers, base, rva, last_rva_section)
@@ -8929,37 +8973,37 @@ module Win32cr::System::Diagnostics::Debug
   @[Link("user32")]
   {% if !flag?(:docs) %}
   lib C
-    {% if flag?(:arm) %}
+    {% if flag?(:aarch64) %}
     # :nodoc:
     fun RtlAddFunctionTable(function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, base_address : LibC::UIntPtrT) : Win32cr::Foundation::BOOLEAN
     {% end %}
 
-    {% if flag?(:arm) %}
+    {% if flag?(:aarch64) %}
     # :nodoc:
     fun RtlDeleteFunctionTable(function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*) : Win32cr::Foundation::BOOLEAN
     {% end %}
 
-    {% if flag?(:arm) %}
+    {% if flag?(:aarch64) %}
     # :nodoc:
     fun RtlInstallFunctionTableCallback(table_identifier : UInt64, base_address : UInt64, length : UInt32, callback : Win32cr::System::Diagnostics::Debug::PGET_RUNTIME_FUNCTION_CALLBACK, context : Void*, out_of_process_callback_dll : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::BOOLEAN
     {% end %}
 
-    {% if flag?(:arm) %}
+    {% if flag?(:aarch64) %}
     # :nodoc:
     fun RtlAddGrowableFunctionTable(dynamic_table : Void**, function_table : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, maximum_entry_count : UInt32, range_base : LibC::UIntPtrT, range_end : LibC::UIntPtrT) : UInt32
     {% end %}
 
-    {% if flag?(:arm) %}
+    {% if flag?(:aarch64) %}
     # :nodoc:
     fun RtlLookupFunctionEntry(control_pc : LibC::UIntPtrT, image_base : LibC::UIntPtrT*, history_table : Win32cr::System::Diagnostics::Debug::UNWIND_HISTORY_TABLE*) : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*
     {% end %}
 
-    {% if flag?(:arm) %}
+    {% if flag?(:aarch64) %}
     # :nodoc:
     fun RtlVirtualUnwind(handler_type : Win32cr::System::Diagnostics::Debug::RTL_VIRTUAL_UNWIND_HANDLER_TYPE, image_base : LibC::UIntPtrT, control_pc : LibC::UIntPtrT, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, handler_data : Void**, establisher_frame : LibC::UIntPtrT*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*) : Win32cr::System::Kernel::EXCEPTION_ROUTINE
     {% end %}
 
-    {% if flag?(:arm) %}
+    {% if flag?(:aarch64) %}
     # :nodoc:
     fun RtlVirtualUnwind2(handler_type : UInt32, image_base : LibC::UIntPtrT, control_pc : LibC::UIntPtrT, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, machine_frame_unwound : Win32cr::Foundation::BOOLEAN*, handler_data : Void**, establisher_frame : LibC::UIntPtrT*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*, low_limit : LibC::UIntPtrT*, high_limit : LibC::UIntPtrT*, handler_routine : Win32cr::System::Kernel::EXCEPTION_ROUTINE*, unwind_flags : UInt32) : UInt32
     {% end %}
@@ -9006,12 +9050,12 @@ module Win32cr::System::Diagnostics::Debug
     fun RtlAddGrowableFunctionTable(dynamic_table : Void**, function_table : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*, entry_count : UInt32, maximum_entry_count : UInt32, range_base : LibC::UIntPtrT, range_end : LibC::UIntPtrT) : UInt32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun RtlGrowFunctionTable(dynamic_table : Void*, new_entry_count : UInt32) : Void
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun RtlDeleteGrowableFunctionTable(dynamic_table : Void*) : Void
     {% end %}
@@ -9021,7 +9065,7 @@ module Win32cr::System::Diagnostics::Debug
     fun RtlLookupFunctionEntry(control_pc : UInt64, image_base : UInt64*, history_table : Win32cr::System::Diagnostics::Debug::UNWIND_HISTORY_TABLE*) : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun RtlUnwindEx(target_frame : Void*, target_ip : Void*, exception_record : Win32cr::System::Diagnostics::Debug::EXCEPTION_RECORD*, return_value : Void*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, history_table : Win32cr::System::Diagnostics::Debug::UNWIND_HISTORY_TABLE*) : Void
     {% end %}
@@ -9036,32 +9080,32 @@ module Win32cr::System::Diagnostics::Debug
     fun RtlVirtualUnwind2(handler_type : UInt32, image_base : UInt64, control_pc : UInt64, function_entry : Win32cr::System::Diagnostics::Debug::IMAGE_RUNTIME_FUNCTION_ENTRY*, context_record : Win32cr::System::Diagnostics::Debug::CONTEXT*, machine_frame_unwound : Win32cr::Foundation::BOOLEAN*, handler_data : Void**, establisher_frame : UInt64*, context_pointers : Win32cr::System::Diagnostics::Debug::KNONVOLATILE_CONTEXT_POINTERS*, low_limit : UInt64*, high_limit : UInt64*, handler_routine : Win32cr::System::Kernel::EXCEPTION_ROUTINE*, unwind_flags : UInt32) : UInt32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun CheckSumMappedFile(base_address : Void*, file_length : UInt32, header_sum : UInt32*, check_sum : UInt32*) : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun GetImageConfigInformation(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, image_config_information : Win32cr::System::Diagnostics::Debug::IMAGE_LOAD_CONFIG_DIRECTORY64*) : Win32cr::Foundation::BOOL
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun SetImageConfigInformation(loaded_image : Win32cr::System::Diagnostics::Debug::LOADED_IMAGE*, image_config_information : Win32cr::System::Diagnostics::Debug::IMAGE_LOAD_CONFIG_DIRECTORY64*) : Win32cr::Foundation::BOOL
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun ImageNtHeader(base : Void*) : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun ImageRvaToSection(nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*, base : Void*, rva : UInt32) : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER*
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun ImageRvaToVa(nt_headers : Win32cr::System::Diagnostics::Debug::IMAGE_NT_HEADERS64*, base : Void*, rva : UInt32, last_rva_section : Win32cr::System::Diagnostics::Debug::IMAGE_SECTION_HEADER**) : Void*
     {% end %}

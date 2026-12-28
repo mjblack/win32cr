@@ -2,7 +2,7 @@ require "./../foundation.cr"
 
 module Win32cr::System::SetupAndMigration
   extend self
-  alias OOBE_COMPLETED_CALLBACK = Proc(Void*, Void)
+  alias OOBE_COMPLETED_CALLBACK = Proc(Void*, Nil)
 
 
 

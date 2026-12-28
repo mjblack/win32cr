@@ -108,19 +108,23 @@ module Win32cr::Security::ConfigurationSnapin
   end
 
   @[Extern]
-
-  record ISceSvcAttachmentPersistInfoVtable,
-    query_interface : Proc(ISceSvcAttachmentPersistInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISceSvcAttachmentPersistInfo*, UInt32),
-    release : Proc(ISceSvcAttachmentPersistInfo*, UInt32),
-    save : Proc(ISceSvcAttachmentPersistInfo*, Int8*, Void**, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_dirty : Proc(ISceSvcAttachmentPersistInfo*, Int8*, Win32cr::Foundation::HRESULT),
-    free_buffer : Proc(ISceSvcAttachmentPersistInfo*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISceSvcAttachmentPersistInfoVtable
+    getter query_interface : Proc(ISceSvcAttachmentPersistInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISceSvcAttachmentPersistInfo*, UInt32)
+    getter release : Proc(ISceSvcAttachmentPersistInfo*, UInt32)
+    getter save : Proc(ISceSvcAttachmentPersistInfo*, Int8*, Void**, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_dirty : Proc(ISceSvcAttachmentPersistInfo*, Int8*, Win32cr::Foundation::HRESULT)
+    getter free_buffer : Proc(ISceSvcAttachmentPersistInfo*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @save, @is_dirty, @free_buffer)
+    end
+  end
 
   @[Extern]
-  record ISceSvcAttachmentPersistInfo, lpVtbl : ISceSvcAttachmentPersistInfoVtable* do
+  struct ISceSvcAttachmentPersistInfo
     GUID = LibC::GUID.new(0x6d90e0d0_u32, 0x200d_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xfb_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x84_u8, 0xf9_u8])
+    getter lpVtbl : ISceSvcAttachmentPersistInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISceSvcAttachmentPersistInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -143,20 +147,24 @@ module Win32cr::Security::ConfigurationSnapin
   end
 
   @[Extern]
-
-  record ISceSvcAttachmentDataVtable,
-    query_interface : Proc(ISceSvcAttachmentData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISceSvcAttachmentData*, UInt32),
-    release : Proc(ISceSvcAttachmentData*, UInt32),
-    get_data : Proc(ISceSvcAttachmentData*, Void*, Win32cr::Security::ConfigurationSnapin::SCESVC_INFO_TYPE, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(ISceSvcAttachmentData*, Int8*, Int8*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    free_buffer : Proc(ISceSvcAttachmentData*, Void*, Win32cr::Foundation::HRESULT),
-    close_handle : Proc(ISceSvcAttachmentData*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISceSvcAttachmentDataVtable
+    getter query_interface : Proc(ISceSvcAttachmentData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISceSvcAttachmentData*, UInt32)
+    getter release : Proc(ISceSvcAttachmentData*, UInt32)
+    getter get_data : Proc(ISceSvcAttachmentData*, Void*, Win32cr::Security::ConfigurationSnapin::SCESVC_INFO_TYPE, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(ISceSvcAttachmentData*, Int8*, Int8*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter free_buffer : Proc(ISceSvcAttachmentData*, Void*, Win32cr::Foundation::HRESULT)
+    getter close_handle : Proc(ISceSvcAttachmentData*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_data, @initialize__, @free_buffer, @close_handle)
+    end
+  end
 
   @[Extern]
-  record ISceSvcAttachmentData, lpVtbl : ISceSvcAttachmentDataVtable* do
+  struct ISceSvcAttachmentData
     GUID = LibC::GUID.new(0x17c35fde_u32, 0x200d_u16, 0x11d1_u16, StaticArray[0xaf_u8, 0xfb_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb9_u8, 0x84_u8, 0xf9_u8])
+    getter lpVtbl : ISceSvcAttachmentDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISceSvcAttachmentData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

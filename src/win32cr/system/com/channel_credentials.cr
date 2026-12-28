@@ -7,30 +7,34 @@ module Win32cr::System::Com::ChannelCredentials
 
 
   @[Extern]
-
-  record IChannelCredentialsVtable,
-    query_interface : Proc(IChannelCredentials*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IChannelCredentials*, UInt32),
-    release : Proc(IChannelCredentials*, UInt32),
-    get_type_info_count : Proc(IChannelCredentials*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IChannelCredentials*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IChannelCredentials*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IChannelCredentials*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_windows_credential : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_user_name_credential : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_client_certificate_from_store : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    set_client_certificate_from_store_by_name : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_client_certificate_from_file : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_default_service_certificate_from_store : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    set_default_service_certificate_from_store_by_name : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_default_service_certificate_from_file : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_service_certificate_authentication : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_issued_token : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IChannelCredentialsVtable
+    getter query_interface : Proc(IChannelCredentials*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IChannelCredentials*, UInt32)
+    getter release : Proc(IChannelCredentials*, UInt32)
+    getter get_type_info_count : Proc(IChannelCredentials*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IChannelCredentials*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IChannelCredentials*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IChannelCredentials*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_windows_credential : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_user_name_credential : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_client_certificate_from_store : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter set_client_certificate_from_store_by_name : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_client_certificate_from_file : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_default_service_certificate_from_store : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter set_default_service_certificate_from_store_by_name : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_default_service_certificate_from_file : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_service_certificate_authentication : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_issued_token : Proc(IChannelCredentials*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @set_windows_credential, @set_user_name_credential, @set_client_certificate_from_store, @set_client_certificate_from_store_by_name, @set_client_certificate_from_file, @set_default_service_certificate_from_store, @set_default_service_certificate_from_store_by_name, @set_default_service_certificate_from_file, @set_service_certificate_authentication, @set_issued_token)
+    end
+  end
 
   @[Extern]
-  record IChannelCredentials, lpVtbl : IChannelCredentialsVtable* do
+  struct IChannelCredentials
     GUID = LibC::GUID.new(0x181b448c_u32, 0xc17c_u16, 0x4b17_u16, StaticArray[0xac_u8, 0x6d_u8, 0x6_u8, 0x69_u8, 0x9b_u8, 0x93_u8, 0x19_u8, 0x8f_u8])
+    getter lpVtbl : IChannelCredentialsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IChannelCredentials*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

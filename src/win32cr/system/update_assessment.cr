@@ -61,17 +61,21 @@ module Win32cr::System::UpdateAssessment
   end
 
   @[Extern]
-
-  record IWaaSAssessorVtable,
-    query_interface : Proc(IWaaSAssessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWaaSAssessor*, UInt32),
-    release : Proc(IWaaSAssessor*, UInt32),
-    get_os_update_assessment : Proc(IWaaSAssessor*, Win32cr::System::UpdateAssessment::OSUpdateAssessment*, Win32cr::Foundation::HRESULT)
-
+  struct IWaaSAssessorVtable
+    getter query_interface : Proc(IWaaSAssessor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWaaSAssessor*, UInt32)
+    getter release : Proc(IWaaSAssessor*, UInt32)
+    getter get_os_update_assessment : Proc(IWaaSAssessor*, Win32cr::System::UpdateAssessment::OSUpdateAssessment*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_os_update_assessment)
+    end
+  end
 
   @[Extern]
-  record IWaaSAssessor, lpVtbl : IWaaSAssessorVtable* do
+  struct IWaaSAssessor
     GUID = LibC::GUID.new(0x2347bbef_u32, 0x1a3b_u16, 0x45a4_u16, StaticArray[0x90_u8, 0x2d_u8, 0x3e_u8, 0x9_u8, 0xc2_u8, 0x69_u8, 0xb4_u8, 0x5e_u8])
+    getter lpVtbl : IWaaSAssessorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWaaSAssessor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

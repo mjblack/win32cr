@@ -16,13 +16,13 @@ module Win32cr::Networking::WinSock
   alias RIO_RQ = LibC::IntPtrT
   alias LPCONDITIONPROC = Proc(Win32cr::Networking::WinSock::WSABUF*, Win32cr::Networking::WinSock::WSABUF*, Win32cr::Networking::WinSock::QOS*, Win32cr::Networking::WinSock::QOS*, Win32cr::Networking::WinSock::WSABUF*, Win32cr::Networking::WinSock::WSABUF*, UInt32*, LibC::UIntPtrT, Int32)
 
-  alias LPWSAOVERLAPPED_COMPLETION_ROUTINE = Proc(UInt32, UInt32, Win32cr::System::IO::OVERLAPPED*, UInt32, Void)
+  alias LPWSAOVERLAPPED_COMPLETION_ROUTINE = Proc(UInt32, UInt32, Win32cr::System::IO::OVERLAPPED*, UInt32, Nil)
 
   alias LPFN_TRANSMITFILE = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Foundation::HANDLE, UInt32, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Networking::WinSock::TRANSMIT_FILE_BUFFERS*, UInt32, Win32cr::Foundation::BOOL)
 
   alias LPFN_ACCEPTEX = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::SOCKET, Void*, UInt32, UInt32, UInt32, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::BOOL)
 
-  alias LPFN_GETACCEPTEXSOCKADDRS = Proc(Void*, UInt32, UInt32, UInt32, Win32cr::Networking::WinSock::SOCKADDR**, Int32*, Win32cr::Networking::WinSock::SOCKADDR**, Int32*, Void)
+  alias LPFN_GETACCEPTEXSOCKADDRS = Proc(Void*, UInt32, UInt32, UInt32, Win32cr::Networking::WinSock::SOCKADDR**, Int32*, Win32cr::Networking::WinSock::SOCKADDR**, Int32*, Nil)
 
   alias LPFN_TRANSMITPACKETS = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::TRANSMIT_PACKETS_ELEMENT*, UInt32, UInt32, Win32cr::System::IO::OVERLAPPED*, UInt32, Win32cr::Foundation::BOOL)
 
@@ -44,7 +44,7 @@ module Win32cr::Networking::WinSock
 
   alias LPFN_RIOSENDEX = Proc(Win32cr::Networking::WinSock::RIO_RQ, Win32cr::Networking::WinSock::RIO_BUF*, UInt32, Win32cr::Networking::WinSock::RIO_BUF*, Win32cr::Networking::WinSock::RIO_BUF*, Win32cr::Networking::WinSock::RIO_BUF*, Win32cr::Networking::WinSock::RIO_BUF*, UInt32, Void*, Win32cr::Foundation::BOOL)
 
-  alias LPFN_RIOCLOSECOMPLETIONQUEUE = Proc(Win32cr::Networking::WinSock::RIO_CQ, Void)
+  alias LPFN_RIOCLOSECOMPLETIONQUEUE = Proc(Win32cr::Networking::WinSock::RIO_CQ, Nil)
 
   alias LPFN_RIOCREATECOMPLETIONQUEUE = Proc(UInt32, Win32cr::Networking::WinSock::RIO_NOTIFICATION_COMPLETION*, Win32cr::Networking::WinSock::RIO_CQ)
 
@@ -52,7 +52,7 @@ module Win32cr::Networking::WinSock
 
   alias LPFN_RIODEQUEUECOMPLETION = Proc(Win32cr::Networking::WinSock::RIO_CQ, Win32cr::Networking::WinSock::RIORESULT*, UInt32, UInt32)
 
-  alias LPFN_RIODEREGISTERBUFFER = Proc(Win32cr::Networking::WinSock::RIO_BUFFERID, Void)
+  alias LPFN_RIODEREGISTERBUFFER = Proc(Win32cr::Networking::WinSock::RIO_BUFFERID, Nil)
 
   alias LPFN_RIONOTIFY = Proc(Win32cr::Networking::WinSock::RIO_CQ, Int32)
 
@@ -64,7 +64,7 @@ module Win32cr::Networking::WinSock
 
   alias LPBLOCKINGCALLBACK = Proc(LibC::UIntPtrT, Win32cr::Foundation::BOOL)
 
-  alias LPWSAUSERAPC = Proc(LibC::UIntPtrT, Void)
+  alias LPWSAUSERAPC = Proc(LibC::UIntPtrT, Nil)
 
   alias LPWSPACCEPT = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::SOCKADDR*, Int32*, Win32cr::Networking::WinSock::LPCONDITIONPROC, LibC::UIntPtrT, Int32*, Win32cr::Networking::WinSock::SOCKET)
 
@@ -202,19 +202,19 @@ module Win32cr::Networking::WinSock
 
   alias LPNSPV2LOOKUPSERVICEBEGIN = Proc(LibC::GUID*, Win32cr::Networking::WinSock::WSAQUERYSET2W*, UInt32, Void*, Win32cr::Foundation::HANDLE*, Int32)
 
-  alias LPNSPV2LOOKUPSERVICENEXTEX = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, UInt32, UInt32*, Win32cr::Networking::WinSock::WSAQUERYSET2W*, Void)
+  alias LPNSPV2LOOKUPSERVICENEXTEX = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, UInt32, UInt32*, Win32cr::Networking::WinSock::WSAQUERYSET2W*, Nil)
 
   alias LPNSPV2LOOKUPSERVICEEND = Proc(Win32cr::Foundation::HANDLE, Int32)
 
-  alias LPNSPV2SETSERVICEEX = Proc(Win32cr::Foundation::HANDLE, LibC::GUID*, Win32cr::Networking::WinSock::WSAQUERYSET2W*, Win32cr::Networking::WinSock::WSAESETSERVICEOP, UInt32, Void*, Void)
+  alias LPNSPV2SETSERVICEEX = Proc(Win32cr::Foundation::HANDLE, LibC::GUID*, Win32cr::Networking::WinSock::WSAQUERYSET2W*, Win32cr::Networking::WinSock::WSAESETSERVICEOP, UInt32, Void*, Nil)
 
-  alias LPNSPV2CLIENTSESSIONRUNDOWN = Proc(LibC::GUID*, Void*, Void)
+  alias LPNSPV2CLIENTSESSIONRUNDOWN = Proc(LibC::GUID*, Void*, Nil)
 
   alias LPFN_NSPAPI = Proc(UInt32)
 
-  alias LPSERVICE_CALLBACK_PROC = Proc(Win32cr::Foundation::LPARAM, Win32cr::Foundation::HANDLE, Void)
+  alias LPSERVICE_CALLBACK_PROC = Proc(Win32cr::Foundation::LPARAM, Win32cr::Foundation::HANDLE, Nil)
 
-  alias LPLOOKUPSERVICE_COMPLETION_ROUTINE = Proc(UInt32, UInt32, Win32cr::System::IO::OVERLAPPED*, Void)
+  alias LPLOOKUPSERVICE_COMPLETION_ROUTINE = Proc(UInt32, UInt32, Win32cr::System::IO::OVERLAPPED*, Nil)
 
   alias LPWSCWRITEPROVIDERORDER = Proc(UInt32*, UInt32, Int32)
 
@@ -1993,7 +1993,7 @@ module Win32cr::Networking::WinSock
     end
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SERVENT
     property s_name : Win32cr::Foundation::PSTR
@@ -2005,7 +2005,7 @@ module Win32cr::Networking::WinSock
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct WSADATA
     property wVersion : UInt16
@@ -5591,7 +5591,7 @@ module Win32cr::Networking::WinSock
     end
   end
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCEnumProtocols32(lpiProtocols : Int32*, lpProtocolBuffer : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, lpdwBufferLength : UInt32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
     C.WSCEnumProtocols32(lpiProtocols, lpProtocolBuffer, lpdwBufferLength, lpErrno)
@@ -5599,7 +5599,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCDeinstallProvider32(lpProviderId : LibC::GUID*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
     C.WSCDeinstallProvider32(lpProviderId, lpErrno)
@@ -5607,7 +5607,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCInstallProvider6432(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
     C.WSCInstallProvider64_32(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno)
@@ -5615,7 +5615,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCGetProviderPath32(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProviderDllPathLen : Int32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
     C.WSCGetProviderPath32(lpProviderId, lpszProviderDllPath, lpProviderDllPathLen, lpErrno)
@@ -5623,7 +5623,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCUpdateProvider32(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
     C.WSCUpdateProvider32(lpProviderId, lpszProviderDllPath, lpProtocolInfoList, dwNumberOfEntries, lpErrno)
@@ -5631,7 +5631,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCSetProviderInfo32(lpProviderId : LibC::GUID*, info_type : Win32cr::Networking::WinSock::WSC_PROVIDER_INFO_TYPE, info : UInt8*, info_size : LibC::UIntPtrT, flags : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
     C.WSCSetProviderInfo32(lpProviderId, info_type, info, info_size, flags, lpErrno)
@@ -5639,7 +5639,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCGetProviderInfo32(lpProviderId : LibC::GUID*, info_type : Win32cr::Networking::WinSock::WSC_PROVIDER_INFO_TYPE, info : UInt8*, info_size : LibC::UIntPtrT*, flags : UInt32, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
     C.WSCGetProviderInfo32(lpProviderId, info_type, info, info_size, flags, lpErrno)
@@ -5647,7 +5647,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCEnumNameSpaceProviders32(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOW*) : Int32
     {% if !flag?(:docs) %}
     C.WSCEnumNameSpaceProviders32(lpdwBufferLength, lpnspBuffer)
@@ -5655,7 +5655,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCEnumNameSpaceProvidersEx32(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOEXW*) : Int32
     {% if !flag?(:docs) %}
     C.WSCEnumNameSpaceProvidersEx32(lpdwBufferLength, lpnspBuffer)
@@ -5663,7 +5663,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCInstallNameSpace32(lpszIdentifier : Win32cr::Foundation::PWSTR, lpszPathName : Win32cr::Foundation::PWSTR, dwNameSpace : UInt32, dwVersion : UInt32, lpProviderId : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
     C.WSCInstallNameSpace32(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId)
@@ -5671,7 +5671,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCInstallNameSpaceEx32(lpszIdentifier : Win32cr::Foundation::PWSTR, lpszPathName : Win32cr::Foundation::PWSTR, dwNameSpace : UInt32, dwVersion : UInt32, lpProviderId : LibC::GUID*, lpProviderSpecific : Win32cr::System::Com::BLOB*) : Int32
     {% if !flag?(:docs) %}
     C.WSCInstallNameSpaceEx32(lpszIdentifier, lpszPathName, dwNameSpace, dwVersion, lpProviderId, lpProviderSpecific)
@@ -5679,7 +5679,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCUnInstallNameSpace32(lpProviderId : LibC::GUID*) : Int32
     {% if !flag?(:docs) %}
     C.WSCUnInstallNameSpace32(lpProviderId)
@@ -5687,7 +5687,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCEnableNSProvider32(lpProviderId : LibC::GUID*, fEnable : Win32cr::Foundation::BOOL) : Int32
     {% if !flag?(:docs) %}
     C.WSCEnableNSProvider32(lpProviderId, fEnable)
@@ -5695,7 +5695,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCInstallProviderAndChains6432(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpszProviderDllPath32 : Win32cr::Foundation::PWSTR, lpszLspName : Win32cr::Foundation::PWSTR, dwServiceFlags : UInt32, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpdwCatalogEntryId : UInt32*, lpErrno : Int32*) : Int32
     {% if !flag?(:docs) %}
     C.WSCInstallProviderAndChains64_32(lpProviderId, lpszProviderDllPath, lpszProviderDllPath32, lpszLspName, dwServiceFlags, lpProtocolInfoList, dwNumberOfEntries, lpdwCatalogEntryId, lpErrno)
@@ -5703,7 +5703,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCWriteProviderOrder32(lpwdCatalogEntryId : UInt32*, dwNumberOfEntries : UInt32) : Int32
     {% if !flag?(:docs) %}
     C.WSCWriteProviderOrder32(lpwdCatalogEntryId, dwNumberOfEntries)
@@ -5711,7 +5711,7 @@ module Win32cr::Networking::WinSock
   end
 {% end %}
 
-{% if flag?(:x86_64) || flag?(:arm) %}
+{% if flag?(:x86_64) || flag?(:aarch64) %}
   def wSCWriteNameSpaceOrder32(lpProviderId : LibC::GUID*, dwNumberOfEntries : UInt32) : Int32
     {% if !flag?(:docs) %}
     C.WSCWriteNameSpaceOrder32(lpProviderId, dwNumberOfEntries)
@@ -6890,82 +6890,82 @@ module Win32cr::Networking::WinSock
   @[Link("windows.networking")]
   {% if !flag?(:docs) %}
   lib C
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCEnumProtocols32(lpiProtocols : Int32*, lpProtocolBuffer : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, lpdwBufferLength : UInt32*, lpErrno : Int32*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCDeinstallProvider32(lpProviderId : LibC::GUID*, lpErrno : Int32*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCInstallProvider64_32(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpErrno : Int32*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCGetProviderPath32(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProviderDllPathLen : Int32*, lpErrno : Int32*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCUpdateProvider32(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpErrno : Int32*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCSetProviderInfo32(lpProviderId : LibC::GUID*, info_type : Win32cr::Networking::WinSock::WSC_PROVIDER_INFO_TYPE, info : UInt8*, info_size : LibC::UIntPtrT, flags : UInt32, lpErrno : Int32*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCGetProviderInfo32(lpProviderId : LibC::GUID*, info_type : Win32cr::Networking::WinSock::WSC_PROVIDER_INFO_TYPE, info : UInt8*, info_size : LibC::UIntPtrT*, flags : UInt32, lpErrno : Int32*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCEnumNameSpaceProviders32(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOW*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCEnumNameSpaceProvidersEx32(lpdwBufferLength : UInt32*, lpnspBuffer : Win32cr::Networking::WinSock::WSANAMESPACE_INFOEXW*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCInstallNameSpace32(lpszIdentifier : Win32cr::Foundation::PWSTR, lpszPathName : Win32cr::Foundation::PWSTR, dwNameSpace : UInt32, dwVersion : UInt32, lpProviderId : LibC::GUID*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCInstallNameSpaceEx32(lpszIdentifier : Win32cr::Foundation::PWSTR, lpszPathName : Win32cr::Foundation::PWSTR, dwNameSpace : UInt32, dwVersion : UInt32, lpProviderId : LibC::GUID*, lpProviderSpecific : Win32cr::System::Com::BLOB*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCUnInstallNameSpace32(lpProviderId : LibC::GUID*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCEnableNSProvider32(lpProviderId : LibC::GUID*, fEnable : Win32cr::Foundation::BOOL) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCInstallProviderAndChains64_32(lpProviderId : LibC::GUID*, lpszProviderDllPath : Win32cr::Foundation::PWSTR, lpszProviderDllPath32 : Win32cr::Foundation::PWSTR, lpszLspName : Win32cr::Foundation::PWSTR, dwServiceFlags : UInt32, lpProtocolInfoList : Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, dwNumberOfEntries : UInt32, lpdwCatalogEntryId : UInt32*, lpErrno : Int32*) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCWriteProviderOrder32(lpwdCatalogEntryId : UInt32*, dwNumberOfEntries : UInt32) : Int32
     {% end %}
 
-    {% if flag?(:x86_64) || flag?(:arm) %}
+    {% if flag?(:x86_64) || flag?(:aarch64) %}
     # :nodoc:
     fun WSCWriteNameSpaceOrder32(lpProviderId : LibC::GUID*, dwNumberOfEntries : UInt32) : Int32
     {% end %}

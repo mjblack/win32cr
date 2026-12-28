@@ -113,22 +113,26 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionAnimationVtable,
-    query_interface : Proc(IDCompositionAnimation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionAnimation*, UInt32),
-    release : Proc(IDCompositionAnimation*, UInt32),
-    reset : Proc(IDCompositionAnimation*, Win32cr::Foundation::HRESULT),
-    set_absolute_begin_time : Proc(IDCompositionAnimation*, Int64, Win32cr::Foundation::HRESULT),
-    add_cubic : Proc(IDCompositionAnimation*, Float64, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    add_sinusoidal : Proc(IDCompositionAnimation*, Float64, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT),
-    add_repeat : Proc(IDCompositionAnimation*, Float64, Float64, Win32cr::Foundation::HRESULT),
-    end__ : Proc(IDCompositionAnimation*, Float64, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionAnimationVtable
+    getter query_interface : Proc(IDCompositionAnimation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionAnimation*, UInt32)
+    getter release : Proc(IDCompositionAnimation*, UInt32)
+    getter reset : Proc(IDCompositionAnimation*, Win32cr::Foundation::HRESULT)
+    getter set_absolute_begin_time : Proc(IDCompositionAnimation*, Int64, Win32cr::Foundation::HRESULT)
+    getter add_cubic : Proc(IDCompositionAnimation*, Float64, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter add_sinusoidal : Proc(IDCompositionAnimation*, Float64, Float32, Float32, Float32, Float32, Win32cr::Foundation::HRESULT)
+    getter add_repeat : Proc(IDCompositionAnimation*, Float64, Float64, Win32cr::Foundation::HRESULT)
+    getter end__ : Proc(IDCompositionAnimation*, Float64, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reset, @set_absolute_begin_time, @add_cubic, @add_sinusoidal, @add_repeat, @end__)
+    end
+  end
 
   @[Extern]
-  record IDCompositionAnimation, lpVtbl : IDCompositionAnimationVtable* do
+  struct IDCompositionAnimation
     GUID = LibC::GUID.new(0xcbfd91d9_u32, 0x51b2_u16, 0x45e4_u16, StaticArray[0xb3_u8, 0xde_u8, 0xd1_u8, 0x9c_u8, 0xcf_u8, 0xb8_u8, 0x63_u8, 0xc5_u8])
+    getter lpVtbl : IDCompositionAnimationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionAnimation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -160,40 +164,44 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDeviceVtable,
-    query_interface : Proc(IDCompositionDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDevice*, UInt32),
-    release : Proc(IDCompositionDevice*, UInt32),
-    commit : Proc(IDCompositionDevice*, Win32cr::Foundation::HRESULT),
-    wait_for_commit_completion : Proc(IDCompositionDevice*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDCompositionDevice*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    create_target_for_hwnd : Proc(IDCompositionDevice*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_visual : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDCompositionDevice*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_virtual_surface : Proc(IDCompositionDevice*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_from_handle : Proc(IDCompositionDevice*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_from_hwnd : Proc(IDCompositionDevice*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_skew_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform_group : Proc(IDCompositionDevice*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform3_d : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform3_d : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform3_d : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform3_d : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform3_d_group : Proc(IDCompositionDevice*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_effect_group : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_rectangle_clip : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_animation : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT),
-    check_device_state : Proc(IDCompositionDevice*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDeviceVtable
+    getter query_interface : Proc(IDCompositionDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDevice*, UInt32)
+    getter release : Proc(IDCompositionDevice*, UInt32)
+    getter commit : Proc(IDCompositionDevice*, Win32cr::Foundation::HRESULT)
+    getter wait_for_commit_completion : Proc(IDCompositionDevice*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDCompositionDevice*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter create_target_for_hwnd : Proc(IDCompositionDevice*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_visual : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDCompositionDevice*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_virtual_surface : Proc(IDCompositionDevice*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_from_handle : Proc(IDCompositionDevice*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_from_hwnd : Proc(IDCompositionDevice*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_skew_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform_group : Proc(IDCompositionDevice*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform3_d : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform3_d : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform3_d : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform3_d : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform3_d_group : Proc(IDCompositionDevice*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect_group : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rectangle_clip : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_animation : Proc(IDCompositionDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_device_state : Proc(IDCompositionDevice*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @wait_for_commit_completion, @get_frame_statistics, @create_target_for_hwnd, @create_visual, @create_surface, @create_virtual_surface, @create_surface_from_handle, @create_surface_from_hwnd, @create_translate_transform, @create_scale_transform, @create_rotate_transform, @create_skew_transform, @create_matrix_transform, @create_transform_group, @create_translate_transform3_d, @create_scale_transform3_d, @create_rotate_transform3_d, @create_matrix_transform3_d, @create_transform3_d_group, @create_effect_group, @create_rectangle_clip, @create_animation, @check_device_state)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDevice, lpVtbl : IDCompositionDeviceVtable* do
+  struct IDCompositionDevice
     GUID = LibC::GUID.new(0xc37ea93a_u32, 0xe7aa_u16, 0x450d_u16, StaticArray[0xb1_u8, 0x6f_u8, 0x97_u8, 0x46_u8, 0xcb_u8, 0x4_u8, 0x7_u8, 0xf3_u8])
+    getter lpVtbl : IDCompositionDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -279,17 +287,21 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionTargetVtable,
-    query_interface : Proc(IDCompositionTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionTarget*, UInt32),
-    release : Proc(IDCompositionTarget*, UInt32),
-    set_root : Proc(IDCompositionTarget*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionTargetVtable
+    getter query_interface : Proc(IDCompositionTarget*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionTarget*, UInt32)
+    getter release : Proc(IDCompositionTarget*, UInt32)
+    getter set_root : Proc(IDCompositionTarget*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_root)
+    end
+  end
 
   @[Extern]
-  record IDCompositionTarget, lpVtbl : IDCompositionTargetVtable* do
+  struct IDCompositionTarget
     GUID = LibC::GUID.new(0xeacdd04c_u32, 0x117e_u16, 0x4e17_u16, StaticArray[0x88_u8, 0xf4_u8, 0xd1_u8, 0xb1_u8, 0x2b_u8, 0xe_u8, 0x3d_u8, 0x89_u8])
+    getter lpVtbl : IDCompositionTargetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionTarget*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -306,33 +318,37 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionVisualVtable,
-    query_interface : Proc(IDCompositionVisual*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionVisual*, UInt32),
-    release : Proc(IDCompositionVisual*, UInt32),
-    set_offset_x_1 : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_x_2 : Proc(IDCompositionVisual*, Float32, Win32cr::Foundation::HRESULT),
-    set_offset_y_1 : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_y_2 : Proc(IDCompositionVisual*, Float32, Win32cr::Foundation::HRESULT),
-    set_transform_1 : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform_2 : Proc(IDCompositionVisual*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_transform_parent : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT),
-    set_effect : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT),
-    set_bitmap_interpolation_mode : Proc(IDCompositionVisual*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BITMAP_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT),
-    set_border_mode : Proc(IDCompositionVisual*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BORDER_MODE, Win32cr::Foundation::HRESULT),
-    set_clip_1 : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT),
-    set_clip_2 : Proc(IDCompositionVisual*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT),
-    add_visual : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    remove_visual : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_visuals : Proc(IDCompositionVisual*, Win32cr::Foundation::HRESULT),
-    set_composite_mode : Proc(IDCompositionVisual*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionVisualVtable
+    getter query_interface : Proc(IDCompositionVisual*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionVisual*, UInt32)
+    getter release : Proc(IDCompositionVisual*, UInt32)
+    getter set_offset_x_1 : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_x_2 : Proc(IDCompositionVisual*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_1 : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_2 : Proc(IDCompositionVisual*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_transform_1 : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform_2 : Proc(IDCompositionVisual*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_transform_parent : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_effect : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bitmap_interpolation_mode : Proc(IDCompositionVisual*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BITMAP_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT)
+    getter set_border_mode : Proc(IDCompositionVisual*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BORDER_MODE, Win32cr::Foundation::HRESULT)
+    getter set_clip_1 : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_clip_2 : Proc(IDCompositionVisual*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_visual : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_visual : Proc(IDCompositionVisual*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_visuals : Proc(IDCompositionVisual*, Win32cr::Foundation::HRESULT)
+    getter set_composite_mode : Proc(IDCompositionVisual*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_offset_x_1, @set_offset_x_2, @set_offset_y_1, @set_offset_y_2, @set_transform_1, @set_transform_2, @set_transform_parent, @set_effect, @set_bitmap_interpolation_mode, @set_border_mode, @set_clip_1, @set_clip_2, @set_content, @add_visual, @remove_visual, @remove_all_visuals, @set_composite_mode)
+    end
+  end
 
   @[Extern]
-  record IDCompositionVisual, lpVtbl : IDCompositionVisualVtable* do
+  struct IDCompositionVisual
     GUID = LibC::GUID.new(0x4d93059d_u32, 0x97b_u16, 0x4651_u16, StaticArray[0x9a_u8, 0x60_u8, 0xf0_u8, 0xf2_u8, 0x51_u8, 0x16_u8, 0xe2_u8, 0xf3_u8])
+    getter lpVtbl : IDCompositionVisualVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionVisual*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -397,16 +413,20 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionEffectVtable,
-    query_interface : Proc(IDCompositionEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionEffect*, UInt32),
-    release : Proc(IDCompositionEffect*, UInt32)
-
+  struct IDCompositionEffectVtable
+    getter query_interface : Proc(IDCompositionEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionEffect*, UInt32)
+    getter release : Proc(IDCompositionEffect*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IDCompositionEffect, lpVtbl : IDCompositionEffectVtable* do
+  struct IDCompositionEffect
     GUID = LibC::GUID.new(0xec81b08f_u32, 0xbfcb_u16, 0x4e8d_u16, StaticArray[0xb1_u8, 0x93_u8, 0xa9_u8, 0x15_u8, 0x58_u8, 0x79_u8, 0x99_u8, 0xe8_u8])
+    getter lpVtbl : IDCompositionEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -420,16 +440,20 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionTransform3DVtable,
-    query_interface : Proc(IDCompositionTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionTransform3D*, UInt32),
-    release : Proc(IDCompositionTransform3D*, UInt32)
-
+  struct IDCompositionTransform3DVtable
+    getter query_interface : Proc(IDCompositionTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionTransform3D*, UInt32)
+    getter release : Proc(IDCompositionTransform3D*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IDCompositionTransform3D, lpVtbl : IDCompositionTransform3DVtable* do
+  struct IDCompositionTransform3D
     GUID = LibC::GUID.new(0x71185722_u32, 0x246b_u16, 0x41f2_u16, StaticArray[0xaa_u8, 0xd1_u8, 0x4_u8, 0x43_u8, 0xf7_u8, 0xf4_u8, 0xbf_u8, 0xc2_u8])
+    getter lpVtbl : IDCompositionTransform3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionTransform3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -443,16 +467,20 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionTransformVtable,
-    query_interface : Proc(IDCompositionTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionTransform*, UInt32),
-    release : Proc(IDCompositionTransform*, UInt32)
-
+  struct IDCompositionTransformVtable
+    getter query_interface : Proc(IDCompositionTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionTransform*, UInt32)
+    getter release : Proc(IDCompositionTransform*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IDCompositionTransform, lpVtbl : IDCompositionTransformVtable* do
+  struct IDCompositionTransform
     GUID = LibC::GUID.new(0xfd55faa7_u32, 0x37e0_u16, 0x4c20_u16, StaticArray[0x95_u8, 0xd2_u8, 0x9b_u8, 0xe4_u8, 0x5b_u8, 0xc3_u8, 0x3f_u8, 0x55_u8])
+    getter lpVtbl : IDCompositionTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -466,20 +494,24 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionTranslateTransformVtable,
-    query_interface : Proc(IDCompositionTranslateTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionTranslateTransform*, UInt32),
-    release : Proc(IDCompositionTranslateTransform*, UInt32),
-    set_offset_x_1 : Proc(IDCompositionTranslateTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_x_2 : Proc(IDCompositionTranslateTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_offset_y_1 : Proc(IDCompositionTranslateTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_y_2 : Proc(IDCompositionTranslateTransform*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionTranslateTransformVtable
+    getter query_interface : Proc(IDCompositionTranslateTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionTranslateTransform*, UInt32)
+    getter release : Proc(IDCompositionTranslateTransform*, UInt32)
+    getter set_offset_x_1 : Proc(IDCompositionTranslateTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_x_2 : Proc(IDCompositionTranslateTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_1 : Proc(IDCompositionTranslateTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_2 : Proc(IDCompositionTranslateTransform*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_offset_x_1, @set_offset_x_2, @set_offset_y_1, @set_offset_y_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionTranslateTransform, lpVtbl : IDCompositionTranslateTransformVtable* do
+  struct IDCompositionTranslateTransform
     GUID = LibC::GUID.new(0x6791122_u32, 0xc6f0_u16, 0x417d_u16, StaticArray[0x83_u8, 0x23_u8, 0x26_u8, 0x9e_u8, 0x98_u8, 0x7f_u8, 0x59_u8, 0x54_u8])
+    getter lpVtbl : IDCompositionTranslateTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionTranslateTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -505,24 +537,28 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionScaleTransformVtable,
-    query_interface : Proc(IDCompositionScaleTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionScaleTransform*, UInt32),
-    release : Proc(IDCompositionScaleTransform*, UInt32),
-    set_scale_x_1 : Proc(IDCompositionScaleTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_scale_x_2 : Proc(IDCompositionScaleTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_scale_y_1 : Proc(IDCompositionScaleTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_scale_y_2 : Proc(IDCompositionScaleTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_x_1 : Proc(IDCompositionScaleTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_x_2 : Proc(IDCompositionScaleTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_y_1 : Proc(IDCompositionScaleTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_y_2 : Proc(IDCompositionScaleTransform*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionScaleTransformVtable
+    getter query_interface : Proc(IDCompositionScaleTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionScaleTransform*, UInt32)
+    getter release : Proc(IDCompositionScaleTransform*, UInt32)
+    getter set_scale_x_1 : Proc(IDCompositionScaleTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_scale_x_2 : Proc(IDCompositionScaleTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_scale_y_1 : Proc(IDCompositionScaleTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_scale_y_2 : Proc(IDCompositionScaleTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_x_1 : Proc(IDCompositionScaleTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_x_2 : Proc(IDCompositionScaleTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_y_1 : Proc(IDCompositionScaleTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_y_2 : Proc(IDCompositionScaleTransform*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_scale_x_1, @set_scale_x_2, @set_scale_y_1, @set_scale_y_2, @set_center_x_1, @set_center_x_2, @set_center_y_1, @set_center_y_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionScaleTransform, lpVtbl : IDCompositionScaleTransformVtable* do
+  struct IDCompositionScaleTransform
     GUID = LibC::GUID.new(0x71fde914_u32, 0x40ef_u16, 0x45ef_u16, StaticArray[0xbd_u8, 0x51_u8, 0x68_u8, 0xb0_u8, 0x37_u8, 0xc3_u8, 0x39_u8, 0xf9_u8])
+    getter lpVtbl : IDCompositionScaleTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionScaleTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -560,22 +596,26 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionRotateTransformVtable,
-    query_interface : Proc(IDCompositionRotateTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionRotateTransform*, UInt32),
-    release : Proc(IDCompositionRotateTransform*, UInt32),
-    set_angle_1 : Proc(IDCompositionRotateTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_angle_2 : Proc(IDCompositionRotateTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_x_1 : Proc(IDCompositionRotateTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_x_2 : Proc(IDCompositionRotateTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_y_1 : Proc(IDCompositionRotateTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_y_2 : Proc(IDCompositionRotateTransform*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionRotateTransformVtable
+    getter query_interface : Proc(IDCompositionRotateTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionRotateTransform*, UInt32)
+    getter release : Proc(IDCompositionRotateTransform*, UInt32)
+    getter set_angle_1 : Proc(IDCompositionRotateTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_angle_2 : Proc(IDCompositionRotateTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_x_1 : Proc(IDCompositionRotateTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_x_2 : Proc(IDCompositionRotateTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_y_1 : Proc(IDCompositionRotateTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_y_2 : Proc(IDCompositionRotateTransform*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_angle_1, @set_angle_2, @set_center_x_1, @set_center_x_2, @set_center_y_1, @set_center_y_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionRotateTransform, lpVtbl : IDCompositionRotateTransformVtable* do
+  struct IDCompositionRotateTransform
     GUID = LibC::GUID.new(0x641ed83c_u32, 0xae96_u16, 0x46c5_u16, StaticArray[0x90_u8, 0xdc_u8, 0x32_u8, 0x77_u8, 0x4c_u8, 0xc5_u8, 0xc6_u8, 0xd5_u8])
+    getter lpVtbl : IDCompositionRotateTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionRotateTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -607,24 +647,28 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionSkewTransformVtable,
-    query_interface : Proc(IDCompositionSkewTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionSkewTransform*, UInt32),
-    release : Proc(IDCompositionSkewTransform*, UInt32),
-    set_angle_x_1 : Proc(IDCompositionSkewTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_angle_x_2 : Proc(IDCompositionSkewTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_angle_y_1 : Proc(IDCompositionSkewTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_angle_y_2 : Proc(IDCompositionSkewTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_x_1 : Proc(IDCompositionSkewTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_x_2 : Proc(IDCompositionSkewTransform*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_y_1 : Proc(IDCompositionSkewTransform*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_y_2 : Proc(IDCompositionSkewTransform*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionSkewTransformVtable
+    getter query_interface : Proc(IDCompositionSkewTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionSkewTransform*, UInt32)
+    getter release : Proc(IDCompositionSkewTransform*, UInt32)
+    getter set_angle_x_1 : Proc(IDCompositionSkewTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_angle_x_2 : Proc(IDCompositionSkewTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_angle_y_1 : Proc(IDCompositionSkewTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_angle_y_2 : Proc(IDCompositionSkewTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_x_1 : Proc(IDCompositionSkewTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_x_2 : Proc(IDCompositionSkewTransform*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_y_1 : Proc(IDCompositionSkewTransform*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_y_2 : Proc(IDCompositionSkewTransform*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_angle_x_1, @set_angle_x_2, @set_angle_y_1, @set_angle_y_2, @set_center_x_1, @set_center_x_2, @set_center_y_1, @set_center_y_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionSkewTransform, lpVtbl : IDCompositionSkewTransformVtable* do
+  struct IDCompositionSkewTransform
     GUID = LibC::GUID.new(0xe57aa735_u32, 0xdcdb_u16, 0x4c72_u16, StaticArray[0x9c_u8, 0x61_u8, 0x5_u8, 0x91_u8, 0xf5_u8, 0x88_u8, 0x89_u8, 0xee_u8])
+    getter lpVtbl : IDCompositionSkewTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionSkewTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -662,19 +706,23 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionMatrixTransformVtable,
-    query_interface : Proc(IDCompositionMatrixTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionMatrixTransform*, UInt32),
-    release : Proc(IDCompositionMatrixTransform*, UInt32),
-    set_matrix : Proc(IDCompositionMatrixTransform*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_matrix_element_1 : Proc(IDCompositionMatrixTransform*, Int32, Int32, Void*, Win32cr::Foundation::HRESULT),
-    set_matrix_element_2 : Proc(IDCompositionMatrixTransform*, Int32, Int32, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionMatrixTransformVtable
+    getter query_interface : Proc(IDCompositionMatrixTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionMatrixTransform*, UInt32)
+    getter release : Proc(IDCompositionMatrixTransform*, UInt32)
+    getter set_matrix : Proc(IDCompositionMatrixTransform*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_matrix_element_1 : Proc(IDCompositionMatrixTransform*, Int32, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_matrix_element_2 : Proc(IDCompositionMatrixTransform*, Int32, Int32, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_matrix, @set_matrix_element_1, @set_matrix_element_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionMatrixTransform, lpVtbl : IDCompositionMatrixTransformVtable* do
+  struct IDCompositionMatrixTransform
     GUID = LibC::GUID.new(0x16cdff07_u32, 0xc503_u16, 0x419c_u16, StaticArray[0x83_u8, 0xf2_u8, 0x9_u8, 0x65_u8, 0xc7_u8, 0xaf_u8, 0x1f_u8, 0xa6_u8])
+    getter lpVtbl : IDCompositionMatrixTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionMatrixTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -697,19 +745,23 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionEffectGroupVtable,
-    query_interface : Proc(IDCompositionEffectGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionEffectGroup*, UInt32),
-    release : Proc(IDCompositionEffectGroup*, UInt32),
-    set_opacity_1 : Proc(IDCompositionEffectGroup*, Void*, Win32cr::Foundation::HRESULT),
-    set_opacity_2 : Proc(IDCompositionEffectGroup*, Float32, Win32cr::Foundation::HRESULT),
-    set_transform3_d : Proc(IDCompositionEffectGroup*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionEffectGroupVtable
+    getter query_interface : Proc(IDCompositionEffectGroup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionEffectGroup*, UInt32)
+    getter release : Proc(IDCompositionEffectGroup*, UInt32)
+    getter set_opacity_1 : Proc(IDCompositionEffectGroup*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_opacity_2 : Proc(IDCompositionEffectGroup*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_transform3_d : Proc(IDCompositionEffectGroup*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_opacity_1, @set_opacity_2, @set_transform3_d)
+    end
+  end
 
   @[Extern]
-  record IDCompositionEffectGroup, lpVtbl : IDCompositionEffectGroupVtable* do
+  struct IDCompositionEffectGroup
     GUID = LibC::GUID.new(0xa7929a74_u32, 0xe6b2_u16, 0x4bd6_u16, StaticArray[0x8b_u8, 0x95_u8, 0x40_u8, 0x40_u8, 0x11_u8, 0x9c_u8, 0xa3_u8, 0x4d_u8])
+    getter lpVtbl : IDCompositionEffectGroupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionEffectGroup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -732,22 +784,26 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionTranslateTransform3DVtable,
-    query_interface : Proc(IDCompositionTranslateTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionTranslateTransform3D*, UInt32),
-    release : Proc(IDCompositionTranslateTransform3D*, UInt32),
-    set_offset_x_1 : Proc(IDCompositionTranslateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_x_2 : Proc(IDCompositionTranslateTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_offset_y_1 : Proc(IDCompositionTranslateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_y_2 : Proc(IDCompositionTranslateTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_offset_z_1 : Proc(IDCompositionTranslateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_z_2 : Proc(IDCompositionTranslateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionTranslateTransform3DVtable
+    getter query_interface : Proc(IDCompositionTranslateTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionTranslateTransform3D*, UInt32)
+    getter release : Proc(IDCompositionTranslateTransform3D*, UInt32)
+    getter set_offset_x_1 : Proc(IDCompositionTranslateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_x_2 : Proc(IDCompositionTranslateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_1 : Proc(IDCompositionTranslateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_2 : Proc(IDCompositionTranslateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_offset_z_1 : Proc(IDCompositionTranslateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_z_2 : Proc(IDCompositionTranslateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_offset_x_1, @set_offset_x_2, @set_offset_y_1, @set_offset_y_2, @set_offset_z_1, @set_offset_z_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionTranslateTransform3D, lpVtbl : IDCompositionTranslateTransform3DVtable* do
+  struct IDCompositionTranslateTransform3D
     GUID = LibC::GUID.new(0x91636d4b_u32, 0x9ba1_u16, 0x4532_u16, StaticArray[0xaa_u8, 0xf7_u8, 0xe3_u8, 0x34_u8, 0x49_u8, 0x94_u8, 0xd7_u8, 0x88_u8])
+    getter lpVtbl : IDCompositionTranslateTransform3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionTranslateTransform3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -779,28 +835,32 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionScaleTransform3DVtable,
-    query_interface : Proc(IDCompositionScaleTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionScaleTransform3D*, UInt32),
-    release : Proc(IDCompositionScaleTransform3D*, UInt32),
-    set_scale_x_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_scale_x_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_scale_y_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_scale_y_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_scale_z_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_scale_z_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_x_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_x_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_y_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_y_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_z_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_z_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionScaleTransform3DVtable
+    getter query_interface : Proc(IDCompositionScaleTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionScaleTransform3D*, UInt32)
+    getter release : Proc(IDCompositionScaleTransform3D*, UInt32)
+    getter set_scale_x_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_scale_x_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_scale_y_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_scale_y_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_scale_z_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_scale_z_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_x_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_x_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_y_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_y_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_z_1 : Proc(IDCompositionScaleTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_z_2 : Proc(IDCompositionScaleTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_scale_x_1, @set_scale_x_2, @set_scale_y_1, @set_scale_y_2, @set_scale_z_1, @set_scale_z_2, @set_center_x_1, @set_center_x_2, @set_center_y_1, @set_center_y_2, @set_center_z_1, @set_center_z_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionScaleTransform3D, lpVtbl : IDCompositionScaleTransform3DVtable* do
+  struct IDCompositionScaleTransform3D
     GUID = LibC::GUID.new(0x2a9e9ead_u32, 0x364b_u16, 0x4b15_u16, StaticArray[0xa7_u8, 0xc4_u8, 0xa1_u8, 0x99_u8, 0x7f_u8, 0x78_u8, 0xb3_u8, 0x89_u8])
+    getter lpVtbl : IDCompositionScaleTransform3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionScaleTransform3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -850,30 +910,34 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionRotateTransform3DVtable,
-    query_interface : Proc(IDCompositionRotateTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionRotateTransform3D*, UInt32),
-    release : Proc(IDCompositionRotateTransform3D*, UInt32),
-    set_angle_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_angle_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_axis_x_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_axis_x_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_axis_y_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_axis_y_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_axis_z_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_axis_z_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_x_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_x_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_y_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_y_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT),
-    set_center_z_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT),
-    set_center_z_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionRotateTransform3DVtable
+    getter query_interface : Proc(IDCompositionRotateTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionRotateTransform3D*, UInt32)
+    getter release : Proc(IDCompositionRotateTransform3D*, UInt32)
+    getter set_angle_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_angle_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_axis_x_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_axis_x_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_axis_y_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_axis_y_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_axis_z_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_axis_z_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_x_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_x_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_y_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_y_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_center_z_1 : Proc(IDCompositionRotateTransform3D*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_center_z_2 : Proc(IDCompositionRotateTransform3D*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_angle_1, @set_angle_2, @set_axis_x_1, @set_axis_x_2, @set_axis_y_1, @set_axis_y_2, @set_axis_z_1, @set_axis_z_2, @set_center_x_1, @set_center_x_2, @set_center_y_1, @set_center_y_2, @set_center_z_1, @set_center_z_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionRotateTransform3D, lpVtbl : IDCompositionRotateTransform3DVtable* do
+  struct IDCompositionRotateTransform3D
     GUID = LibC::GUID.new(0xd8f5b23f_u32, 0xd429_u16, 0x4a91_u16, StaticArray[0xb5_u8, 0x5a_u8, 0xd2_u8, 0xf4_u8, 0x5f_u8, 0xd7_u8, 0x5b_u8, 0x18_u8])
+    getter lpVtbl : IDCompositionRotateTransform3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionRotateTransform3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -929,19 +993,23 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionMatrixTransform3DVtable,
-    query_interface : Proc(IDCompositionMatrixTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionMatrixTransform3D*, UInt32),
-    release : Proc(IDCompositionMatrixTransform3D*, UInt32),
-    set_matrix : Proc(IDCompositionMatrixTransform3D*, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT),
-    set_matrix_element_1 : Proc(IDCompositionMatrixTransform3D*, Int32, Int32, Void*, Win32cr::Foundation::HRESULT),
-    set_matrix_element_2 : Proc(IDCompositionMatrixTransform3D*, Int32, Int32, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionMatrixTransform3DVtable
+    getter query_interface : Proc(IDCompositionMatrixTransform3D*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionMatrixTransform3D*, UInt32)
+    getter release : Proc(IDCompositionMatrixTransform3D*, UInt32)
+    getter set_matrix : Proc(IDCompositionMatrixTransform3D*, Win32cr::Graphics::Direct3D::D3DMATRIX*, Win32cr::Foundation::HRESULT)
+    getter set_matrix_element_1 : Proc(IDCompositionMatrixTransform3D*, Int32, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_matrix_element_2 : Proc(IDCompositionMatrixTransform3D*, Int32, Int32, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_matrix, @set_matrix_element_1, @set_matrix_element_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionMatrixTransform3D, lpVtbl : IDCompositionMatrixTransform3DVtable* do
+  struct IDCompositionMatrixTransform3D
     GUID = LibC::GUID.new(0x4b3363f0_u32, 0x643b_u16, 0x41b7_u16, StaticArray[0xb6_u8, 0xe0_u8, 0xcc_u8, 0xf2_u8, 0x2d_u8, 0x34_u8, 0x46_u8, 0x7c_u8])
+    getter lpVtbl : IDCompositionMatrixTransform3DVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionMatrixTransform3D*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -964,16 +1032,20 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionClipVtable,
-    query_interface : Proc(IDCompositionClip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionClip*, UInt32),
-    release : Proc(IDCompositionClip*, UInt32)
-
+  struct IDCompositionClipVtable
+    getter query_interface : Proc(IDCompositionClip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionClip*, UInt32)
+    getter release : Proc(IDCompositionClip*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IDCompositionClip, lpVtbl : IDCompositionClipVtable* do
+  struct IDCompositionClip
     GUID = LibC::GUID.new(0x64ac3703_u32, 0x9d3f_u16, 0x45ec_u16, StaticArray[0xa1_u8, 0x9_u8, 0x7c_u8, 0xac_u8, 0xe_u8, 0x7a_u8, 0x13_u8, 0xa7_u8])
+    getter lpVtbl : IDCompositionClipVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionClip*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -987,40 +1059,44 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionRectangleClipVtable,
-    query_interface : Proc(IDCompositionRectangleClip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionRectangleClip*, UInt32),
-    release : Proc(IDCompositionRectangleClip*, UInt32),
-    set_left_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_left_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_top_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_top_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_right_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_right_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_bottom_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_bottom_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_top_left_radius_x_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_top_left_radius_x_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_top_left_radius_y_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_top_left_radius_y_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_top_right_radius_x_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_top_right_radius_x_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_top_right_radius_y_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_top_right_radius_y_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_bottom_left_radius_x_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_bottom_left_radius_x_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_bottom_left_radius_y_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_bottom_left_radius_y_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_bottom_right_radius_x_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_bottom_right_radius_x_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT),
-    set_bottom_right_radius_y_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT),
-    set_bottom_right_radius_y_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionRectangleClipVtable
+    getter query_interface : Proc(IDCompositionRectangleClip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionRectangleClip*, UInt32)
+    getter release : Proc(IDCompositionRectangleClip*, UInt32)
+    getter set_left_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_left_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_top_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_top_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_right_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_right_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_bottom_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bottom_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_top_left_radius_x_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_top_left_radius_x_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_top_left_radius_y_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_top_left_radius_y_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_top_right_radius_x_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_top_right_radius_x_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_top_right_radius_y_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_top_right_radius_y_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_bottom_left_radius_x_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bottom_left_radius_x_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_bottom_left_radius_y_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bottom_left_radius_y_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_bottom_right_radius_x_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bottom_right_radius_x_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_bottom_right_radius_y_1 : Proc(IDCompositionRectangleClip*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bottom_right_radius_y_2 : Proc(IDCompositionRectangleClip*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_left_1, @set_left_2, @set_top_1, @set_top_2, @set_right_1, @set_right_2, @set_bottom_1, @set_bottom_2, @set_top_left_radius_x_1, @set_top_left_radius_x_2, @set_top_left_radius_y_1, @set_top_left_radius_y_2, @set_top_right_radius_x_1, @set_top_right_radius_x_2, @set_top_right_radius_y_1, @set_top_right_radius_y_2, @set_bottom_left_radius_x_1, @set_bottom_left_radius_x_2, @set_bottom_left_radius_y_1, @set_bottom_left_radius_y_2, @set_bottom_right_radius_x_1, @set_bottom_right_radius_x_2, @set_bottom_right_radius_y_1, @set_bottom_right_radius_y_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionRectangleClip, lpVtbl : IDCompositionRectangleClipVtable* do
+  struct IDCompositionRectangleClip
     GUID = LibC::GUID.new(0x9842ad7d_u32, 0xd9cf_u16, 0x4908_u16, StaticArray[0xae_u8, 0xd7_u8, 0x48_u8, 0xb5_u8, 0x1d_u8, 0xa5_u8, 0xe7_u8, 0xc2_u8])
+    getter lpVtbl : IDCompositionRectangleClipVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionRectangleClip*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1106,21 +1182,25 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionSurfaceVtable,
-    query_interface : Proc(IDCompositionSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionSurface*, UInt32),
-    release : Proc(IDCompositionSurface*, UInt32),
-    begin_draw : Proc(IDCompositionSurface*, Win32cr::Foundation::RECT*, LibC::GUID*, Void**, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(IDCompositionSurface*, Win32cr::Foundation::HRESULT),
-    suspend_draw : Proc(IDCompositionSurface*, Win32cr::Foundation::HRESULT),
-    resume_draw : Proc(IDCompositionSurface*, Win32cr::Foundation::HRESULT),
-    scroll : Proc(IDCompositionSurface*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionSurfaceVtable
+    getter query_interface : Proc(IDCompositionSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionSurface*, UInt32)
+    getter release : Proc(IDCompositionSurface*, UInt32)
+    getter begin_draw : Proc(IDCompositionSurface*, Win32cr::Foundation::RECT*, LibC::GUID*, Void**, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(IDCompositionSurface*, Win32cr::Foundation::HRESULT)
+    getter suspend_draw : Proc(IDCompositionSurface*, Win32cr::Foundation::HRESULT)
+    getter resume_draw : Proc(IDCompositionSurface*, Win32cr::Foundation::HRESULT)
+    getter scroll : Proc(IDCompositionSurface*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @suspend_draw, @resume_draw, @scroll)
+    end
+  end
 
   @[Extern]
-  record IDCompositionSurface, lpVtbl : IDCompositionSurfaceVtable* do
+  struct IDCompositionSurface
     GUID = LibC::GUID.new(0xbb8a4953_u32, 0x2c99_u16, 0x4f5a_u16, StaticArray[0x96_u8, 0xf5_u8, 0x48_u8, 0x19_u8, 0x2_u8, 0x7f_u8, 0xa3_u8, 0xac_u8])
+    getter lpVtbl : IDCompositionSurfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionSurface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1149,23 +1229,27 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionVirtualSurfaceVtable,
-    query_interface : Proc(IDCompositionVirtualSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionVirtualSurface*, UInt32),
-    release : Proc(IDCompositionVirtualSurface*, UInt32),
-    begin_draw : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::RECT*, LibC::GUID*, Void**, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT),
-    end_draw : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::HRESULT),
-    suspend_draw : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::HRESULT),
-    resume_draw : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::HRESULT),
-    scroll : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    resize : Proc(IDCompositionVirtualSurface*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    trim : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionVirtualSurfaceVtable
+    getter query_interface : Proc(IDCompositionVirtualSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionVirtualSurface*, UInt32)
+    getter release : Proc(IDCompositionVirtualSurface*, UInt32)
+    getter begin_draw : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::RECT*, LibC::GUID*, Void**, Win32cr::Foundation::POINT*, Win32cr::Foundation::HRESULT)
+    getter end_draw : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::HRESULT)
+    getter suspend_draw : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::HRESULT)
+    getter resume_draw : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::HRESULT)
+    getter scroll : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter resize : Proc(IDCompositionVirtualSurface*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter trim : Proc(IDCompositionVirtualSurface*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_draw, @end_draw, @suspend_draw, @resume_draw, @scroll, @resize, @trim)
+    end
+  end
 
   @[Extern]
-  record IDCompositionVirtualSurface, lpVtbl : IDCompositionVirtualSurfaceVtable* do
+  struct IDCompositionVirtualSurface
     GUID = LibC::GUID.new(0xae471c51_u32, 0x5f53_u16, 0x4a24_u16, StaticArray[0x8d_u8, 0x3e_u8, 0xd0_u8, 0xc3_u8, 0x9c_u8, 0x30_u8, 0xb3_u8, 0xf0_u8])
+    getter lpVtbl : IDCompositionVirtualSurfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionVirtualSurface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1200,37 +1284,41 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDevice2Vtable,
-    query_interface : Proc(IDCompositionDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDevice2*, UInt32),
-    release : Proc(IDCompositionDevice2*, UInt32),
-    commit : Proc(IDCompositionDevice2*, Win32cr::Foundation::HRESULT),
-    wait_for_commit_completion : Proc(IDCompositionDevice2*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDCompositionDevice2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    create_visual : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_factory : Proc(IDCompositionDevice2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDCompositionDevice2*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_virtual_surface : Proc(IDCompositionDevice2*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_skew_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform_group : Proc(IDCompositionDevice2*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform3_d : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform3_d : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform3_d : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform3_d : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform3_d_group : Proc(IDCompositionDevice2*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_effect_group : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_rectangle_clip : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT),
-    create_animation : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDevice2Vtable
+    getter query_interface : Proc(IDCompositionDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDevice2*, UInt32)
+    getter release : Proc(IDCompositionDevice2*, UInt32)
+    getter commit : Proc(IDCompositionDevice2*, Win32cr::Foundation::HRESULT)
+    getter wait_for_commit_completion : Proc(IDCompositionDevice2*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDCompositionDevice2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter create_visual : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_factory : Proc(IDCompositionDevice2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDCompositionDevice2*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_virtual_surface : Proc(IDCompositionDevice2*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_skew_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform_group : Proc(IDCompositionDevice2*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform3_d : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform3_d : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform3_d : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform3_d : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform3_d_group : Proc(IDCompositionDevice2*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect_group : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rectangle_clip : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_animation : Proc(IDCompositionDevice2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @wait_for_commit_completion, @get_frame_statistics, @create_visual, @create_surface_factory, @create_surface, @create_virtual_surface, @create_translate_transform, @create_scale_transform, @create_rotate_transform, @create_skew_transform, @create_matrix_transform, @create_transform_group, @create_translate_transform3_d, @create_scale_transform3_d, @create_rotate_transform3_d, @create_matrix_transform3_d, @create_transform3_d_group, @create_effect_group, @create_rectangle_clip, @create_animation)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDevice2, lpVtbl : IDCompositionDevice2Vtable* do
+  struct IDCompositionDevice2
     GUID = LibC::GUID.new(0x75f6468d_u32, 0x1b8e_u16, 0x447c_u16, StaticArray[0x9b_u8, 0xc6_u8, 0x75_u8, 0xfe_u8, 0xa8_u8, 0xb_u8, 0x5b_u8, 0x25_u8])
+    getter lpVtbl : IDCompositionDevice2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDevice2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1307,40 +1395,44 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDesktopDeviceVtable,
-    query_interface : Proc(IDCompositionDesktopDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDesktopDevice*, UInt32),
-    release : Proc(IDCompositionDesktopDevice*, UInt32),
-    commit : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HRESULT),
-    wait_for_commit_completion : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDCompositionDesktopDevice*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    create_visual : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_factory : Proc(IDCompositionDesktopDevice*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDCompositionDesktopDevice*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_virtual_surface : Proc(IDCompositionDesktopDevice*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_skew_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform_group : Proc(IDCompositionDesktopDevice*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform3_d : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform3_d : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform3_d : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform3_d : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform3_d_group : Proc(IDCompositionDesktopDevice*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_effect_group : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_rectangle_clip : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_animation : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_target_for_hwnd : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_from_handle : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_from_hwnd : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDesktopDeviceVtable
+    getter query_interface : Proc(IDCompositionDesktopDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDesktopDevice*, UInt32)
+    getter release : Proc(IDCompositionDesktopDevice*, UInt32)
+    getter commit : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HRESULT)
+    getter wait_for_commit_completion : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDCompositionDesktopDevice*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter create_visual : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_factory : Proc(IDCompositionDesktopDevice*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDCompositionDesktopDevice*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_virtual_surface : Proc(IDCompositionDesktopDevice*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_skew_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform_group : Proc(IDCompositionDesktopDevice*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform3_d : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform3_d : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform3_d : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform3_d : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform3_d_group : Proc(IDCompositionDesktopDevice*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect_group : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rectangle_clip : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_animation : Proc(IDCompositionDesktopDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_target_for_hwnd : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_from_handle : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_from_hwnd : Proc(IDCompositionDesktopDevice*, Win32cr::Foundation::HWND, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @wait_for_commit_completion, @get_frame_statistics, @create_visual, @create_surface_factory, @create_surface, @create_virtual_surface, @create_translate_transform, @create_scale_transform, @create_rotate_transform, @create_skew_transform, @create_matrix_transform, @create_transform_group, @create_translate_transform3_d, @create_scale_transform3_d, @create_rotate_transform3_d, @create_matrix_transform3_d, @create_transform3_d_group, @create_effect_group, @create_rectangle_clip, @create_animation, @create_target_for_hwnd, @create_surface_from_handle, @create_surface_from_hwnd)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDesktopDevice, lpVtbl : IDCompositionDesktopDeviceVtable* do
+  struct IDCompositionDesktopDevice
     GUID = LibC::GUID.new(0x5f4633fe_u32, 0x1e08_u16, 0x4cb8_u16, StaticArray[0x8c_u8, 0x75_u8, 0xce_u8, 0x24_u8, 0x33_u8, 0x3f_u8, 0x56_u8, 0x2_u8])
+    getter lpVtbl : IDCompositionDesktopDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDesktopDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1426,18 +1518,22 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDeviceDebugVtable,
-    query_interface : Proc(IDCompositionDeviceDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDeviceDebug*, UInt32),
-    release : Proc(IDCompositionDeviceDebug*, UInt32),
-    enable_debug_counters : Proc(IDCompositionDeviceDebug*, Win32cr::Foundation::HRESULT),
-    disable_debug_counters : Proc(IDCompositionDeviceDebug*, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDeviceDebugVtable
+    getter query_interface : Proc(IDCompositionDeviceDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDeviceDebug*, UInt32)
+    getter release : Proc(IDCompositionDeviceDebug*, UInt32)
+    getter enable_debug_counters : Proc(IDCompositionDeviceDebug*, Win32cr::Foundation::HRESULT)
+    getter disable_debug_counters : Proc(IDCompositionDeviceDebug*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enable_debug_counters, @disable_debug_counters)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDeviceDebug, lpVtbl : IDCompositionDeviceDebugVtable* do
+  struct IDCompositionDeviceDebug
     GUID = LibC::GUID.new(0xa1a3c64a_u32, 0x224f_u16, 0x4a81_u16, StaticArray[0x97_u8, 0x73_u8, 0x4f_u8, 0x3_u8, 0xa8_u8, 0x9d_u8, 0x3c_u8, 0x6c_u8])
+    getter lpVtbl : IDCompositionDeviceDebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDeviceDebug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1457,18 +1553,22 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionSurfaceFactoryVtable,
-    query_interface : Proc(IDCompositionSurfaceFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionSurfaceFactory*, UInt32),
-    release : Proc(IDCompositionSurfaceFactory*, UInt32),
-    create_surface : Proc(IDCompositionSurfaceFactory*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_virtual_surface : Proc(IDCompositionSurfaceFactory*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionSurfaceFactoryVtable
+    getter query_interface : Proc(IDCompositionSurfaceFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionSurfaceFactory*, UInt32)
+    getter release : Proc(IDCompositionSurfaceFactory*, UInt32)
+    getter create_surface : Proc(IDCompositionSurfaceFactory*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_virtual_surface : Proc(IDCompositionSurfaceFactory*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_surface, @create_virtual_surface)
+    end
+  end
 
   @[Extern]
-  record IDCompositionSurfaceFactory, lpVtbl : IDCompositionSurfaceFactoryVtable* do
+  struct IDCompositionSurfaceFactory
     GUID = LibC::GUID.new(0xe334bc12_u32, 0x3937_u16, 0x4e02_u16, StaticArray[0x85_u8, 0xeb_u8, 0xfc_u8, 0xf4_u8, 0xeb_u8, 0x30_u8, 0xd2_u8, 0xc8_u8])
+    getter lpVtbl : IDCompositionSurfaceFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionSurfaceFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1488,35 +1588,39 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionVisual2Vtable,
-    query_interface : Proc(IDCompositionVisual2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionVisual2*, UInt32),
-    release : Proc(IDCompositionVisual2*, UInt32),
-    set_offset_x_1 : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_x_2 : Proc(IDCompositionVisual2*, Float32, Win32cr::Foundation::HRESULT),
-    set_offset_y_1 : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_y_2 : Proc(IDCompositionVisual2*, Float32, Win32cr::Foundation::HRESULT),
-    set_transform_1 : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform_2 : Proc(IDCompositionVisual2*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_transform_parent : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT),
-    set_effect : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT),
-    set_bitmap_interpolation_mode : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BITMAP_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT),
-    set_border_mode : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BORDER_MODE, Win32cr::Foundation::HRESULT),
-    set_clip_1 : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT),
-    set_clip_2 : Proc(IDCompositionVisual2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT),
-    add_visual : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    remove_visual : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_visuals : Proc(IDCompositionVisual2*, Win32cr::Foundation::HRESULT),
-    set_composite_mode : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    set_opacity_mode : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_OPACITY_MODE, Win32cr::Foundation::HRESULT),
-    set_back_face_visibility : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BACKFACE_VISIBILITY, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionVisual2Vtable
+    getter query_interface : Proc(IDCompositionVisual2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionVisual2*, UInt32)
+    getter release : Proc(IDCompositionVisual2*, UInt32)
+    getter set_offset_x_1 : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_x_2 : Proc(IDCompositionVisual2*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_1 : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_2 : Proc(IDCompositionVisual2*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_transform_1 : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform_2 : Proc(IDCompositionVisual2*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_transform_parent : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_effect : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bitmap_interpolation_mode : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BITMAP_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT)
+    getter set_border_mode : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BORDER_MODE, Win32cr::Foundation::HRESULT)
+    getter set_clip_1 : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_clip_2 : Proc(IDCompositionVisual2*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_visual : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_visual : Proc(IDCompositionVisual2*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_visuals : Proc(IDCompositionVisual2*, Win32cr::Foundation::HRESULT)
+    getter set_composite_mode : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mode : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_OPACITY_MODE, Win32cr::Foundation::HRESULT)
+    getter set_back_face_visibility : Proc(IDCompositionVisual2*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BACKFACE_VISIBILITY, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_offset_x_1, @set_offset_x_2, @set_offset_y_1, @set_offset_y_2, @set_transform_1, @set_transform_2, @set_transform_parent, @set_effect, @set_bitmap_interpolation_mode, @set_border_mode, @set_clip_1, @set_clip_2, @set_content, @add_visual, @remove_visual, @remove_all_visuals, @set_composite_mode, @set_opacity_mode, @set_back_face_visibility)
+    end
+  end
 
   @[Extern]
-  record IDCompositionVisual2, lpVtbl : IDCompositionVisual2Vtable* do
+  struct IDCompositionVisual2
     GUID = LibC::GUID.new(0xe8de1639_u32, 0x4331_u16, 0x4b26_u16, StaticArray[0xbc_u8, 0x5f_u8, 0x6a_u8, 0x32_u8, 0x1d_u8, 0x34_u8, 0x7a_u8, 0x85_u8])
+    getter lpVtbl : IDCompositionVisual2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionVisual2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1587,39 +1691,43 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionVisualDebugVtable,
-    query_interface : Proc(IDCompositionVisualDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionVisualDebug*, UInt32),
-    release : Proc(IDCompositionVisualDebug*, UInt32),
-    set_offset_x_1 : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_x_2 : Proc(IDCompositionVisualDebug*, Float32, Win32cr::Foundation::HRESULT),
-    set_offset_y_1 : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_y_2 : Proc(IDCompositionVisualDebug*, Float32, Win32cr::Foundation::HRESULT),
-    set_transform_1 : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform_2 : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_transform_parent : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT),
-    set_effect : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT),
-    set_bitmap_interpolation_mode : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BITMAP_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT),
-    set_border_mode : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BORDER_MODE, Win32cr::Foundation::HRESULT),
-    set_clip_1 : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT),
-    set_clip_2 : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT),
-    add_visual : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    remove_visual : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_visuals : Proc(IDCompositionVisualDebug*, Win32cr::Foundation::HRESULT),
-    set_composite_mode : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    set_opacity_mode : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_OPACITY_MODE, Win32cr::Foundation::HRESULT),
-    set_back_face_visibility : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BACKFACE_VISIBILITY, Win32cr::Foundation::HRESULT),
-    enable_heat_map : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    disable_heat_map : Proc(IDCompositionVisualDebug*, Win32cr::Foundation::HRESULT),
-    enable_redraw_regions : Proc(IDCompositionVisualDebug*, Win32cr::Foundation::HRESULT),
-    disable_redraw_regions : Proc(IDCompositionVisualDebug*, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionVisualDebugVtable
+    getter query_interface : Proc(IDCompositionVisualDebug*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionVisualDebug*, UInt32)
+    getter release : Proc(IDCompositionVisualDebug*, UInt32)
+    getter set_offset_x_1 : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_x_2 : Proc(IDCompositionVisualDebug*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_1 : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_2 : Proc(IDCompositionVisualDebug*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_transform_1 : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform_2 : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_transform_parent : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_effect : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bitmap_interpolation_mode : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BITMAP_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT)
+    getter set_border_mode : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BORDER_MODE, Win32cr::Foundation::HRESULT)
+    getter set_clip_1 : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_clip_2 : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_visual : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_visual : Proc(IDCompositionVisualDebug*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_visuals : Proc(IDCompositionVisualDebug*, Win32cr::Foundation::HRESULT)
+    getter set_composite_mode : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mode : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_OPACITY_MODE, Win32cr::Foundation::HRESULT)
+    getter set_back_face_visibility : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BACKFACE_VISIBILITY, Win32cr::Foundation::HRESULT)
+    getter enable_heat_map : Proc(IDCompositionVisualDebug*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter disable_heat_map : Proc(IDCompositionVisualDebug*, Win32cr::Foundation::HRESULT)
+    getter enable_redraw_regions : Proc(IDCompositionVisualDebug*, Win32cr::Foundation::HRESULT)
+    getter disable_redraw_regions : Proc(IDCompositionVisualDebug*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_offset_x_1, @set_offset_x_2, @set_offset_y_1, @set_offset_y_2, @set_transform_1, @set_transform_2, @set_transform_parent, @set_effect, @set_bitmap_interpolation_mode, @set_border_mode, @set_clip_1, @set_clip_2, @set_content, @add_visual, @remove_visual, @remove_all_visuals, @set_composite_mode, @set_opacity_mode, @set_back_face_visibility, @enable_heat_map, @disable_heat_map, @enable_redraw_regions, @disable_redraw_regions)
+    end
+  end
 
   @[Extern]
-  record IDCompositionVisualDebug, lpVtbl : IDCompositionVisualDebugVtable* do
+  struct IDCompositionVisualDebug
     GUID = LibC::GUID.new(0xfed2b808_u32, 0x5eb4_u16, 0x43a0_u16, StaticArray[0xae_u8, 0xa3_u8, 0x35_u8, 0xf6_u8, 0x52_u8, 0x80_u8, 0xf9_u8, 0x1b_u8])
+    getter lpVtbl : IDCompositionVisualDebugVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionVisualDebug*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1702,47 +1810,51 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionVisual3Vtable,
-    query_interface : Proc(IDCompositionVisual3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionVisual3*, UInt32),
-    release : Proc(IDCompositionVisual3*, UInt32),
-    set_offset_x_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_x_2 : Proc(IDCompositionVisual3*, Float32, Win32cr::Foundation::HRESULT),
-    set_offset_y_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_y_2 : Proc(IDCompositionVisual3*, Float32, Win32cr::Foundation::HRESULT),
-    set_transform_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform_2 : Proc(IDCompositionVisual3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_transform_parent : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_effect : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_bitmap_interpolation_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BITMAP_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT),
-    set_border_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BORDER_MODE, Win32cr::Foundation::HRESULT),
-    set_clip_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_clip_2 : Proc(IDCompositionVisual3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT),
-    set_content : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    add_visual : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT),
-    remove_visual : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    remove_all_visuals : Proc(IDCompositionVisual3*, Win32cr::Foundation::HRESULT),
-    set_composite_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_COMPOSITE_MODE, Win32cr::Foundation::HRESULT),
-    set_opacity_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_OPACITY_MODE, Win32cr::Foundation::HRESULT),
-    set_back_face_visibility : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BACKFACE_VISIBILITY, Win32cr::Foundation::HRESULT),
-    enable_heat_map : Proc(IDCompositionVisual3*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT),
-    disable_heat_map : Proc(IDCompositionVisual3*, Win32cr::Foundation::HRESULT),
-    enable_redraw_regions : Proc(IDCompositionVisual3*, Win32cr::Foundation::HRESULT),
-    disable_redraw_regions : Proc(IDCompositionVisual3*, Win32cr::Foundation::HRESULT),
-    set_depth_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_DEPTH_MODE, Win32cr::Foundation::HRESULT),
-    set_offset_z_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_offset_z_2 : Proc(IDCompositionVisual3*, Float32, Win32cr::Foundation::HRESULT),
-    set_opacity_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_opacity_2 : Proc(IDCompositionVisual3*, Float32, Win32cr::Foundation::HRESULT),
-    set_transform_3 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT),
-    set_transform_4 : Proc(IDCompositionVisual3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT),
-    set_visible : Proc(IDCompositionVisual3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionVisual3Vtable
+    getter query_interface : Proc(IDCompositionVisual3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionVisual3*, UInt32)
+    getter release : Proc(IDCompositionVisual3*, UInt32)
+    getter set_offset_x_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_x_2 : Proc(IDCompositionVisual3*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_y_2 : Proc(IDCompositionVisual3*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_transform_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform_2 : Proc(IDCompositionVisual3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_transform_parent : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_effect : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_bitmap_interpolation_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BITMAP_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT)
+    getter set_border_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BORDER_MODE, Win32cr::Foundation::HRESULT)
+    getter set_clip_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_clip_2 : Proc(IDCompositionVisual3*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_F*, Win32cr::Foundation::HRESULT)
+    getter set_content : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter add_visual : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_visual : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_all_visuals : Proc(IDCompositionVisual3*, Win32cr::Foundation::HRESULT)
+    getter set_composite_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    getter set_opacity_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_OPACITY_MODE, Win32cr::Foundation::HRESULT)
+    getter set_back_face_visibility : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_BACKFACE_VISIBILITY, Win32cr::Foundation::HRESULT)
+    getter enable_heat_map : Proc(IDCompositionVisual3*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    getter disable_heat_map : Proc(IDCompositionVisual3*, Win32cr::Foundation::HRESULT)
+    getter enable_redraw_regions : Proc(IDCompositionVisual3*, Win32cr::Foundation::HRESULT)
+    getter disable_redraw_regions : Proc(IDCompositionVisual3*, Win32cr::Foundation::HRESULT)
+    getter set_depth_mode : Proc(IDCompositionVisual3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_DEPTH_MODE, Win32cr::Foundation::HRESULT)
+    getter set_offset_z_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_offset_z_2 : Proc(IDCompositionVisual3*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_opacity_1 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_opacity_2 : Proc(IDCompositionVisual3*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_transform_3 : Proc(IDCompositionVisual3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform_4 : Proc(IDCompositionVisual3*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_4X4_F*, Win32cr::Foundation::HRESULT)
+    getter set_visible : Proc(IDCompositionVisual3*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_offset_x_1, @set_offset_x_2, @set_offset_y_1, @set_offset_y_2, @set_transform_1, @set_transform_2, @set_transform_parent, @set_effect, @set_bitmap_interpolation_mode, @set_border_mode, @set_clip_1, @set_clip_2, @set_content, @add_visual, @remove_visual, @remove_all_visuals, @set_composite_mode, @set_opacity_mode, @set_back_face_visibility, @enable_heat_map, @disable_heat_map, @enable_redraw_regions, @disable_redraw_regions, @set_depth_mode, @set_offset_z_1, @set_offset_z_2, @set_opacity_1, @set_opacity_2, @set_transform_3, @set_transform_4, @set_visible)
+    end
+  end
 
   @[Extern]
-  record IDCompositionVisual3, lpVtbl : IDCompositionVisual3Vtable* do
+  struct IDCompositionVisual3
     GUID = LibC::GUID.new(0x2775f462_u32, 0xb6c1_u16, 0x4015_u16, StaticArray[0xb0_u8, 0xbe_u8, 0xb3_u8, 0xe7_u8, 0xd6_u8, 0xa4_u8, 0x97_u8, 0x6d_u8])
+    getter lpVtbl : IDCompositionVisual3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionVisual3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1849,50 +1961,54 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDevice3Vtable,
-    query_interface : Proc(IDCompositionDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDevice3*, UInt32),
-    release : Proc(IDCompositionDevice3*, UInt32),
-    commit : Proc(IDCompositionDevice3*, Win32cr::Foundation::HRESULT),
-    wait_for_commit_completion : Proc(IDCompositionDevice3*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDCompositionDevice3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    create_visual : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_factory : Proc(IDCompositionDevice3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDCompositionDevice3*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_virtual_surface : Proc(IDCompositionDevice3*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_skew_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform_group : Proc(IDCompositionDevice3*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform3_d : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform3_d : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform3_d : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform3_d : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform3_d_group : Proc(IDCompositionDevice3*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_effect_group : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_rectangle_clip : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_animation : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_gaussian_blur_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_brightness_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_matrix_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_shadow_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_hue_rotation_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_saturation_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_turbulence_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_transfer_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_table_transfer_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_composite_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_arithmetic_composite_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT),
-    create_affine_transform2_d_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDevice3Vtable
+    getter query_interface : Proc(IDCompositionDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDevice3*, UInt32)
+    getter release : Proc(IDCompositionDevice3*, UInt32)
+    getter commit : Proc(IDCompositionDevice3*, Win32cr::Foundation::HRESULT)
+    getter wait_for_commit_completion : Proc(IDCompositionDevice3*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDCompositionDevice3*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter create_visual : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_factory : Proc(IDCompositionDevice3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDCompositionDevice3*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_virtual_surface : Proc(IDCompositionDevice3*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_skew_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform_group : Proc(IDCompositionDevice3*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform3_d : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform3_d : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform3_d : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform3_d : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform3_d_group : Proc(IDCompositionDevice3*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect_group : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rectangle_clip : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_animation : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gaussian_blur_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_brightness_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_matrix_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shadow_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hue_rotation_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_saturation_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_turbulence_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_transfer_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_table_transfer_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_composite_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_arithmetic_composite_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_affine_transform2_d_effect : Proc(IDCompositionDevice3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @wait_for_commit_completion, @get_frame_statistics, @create_visual, @create_surface_factory, @create_surface, @create_virtual_surface, @create_translate_transform, @create_scale_transform, @create_rotate_transform, @create_skew_transform, @create_matrix_transform, @create_transform_group, @create_translate_transform3_d, @create_scale_transform3_d, @create_rotate_transform3_d, @create_matrix_transform3_d, @create_transform3_d_group, @create_effect_group, @create_rectangle_clip, @create_animation, @create_gaussian_blur_effect, @create_brightness_effect, @create_color_matrix_effect, @create_shadow_effect, @create_hue_rotation_effect, @create_saturation_effect, @create_turbulence_effect, @create_linear_transfer_effect, @create_table_transfer_effect, @create_composite_effect, @create_blend_effect, @create_arithmetic_composite_effect, @create_affine_transform2_d_effect)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDevice3, lpVtbl : IDCompositionDevice3Vtable* do
+  struct IDCompositionDevice3
     GUID = LibC::GUID.new(0x987cb06_u32, 0xf916_u16, 0x48bf_u16, StaticArray[0x8d_u8, 0x35_u8, 0xce_u8, 0x76_u8, 0x41_u8, 0x78_u8, 0x1b_u8, 0xd9_u8])
+    getter lpVtbl : IDCompositionDevice3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDevice3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2008,17 +2124,21 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionFilterEffectVtable,
-    query_interface : Proc(IDCompositionFilterEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionFilterEffect*, UInt32),
-    release : Proc(IDCompositionFilterEffect*, UInt32),
-    set_input : Proc(IDCompositionFilterEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionFilterEffectVtable
+    getter query_interface : Proc(IDCompositionFilterEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionFilterEffect*, UInt32)
+    getter release : Proc(IDCompositionFilterEffect*, UInt32)
+    getter set_input : Proc(IDCompositionFilterEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input)
+    end
+  end
 
   @[Extern]
-  record IDCompositionFilterEffect, lpVtbl : IDCompositionFilterEffectVtable* do
+  struct IDCompositionFilterEffect
     GUID = LibC::GUID.new(0x30c421d5_u32, 0x8cb2_u16, 0x4e9f_u16, StaticArray[0xb1_u8, 0x33_u8, 0x37_u8, 0xbe_u8, 0x27_u8, 0xd_u8, 0x4a_u8, 0xc2_u8])
+    getter lpVtbl : IDCompositionFilterEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionFilterEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2035,20 +2155,24 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionGaussianBlurEffectVtable,
-    query_interface : Proc(IDCompositionGaussianBlurEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionGaussianBlurEffect*, UInt32),
-    release : Proc(IDCompositionGaussianBlurEffect*, UInt32),
-    set_input : Proc(IDCompositionGaussianBlurEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_standard_deviation_1 : Proc(IDCompositionGaussianBlurEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_standard_deviation_2 : Proc(IDCompositionGaussianBlurEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_border_mode : Proc(IDCompositionGaussianBlurEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_BORDER_MODE, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionGaussianBlurEffectVtable
+    getter query_interface : Proc(IDCompositionGaussianBlurEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionGaussianBlurEffect*, UInt32)
+    getter release : Proc(IDCompositionGaussianBlurEffect*, UInt32)
+    getter set_input : Proc(IDCompositionGaussianBlurEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_standard_deviation_1 : Proc(IDCompositionGaussianBlurEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_standard_deviation_2 : Proc(IDCompositionGaussianBlurEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_border_mode : Proc(IDCompositionGaussianBlurEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_BORDER_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_standard_deviation_1, @set_standard_deviation_2, @set_border_mode)
+    end
+  end
 
   @[Extern]
-  record IDCompositionGaussianBlurEffect, lpVtbl : IDCompositionGaussianBlurEffectVtable* do
+  struct IDCompositionGaussianBlurEffect
     GUID = LibC::GUID.new(0x45d4d0b7_u32, 0x1bd4_u16, 0x454e_u16, StaticArray[0x88_u8, 0x94_u8, 0x2b_u8, 0xfa_u8, 0x68_u8, 0x44_u8, 0x30_u8, 0x33_u8])
+    getter lpVtbl : IDCompositionGaussianBlurEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionGaussianBlurEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2074,27 +2198,31 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionBrightnessEffectVtable,
-    query_interface : Proc(IDCompositionBrightnessEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionBrightnessEffect*, UInt32),
-    release : Proc(IDCompositionBrightnessEffect*, UInt32),
-    set_input : Proc(IDCompositionBrightnessEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_white_point : Proc(IDCompositionBrightnessEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT),
-    set_black_point : Proc(IDCompositionBrightnessEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT),
-    set_white_point_x_1 : Proc(IDCompositionBrightnessEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_white_point_x_2 : Proc(IDCompositionBrightnessEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_white_point_y_1 : Proc(IDCompositionBrightnessEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_white_point_y_2 : Proc(IDCompositionBrightnessEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_black_point_x_1 : Proc(IDCompositionBrightnessEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_black_point_x_2 : Proc(IDCompositionBrightnessEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_black_point_y_1 : Proc(IDCompositionBrightnessEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_black_point_y_2 : Proc(IDCompositionBrightnessEffect*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionBrightnessEffectVtable
+    getter query_interface : Proc(IDCompositionBrightnessEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionBrightnessEffect*, UInt32)
+    getter release : Proc(IDCompositionBrightnessEffect*, UInt32)
+    getter set_input : Proc(IDCompositionBrightnessEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_white_point : Proc(IDCompositionBrightnessEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT)
+    getter set_black_point : Proc(IDCompositionBrightnessEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT)
+    getter set_white_point_x_1 : Proc(IDCompositionBrightnessEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_white_point_x_2 : Proc(IDCompositionBrightnessEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_white_point_y_1 : Proc(IDCompositionBrightnessEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_white_point_y_2 : Proc(IDCompositionBrightnessEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_black_point_x_1 : Proc(IDCompositionBrightnessEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_black_point_x_2 : Proc(IDCompositionBrightnessEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_black_point_y_1 : Proc(IDCompositionBrightnessEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_black_point_y_2 : Proc(IDCompositionBrightnessEffect*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_white_point, @set_black_point, @set_white_point_x_1, @set_white_point_x_2, @set_white_point_y_1, @set_white_point_y_2, @set_black_point_x_1, @set_black_point_x_2, @set_black_point_y_1, @set_black_point_y_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionBrightnessEffect, lpVtbl : IDCompositionBrightnessEffectVtable* do
+  struct IDCompositionBrightnessEffect
     GUID = LibC::GUID.new(0x6027496e_u32, 0xcb3a_u16, 0x49ab_u16, StaticArray[0x93_u8, 0x4f_u8, 0xd7_u8, 0x98_u8, 0xda_u8, 0x4f_u8, 0x7d_u8, 0xa6_u8])
+    getter lpVtbl : IDCompositionBrightnessEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionBrightnessEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2141,22 +2269,26 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionColorMatrixEffectVtable,
-    query_interface : Proc(IDCompositionColorMatrixEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionColorMatrixEffect*, UInt32),
-    release : Proc(IDCompositionColorMatrixEffect*, UInt32),
-    set_input : Proc(IDCompositionColorMatrixEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_matrix : Proc(IDCompositionColorMatrixEffect*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_5X4_F*, Win32cr::Foundation::HRESULT),
-    set_matrix_element_1 : Proc(IDCompositionColorMatrixEffect*, Int32, Int32, Void*, Win32cr::Foundation::HRESULT),
-    set_matrix_element_2 : Proc(IDCompositionColorMatrixEffect*, Int32, Int32, Float32, Win32cr::Foundation::HRESULT),
-    set_alpha_mode : Proc(IDCompositionColorMatrixEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_COLORMATRIX_ALPHA_MODE, Win32cr::Foundation::HRESULT),
-    set_clamp_output : Proc(IDCompositionColorMatrixEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionColorMatrixEffectVtable
+    getter query_interface : Proc(IDCompositionColorMatrixEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionColorMatrixEffect*, UInt32)
+    getter release : Proc(IDCompositionColorMatrixEffect*, UInt32)
+    getter set_input : Proc(IDCompositionColorMatrixEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_matrix : Proc(IDCompositionColorMatrixEffect*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_5X4_F*, Win32cr::Foundation::HRESULT)
+    getter set_matrix_element_1 : Proc(IDCompositionColorMatrixEffect*, Int32, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_matrix_element_2 : Proc(IDCompositionColorMatrixEffect*, Int32, Int32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_alpha_mode : Proc(IDCompositionColorMatrixEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_COLORMATRIX_ALPHA_MODE, Win32cr::Foundation::HRESULT)
+    getter set_clamp_output : Proc(IDCompositionColorMatrixEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_matrix, @set_matrix_element_1, @set_matrix_element_2, @set_alpha_mode, @set_clamp_output)
+    end
+  end
 
   @[Extern]
-  record IDCompositionColorMatrixEffect, lpVtbl : IDCompositionColorMatrixEffectVtable* do
+  struct IDCompositionColorMatrixEffect
     GUID = LibC::GUID.new(0xc1170a22_u32, 0x3ce2_u16, 0x4966_u16, StaticArray[0x90_u8, 0xd4_u8, 0x55_u8, 0x40_u8, 0x8b_u8, 0xfc_u8, 0x84_u8, 0xc4_u8])
+    getter lpVtbl : IDCompositionColorMatrixEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionColorMatrixEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2188,28 +2320,32 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionShadowEffectVtable,
-    query_interface : Proc(IDCompositionShadowEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionShadowEffect*, UInt32),
-    release : Proc(IDCompositionShadowEffect*, UInt32),
-    set_input : Proc(IDCompositionShadowEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_standard_deviation_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_standard_deviation_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_color : Proc(IDCompositionShadowEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_4F*, Win32cr::Foundation::HRESULT),
-    set_red_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_red_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_green_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_green_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_blue_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_blue_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_alpha_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_alpha_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionShadowEffectVtable
+    getter query_interface : Proc(IDCompositionShadowEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionShadowEffect*, UInt32)
+    getter release : Proc(IDCompositionShadowEffect*, UInt32)
+    getter set_input : Proc(IDCompositionShadowEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_standard_deviation_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_standard_deviation_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_color : Proc(IDCompositionShadowEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_4F*, Win32cr::Foundation::HRESULT)
+    getter set_red_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_red_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_green_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_green_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_blue_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_blue_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_alpha_1 : Proc(IDCompositionShadowEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_alpha_2 : Proc(IDCompositionShadowEffect*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_standard_deviation_1, @set_standard_deviation_2, @set_color, @set_red_1, @set_red_2, @set_green_1, @set_green_2, @set_blue_1, @set_blue_2, @set_alpha_1, @set_alpha_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionShadowEffect, lpVtbl : IDCompositionShadowEffectVtable* do
+  struct IDCompositionShadowEffect
     GUID = LibC::GUID.new(0x4ad18ac0_u32, 0xcfd2_u16, 0x4c2f_u16, StaticArray[0xbb_u8, 0x62_u8, 0x96_u8, 0xe5_u8, 0x4f_u8, 0xdb_u8, 0x68_u8, 0x79_u8])
+    getter lpVtbl : IDCompositionShadowEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionShadowEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2259,19 +2395,23 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionHueRotationEffectVtable,
-    query_interface : Proc(IDCompositionHueRotationEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionHueRotationEffect*, UInt32),
-    release : Proc(IDCompositionHueRotationEffect*, UInt32),
-    set_input : Proc(IDCompositionHueRotationEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_angle_1 : Proc(IDCompositionHueRotationEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_angle_2 : Proc(IDCompositionHueRotationEffect*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionHueRotationEffectVtable
+    getter query_interface : Proc(IDCompositionHueRotationEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionHueRotationEffect*, UInt32)
+    getter release : Proc(IDCompositionHueRotationEffect*, UInt32)
+    getter set_input : Proc(IDCompositionHueRotationEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_angle_1 : Proc(IDCompositionHueRotationEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_angle_2 : Proc(IDCompositionHueRotationEffect*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_angle_1, @set_angle_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionHueRotationEffect, lpVtbl : IDCompositionHueRotationEffectVtable* do
+  struct IDCompositionHueRotationEffect
     GUID = LibC::GUID.new(0x6db9f920_u32, 0x770_u16, 0x4781_u16, StaticArray[0xb0_u8, 0xc6_u8, 0x38_u8, 0x19_u8, 0x12_u8, 0xf9_u8, 0xd1_u8, 0x67_u8])
+    getter lpVtbl : IDCompositionHueRotationEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionHueRotationEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2294,19 +2434,23 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionSaturationEffectVtable,
-    query_interface : Proc(IDCompositionSaturationEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionSaturationEffect*, UInt32),
-    release : Proc(IDCompositionSaturationEffect*, UInt32),
-    set_input : Proc(IDCompositionSaturationEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_saturation_1 : Proc(IDCompositionSaturationEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_saturation_2 : Proc(IDCompositionSaturationEffect*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionSaturationEffectVtable
+    getter query_interface : Proc(IDCompositionSaturationEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionSaturationEffect*, UInt32)
+    getter release : Proc(IDCompositionSaturationEffect*, UInt32)
+    getter set_input : Proc(IDCompositionSaturationEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_saturation_1 : Proc(IDCompositionSaturationEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_saturation_2 : Proc(IDCompositionSaturationEffect*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_saturation_1, @set_saturation_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionSaturationEffect, lpVtbl : IDCompositionSaturationEffectVtable* do
+  struct IDCompositionSaturationEffect
     GUID = LibC::GUID.new(0xa08debda_u32, 0x3258_u16, 0x4fa4_u16, StaticArray[0x9f_u8, 0x16_u8, 0x91_u8, 0x74_u8, 0xd3_u8, 0xfe_u8, 0x93_u8, 0xb1_u8])
+    getter lpVtbl : IDCompositionSaturationEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionSaturationEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2329,24 +2473,28 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionTurbulenceEffectVtable,
-    query_interface : Proc(IDCompositionTurbulenceEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionTurbulenceEffect*, UInt32),
-    release : Proc(IDCompositionTurbulenceEffect*, UInt32),
-    set_input : Proc(IDCompositionTurbulenceEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_offset : Proc(IDCompositionTurbulenceEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT),
-    set_base_frequency : Proc(IDCompositionTurbulenceEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT),
-    set_size : Proc(IDCompositionTurbulenceEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT),
-    set_num_octaves : Proc(IDCompositionTurbulenceEffect*, UInt32, Win32cr::Foundation::HRESULT),
-    set_seed : Proc(IDCompositionTurbulenceEffect*, UInt32, Win32cr::Foundation::HRESULT),
-    set_noise : Proc(IDCompositionTurbulenceEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_TURBULENCE_NOISE, Win32cr::Foundation::HRESULT),
-    set_stitchable : Proc(IDCompositionTurbulenceEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionTurbulenceEffectVtable
+    getter query_interface : Proc(IDCompositionTurbulenceEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionTurbulenceEffect*, UInt32)
+    getter release : Proc(IDCompositionTurbulenceEffect*, UInt32)
+    getter set_input : Proc(IDCompositionTurbulenceEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_offset : Proc(IDCompositionTurbulenceEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT)
+    getter set_base_frequency : Proc(IDCompositionTurbulenceEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT)
+    getter set_size : Proc(IDCompositionTurbulenceEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_2F*, Win32cr::Foundation::HRESULT)
+    getter set_num_octaves : Proc(IDCompositionTurbulenceEffect*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_seed : Proc(IDCompositionTurbulenceEffect*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_noise : Proc(IDCompositionTurbulenceEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_TURBULENCE_NOISE, Win32cr::Foundation::HRESULT)
+    getter set_stitchable : Proc(IDCompositionTurbulenceEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_offset, @set_base_frequency, @set_size, @set_num_octaves, @set_seed, @set_noise, @set_stitchable)
+    end
+  end
 
   @[Extern]
-  record IDCompositionTurbulenceEffect, lpVtbl : IDCompositionTurbulenceEffectVtable* do
+  struct IDCompositionTurbulenceEffect
     GUID = LibC::GUID.new(0xa6a55bda_u32, 0xc09c_u16, 0x49f3_u16, StaticArray[0x91_u8, 0x93_u8, 0xa4_u8, 0x19_u8, 0x22_u8, 0xc8_u8, 0x97_u8, 0x15_u8])
+    getter lpVtbl : IDCompositionTurbulenceEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionTurbulenceEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2384,38 +2532,42 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionLinearTransferEffectVtable,
-    query_interface : Proc(IDCompositionLinearTransferEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionLinearTransferEffect*, UInt32),
-    release : Proc(IDCompositionLinearTransferEffect*, UInt32),
-    set_input : Proc(IDCompositionLinearTransferEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_red_y_intercept_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_red_y_intercept_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_red_slope_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_red_slope_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_red_disable : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_green_y_intercept_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_green_y_intercept_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_green_slope_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_green_slope_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_green_disable : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_blue_y_intercept_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_blue_y_intercept_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_blue_slope_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_blue_slope_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_blue_disable : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_alpha_y_intercept_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_alpha_y_intercept_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_alpha_slope_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_alpha_slope_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_alpha_disable : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_clamp_output : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionLinearTransferEffectVtable
+    getter query_interface : Proc(IDCompositionLinearTransferEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionLinearTransferEffect*, UInt32)
+    getter release : Proc(IDCompositionLinearTransferEffect*, UInt32)
+    getter set_input : Proc(IDCompositionLinearTransferEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_red_y_intercept_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_red_y_intercept_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_red_slope_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_red_slope_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_red_disable : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_green_y_intercept_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_green_y_intercept_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_green_slope_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_green_slope_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_green_disable : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_blue_y_intercept_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_blue_y_intercept_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_blue_slope_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_blue_slope_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_blue_disable : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_alpha_y_intercept_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_alpha_y_intercept_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_alpha_slope_1 : Proc(IDCompositionLinearTransferEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_alpha_slope_2 : Proc(IDCompositionLinearTransferEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_alpha_disable : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_clamp_output : Proc(IDCompositionLinearTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_red_y_intercept_1, @set_red_y_intercept_2, @set_red_slope_1, @set_red_slope_2, @set_red_disable, @set_green_y_intercept_1, @set_green_y_intercept_2, @set_green_slope_1, @set_green_slope_2, @set_green_disable, @set_blue_y_intercept_1, @set_blue_y_intercept_2, @set_blue_slope_1, @set_blue_slope_2, @set_blue_disable, @set_alpha_y_intercept_1, @set_alpha_y_intercept_2, @set_alpha_slope_1, @set_alpha_slope_2, @set_alpha_disable, @set_clamp_output)
+    end
+  end
 
   @[Extern]
-  record IDCompositionLinearTransferEffect, lpVtbl : IDCompositionLinearTransferEffectVtable* do
+  struct IDCompositionLinearTransferEffect
     GUID = LibC::GUID.new(0x4305ee5b_u32, 0xc4a0_u16, 0x4c88_u16, StaticArray[0x93_u8, 0x85_u8, 0x67_u8, 0x12_u8, 0x4e_u8, 0x1_u8, 0x76_u8, 0x83_u8])
+    getter lpVtbl : IDCompositionLinearTransferEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionLinearTransferEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2495,34 +2647,38 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionTableTransferEffectVtable,
-    query_interface : Proc(IDCompositionTableTransferEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionTableTransferEffect*, UInt32),
-    release : Proc(IDCompositionTableTransferEffect*, UInt32),
-    set_input : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_red_table : Proc(IDCompositionTableTransferEffect*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_green_table : Proc(IDCompositionTableTransferEffect*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_blue_table : Proc(IDCompositionTableTransferEffect*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_alpha_table : Proc(IDCompositionTableTransferEffect*, Float32*, UInt32, Win32cr::Foundation::HRESULT),
-    set_red_disable : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_green_disable : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_blue_disable : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_alpha_disable : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_clamp_output : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_red_table_value_1 : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_red_table_value_2 : Proc(IDCompositionTableTransferEffect*, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    set_green_table_value_1 : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_green_table_value_2 : Proc(IDCompositionTableTransferEffect*, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    set_blue_table_value_1 : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_blue_table_value_2 : Proc(IDCompositionTableTransferEffect*, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    set_alpha_table_value_1 : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_alpha_table_value_2 : Proc(IDCompositionTableTransferEffect*, UInt32, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionTableTransferEffectVtable
+    getter query_interface : Proc(IDCompositionTableTransferEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionTableTransferEffect*, UInt32)
+    getter release : Proc(IDCompositionTableTransferEffect*, UInt32)
+    getter set_input : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_red_table : Proc(IDCompositionTableTransferEffect*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_green_table : Proc(IDCompositionTableTransferEffect*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_blue_table : Proc(IDCompositionTableTransferEffect*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_alpha_table : Proc(IDCompositionTableTransferEffect*, Float32*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_red_disable : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_green_disable : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_blue_disable : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_alpha_disable : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_clamp_output : Proc(IDCompositionTableTransferEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_red_table_value_1 : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_red_table_value_2 : Proc(IDCompositionTableTransferEffect*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_green_table_value_1 : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_green_table_value_2 : Proc(IDCompositionTableTransferEffect*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_blue_table_value_1 : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_blue_table_value_2 : Proc(IDCompositionTableTransferEffect*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_alpha_table_value_1 : Proc(IDCompositionTableTransferEffect*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_alpha_table_value_2 : Proc(IDCompositionTableTransferEffect*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_red_table, @set_green_table, @set_blue_table, @set_alpha_table, @set_red_disable, @set_green_disable, @set_blue_disable, @set_alpha_disable, @set_clamp_output, @set_red_table_value_1, @set_red_table_value_2, @set_green_table_value_1, @set_green_table_value_2, @set_blue_table_value_1, @set_blue_table_value_2, @set_alpha_table_value_1, @set_alpha_table_value_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionTableTransferEffect, lpVtbl : IDCompositionTableTransferEffectVtable* do
+  struct IDCompositionTableTransferEffect
     GUID = LibC::GUID.new(0x9b7e82e2_u32, 0x69c5_u16, 0x4eb4_u16, StaticArray[0xa5_u8, 0xf5_u8, 0xa7_u8, 0x3_u8, 0x3f_u8, 0x51_u8, 0x32_u8, 0xcd_u8])
+    getter lpVtbl : IDCompositionTableTransferEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionTableTransferEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2590,18 +2746,22 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionCompositeEffectVtable,
-    query_interface : Proc(IDCompositionCompositeEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionCompositeEffect*, UInt32),
-    release : Proc(IDCompositionCompositeEffect*, UInt32),
-    set_input : Proc(IDCompositionCompositeEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_mode : Proc(IDCompositionCompositeEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionCompositeEffectVtable
+    getter query_interface : Proc(IDCompositionCompositeEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionCompositeEffect*, UInt32)
+    getter release : Proc(IDCompositionCompositeEffect*, UInt32)
+    getter set_input : Proc(IDCompositionCompositeEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_mode : Proc(IDCompositionCompositeEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_COMPOSITE_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_mode)
+    end
+  end
 
   @[Extern]
-  record IDCompositionCompositeEffect, lpVtbl : IDCompositionCompositeEffectVtable* do
+  struct IDCompositionCompositeEffect
     GUID = LibC::GUID.new(0x576616c0_u32, 0xa231_u16, 0x494d_u16, StaticArray[0xa3_u8, 0x8d_u8, 0x0_u8, 0xfd_u8, 0x5e_u8, 0xc4_u8, 0xdb_u8, 0x46_u8])
+    getter lpVtbl : IDCompositionCompositeEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionCompositeEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2621,18 +2781,22 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionBlendEffectVtable,
-    query_interface : Proc(IDCompositionBlendEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionBlendEffect*, UInt32),
-    release : Proc(IDCompositionBlendEffect*, UInt32),
-    set_input : Proc(IDCompositionBlendEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_mode : Proc(IDCompositionBlendEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_BLEND_MODE, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionBlendEffectVtable
+    getter query_interface : Proc(IDCompositionBlendEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionBlendEffect*, UInt32)
+    getter release : Proc(IDCompositionBlendEffect*, UInt32)
+    getter set_input : Proc(IDCompositionBlendEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_mode : Proc(IDCompositionBlendEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_BLEND_MODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_mode)
+    end
+  end
 
   @[Extern]
-  record IDCompositionBlendEffect, lpVtbl : IDCompositionBlendEffectVtable* do
+  struct IDCompositionBlendEffect
     GUID = LibC::GUID.new(0x33ecdc0a_u32, 0x578a_u16, 0x4a11_u16, StaticArray[0x9c_u8, 0x14_u8, 0xc_u8, 0xb9_u8, 0x5_u8, 0x17_u8, 0xf9_u8, 0xc5_u8])
+    getter lpVtbl : IDCompositionBlendEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionBlendEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2652,27 +2816,31 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionArithmeticCompositeEffectVtable,
-    query_interface : Proc(IDCompositionArithmeticCompositeEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionArithmeticCompositeEffect*, UInt32),
-    release : Proc(IDCompositionArithmeticCompositeEffect*, UInt32),
-    set_input : Proc(IDCompositionArithmeticCompositeEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_coefficients : Proc(IDCompositionArithmeticCompositeEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_4F*, Win32cr::Foundation::HRESULT),
-    set_clamp_output : Proc(IDCompositionArithmeticCompositeEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_coefficient1_1 : Proc(IDCompositionArithmeticCompositeEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_coefficient1_2 : Proc(IDCompositionArithmeticCompositeEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_coefficient2_1 : Proc(IDCompositionArithmeticCompositeEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_coefficient2_2 : Proc(IDCompositionArithmeticCompositeEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_coefficient3_1 : Proc(IDCompositionArithmeticCompositeEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_coefficient3_2 : Proc(IDCompositionArithmeticCompositeEffect*, Float32, Win32cr::Foundation::HRESULT),
-    set_coefficient4_1 : Proc(IDCompositionArithmeticCompositeEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_coefficient4_2 : Proc(IDCompositionArithmeticCompositeEffect*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionArithmeticCompositeEffectVtable
+    getter query_interface : Proc(IDCompositionArithmeticCompositeEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionArithmeticCompositeEffect*, UInt32)
+    getter release : Proc(IDCompositionArithmeticCompositeEffect*, UInt32)
+    getter set_input : Proc(IDCompositionArithmeticCompositeEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_coefficients : Proc(IDCompositionArithmeticCompositeEffect*, Win32cr::Graphics::Direct2D::Common::D2D_VECTOR_4F*, Win32cr::Foundation::HRESULT)
+    getter set_clamp_output : Proc(IDCompositionArithmeticCompositeEffect*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_coefficient1_1 : Proc(IDCompositionArithmeticCompositeEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_coefficient1_2 : Proc(IDCompositionArithmeticCompositeEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_coefficient2_1 : Proc(IDCompositionArithmeticCompositeEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_coefficient2_2 : Proc(IDCompositionArithmeticCompositeEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_coefficient3_1 : Proc(IDCompositionArithmeticCompositeEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_coefficient3_2 : Proc(IDCompositionArithmeticCompositeEffect*, Float32, Win32cr::Foundation::HRESULT)
+    getter set_coefficient4_1 : Proc(IDCompositionArithmeticCompositeEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_coefficient4_2 : Proc(IDCompositionArithmeticCompositeEffect*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_coefficients, @set_clamp_output, @set_coefficient1_1, @set_coefficient1_2, @set_coefficient2_1, @set_coefficient2_2, @set_coefficient3_1, @set_coefficient3_2, @set_coefficient4_1, @set_coefficient4_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionArithmeticCompositeEffect, lpVtbl : IDCompositionArithmeticCompositeEffectVtable* do
+  struct IDCompositionArithmeticCompositeEffect
     GUID = LibC::GUID.new(0x3b67dfa8_u32, 0xe3dd_u16, 0x4e61_u16, StaticArray[0xb6_u8, 0x40_u8, 0x46_u8, 0xc2_u8, 0xf3_u8, 0xd7_u8, 0x39_u8, 0xdc_u8])
+    getter lpVtbl : IDCompositionArithmeticCompositeEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionArithmeticCompositeEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2719,24 +2887,28 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionAffineTransform2DEffectVtable,
-    query_interface : Proc(IDCompositionAffineTransform2DEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionAffineTransform2DEffect*, UInt32),
-    release : Proc(IDCompositionAffineTransform2DEffect*, UInt32),
-    set_input : Proc(IDCompositionAffineTransform2DEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    set_interpolation_mode : Proc(IDCompositionAffineTransform2DEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT),
-    set_border_mode : Proc(IDCompositionAffineTransform2DEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_BORDER_MODE, Win32cr::Foundation::HRESULT),
-    set_transform_matrix : Proc(IDCompositionAffineTransform2DEffect*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT),
-    set_transform_matrix_element_1 : Proc(IDCompositionAffineTransform2DEffect*, Int32, Int32, Void*, Win32cr::Foundation::HRESULT),
-    set_transform_matrix_element_2 : Proc(IDCompositionAffineTransform2DEffect*, Int32, Int32, Float32, Win32cr::Foundation::HRESULT),
-    set_sharpness_1 : Proc(IDCompositionAffineTransform2DEffect*, Void*, Win32cr::Foundation::HRESULT),
-    set_sharpness_2 : Proc(IDCompositionAffineTransform2DEffect*, Float32, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionAffineTransform2DEffectVtable
+    getter query_interface : Proc(IDCompositionAffineTransform2DEffect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionAffineTransform2DEffect*, UInt32)
+    getter release : Proc(IDCompositionAffineTransform2DEffect*, UInt32)
+    getter set_input : Proc(IDCompositionAffineTransform2DEffect*, UInt32, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_interpolation_mode : Proc(IDCompositionAffineTransform2DEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE, Win32cr::Foundation::HRESULT)
+    getter set_border_mode : Proc(IDCompositionAffineTransform2DEffect*, Win32cr::Graphics::Direct2D::Common::D2D1_BORDER_MODE, Win32cr::Foundation::HRESULT)
+    getter set_transform_matrix : Proc(IDCompositionAffineTransform2DEffect*, Win32cr::Graphics::Direct2D::Common::D2D_MATRIX_3X2_F*, Win32cr::Foundation::HRESULT)
+    getter set_transform_matrix_element_1 : Proc(IDCompositionAffineTransform2DEffect*, Int32, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_transform_matrix_element_2 : Proc(IDCompositionAffineTransform2DEffect*, Int32, Int32, Float32, Win32cr::Foundation::HRESULT)
+    getter set_sharpness_1 : Proc(IDCompositionAffineTransform2DEffect*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_sharpness_2 : Proc(IDCompositionAffineTransform2DEffect*, Float32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_input, @set_interpolation_mode, @set_border_mode, @set_transform_matrix, @set_transform_matrix_element_1, @set_transform_matrix_element_2, @set_sharpness_1, @set_sharpness_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionAffineTransform2DEffect, lpVtbl : IDCompositionAffineTransform2DEffectVtable* do
+  struct IDCompositionAffineTransform2DEffect
     GUID = LibC::GUID.new(0xb74b9e8_u32, 0xcdd6_u16, 0x492f_u16, StaticArray[0xbb_u8, 0xbc_u8, 0x5e_u8, 0xd3_u8, 0x21_u8, 0x57_u8, 0x2_u8, 0x6d_u8])
+    getter lpVtbl : IDCompositionAffineTransform2DEffectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionAffineTransform2DEffect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2774,20 +2946,24 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDelegatedInkTrailVtable,
-    query_interface : Proc(IDCompositionDelegatedInkTrail*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDelegatedInkTrail*, UInt32),
-    release : Proc(IDCompositionDelegatedInkTrail*, UInt32),
-    add_trail_points : Proc(IDCompositionDelegatedInkTrail*, Win32cr::Graphics::DirectComposition::DCompositionInkTrailPoint*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    add_trail_points_with_prediction : Proc(IDCompositionDelegatedInkTrail*, Win32cr::Graphics::DirectComposition::DCompositionInkTrailPoint*, UInt32, Win32cr::Graphics::DirectComposition::DCompositionInkTrailPoint*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_trail_points : Proc(IDCompositionDelegatedInkTrail*, UInt32, Win32cr::Foundation::HRESULT),
-    start_new_trail : Proc(IDCompositionDelegatedInkTrail*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDelegatedInkTrailVtable
+    getter query_interface : Proc(IDCompositionDelegatedInkTrail*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDelegatedInkTrail*, UInt32)
+    getter release : Proc(IDCompositionDelegatedInkTrail*, UInt32)
+    getter add_trail_points : Proc(IDCompositionDelegatedInkTrail*, Win32cr::Graphics::DirectComposition::DCompositionInkTrailPoint*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add_trail_points_with_prediction : Proc(IDCompositionDelegatedInkTrail*, Win32cr::Graphics::DirectComposition::DCompositionInkTrailPoint*, UInt32, Win32cr::Graphics::DirectComposition::DCompositionInkTrailPoint*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_trail_points : Proc(IDCompositionDelegatedInkTrail*, UInt32, Win32cr::Foundation::HRESULT)
+    getter start_new_trail : Proc(IDCompositionDelegatedInkTrail*, Win32cr::Graphics::Direct2D::Common::D2D1_COLOR_F*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_trail_points, @add_trail_points_with_prediction, @remove_trail_points, @start_new_trail)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDelegatedInkTrail, lpVtbl : IDCompositionDelegatedInkTrailVtable* do
+  struct IDCompositionDelegatedInkTrail
     GUID = LibC::GUID.new(0xc2448e9b_u32, 0x547d_u16, 0x4057_u16, StaticArray[0x8c_u8, 0xf5_u8, 0x81_u8, 0x44_u8, 0xed_u8, 0xe1_u8, 0xc2_u8, 0xda_u8])
+    getter lpVtbl : IDCompositionDelegatedInkTrailVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDelegatedInkTrail*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2813,18 +2989,22 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionInkTrailDeviceVtable,
-    query_interface : Proc(IDCompositionInkTrailDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionInkTrailDevice*, UInt32),
-    release : Proc(IDCompositionInkTrailDevice*, UInt32),
-    create_delegated_ink_trail : Proc(IDCompositionInkTrailDevice*, Void**, Win32cr::Foundation::HRESULT),
-    create_delegated_ink_trail_for_swap_chain : Proc(IDCompositionInkTrailDevice*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionInkTrailDeviceVtable
+    getter query_interface : Proc(IDCompositionInkTrailDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionInkTrailDevice*, UInt32)
+    getter release : Proc(IDCompositionInkTrailDevice*, UInt32)
+    getter create_delegated_ink_trail : Proc(IDCompositionInkTrailDevice*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_delegated_ink_trail_for_swap_chain : Proc(IDCompositionInkTrailDevice*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_delegated_ink_trail, @create_delegated_ink_trail_for_swap_chain)
+    end
+  end
 
   @[Extern]
-  record IDCompositionInkTrailDevice, lpVtbl : IDCompositionInkTrailDeviceVtable* do
+  struct IDCompositionInkTrailDevice
     GUID = LibC::GUID.new(0xdf0c7cec_u32, 0xcdeb_u16, 0x4d4a_u16, StaticArray[0xb9_u8, 0x1c_u8, 0x72_u8, 0x1b_u8, 0xf2_u8, 0x2f_u8, 0x4e_u8, 0x6c_u8])
+    getter lpVtbl : IDCompositionInkTrailDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionInkTrailDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2844,20 +3024,24 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionTextureVtable,
-    query_interface : Proc(IDCompositionTexture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionTexture*, UInt32),
-    release : Proc(IDCompositionTexture*, UInt32),
-    set_source_rect : Proc(IDCompositionTexture*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT),
-    set_color_space : Proc(IDCompositionTexture*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT),
-    set_alpha_mode : Proc(IDCompositionTexture*, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Win32cr::Foundation::HRESULT),
-    get_available_fence : Proc(IDCompositionTexture*, UInt64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionTextureVtable
+    getter query_interface : Proc(IDCompositionTexture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionTexture*, UInt32)
+    getter release : Proc(IDCompositionTexture*, UInt32)
+    getter set_source_rect : Proc(IDCompositionTexture*, Win32cr::Graphics::Direct2D::Common::D2D_RECT_U*, Win32cr::Foundation::HRESULT)
+    getter set_color_space : Proc(IDCompositionTexture*, Win32cr::Graphics::Dxgi::Common::DXGI_COLOR_SPACE_TYPE, Win32cr::Foundation::HRESULT)
+    getter set_alpha_mode : Proc(IDCompositionTexture*, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Win32cr::Foundation::HRESULT)
+    getter get_available_fence : Proc(IDCompositionTexture*, UInt64*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_source_rect, @set_color_space, @set_alpha_mode, @get_available_fence)
+    end
+  end
 
   @[Extern]
-  record IDCompositionTexture, lpVtbl : IDCompositionTextureVtable* do
+  struct IDCompositionTexture
     GUID = LibC::GUID.new(0x929bb1aa_u32, 0x725f_u16, 0x433b_u16, StaticArray[0xab_u8, 0xd7_u8, 0x27_u8, 0x30_u8, 0x75_u8, 0xa8_u8, 0x35_u8, 0xf2_u8])
+    getter lpVtbl : IDCompositionTextureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionTexture*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2883,52 +3067,56 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDevice4Vtable,
-    query_interface : Proc(IDCompositionDevice4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDevice4*, UInt32),
-    release : Proc(IDCompositionDevice4*, UInt32),
-    commit : Proc(IDCompositionDevice4*, Win32cr::Foundation::HRESULT),
-    wait_for_commit_completion : Proc(IDCompositionDevice4*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDCompositionDevice4*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    create_visual : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_factory : Proc(IDCompositionDevice4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDCompositionDevice4*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_virtual_surface : Proc(IDCompositionDevice4*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_skew_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform_group : Proc(IDCompositionDevice4*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform3_d : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform3_d : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform3_d : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform3_d : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform3_d_group : Proc(IDCompositionDevice4*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_effect_group : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_rectangle_clip : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_animation : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_gaussian_blur_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_brightness_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_matrix_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_shadow_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_hue_rotation_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_saturation_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_turbulence_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_transfer_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_table_transfer_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_composite_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_arithmetic_composite_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    create_affine_transform2_d_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT),
-    check_composition_texture_support : Proc(IDCompositionDevice4*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_composition_texture : Proc(IDCompositionDevice4*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDevice4Vtable
+    getter query_interface : Proc(IDCompositionDevice4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDevice4*, UInt32)
+    getter release : Proc(IDCompositionDevice4*, UInt32)
+    getter commit : Proc(IDCompositionDevice4*, Win32cr::Foundation::HRESULT)
+    getter wait_for_commit_completion : Proc(IDCompositionDevice4*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDCompositionDevice4*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter create_visual : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_factory : Proc(IDCompositionDevice4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDCompositionDevice4*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_virtual_surface : Proc(IDCompositionDevice4*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_skew_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform_group : Proc(IDCompositionDevice4*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform3_d : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform3_d : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform3_d : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform3_d : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform3_d_group : Proc(IDCompositionDevice4*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect_group : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rectangle_clip : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_animation : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gaussian_blur_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_brightness_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_matrix_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shadow_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hue_rotation_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_saturation_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_turbulence_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_transfer_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_table_transfer_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_composite_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_arithmetic_composite_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_affine_transform2_d_effect : Proc(IDCompositionDevice4*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_composition_texture_support : Proc(IDCompositionDevice4*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_composition_texture : Proc(IDCompositionDevice4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @wait_for_commit_completion, @get_frame_statistics, @create_visual, @create_surface_factory, @create_surface, @create_virtual_surface, @create_translate_transform, @create_scale_transform, @create_rotate_transform, @create_skew_transform, @create_matrix_transform, @create_transform_group, @create_translate_transform3_d, @create_scale_transform3_d, @create_rotate_transform3_d, @create_matrix_transform3_d, @create_transform3_d_group, @create_effect_group, @create_rectangle_clip, @create_animation, @create_gaussian_blur_effect, @create_brightness_effect, @create_color_matrix_effect, @create_shadow_effect, @create_hue_rotation_effect, @create_saturation_effect, @create_turbulence_effect, @create_linear_transfer_effect, @create_table_transfer_effect, @create_composite_effect, @create_blend_effect, @create_arithmetic_composite_effect, @create_affine_transform2_d_effect, @check_composition_texture_support, @create_composition_texture)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDevice4, lpVtbl : IDCompositionDevice4Vtable* do
+  struct IDCompositionDevice4
     GUID = LibC::GUID.new(0x85fc5cca_u32, 0x2da6_u16, 0x494c_u16, StaticArray[0x86_u8, 0xb6_u8, 0x4a_u8, 0x77_u8, 0x5c_u8, 0x4_u8, 0x9b_u8, 0x8a_u8])
+    getter lpVtbl : IDCompositionDevice4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDevice4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3050,18 +3238,22 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDynamicTextureVtable,
-    query_interface : Proc(IDCompositionDynamicTexture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDynamicTexture*, UInt32),
-    release : Proc(IDCompositionDynamicTexture*, UInt32),
-    set_texture_1 : Proc(IDCompositionDynamicTexture*, Void*, Win32cr::Foundation::RECT*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    set_texture_2 : Proc(IDCompositionDynamicTexture*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDynamicTextureVtable
+    getter query_interface : Proc(IDCompositionDynamicTexture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDynamicTexture*, UInt32)
+    getter release : Proc(IDCompositionDynamicTexture*, UInt32)
+    getter set_texture_1 : Proc(IDCompositionDynamicTexture*, Void*, Win32cr::Foundation::RECT*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_texture_2 : Proc(IDCompositionDynamicTexture*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_texture_1, @set_texture_2)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDynamicTexture, lpVtbl : IDCompositionDynamicTextureVtable* do
+  struct IDCompositionDynamicTexture
     GUID = LibC::GUID.new(0xa1de1d3f_u32, 0x6405_u16, 0x447f_u16, StaticArray[0x8e_u8, 0x95_u8, 0x13_u8, 0x83_u8, 0xa3_u8, 0x4b_u8, 0x2_u8, 0x77_u8])
+    getter lpVtbl : IDCompositionDynamicTextureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDynamicTexture*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3081,53 +3273,57 @@ module Win32cr::Graphics::DirectComposition
   end
 
   @[Extern]
-
-  record IDCompositionDevice5Vtable,
-    query_interface : Proc(IDCompositionDevice5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDCompositionDevice5*, UInt32),
-    release : Proc(IDCompositionDevice5*, UInt32),
-    commit : Proc(IDCompositionDevice5*, Win32cr::Foundation::HRESULT),
-    wait_for_commit_completion : Proc(IDCompositionDevice5*, Win32cr::Foundation::HRESULT),
-    get_frame_statistics : Proc(IDCompositionDevice5*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT),
-    create_visual : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface_factory : Proc(IDCompositionDevice5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_surface : Proc(IDCompositionDevice5*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_virtual_surface : Proc(IDCompositionDevice5*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_skew_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform_group : Proc(IDCompositionDevice5*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_translate_transform3_d : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_scale_transform3_d : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_rotate_transform3_d : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_matrix_transform3_d : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_transform3_d_group : Proc(IDCompositionDevice5*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_effect_group : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_rectangle_clip : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_animation : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_gaussian_blur_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_brightness_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_color_matrix_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_shadow_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_hue_rotation_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_saturation_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_turbulence_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_linear_transfer_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_table_transfer_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_composite_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_blend_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_arithmetic_composite_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    create_affine_transform2_d_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT),
-    check_composition_texture_support : Proc(IDCompositionDevice5*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_composition_texture : Proc(IDCompositionDevice5*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    create_dynamic_texture : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDCompositionDevice5Vtable
+    getter query_interface : Proc(IDCompositionDevice5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDCompositionDevice5*, UInt32)
+    getter release : Proc(IDCompositionDevice5*, UInt32)
+    getter commit : Proc(IDCompositionDevice5*, Win32cr::Foundation::HRESULT)
+    getter wait_for_commit_completion : Proc(IDCompositionDevice5*, Win32cr::Foundation::HRESULT)
+    getter get_frame_statistics : Proc(IDCompositionDevice5*, Win32cr::Graphics::DirectComposition::DCOMPOSITION_FRAME_STATISTICS*, Win32cr::Foundation::HRESULT)
+    getter create_visual : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface_factory : Proc(IDCompositionDevice5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_surface : Proc(IDCompositionDevice5*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_virtual_surface : Proc(IDCompositionDevice5*, UInt32, UInt32, Win32cr::Graphics::Dxgi::Common::DXGI_FORMAT, Win32cr::Graphics::Dxgi::Common::DXGI_ALPHA_MODE, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_skew_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform_group : Proc(IDCompositionDevice5*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_translate_transform3_d : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_scale_transform3_d : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rotate_transform3_d : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_matrix_transform3_d : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_transform3_d_group : Proc(IDCompositionDevice5*, Void**, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_effect_group : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_rectangle_clip : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_animation : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_gaussian_blur_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_brightness_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_color_matrix_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shadow_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_hue_rotation_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_saturation_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_turbulence_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_linear_transfer_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_table_transfer_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_composite_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_blend_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_arithmetic_composite_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_affine_transform2_d_effect : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    getter check_composition_texture_support : Proc(IDCompositionDevice5*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_composition_texture : Proc(IDCompositionDevice5*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_dynamic_texture : Proc(IDCompositionDevice5*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @commit, @wait_for_commit_completion, @get_frame_statistics, @create_visual, @create_surface_factory, @create_surface, @create_virtual_surface, @create_translate_transform, @create_scale_transform, @create_rotate_transform, @create_skew_transform, @create_matrix_transform, @create_transform_group, @create_translate_transform3_d, @create_scale_transform3_d, @create_rotate_transform3_d, @create_matrix_transform3_d, @create_transform3_d_group, @create_effect_group, @create_rectangle_clip, @create_animation, @create_gaussian_blur_effect, @create_brightness_effect, @create_color_matrix_effect, @create_shadow_effect, @create_hue_rotation_effect, @create_saturation_effect, @create_turbulence_effect, @create_linear_transfer_effect, @create_table_transfer_effect, @create_composite_effect, @create_blend_effect, @create_arithmetic_composite_effect, @create_affine_transform2_d_effect, @check_composition_texture_support, @create_composition_texture, @create_dynamic_texture)
+    end
+  end
 
   @[Extern]
-  record IDCompositionDevice5, lpVtbl : IDCompositionDevice5Vtable* do
+  struct IDCompositionDevice5
     GUID = LibC::GUID.new(0x2c6bebfe_u32, 0xa603_u16, 0x472f_u16, StaticArray[0xaf_u8, 0x34_u8, 0xd2_u8, 0x44_u8, 0x33_u8, 0x56_u8, 0xe6_u8, 0x1b_u8])
+    getter lpVtbl : IDCompositionDevice5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDCompositionDevice5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

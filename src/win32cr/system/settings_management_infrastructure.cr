@@ -115,19 +115,23 @@ module Win32cr::System::SettingsManagementInfrastructure
   end
 
   @[Extern]
-
-  record IItemEnumeratorVtable,
-    query_interface : Proc(IItemEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IItemEnumerator*, UInt32),
-    release : Proc(IItemEnumerator*, UInt32),
-    current : Proc(IItemEnumerator*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    move_next : Proc(IItemEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IItemEnumerator*, Win32cr::Foundation::HRESULT)
-
+  struct IItemEnumeratorVtable
+    getter query_interface : Proc(IItemEnumerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IItemEnumerator*, UInt32)
+    getter release : Proc(IItemEnumerator*, UInt32)
+    getter current : Proc(IItemEnumerator*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter move_next : Proc(IItemEnumerator*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IItemEnumerator*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @current, @move_next, @reset)
+    end
+  end
 
   @[Extern]
-  record IItemEnumerator, lpVtbl : IItemEnumeratorVtable* do
+  struct IItemEnumerator
     GUID = LibC::GUID.new(0x9f7d7bb7_u32, 0x20b3_u16, 0x11da_u16, StaticArray[0x81_u8, 0xa5_u8, 0x0_u8, 0x30_u8, 0xf1_u8, 0x64_u8, 0x2e_u8, 0x3c_u8])
+    getter lpVtbl : IItemEnumeratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IItemEnumerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -150,20 +154,24 @@ module Win32cr::System::SettingsManagementInfrastructure
   end
 
   @[Extern]
-
-  record ISettingsIdentityVtable,
-    query_interface : Proc(ISettingsIdentity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISettingsIdentity*, UInt32),
-    release : Proc(ISettingsIdentity*, UInt32),
-    get_attribute : Proc(ISettingsIdentity*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_attribute : Proc(ISettingsIdentity*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_flags : Proc(ISettingsIdentity*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_flags : Proc(ISettingsIdentity*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISettingsIdentityVtable
+    getter query_interface : Proc(ISettingsIdentity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISettingsIdentity*, UInt32)
+    getter release : Proc(ISettingsIdentity*, UInt32)
+    getter get_attribute : Proc(ISettingsIdentity*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_attribute : Proc(ISettingsIdentity*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_flags : Proc(ISettingsIdentity*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_flags : Proc(ISettingsIdentity*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_attribute, @set_attribute, @get_flags, @set_flags)
+    end
+  end
 
   @[Extern]
-  record ISettingsIdentity, lpVtbl : ISettingsIdentityVtable* do
+  struct ISettingsIdentity
     GUID = LibC::GUID.new(0x9f7d7bb6_u32, 0x20b3_u16, 0x11da_u16, StaticArray[0x81_u8, 0xa5_u8, 0x0_u8, 0x30_u8, 0xf1_u8, 0x64_u8, 0x2e_u8, 0x3c_u8])
+    getter lpVtbl : ISettingsIdentityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISettingsIdentity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -189,37 +197,41 @@ module Win32cr::System::SettingsManagementInfrastructure
   end
 
   @[Extern]
-
-  record ITargetInfoVtable,
-    query_interface : Proc(ITargetInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ITargetInfo*, UInt32),
-    release : Proc(ITargetInfo*, UInt32),
-    get_target_mode : Proc(ITargetInfo*, Win32cr::System::SettingsManagementInfrastructure::WcmTargetMode*, Win32cr::Foundation::HRESULT),
-    set_target_mode : Proc(ITargetInfo*, Win32cr::System::SettingsManagementInfrastructure::WcmTargetMode, Win32cr::Foundation::HRESULT),
-    get_temporary_store_location : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_temporary_store_location : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_target_id : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_target_id : Proc(ITargetInfo*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_target_processor_architecture : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_target_processor_architecture : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_property : Proc(ITargetInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(ITargetInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_enumerator : Proc(ITargetInfo*, Void**, Win32cr::Foundation::HRESULT),
-    expand_target : Proc(ITargetInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    expand_target_path : Proc(ITargetInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_module_path : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    load_module : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HMODULE*, Win32cr::Foundation::HRESULT),
-    set_wow64_context : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT),
-    translate_wow64 : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_schema_hive_location : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_schema_hive_location : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_schema_hive_mount_name : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_schema_hive_mount_name : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ITargetInfoVtable
+    getter query_interface : Proc(ITargetInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ITargetInfo*, UInt32)
+    getter release : Proc(ITargetInfo*, UInt32)
+    getter get_target_mode : Proc(ITargetInfo*, Win32cr::System::SettingsManagementInfrastructure::WcmTargetMode*, Win32cr::Foundation::HRESULT)
+    getter set_target_mode : Proc(ITargetInfo*, Win32cr::System::SettingsManagementInfrastructure::WcmTargetMode, Win32cr::Foundation::HRESULT)
+    getter get_temporary_store_location : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_temporary_store_location : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_target_id : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_target_id : Proc(ITargetInfo*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_target_processor_architecture : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_target_processor_architecture : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(ITargetInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(ITargetInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_enumerator : Proc(ITargetInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter expand_target : Proc(ITargetInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter expand_target_path : Proc(ITargetInfo*, Win32cr::Foundation::BOOL, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_module_path : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter load_module : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HMODULE*, Win32cr::Foundation::HRESULT)
+    getter set_wow64_context : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    getter translate_wow64 : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_schema_hive_location : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_schema_hive_location : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_schema_hive_mount_name : Proc(ITargetInfo*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_schema_hive_mount_name : Proc(ITargetInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_target_mode, @set_target_mode, @get_temporary_store_location, @set_temporary_store_location, @get_target_id, @set_target_id, @get_target_processor_architecture, @set_target_processor_architecture, @get_property, @set_property, @get_enumerator, @expand_target, @expand_target_path, @set_module_path, @load_module, @set_wow64_context, @translate_wow64, @set_schema_hive_location, @get_schema_hive_location, @set_schema_hive_mount_name, @get_schema_hive_mount_name)
+    end
+  end
 
   @[Extern]
-  record ITargetInfo, lpVtbl : ITargetInfoVtable* do
+  struct ITargetInfo
     GUID = LibC::GUID.new(0x9f7d7bb8_u32, 0x20b3_u16, 0x11da_u16, StaticArray[0x81_u8, 0xa5_u8, 0x0_u8, 0x30_u8, 0xf1_u8, 0x64_u8, 0x2e_u8, 0x3c_u8])
+    getter lpVtbl : ITargetInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ITargetInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -296,32 +308,36 @@ module Win32cr::System::SettingsManagementInfrastructure
   end
 
   @[Extern]
-
-  record ISettingsEngineVtable,
-    query_interface : Proc(ISettingsEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISettingsEngine*, UInt32),
-    release : Proc(ISettingsEngine*, UInt32),
-    get_namespaces : Proc(ISettingsEngine*, Win32cr::System::SettingsManagementInfrastructure::WcmNamespaceEnumerationFlags, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_namespace : Proc(ISettingsEngine*, Void*, Win32cr::System::SettingsManagementInfrastructure::WcmNamespaceAccess, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_error_description : Proc(ISettingsEngine*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    create_settings_identity : Proc(ISettingsEngine*, Void**, Win32cr::Foundation::HRESULT),
-    get_store_status : Proc(ISettingsEngine*, Void*, Win32cr::System::SettingsManagementInfrastructure::WcmUserStatus*, Win32cr::Foundation::HRESULT),
-    load_store : Proc(ISettingsEngine*, UInt32, Win32cr::Foundation::HRESULT),
-    unload_store : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::HRESULT),
-    register_namespace : Proc(ISettingsEngine*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    unregister_namespace : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    create_target_info : Proc(ISettingsEngine*, Void**, Win32cr::Foundation::HRESULT),
-    get_target_info : Proc(ISettingsEngine*, Void**, Win32cr::Foundation::HRESULT),
-    set_target_info : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::HRESULT),
-    create_settings_context : Proc(ISettingsEngine*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    set_settings_context : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::HRESULT),
-    apply_settings_context : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::PWSTR**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    get_settings_context : Proc(ISettingsEngine*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISettingsEngineVtable
+    getter query_interface : Proc(ISettingsEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISettingsEngine*, UInt32)
+    getter release : Proc(ISettingsEngine*, UInt32)
+    getter get_namespaces : Proc(ISettingsEngine*, Win32cr::System::SettingsManagementInfrastructure::WcmNamespaceEnumerationFlags, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_namespace : Proc(ISettingsEngine*, Void*, Win32cr::System::SettingsManagementInfrastructure::WcmNamespaceAccess, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_error_description : Proc(ISettingsEngine*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter create_settings_identity : Proc(ISettingsEngine*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_store_status : Proc(ISettingsEngine*, Void*, Win32cr::System::SettingsManagementInfrastructure::WcmUserStatus*, Win32cr::Foundation::HRESULT)
+    getter load_store : Proc(ISettingsEngine*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unload_store : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter register_namespace : Proc(ISettingsEngine*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter unregister_namespace : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter create_target_info : Proc(ISettingsEngine*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_target_info : Proc(ISettingsEngine*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_target_info : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_settings_context : Proc(ISettingsEngine*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_settings_context : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::HRESULT)
+    getter apply_settings_context : Proc(ISettingsEngine*, Void*, Win32cr::Foundation::PWSTR**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_settings_context : Proc(ISettingsEngine*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_namespaces, @get_namespace, @get_error_description, @create_settings_identity, @get_store_status, @load_store, @unload_store, @register_namespace, @unregister_namespace, @create_target_info, @get_target_info, @set_target_info, @create_settings_context, @set_settings_context, @apply_settings_context, @get_settings_context)
+    end
+  end
 
   @[Extern]
-  record ISettingsEngine, lpVtbl : ISettingsEngineVtable* do
+  struct ISettingsEngine
     GUID = LibC::GUID.new(0x9f7d7bb9_u32, 0x20b3_u16, 0x11da_u16, StaticArray[0x81_u8, 0xa5_u8, 0x0_u8, 0x30_u8, 0xf1_u8, 0x64_u8, 0x2e_u8, 0x3c_u8])
+    getter lpVtbl : ISettingsEngineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISettingsEngine*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -383,38 +399,42 @@ module Win32cr::System::SettingsManagementInfrastructure
   end
 
   @[Extern]
-
-  record ISettingsItemVtable,
-    query_interface : Proc(ISettingsItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISettingsItem*, UInt32),
-    release : Proc(ISettingsItem*, UInt32),
-    get_name : Proc(ISettingsItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(ISettingsItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(ISettingsItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_setting_type : Proc(ISettingsItem*, Win32cr::System::SettingsManagementInfrastructure::WcmSettingType*, Win32cr::Foundation::HRESULT),
-    get_data_type : Proc(ISettingsItem*, Win32cr::System::SettingsManagementInfrastructure::WcmDataType*, Win32cr::Foundation::HRESULT),
-    get_value_raw : Proc(ISettingsItem*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_value_raw : Proc(ISettingsItem*, Int32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    has_child : Proc(ISettingsItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    children : Proc(ISettingsItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_child : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_setting_by_path : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_setting_by_path : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_setting_by_path : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_list_key_information : Proc(ISettingsItem*, Win32cr::Foundation::BSTR*, Win32cr::System::SettingsManagementInfrastructure::WcmDataType*, Win32cr::Foundation::HRESULT),
-    create_list_element : Proc(ISettingsItem*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT),
-    remove_list_element : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    attributes : Proc(ISettingsItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_path : Proc(ISettingsItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restriction_facets : Proc(ISettingsItem*, Win32cr::System::SettingsManagementInfrastructure::WcmRestrictionFacets*, Win32cr::Foundation::HRESULT),
-    get_restriction : Proc(ISettingsItem*, Win32cr::System::SettingsManagementInfrastructure::WcmRestrictionFacets, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_key_value : Proc(ISettingsItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISettingsItemVtable
+    getter query_interface : Proc(ISettingsItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISettingsItem*, UInt32)
+    getter release : Proc(ISettingsItem*, UInt32)
+    getter get_name : Proc(ISettingsItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(ISettingsItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(ISettingsItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_setting_type : Proc(ISettingsItem*, Win32cr::System::SettingsManagementInfrastructure::WcmSettingType*, Win32cr::Foundation::HRESULT)
+    getter get_data_type : Proc(ISettingsItem*, Win32cr::System::SettingsManagementInfrastructure::WcmDataType*, Win32cr::Foundation::HRESULT)
+    getter get_value_raw : Proc(ISettingsItem*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_value_raw : Proc(ISettingsItem*, Int32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter has_child : Proc(ISettingsItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter children : Proc(ISettingsItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_child : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_setting_by_path : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_setting_by_path : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_setting_by_path : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_list_key_information : Proc(ISettingsItem*, Win32cr::Foundation::BSTR*, Win32cr::System::SettingsManagementInfrastructure::WcmDataType*, Win32cr::Foundation::HRESULT)
+    getter create_list_element : Proc(ISettingsItem*, Win32cr::System::Variant::VARIANT*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_list_element : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter attributes : Proc(ISettingsItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(ISettingsItem*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_path : Proc(ISettingsItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restriction_facets : Proc(ISettingsItem*, Win32cr::System::SettingsManagementInfrastructure::WcmRestrictionFacets*, Win32cr::Foundation::HRESULT)
+    getter get_restriction : Proc(ISettingsItem*, Win32cr::System::SettingsManagementInfrastructure::WcmRestrictionFacets, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_key_value : Proc(ISettingsItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_value, @set_value, @get_setting_type, @get_data_type, @get_value_raw, @set_value_raw, @has_child, @children, @get_child, @get_setting_by_path, @create_setting_by_path, @remove_setting_by_path, @get_list_key_information, @create_list_element, @remove_list_element, @attributes, @get_attribute, @get_path, @get_restriction_facets, @get_restriction, @get_key_value)
+    end
+  end
 
   @[Extern]
-  record ISettingsItem, lpVtbl : ISettingsItemVtable* do
+  struct ISettingsItem
     GUID = LibC::GUID.new(0x9f7d7bbb_u32, 0x20b3_u16, 0x11da_u16, StaticArray[0x81_u8, 0xa5_u8, 0x0_u8, 0x30_u8, 0xf1_u8, 0x64_u8, 0x2e_u8, 0x3c_u8])
+    getter lpVtbl : ISettingsItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISettingsItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -494,23 +514,27 @@ module Win32cr::System::SettingsManagementInfrastructure
   end
 
   @[Extern]
-
-  record ISettingsNamespaceVtable,
-    query_interface : Proc(ISettingsNamespace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISettingsNamespace*, UInt32),
-    release : Proc(ISettingsNamespace*, UInt32),
-    get_identity : Proc(ISettingsNamespace*, Void**, Win32cr::Foundation::HRESULT),
-    settings : Proc(ISettingsNamespace*, Void**, Win32cr::Foundation::HRESULT),
-    save : Proc(ISettingsNamespace*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT),
-    get_setting_by_path : Proc(ISettingsNamespace*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_setting_by_path : Proc(ISettingsNamespace*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove_setting_by_path : Proc(ISettingsNamespace*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_attribute : Proc(ISettingsNamespace*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISettingsNamespaceVtable
+    getter query_interface : Proc(ISettingsNamespace*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISettingsNamespace*, UInt32)
+    getter release : Proc(ISettingsNamespace*, UInt32)
+    getter get_identity : Proc(ISettingsNamespace*, Void**, Win32cr::Foundation::HRESULT)
+    getter settings : Proc(ISettingsNamespace*, Void**, Win32cr::Foundation::HRESULT)
+    getter save : Proc(ISettingsNamespace*, Win32cr::Foundation::BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter get_setting_by_path : Proc(ISettingsNamespace*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_setting_by_path : Proc(ISettingsNamespace*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_setting_by_path : Proc(ISettingsNamespace*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_attribute : Proc(ISettingsNamespace*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_identity, @settings, @save, @get_setting_by_path, @create_setting_by_path, @remove_setting_by_path, @get_attribute)
+    end
+  end
 
   @[Extern]
-  record ISettingsNamespace, lpVtbl : ISettingsNamespaceVtable* do
+  struct ISettingsNamespace
     GUID = LibC::GUID.new(0x9f7d7bba_u32, 0x20b3_u16, 0x11da_u16, StaticArray[0x81_u8, 0xa5_u8, 0x0_u8, 0x30_u8, 0xf1_u8, 0x64_u8, 0x2e_u8, 0x3c_u8])
+    getter lpVtbl : ISettingsNamespaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISettingsNamespace*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -545,22 +569,26 @@ module Win32cr::System::SettingsManagementInfrastructure
   end
 
   @[Extern]
-
-  record ISettingsResultVtable,
-    query_interface : Proc(ISettingsResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISettingsResult*, UInt32),
-    release : Proc(ISettingsResult*, UInt32),
-    get_description : Proc(ISettingsResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_error_code : Proc(ISettingsResult*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    get_context_description : Proc(ISettingsResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_line : Proc(ISettingsResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_column : Proc(ISettingsResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_source : Proc(ISettingsResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISettingsResultVtable
+    getter query_interface : Proc(ISettingsResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISettingsResult*, UInt32)
+    getter release : Proc(ISettingsResult*, UInt32)
+    getter get_description : Proc(ISettingsResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_error_code : Proc(ISettingsResult*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter get_context_description : Proc(ISettingsResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_line : Proc(ISettingsResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_column : Proc(ISettingsResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_source : Proc(ISettingsResult*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_description, @get_error_code, @get_context_description, @get_line, @get_column, @get_source)
+    end
+  end
 
   @[Extern]
-  record ISettingsResult, lpVtbl : ISettingsResultVtable* do
+  struct ISettingsResult
     GUID = LibC::GUID.new(0x9f7d7bbc_u32, 0x20b3_u16, 0x11da_u16, StaticArray[0x81_u8, 0xa5_u8, 0x0_u8, 0x30_u8, 0xf1_u8, 0x64_u8, 0x2e_u8, 0x3c_u8])
+    getter lpVtbl : ISettingsResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISettingsResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -592,23 +620,27 @@ module Win32cr::System::SettingsManagementInfrastructure
   end
 
   @[Extern]
-
-  record ISettingsContextVtable,
-    query_interface : Proc(ISettingsContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISettingsContext*, UInt32),
-    release : Proc(ISettingsContext*, UInt32),
-    serialize : Proc(ISettingsContext*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    deserialize : Proc(ISettingsContext*, Void*, Void*, Void***, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_user_data : Proc(ISettingsContext*, Void*, Win32cr::Foundation::HRESULT),
-    get_user_data : Proc(ISettingsContext*, Void**, Win32cr::Foundation::HRESULT),
-    get_namespaces : Proc(ISettingsContext*, Void**, Win32cr::Foundation::HRESULT),
-    get_stored_settings : Proc(ISettingsContext*, Void*, Void**, Void**, Void**, Win32cr::Foundation::HRESULT),
-    revert_setting : Proc(ISettingsContext*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISettingsContextVtable
+    getter query_interface : Proc(ISettingsContext*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISettingsContext*, UInt32)
+    getter release : Proc(ISettingsContext*, UInt32)
+    getter serialize : Proc(ISettingsContext*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter deserialize : Proc(ISettingsContext*, Void*, Void*, Void***, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_user_data : Proc(ISettingsContext*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_user_data : Proc(ISettingsContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_namespaces : Proc(ISettingsContext*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stored_settings : Proc(ISettingsContext*, Void*, Void**, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter revert_setting : Proc(ISettingsContext*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @serialize, @deserialize, @set_user_data, @get_user_data, @get_namespaces, @get_stored_settings, @revert_setting)
+    end
+  end
 
   @[Extern]
-  record ISettingsContext, lpVtbl : ISettingsContextVtable* do
+  struct ISettingsContext
     GUID = LibC::GUID.new(0x9f7d7bbd_u32, 0x20b3_u16, 0x11da_u16, StaticArray[0x81_u8, 0xa5_u8, 0x0_u8, 0x30_u8, 0xf1_u8, 0x64_u8, 0x2e_u8, 0x3c_u8])
+    getter lpVtbl : ISettingsContextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISettingsContext*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

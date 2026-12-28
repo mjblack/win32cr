@@ -4,7 +4,7 @@ module Win32cr::Storage::Cabinets
   extend self
   alias PFNFCIALLOC = Proc(UInt32, Void*)
 
-  alias PFNFCIFREE = Proc(Void*, Void)
+  alias PFNFCIFREE = Proc(Void*, Nil)
 
   alias PFNFCIOPEN = Proc(Win32cr::Foundation::PSTR, Int32, Int32, Int32*, Void*, LibC::IntPtrT)
 
@@ -30,7 +30,7 @@ module Win32cr::Storage::Cabinets
 
   alias PFNALLOC = Proc(UInt32, Void*)
 
-  alias PFNFREE = Proc(Void*, Void)
+  alias PFNFREE = Proc(Void*, Nil)
 
   alias PFNOPEN = Proc(Win32cr::Foundation::PSTR, Int32, Int32, LibC::IntPtrT)
 
@@ -125,7 +125,7 @@ module Win32cr::Storage::Cabinets
     Fdintenumerate = 5_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FDISPILLFILE
     property ach : Win32cr::Foundation::CHAR[2]

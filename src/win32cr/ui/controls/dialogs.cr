@@ -329,7 +329,7 @@ module Win32cr::UI::Controls::Dialogs
     SIMULATED_FONTTYPE = 32768_u16
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OPENFILENAME_NT4A
     property lStructSize : UInt32
@@ -357,7 +357,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OPENFILENAME_NT4W
     property lStructSize : UInt32
@@ -385,7 +385,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OPENFILENAMEA
     property lStructSize : UInt32
@@ -416,7 +416,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OPENFILENAMEW
     property lStructSize : UInt32
@@ -447,7 +447,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OFNOTIFYA
     property hdr : Win32cr::UI::Controls::NMHDR
@@ -458,7 +458,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OFNOTIFYW
     property hdr : Win32cr::UI::Controls::NMHDR
@@ -469,7 +469,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OFNOTIFYEXA
     property hdr : Win32cr::UI::Controls::NMHDR
@@ -481,7 +481,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct OFNOTIFYEXW
     property hdr : Win32cr::UI::Controls::NMHDR
@@ -493,7 +493,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct CHOOSECOLORA
     property lStructSize : UInt32
@@ -510,7 +510,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct CHOOSECOLORW
     property lStructSize : UInt32
@@ -527,7 +527,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FINDREPLACEA
     property lStructSize : UInt32
@@ -546,7 +546,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct FINDREPLACEW
     property lStructSize : UInt32
@@ -565,7 +565,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct CHOOSEFONTA
     property lStructSize : UInt32
@@ -589,7 +589,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct CHOOSEFONTW
     property lStructSize : UInt32
@@ -613,7 +613,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PRINTDLGA
     property lStructSize : UInt32
@@ -640,7 +640,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PRINTDLGW
     property lStructSize : UInt32
@@ -667,7 +667,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PRINTPAGERANGE
     property nFromPage : UInt32
@@ -677,7 +677,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PRINTDLGEXA
     property lStructSize : UInt32
@@ -706,7 +706,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PRINTDLGEXW
     property lStructSize : UInt32
@@ -735,7 +735,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DEVNAMES
     property wDriverOffset : UInt16
@@ -747,7 +747,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PAGESETUPDLGA
     property lStructSize : UInt32
@@ -769,7 +769,7 @@ module Win32cr::UI::Controls::Dialogs
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct PAGESETUPDLGW
     property lStructSize : UInt32
@@ -1254,19 +1254,23 @@ module Win32cr::UI::Controls::Dialogs
   {% end %}
 
   @[Extern]
-
-  record IPrintDialogCallbackVtable,
-    query_interface : Proc(IPrintDialogCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrintDialogCallback*, UInt32),
-    release : Proc(IPrintDialogCallback*, UInt32),
-    init_done : Proc(IPrintDialogCallback*, Win32cr::Foundation::HRESULT),
-    selection_change : Proc(IPrintDialogCallback*, Win32cr::Foundation::HRESULT),
-    handle_message : Proc(IPrintDialogCallback*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct IPrintDialogCallbackVtable
+    getter query_interface : Proc(IPrintDialogCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrintDialogCallback*, UInt32)
+    getter release : Proc(IPrintDialogCallback*, UInt32)
+    getter init_done : Proc(IPrintDialogCallback*, Win32cr::Foundation::HRESULT)
+    getter selection_change : Proc(IPrintDialogCallback*, Win32cr::Foundation::HRESULT)
+    getter handle_message : Proc(IPrintDialogCallback*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init_done, @selection_change, @handle_message)
+    end
+  end
 
   @[Extern]
-  record IPrintDialogCallback, lpVtbl : IPrintDialogCallbackVtable* do
+  struct IPrintDialogCallback
     GUID = LibC::GUID.new(0x5852a2c3_u32, 0x6530_u16, 0x11d1_u16, StaticArray[0xb6_u8, 0xa3_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0x7b_u8, 0xf9_u8])
+    getter lpVtbl : IPrintDialogCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrintDialogCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1289,19 +1293,23 @@ module Win32cr::UI::Controls::Dialogs
   end
 
   @[Extern]
-
-  record IPrintDialogServicesVtable,
-    query_interface : Proc(IPrintDialogServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPrintDialogServices*, UInt32),
-    release : Proc(IPrintDialogServices*, UInt32),
-    get_current_dev_mode : Proc(IPrintDialogServices*, Win32cr::Graphics::Gdi::DEVMODEA*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_printer_name : Proc(IPrintDialogServices*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_port_name : Proc(IPrintDialogServices*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IPrintDialogServicesVtable
+    getter query_interface : Proc(IPrintDialogServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPrintDialogServices*, UInt32)
+    getter release : Proc(IPrintDialogServices*, UInt32)
+    getter get_current_dev_mode : Proc(IPrintDialogServices*, Win32cr::Graphics::Gdi::DEVMODEA*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_printer_name : Proc(IPrintDialogServices*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_port_name : Proc(IPrintDialogServices*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current_dev_mode, @get_current_printer_name, @get_current_port_name)
+    end
+  end
 
   @[Extern]
-  record IPrintDialogServices, lpVtbl : IPrintDialogServicesVtable* do
+  struct IPrintDialogServices
     GUID = LibC::GUID.new(0x509aaeda_u32, 0x5639_u16, 0x11d1_u16, StaticArray[0xb6_u8, 0xa1_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0x7b_u8, 0xf9_u8])
+    getter lpVtbl : IPrintDialogServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPrintDialogServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

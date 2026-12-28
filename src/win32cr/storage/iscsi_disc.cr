@@ -263,7 +263,7 @@ module Win32cr::Storage::IscsiDisc
     LoginOptions = 7_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SCSI_PASS_THROUGH32
     property length : UInt16
@@ -284,7 +284,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SCSI_PASS_THROUGH_DIRECT32
     property length : UInt16
@@ -305,7 +305,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SCSI_PASS_THROUGH32_EX
     property version : UInt32
@@ -329,7 +329,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct SCSI_PASS_THROUGH_DIRECT32_EX
     property version : UInt32
@@ -353,7 +353,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ATA_PASS_THROUGH_EX32
     property length : UInt16
@@ -373,7 +373,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct ATA_PASS_THROUGH_DIRECT32
     property length : UInt16
@@ -393,7 +393,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MPIO_PASS_THROUGH_PATH32
     property pass_through : Win32cr::Storage::IscsiDisc::SCSI_PASS_THROUGH32
@@ -407,7 +407,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MPIO_PASS_THROUGH_PATH_DIRECT32
     property pass_through : Win32cr::Storage::IscsiDisc::SCSI_PASS_THROUGH_DIRECT32
@@ -421,7 +421,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MPIO_PASS_THROUGH_PATH32_EX
     property pass_through_offset : UInt32
@@ -435,7 +435,7 @@ module Win32cr::Storage::IscsiDisc
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MPIO_PASS_THROUGH_PATH_DIRECT32_EX
     property pass_through_offset : UInt32

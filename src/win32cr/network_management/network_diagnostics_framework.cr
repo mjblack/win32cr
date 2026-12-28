@@ -253,34 +253,38 @@ module Win32cr::NetworkManagement::NetworkDiagnosticsFramework
   end
 
   @[Extern]
-
-  record INetDiagHelperVtable,
-    query_interface : Proc(INetDiagHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetDiagHelper*, UInt32),
-    release : Proc(INetDiagHelper*, UInt32),
-    initialize__ : Proc(INetDiagHelper*, UInt32, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE*, Win32cr::Foundation::HRESULT),
-    get_diagnostics_info : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::DiagnosticsInfo**, Win32cr::Foundation::HRESULT),
-    get_key_attributes : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE**, Win32cr::Foundation::HRESULT),
-    low_health : Proc(INetDiagHelper*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::DIAGNOSIS_STATUS*, Win32cr::Foundation::HRESULT),
-    high_utilization : Proc(INetDiagHelper*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::DIAGNOSIS_STATUS*, Win32cr::Foundation::HRESULT),
-    get_lower_hypotheses : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HYPOTHESIS**, Win32cr::Foundation::HRESULT),
-    get_down_stream_hypotheses : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HYPOTHESIS**, Win32cr::Foundation::HRESULT),
-    get_higher_hypotheses : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HYPOTHESIS**, Win32cr::Foundation::HRESULT),
-    get_up_stream_hypotheses : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HYPOTHESIS**, Win32cr::Foundation::HRESULT),
-    repair : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::RepairInfo*, Int32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::REPAIR_STATUS*, Win32cr::Foundation::HRESULT),
-    validate : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::PROBLEM_TYPE, Int32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::REPAIR_STATUS*, Win32cr::Foundation::HRESULT),
-    get_repair_info : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::PROBLEM_TYPE, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::RepairInfo**, Win32cr::Foundation::HRESULT),
-    get_life_time : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::LIFE_TIME*, Win32cr::Foundation::HRESULT),
-    set_life_time : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::LIFE_TIME, Win32cr::Foundation::HRESULT),
-    get_cache_time : Proc(INetDiagHelper*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    get_attributes : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE**, Win32cr::Foundation::HRESULT),
-    cancel : Proc(INetDiagHelper*, Win32cr::Foundation::HRESULT),
-    cleanup : Proc(INetDiagHelper*, Win32cr::Foundation::HRESULT)
-
+  struct INetDiagHelperVtable
+    getter query_interface : Proc(INetDiagHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetDiagHelper*, UInt32)
+    getter release : Proc(INetDiagHelper*, UInt32)
+    getter initialize__ : Proc(INetDiagHelper*, UInt32, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE*, Win32cr::Foundation::HRESULT)
+    getter get_diagnostics_info : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::DiagnosticsInfo**, Win32cr::Foundation::HRESULT)
+    getter get_key_attributes : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE**, Win32cr::Foundation::HRESULT)
+    getter low_health : Proc(INetDiagHelper*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::DIAGNOSIS_STATUS*, Win32cr::Foundation::HRESULT)
+    getter high_utilization : Proc(INetDiagHelper*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::DIAGNOSIS_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_lower_hypotheses : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HYPOTHESIS**, Win32cr::Foundation::HRESULT)
+    getter get_down_stream_hypotheses : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HYPOTHESIS**, Win32cr::Foundation::HRESULT)
+    getter get_higher_hypotheses : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HYPOTHESIS**, Win32cr::Foundation::HRESULT)
+    getter get_up_stream_hypotheses : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HYPOTHESIS**, Win32cr::Foundation::HRESULT)
+    getter repair : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::RepairInfo*, Int32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::REPAIR_STATUS*, Win32cr::Foundation::HRESULT)
+    getter validate : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::PROBLEM_TYPE, Int32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::REPAIR_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_repair_info : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::PROBLEM_TYPE, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::RepairInfo**, Win32cr::Foundation::HRESULT)
+    getter get_life_time : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::LIFE_TIME*, Win32cr::Foundation::HRESULT)
+    getter set_life_time : Proc(INetDiagHelper*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::LIFE_TIME, Win32cr::Foundation::HRESULT)
+    getter get_cache_time : Proc(INetDiagHelper*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter get_attributes : Proc(INetDiagHelper*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE**, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(INetDiagHelper*, Win32cr::Foundation::HRESULT)
+    getter cleanup : Proc(INetDiagHelper*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_diagnostics_info, @get_key_attributes, @low_health, @high_utilization, @get_lower_hypotheses, @get_down_stream_hypotheses, @get_higher_hypotheses, @get_up_stream_hypotheses, @repair, @validate, @get_repair_info, @get_life_time, @set_life_time, @get_cache_time, @get_attributes, @cancel, @cleanup)
+    end
+  end
 
   @[Extern]
-  record INetDiagHelper, lpVtbl : INetDiagHelperVtable* do
+  struct INetDiagHelper
     GUID = LibC::GUID.new(0xc0b35746_u32, 0xebf5_u16, 0x11d8_u16, StaticArray[0xbb_u8, 0xe9_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : INetDiagHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetDiagHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -348,17 +352,21 @@ module Win32cr::NetworkManagement::NetworkDiagnosticsFramework
   end
 
   @[Extern]
-
-  record INetDiagHelperUtilFactoryVtable,
-    query_interface : Proc(INetDiagHelperUtilFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetDiagHelperUtilFactory*, UInt32),
-    release : Proc(INetDiagHelperUtilFactory*, UInt32),
-    create_utility_instance : Proc(INetDiagHelperUtilFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct INetDiagHelperUtilFactoryVtable
+    getter query_interface : Proc(INetDiagHelperUtilFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetDiagHelperUtilFactory*, UInt32)
+    getter release : Proc(INetDiagHelperUtilFactory*, UInt32)
+    getter create_utility_instance : Proc(INetDiagHelperUtilFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_utility_instance)
+    end
+  end
 
   @[Extern]
-  record INetDiagHelperUtilFactory, lpVtbl : INetDiagHelperUtilFactoryVtable* do
+  struct INetDiagHelperUtilFactory
     GUID = LibC::GUID.new(0x104613fb_u32, 0xbc57_u16, 0x4178_u16, StaticArray[0x95_u8, 0xba_u8, 0x88_u8, 0x80_u8, 0x96_u8, 0x98_u8, 0x35_u8, 0x4a_u8])
+    getter lpVtbl : INetDiagHelperUtilFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetDiagHelperUtilFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -375,19 +383,23 @@ module Win32cr::NetworkManagement::NetworkDiagnosticsFramework
   end
 
   @[Extern]
-
-  record INetDiagHelperExVtable,
-    query_interface : Proc(INetDiagHelperEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetDiagHelperEx*, UInt32),
-    release : Proc(INetDiagHelperEx*, UInt32),
-    reconfirm_low_health : Proc(INetDiagHelperEx*, UInt32, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HypothesisResult*, Win32cr::Foundation::PWSTR*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::DIAGNOSIS_STATUS*, Win32cr::Foundation::HRESULT),
-    set_utilities : Proc(INetDiagHelperEx*, Void*, Win32cr::Foundation::HRESULT),
-    reproduce_failure : Proc(INetDiagHelperEx*, Win32cr::Foundation::HRESULT)
-
+  struct INetDiagHelperExVtable
+    getter query_interface : Proc(INetDiagHelperEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetDiagHelperEx*, UInt32)
+    getter release : Proc(INetDiagHelperEx*, UInt32)
+    getter reconfirm_low_health : Proc(INetDiagHelperEx*, UInt32, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HypothesisResult*, Win32cr::Foundation::PWSTR*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::DIAGNOSIS_STATUS*, Win32cr::Foundation::HRESULT)
+    getter set_utilities : Proc(INetDiagHelperEx*, Void*, Win32cr::Foundation::HRESULT)
+    getter reproduce_failure : Proc(INetDiagHelperEx*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reconfirm_low_health, @set_utilities, @reproduce_failure)
+    end
+  end
 
   @[Extern]
-  record INetDiagHelperEx, lpVtbl : INetDiagHelperExVtable* do
+  struct INetDiagHelperEx
     GUID = LibC::GUID.new(0x972dab4d_u32, 0xe4e3_u16, 0x4fc6_u16, StaticArray[0xae_u8, 0x54_u8, 0x5f_u8, 0x65_u8, 0xcc_u8, 0xde_u8, 0x4a_u8, 0x15_u8])
+    getter lpVtbl : INetDiagHelperExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetDiagHelperEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -410,17 +422,21 @@ module Win32cr::NetworkManagement::NetworkDiagnosticsFramework
   end
 
   @[Extern]
-
-  record INetDiagHelperInfoVtable,
-    query_interface : Proc(INetDiagHelperInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetDiagHelperInfo*, UInt32),
-    release : Proc(INetDiagHelperInfo*, UInt32),
-    get_attribute_info : Proc(INetDiagHelperInfo*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HelperAttributeInfo**, Win32cr::Foundation::HRESULT)
-
+  struct INetDiagHelperInfoVtable
+    getter query_interface : Proc(INetDiagHelperInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetDiagHelperInfo*, UInt32)
+    getter release : Proc(INetDiagHelperInfo*, UInt32)
+    getter get_attribute_info : Proc(INetDiagHelperInfo*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HelperAttributeInfo**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_attribute_info)
+    end
+  end
 
   @[Extern]
-  record INetDiagHelperInfo, lpVtbl : INetDiagHelperInfoVtable* do
+  struct INetDiagHelperInfo
     GUID = LibC::GUID.new(0xc0b35747_u32, 0xebf5_u16, 0x11d8_u16, StaticArray[0xbb_u8, 0xe9_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : INetDiagHelperInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetDiagHelperInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -437,17 +453,21 @@ module Win32cr::NetworkManagement::NetworkDiagnosticsFramework
   end
 
   @[Extern]
-
-  record INetDiagExtensibleHelperVtable,
-    query_interface : Proc(INetDiagExtensibleHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetDiagExtensibleHelper*, UInt32),
-    release : Proc(INetDiagExtensibleHelper*, UInt32),
-    resolve_attributes : Proc(INetDiagExtensibleHelper*, UInt32, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE**, Win32cr::Foundation::HRESULT)
-
+  struct INetDiagExtensibleHelperVtable
+    getter query_interface : Proc(INetDiagExtensibleHelper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetDiagExtensibleHelper*, UInt32)
+    getter release : Proc(INetDiagExtensibleHelper*, UInt32)
+    getter resolve_attributes : Proc(INetDiagExtensibleHelper*, UInt32, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE*, UInt32*, Win32cr::NetworkManagement::NetworkDiagnosticsFramework::HELPER_ATTRIBUTE**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @resolve_attributes)
+    end
+  end
 
   @[Extern]
-  record INetDiagExtensibleHelper, lpVtbl : INetDiagExtensibleHelperVtable* do
+  struct INetDiagExtensibleHelper
     GUID = LibC::GUID.new(0xc0b35748_u32, 0xebf5_u16, 0x11d8_u16, StaticArray[0xbb_u8, 0xe9_u8, 0x50_u8, 0x50_u8, 0x54_u8, 0x50_u8, 0x30_u8, 0x30_u8])
+    getter lpVtbl : INetDiagExtensibleHelperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetDiagExtensibleHelper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

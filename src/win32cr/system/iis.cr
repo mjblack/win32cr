@@ -13,7 +13,7 @@ module Win32cr::System::Iis
 
   alias PFN_IIS_SERVERSUPPORTFUNCTION = Proc(Win32cr::System::Iis::HCONN, UInt32, Void*, UInt32*, UInt32*, Win32cr::Foundation::BOOL)
 
-  alias PFN_HSE_IO_COMPLETION = Proc(Win32cr::System::Iis::EXTENSION_CONTROL_BLOCK*, Void*, UInt32, UInt32, Void)
+  alias PFN_HSE_IO_COMPLETION = Proc(Win32cr::System::Iis::EXTENSION_CONTROL_BLOCK*, Void*, UInt32, UInt32, Nil)
 
   alias PFN_HSE_CACHE_INVALIDATION_CALLBACK = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
 
@@ -1516,17 +1516,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IFtpProviderConstructVtable,
-    query_interface : Proc(IFtpProviderConstruct*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFtpProviderConstruct*, UInt32),
-    release : Proc(IFtpProviderConstruct*, UInt32),
-    construct : Proc(IFtpProviderConstruct*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
-
+  struct IFtpProviderConstructVtable
+    getter query_interface : Proc(IFtpProviderConstruct*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFtpProviderConstruct*, UInt32)
+    getter release : Proc(IFtpProviderConstruct*, UInt32)
+    getter construct : Proc(IFtpProviderConstruct*, Win32cr::System::Com::SAFEARRAY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @construct)
+    end
+  end
 
   @[Extern]
-  record IFtpProviderConstruct, lpVtbl : IFtpProviderConstructVtable* do
+  struct IFtpProviderConstruct
     GUID = LibC::GUID.new(0x4d1a3f7b_u32, 0x412d_u16, 0x447c_u16, StaticArray[0xb1_u8, 0x99_u8, 0x64_u8, 0xf9_u8, 0x67_u8, 0xe9_u8, 0xa2_u8, 0xda_u8])
+    getter lpVtbl : IFtpProviderConstructVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFtpProviderConstruct*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1543,17 +1547,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IFtpAuthenticationProviderVtable,
-    query_interface : Proc(IFtpAuthenticationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFtpAuthenticationProvider*, UInt32),
-    release : Proc(IFtpAuthenticationProvider*, UInt32),
-    authenticate_user : Proc(IFtpAuthenticationProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IFtpAuthenticationProviderVtable
+    getter query_interface : Proc(IFtpAuthenticationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFtpAuthenticationProvider*, UInt32)
+    getter release : Proc(IFtpAuthenticationProvider*, UInt32)
+    getter authenticate_user : Proc(IFtpAuthenticationProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @authenticate_user)
+    end
+  end
 
   @[Extern]
-  record IFtpAuthenticationProvider, lpVtbl : IFtpAuthenticationProviderVtable* do
+  struct IFtpAuthenticationProvider
     GUID = LibC::GUID.new(0x4659f95c_u32, 0xd5a8_u16, 0x4707_u16, StaticArray[0xb2_u8, 0xfc_u8, 0x6f_u8, 0xd5_u8, 0x79_u8, 0x42_u8, 0x46_u8, 0xcf_u8])
+    getter lpVtbl : IFtpAuthenticationProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFtpAuthenticationProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1570,18 +1578,22 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record AsyncIFtpAuthenticationProviderVtable,
-    query_interface : Proc(AsyncIFtpAuthenticationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIFtpAuthenticationProvider*, UInt32),
-    release : Proc(AsyncIFtpAuthenticationProvider*, UInt32),
-    begin_authenticate_user : Proc(AsyncIFtpAuthenticationProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    finish_authenticate_user : Proc(AsyncIFtpAuthenticationProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIFtpAuthenticationProviderVtable
+    getter query_interface : Proc(AsyncIFtpAuthenticationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIFtpAuthenticationProvider*, UInt32)
+    getter release : Proc(AsyncIFtpAuthenticationProvider*, UInt32)
+    getter begin_authenticate_user : Proc(AsyncIFtpAuthenticationProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter finish_authenticate_user : Proc(AsyncIFtpAuthenticationProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_authenticate_user, @finish_authenticate_user)
+    end
+  end
 
   @[Extern]
-  record AsyncIFtpAuthenticationProvider, lpVtbl : AsyncIFtpAuthenticationProviderVtable* do
+  struct AsyncIFtpAuthenticationProvider
     GUID = LibC::GUID.new(0xc24efb65_u32, 0x9f3e_u16, 0x4996_u16, StaticArray[0x8f_u8, 0xb1_u8, 0xce_u8, 0x16_u8, 0x69_u8, 0x16_u8, 0xba_u8, 0xb5_u8])
+    getter lpVtbl : AsyncIFtpAuthenticationProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIFtpAuthenticationProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1601,17 +1613,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IFtpRoleProviderVtable,
-    query_interface : Proc(IFtpRoleProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFtpRoleProvider*, UInt32),
-    release : Proc(IFtpRoleProvider*, UInt32),
-    is_user_in_role : Proc(IFtpRoleProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IFtpRoleProviderVtable
+    getter query_interface : Proc(IFtpRoleProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFtpRoleProvider*, UInt32)
+    getter release : Proc(IFtpRoleProvider*, UInt32)
+    getter is_user_in_role : Proc(IFtpRoleProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_user_in_role)
+    end
+  end
 
   @[Extern]
-  record IFtpRoleProvider, lpVtbl : IFtpRoleProviderVtable* do
+  struct IFtpRoleProvider
     GUID = LibC::GUID.new(0x909c850d_u32, 0x8ca0_u16, 0x4674_u16, StaticArray[0x96_u8, 0xb8_u8, 0xcc_u8, 0x29_u8, 0x41_u8, 0x53_u8, 0x57_u8, 0x25_u8])
+    getter lpVtbl : IFtpRoleProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFtpRoleProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1628,18 +1644,22 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record AsyncIFtpRoleProviderVtable,
-    query_interface : Proc(AsyncIFtpRoleProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIFtpRoleProvider*, UInt32),
-    release : Proc(AsyncIFtpRoleProvider*, UInt32),
-    begin_is_user_in_role : Proc(AsyncIFtpRoleProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    finish_is_user_in_role : Proc(AsyncIFtpRoleProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIFtpRoleProviderVtable
+    getter query_interface : Proc(AsyncIFtpRoleProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIFtpRoleProvider*, UInt32)
+    getter release : Proc(AsyncIFtpRoleProvider*, UInt32)
+    getter begin_is_user_in_role : Proc(AsyncIFtpRoleProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter finish_is_user_in_role : Proc(AsyncIFtpRoleProvider*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_is_user_in_role, @finish_is_user_in_role)
+    end
+  end
 
   @[Extern]
-  record AsyncIFtpRoleProvider, lpVtbl : AsyncIFtpRoleProviderVtable* do
+  struct AsyncIFtpRoleProvider
     GUID = LibC::GUID.new(0x3e83bf99_u32, 0x70ec_u16, 0x41ca_u16, StaticArray[0x84_u8, 0xb6_u8, 0xac_u8, 0xa7_u8, 0xc7_u8, 0xa6_u8, 0x2c_u8, 0xaf_u8])
+    getter lpVtbl : AsyncIFtpRoleProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIFtpRoleProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1659,17 +1679,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IFtpHomeDirectoryProviderVtable,
-    query_interface : Proc(IFtpHomeDirectoryProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFtpHomeDirectoryProvider*, UInt32),
-    release : Proc(IFtpHomeDirectoryProvider*, UInt32),
-    get_user_home_directory_data : Proc(IFtpHomeDirectoryProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IFtpHomeDirectoryProviderVtable
+    getter query_interface : Proc(IFtpHomeDirectoryProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFtpHomeDirectoryProvider*, UInt32)
+    getter release : Proc(IFtpHomeDirectoryProvider*, UInt32)
+    getter get_user_home_directory_data : Proc(IFtpHomeDirectoryProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_user_home_directory_data)
+    end
+  end
 
   @[Extern]
-  record IFtpHomeDirectoryProvider, lpVtbl : IFtpHomeDirectoryProviderVtable* do
+  struct IFtpHomeDirectoryProvider
     GUID = LibC::GUID.new(0x933b392_u32, 0x18dd_u16, 0x4097_u16, StaticArray[0x8b_u8, 0x9c_u8, 0x83_u8, 0x32_u8, 0x5c_u8, 0x35_u8, 0xd9_u8, 0xa6_u8])
+    getter lpVtbl : IFtpHomeDirectoryProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFtpHomeDirectoryProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1686,18 +1710,22 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record AsyncIFtpHomeDirectoryProviderVtable,
-    query_interface : Proc(AsyncIFtpHomeDirectoryProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIFtpHomeDirectoryProvider*, UInt32),
-    release : Proc(AsyncIFtpHomeDirectoryProvider*, UInt32),
-    begin_get_user_home_directory_data : Proc(AsyncIFtpHomeDirectoryProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    finish_get_user_home_directory_data : Proc(AsyncIFtpHomeDirectoryProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIFtpHomeDirectoryProviderVtable
+    getter query_interface : Proc(AsyncIFtpHomeDirectoryProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIFtpHomeDirectoryProvider*, UInt32)
+    getter release : Proc(AsyncIFtpHomeDirectoryProvider*, UInt32)
+    getter begin_get_user_home_directory_data : Proc(AsyncIFtpHomeDirectoryProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter finish_get_user_home_directory_data : Proc(AsyncIFtpHomeDirectoryProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_get_user_home_directory_data, @finish_get_user_home_directory_data)
+    end
+  end
 
   @[Extern]
-  record AsyncIFtpHomeDirectoryProvider, lpVtbl : AsyncIFtpHomeDirectoryProviderVtable* do
+  struct AsyncIFtpHomeDirectoryProvider
     GUID = LibC::GUID.new(0x73f81638_u32, 0x6295_u16, 0x42bd_u16, StaticArray[0xa2_u8, 0xbe_u8, 0x4a_u8, 0x65_u8, 0x7f_u8, 0x7c_u8, 0x47_u8, 0x9c_u8])
+    getter lpVtbl : AsyncIFtpHomeDirectoryProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIFtpHomeDirectoryProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1717,17 +1745,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IFtpLogProviderVtable,
-    query_interface : Proc(IFtpLogProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFtpLogProvider*, UInt32),
-    release : Proc(IFtpLogProvider*, UInt32),
-    log : Proc(IFtpLogProvider*, Win32cr::System::Iis::LOGGING_PARAMETERS*, Win32cr::Foundation::HRESULT)
-
+  struct IFtpLogProviderVtable
+    getter query_interface : Proc(IFtpLogProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFtpLogProvider*, UInt32)
+    getter release : Proc(IFtpLogProvider*, UInt32)
+    getter log : Proc(IFtpLogProvider*, Win32cr::System::Iis::LOGGING_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @log)
+    end
+  end
 
   @[Extern]
-  record IFtpLogProvider, lpVtbl : IFtpLogProviderVtable* do
+  struct IFtpLogProvider
     GUID = LibC::GUID.new(0xa18a94cc_u32, 0x8299_u16, 0x4408_u16, StaticArray[0x81_u8, 0x6c_u8, 0x7c_u8, 0x3b_u8, 0xac_u8, 0xa1_u8, 0xa4_u8, 0xe_u8])
+    getter lpVtbl : IFtpLogProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFtpLogProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1744,18 +1776,22 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record AsyncIFtpLogProviderVtable,
-    query_interface : Proc(AsyncIFtpLogProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIFtpLogProvider*, UInt32),
-    release : Proc(AsyncIFtpLogProvider*, UInt32),
-    begin_log : Proc(AsyncIFtpLogProvider*, Win32cr::System::Iis::LOGGING_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    finish_log : Proc(AsyncIFtpLogProvider*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIFtpLogProviderVtable
+    getter query_interface : Proc(AsyncIFtpLogProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIFtpLogProvider*, UInt32)
+    getter release : Proc(AsyncIFtpLogProvider*, UInt32)
+    getter begin_log : Proc(AsyncIFtpLogProvider*, Win32cr::System::Iis::LOGGING_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter finish_log : Proc(AsyncIFtpLogProvider*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_log, @finish_log)
+    end
+  end
 
   @[Extern]
-  record AsyncIFtpLogProvider, lpVtbl : AsyncIFtpLogProviderVtable* do
+  struct AsyncIFtpLogProvider
     GUID = LibC::GUID.new(0xa0ae46_u32, 0x2498_u16, 0x48b2_u16, StaticArray[0x95_u8, 0xe6_u8, 0xdf_u8, 0x67_u8, 0x8e_u8, 0xd7_u8, 0xd4_u8, 0x9f_u8])
+    getter lpVtbl : AsyncIFtpLogProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIFtpLogProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1775,17 +1811,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IFtpAuthorizationProviderVtable,
-    query_interface : Proc(IFtpAuthorizationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFtpAuthorizationProvider*, UInt32),
-    release : Proc(IFtpAuthorizationProvider*, UInt32),
-    get_user_access_permission : Proc(IFtpAuthorizationProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::FTP_ACCESS*, Win32cr::Foundation::HRESULT)
-
+  struct IFtpAuthorizationProviderVtable
+    getter query_interface : Proc(IFtpAuthorizationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFtpAuthorizationProvider*, UInt32)
+    getter release : Proc(IFtpAuthorizationProvider*, UInt32)
+    getter get_user_access_permission : Proc(IFtpAuthorizationProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::FTP_ACCESS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_user_access_permission)
+    end
+  end
 
   @[Extern]
-  record IFtpAuthorizationProvider, lpVtbl : IFtpAuthorizationProviderVtable* do
+  struct IFtpAuthorizationProvider
     GUID = LibC::GUID.new(0xa50ae7a1_u32, 0xa35a_u16, 0x42b4_u16, StaticArray[0xa4_u8, 0xf3_u8, 0xf4_u8, 0xf7_u8, 0x5_u8, 0x7a_u8, 0x5_u8, 0xd1_u8])
+    getter lpVtbl : IFtpAuthorizationProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFtpAuthorizationProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1802,18 +1842,22 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record AsyncIFtpAuthorizationProviderVtable,
-    query_interface : Proc(AsyncIFtpAuthorizationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIFtpAuthorizationProvider*, UInt32),
-    release : Proc(AsyncIFtpAuthorizationProvider*, UInt32),
-    begin_get_user_access_permission : Proc(AsyncIFtpAuthorizationProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    finish_get_user_access_permission : Proc(AsyncIFtpAuthorizationProvider*, Win32cr::System::Iis::FTP_ACCESS*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIFtpAuthorizationProviderVtable
+    getter query_interface : Proc(AsyncIFtpAuthorizationProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIFtpAuthorizationProvider*, UInt32)
+    getter release : Proc(AsyncIFtpAuthorizationProvider*, UInt32)
+    getter begin_get_user_access_permission : Proc(AsyncIFtpAuthorizationProvider*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter finish_get_user_access_permission : Proc(AsyncIFtpAuthorizationProvider*, Win32cr::System::Iis::FTP_ACCESS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_get_user_access_permission, @finish_get_user_access_permission)
+    end
+  end
 
   @[Extern]
-  record AsyncIFtpAuthorizationProvider, lpVtbl : AsyncIFtpAuthorizationProviderVtable* do
+  struct AsyncIFtpAuthorizationProvider
     GUID = LibC::GUID.new(0x860dc339_u32, 0x7e5_u16, 0x4a5c_u16, StaticArray[0x9c_u8, 0x61_u8, 0x88_u8, 0x20_u8, 0xce_u8, 0xa0_u8, 0x12_u8, 0xbc_u8])
+    getter lpVtbl : AsyncIFtpAuthorizationProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIFtpAuthorizationProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1833,17 +1877,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IFtpPreprocessProviderVtable,
-    query_interface : Proc(IFtpPreprocessProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFtpPreprocessProvider*, UInt32),
-    release : Proc(IFtpPreprocessProvider*, UInt32),
-    handle_preprocess : Proc(IFtpPreprocessProvider*, Win32cr::System::Iis::PRE_PROCESS_PARAMETERS*, Win32cr::System::Iis::FTP_PROCESS_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IFtpPreprocessProviderVtable
+    getter query_interface : Proc(IFtpPreprocessProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFtpPreprocessProvider*, UInt32)
+    getter release : Proc(IFtpPreprocessProvider*, UInt32)
+    getter handle_preprocess : Proc(IFtpPreprocessProvider*, Win32cr::System::Iis::PRE_PROCESS_PARAMETERS*, Win32cr::System::Iis::FTP_PROCESS_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_preprocess)
+    end
+  end
 
   @[Extern]
-  record IFtpPreprocessProvider, lpVtbl : IFtpPreprocessProviderVtable* do
+  struct IFtpPreprocessProvider
     GUID = LibC::GUID.new(0xa3c19b60_u32, 0x5a28_u16, 0x471a_u16, StaticArray[0x8f_u8, 0x93_u8, 0xab_u8, 0x30_u8, 0x41_u8, 0x1c_u8, 0xee_u8, 0x82_u8])
+    getter lpVtbl : IFtpPreprocessProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFtpPreprocessProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1860,18 +1908,22 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record AsyncIFtpPreprocessProviderVtable,
-    query_interface : Proc(AsyncIFtpPreprocessProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIFtpPreprocessProvider*, UInt32),
-    release : Proc(AsyncIFtpPreprocessProvider*, UInt32),
-    begin_handle_preprocess : Proc(AsyncIFtpPreprocessProvider*, Win32cr::System::Iis::PRE_PROCESS_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    finish_handle_preprocess : Proc(AsyncIFtpPreprocessProvider*, Win32cr::System::Iis::FTP_PROCESS_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIFtpPreprocessProviderVtable
+    getter query_interface : Proc(AsyncIFtpPreprocessProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIFtpPreprocessProvider*, UInt32)
+    getter release : Proc(AsyncIFtpPreprocessProvider*, UInt32)
+    getter begin_handle_preprocess : Proc(AsyncIFtpPreprocessProvider*, Win32cr::System::Iis::PRE_PROCESS_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter finish_handle_preprocess : Proc(AsyncIFtpPreprocessProvider*, Win32cr::System::Iis::FTP_PROCESS_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_handle_preprocess, @finish_handle_preprocess)
+    end
+  end
 
   @[Extern]
-  record AsyncIFtpPreprocessProvider, lpVtbl : AsyncIFtpPreprocessProviderVtable* do
+  struct AsyncIFtpPreprocessProvider
     GUID = LibC::GUID.new(0x6ff5fd8f_u32, 0xfd8e_u16, 0x48b1_u16, StaticArray[0xa3_u8, 0xe0_u8, 0xbf_u8, 0x70_u8, 0x73_u8, 0xdb_u8, 0x4d_u8, 0xb5_u8])
+    getter lpVtbl : AsyncIFtpPreprocessProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIFtpPreprocessProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1891,17 +1943,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IFtpPostprocessProviderVtable,
-    query_interface : Proc(IFtpPostprocessProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFtpPostprocessProvider*, UInt32),
-    release : Proc(IFtpPostprocessProvider*, UInt32),
-    handle_postprocess : Proc(IFtpPostprocessProvider*, Win32cr::System::Iis::POST_PROCESS_PARAMETERS*, Win32cr::System::Iis::FTP_PROCESS_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IFtpPostprocessProviderVtable
+    getter query_interface : Proc(IFtpPostprocessProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFtpPostprocessProvider*, UInt32)
+    getter release : Proc(IFtpPostprocessProvider*, UInt32)
+    getter handle_postprocess : Proc(IFtpPostprocessProvider*, Win32cr::System::Iis::POST_PROCESS_PARAMETERS*, Win32cr::System::Iis::FTP_PROCESS_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @handle_postprocess)
+    end
+  end
 
   @[Extern]
-  record IFtpPostprocessProvider, lpVtbl : IFtpPostprocessProviderVtable* do
+  struct IFtpPostprocessProvider
     GUID = LibC::GUID.new(0x4522cbc6_u32, 0x16cd_u16, 0x49ad_u16, StaticArray[0x86_u8, 0x53_u8, 0x9a_u8, 0x2c_u8, 0x57_u8, 0x9e_u8, 0x42_u8, 0x80_u8])
+    getter lpVtbl : IFtpPostprocessProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFtpPostprocessProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1918,18 +1974,22 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record AsyncIFtpPostprocessProviderVtable,
-    query_interface : Proc(AsyncIFtpPostprocessProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIFtpPostprocessProvider*, UInt32),
-    release : Proc(AsyncIFtpPostprocessProvider*, UInt32),
-    begin_handle_postprocess : Proc(AsyncIFtpPostprocessProvider*, Win32cr::System::Iis::POST_PROCESS_PARAMETERS*, Win32cr::Foundation::HRESULT),
-    finish_handle_postprocess : Proc(AsyncIFtpPostprocessProvider*, Win32cr::System::Iis::FTP_PROCESS_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIFtpPostprocessProviderVtable
+    getter query_interface : Proc(AsyncIFtpPostprocessProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIFtpPostprocessProvider*, UInt32)
+    getter release : Proc(AsyncIFtpPostprocessProvider*, UInt32)
+    getter begin_handle_postprocess : Proc(AsyncIFtpPostprocessProvider*, Win32cr::System::Iis::POST_PROCESS_PARAMETERS*, Win32cr::Foundation::HRESULT)
+    getter finish_handle_postprocess : Proc(AsyncIFtpPostprocessProvider*, Win32cr::System::Iis::FTP_PROCESS_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_handle_postprocess, @finish_handle_postprocess)
+    end
+  end
 
   @[Extern]
-  record AsyncIFtpPostprocessProvider, lpVtbl : AsyncIFtpPostprocessProviderVtable* do
+  struct AsyncIFtpPostprocessProvider
     GUID = LibC::GUID.new(0xa16b2542_u32, 0x9694_u16, 0x4eb1_u16, StaticArray[0xa5_u8, 0x64_u8, 0x6c_u8, 0x2e_u8, 0x91_u8, 0xfd_u8, 0xc1_u8, 0x33_u8])
+    getter lpVtbl : AsyncIFtpPostprocessProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIFtpPostprocessProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1949,19 +2009,23 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IADMEXTVtable,
-    query_interface : Proc(IADMEXT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IADMEXT*, UInt32),
-    release : Proc(IADMEXT*, UInt32),
-    initialize__ : Proc(IADMEXT*, Win32cr::Foundation::HRESULT),
-    enum_dcom_clsi_ds : Proc(IADMEXT*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    terminate : Proc(IADMEXT*, Win32cr::Foundation::HRESULT)
-
+  struct IADMEXTVtable
+    getter query_interface : Proc(IADMEXT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IADMEXT*, UInt32)
+    getter release : Proc(IADMEXT*, UInt32)
+    getter initialize__ : Proc(IADMEXT*, Win32cr::Foundation::HRESULT)
+    getter enum_dcom_clsi_ds : Proc(IADMEXT*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter terminate : Proc(IADMEXT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @enum_dcom_clsi_ds, @terminate)
+    end
+  end
 
   @[Extern]
-  record IADMEXT, lpVtbl : IADMEXTVtable* do
+  struct IADMEXT
     GUID = LibC::GUID.new(0x51dfe970_u32, 0xf6f2_u16, 0x11d0_u16, StaticArray[0xb9_u8, 0xbd_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0xe7_u8, 0x50_u8])
+    getter lpVtbl : IADMEXTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IADMEXT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1984,47 +2048,51 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IMSAdminBaseWVtable,
-    query_interface : Proc(IMSAdminBaseW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSAdminBaseW*, UInt32),
-    release : Proc(IMSAdminBaseW*, UInt32),
-    add_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_child_keys : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    copy_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    rename_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_all_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, UInt32*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_all_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    copy_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_data_paths : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    close_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::HRESULT),
-    change_permissions : Proc(IMSAdminBaseW*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    save_data : Proc(IMSAdminBaseW*, Win32cr::Foundation::HRESULT),
-    get_handle_info : Proc(IMSAdminBaseW*, UInt32, Win32cr::System::Iis::METADATA_HANDLE_INFO*, Win32cr::Foundation::HRESULT),
-    get_system_change_number : Proc(IMSAdminBaseW*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_data_set_number : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    set_last_change_time : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_change_time : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    key_exchange_phase1 : Proc(IMSAdminBaseW*, Win32cr::Foundation::HRESULT),
-    key_exchange_phase2 : Proc(IMSAdminBaseW*, Win32cr::Foundation::HRESULT),
-    backup : Proc(IMSAdminBaseW*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    restore : Proc(IMSAdminBaseW*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_backups : Proc(IMSAdminBaseW*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_backup : Proc(IMSAdminBaseW*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    unmarshal_interface : Proc(IMSAdminBaseW*, Void**, Win32cr::Foundation::HRESULT),
-    get_server_guid : Proc(IMSAdminBaseW*, Win32cr::Foundation::HRESULT)
-
+  struct IMSAdminBaseWVtable
+    getter query_interface : Proc(IMSAdminBaseW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSAdminBaseW*, UInt32)
+    getter release : Proc(IMSAdminBaseW*, UInt32)
+    getter add_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_child_keys : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter rename_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_all_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, UInt32*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_all_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_data : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_data_paths : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close_key : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::HRESULT)
+    getter change_permissions : Proc(IMSAdminBaseW*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_data : Proc(IMSAdminBaseW*, Win32cr::Foundation::HRESULT)
+    getter get_handle_info : Proc(IMSAdminBaseW*, UInt32, Win32cr::System::Iis::METADATA_HANDLE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_system_change_number : Proc(IMSAdminBaseW*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_data_set_number : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_last_change_time : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_change_time : Proc(IMSAdminBaseW*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter key_exchange_phase1 : Proc(IMSAdminBaseW*, Win32cr::Foundation::HRESULT)
+    getter key_exchange_phase2 : Proc(IMSAdminBaseW*, Win32cr::Foundation::HRESULT)
+    getter backup : Proc(IMSAdminBaseW*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IMSAdminBaseW*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_backups : Proc(IMSAdminBaseW*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_backup : Proc(IMSAdminBaseW*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter unmarshal_interface : Proc(IMSAdminBaseW*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_server_guid : Proc(IMSAdminBaseW*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_key, @delete_key, @delete_child_keys, @enum_keys, @copy_key, @rename_key, @set_data, @get_data, @delete_data, @enum_data, @get_all_data, @delete_all_data, @copy_data, @get_data_paths, @open_key, @close_key, @change_permissions, @save_data, @get_handle_info, @get_system_change_number, @get_data_set_number, @set_last_change_time, @get_last_change_time, @key_exchange_phase1, @key_exchange_phase2, @backup, @restore, @enum_backups, @delete_backup, @unmarshal_interface, @get_server_guid)
+    end
+  end
 
   @[Extern]
-  record IMSAdminBaseW, lpVtbl : IMSAdminBaseWVtable* do
+  struct IMSAdminBaseW
     GUID = LibC::GUID.new(0x70b51430_u32, 0xb6ca_u16, 0x11d0_u16, StaticArray[0xb9_u8, 0xb9_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0xe7_u8, 0x50_u8])
+    getter lpVtbl : IMSAdminBaseWVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSAdminBaseW*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2131,53 +2199,57 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IMSAdminBase2WVtable,
-    query_interface : Proc(IMSAdminBase2W*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSAdminBase2W*, UInt32),
-    release : Proc(IMSAdminBase2W*, UInt32),
-    add_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_child_keys : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    copy_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    rename_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_all_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, UInt32*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_all_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    copy_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_data_paths : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    close_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::HRESULT),
-    change_permissions : Proc(IMSAdminBase2W*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    save_data : Proc(IMSAdminBase2W*, Win32cr::Foundation::HRESULT),
-    get_handle_info : Proc(IMSAdminBase2W*, UInt32, Win32cr::System::Iis::METADATA_HANDLE_INFO*, Win32cr::Foundation::HRESULT),
-    get_system_change_number : Proc(IMSAdminBase2W*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_data_set_number : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    set_last_change_time : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_change_time : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    key_exchange_phase1 : Proc(IMSAdminBase2W*, Win32cr::Foundation::HRESULT),
-    key_exchange_phase2 : Proc(IMSAdminBase2W*, Win32cr::Foundation::HRESULT),
-    backup : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    restore : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_backups : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_backup : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    unmarshal_interface : Proc(IMSAdminBase2W*, Void**, Win32cr::Foundation::HRESULT),
-    get_server_guid : Proc(IMSAdminBase2W*, Win32cr::Foundation::HRESULT),
-    backup_with_passwd : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    restore_with_passwd : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    export : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    import : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    restore_history : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_history : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMSAdminBase2WVtable
+    getter query_interface : Proc(IMSAdminBase2W*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSAdminBase2W*, UInt32)
+    getter release : Proc(IMSAdminBase2W*, UInt32)
+    getter add_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_child_keys : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter rename_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_all_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, UInt32*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_all_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_data : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_data_paths : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close_key : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::HRESULT)
+    getter change_permissions : Proc(IMSAdminBase2W*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_data : Proc(IMSAdminBase2W*, Win32cr::Foundation::HRESULT)
+    getter get_handle_info : Proc(IMSAdminBase2W*, UInt32, Win32cr::System::Iis::METADATA_HANDLE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_system_change_number : Proc(IMSAdminBase2W*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_data_set_number : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_last_change_time : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_change_time : Proc(IMSAdminBase2W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter key_exchange_phase1 : Proc(IMSAdminBase2W*, Win32cr::Foundation::HRESULT)
+    getter key_exchange_phase2 : Proc(IMSAdminBase2W*, Win32cr::Foundation::HRESULT)
+    getter backup : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_backups : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_backup : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter unmarshal_interface : Proc(IMSAdminBase2W*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_server_guid : Proc(IMSAdminBase2W*, Win32cr::Foundation::HRESULT)
+    getter backup_with_passwd : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter restore_with_passwd : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter export : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter restore_history : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_history : Proc(IMSAdminBase2W*, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_key, @delete_key, @delete_child_keys, @enum_keys, @copy_key, @rename_key, @set_data, @get_data, @delete_data, @enum_data, @get_all_data, @delete_all_data, @copy_data, @get_data_paths, @open_key, @close_key, @change_permissions, @save_data, @get_handle_info, @get_system_change_number, @get_data_set_number, @set_last_change_time, @get_last_change_time, @key_exchange_phase1, @key_exchange_phase2, @backup, @restore, @enum_backups, @delete_backup, @unmarshal_interface, @get_server_guid, @backup_with_passwd, @restore_with_passwd, @export, @import, @restore_history, @enum_history)
+    end
+  end
 
   @[Extern]
-  record IMSAdminBase2W, lpVtbl : IMSAdminBase2WVtable* do
+  struct IMSAdminBase2W
     GUID = LibC::GUID.new(0x8298d101_u32, 0xf992_u16, 0x43b7_u16, StaticArray[0x8e_u8, 0xca_u8, 0x50_u8, 0x52_u8, 0xd8_u8, 0x85_u8, 0xb9_u8, 0x95_u8])
+    getter lpVtbl : IMSAdminBase2WVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSAdminBase2W*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2302,54 +2374,58 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IMSAdminBase3WVtable,
-    query_interface : Proc(IMSAdminBase3W*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSAdminBase3W*, UInt32),
-    release : Proc(IMSAdminBase3W*, UInt32),
-    add_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_child_keys : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_keys : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    copy_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    rename_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_all_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, UInt32*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_all_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    copy_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_data_paths : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    open_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    close_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::HRESULT),
-    change_permissions : Proc(IMSAdminBase3W*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    save_data : Proc(IMSAdminBase3W*, Win32cr::Foundation::HRESULT),
-    get_handle_info : Proc(IMSAdminBase3W*, UInt32, Win32cr::System::Iis::METADATA_HANDLE_INFO*, Win32cr::Foundation::HRESULT),
-    get_system_change_number : Proc(IMSAdminBase3W*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_data_set_number : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    set_last_change_time : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_last_change_time : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    key_exchange_phase1 : Proc(IMSAdminBase3W*, Win32cr::Foundation::HRESULT),
-    key_exchange_phase2 : Proc(IMSAdminBase3W*, Win32cr::Foundation::HRESULT),
-    backup : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    restore : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_backups : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT),
-    delete_backup : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    unmarshal_interface : Proc(IMSAdminBase3W*, Void**, Win32cr::Foundation::HRESULT),
-    get_server_guid : Proc(IMSAdminBase3W*, Win32cr::Foundation::HRESULT),
-    backup_with_passwd : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    restore_with_passwd : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    export : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    import : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    restore_history : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    enum_history : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT),
-    get_child_paths : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMSAdminBase3WVtable
+    getter query_interface : Proc(IMSAdminBase3W*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSAdminBase3W*, UInt32)
+    getter release : Proc(IMSAdminBase3W*, UInt32)
+    getter add_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_child_keys : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_keys : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter rename_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::System::Iis::METADATA_RECORD*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_all_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, UInt32*, UInt32*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_all_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter copy_data : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_data_paths : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter open_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close_key : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::HRESULT)
+    getter change_permissions : Proc(IMSAdminBase3W*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_data : Proc(IMSAdminBase3W*, Win32cr::Foundation::HRESULT)
+    getter get_handle_info : Proc(IMSAdminBase3W*, UInt32, Win32cr::System::Iis::METADATA_HANDLE_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_system_change_number : Proc(IMSAdminBase3W*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_data_set_number : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_last_change_time : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_last_change_time : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter key_exchange_phase1 : Proc(IMSAdminBase3W*, Win32cr::Foundation::HRESULT)
+    getter key_exchange_phase2 : Proc(IMSAdminBase3W*, Win32cr::Foundation::HRESULT)
+    getter backup : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter restore : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_backups : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT)
+    getter delete_backup : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter unmarshal_interface : Proc(IMSAdminBase3W*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_server_guid : Proc(IMSAdminBase3W*, Win32cr::Foundation::HRESULT)
+    getter backup_with_passwd : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter restore_with_passwd : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter export : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter import : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter restore_history : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_history : Proc(IMSAdminBase3W*, Win32cr::Foundation::PWSTR, UInt32*, UInt32*, Win32cr::Foundation::FILETIME*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_child_paths : Proc(IMSAdminBase3W*, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_key, @delete_key, @delete_child_keys, @enum_keys, @copy_key, @rename_key, @set_data, @get_data, @delete_data, @enum_data, @get_all_data, @delete_all_data, @copy_data, @get_data_paths, @open_key, @close_key, @change_permissions, @save_data, @get_handle_info, @get_system_change_number, @get_data_set_number, @set_last_change_time, @get_last_change_time, @key_exchange_phase1, @key_exchange_phase2, @backup, @restore, @enum_backups, @delete_backup, @unmarshal_interface, @get_server_guid, @backup_with_passwd, @restore_with_passwd, @export, @import, @restore_history, @enum_history, @get_child_paths)
+    end
+  end
 
   @[Extern]
-  record IMSAdminBase3W, lpVtbl : IMSAdminBase3WVtable* do
+  struct IMSAdminBase3W
     GUID = LibC::GUID.new(0xf612954d_u32, 0x3b0b_u16, 0x4c56_u16, StaticArray[0x95_u8, 0x63_u8, 0x22_u8, 0x7b_u8, 0x7b_u8, 0xe6_u8, 0x24_u8, 0xb4_u8])
+    getter lpVtbl : IMSAdminBase3WVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSAdminBase3W*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2477,17 +2553,21 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IMSImpExpHelpWVtable,
-    query_interface : Proc(IMSImpExpHelpW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSImpExpHelpW*, UInt32),
-    release : Proc(IMSImpExpHelpW*, UInt32),
-    enumerate_paths_in_file : Proc(IMSImpExpHelpW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMSImpExpHelpWVtable
+    getter query_interface : Proc(IMSImpExpHelpW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSImpExpHelpW*, UInt32)
+    getter release : Proc(IMSImpExpHelpW*, UInt32)
+    getter enumerate_paths_in_file : Proc(IMSImpExpHelpW*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @enumerate_paths_in_file)
+    end
+  end
 
   @[Extern]
-  record IMSImpExpHelpW, lpVtbl : IMSImpExpHelpWVtable* do
+  struct IMSImpExpHelpW
     GUID = LibC::GUID.new(0x29ff67ff_u32, 0x8050_u16, 0x480f_u16, StaticArray[0x9f_u8, 0x30_u8, 0xcc_u8, 0x41_u8, 0x63_u8, 0x5f_u8, 0x2f_u8, 0x9d_u8])
+    getter lpVtbl : IMSImpExpHelpWVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSImpExpHelpW*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2504,18 +2584,22 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record IMSAdminBaseSinkWVtable,
-    query_interface : Proc(IMSAdminBaseSinkW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMSAdminBaseSinkW*, UInt32),
-    release : Proc(IMSAdminBaseSinkW*, UInt32),
-    sink_notify : Proc(IMSAdminBaseSinkW*, UInt32, Win32cr::System::Iis::MD_CHANGE_OBJECT_W*, Win32cr::Foundation::HRESULT),
-    shutdown_notify : Proc(IMSAdminBaseSinkW*, Win32cr::Foundation::HRESULT)
-
+  struct IMSAdminBaseSinkWVtable
+    getter query_interface : Proc(IMSAdminBaseSinkW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMSAdminBaseSinkW*, UInt32)
+    getter release : Proc(IMSAdminBaseSinkW*, UInt32)
+    getter sink_notify : Proc(IMSAdminBaseSinkW*, UInt32, Win32cr::System::Iis::MD_CHANGE_OBJECT_W*, Win32cr::Foundation::HRESULT)
+    getter shutdown_notify : Proc(IMSAdminBaseSinkW*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @sink_notify, @shutdown_notify)
+    end
+  end
 
   @[Extern]
-  record IMSAdminBaseSinkW, lpVtbl : IMSAdminBaseSinkWVtable* do
+  struct IMSAdminBaseSinkW
     GUID = LibC::GUID.new(0xa9e69612_u32, 0xb80d_u16, 0x11d0_u16, StaticArray[0xb9_u8, 0xb9_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0xe7_u8, 0x50_u8])
+    getter lpVtbl : IMSAdminBaseSinkWVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMSAdminBaseSinkW*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2535,20 +2619,24 @@ module Win32cr::System::Iis
   end
 
   @[Extern]
-
-  record AsyncIMSAdminBaseSinkWVtable,
-    query_interface : Proc(AsyncIMSAdminBaseSinkW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(AsyncIMSAdminBaseSinkW*, UInt32),
-    release : Proc(AsyncIMSAdminBaseSinkW*, UInt32),
-    begin_sink_notify : Proc(AsyncIMSAdminBaseSinkW*, UInt32, Win32cr::System::Iis::MD_CHANGE_OBJECT_W*, Win32cr::Foundation::HRESULT),
-    finish_sink_notify : Proc(AsyncIMSAdminBaseSinkW*, Win32cr::Foundation::HRESULT),
-    begin_shutdown_notify : Proc(AsyncIMSAdminBaseSinkW*, Win32cr::Foundation::HRESULT),
-    finish_shutdown_notify : Proc(AsyncIMSAdminBaseSinkW*, Win32cr::Foundation::HRESULT)
-
+  struct AsyncIMSAdminBaseSinkWVtable
+    getter query_interface : Proc(AsyncIMSAdminBaseSinkW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(AsyncIMSAdminBaseSinkW*, UInt32)
+    getter release : Proc(AsyncIMSAdminBaseSinkW*, UInt32)
+    getter begin_sink_notify : Proc(AsyncIMSAdminBaseSinkW*, UInt32, Win32cr::System::Iis::MD_CHANGE_OBJECT_W*, Win32cr::Foundation::HRESULT)
+    getter finish_sink_notify : Proc(AsyncIMSAdminBaseSinkW*, Win32cr::Foundation::HRESULT)
+    getter begin_shutdown_notify : Proc(AsyncIMSAdminBaseSinkW*, Win32cr::Foundation::HRESULT)
+    getter finish_shutdown_notify : Proc(AsyncIMSAdminBaseSinkW*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @begin_sink_notify, @finish_sink_notify, @begin_shutdown_notify, @finish_shutdown_notify)
+    end
+  end
 
   @[Extern]
-  record AsyncIMSAdminBaseSinkW, lpVtbl : AsyncIMSAdminBaseSinkWVtable* do
+  struct AsyncIMSAdminBaseSinkW
     GUID = LibC::GUID.new(0xa9e69613_u32, 0xb80d_u16, 0x11d0_u16, StaticArray[0xb9_u8, 0xb9_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0xe7_u8, 0x50_u8])
+    getter lpVtbl : AsyncIMSAdminBaseSinkWVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : AsyncIMSAdminBaseSinkW*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

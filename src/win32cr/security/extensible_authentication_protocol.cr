@@ -5,7 +5,7 @@ require "./../data/xml/ms_xml.cr"
 
 module Win32cr::Security::ExtensibleAuthenticationProtocol
   extend self
-  alias NotificationHandler = Proc(LibC::GUID, Void*, Void)
+  alias NotificationHandler = Proc(LibC::GUID, Void*, Nil)
 
   FACILITY_EAP_MESSAGE = 2114_u32
   EAP_GROUP_MASK = 65280_i32
@@ -1077,18 +1077,22 @@ module Win32cr::Security::ExtensibleAuthenticationProtocol
   end
 
   @[Extern]
-
-  record IRouterProtocolConfigVtable,
-    query_interface : Proc(IRouterProtocolConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRouterProtocolConfig*, UInt32),
-    release : Proc(IRouterProtocolConfig*, UInt32),
-    add_protocol : Proc(IRouterProtocolConfig*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HWND, UInt32, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    remove_protocol : Proc(IRouterProtocolConfig*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HWND, UInt32, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IRouterProtocolConfigVtable
+    getter query_interface : Proc(IRouterProtocolConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRouterProtocolConfig*, UInt32)
+    getter release : Proc(IRouterProtocolConfig*, UInt32)
+    getter add_protocol : Proc(IRouterProtocolConfig*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HWND, UInt32, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter remove_protocol : Proc(IRouterProtocolConfig*, Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Foundation::HWND, UInt32, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_protocol, @remove_protocol)
+    end
+  end
 
   @[Extern]
-  record IRouterProtocolConfig, lpVtbl : IRouterProtocolConfigVtable* do
+  struct IRouterProtocolConfig
     GUID = LibC::GUID.new(0x66a2db16_u32, 0xd706_u16, 0x11d0_u16, StaticArray[0xa3_u8, 0x7b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0xda_u8, 0x4_u8])
+    getter lpVtbl : IRouterProtocolConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRouterProtocolConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1108,21 +1112,25 @@ module Win32cr::Security::ExtensibleAuthenticationProtocol
   end
 
   @[Extern]
-
-  record IAuthenticationProviderConfigVtable,
-    query_interface : Proc(IAuthenticationProviderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAuthenticationProviderConfig*, UInt32),
-    release : Proc(IAuthenticationProviderConfig*, UInt32),
-    initialize__ : Proc(IAuthenticationProviderConfig*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    uninitialize : Proc(IAuthenticationProviderConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    configure : Proc(IAuthenticationProviderConfig*, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    activate : Proc(IAuthenticationProviderConfig*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(IAuthenticationProviderConfig*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IAuthenticationProviderConfigVtable
+    getter query_interface : Proc(IAuthenticationProviderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAuthenticationProviderConfig*, UInt32)
+    getter release : Proc(IAuthenticationProviderConfig*, UInt32)
+    getter initialize__ : Proc(IAuthenticationProviderConfig*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter uninitialize : Proc(IAuthenticationProviderConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter configure : Proc(IAuthenticationProviderConfig*, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IAuthenticationProviderConfig*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(IAuthenticationProviderConfig*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @uninitialize, @configure, @activate, @deactivate)
+    end
+  end
 
   @[Extern]
-  record IAuthenticationProviderConfig, lpVtbl : IAuthenticationProviderConfigVtable* do
+  struct IAuthenticationProviderConfig
     GUID = LibC::GUID.new(0x66a2db17_u32, 0xd706_u16, 0x11d0_u16, StaticArray[0xa3_u8, 0x7b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0xda_u8, 0x4_u8])
+    getter lpVtbl : IAuthenticationProviderConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAuthenticationProviderConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1151,21 +1159,25 @@ module Win32cr::Security::ExtensibleAuthenticationProtocol
   end
 
   @[Extern]
-
-  record IAccountingProviderConfigVtable,
-    query_interface : Proc(IAccountingProviderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAccountingProviderConfig*, UInt32),
-    release : Proc(IAccountingProviderConfig*, UInt32),
-    initialize__ : Proc(IAccountingProviderConfig*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    uninitialize : Proc(IAccountingProviderConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    configure : Proc(IAccountingProviderConfig*, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    activate : Proc(IAccountingProviderConfig*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    deactivate : Proc(IAccountingProviderConfig*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IAccountingProviderConfigVtable
+    getter query_interface : Proc(IAccountingProviderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAccountingProviderConfig*, UInt32)
+    getter release : Proc(IAccountingProviderConfig*, UInt32)
+    getter initialize__ : Proc(IAccountingProviderConfig*, Win32cr::Foundation::PWSTR, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter uninitialize : Proc(IAccountingProviderConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter configure : Proc(IAccountingProviderConfig*, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter activate : Proc(IAccountingProviderConfig*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter deactivate : Proc(IAccountingProviderConfig*, LibC::UIntPtrT, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @uninitialize, @configure, @activate, @deactivate)
+    end
+  end
 
   @[Extern]
-  record IAccountingProviderConfig, lpVtbl : IAccountingProviderConfigVtable* do
+  struct IAccountingProviderConfig
     GUID = LibC::GUID.new(0x66a2db18_u32, 0xd706_u16, 0x11d0_u16, StaticArray[0xa3_u8, 0x7b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0xda_u8, 0x4_u8])
+    getter lpVtbl : IAccountingProviderConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAccountingProviderConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1194,21 +1206,25 @@ module Win32cr::Security::ExtensibleAuthenticationProtocol
   end
 
   @[Extern]
-
-  record IEAPProviderConfigVtable,
-    query_interface : Proc(IEAPProviderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEAPProviderConfig*, UInt32),
-    release : Proc(IEAPProviderConfig*, UInt32),
-    initialize__ : Proc(IEAPProviderConfig*, Win32cr::Foundation::PWSTR, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    uninitialize : Proc(IEAPProviderConfig*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    server_invoke_config_ui : Proc(IEAPProviderConfig*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    router_invoke_config_ui : Proc(IEAPProviderConfig*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    router_invoke_credentials_ui : Proc(IEAPProviderConfig*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEAPProviderConfigVtable
+    getter query_interface : Proc(IEAPProviderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEAPProviderConfig*, UInt32)
+    getter release : Proc(IEAPProviderConfig*, UInt32)
+    getter initialize__ : Proc(IEAPProviderConfig*, Win32cr::Foundation::PWSTR, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter uninitialize : Proc(IEAPProviderConfig*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter server_invoke_config_ui : Proc(IEAPProviderConfig*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter router_invoke_config_ui : Proc(IEAPProviderConfig*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter router_invoke_credentials_ui : Proc(IEAPProviderConfig*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @uninitialize, @server_invoke_config_ui, @router_invoke_config_ui, @router_invoke_credentials_ui)
+    end
+  end
 
   @[Extern]
-  record IEAPProviderConfig, lpVtbl : IEAPProviderConfigVtable* do
+  struct IEAPProviderConfig
     GUID = LibC::GUID.new(0x66a2db19_u32, 0xd706_u16, 0x11d0_u16, StaticArray[0xa3_u8, 0x7b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0xda_u8, 0x4_u8])
+    getter lpVtbl : IEAPProviderConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEAPProviderConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1237,23 +1253,27 @@ module Win32cr::Security::ExtensibleAuthenticationProtocol
   end
 
   @[Extern]
-
-  record IEAPProviderConfig2Vtable,
-    query_interface : Proc(IEAPProviderConfig2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEAPProviderConfig2*, UInt32),
-    release : Proc(IEAPProviderConfig2*, UInt32),
-    initialize__ : Proc(IEAPProviderConfig2*, Win32cr::Foundation::PWSTR, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    uninitialize : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    server_invoke_config_ui : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    router_invoke_config_ui : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    router_invoke_credentials_ui : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    server_invoke_config_ui2 : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_global_config : Proc(IEAPProviderConfig2*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEAPProviderConfig2Vtable
+    getter query_interface : Proc(IEAPProviderConfig2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEAPProviderConfig2*, UInt32)
+    getter release : Proc(IEAPProviderConfig2*, UInt32)
+    getter initialize__ : Proc(IEAPProviderConfig2*, Win32cr::Foundation::PWSTR, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter uninitialize : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter server_invoke_config_ui : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter router_invoke_config_ui : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter router_invoke_credentials_ui : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter server_invoke_config_ui2 : Proc(IEAPProviderConfig2*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_global_config : Proc(IEAPProviderConfig2*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @uninitialize, @server_invoke_config_ui, @router_invoke_config_ui, @router_invoke_credentials_ui, @server_invoke_config_ui2, @get_global_config)
+    end
+  end
 
   @[Extern]
-  record IEAPProviderConfig2, lpVtbl : IEAPProviderConfig2Vtable* do
+  struct IEAPProviderConfig2
     GUID = LibC::GUID.new(0xd565917a_u32, 0x85c4_u16, 0x4466_u16, StaticArray[0x85_u8, 0x6e_u8, 0x67_u8, 0x1c_u8, 0x37_u8, 0x42_u8, 0xea_u8, 0x9a_u8])
+    getter lpVtbl : IEAPProviderConfig2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEAPProviderConfig2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1288,24 +1308,28 @@ module Win32cr::Security::ExtensibleAuthenticationProtocol
   end
 
   @[Extern]
-
-  record IEAPProviderConfig3Vtable,
-    query_interface : Proc(IEAPProviderConfig3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEAPProviderConfig3*, UInt32),
-    release : Proc(IEAPProviderConfig3*, UInt32),
-    initialize__ : Proc(IEAPProviderConfig3*, Win32cr::Foundation::PWSTR, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    uninitialize : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    server_invoke_config_ui : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    router_invoke_config_ui : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    router_invoke_credentials_ui : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    server_invoke_config_ui2 : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_global_config : Proc(IEAPProviderConfig3*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    server_invoke_certificate_config_ui : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt8*, UInt32, UInt8**, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IEAPProviderConfig3Vtable
+    getter query_interface : Proc(IEAPProviderConfig3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEAPProviderConfig3*, UInt32)
+    getter release : Proc(IEAPProviderConfig3*, UInt32)
+    getter initialize__ : Proc(IEAPProviderConfig3*, Win32cr::Foundation::PWSTR, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter uninitialize : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter server_invoke_config_ui : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter router_invoke_config_ui : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter router_invoke_credentials_ui : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter server_invoke_config_ui2 : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt8*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_global_config : Proc(IEAPProviderConfig3*, UInt32, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter server_invoke_certificate_config_ui : Proc(IEAPProviderConfig3*, UInt32, LibC::UIntPtrT, Win32cr::Foundation::HWND, UInt8*, UInt32, UInt8**, UInt32*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @uninitialize, @server_invoke_config_ui, @router_invoke_config_ui, @router_invoke_credentials_ui, @server_invoke_config_ui2, @get_global_config, @server_invoke_certificate_config_ui)
+    end
+  end
 
   @[Extern]
-  record IEAPProviderConfig3, lpVtbl : IEAPProviderConfig3Vtable* do
+  struct IEAPProviderConfig3
     GUID = LibC::GUID.new(0xb78ecd12_u32, 0x68bb_u16, 0x4f86_u16, StaticArray[0x9b_u8, 0xf0_u8, 0x84_u8, 0x38_u8, 0xdd_u8, 0x3b_u8, 0xe9_u8, 0x82_u8])
+    getter lpVtbl : IEAPProviderConfig3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEAPProviderConfig3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

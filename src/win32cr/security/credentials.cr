@@ -10,7 +10,7 @@ module Win32cr::Security::Credentials
 
   alias LPOCNCHKPROC = Proc(LibC::UIntPtrT, LibC::UIntPtrT, Void*, Win32cr::Foundation::BOOL)
 
-  alias LPOCNDSCPROC = Proc(LibC::UIntPtrT, LibC::UIntPtrT, Void*, Void)
+  alias LPOCNDSCPROC = Proc(LibC::UIntPtrT, LibC::UIntPtrT, Void*, Nil)
 
   CRED_MAX_CREDENTIAL_BLOB_SIZE = 2560_u32
   CRED_MAX_USERNAME_LENGTH = 513_u32

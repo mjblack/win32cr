@@ -2199,20 +2199,24 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLObjectVtable,
-    query_interface : Proc(IDMLObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLObject*, UInt32),
-    release : Proc(IDMLObject*, UInt32),
-    get_private_data : Proc(IDMLObject*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLObject*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLObject*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IDMLObjectVtable
+    getter query_interface : Proc(IDMLObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLObject*, UInt32)
+    getter release : Proc(IDMLObject*, UInt32)
+    getter get_private_data : Proc(IDMLObject*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLObject*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLObject*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLObject*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name)
+    end
+  end
 
   @[Extern]
-  record IDMLObject, lpVtbl : IDMLObjectVtable* do
+  struct IDMLObject
     GUID = LibC::GUID.new(0xc8263aac_u32, 0x9e0c_u16, 0x4a2d_u16, StaticArray[0x9b_u8, 0x8e_u8, 0x0_u8, 0x75_u8, 0x21_u8, 0xa3_u8, 0x31_u8, 0x7c_u8])
+    getter lpVtbl : IDMLObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2238,30 +2242,34 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLDeviceVtable,
-    query_interface : Proc(IDMLDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLDevice*, UInt32),
-    release : Proc(IDMLDevice*, UInt32),
-    get_private_data : Proc(IDMLDevice*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLDevice*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLDevice*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLDevice*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(IDMLDevice*, Win32cr::AI::MachineLearning::DirectML::DML_FEATURE, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    create_operator : Proc(IDMLDevice*, Win32cr::AI::MachineLearning::DirectML::DML_OPERATOR_DESC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    compile_operator : Proc(IDMLDevice*, Void*, Win32cr::AI::MachineLearning::DirectML::DML_EXECUTION_FLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_operator_initializer : Proc(IDMLDevice*, UInt32, Void**, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_recorder : Proc(IDMLDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_binding_table : Proc(IDMLDevice*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_TABLE_DESC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    evict : Proc(IDMLDevice*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_resident : Proc(IDMLDevice*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_device_removed_reason : Proc(IDMLDevice*, Win32cr::Foundation::HRESULT),
-    get_parent_device : Proc(IDMLDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDMLDeviceVtable
+    getter query_interface : Proc(IDMLDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLDevice*, UInt32)
+    getter release : Proc(IDMLDevice*, UInt32)
+    getter get_private_data : Proc(IDMLDevice*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLDevice*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLDevice*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLDevice*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(IDMLDevice*, Win32cr::AI::MachineLearning::DirectML::DML_FEATURE, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter create_operator : Proc(IDMLDevice*, Win32cr::AI::MachineLearning::DirectML::DML_OPERATOR_DESC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter compile_operator : Proc(IDMLDevice*, Void*, Win32cr::AI::MachineLearning::DirectML::DML_EXECUTION_FLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_operator_initializer : Proc(IDMLDevice*, UInt32, Void**, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_recorder : Proc(IDMLDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_binding_table : Proc(IDMLDevice*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_TABLE_DESC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter evict : Proc(IDMLDevice*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_resident : Proc(IDMLDevice*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_removed_reason : Proc(IDMLDevice*, Win32cr::Foundation::HRESULT)
+    getter get_parent_device : Proc(IDMLDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @check_feature_support, @create_operator, @compile_operator, @create_operator_initializer, @create_command_recorder, @create_binding_table, @evict, @make_resident, @get_device_removed_reason, @get_parent_device)
+    end
+  end
 
   @[Extern]
-  record IDMLDevice, lpVtbl : IDMLDeviceVtable* do
+  struct IDMLDevice
     GUID = LibC::GUID.new(0x6dbd6437_u32, 0x96fd_u16, 0x423f_u16, StaticArray[0xa9_u8, 0x8c_u8, 0xae_u8, 0x5e_u8, 0x7c_u8, 0x2a_u8, 0x57_u8, 0x3f_u8])
+    getter lpVtbl : IDMLDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2317,21 +2325,25 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLDeviceChildVtable,
-    query_interface : Proc(IDMLDeviceChild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLDeviceChild*, UInt32),
-    release : Proc(IDMLDeviceChild*, UInt32),
-    get_private_data : Proc(IDMLDeviceChild*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLDeviceChild*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLDeviceChild*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLDeviceChild*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDMLDeviceChild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDMLDeviceChildVtable
+    getter query_interface : Proc(IDMLDeviceChild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLDeviceChild*, UInt32)
+    getter release : Proc(IDMLDeviceChild*, UInt32)
+    getter get_private_data : Proc(IDMLDeviceChild*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLDeviceChild*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLDeviceChild*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLDeviceChild*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDMLDeviceChild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @get_device)
+    end
+  end
 
   @[Extern]
-  record IDMLDeviceChild, lpVtbl : IDMLDeviceChildVtable* do
+  struct IDMLDeviceChild
     GUID = LibC::GUID.new(0x27e83142_u32, 0x8165_u16, 0x49e3_u16, StaticArray[0x97_u8, 0x4e_u8, 0x2f_u8, 0xd6_u8, 0x6e_u8, 0x4c_u8, 0xb6_u8, 0x9d_u8])
+    getter lpVtbl : IDMLDeviceChildVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLDeviceChild*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2360,21 +2372,25 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLPageableVtable,
-    query_interface : Proc(IDMLPageable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLPageable*, UInt32),
-    release : Proc(IDMLPageable*, UInt32),
-    get_private_data : Proc(IDMLPageable*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLPageable*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLPageable*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLPageable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDMLPageable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDMLPageableVtable
+    getter query_interface : Proc(IDMLPageable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLPageable*, UInt32)
+    getter release : Proc(IDMLPageable*, UInt32)
+    getter get_private_data : Proc(IDMLPageable*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLPageable*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLPageable*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLPageable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDMLPageable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @get_device)
+    end
+  end
 
   @[Extern]
-  record IDMLPageable, lpVtbl : IDMLPageableVtable* do
+  struct IDMLPageable
     GUID = LibC::GUID.new(0xb1ab0825_u32, 0x4542_u16, 0x4a4b_u16, StaticArray[0x86_u8, 0x17_u8, 0x6d_u8, 0xde_u8, 0x6e_u8, 0x8f_u8, 0x62_u8, 0x1_u8])
+    getter lpVtbl : IDMLPageableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLPageable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2403,21 +2419,25 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLOperatorVtable,
-    query_interface : Proc(IDMLOperator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLOperator*, UInt32),
-    release : Proc(IDMLOperator*, UInt32),
-    get_private_data : Proc(IDMLOperator*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLOperator*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLOperator*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLOperator*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDMLOperator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDMLOperatorVtable
+    getter query_interface : Proc(IDMLOperator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLOperator*, UInt32)
+    getter release : Proc(IDMLOperator*, UInt32)
+    getter get_private_data : Proc(IDMLOperator*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLOperator*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLOperator*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLOperator*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDMLOperator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @get_device)
+    end
+  end
 
   @[Extern]
-  record IDMLOperator, lpVtbl : IDMLOperatorVtable* do
+  struct IDMLOperator
     GUID = LibC::GUID.new(0x26caae7a_u32, 0x3081_u16, 0x4633_u16, StaticArray[0x95_u8, 0x81_u8, 0x22_u8, 0x6f_u8, 0xbe_u8, 0x57_u8, 0x69_u8, 0x5d_u8])
+    getter lpVtbl : IDMLOperatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLOperator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2446,22 +2466,26 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLDispatchableVtable,
-    query_interface : Proc(IDMLDispatchable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLDispatchable*, UInt32),
-    release : Proc(IDMLDispatchable*, UInt32),
-    get_private_data : Proc(IDMLDispatchable*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLDispatchable*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLDispatchable*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLDispatchable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDMLDispatchable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_binding_properties : Proc(IDMLDispatchable*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_PROPERTIES)
-
+  struct IDMLDispatchableVtable
+    getter query_interface : Proc(IDMLDispatchable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLDispatchable*, UInt32)
+    getter release : Proc(IDMLDispatchable*, UInt32)
+    getter get_private_data : Proc(IDMLDispatchable*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLDispatchable*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLDispatchable*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLDispatchable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDMLDispatchable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_binding_properties : Proc(IDMLDispatchable*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_PROPERTIES)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @get_device, @get_binding_properties)
+    end
+  end
 
   @[Extern]
-  record IDMLDispatchable, lpVtbl : IDMLDispatchableVtable* do
+  struct IDMLDispatchable
     GUID = LibC::GUID.new(0xdcb821a8_u32, 0x1039_u16, 0x441e_u16, StaticArray[0x9f_u8, 0x1c_u8, 0xb1_u8, 0x75_u8, 0x9c_u8, 0x2f_u8, 0x3c_u8, 0xec_u8])
+    getter lpVtbl : IDMLDispatchableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLDispatchable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2493,22 +2517,26 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLCompiledOperatorVtable,
-    query_interface : Proc(IDMLCompiledOperator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLCompiledOperator*, UInt32),
-    release : Proc(IDMLCompiledOperator*, UInt32),
-    get_private_data : Proc(IDMLCompiledOperator*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLCompiledOperator*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLCompiledOperator*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLCompiledOperator*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDMLCompiledOperator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_binding_properties : Proc(IDMLCompiledOperator*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_PROPERTIES)
-
+  struct IDMLCompiledOperatorVtable
+    getter query_interface : Proc(IDMLCompiledOperator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLCompiledOperator*, UInt32)
+    getter release : Proc(IDMLCompiledOperator*, UInt32)
+    getter get_private_data : Proc(IDMLCompiledOperator*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLCompiledOperator*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLCompiledOperator*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLCompiledOperator*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDMLCompiledOperator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_binding_properties : Proc(IDMLCompiledOperator*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_PROPERTIES)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @get_device, @get_binding_properties)
+    end
+  end
 
   @[Extern]
-  record IDMLCompiledOperator, lpVtbl : IDMLCompiledOperatorVtable* do
+  struct IDMLCompiledOperator
     GUID = LibC::GUID.new(0x6b15e56a_u32, 0xbf5c_u16, 0x4902_u16, StaticArray[0x92_u8, 0xd8_u8, 0xda_u8, 0x3a_u8, 0x65_u8, 0xa_u8, 0xfe_u8, 0xa4_u8])
+    getter lpVtbl : IDMLCompiledOperatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLCompiledOperator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2540,23 +2568,27 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLOperatorInitializerVtable,
-    query_interface : Proc(IDMLOperatorInitializer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLOperatorInitializer*, UInt32),
-    release : Proc(IDMLOperatorInitializer*, UInt32),
-    get_private_data : Proc(IDMLOperatorInitializer*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLOperatorInitializer*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLOperatorInitializer*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLOperatorInitializer*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDMLOperatorInitializer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_binding_properties : Proc(IDMLOperatorInitializer*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_PROPERTIES),
-    reset : Proc(IDMLOperatorInitializer*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDMLOperatorInitializerVtable
+    getter query_interface : Proc(IDMLOperatorInitializer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLOperatorInitializer*, UInt32)
+    getter release : Proc(IDMLOperatorInitializer*, UInt32)
+    getter get_private_data : Proc(IDMLOperatorInitializer*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLOperatorInitializer*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLOperatorInitializer*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLOperatorInitializer*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDMLOperatorInitializer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_binding_properties : Proc(IDMLOperatorInitializer*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_PROPERTIES)
+    getter reset : Proc(IDMLOperatorInitializer*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @get_device, @get_binding_properties, @reset)
+    end
+  end
 
   @[Extern]
-  record IDMLOperatorInitializer, lpVtbl : IDMLOperatorInitializerVtable* do
+  struct IDMLOperatorInitializer
     GUID = LibC::GUID.new(0x427c1113_u32, 0x435c_u16, 0x469c_u16, StaticArray[0x86_u8, 0x76_u8, 0x4d_u8, 0x5d_u8, 0xd0_u8, 0x72_u8, 0xf8_u8, 0x13_u8])
+    getter lpVtbl : IDMLOperatorInitializerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLOperatorInitializer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2591,26 +2623,30 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLBindingTableVtable,
-    query_interface : Proc(IDMLBindingTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLBindingTable*, UInt32),
-    release : Proc(IDMLBindingTable*, UInt32),
-    get_private_data : Proc(IDMLBindingTable*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLBindingTable*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLBindingTable*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLBindingTable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDMLBindingTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    bind_inputs : Proc(IDMLBindingTable*, UInt32, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_DESC*, Void),
-    bind_outputs : Proc(IDMLBindingTable*, UInt32, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_DESC*, Void),
-    bind_temporary_resource : Proc(IDMLBindingTable*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_DESC*, Void),
-    bind_persistent_resource : Proc(IDMLBindingTable*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_DESC*, Void),
-    reset : Proc(IDMLBindingTable*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_TABLE_DESC*, Win32cr::Foundation::HRESULT)
-
+  struct IDMLBindingTableVtable
+    getter query_interface : Proc(IDMLBindingTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLBindingTable*, UInt32)
+    getter release : Proc(IDMLBindingTable*, UInt32)
+    getter get_private_data : Proc(IDMLBindingTable*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLBindingTable*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLBindingTable*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLBindingTable*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDMLBindingTable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter bind_inputs : Proc(IDMLBindingTable*, UInt32, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_DESC*, Void)
+    getter bind_outputs : Proc(IDMLBindingTable*, UInt32, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_DESC*, Void)
+    getter bind_temporary_resource : Proc(IDMLBindingTable*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_DESC*, Void)
+    getter bind_persistent_resource : Proc(IDMLBindingTable*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_DESC*, Void)
+    getter reset : Proc(IDMLBindingTable*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_TABLE_DESC*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @get_device, @bind_inputs, @bind_outputs, @bind_temporary_resource, @bind_persistent_resource, @reset)
+    end
+  end
 
   @[Extern]
-  record IDMLBindingTable, lpVtbl : IDMLBindingTableVtable* do
+  struct IDMLBindingTable
     GUID = LibC::GUID.new(0x29c687dc_u32, 0xde74_u16, 0x4e3b_u16, StaticArray[0xab_u8, 0x0_u8, 0x11_u8, 0x68_u8, 0xf2_u8, 0xfc_u8, 0x3c_u8, 0xfc_u8])
+    getter lpVtbl : IDMLBindingTableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLBindingTable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2654,22 +2690,26 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLCommandRecorderVtable,
-    query_interface : Proc(IDMLCommandRecorder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLCommandRecorder*, UInt32),
-    release : Proc(IDMLCommandRecorder*, UInt32),
-    get_private_data : Proc(IDMLCommandRecorder*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLCommandRecorder*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLCommandRecorder*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLCommandRecorder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_device : Proc(IDMLCommandRecorder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    record_dispatch : Proc(IDMLCommandRecorder*, Void*, Void*, Void*, Void)
-
+  struct IDMLCommandRecorderVtable
+    getter query_interface : Proc(IDMLCommandRecorder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLCommandRecorder*, UInt32)
+    getter release : Proc(IDMLCommandRecorder*, UInt32)
+    getter get_private_data : Proc(IDMLCommandRecorder*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLCommandRecorder*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLCommandRecorder*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLCommandRecorder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_device : Proc(IDMLCommandRecorder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter record_dispatch : Proc(IDMLCommandRecorder*, Void*, Void*, Void*, Void)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @get_device, @record_dispatch)
+    end
+  end
 
   @[Extern]
-  record IDMLCommandRecorder, lpVtbl : IDMLCommandRecorderVtable* do
+  struct IDMLCommandRecorder
     GUID = LibC::GUID.new(0xe6857a76_u32, 0x2e3e_u16, 0x4fdd_u16, StaticArray[0xbf_u8, 0xf4_u8, 0x5d_u8, 0x2b_u8, 0xa1_u8, 0xf_u8, 0xb4_u8, 0x53_u8])
+    getter lpVtbl : IDMLCommandRecorderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLCommandRecorder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2701,17 +2741,21 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLDebugDeviceVtable,
-    query_interface : Proc(IDMLDebugDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLDebugDevice*, UInt32),
-    release : Proc(IDMLDebugDevice*, UInt32),
-    set_mute_debug_output : Proc(IDMLDebugDevice*, Win32cr::Foundation::BOOL, Void)
-
+  struct IDMLDebugDeviceVtable
+    getter query_interface : Proc(IDMLDebugDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLDebugDevice*, UInt32)
+    getter release : Proc(IDMLDebugDevice*, UInt32)
+    getter set_mute_debug_output : Proc(IDMLDebugDevice*, Win32cr::Foundation::BOOL, Void)
+    def initialize(@query_interface, @add_ref, @release, @set_mute_debug_output)
+    end
+  end
 
   @[Extern]
-  record IDMLDebugDevice, lpVtbl : IDMLDebugDeviceVtable* do
+  struct IDMLDebugDevice
     GUID = LibC::GUID.new(0x7d6f3ac9_u32, 0x394a_u16, 0x4ac3_u16, StaticArray[0x92_u8, 0xa7_u8, 0x39_u8, 0xc_u8, 0xc5_u8, 0x7a_u8, 0x82_u8, 0x17_u8])
+    getter lpVtbl : IDMLDebugDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLDebugDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2728,31 +2772,35 @@ module Win32cr::AI::MachineLearning::DirectML
   end
 
   @[Extern]
-
-  record IDMLDevice1Vtable,
-    query_interface : Proc(IDMLDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMLDevice1*, UInt32),
-    release : Proc(IDMLDevice1*, UInt32),
-    get_private_data : Proc(IDMLDevice1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data : Proc(IDMLDevice1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    set_private_data_interface : Proc(IDMLDevice1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(IDMLDevice1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    check_feature_support : Proc(IDMLDevice1*, Win32cr::AI::MachineLearning::DirectML::DML_FEATURE, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    create_operator : Proc(IDMLDevice1*, Win32cr::AI::MachineLearning::DirectML::DML_OPERATOR_DESC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    compile_operator : Proc(IDMLDevice1*, Void*, Win32cr::AI::MachineLearning::DirectML::DML_EXECUTION_FLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_operator_initializer : Proc(IDMLDevice1*, UInt32, Void**, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_command_recorder : Proc(IDMLDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_binding_table : Proc(IDMLDevice1*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_TABLE_DESC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    evict : Proc(IDMLDevice1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    make_resident : Proc(IDMLDevice1*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_device_removed_reason : Proc(IDMLDevice1*, Win32cr::Foundation::HRESULT),
-    get_parent_device : Proc(IDMLDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    compile_graph : Proc(IDMLDevice1*, Win32cr::AI::MachineLearning::DirectML::DML_GRAPH_DESC*, Win32cr::AI::MachineLearning::DirectML::DML_EXECUTION_FLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDMLDevice1Vtable
+    getter query_interface : Proc(IDMLDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMLDevice1*, UInt32)
+    getter release : Proc(IDMLDevice1*, UInt32)
+    getter get_private_data : Proc(IDMLDevice1*, LibC::GUID*, UInt32*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data : Proc(IDMLDevice1*, LibC::GUID*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_private_data_interface : Proc(IDMLDevice1*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(IDMLDevice1*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter check_feature_support : Proc(IDMLDevice1*, Win32cr::AI::MachineLearning::DirectML::DML_FEATURE, UInt32, Void*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter create_operator : Proc(IDMLDevice1*, Win32cr::AI::MachineLearning::DirectML::DML_OPERATOR_DESC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter compile_operator : Proc(IDMLDevice1*, Void*, Win32cr::AI::MachineLearning::DirectML::DML_EXECUTION_FLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_operator_initializer : Proc(IDMLDevice1*, UInt32, Void**, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_command_recorder : Proc(IDMLDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_binding_table : Proc(IDMLDevice1*, Win32cr::AI::MachineLearning::DirectML::DML_BINDING_TABLE_DESC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter evict : Proc(IDMLDevice1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter make_resident : Proc(IDMLDevice1*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_removed_reason : Proc(IDMLDevice1*, Win32cr::Foundation::HRESULT)
+    getter get_parent_device : Proc(IDMLDevice1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter compile_graph : Proc(IDMLDevice1*, Win32cr::AI::MachineLearning::DirectML::DML_GRAPH_DESC*, Win32cr::AI::MachineLearning::DirectML::DML_EXECUTION_FLAGS, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_private_data, @set_private_data, @set_private_data_interface, @set_name, @check_feature_support, @create_operator, @compile_operator, @create_operator_initializer, @create_command_recorder, @create_binding_table, @evict, @make_resident, @get_device_removed_reason, @get_parent_device, @compile_graph)
+    end
+  end
 
   @[Extern]
-  record IDMLDevice1, lpVtbl : IDMLDevice1Vtable* do
+  struct IDMLDevice1
     GUID = LibC::GUID.new(0xa0884f9a_u32, 0xd2be_u16, 0x4355_u16, StaticArray[0xaa_u8, 0x5d_u8, 0x59_u8, 0x1_u8, 0x28_u8, 0x1a_u8, 0xd1_u8, 0xd2_u8])
+    getter lpVtbl : IDMLDevice1Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMLDevice1*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

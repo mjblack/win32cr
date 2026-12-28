@@ -1018,25 +1018,29 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPErrorItemVtable,
-    query_interface : Proc(IWMPErrorItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPErrorItem*, UInt32),
-    release : Proc(IWMPErrorItem*, UInt32),
-    get_type_info_count : Proc(IWMPErrorItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPErrorItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPErrorItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPErrorItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_errorCode : Proc(IWMPErrorItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_errorDescription : Proc(IWMPErrorItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_errorContext : Proc(IWMPErrorItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_remedy : Proc(IWMPErrorItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_customUrl : Proc(IWMPErrorItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPErrorItemVtable
+    getter query_interface : Proc(IWMPErrorItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPErrorItem*, UInt32)
+    getter release : Proc(IWMPErrorItem*, UInt32)
+    getter get_type_info_count : Proc(IWMPErrorItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPErrorItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPErrorItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPErrorItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_errorCode : Proc(IWMPErrorItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_errorDescription : Proc(IWMPErrorItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_errorContext : Proc(IWMPErrorItem*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_remedy : Proc(IWMPErrorItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_customUrl : Proc(IWMPErrorItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_errorCode, @get_errorDescription, @get_errorContext, @get_remedy, @get_customUrl)
+    end
+  end
 
   @[Extern]
-  record IWMPErrorItem, lpVtbl : IWMPErrorItemVtable* do
+  struct IWMPErrorItem
     GUID = LibC::GUID.new(0x3614c646_u32, 0x3b3b_u16, 0x4de7_u16, StaticArray[0xa8_u8, 0x1e_u8, 0x93_u8, 0xe_u8, 0x3f_u8, 0x21_u8, 0x27_u8, 0xb3_u8])
+    getter lpVtbl : IWMPErrorItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPErrorItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1077,24 +1081,28 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPErrorVtable,
-    query_interface : Proc(IWMPError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPError*, UInt32),
-    release : Proc(IWMPError*, UInt32),
-    get_type_info_count : Proc(IWMPError*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPError*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPError*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPError*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    clearErrorQueue : Proc(IWMPError*, Win32cr::Foundation::HRESULT),
-    get_errorCount : Proc(IWMPError*, Int32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IWMPError*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    webHelp : Proc(IWMPError*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPErrorVtable
+    getter query_interface : Proc(IWMPError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPError*, UInt32)
+    getter release : Proc(IWMPError*, UInt32)
+    getter get_type_info_count : Proc(IWMPError*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPError*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPError*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPError*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter clearErrorQueue : Proc(IWMPError*, Win32cr::Foundation::HRESULT)
+    getter get_errorCount : Proc(IWMPError*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IWMPError*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter webHelp : Proc(IWMPError*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @clearErrorQueue, @get_errorCount, @get_item, @webHelp)
+    end
+  end
 
   @[Extern]
-  record IWMPError, lpVtbl : IWMPErrorVtable* do
+  struct IWMPError
     GUID = LibC::GUID.new(0xa12dcf7d_u32, 0x14ab_u16, 0x4c1b_u16, StaticArray[0xa8_u8, 0xcd_u8, 0x63_u8, 0x90_u8, 0x9f_u8, 0x6_u8, 0x2_u8, 0x5b_u8])
+    getter lpVtbl : IWMPErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1132,38 +1140,42 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPMediaVtable,
-    query_interface : Proc(IWMPMedia*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPMedia*, UInt32),
-    release : Proc(IWMPMedia*, UInt32),
-    get_type_info_count : Proc(IWMPMedia*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPMedia*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPMedia*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPMedia*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isIdentical : Proc(IWMPMedia*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_sourceURL : Proc(IWMPMedia*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IWMPMedia*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_name : Proc(IWMPMedia*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_imageSourceWidth : Proc(IWMPMedia*, Int32*, Win32cr::Foundation::HRESULT),
-    get_imageSourceHeight : Proc(IWMPMedia*, Int32*, Win32cr::Foundation::HRESULT),
-    get_markerCount : Proc(IWMPMedia*, Int32*, Win32cr::Foundation::HRESULT),
-    getMarkerTime : Proc(IWMPMedia*, Int32, Float64*, Win32cr::Foundation::HRESULT),
-    getMarkerName : Proc(IWMPMedia*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IWMPMedia*, Float64*, Win32cr::Foundation::HRESULT),
-    get_durationString : Proc(IWMPMedia*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_attributeCount : Proc(IWMPMedia*, Int32*, Win32cr::Foundation::HRESULT),
-    getAttributeName : Proc(IWMPMedia*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPMedia*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    setItemInfo : Proc(IWMPMedia*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getItemInfoByAtom : Proc(IWMPMedia*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    isMemberOf : Proc(IWMPMedia*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    isReadOnlyItem : Proc(IWMPMedia*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPMediaVtable
+    getter query_interface : Proc(IWMPMedia*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPMedia*, UInt32)
+    getter release : Proc(IWMPMedia*, UInt32)
+    getter get_type_info_count : Proc(IWMPMedia*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPMedia*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPMedia*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPMedia*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isIdentical : Proc(IWMPMedia*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_sourceURL : Proc(IWMPMedia*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IWMPMedia*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_name : Proc(IWMPMedia*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_imageSourceWidth : Proc(IWMPMedia*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_imageSourceHeight : Proc(IWMPMedia*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_markerCount : Proc(IWMPMedia*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getMarkerTime : Proc(IWMPMedia*, Int32, Float64*, Win32cr::Foundation::HRESULT)
+    getter getMarkerName : Proc(IWMPMedia*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IWMPMedia*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_durationString : Proc(IWMPMedia*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_attributeCount : Proc(IWMPMedia*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getAttributeName : Proc(IWMPMedia*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPMedia*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter setItemInfo : Proc(IWMPMedia*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getItemInfoByAtom : Proc(IWMPMedia*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter isMemberOf : Proc(IWMPMedia*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter isReadOnlyItem : Proc(IWMPMedia*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isIdentical, @get_sourceURL, @get_name, @put_name, @get_imageSourceWidth, @get_imageSourceHeight, @get_markerCount, @getMarkerTime, @getMarkerName, @get_duration, @get_durationString, @get_attributeCount, @getAttributeName, @getItemInfo, @setItemInfo, @getItemInfoByAtom, @isMemberOf, @isReadOnlyItem)
+    end
+  end
 
   @[Extern]
-  record IWMPMedia, lpVtbl : IWMPMediaVtable* do
+  struct IWMPMedia
     GUID = LibC::GUID.new(0x94d55e95_u32, 0x3fac_u16, 0x11d3_u16, StaticArray[0xb1_u8, 0x55_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xfa_u8, 0xa6_u8])
+    getter lpVtbl : IWMPMediaVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPMedia*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1243,36 +1255,40 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPControlsVtable,
-    query_interface : Proc(IWMPControls*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPControls*, UInt32),
-    release : Proc(IWMPControls*, UInt32),
-    get_type_info_count : Proc(IWMPControls*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPControls*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPControls*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPControls*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isAvailable : Proc(IWMPControls*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    play : Proc(IWMPControls*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWMPControls*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IWMPControls*, Win32cr::Foundation::HRESULT),
-    fastForward : Proc(IWMPControls*, Win32cr::Foundation::HRESULT),
-    fastReverse : Proc(IWMPControls*, Win32cr::Foundation::HRESULT),
-    get_currentPosition : Proc(IWMPControls*, Float64*, Win32cr::Foundation::HRESULT),
-    put_currentPosition : Proc(IWMPControls*, Float64, Win32cr::Foundation::HRESULT),
-    get_currentPositionString : Proc(IWMPControls*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IWMPControls*, Win32cr::Foundation::HRESULT),
-    previous : Proc(IWMPControls*, Win32cr::Foundation::HRESULT),
-    get_currentItem : Proc(IWMPControls*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentItem : Proc(IWMPControls*, Void*, Win32cr::Foundation::HRESULT),
-    get_currentMarker : Proc(IWMPControls*, Int32*, Win32cr::Foundation::HRESULT),
-    put_currentMarker : Proc(IWMPControls*, Int32, Win32cr::Foundation::HRESULT),
-    playItem : Proc(IWMPControls*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPControlsVtable
+    getter query_interface : Proc(IWMPControls*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPControls*, UInt32)
+    getter release : Proc(IWMPControls*, UInt32)
+    getter get_type_info_count : Proc(IWMPControls*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPControls*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPControls*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPControls*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isAvailable : Proc(IWMPControls*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter play : Proc(IWMPControls*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWMPControls*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IWMPControls*, Win32cr::Foundation::HRESULT)
+    getter fastForward : Proc(IWMPControls*, Win32cr::Foundation::HRESULT)
+    getter fastReverse : Proc(IWMPControls*, Win32cr::Foundation::HRESULT)
+    getter get_currentPosition : Proc(IWMPControls*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_currentPosition : Proc(IWMPControls*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_currentPositionString : Proc(IWMPControls*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IWMPControls*, Win32cr::Foundation::HRESULT)
+    getter previous : Proc(IWMPControls*, Win32cr::Foundation::HRESULT)
+    getter get_currentItem : Proc(IWMPControls*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentItem : Proc(IWMPControls*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_currentMarker : Proc(IWMPControls*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_currentMarker : Proc(IWMPControls*, Int32, Win32cr::Foundation::HRESULT)
+    getter playItem : Proc(IWMPControls*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isAvailable, @play, @stop, @pause, @fastForward, @fastReverse, @get_currentPosition, @put_currentPosition, @get_currentPositionString, @next__, @previous, @get_currentItem, @put_currentItem, @get_currentMarker, @put_currentMarker, @playItem)
+    end
+  end
 
   @[Extern]
-  record IWMPControls, lpVtbl : IWMPControlsVtable* do
+  struct IWMPControls
     GUID = LibC::GUID.new(0x74c09e02_u32, 0xf828_u16, 0x11d2_u16, StaticArray[0xa7_u8, 0x4b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x6e_u8])
+    getter lpVtbl : IWMPControlsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPControls*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1346,43 +1362,47 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSettingsVtable,
-    query_interface : Proc(IWMPSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSettings*, UInt32),
-    release : Proc(IWMPSettings*, UInt32),
-    get_type_info_count : Proc(IWMPSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isAvailable : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_autoStart : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_autoStart : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_baseURL : Proc(IWMPSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_baseURL : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_defaultFrame : Proc(IWMPSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_defaultFrame : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_invokeURLs : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_invokeURLs : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_mute : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_mute : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_playCount : Proc(IWMPSettings*, Int32*, Win32cr::Foundation::HRESULT),
-    put_playCount : Proc(IWMPSettings*, Int32, Win32cr::Foundation::HRESULT),
-    get_rate : Proc(IWMPSettings*, Float64*, Win32cr::Foundation::HRESULT),
-    put_rate : Proc(IWMPSettings*, Float64, Win32cr::Foundation::HRESULT),
-    get_balance : Proc(IWMPSettings*, Int32*, Win32cr::Foundation::HRESULT),
-    put_balance : Proc(IWMPSettings*, Int32, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IWMPSettings*, Int32*, Win32cr::Foundation::HRESULT),
-    put_volume : Proc(IWMPSettings*, Int32, Win32cr::Foundation::HRESULT),
-    getMode : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    setMode : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_enableErrorDialogs : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enableErrorDialogs : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSettingsVtable
+    getter query_interface : Proc(IWMPSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSettings*, UInt32)
+    getter release : Proc(IWMPSettings*, UInt32)
+    getter get_type_info_count : Proc(IWMPSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isAvailable : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_autoStart : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_autoStart : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_baseURL : Proc(IWMPSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_baseURL : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_defaultFrame : Proc(IWMPSettings*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_defaultFrame : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_invokeURLs : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_invokeURLs : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_mute : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_mute : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_playCount : Proc(IWMPSettings*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_playCount : Proc(IWMPSettings*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_rate : Proc(IWMPSettings*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_rate : Proc(IWMPSettings*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_balance : Proc(IWMPSettings*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_balance : Proc(IWMPSettings*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IWMPSettings*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_volume : Proc(IWMPSettings*, Int32, Win32cr::Foundation::HRESULT)
+    getter getMode : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter setMode : Proc(IWMPSettings*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_enableErrorDialogs : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enableErrorDialogs : Proc(IWMPSettings*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isAvailable, @get_autoStart, @put_autoStart, @get_baseURL, @put_baseURL, @get_defaultFrame, @put_defaultFrame, @get_invokeURLs, @put_invokeURLs, @get_mute, @put_mute, @get_playCount, @put_playCount, @get_rate, @put_rate, @get_balance, @put_balance, @get_volume, @put_volume, @getMode, @setMode, @get_enableErrorDialogs, @put_enableErrorDialogs)
+    end
+  end
 
   @[Extern]
-  record IWMPSettings, lpVtbl : IWMPSettingsVtable* do
+  struct IWMPSettings
     GUID = LibC::GUID.new(0x9104d1ab_u32, 0x80c9_u16, 0x4fed_u16, StaticArray[0xab_u8, 0xf0_u8, 0x2e_u8, 0x64_u8, 0x17_u8, 0xa6_u8, 0xdf_u8, 0x14_u8])
+    getter lpVtbl : IWMPSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1477,28 +1497,32 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPClosedCaptionVtable,
-    query_interface : Proc(IWMPClosedCaption*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPClosedCaption*, UInt32),
-    release : Proc(IWMPClosedCaption*, UInt32),
-    get_type_info_count : Proc(IWMPClosedCaption*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPClosedCaption*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPClosedCaption*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPClosedCaption*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SAMIStyle : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SAMIStyle : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SAMILang : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SAMILang : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SAMIFileName : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SAMIFileName : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_captioningId : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_captioningId : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMPClosedCaptionVtable
+    getter query_interface : Proc(IWMPClosedCaption*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPClosedCaption*, UInt32)
+    getter release : Proc(IWMPClosedCaption*, UInt32)
+    getter get_type_info_count : Proc(IWMPClosedCaption*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPClosedCaption*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPClosedCaption*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPClosedCaption*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SAMIStyle : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SAMIStyle : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SAMILang : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SAMILang : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SAMIFileName : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SAMIFileName : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_captioningId : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_captioningId : Proc(IWMPClosedCaption*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SAMIStyle, @put_SAMIStyle, @get_SAMILang, @put_SAMILang, @get_SAMIFileName, @put_SAMIFileName, @get_captioningId, @put_captioningId)
+    end
+  end
 
   @[Extern]
-  record IWMPClosedCaption, lpVtbl : IWMPClosedCaptionVtable* do
+  struct IWMPClosedCaption
     GUID = LibC::GUID.new(0x4f2df574_u32, 0xc588_u16, 0x11d3_u16, StaticArray[0x9e_u8, 0xd0_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xe9_u8, 0x37_u8])
+    getter lpVtbl : IWMPClosedCaptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPClosedCaption*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1548,34 +1572,38 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlaylistVtable,
-    query_interface : Proc(IWMPPlaylist*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlaylist*, UInt32),
-    release : Proc(IWMPPlaylist*, UInt32),
-    get_type_info_count : Proc(IWMPPlaylist*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPPlaylist*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPPlaylist*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPPlaylist*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWMPPlaylist*, Int32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IWMPPlaylist*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_name : Proc(IWMPPlaylist*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_attributeCount : Proc(IWMPPlaylist*, Int32*, Win32cr::Foundation::HRESULT),
-    get_attributeName : Proc(IWMPPlaylist*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IWMPPlaylist*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPPlaylist*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    setItemInfo : Proc(IWMPPlaylist*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_isIdentical : Proc(IWMPPlaylist*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IWMPPlaylist*, Win32cr::Foundation::HRESULT),
-    insertItem : Proc(IWMPPlaylist*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    appendItem : Proc(IWMPPlaylist*, Void*, Win32cr::Foundation::HRESULT),
-    removeItem : Proc(IWMPPlaylist*, Void*, Win32cr::Foundation::HRESULT),
-    moveItem : Proc(IWMPPlaylist*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlaylistVtable
+    getter query_interface : Proc(IWMPPlaylist*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlaylist*, UInt32)
+    getter release : Proc(IWMPPlaylist*, UInt32)
+    getter get_type_info_count : Proc(IWMPPlaylist*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPPlaylist*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPPlaylist*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPPlaylist*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWMPPlaylist*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IWMPPlaylist*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_name : Proc(IWMPPlaylist*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_attributeCount : Proc(IWMPPlaylist*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_attributeName : Proc(IWMPPlaylist*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IWMPPlaylist*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPPlaylist*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter setItemInfo : Proc(IWMPPlaylist*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_isIdentical : Proc(IWMPPlaylist*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IWMPPlaylist*, Win32cr::Foundation::HRESULT)
+    getter insertItem : Proc(IWMPPlaylist*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter appendItem : Proc(IWMPPlaylist*, Void*, Win32cr::Foundation::HRESULT)
+    getter removeItem : Proc(IWMPPlaylist*, Void*, Win32cr::Foundation::HRESULT)
+    getter moveItem : Proc(IWMPPlaylist*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_count, @get_name, @put_name, @get_attributeCount, @get_attributeName, @get_item, @getItemInfo, @setItemInfo, @get_isIdentical, @clear, @insertItem, @appendItem, @removeItem, @moveItem)
+    end
+  end
 
   @[Extern]
-  record IWMPPlaylist, lpVtbl : IWMPPlaylistVtable* do
+  struct IWMPPlaylist
     GUID = LibC::GUID.new(0xd5f0f4f1_u32, 0x130c_u16, 0x11d3_u16, StaticArray[0xb1_u8, 0x4e_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xfa_u8, 0xa6_u8])
+    getter lpVtbl : IWMPPlaylistVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlaylist*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1643,23 +1671,27 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPCdromVtable,
-    query_interface : Proc(IWMPCdrom*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPCdrom*, UInt32),
-    release : Proc(IWMPCdrom*, UInt32),
-    get_type_info_count : Proc(IWMPCdrom*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPCdrom*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPCdrom*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPCdrom*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_driveSpecifier : Proc(IWMPCdrom*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_playlist : Proc(IWMPCdrom*, Void**, Win32cr::Foundation::HRESULT),
-    eject : Proc(IWMPCdrom*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPCdromVtable
+    getter query_interface : Proc(IWMPCdrom*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPCdrom*, UInt32)
+    getter release : Proc(IWMPCdrom*, UInt32)
+    getter get_type_info_count : Proc(IWMPCdrom*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPCdrom*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPCdrom*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPCdrom*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_driveSpecifier : Proc(IWMPCdrom*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_playlist : Proc(IWMPCdrom*, Void**, Win32cr::Foundation::HRESULT)
+    getter eject : Proc(IWMPCdrom*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_driveSpecifier, @get_playlist, @eject)
+    end
+  end
 
   @[Extern]
-  record IWMPCdrom, lpVtbl : IWMPCdromVtable* do
+  struct IWMPCdrom
     GUID = LibC::GUID.new(0xcfab6e98_u32, 0x8730_u16, 0x11d3_u16, StaticArray[0xb3_u8, 0x88_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x68_u8, 0x57_u8, 0x4b_u8])
+    getter lpVtbl : IWMPCdromVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPCdrom*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1694,23 +1726,27 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPCdromCollectionVtable,
-    query_interface : Proc(IWMPCdromCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPCdromCollection*, UInt32),
-    release : Proc(IWMPCdromCollection*, UInt32),
-    get_type_info_count : Proc(IWMPCdromCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPCdromCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPCdromCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPCdromCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWMPCdromCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IWMPCdromCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    getByDriveSpecifier : Proc(IWMPCdromCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPCdromCollectionVtable
+    getter query_interface : Proc(IWMPCdromCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPCdromCollection*, UInt32)
+    getter release : Proc(IWMPCdromCollection*, UInt32)
+    getter get_type_info_count : Proc(IWMPCdromCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPCdromCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPCdromCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPCdromCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWMPCdromCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IWMPCdromCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter getByDriveSpecifier : Proc(IWMPCdromCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_count, @item, @getByDriveSpecifier)
+    end
+  end
 
   @[Extern]
-  record IWMPCdromCollection, lpVtbl : IWMPCdromCollectionVtable* do
+  struct IWMPCdromCollection
     GUID = LibC::GUID.new(0xee4c8fe2_u32, 0x34b2_u16, 0x11d3_u16, StaticArray[0xa3_u8, 0xbf_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xc9_u8, 0xb3_u8, 0x44_u8])
+    getter lpVtbl : IWMPCdromCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPCdromCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1745,22 +1781,26 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPStringCollectionVtable,
-    query_interface : Proc(IWMPStringCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPStringCollection*, UInt32),
-    release : Proc(IWMPStringCollection*, UInt32),
-    get_type_info_count : Proc(IWMPStringCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPStringCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPStringCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPStringCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWMPStringCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IWMPStringCollection*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPStringCollectionVtable
+    getter query_interface : Proc(IWMPStringCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPStringCollection*, UInt32)
+    getter release : Proc(IWMPStringCollection*, UInt32)
+    getter get_type_info_count : Proc(IWMPStringCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPStringCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPStringCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPStringCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWMPStringCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IWMPStringCollection*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_count, @item)
+    end
+  end
 
   @[Extern]
-  record IWMPStringCollection, lpVtbl : IWMPStringCollectionVtable* do
+  struct IWMPStringCollection
     GUID = LibC::GUID.new(0x4a976298_u32, 0x8c0d_u16, 0x11d3_u16, StaticArray[0xb3_u8, 0x89_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x68_u8, 0x57_u8, 0x4b_u8])
+    getter lpVtbl : IWMPStringCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPStringCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1792,32 +1832,36 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPMediaCollectionVtable,
-    query_interface : Proc(IWMPMediaCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPMediaCollection*, UInt32),
-    release : Proc(IWMPMediaCollection*, UInt32),
-    get_type_info_count : Proc(IWMPMediaCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPMediaCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPMediaCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPMediaCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getAll : Proc(IWMPMediaCollection*, Void**, Win32cr::Foundation::HRESULT),
-    getByName : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getByGenre : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getByAuthor : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getByAlbum : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getByAttribute : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IWMPMediaCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    getAttributeStringCollection : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getMediaAtom : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    setDeleted : Proc(IWMPMediaCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    isDeleted : Proc(IWMPMediaCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPMediaCollectionVtable
+    getter query_interface : Proc(IWMPMediaCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPMediaCollection*, UInt32)
+    getter release : Proc(IWMPMediaCollection*, UInt32)
+    getter get_type_info_count : Proc(IWMPMediaCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPMediaCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPMediaCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPMediaCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getAll : Proc(IWMPMediaCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter getByName : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getByGenre : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getByAuthor : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getByAlbum : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getByAttribute : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IWMPMediaCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter getAttributeStringCollection : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getMediaAtom : Proc(IWMPMediaCollection*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter setDeleted : Proc(IWMPMediaCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter isDeleted : Proc(IWMPMediaCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add, @getAll, @getByName, @getByGenre, @getByAuthor, @getByAlbum, @getByAttribute, @remove, @getAttributeStringCollection, @getMediaAtom, @setDeleted, @isDeleted)
+    end
+  end
 
   @[Extern]
-  record IWMPMediaCollection, lpVtbl : IWMPMediaCollectionVtable* do
+  struct IWMPMediaCollection
     GUID = LibC::GUID.new(0x8363bc22_u32, 0xb4b4_u16, 0x4b19_u16, StaticArray[0x98_u8, 0x9d_u8, 0x1c_u8, 0xd7_u8, 0x65_u8, 0x74_u8, 0x9d_u8, 0xd1_u8])
+    getter lpVtbl : IWMPMediaCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPMediaCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1879,22 +1923,26 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlaylistArrayVtable,
-    query_interface : Proc(IWMPPlaylistArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlaylistArray*, UInt32),
-    release : Proc(IWMPPlaylistArray*, UInt32),
-    get_type_info_count : Proc(IWMPPlaylistArray*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPPlaylistArray*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPPlaylistArray*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPPlaylistArray*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWMPPlaylistArray*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IWMPPlaylistArray*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlaylistArrayVtable
+    getter query_interface : Proc(IWMPPlaylistArray*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlaylistArray*, UInt32)
+    getter release : Proc(IWMPPlaylistArray*, UInt32)
+    getter get_type_info_count : Proc(IWMPPlaylistArray*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPPlaylistArray*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPPlaylistArray*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPPlaylistArray*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWMPPlaylistArray*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IWMPPlaylistArray*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_count, @item)
+    end
+  end
 
   @[Extern]
-  record IWMPPlaylistArray, lpVtbl : IWMPPlaylistArrayVtable* do
+  struct IWMPPlaylistArray
     GUID = LibC::GUID.new(0x679409c0_u32, 0x99f7_u16, 0x11d3_u16, StaticArray[0x9f_u8, 0xb7_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0xa6_u8, 0x20_u8, 0xbb_u8])
+    getter lpVtbl : IWMPPlaylistArrayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlaylistArray*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1926,27 +1974,31 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlaylistCollectionVtable,
-    query_interface : Proc(IWMPPlaylistCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlaylistCollection*, UInt32),
-    release : Proc(IWMPPlaylistCollection*, UInt32),
-    get_type_info_count : Proc(IWMPPlaylistCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPPlaylistCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPPlaylistCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPPlaylistCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    newPlaylist : Proc(IWMPPlaylistCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getAll : Proc(IWMPPlaylistCollection*, Void**, Win32cr::Foundation::HRESULT),
-    getByName : Proc(IWMPPlaylistCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IWMPPlaylistCollection*, Void*, Win32cr::Foundation::HRESULT),
-    setDeleted : Proc(IWMPPlaylistCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    isDeleted : Proc(IWMPPlaylistCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    importPlaylist : Proc(IWMPPlaylistCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlaylistCollectionVtable
+    getter query_interface : Proc(IWMPPlaylistCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlaylistCollection*, UInt32)
+    getter release : Proc(IWMPPlaylistCollection*, UInt32)
+    getter get_type_info_count : Proc(IWMPPlaylistCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPPlaylistCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPPlaylistCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPPlaylistCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter newPlaylist : Proc(IWMPPlaylistCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getAll : Proc(IWMPPlaylistCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter getByName : Proc(IWMPPlaylistCollection*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IWMPPlaylistCollection*, Void*, Win32cr::Foundation::HRESULT)
+    getter setDeleted : Proc(IWMPPlaylistCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter isDeleted : Proc(IWMPPlaylistCollection*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter importPlaylist : Proc(IWMPPlaylistCollection*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @newPlaylist, @getAll, @getByName, @remove, @setDeleted, @isDeleted, @importPlaylist)
+    end
+  end
 
   @[Extern]
-  record IWMPPlaylistCollection, lpVtbl : IWMPPlaylistCollectionVtable* do
+  struct IWMPPlaylistCollection
     GUID = LibC::GUID.new(0x10a13217_u32, 0x23a7_u16, 0x439b_u16, StaticArray[0xb1_u8, 0xc0_u8, 0xd8_u8, 0x47_u8, 0xc7_u8, 0x9b_u8, 0x77_u8, 0x74_u8])
+    getter lpVtbl : IWMPPlaylistCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlaylistCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1993,48 +2045,52 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPNetworkVtable,
-    query_interface : Proc(IWMPNetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPNetwork*, UInt32),
-    release : Proc(IWMPNetwork*, UInt32),
-    get_type_info_count : Proc(IWMPNetwork*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPNetwork*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPNetwork*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPNetwork*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_bandWidth : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_recoveredPackets : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_sourceProtocol : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_receivedPackets : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_lostPackets : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_receptionQuality : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_bufferingCount : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_bufferingProgress : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_bufferingTime : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    put_bufferingTime : Proc(IWMPNetwork*, Int32, Win32cr::Foundation::HRESULT),
-    get_frameRate : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_maxBitRate : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_bitRate : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    getProxySettings : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    setProxySettings : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    getProxyName : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    setProxyName : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getProxyPort : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    setProxyPort : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    getProxyExceptionList : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    setProxyExceptionList : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getProxyBypassForLocal : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    setProxyBypassForLocal : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_maxBandwidth : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    put_maxBandwidth : Proc(IWMPNetwork*, Int32, Win32cr::Foundation::HRESULT),
-    get_downloadProgress : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_encodedFrameRate : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT),
-    get_framesSkipped : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPNetworkVtable
+    getter query_interface : Proc(IWMPNetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPNetwork*, UInt32)
+    getter release : Proc(IWMPNetwork*, UInt32)
+    getter get_type_info_count : Proc(IWMPNetwork*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPNetwork*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPNetwork*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPNetwork*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_bandWidth : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_recoveredPackets : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_sourceProtocol : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_receivedPackets : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_lostPackets : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_receptionQuality : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_bufferingCount : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_bufferingProgress : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_bufferingTime : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_bufferingTime : Proc(IWMPNetwork*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_frameRate : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_maxBitRate : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_bitRate : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getProxySettings : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter setProxySettings : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter getProxyName : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter setProxyName : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getProxyPort : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter setProxyPort : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter getProxyExceptionList : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter setProxyExceptionList : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getProxyBypassForLocal : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter setProxyBypassForLocal : Proc(IWMPNetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_maxBandwidth : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_maxBandwidth : Proc(IWMPNetwork*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_downloadProgress : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_encodedFrameRate : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_framesSkipped : Proc(IWMPNetwork*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_bandWidth, @get_recoveredPackets, @get_sourceProtocol, @get_receivedPackets, @get_lostPackets, @get_receptionQuality, @get_bufferingCount, @get_bufferingProgress, @get_bufferingTime, @put_bufferingTime, @get_frameRate, @get_maxBitRate, @get_bitRate, @getProxySettings, @setProxySettings, @getProxyName, @setProxyName, @getProxyPort, @setProxyPort, @getProxyExceptionList, @setProxyExceptionList, @getProxyBypassForLocal, @setProxyBypassForLocal, @get_maxBandwidth, @put_maxBandwidth, @get_downloadProgress, @get_encodedFrameRate, @get_framesSkipped)
+    end
+  end
 
   @[Extern]
-  record IWMPNetwork, lpVtbl : IWMPNetworkVtable* do
+  struct IWMPNetwork
     GUID = LibC::GUID.new(0xec21b779_u32, 0xedef_u16, 0x462d_u16, StaticArray[0xbb_u8, 0xa4_u8, 0xad_u8, 0x9d_u8, 0xde_u8, 0x2b_u8, 0x29_u8, 0xa7_u8])
+    getter lpVtbl : IWMPNetworkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPNetwork*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2144,41 +2200,45 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPCoreVtable,
-    query_interface : Proc(IWMPCore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPCore*, UInt32),
-    release : Proc(IWMPCore*, UInt32),
-    get_type_info_count : Proc(IWMPCore*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPCore*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPCore*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPCore*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWMPCore*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IWMPCore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IWMPCore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_openState : Proc(IWMPCore*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT),
-    get_playState : Proc(IWMPCore*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT),
-    get_controls : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    get_settings : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentMedia : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentMedia : Proc(IWMPCore*, Void*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    get_playlistCollection : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    get_versionInfo : Proc(IWMPCore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    launchURL : Proc(IWMPCore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentPlaylist : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentPlaylist : Proc(IWMPCore*, Void*, Win32cr::Foundation::HRESULT),
-    get_cdromCollection : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    get_closedCaption : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    get_isOnline : Proc(IWMPCore*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPCore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPCoreVtable
+    getter query_interface : Proc(IWMPCore*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPCore*, UInt32)
+    getter release : Proc(IWMPCore*, UInt32)
+    getter get_type_info_count : Proc(IWMPCore*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPCore*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPCore*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPCore*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWMPCore*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IWMPCore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IWMPCore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_openState : Proc(IWMPCore*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT)
+    getter get_playState : Proc(IWMPCore*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT)
+    getter get_controls : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_settings : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentMedia : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentMedia : Proc(IWMPCore*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_playlistCollection : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_versionInfo : Proc(IWMPCore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter launchURL : Proc(IWMPCore*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentPlaylist : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentPlaylist : Proc(IWMPCore*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cdromCollection : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_closedCaption : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_isOnline : Proc(IWMPCore*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPCore*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPCore*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @close, @get_URL, @put_URL, @get_openState, @get_playState, @get_controls, @get_settings, @get_currentMedia, @put_currentMedia, @get_mediaCollection, @get_playlistCollection, @get_versionInfo, @launchURL, @get_network, @get_currentPlaylist, @put_currentPlaylist, @get_cdromCollection, @get_closedCaption, @get_isOnline, @get_error, @get_status)
+    end
+  end
 
   @[Extern]
-  record IWMPCore, lpVtbl : IWMPCoreVtable* do
+  struct IWMPCore
     GUID = LibC::GUID.new(0xd84cca99_u32, 0xcce2_u16, 0x11d2_u16, StaticArray[0x9e_u8, 0xcc_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x8_u8, 0x59_u8, 0x81_u8])
+    getter lpVtbl : IWMPCoreVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPCore*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2267,49 +2327,53 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlayerVtable,
-    query_interface : Proc(IWMPPlayer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlayer*, UInt32),
-    release : Proc(IWMPPlayer*, UInt32),
-    get_type_info_count : Proc(IWMPPlayer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPPlayer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPPlayer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPPlayer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWMPPlayer*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_openState : Proc(IWMPPlayer*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT),
-    get_playState : Proc(IWMPPlayer*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT),
-    get_controls : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    get_settings : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentMedia : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentMedia : Proc(IWMPPlayer*, Void*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    get_playlistCollection : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    get_versionInfo : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    launchURL : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentPlaylist : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentPlaylist : Proc(IWMPPlayer*, Void*, Win32cr::Foundation::HRESULT),
-    get_cdromCollection : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    get_closedCaption : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    get_isOnline : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_enabled : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enabled : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_fullScreen : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_fullScreen : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_enableContextMenu : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enableContextMenu : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_uiMode : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_uiMode : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlayerVtable
+    getter query_interface : Proc(IWMPPlayer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlayer*, UInt32)
+    getter release : Proc(IWMPPlayer*, UInt32)
+    getter get_type_info_count : Proc(IWMPPlayer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPPlayer*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPPlayer*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPPlayer*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWMPPlayer*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_openState : Proc(IWMPPlayer*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT)
+    getter get_playState : Proc(IWMPPlayer*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT)
+    getter get_controls : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_settings : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentMedia : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentMedia : Proc(IWMPPlayer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_playlistCollection : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_versionInfo : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter launchURL : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentPlaylist : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentPlaylist : Proc(IWMPPlayer*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cdromCollection : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_closedCaption : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_isOnline : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPPlayer*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_enabled : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enabled : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_fullScreen : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_fullScreen : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_enableContextMenu : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enableContextMenu : Proc(IWMPPlayer*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_uiMode : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_uiMode : Proc(IWMPPlayer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @close, @get_URL, @put_URL, @get_openState, @get_playState, @get_controls, @get_settings, @get_currentMedia, @put_currentMedia, @get_mediaCollection, @get_playlistCollection, @get_versionInfo, @launchURL, @get_network, @get_currentPlaylist, @put_currentPlaylist, @get_cdromCollection, @get_closedCaption, @get_isOnline, @get_error, @get_status, @get_enabled, @put_enabled, @get_fullScreen, @put_fullScreen, @get_enableContextMenu, @put_enableContextMenu, @put_uiMode, @get_uiMode)
+    end
+  end
 
   @[Extern]
-  record IWMPPlayer, lpVtbl : IWMPPlayerVtable* do
+  struct IWMPPlayer
     GUID = LibC::GUID.new(0x6bf52a4f_u32, 0x394a_u16, 0x11d3_u16, StaticArray[0xb1_u8, 0x53_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xfa_u8, 0xa6_u8])
+    getter lpVtbl : IWMPPlayerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlayer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2422,53 +2486,57 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlayer2Vtable,
-    query_interface : Proc(IWMPPlayer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlayer2*, UInt32),
-    release : Proc(IWMPPlayer2*, UInt32),
-    get_type_info_count : Proc(IWMPPlayer2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPPlayer2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPPlayer2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPPlayer2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWMPPlayer2*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_openState : Proc(IWMPPlayer2*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT),
-    get_playState : Proc(IWMPPlayer2*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT),
-    get_controls : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_settings : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentMedia : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentMedia : Proc(IWMPPlayer2*, Void*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_playlistCollection : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_versionInfo : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    launchURL : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentPlaylist : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentPlaylist : Proc(IWMPPlayer2*, Void*, Win32cr::Foundation::HRESULT),
-    get_cdromCollection : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_closedCaption : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_isOnline : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_enabled : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enabled : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_fullScreen : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_fullScreen : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_enableContextMenu : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enableContextMenu : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_uiMode : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_uiMode : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_stretchToFit : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_stretchToFit : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_windowlessVideo : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_windowlessVideo : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlayer2Vtable
+    getter query_interface : Proc(IWMPPlayer2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlayer2*, UInt32)
+    getter release : Proc(IWMPPlayer2*, UInt32)
+    getter get_type_info_count : Proc(IWMPPlayer2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPPlayer2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPPlayer2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPPlayer2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWMPPlayer2*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_openState : Proc(IWMPPlayer2*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT)
+    getter get_playState : Proc(IWMPPlayer2*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT)
+    getter get_controls : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_settings : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentMedia : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentMedia : Proc(IWMPPlayer2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_playlistCollection : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_versionInfo : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter launchURL : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentPlaylist : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentPlaylist : Proc(IWMPPlayer2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cdromCollection : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_closedCaption : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_isOnline : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPPlayer2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_enabled : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enabled : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_fullScreen : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_fullScreen : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_enableContextMenu : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enableContextMenu : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_uiMode : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_uiMode : Proc(IWMPPlayer2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_stretchToFit : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_stretchToFit : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_windowlessVideo : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_windowlessVideo : Proc(IWMPPlayer2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @close, @get_URL, @put_URL, @get_openState, @get_playState, @get_controls, @get_settings, @get_currentMedia, @put_currentMedia, @get_mediaCollection, @get_playlistCollection, @get_versionInfo, @launchURL, @get_network, @get_currentPlaylist, @put_currentPlaylist, @get_cdromCollection, @get_closedCaption, @get_isOnline, @get_error, @get_status, @get_enabled, @put_enabled, @get_fullScreen, @put_fullScreen, @get_enableContextMenu, @put_enableContextMenu, @put_uiMode, @get_uiMode, @get_stretchToFit, @put_stretchToFit, @get_windowlessVideo, @put_windowlessVideo)
+    end
+  end
 
   @[Extern]
-  record IWMPPlayer2, lpVtbl : IWMPPlayer2Vtable* do
+  struct IWMPPlayer2
     GUID = LibC::GUID.new(0xe6b01d1_u32, 0xd407_u16, 0x4c85_u16, StaticArray[0xbf_u8, 0x5f_u8, 0x1c_u8, 0x1_u8, 0xf6_u8, 0x15_u8, 0x2_u8, 0x80_u8])
+    getter lpVtbl : IWMPPlayer2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlayer2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2593,39 +2661,43 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPMedia2Vtable,
-    query_interface : Proc(IWMPMedia2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPMedia2*, UInt32),
-    release : Proc(IWMPMedia2*, UInt32),
-    get_type_info_count : Proc(IWMPMedia2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPMedia2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPMedia2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPMedia2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isIdentical : Proc(IWMPMedia2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_sourceURL : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_name : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_imageSourceWidth : Proc(IWMPMedia2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_imageSourceHeight : Proc(IWMPMedia2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_markerCount : Proc(IWMPMedia2*, Int32*, Win32cr::Foundation::HRESULT),
-    getMarkerTime : Proc(IWMPMedia2*, Int32, Float64*, Win32cr::Foundation::HRESULT),
-    getMarkerName : Proc(IWMPMedia2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IWMPMedia2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_durationString : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_attributeCount : Proc(IWMPMedia2*, Int32*, Win32cr::Foundation::HRESULT),
-    getAttributeName : Proc(IWMPMedia2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    setItemInfo : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getItemInfoByAtom : Proc(IWMPMedia2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    isMemberOf : Proc(IWMPMedia2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    isReadOnlyItem : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPMedia2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPMedia2Vtable
+    getter query_interface : Proc(IWMPMedia2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPMedia2*, UInt32)
+    getter release : Proc(IWMPMedia2*, UInt32)
+    getter get_type_info_count : Proc(IWMPMedia2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPMedia2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPMedia2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPMedia2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isIdentical : Proc(IWMPMedia2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_sourceURL : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_name : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_imageSourceWidth : Proc(IWMPMedia2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_imageSourceHeight : Proc(IWMPMedia2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_markerCount : Proc(IWMPMedia2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getMarkerTime : Proc(IWMPMedia2*, Int32, Float64*, Win32cr::Foundation::HRESULT)
+    getter getMarkerName : Proc(IWMPMedia2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IWMPMedia2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_durationString : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_attributeCount : Proc(IWMPMedia2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getAttributeName : Proc(IWMPMedia2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter setItemInfo : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getItemInfoByAtom : Proc(IWMPMedia2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter isMemberOf : Proc(IWMPMedia2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter isReadOnlyItem : Proc(IWMPMedia2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPMedia2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isIdentical, @get_sourceURL, @get_name, @put_name, @get_imageSourceWidth, @get_imageSourceHeight, @get_markerCount, @getMarkerTime, @getMarkerName, @get_duration, @get_durationString, @get_attributeCount, @getAttributeName, @getItemInfo, @setItemInfo, @getItemInfoByAtom, @isMemberOf, @isReadOnlyItem, @get_error)
+    end
+  end
 
   @[Extern]
-  record IWMPMedia2, lpVtbl : IWMPMedia2Vtable* do
+  struct IWMPMedia2
     GUID = LibC::GUID.new(0xab7c88bb_u32, 0x143e_u16, 0x4ea4_u16, StaticArray[0xac_u8, 0xc3_u8, 0xe4_u8, 0x35_u8, 0xb_u8, 0x21_u8, 0x6_u8, 0xc3_u8])
+    getter lpVtbl : IWMPMedia2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPMedia2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2708,37 +2780,41 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPControls2Vtable,
-    query_interface : Proc(IWMPControls2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPControls2*, UInt32),
-    release : Proc(IWMPControls2*, UInt32),
-    get_type_info_count : Proc(IWMPControls2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPControls2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPControls2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPControls2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isAvailable : Proc(IWMPControls2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    play : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT),
-    fastForward : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT),
-    fastReverse : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT),
-    get_currentPosition : Proc(IWMPControls2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_currentPosition : Proc(IWMPControls2*, Float64, Win32cr::Foundation::HRESULT),
-    get_currentPositionString : Proc(IWMPControls2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT),
-    previous : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT),
-    get_currentItem : Proc(IWMPControls2*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentItem : Proc(IWMPControls2*, Void*, Win32cr::Foundation::HRESULT),
-    get_currentMarker : Proc(IWMPControls2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_currentMarker : Proc(IWMPControls2*, Int32, Win32cr::Foundation::HRESULT),
-    playItem : Proc(IWMPControls2*, Void*, Win32cr::Foundation::HRESULT),
-    step : Proc(IWMPControls2*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWMPControls2Vtable
+    getter query_interface : Proc(IWMPControls2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPControls2*, UInt32)
+    getter release : Proc(IWMPControls2*, UInt32)
+    getter get_type_info_count : Proc(IWMPControls2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPControls2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPControls2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPControls2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isAvailable : Proc(IWMPControls2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter play : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT)
+    getter fastForward : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT)
+    getter fastReverse : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT)
+    getter get_currentPosition : Proc(IWMPControls2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_currentPosition : Proc(IWMPControls2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_currentPositionString : Proc(IWMPControls2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT)
+    getter previous : Proc(IWMPControls2*, Win32cr::Foundation::HRESULT)
+    getter get_currentItem : Proc(IWMPControls2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentItem : Proc(IWMPControls2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_currentMarker : Proc(IWMPControls2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_currentMarker : Proc(IWMPControls2*, Int32, Win32cr::Foundation::HRESULT)
+    getter playItem : Proc(IWMPControls2*, Void*, Win32cr::Foundation::HRESULT)
+    getter step : Proc(IWMPControls2*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isAvailable, @play, @stop, @pause, @fastForward, @fastReverse, @get_currentPosition, @put_currentPosition, @get_currentPositionString, @next__, @previous, @get_currentItem, @put_currentItem, @get_currentMarker, @put_currentMarker, @playItem, @step)
+    end
+  end
 
   @[Extern]
-  record IWMPControls2, lpVtbl : IWMPControls2Vtable* do
+  struct IWMPControls2
     GUID = LibC::GUID.new(0x6f030d25_u32, 0x890_u16, 0x480f_u16, StaticArray[0x97_u8, 0x75_u8, 0x1f_u8, 0x7e_u8, 0x40_u8, 0xab_u8, 0x5b_u8, 0x8e_u8])
+    getter lpVtbl : IWMPControls2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPControls2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2815,26 +2891,30 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPDVDVtable,
-    query_interface : Proc(IWMPDVD*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPDVD*, UInt32),
-    release : Proc(IWMPDVD*, UInt32),
-    get_type_info_count : Proc(IWMPDVD*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPDVD*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPDVD*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPDVD*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isAvailable : Proc(IWMPDVD*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_domain : Proc(IWMPDVD*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    topMenu : Proc(IWMPDVD*, Win32cr::Foundation::HRESULT),
-    titleMenu : Proc(IWMPDVD*, Win32cr::Foundation::HRESULT),
-    back : Proc(IWMPDVD*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IWMPDVD*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPDVDVtable
+    getter query_interface : Proc(IWMPDVD*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPDVD*, UInt32)
+    getter release : Proc(IWMPDVD*, UInt32)
+    getter get_type_info_count : Proc(IWMPDVD*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPDVD*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPDVD*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPDVD*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isAvailable : Proc(IWMPDVD*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_domain : Proc(IWMPDVD*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter topMenu : Proc(IWMPDVD*, Win32cr::Foundation::HRESULT)
+    getter titleMenu : Proc(IWMPDVD*, Win32cr::Foundation::HRESULT)
+    getter back : Proc(IWMPDVD*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IWMPDVD*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isAvailable, @get_domain, @topMenu, @titleMenu, @back, @resume)
+    end
+  end
 
   @[Extern]
-  record IWMPDVD, lpVtbl : IWMPDVDVtable* do
+  struct IWMPDVD
     GUID = LibC::GUID.new(0x8da61686_u32, 0x4668_u16, 0x4a5c_u16, StaticArray[0xae_u8, 0x5d_u8, 0x80_u8, 0x31_u8, 0x93_u8, 0x29_u8, 0x3d_u8, 0xbe_u8])
+    getter lpVtbl : IWMPDVDVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPDVD*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2878,42 +2958,46 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPCore2Vtable,
-    query_interface : Proc(IWMPCore2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPCore2*, UInt32),
-    release : Proc(IWMPCore2*, UInt32),
-    get_type_info_count : Proc(IWMPCore2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPCore2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPCore2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPCore2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWMPCore2*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IWMPCore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IWMPCore2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_openState : Proc(IWMPCore2*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT),
-    get_playState : Proc(IWMPCore2*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT),
-    get_controls : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    get_settings : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentMedia : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentMedia : Proc(IWMPCore2*, Void*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    get_playlistCollection : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    get_versionInfo : Proc(IWMPCore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    launchURL : Proc(IWMPCore2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentPlaylist : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentPlaylist : Proc(IWMPCore2*, Void*, Win32cr::Foundation::HRESULT),
-    get_cdromCollection : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    get_closedCaption : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    get_isOnline : Proc(IWMPCore2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPCore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_dvd : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPCore2Vtable
+    getter query_interface : Proc(IWMPCore2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPCore2*, UInt32)
+    getter release : Proc(IWMPCore2*, UInt32)
+    getter get_type_info_count : Proc(IWMPCore2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPCore2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPCore2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPCore2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWMPCore2*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IWMPCore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IWMPCore2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_openState : Proc(IWMPCore2*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT)
+    getter get_playState : Proc(IWMPCore2*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT)
+    getter get_controls : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_settings : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentMedia : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentMedia : Proc(IWMPCore2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_playlistCollection : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_versionInfo : Proc(IWMPCore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter launchURL : Proc(IWMPCore2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentPlaylist : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentPlaylist : Proc(IWMPCore2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cdromCollection : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_closedCaption : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_isOnline : Proc(IWMPCore2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPCore2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_dvd : Proc(IWMPCore2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @close, @get_URL, @put_URL, @get_openState, @get_playState, @get_controls, @get_settings, @get_currentMedia, @put_currentMedia, @get_mediaCollection, @get_playlistCollection, @get_versionInfo, @launchURL, @get_network, @get_currentPlaylist, @put_currentPlaylist, @get_cdromCollection, @get_closedCaption, @get_isOnline, @get_error, @get_status, @get_dvd)
+    end
+  end
 
   @[Extern]
-  record IWMPCore2, lpVtbl : IWMPCore2Vtable* do
+  struct IWMPCore2
     GUID = LibC::GUID.new(0xbc17e5b7_u32, 0x7561_u16, 0x4c18_u16, StaticArray[0xbb_u8, 0x90_u8, 0x17_u8, 0xd4_u8, 0x85_u8, 0x77_u8, 0x56_u8, 0x59_u8])
+    getter lpVtbl : IWMPCore2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPCore2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3005,54 +3089,58 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlayer3Vtable,
-    query_interface : Proc(IWMPPlayer3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlayer3*, UInt32),
-    release : Proc(IWMPPlayer3*, UInt32),
-    get_type_info_count : Proc(IWMPPlayer3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPPlayer3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPPlayer3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPPlayer3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWMPPlayer3*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_openState : Proc(IWMPPlayer3*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT),
-    get_playState : Proc(IWMPPlayer3*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT),
-    get_controls : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_settings : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentMedia : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentMedia : Proc(IWMPPlayer3*, Void*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_playlistCollection : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_versionInfo : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    launchURL : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentPlaylist : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentPlaylist : Proc(IWMPPlayer3*, Void*, Win32cr::Foundation::HRESULT),
-    get_cdromCollection : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_closedCaption : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_isOnline : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_dvd : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT),
-    get_enabled : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enabled : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_fullScreen : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_fullScreen : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_enableContextMenu : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enableContextMenu : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_uiMode : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_uiMode : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_stretchToFit : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_stretchToFit : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_windowlessVideo : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_windowlessVideo : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlayer3Vtable
+    getter query_interface : Proc(IWMPPlayer3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlayer3*, UInt32)
+    getter release : Proc(IWMPPlayer3*, UInt32)
+    getter get_type_info_count : Proc(IWMPPlayer3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPPlayer3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPPlayer3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPPlayer3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWMPPlayer3*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_openState : Proc(IWMPPlayer3*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT)
+    getter get_playState : Proc(IWMPPlayer3*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT)
+    getter get_controls : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_settings : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentMedia : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentMedia : Proc(IWMPPlayer3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_playlistCollection : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_versionInfo : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter launchURL : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentPlaylist : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentPlaylist : Proc(IWMPPlayer3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cdromCollection : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_closedCaption : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_isOnline : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_dvd : Proc(IWMPPlayer3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_enabled : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enabled : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_fullScreen : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_fullScreen : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_enableContextMenu : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enableContextMenu : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_uiMode : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_uiMode : Proc(IWMPPlayer3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_stretchToFit : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_stretchToFit : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_windowlessVideo : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_windowlessVideo : Proc(IWMPPlayer3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @close, @get_URL, @put_URL, @get_openState, @get_playState, @get_controls, @get_settings, @get_currentMedia, @put_currentMedia, @get_mediaCollection, @get_playlistCollection, @get_versionInfo, @launchURL, @get_network, @get_currentPlaylist, @put_currentPlaylist, @get_cdromCollection, @get_closedCaption, @get_isOnline, @get_error, @get_status, @get_dvd, @get_enabled, @put_enabled, @get_fullScreen, @put_fullScreen, @get_enableContextMenu, @put_enableContextMenu, @put_uiMode, @get_uiMode, @get_stretchToFit, @put_stretchToFit, @get_windowlessVideo, @put_windowlessVideo)
+    end
+  end
 
   @[Extern]
-  record IWMPPlayer3, lpVtbl : IWMPPlayer3Vtable* do
+  struct IWMPPlayer3
     GUID = LibC::GUID.new(0x54062b68_u32, 0x52a_u16, 0x4c25_u16, StaticArray[0xa3_u8, 0x9f_u8, 0x8b_u8, 0x63_u8, 0x34_u8, 0x65_u8, 0x11_u8, 0xd4_u8])
+    getter lpVtbl : IWMPPlayer3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlayer3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3180,26 +3268,30 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPErrorItem2Vtable,
-    query_interface : Proc(IWMPErrorItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPErrorItem2*, UInt32),
-    release : Proc(IWMPErrorItem2*, UInt32),
-    get_type_info_count : Proc(IWMPErrorItem2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPErrorItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPErrorItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPErrorItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_errorCode : Proc(IWMPErrorItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_errorDescription : Proc(IWMPErrorItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_errorContext : Proc(IWMPErrorItem2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_remedy : Proc(IWMPErrorItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_customUrl : Proc(IWMPErrorItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_condition : Proc(IWMPErrorItem2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPErrorItem2Vtable
+    getter query_interface : Proc(IWMPErrorItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPErrorItem2*, UInt32)
+    getter release : Proc(IWMPErrorItem2*, UInt32)
+    getter get_type_info_count : Proc(IWMPErrorItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPErrorItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPErrorItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPErrorItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_errorCode : Proc(IWMPErrorItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_errorDescription : Proc(IWMPErrorItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_errorContext : Proc(IWMPErrorItem2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_remedy : Proc(IWMPErrorItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_customUrl : Proc(IWMPErrorItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_condition : Proc(IWMPErrorItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_errorCode, @get_errorDescription, @get_errorContext, @get_remedy, @get_customUrl, @get_condition)
+    end
+  end
 
   @[Extern]
-  record IWMPErrorItem2, lpVtbl : IWMPErrorItem2Vtable* do
+  struct IWMPErrorItem2
     GUID = LibC::GUID.new(0xf75ccec0_u32, 0xc67c_u16, 0x475c_u16, StaticArray[0x93_u8, 0x1e_u8, 0x87_u8, 0x19_u8, 0x87_u8, 0xb_u8, 0xee_u8, 0x7d_u8])
+    getter lpVtbl : IWMPErrorItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPErrorItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3243,20 +3335,24 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPRemoteMediaServicesVtable,
-    query_interface : Proc(IWMPRemoteMediaServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPRemoteMediaServices*, UInt32),
-    release : Proc(IWMPRemoteMediaServices*, UInt32),
-    get_service_type : Proc(IWMPRemoteMediaServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_application_name : Proc(IWMPRemoteMediaServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_scriptable_object : Proc(IWMPRemoteMediaServices*, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT),
-    get_custom_ui_mode : Proc(IWMPRemoteMediaServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPRemoteMediaServicesVtable
+    getter query_interface : Proc(IWMPRemoteMediaServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPRemoteMediaServices*, UInt32)
+    getter release : Proc(IWMPRemoteMediaServices*, UInt32)
+    getter get_service_type : Proc(IWMPRemoteMediaServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_application_name : Proc(IWMPRemoteMediaServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_scriptable_object : Proc(IWMPRemoteMediaServices*, Win32cr::Foundation::BSTR*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_custom_ui_mode : Proc(IWMPRemoteMediaServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_service_type, @get_application_name, @get_scriptable_object, @get_custom_ui_mode)
+    end
+  end
 
   @[Extern]
-  record IWMPRemoteMediaServices, lpVtbl : IWMPRemoteMediaServicesVtable* do
+  struct IWMPRemoteMediaServices
     GUID = LibC::GUID.new(0xcbb92747_u32, 0x741f_u16, 0x44fe_u16, StaticArray[0xab_u8, 0x5b_u8, 0xf1_u8, 0xa4_u8, 0x8f_u8, 0x3b_u8, 0x2a_u8, 0x59_u8])
+    getter lpVtbl : IWMPRemoteMediaServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPRemoteMediaServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3282,17 +3378,21 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSkinManagerVtable,
-    query_interface : Proc(IWMPSkinManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSkinManager*, UInt32),
-    release : Proc(IWMPSkinManager*, UInt32),
-    set_visual_style : Proc(IWMPSkinManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSkinManagerVtable
+    getter query_interface : Proc(IWMPSkinManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSkinManager*, UInt32)
+    getter release : Proc(IWMPSkinManager*, UInt32)
+    getter set_visual_style : Proc(IWMPSkinManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_visual_style)
+    end
+  end
 
   @[Extern]
-  record IWMPSkinManager, lpVtbl : IWMPSkinManagerVtable* do
+  struct IWMPSkinManager
     GUID = LibC::GUID.new(0x76f2fa6_u32, 0xed30_u16, 0x448b_u16, StaticArray[0x8c_u8, 0xc5_u8, 0x3f_u8, 0x3e_u8, 0xf3_u8, 0x52_u8, 0x9c_u8, 0x7a_u8])
+    getter lpVtbl : IWMPSkinManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSkinManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3309,24 +3409,28 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPMetadataPictureVtable,
-    query_interface : Proc(IWMPMetadataPicture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPMetadataPicture*, UInt32),
-    release : Proc(IWMPMetadataPicture*, UInt32),
-    get_type_info_count : Proc(IWMPMetadataPicture*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPMetadataPicture*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPMetadataPicture*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPMetadataPicture*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_mimeType : Proc(IWMPMetadataPicture*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_pictureType : Proc(IWMPMetadataPicture*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IWMPMetadataPicture*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IWMPMetadataPicture*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPMetadataPictureVtable
+    getter query_interface : Proc(IWMPMetadataPicture*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPMetadataPicture*, UInt32)
+    getter release : Proc(IWMPMetadataPicture*, UInt32)
+    getter get_type_info_count : Proc(IWMPMetadataPicture*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPMetadataPicture*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPMetadataPicture*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPMetadataPicture*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_mimeType : Proc(IWMPMetadataPicture*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_pictureType : Proc(IWMPMetadataPicture*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IWMPMetadataPicture*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IWMPMetadataPicture*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_mimeType, @get_pictureType, @get_description, @get_URL)
+    end
+  end
 
   @[Extern]
-  record IWMPMetadataPicture, lpVtbl : IWMPMetadataPictureVtable* do
+  struct IWMPMetadataPicture
     GUID = LibC::GUID.new(0x5c29bbe0_u32, 0xf87d_u16, 0x4c45_u16, StaticArray[0xaa_u8, 0x28_u8, 0xa7_u8, 0xf_u8, 0x2_u8, 0x30_u8, 0xff_u8, 0xa9_u8])
+    getter lpVtbl : IWMPMetadataPictureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPMetadataPicture*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3364,22 +3468,26 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPMetadataTextVtable,
-    query_interface : Proc(IWMPMetadataText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPMetadataText*, UInt32),
-    release : Proc(IWMPMetadataText*, UInt32),
-    get_type_info_count : Proc(IWMPMetadataText*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPMetadataText*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPMetadataText*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPMetadataText*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IWMPMetadataText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_text : Proc(IWMPMetadataText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPMetadataTextVtable
+    getter query_interface : Proc(IWMPMetadataText*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPMetadataText*, UInt32)
+    getter release : Proc(IWMPMetadataText*, UInt32)
+    getter get_type_info_count : Proc(IWMPMetadataText*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPMetadataText*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPMetadataText*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPMetadataText*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IWMPMetadataText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_text : Proc(IWMPMetadataText*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_description, @get_text)
+    end
+  end
 
   @[Extern]
-  record IWMPMetadataText, lpVtbl : IWMPMetadataTextVtable* do
+  struct IWMPMetadataText
     GUID = LibC::GUID.new(0x769a72db_u32, 0x13d2_u16, 0x45e2_u16, StaticArray[0x9c_u8, 0x48_u8, 0x53_u8, 0xca_u8, 0x9d_u8, 0x5b_u8, 0x74_u8, 0x50_u8])
+    getter lpVtbl : IWMPMetadataTextVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPMetadataText*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3411,41 +3519,45 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPMedia3Vtable,
-    query_interface : Proc(IWMPMedia3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPMedia3*, UInt32),
-    release : Proc(IWMPMedia3*, UInt32),
-    get_type_info_count : Proc(IWMPMedia3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPMedia3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPMedia3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPMedia3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isIdentical : Proc(IWMPMedia3*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_sourceURL : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_name : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_imageSourceWidth : Proc(IWMPMedia3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_imageSourceHeight : Proc(IWMPMedia3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_markerCount : Proc(IWMPMedia3*, Int32*, Win32cr::Foundation::HRESULT),
-    getMarkerTime : Proc(IWMPMedia3*, Int32, Float64*, Win32cr::Foundation::HRESULT),
-    getMarkerName : Proc(IWMPMedia3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IWMPMedia3*, Float64*, Win32cr::Foundation::HRESULT),
-    get_durationString : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_attributeCount : Proc(IWMPMedia3*, Int32*, Win32cr::Foundation::HRESULT),
-    getAttributeName : Proc(IWMPMedia3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    setItemInfo : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    getItemInfoByAtom : Proc(IWMPMedia3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    isMemberOf : Proc(IWMPMedia3*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    isReadOnlyItem : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPMedia3*, Void**, Win32cr::Foundation::HRESULT),
-    getAttributeCountByType : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    getItemInfoByType : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPMedia3Vtable
+    getter query_interface : Proc(IWMPMedia3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPMedia3*, UInt32)
+    getter release : Proc(IWMPMedia3*, UInt32)
+    getter get_type_info_count : Proc(IWMPMedia3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPMedia3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPMedia3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPMedia3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isIdentical : Proc(IWMPMedia3*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_sourceURL : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_name : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_imageSourceWidth : Proc(IWMPMedia3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_imageSourceHeight : Proc(IWMPMedia3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_markerCount : Proc(IWMPMedia3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getMarkerTime : Proc(IWMPMedia3*, Int32, Float64*, Win32cr::Foundation::HRESULT)
+    getter getMarkerName : Proc(IWMPMedia3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IWMPMedia3*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_durationString : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_attributeCount : Proc(IWMPMedia3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getAttributeName : Proc(IWMPMedia3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter setItemInfo : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter getItemInfoByAtom : Proc(IWMPMedia3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter isMemberOf : Proc(IWMPMedia3*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter isReadOnlyItem : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPMedia3*, Void**, Win32cr::Foundation::HRESULT)
+    getter getAttributeCountByType : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter getItemInfoByType : Proc(IWMPMedia3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isIdentical, @get_sourceURL, @get_name, @put_name, @get_imageSourceWidth, @get_imageSourceHeight, @get_markerCount, @getMarkerTime, @getMarkerName, @get_duration, @get_durationString, @get_attributeCount, @getAttributeName, @getItemInfo, @setItemInfo, @getItemInfoByAtom, @isMemberOf, @isReadOnlyItem, @get_error, @getAttributeCountByType, @getItemInfoByType)
+    end
+  end
 
   @[Extern]
-  record IWMPMedia3, lpVtbl : IWMPMedia3Vtable* do
+  struct IWMPMedia3
     GUID = LibC::GUID.new(0xf118efc7_u32, 0xf03a_u16, 0x4fb4_u16, StaticArray[0x99_u8, 0xc9_u8, 0x1c_u8, 0x2_u8, 0xa5_u8, 0xc1_u8, 0x6_u8, 0x5b_u8])
+    getter lpVtbl : IWMPMedia3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPMedia3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3534,46 +3646,50 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSettings2Vtable,
-    query_interface : Proc(IWMPSettings2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSettings2*, UInt32),
-    release : Proc(IWMPSettings2*, UInt32),
-    get_type_info_count : Proc(IWMPSettings2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPSettings2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPSettings2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPSettings2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isAvailable : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_autoStart : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_autoStart : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_baseURL : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_baseURL : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_defaultFrame : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_defaultFrame : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_invokeURLs : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_invokeURLs : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_mute : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_mute : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_playCount : Proc(IWMPSettings2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_playCount : Proc(IWMPSettings2*, Int32, Win32cr::Foundation::HRESULT),
-    get_rate : Proc(IWMPSettings2*, Float64*, Win32cr::Foundation::HRESULT),
-    put_rate : Proc(IWMPSettings2*, Float64, Win32cr::Foundation::HRESULT),
-    get_balance : Proc(IWMPSettings2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_balance : Proc(IWMPSettings2*, Int32, Win32cr::Foundation::HRESULT),
-    get_volume : Proc(IWMPSettings2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_volume : Proc(IWMPSettings2*, Int32, Win32cr::Foundation::HRESULT),
-    getMode : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    setMode : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_enableErrorDialogs : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enableErrorDialogs : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_defaultAudioLanguage : Proc(IWMPSettings2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_mediaAccessRights : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    requestMediaAccessRights : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSettings2Vtable
+    getter query_interface : Proc(IWMPSettings2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSettings2*, UInt32)
+    getter release : Proc(IWMPSettings2*, UInt32)
+    getter get_type_info_count : Proc(IWMPSettings2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPSettings2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPSettings2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPSettings2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isAvailable : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_autoStart : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_autoStart : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_baseURL : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_baseURL : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_defaultFrame : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_defaultFrame : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_invokeURLs : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_invokeURLs : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_mute : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_mute : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_playCount : Proc(IWMPSettings2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_playCount : Proc(IWMPSettings2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_rate : Proc(IWMPSettings2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_rate : Proc(IWMPSettings2*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_balance : Proc(IWMPSettings2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_balance : Proc(IWMPSettings2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_volume : Proc(IWMPSettings2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_volume : Proc(IWMPSettings2*, Int32, Win32cr::Foundation::HRESULT)
+    getter getMode : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter setMode : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_enableErrorDialogs : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enableErrorDialogs : Proc(IWMPSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_defaultAudioLanguage : Proc(IWMPSettings2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_mediaAccessRights : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter requestMediaAccessRights : Proc(IWMPSettings2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isAvailable, @get_autoStart, @put_autoStart, @get_baseURL, @put_baseURL, @get_defaultFrame, @put_defaultFrame, @get_invokeURLs, @put_invokeURLs, @get_mute, @put_mute, @get_playCount, @put_playCount, @get_rate, @put_rate, @get_balance, @put_balance, @get_volume, @put_volume, @getMode, @setMode, @get_enableErrorDialogs, @put_enableErrorDialogs, @get_defaultAudioLanguage, @get_mediaAccessRights, @requestMediaAccessRights)
+    end
+  end
 
   @[Extern]
-  record IWMPSettings2, lpVtbl : IWMPSettings2Vtable* do
+  struct IWMPSettings2
     GUID = LibC::GUID.new(0xfda937a4_u32, 0xeece_u16, 0x4da5_u16, StaticArray[0xa0_u8, 0xb6_u8, 0x39_u8, 0xbf_u8, 0x89_u8, 0xad_u8, 0xe2_u8, 0xc2_u8])
+    getter lpVtbl : IWMPSettings2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSettings2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3677,47 +3793,51 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPControls3Vtable,
-    query_interface : Proc(IWMPControls3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPControls3*, UInt32),
-    release : Proc(IWMPControls3*, UInt32),
-    get_type_info_count : Proc(IWMPControls3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPControls3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPControls3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPControls3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_isAvailable : Proc(IWMPControls3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    play : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT),
-    fastForward : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT),
-    fastReverse : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT),
-    get_currentPosition : Proc(IWMPControls3*, Float64*, Win32cr::Foundation::HRESULT),
-    put_currentPosition : Proc(IWMPControls3*, Float64, Win32cr::Foundation::HRESULT),
-    get_currentPositionString : Proc(IWMPControls3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT),
-    previous : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT),
-    get_currentItem : Proc(IWMPControls3*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentItem : Proc(IWMPControls3*, Void*, Win32cr::Foundation::HRESULT),
-    get_currentMarker : Proc(IWMPControls3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_currentMarker : Proc(IWMPControls3*, Int32, Win32cr::Foundation::HRESULT),
-    playItem : Proc(IWMPControls3*, Void*, Win32cr::Foundation::HRESULT),
-    step : Proc(IWMPControls3*, Int32, Win32cr::Foundation::HRESULT),
-    get_audioLanguageCount : Proc(IWMPControls3*, Int32*, Win32cr::Foundation::HRESULT),
-    getAudioLanguageID : Proc(IWMPControls3*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    getAudioLanguageDescription : Proc(IWMPControls3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_currentAudioLanguage : Proc(IWMPControls3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_currentAudioLanguage : Proc(IWMPControls3*, Int32, Win32cr::Foundation::HRESULT),
-    get_currentAudioLanguageIndex : Proc(IWMPControls3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_currentAudioLanguageIndex : Proc(IWMPControls3*, Int32, Win32cr::Foundation::HRESULT),
-    getLanguageName : Proc(IWMPControls3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_currentPositionTimecode : Proc(IWMPControls3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_currentPositionTimecode : Proc(IWMPControls3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMPControls3Vtable
+    getter query_interface : Proc(IWMPControls3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPControls3*, UInt32)
+    getter release : Proc(IWMPControls3*, UInt32)
+    getter get_type_info_count : Proc(IWMPControls3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPControls3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPControls3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPControls3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_isAvailable : Proc(IWMPControls3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter play : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT)
+    getter fastForward : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT)
+    getter fastReverse : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT)
+    getter get_currentPosition : Proc(IWMPControls3*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_currentPosition : Proc(IWMPControls3*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_currentPositionString : Proc(IWMPControls3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT)
+    getter previous : Proc(IWMPControls3*, Win32cr::Foundation::HRESULT)
+    getter get_currentItem : Proc(IWMPControls3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentItem : Proc(IWMPControls3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_currentMarker : Proc(IWMPControls3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_currentMarker : Proc(IWMPControls3*, Int32, Win32cr::Foundation::HRESULT)
+    getter playItem : Proc(IWMPControls3*, Void*, Win32cr::Foundation::HRESULT)
+    getter step : Proc(IWMPControls3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_audioLanguageCount : Proc(IWMPControls3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getAudioLanguageID : Proc(IWMPControls3*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter getAudioLanguageDescription : Proc(IWMPControls3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_currentAudioLanguage : Proc(IWMPControls3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_currentAudioLanguage : Proc(IWMPControls3*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_currentAudioLanguageIndex : Proc(IWMPControls3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_currentAudioLanguageIndex : Proc(IWMPControls3*, Int32, Win32cr::Foundation::HRESULT)
+    getter getLanguageName : Proc(IWMPControls3*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_currentPositionTimecode : Proc(IWMPControls3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_currentPositionTimecode : Proc(IWMPControls3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_isAvailable, @play, @stop, @pause, @fastForward, @fastReverse, @get_currentPosition, @put_currentPosition, @get_currentPositionString, @next__, @previous, @get_currentItem, @put_currentItem, @get_currentMarker, @put_currentMarker, @playItem, @step, @get_audioLanguageCount, @getAudioLanguageID, @getAudioLanguageDescription, @get_currentAudioLanguage, @put_currentAudioLanguage, @get_currentAudioLanguageIndex, @put_currentAudioLanguageIndex, @getLanguageName, @get_currentPositionTimecode, @put_currentPositionTimecode)
+    end
+  end
 
   @[Extern]
-  record IWMPControls3, lpVtbl : IWMPControls3Vtable* do
+  struct IWMPControls3
     GUID = LibC::GUID.new(0xa1d1110e_u32, 0xd545_u16, 0x476a_u16, StaticArray[0x9a_u8, 0x78_u8, 0xac_u8, 0x3e_u8, 0x4c_u8, 0xb1_u8, 0xe6_u8, 0xbd_u8])
+    getter lpVtbl : IWMPControls3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPControls3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3824,33 +3944,37 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPClosedCaption2Vtable,
-    query_interface : Proc(IWMPClosedCaption2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPClosedCaption2*, UInt32),
-    release : Proc(IWMPClosedCaption2*, UInt32),
-    get_type_info_count : Proc(IWMPClosedCaption2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPClosedCaption2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPClosedCaption2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPClosedCaption2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SAMIStyle : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SAMIStyle : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SAMILang : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SAMILang : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SAMIFileName : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_SAMIFileName : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_captioningId : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_captioningId : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_SAMILangCount : Proc(IWMPClosedCaption2*, Int32*, Win32cr::Foundation::HRESULT),
-    getSAMILangName : Proc(IWMPClosedCaption2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getSAMILangID : Proc(IWMPClosedCaption2*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_SAMIStyleCount : Proc(IWMPClosedCaption2*, Int32*, Win32cr::Foundation::HRESULT),
-    getSAMIStyleName : Proc(IWMPClosedCaption2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPClosedCaption2Vtable
+    getter query_interface : Proc(IWMPClosedCaption2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPClosedCaption2*, UInt32)
+    getter release : Proc(IWMPClosedCaption2*, UInt32)
+    getter get_type_info_count : Proc(IWMPClosedCaption2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPClosedCaption2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPClosedCaption2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPClosedCaption2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SAMIStyle : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SAMIStyle : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SAMILang : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SAMILang : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SAMIFileName : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_SAMIFileName : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_captioningId : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_captioningId : Proc(IWMPClosedCaption2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_SAMILangCount : Proc(IWMPClosedCaption2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getSAMILangName : Proc(IWMPClosedCaption2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getSAMILangID : Proc(IWMPClosedCaption2*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_SAMIStyleCount : Proc(IWMPClosedCaption2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getSAMIStyleName : Proc(IWMPClosedCaption2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SAMIStyle, @put_SAMIStyle, @get_SAMILang, @put_SAMILang, @get_SAMIFileName, @put_SAMIFileName, @get_captioningId, @put_captioningId, @get_SAMILangCount, @getSAMILangName, @getSAMILangID, @get_SAMIStyleCount, @getSAMIStyleName)
+    end
+  end
 
   @[Extern]
-  record IWMPClosedCaption2, lpVtbl : IWMPClosedCaption2Vtable* do
+  struct IWMPClosedCaption2
     GUID = LibC::GUID.new(0x350ba78b_u32, 0x6bc8_u16, 0x4113_u16, StaticArray[0xa5_u8, 0xf5_u8, 0x31_u8, 0x20_u8, 0x56_u8, 0x93_u8, 0x4e_u8, 0xb6_u8])
+    getter lpVtbl : IWMPClosedCaption2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPClosedCaption2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3915,24 +4039,28 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlayerApplicationVtable,
-    query_interface : Proc(IWMPPlayerApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlayerApplication*, UInt32),
-    release : Proc(IWMPPlayerApplication*, UInt32),
-    get_type_info_count : Proc(IWMPPlayerApplication*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPPlayerApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPPlayerApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPPlayerApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    switchToPlayerApplication : Proc(IWMPPlayerApplication*, Win32cr::Foundation::HRESULT),
-    switchToControl : Proc(IWMPPlayerApplication*, Win32cr::Foundation::HRESULT),
-    get_playerDocked : Proc(IWMPPlayerApplication*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_hasDisplay : Proc(IWMPPlayerApplication*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlayerApplicationVtable
+    getter query_interface : Proc(IWMPPlayerApplication*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlayerApplication*, UInt32)
+    getter release : Proc(IWMPPlayerApplication*, UInt32)
+    getter get_type_info_count : Proc(IWMPPlayerApplication*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPPlayerApplication*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPPlayerApplication*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPPlayerApplication*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter switchToPlayerApplication : Proc(IWMPPlayerApplication*, Win32cr::Foundation::HRESULT)
+    getter switchToControl : Proc(IWMPPlayerApplication*, Win32cr::Foundation::HRESULT)
+    getter get_playerDocked : Proc(IWMPPlayerApplication*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_hasDisplay : Proc(IWMPPlayerApplication*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @switchToPlayerApplication, @switchToControl, @get_playerDocked, @get_hasDisplay)
+    end
+  end
 
   @[Extern]
-  record IWMPPlayerApplication, lpVtbl : IWMPPlayerApplicationVtable* do
+  struct IWMPPlayerApplication
     GUID = LibC::GUID.new(0x40897764_u32, 0xceab_u16, 0x47be_u16, StaticArray[0xad_u8, 0x4a_u8, 0x8e_u8, 0x28_u8, 0x53_u8, 0x7f_u8, 0x9b_u8, 0xbf_u8])
+    getter lpVtbl : IWMPPlayerApplicationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlayerApplication*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3970,44 +4098,48 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPCore3Vtable,
-    query_interface : Proc(IWMPCore3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPCore3*, UInt32),
-    release : Proc(IWMPCore3*, UInt32),
-    get_type_info_count : Proc(IWMPCore3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPCore3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPCore3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPCore3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWMPCore3*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IWMPCore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IWMPCore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_openState : Proc(IWMPCore3*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT),
-    get_playState : Proc(IWMPCore3*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT),
-    get_controls : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    get_settings : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentMedia : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentMedia : Proc(IWMPCore3*, Void*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    get_playlistCollection : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    get_versionInfo : Proc(IWMPCore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    launchURL : Proc(IWMPCore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentPlaylist : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentPlaylist : Proc(IWMPCore3*, Void*, Win32cr::Foundation::HRESULT),
-    get_cdromCollection : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    get_closedCaption : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    get_isOnline : Proc(IWMPCore3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPCore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_dvd : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT),
-    newPlaylist : Proc(IWMPCore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    newMedia : Proc(IWMPCore3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPCore3Vtable
+    getter query_interface : Proc(IWMPCore3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPCore3*, UInt32)
+    getter release : Proc(IWMPCore3*, UInt32)
+    getter get_type_info_count : Proc(IWMPCore3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPCore3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPCore3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPCore3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWMPCore3*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IWMPCore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IWMPCore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_openState : Proc(IWMPCore3*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT)
+    getter get_playState : Proc(IWMPCore3*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT)
+    getter get_controls : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_settings : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentMedia : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentMedia : Proc(IWMPCore3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_playlistCollection : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_versionInfo : Proc(IWMPCore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter launchURL : Proc(IWMPCore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentPlaylist : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentPlaylist : Proc(IWMPCore3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cdromCollection : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_closedCaption : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_isOnline : Proc(IWMPCore3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPCore3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_dvd : Proc(IWMPCore3*, Void**, Win32cr::Foundation::HRESULT)
+    getter newPlaylist : Proc(IWMPCore3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter newMedia : Proc(IWMPCore3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @close, @get_URL, @put_URL, @get_openState, @get_playState, @get_controls, @get_settings, @get_currentMedia, @put_currentMedia, @get_mediaCollection, @get_playlistCollection, @get_versionInfo, @launchURL, @get_network, @get_currentPlaylist, @put_currentPlaylist, @get_cdromCollection, @get_closedCaption, @get_isOnline, @get_error, @get_status, @get_dvd, @newPlaylist, @newMedia)
+    end
+  end
 
   @[Extern]
-  record IWMPCore3, lpVtbl : IWMPCore3Vtable* do
+  struct IWMPCore3
     GUID = LibC::GUID.new(0x7587c667_u32, 0x628f_u16, 0x499f_u16, StaticArray[0x88_u8, 0xe7_u8, 0x6a_u8, 0x6f_u8, 0x4e_u8, 0x88_u8, 0x84_u8, 0x64_u8])
+    getter lpVtbl : IWMPCore3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPCore3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4105,59 +4237,63 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlayer4Vtable,
-    query_interface : Proc(IWMPPlayer4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlayer4*, UInt32),
-    release : Proc(IWMPPlayer4*, UInt32),
-    get_type_info_count : Proc(IWMPPlayer4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPPlayer4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPPlayer4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPPlayer4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    close : Proc(IWMPPlayer4*, Win32cr::Foundation::HRESULT),
-    get_URL : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_URL : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_openState : Proc(IWMPPlayer4*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT),
-    get_playState : Proc(IWMPPlayer4*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT),
-    get_controls : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    get_settings : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentMedia : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentMedia : Proc(IWMPPlayer4*, Void*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    get_playlistCollection : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    get_versionInfo : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    launchURL : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    get_currentPlaylist : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    put_currentPlaylist : Proc(IWMPPlayer4*, Void*, Win32cr::Foundation::HRESULT),
-    get_cdromCollection : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    get_closedCaption : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    get_isOnline : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_error : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_dvd : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    newPlaylist : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    newMedia : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_enabled : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enabled : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_fullScreen : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_fullScreen : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_enableContextMenu : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_enableContextMenu : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    put_uiMode : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_uiMode : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_stretchToFit : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_stretchToFit : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_windowlessVideo : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_windowlessVideo : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_isRemote : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_playerApplication : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT),
-    openPlayer : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlayer4Vtable
+    getter query_interface : Proc(IWMPPlayer4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlayer4*, UInt32)
+    getter release : Proc(IWMPPlayer4*, UInt32)
+    getter get_type_info_count : Proc(IWMPPlayer4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPPlayer4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPPlayer4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPPlayer4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter close : Proc(IWMPPlayer4*, Win32cr::Foundation::HRESULT)
+    getter get_URL : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_URL : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_openState : Proc(IWMPPlayer4*, Win32cr::Media::MediaPlayer::WMPOpenState*, Win32cr::Foundation::HRESULT)
+    getter get_playState : Proc(IWMPPlayer4*, Win32cr::Media::MediaPlayer::WMPPlayState*, Win32cr::Foundation::HRESULT)
+    getter get_controls : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_settings : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentMedia : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentMedia : Proc(IWMPPlayer4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_playlistCollection : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_versionInfo : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter launchURL : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_currentPlaylist : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_currentPlaylist : Proc(IWMPPlayer4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_cdromCollection : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_closedCaption : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_isOnline : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_error : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_dvd : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter newPlaylist : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter newMedia : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_enabled : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enabled : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_fullScreen : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_fullScreen : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_enableContextMenu : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_enableContextMenu : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter put_uiMode : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_uiMode : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_stretchToFit : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_stretchToFit : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_windowlessVideo : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_windowlessVideo : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_isRemote : Proc(IWMPPlayer4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_playerApplication : Proc(IWMPPlayer4*, Void**, Win32cr::Foundation::HRESULT)
+    getter openPlayer : Proc(IWMPPlayer4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @close, @get_URL, @put_URL, @get_openState, @get_playState, @get_controls, @get_settings, @get_currentMedia, @put_currentMedia, @get_mediaCollection, @get_playlistCollection, @get_versionInfo, @launchURL, @get_network, @get_currentPlaylist, @put_currentPlaylist, @get_cdromCollection, @get_closedCaption, @get_isOnline, @get_error, @get_status, @get_dvd, @newPlaylist, @newMedia, @get_enabled, @put_enabled, @get_fullScreen, @put_fullScreen, @get_enableContextMenu, @put_enableContextMenu, @put_uiMode, @get_uiMode, @get_stretchToFit, @put_stretchToFit, @get_windowlessVideo, @put_windowlessVideo, @get_isRemote, @get_playerApplication, @openPlayer)
+    end
+  end
 
   @[Extern]
-  record IWMPPlayer4, lpVtbl : IWMPPlayer4Vtable* do
+  struct IWMPPlayer4
     GUID = LibC::GUID.new(0x6c497d62_u32, 0x8919_u16, 0x413c_u16, StaticArray[0x82_u8, 0xdb_u8, 0xe9_u8, 0x35_u8, 0xfb_u8, 0x3e_u8, 0xc5_u8, 0x84_u8])
+    getter lpVtbl : IWMPPlayer4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlayer4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4300,19 +4436,23 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlayerServicesVtable,
-    query_interface : Proc(IWMPPlayerServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlayerServices*, UInt32),
-    release : Proc(IWMPPlayerServices*, UInt32),
-    activateUIPlugin : Proc(IWMPPlayerServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setTaskPane : Proc(IWMPPlayerServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setTaskPaneURL : Proc(IWMPPlayerServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlayerServicesVtable
+    getter query_interface : Proc(IWMPPlayerServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlayerServices*, UInt32)
+    getter release : Proc(IWMPPlayerServices*, UInt32)
+    getter activateUIPlugin : Proc(IWMPPlayerServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setTaskPane : Proc(IWMPPlayerServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setTaskPaneURL : Proc(IWMPPlayerServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activateUIPlugin, @setTaskPane, @setTaskPaneURL)
+    end
+  end
 
   @[Extern]
-  record IWMPPlayerServices, lpVtbl : IWMPPlayerServicesVtable* do
+  struct IWMPPlayerServices
     GUID = LibC::GUID.new(0x1d01fbdb_u32, 0xade2_u16, 0x4c8d_u16, StaticArray[0x98_u8, 0x42_u8, 0xc1_u8, 0x90_u8, 0xb9_u8, 0x5c_u8, 0x33_u8, 0x6_u8])
+    getter lpVtbl : IWMPPlayerServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlayerServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4335,32 +4475,36 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSyncDeviceVtable,
-    query_interface : Proc(IWMPSyncDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSyncDevice*, UInt32),
-    release : Proc(IWMPSyncDevice*, UInt32),
-    get_friendlyName : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_friendlyName : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_deviceName : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_deviceId : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_partnershipIndex : Proc(IWMPSyncDevice*, Int32*, Win32cr::Foundation::HRESULT),
-    get_connected : Proc(IWMPSyncDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPSyncDevice*, Win32cr::Media::MediaPlayer::WMPDeviceStatus*, Win32cr::Foundation::HRESULT),
-    get_syncState : Proc(IWMPSyncDevice*, Win32cr::Media::MediaPlayer::WMPSyncState*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IWMPSyncDevice*, Int32*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    createPartnership : Proc(IWMPSyncDevice*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    deletePartnership : Proc(IWMPSyncDevice*, Win32cr::Foundation::HRESULT),
-    start : Proc(IWMPSyncDevice*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWMPSyncDevice*, Win32cr::Foundation::HRESULT),
-    showSettings : Proc(IWMPSyncDevice*, Win32cr::Foundation::HRESULT),
-    isIdentical : Proc(IWMPSyncDevice*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSyncDeviceVtable
+    getter query_interface : Proc(IWMPSyncDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSyncDevice*, UInt32)
+    getter release : Proc(IWMPSyncDevice*, UInt32)
+    getter get_friendlyName : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_friendlyName : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_deviceName : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_deviceId : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_partnershipIndex : Proc(IWMPSyncDevice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_connected : Proc(IWMPSyncDevice*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPSyncDevice*, Win32cr::Media::MediaPlayer::WMPDeviceStatus*, Win32cr::Foundation::HRESULT)
+    getter get_syncState : Proc(IWMPSyncDevice*, Win32cr::Media::MediaPlayer::WMPSyncState*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IWMPSyncDevice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPSyncDevice*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter createPartnership : Proc(IWMPSyncDevice*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter deletePartnership : Proc(IWMPSyncDevice*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IWMPSyncDevice*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWMPSyncDevice*, Win32cr::Foundation::HRESULT)
+    getter showSettings : Proc(IWMPSyncDevice*, Win32cr::Foundation::HRESULT)
+    getter isIdentical : Proc(IWMPSyncDevice*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_friendlyName, @put_friendlyName, @get_deviceName, @get_deviceId, @get_partnershipIndex, @get_connected, @get_status, @get_syncState, @get_progress, @getItemInfo, @createPartnership, @deletePartnership, @start, @stop, @showSettings, @isIdentical)
+    end
+  end
 
   @[Extern]
-  record IWMPSyncDevice, lpVtbl : IWMPSyncDeviceVtable* do
+  struct IWMPSyncDevice
     GUID = LibC::GUID.new(0x82a2986c_u32, 0x293_u16, 0x4fd0_u16, StaticArray[0xb2_u8, 0x79_u8, 0xb2_u8, 0x1b_u8, 0x86_u8, 0xc0_u8, 0x58_u8, 0xbe_u8])
+    getter lpVtbl : IWMPSyncDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSyncDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4422,18 +4566,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSyncServicesVtable,
-    query_interface : Proc(IWMPSyncServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSyncServices*, UInt32),
-    release : Proc(IWMPSyncServices*, UInt32),
-    get_deviceCount : Proc(IWMPSyncServices*, Int32*, Win32cr::Foundation::HRESULT),
-    getDevice : Proc(IWMPSyncServices*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSyncServicesVtable
+    getter query_interface : Proc(IWMPSyncServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSyncServices*, UInt32)
+    getter release : Proc(IWMPSyncServices*, UInt32)
+    getter get_deviceCount : Proc(IWMPSyncServices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getDevice : Proc(IWMPSyncServices*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_deviceCount, @getDevice)
+    end
+  end
 
   @[Extern]
-  record IWMPSyncServices, lpVtbl : IWMPSyncServicesVtable* do
+  struct IWMPSyncServices
     GUID = LibC::GUID.new(0x8b5050ff_u32, 0xe0a4_u16, 0x4808_u16, StaticArray[0xb3_u8, 0xa8_u8, 0x89_u8, 0x3a_u8, 0x9e_u8, 0x1e_u8, 0xd8_u8, 0x94_u8])
+    getter lpVtbl : IWMPSyncServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSyncServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4453,20 +4601,24 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPlayerServices2Vtable,
-    query_interface : Proc(IWMPPlayerServices2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlayerServices2*, UInt32),
-    release : Proc(IWMPPlayerServices2*, UInt32),
-    activateUIPlugin : Proc(IWMPPlayerServices2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setTaskPane : Proc(IWMPPlayerServices2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setTaskPaneURL : Proc(IWMPPlayerServices2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    setBackgroundProcessingPriority : Proc(IWMPPlayerServices2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPlayerServices2Vtable
+    getter query_interface : Proc(IWMPPlayerServices2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlayerServices2*, UInt32)
+    getter release : Proc(IWMPPlayerServices2*, UInt32)
+    getter activateUIPlugin : Proc(IWMPPlayerServices2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setTaskPane : Proc(IWMPPlayerServices2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setTaskPaneURL : Proc(IWMPPlayerServices2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter setBackgroundProcessingPriority : Proc(IWMPPlayerServices2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @activateUIPlugin, @setTaskPane, @setTaskPaneURL, @setBackgroundProcessingPriority)
+    end
+  end
 
   @[Extern]
-  record IWMPPlayerServices2, lpVtbl : IWMPPlayerServices2Vtable* do
+  struct IWMPPlayerServices2
     GUID = LibC::GUID.new(0x1bb1592f_u32, 0xf040_u16, 0x418a_u16, StaticArray[0x9f_u8, 0x71_u8, 0x17_u8, 0xc7_u8, 0x51_u8, 0x2b_u8, 0x4d_u8, 0x70_u8])
+    getter lpVtbl : IWMPPlayerServices2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlayerServices2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4492,20 +4644,24 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPCdromRipVtable,
-    query_interface : Proc(IWMPCdromRip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPCdromRip*, UInt32),
-    release : Proc(IWMPCdromRip*, UInt32),
-    get_ripState : Proc(IWMPCdromRip*, Win32cr::Media::MediaPlayer::WMPRipState*, Win32cr::Foundation::HRESULT),
-    get_ripProgress : Proc(IWMPCdromRip*, Int32*, Win32cr::Foundation::HRESULT),
-    startRip : Proc(IWMPCdromRip*, Win32cr::Foundation::HRESULT),
-    stopRip : Proc(IWMPCdromRip*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPCdromRipVtable
+    getter query_interface : Proc(IWMPCdromRip*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPCdromRip*, UInt32)
+    getter release : Proc(IWMPCdromRip*, UInt32)
+    getter get_ripState : Proc(IWMPCdromRip*, Win32cr::Media::MediaPlayer::WMPRipState*, Win32cr::Foundation::HRESULT)
+    getter get_ripProgress : Proc(IWMPCdromRip*, Int32*, Win32cr::Foundation::HRESULT)
+    getter startRip : Proc(IWMPCdromRip*, Win32cr::Foundation::HRESULT)
+    getter stopRip : Proc(IWMPCdromRip*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ripState, @get_ripProgress, @startRip, @stopRip)
+    end
+  end
 
   @[Extern]
-  record IWMPCdromRip, lpVtbl : IWMPCdromRipVtable* do
+  struct IWMPCdromRip
     GUID = LibC::GUID.new(0x56e2294f_u32, 0x69ed_u16, 0x4629_u16, StaticArray[0xa8_u8, 0x69_u8, 0xae_u8, 0xa7_u8, 0x2c_u8, 0xd_u8, 0xcc_u8, 0x2c_u8])
+    getter lpVtbl : IWMPCdromRipVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPCdromRip*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4531,30 +4687,34 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPCdromBurnVtable,
-    query_interface : Proc(IWMPCdromBurn*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPCdromBurn*, UInt32),
-    release : Proc(IWMPCdromBurn*, UInt32),
-    isAvailable : Proc(IWMPCdromBurn*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPCdromBurn*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_label : Proc(IWMPCdromBurn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_label : Proc(IWMPCdromBurn*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_burnFormat : Proc(IWMPCdromBurn*, Win32cr::Media::MediaPlayer::WMPBurnFormat*, Win32cr::Foundation::HRESULT),
-    put_burnFormat : Proc(IWMPCdromBurn*, Win32cr::Media::MediaPlayer::WMPBurnFormat, Win32cr::Foundation::HRESULT),
-    get_burnPlaylist : Proc(IWMPCdromBurn*, Void**, Win32cr::Foundation::HRESULT),
-    put_burnPlaylist : Proc(IWMPCdromBurn*, Void*, Win32cr::Foundation::HRESULT),
-    refreshStatus : Proc(IWMPCdromBurn*, Win32cr::Foundation::HRESULT),
-    get_burnState : Proc(IWMPCdromBurn*, Win32cr::Media::MediaPlayer::WMPBurnState*, Win32cr::Foundation::HRESULT),
-    get_burnProgress : Proc(IWMPCdromBurn*, Int32*, Win32cr::Foundation::HRESULT),
-    startBurn : Proc(IWMPCdromBurn*, Win32cr::Foundation::HRESULT),
-    stopBurn : Proc(IWMPCdromBurn*, Win32cr::Foundation::HRESULT),
-    erase : Proc(IWMPCdromBurn*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPCdromBurnVtable
+    getter query_interface : Proc(IWMPCdromBurn*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPCdromBurn*, UInt32)
+    getter release : Proc(IWMPCdromBurn*, UInt32)
+    getter isAvailable : Proc(IWMPCdromBurn*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPCdromBurn*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_label : Proc(IWMPCdromBurn*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_label : Proc(IWMPCdromBurn*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_burnFormat : Proc(IWMPCdromBurn*, Win32cr::Media::MediaPlayer::WMPBurnFormat*, Win32cr::Foundation::HRESULT)
+    getter put_burnFormat : Proc(IWMPCdromBurn*, Win32cr::Media::MediaPlayer::WMPBurnFormat, Win32cr::Foundation::HRESULT)
+    getter get_burnPlaylist : Proc(IWMPCdromBurn*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_burnPlaylist : Proc(IWMPCdromBurn*, Void*, Win32cr::Foundation::HRESULT)
+    getter refreshStatus : Proc(IWMPCdromBurn*, Win32cr::Foundation::HRESULT)
+    getter get_burnState : Proc(IWMPCdromBurn*, Win32cr::Media::MediaPlayer::WMPBurnState*, Win32cr::Foundation::HRESULT)
+    getter get_burnProgress : Proc(IWMPCdromBurn*, Int32*, Win32cr::Foundation::HRESULT)
+    getter startBurn : Proc(IWMPCdromBurn*, Win32cr::Foundation::HRESULT)
+    getter stopBurn : Proc(IWMPCdromBurn*, Win32cr::Foundation::HRESULT)
+    getter erase : Proc(IWMPCdromBurn*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @isAvailable, @getItemInfo, @get_label, @put_label, @get_burnFormat, @put_burnFormat, @get_burnPlaylist, @put_burnPlaylist, @refreshStatus, @get_burnState, @get_burnProgress, @startBurn, @stopBurn, @erase)
+    end
+  end
 
   @[Extern]
-  record IWMPCdromBurn, lpVtbl : IWMPCdromBurnVtable* do
+  struct IWMPCdromBurn
     GUID = LibC::GUID.new(0xbd94dbeb_u32, 0x417f_u16, 0x4928_u16, StaticArray[0xaa_u8, 0x6_u8, 0x8_u8, 0x7d_u8, 0x56_u8, 0xed_u8, 0x9b_u8, 0x59_u8])
+    getter lpVtbl : IWMPCdromBurnVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPCdromBurn*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4610,22 +4770,26 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPQueryVtable,
-    query_interface : Proc(IWMPQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPQuery*, UInt32),
-    release : Proc(IWMPQuery*, UInt32),
-    get_type_info_count : Proc(IWMPQuery*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPQuery*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPQuery*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPQuery*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    addCondition : Proc(IWMPQuery*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    beginNextGroup : Proc(IWMPQuery*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPQueryVtable
+    getter query_interface : Proc(IWMPQuery*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPQuery*, UInt32)
+    getter release : Proc(IWMPQuery*, UInt32)
+    getter get_type_info_count : Proc(IWMPQuery*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPQuery*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPQuery*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPQuery*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter addCondition : Proc(IWMPQuery*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter beginNextGroup : Proc(IWMPQuery*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @addCondition, @beginNextGroup)
+    end
+  end
 
   @[Extern]
-  record IWMPQuery, lpVtbl : IWMPQueryVtable* do
+  struct IWMPQuery
     GUID = LibC::GUID.new(0xa00918f3_u32, 0xa6b0_u16, 0x4bfb_u16, StaticArray[0x91_u8, 0x89_u8, 0xfd_u8, 0x83_u8, 0x4c_u8, 0x7b_u8, 0xc5_u8, 0xa5_u8])
+    getter lpVtbl : IWMPQueryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPQuery*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4657,36 +4821,40 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPMediaCollection2Vtable,
-    query_interface : Proc(IWMPMediaCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPMediaCollection2*, UInt32),
-    release : Proc(IWMPMediaCollection2*, UInt32),
-    get_type_info_count : Proc(IWMPMediaCollection2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPMediaCollection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPMediaCollection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPMediaCollection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    add : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getAll : Proc(IWMPMediaCollection2*, Void**, Win32cr::Foundation::HRESULT),
-    getByName : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getByGenre : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getByAuthor : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getByAlbum : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getByAttribute : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(IWMPMediaCollection2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    getAttributeStringCollection : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    getMediaAtom : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    setDeleted : Proc(IWMPMediaCollection2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    isDeleted : Proc(IWMPMediaCollection2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    createQuery : Proc(IWMPMediaCollection2*, Void**, Win32cr::Foundation::HRESULT),
-    getPlaylistByQuery : Proc(IWMPMediaCollection2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    getStringCollectionByQuery : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT),
-    getByAttributeAndMediaType : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPMediaCollection2Vtable
+    getter query_interface : Proc(IWMPMediaCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPMediaCollection2*, UInt32)
+    getter release : Proc(IWMPMediaCollection2*, UInt32)
+    getter get_type_info_count : Proc(IWMPMediaCollection2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPMediaCollection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPMediaCollection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPMediaCollection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getAll : Proc(IWMPMediaCollection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter getByName : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getByGenre : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getByAuthor : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getByAlbum : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getByAttribute : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IWMPMediaCollection2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter getAttributeStringCollection : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter getMediaAtom : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter setDeleted : Proc(IWMPMediaCollection2*, Void*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter isDeleted : Proc(IWMPMediaCollection2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter createQuery : Proc(IWMPMediaCollection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter getPlaylistByQuery : Proc(IWMPMediaCollection2*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter getStringCollectionByQuery : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void**, Win32cr::Foundation::HRESULT)
+    getter getByAttributeAndMediaType : Proc(IWMPMediaCollection2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @add, @getAll, @getByName, @getByGenre, @getByAuthor, @getByAlbum, @getByAttribute, @remove, @getAttributeStringCollection, @getMediaAtom, @setDeleted, @isDeleted, @createQuery, @getPlaylistByQuery, @getStringCollectionByQuery, @getByAttributeAndMediaType)
+    end
+  end
 
   @[Extern]
-  record IWMPMediaCollection2, lpVtbl : IWMPMediaCollection2Vtable* do
+  struct IWMPMediaCollection2
     GUID = LibC::GUID.new(0x8ba957f5_u32, 0xfd8c_u16, 0x4791_u16, StaticArray[0xb8_u8, 0x2d_u8, 0xf8_u8, 0x40_u8, 0x40_u8, 0x1e_u8, 0xe4_u8, 0x74_u8])
+    getter lpVtbl : IWMPMediaCollection2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPMediaCollection2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4760,26 +4928,30 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPStringCollection2Vtable,
-    query_interface : Proc(IWMPStringCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPStringCollection2*, UInt32),
-    release : Proc(IWMPStringCollection2*, UInt32),
-    get_type_info_count : Proc(IWMPStringCollection2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPStringCollection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPStringCollection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPStringCollection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWMPStringCollection2*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IWMPStringCollection2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    isIdentical : Proc(IWMPStringCollection2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPStringCollection2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    getAttributeCountByType : Proc(IWMPStringCollection2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    getItemInfoByType : Proc(IWMPStringCollection2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPStringCollection2Vtable
+    getter query_interface : Proc(IWMPStringCollection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPStringCollection2*, UInt32)
+    getter release : Proc(IWMPStringCollection2*, UInt32)
+    getter get_type_info_count : Proc(IWMPStringCollection2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPStringCollection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPStringCollection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPStringCollection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWMPStringCollection2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IWMPStringCollection2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter isIdentical : Proc(IWMPStringCollection2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPStringCollection2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter getAttributeCountByType : Proc(IWMPStringCollection2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter getItemInfoByType : Proc(IWMPStringCollection2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_count, @item, @isIdentical, @getItemInfo, @getAttributeCountByType, @getItemInfoByType)
+    end
+  end
 
   @[Extern]
-  record IWMPStringCollection2, lpVtbl : IWMPStringCollection2Vtable* do
+  struct IWMPStringCollection2
     GUID = LibC::GUID.new(0x46ad648d_u32, 0x53f1_u16, 0x4a74_u16, StaticArray[0x92_u8, 0xe2_u8, 0x2a_u8, 0x1b_u8, 0x68_u8, 0xd6_u8, 0x3f_u8, 0xd4_u8])
+    getter lpVtbl : IWMPStringCollection2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPStringCollection2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4823,20 +4995,24 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPLibraryVtable,
-    query_interface : Proc(IWMPLibrary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPLibrary*, UInt32),
-    release : Proc(IWMPLibrary*, UInt32),
-    get_name : Proc(IWMPLibrary*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWMPLibrary*, Win32cr::Media::MediaPlayer::WMPLibraryType*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPLibrary*, Void**, Win32cr::Foundation::HRESULT),
-    isIdentical : Proc(IWMPLibrary*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPLibraryVtable
+    getter query_interface : Proc(IWMPLibrary*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPLibrary*, UInt32)
+    getter release : Proc(IWMPLibrary*, UInt32)
+    getter get_name : Proc(IWMPLibrary*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWMPLibrary*, Win32cr::Media::MediaPlayer::WMPLibraryType*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPLibrary*, Void**, Win32cr::Foundation::HRESULT)
+    getter isIdentical : Proc(IWMPLibrary*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_type, @get_mediaCollection, @isIdentical)
+    end
+  end
 
   @[Extern]
-  record IWMPLibrary, lpVtbl : IWMPLibraryVtable* do
+  struct IWMPLibrary
     GUID = LibC::GUID.new(0x3df47861_u32, 0x7df1_u16, 0x4c1f_u16, StaticArray[0xa8_u8, 0x1b_u8, 0x4c_u8, 0x26_u8, 0xf0_u8, 0xf7_u8, 0xa7_u8, 0xc6_u8])
+    getter lpVtbl : IWMPLibraryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPLibrary*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4862,18 +5038,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPLibraryServicesVtable,
-    query_interface : Proc(IWMPLibraryServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPLibraryServices*, UInt32),
-    release : Proc(IWMPLibraryServices*, UInt32),
-    getCountByType : Proc(IWMPLibraryServices*, Win32cr::Media::MediaPlayer::WMPLibraryType, Int32*, Win32cr::Foundation::HRESULT),
-    getLibraryByType : Proc(IWMPLibraryServices*, Win32cr::Media::MediaPlayer::WMPLibraryType, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPLibraryServicesVtable
+    getter query_interface : Proc(IWMPLibraryServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPLibraryServices*, UInt32)
+    getter release : Proc(IWMPLibraryServices*, UInt32)
+    getter getCountByType : Proc(IWMPLibraryServices*, Win32cr::Media::MediaPlayer::WMPLibraryType, Int32*, Win32cr::Foundation::HRESULT)
+    getter getLibraryByType : Proc(IWMPLibraryServices*, Win32cr::Media::MediaPlayer::WMPLibraryType, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @getCountByType, @getLibraryByType)
+    end
+  end
 
   @[Extern]
-  record IWMPLibraryServices, lpVtbl : IWMPLibraryServicesVtable* do
+  struct IWMPLibraryServices
     GUID = LibC::GUID.new(0x39c2f8d5_u32, 0x1cf2_u16, 0x4d5e_u16, StaticArray[0xae_u8, 0x9_u8, 0xd7_u8, 0x34_u8, 0x92_u8, 0xcf_u8, 0x9e_u8, 0xaa_u8])
+    getter lpVtbl : IWMPLibraryServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPLibraryServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4893,19 +5073,23 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPLibrarySharingServicesVtable,
-    query_interface : Proc(IWMPLibrarySharingServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPLibrarySharingServices*, UInt32),
-    release : Proc(IWMPLibrarySharingServices*, UInt32),
-    isLibraryShared : Proc(IWMPLibrarySharingServices*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    isLibrarySharingEnabled : Proc(IWMPLibrarySharingServices*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    showLibrarySharing : Proc(IWMPLibrarySharingServices*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPLibrarySharingServicesVtable
+    getter query_interface : Proc(IWMPLibrarySharingServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPLibrarySharingServices*, UInt32)
+    getter release : Proc(IWMPLibrarySharingServices*, UInt32)
+    getter isLibraryShared : Proc(IWMPLibrarySharingServices*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter isLibrarySharingEnabled : Proc(IWMPLibrarySharingServices*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter showLibrarySharing : Proc(IWMPLibrarySharingServices*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @isLibraryShared, @isLibrarySharingEnabled, @showLibrarySharing)
+    end
+  end
 
   @[Extern]
-  record IWMPLibrarySharingServices, lpVtbl : IWMPLibrarySharingServicesVtable* do
+  struct IWMPLibrarySharingServices
     GUID = LibC::GUID.new(0x82cba86b_u32, 0x9f04_u16, 0x474b_u16, StaticArray[0xa3_u8, 0x65_u8, 0xd6_u8, 0xdd_u8, 0x14_u8, 0x66_u8, 0xe5_u8, 0x41_u8])
+    getter lpVtbl : IWMPLibrarySharingServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPLibrarySharingServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4928,27 +5112,31 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPFolderMonitorServicesVtable,
-    query_interface : Proc(IWMPFolderMonitorServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPFolderMonitorServices*, UInt32),
-    release : Proc(IWMPFolderMonitorServices*, UInt32),
-    get_count : Proc(IWMPFolderMonitorServices*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IWMPFolderMonitorServices*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add : Proc(IWMPFolderMonitorServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove : Proc(IWMPFolderMonitorServices*, Int32, Win32cr::Foundation::HRESULT),
-    get_scanState : Proc(IWMPFolderMonitorServices*, Win32cr::Media::MediaPlayer::WMPFolderScanState*, Win32cr::Foundation::HRESULT),
-    get_currentFolder : Proc(IWMPFolderMonitorServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_scannedFilesCount : Proc(IWMPFolderMonitorServices*, Int32*, Win32cr::Foundation::HRESULT),
-    get_addedFilesCount : Proc(IWMPFolderMonitorServices*, Int32*, Win32cr::Foundation::HRESULT),
-    get_updateProgress : Proc(IWMPFolderMonitorServices*, Int32*, Win32cr::Foundation::HRESULT),
-    startScan : Proc(IWMPFolderMonitorServices*, Win32cr::Foundation::HRESULT),
-    stopScan : Proc(IWMPFolderMonitorServices*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPFolderMonitorServicesVtable
+    getter query_interface : Proc(IWMPFolderMonitorServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPFolderMonitorServices*, UInt32)
+    getter release : Proc(IWMPFolderMonitorServices*, UInt32)
+    getter get_count : Proc(IWMPFolderMonitorServices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IWMPFolderMonitorServices*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IWMPFolderMonitorServices*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(IWMPFolderMonitorServices*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_scanState : Proc(IWMPFolderMonitorServices*, Win32cr::Media::MediaPlayer::WMPFolderScanState*, Win32cr::Foundation::HRESULT)
+    getter get_currentFolder : Proc(IWMPFolderMonitorServices*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_scannedFilesCount : Proc(IWMPFolderMonitorServices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_addedFilesCount : Proc(IWMPFolderMonitorServices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_updateProgress : Proc(IWMPFolderMonitorServices*, Int32*, Win32cr::Foundation::HRESULT)
+    getter startScan : Proc(IWMPFolderMonitorServices*, Win32cr::Foundation::HRESULT)
+    getter stopScan : Proc(IWMPFolderMonitorServices*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @item, @add, @remove, @get_scanState, @get_currentFolder, @get_scannedFilesCount, @get_addedFilesCount, @get_updateProgress, @startScan, @stopScan)
+    end
+  end
 
   @[Extern]
-  record IWMPFolderMonitorServices, lpVtbl : IWMPFolderMonitorServicesVtable* do
+  struct IWMPFolderMonitorServices
     GUID = LibC::GUID.new(0x788c8743_u32, 0xe57f_u16, 0x439d_u16, StaticArray[0xa4_u8, 0x68_u8, 0x5b_u8, 0xc7_u8, 0x7f_u8, 0x2e_u8, 0x59_u8, 0xc6_u8])
+    getter lpVtbl : IWMPFolderMonitorServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPFolderMonitorServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4995,33 +5183,37 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSyncDevice2Vtable,
-    query_interface : Proc(IWMPSyncDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSyncDevice2*, UInt32),
-    release : Proc(IWMPSyncDevice2*, UInt32),
-    get_friendlyName : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_friendlyName : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_deviceName : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_deviceId : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_partnershipIndex : Proc(IWMPSyncDevice2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_connected : Proc(IWMPSyncDevice2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPSyncDevice2*, Win32cr::Media::MediaPlayer::WMPDeviceStatus*, Win32cr::Foundation::HRESULT),
-    get_syncState : Proc(IWMPSyncDevice2*, Win32cr::Media::MediaPlayer::WMPSyncState*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IWMPSyncDevice2*, Int32*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    createPartnership : Proc(IWMPSyncDevice2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    deletePartnership : Proc(IWMPSyncDevice2*, Win32cr::Foundation::HRESULT),
-    start : Proc(IWMPSyncDevice2*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWMPSyncDevice2*, Win32cr::Foundation::HRESULT),
-    showSettings : Proc(IWMPSyncDevice2*, Win32cr::Foundation::HRESULT),
-    isIdentical : Proc(IWMPSyncDevice2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    setItemInfo : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSyncDevice2Vtable
+    getter query_interface : Proc(IWMPSyncDevice2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSyncDevice2*, UInt32)
+    getter release : Proc(IWMPSyncDevice2*, UInt32)
+    getter get_friendlyName : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_friendlyName : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_deviceName : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_deviceId : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_partnershipIndex : Proc(IWMPSyncDevice2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_connected : Proc(IWMPSyncDevice2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPSyncDevice2*, Win32cr::Media::MediaPlayer::WMPDeviceStatus*, Win32cr::Foundation::HRESULT)
+    getter get_syncState : Proc(IWMPSyncDevice2*, Win32cr::Media::MediaPlayer::WMPSyncState*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IWMPSyncDevice2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter createPartnership : Proc(IWMPSyncDevice2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter deletePartnership : Proc(IWMPSyncDevice2*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IWMPSyncDevice2*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWMPSyncDevice2*, Win32cr::Foundation::HRESULT)
+    getter showSettings : Proc(IWMPSyncDevice2*, Win32cr::Foundation::HRESULT)
+    getter isIdentical : Proc(IWMPSyncDevice2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter setItemInfo : Proc(IWMPSyncDevice2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_friendlyName, @put_friendlyName, @get_deviceName, @get_deviceId, @get_partnershipIndex, @get_connected, @get_status, @get_syncState, @get_progress, @getItemInfo, @createPartnership, @deletePartnership, @start, @stop, @showSettings, @isIdentical, @setItemInfo)
+    end
+  end
 
   @[Extern]
-  record IWMPSyncDevice2, lpVtbl : IWMPSyncDevice2Vtable* do
+  struct IWMPSyncDevice2
     GUID = LibC::GUID.new(0x88afb4b2_u32, 0x140a_u16, 0x44d2_u16, StaticArray[0x91_u8, 0xe6_u8, 0x45_u8, 0x43_u8, 0xda_u8, 0x46_u8, 0x7c_u8, 0xd1_u8])
+    getter lpVtbl : IWMPSyncDevice2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSyncDevice2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5086,35 +5278,39 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSyncDevice3Vtable,
-    query_interface : Proc(IWMPSyncDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSyncDevice3*, UInt32),
-    release : Proc(IWMPSyncDevice3*, UInt32),
-    get_friendlyName : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_friendlyName : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_deviceName : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_deviceId : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_partnershipIndex : Proc(IWMPSyncDevice3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_connected : Proc(IWMPSyncDevice3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IWMPSyncDevice3*, Win32cr::Media::MediaPlayer::WMPDeviceStatus*, Win32cr::Foundation::HRESULT),
-    get_syncState : Proc(IWMPSyncDevice3*, Win32cr::Media::MediaPlayer::WMPSyncState*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IWMPSyncDevice3*, Int32*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    createPartnership : Proc(IWMPSyncDevice3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    deletePartnership : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT),
-    start : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT),
-    showSettings : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT),
-    isIdentical : Proc(IWMPSyncDevice3*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    setItemInfo : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    estimateSyncSize : Proc(IWMPSyncDevice3*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    cancelEstimation : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSyncDevice3Vtable
+    getter query_interface : Proc(IWMPSyncDevice3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSyncDevice3*, UInt32)
+    getter release : Proc(IWMPSyncDevice3*, UInt32)
+    getter get_friendlyName : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_friendlyName : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_deviceName : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_deviceId : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_partnershipIndex : Proc(IWMPSyncDevice3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_connected : Proc(IWMPSyncDevice3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IWMPSyncDevice3*, Win32cr::Media::MediaPlayer::WMPDeviceStatus*, Win32cr::Foundation::HRESULT)
+    getter get_syncState : Proc(IWMPSyncDevice3*, Win32cr::Media::MediaPlayer::WMPSyncState*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IWMPSyncDevice3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter createPartnership : Proc(IWMPSyncDevice3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter deletePartnership : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT)
+    getter start : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT)
+    getter showSettings : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT)
+    getter isIdentical : Proc(IWMPSyncDevice3*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter setItemInfo : Proc(IWMPSyncDevice3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter estimateSyncSize : Proc(IWMPSyncDevice3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter cancelEstimation : Proc(IWMPSyncDevice3*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_friendlyName, @put_friendlyName, @get_deviceName, @get_deviceId, @get_partnershipIndex, @get_connected, @get_status, @get_syncState, @get_progress, @getItemInfo, @createPartnership, @deletePartnership, @start, @stop, @showSettings, @isIdentical, @setItemInfo, @estimateSyncSize, @cancelEstimation)
+    end
+  end
 
   @[Extern]
-  record IWMPSyncDevice3, lpVtbl : IWMPSyncDevice3Vtable* do
+  struct IWMPSyncDevice3
     GUID = LibC::GUID.new(0xb22c85f9_u32, 0x263c_u16, 0x4372_u16, StaticArray[0xa0_u8, 0xda_u8, 0xb5_u8, 0x18_u8, 0xdb_u8, 0x9b_u8, 0x40_u8, 0x98_u8])
+    getter lpVtbl : IWMPSyncDevice3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSyncDevice3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5185,21 +5381,25 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPLibrary2Vtable,
-    query_interface : Proc(IWMPLibrary2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPLibrary2*, UInt32),
-    release : Proc(IWMPLibrary2*, UInt32),
-    get_name : Proc(IWMPLibrary2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWMPLibrary2*, Win32cr::Media::MediaPlayer::WMPLibraryType*, Win32cr::Foundation::HRESULT),
-    get_mediaCollection : Proc(IWMPLibrary2*, Void**, Win32cr::Foundation::HRESULT),
-    isIdentical : Proc(IWMPLibrary2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPLibrary2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPLibrary2Vtable
+    getter query_interface : Proc(IWMPLibrary2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPLibrary2*, UInt32)
+    getter release : Proc(IWMPLibrary2*, UInt32)
+    getter get_name : Proc(IWMPLibrary2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWMPLibrary2*, Win32cr::Media::MediaPlayer::WMPLibraryType*, Win32cr::Foundation::HRESULT)
+    getter get_mediaCollection : Proc(IWMPLibrary2*, Void**, Win32cr::Foundation::HRESULT)
+    getter isIdentical : Proc(IWMPLibrary2*, Void*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPLibrary2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_type, @get_mediaCollection, @isIdentical, @getItemInfo)
+    end
+  end
 
   @[Extern]
-  record IWMPLibrary2, lpVtbl : IWMPLibrary2Vtable* do
+  struct IWMPLibrary2
     GUID = LibC::GUID.new(0xdd578a4e_u32, 0x79b1_u16, 0x426c_u16, StaticArray[0xbf_u8, 0x8f_u8, 0x3a_u8, 0xdd_u8, 0x90_u8, 0x72_u8, 0x50_u8, 0xb_u8])
+    getter lpVtbl : IWMPLibrary2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPLibrary2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5228,61 +5428,65 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPEventsVtable,
-    query_interface : Proc(IWMPEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPEvents*, UInt32),
-    release : Proc(IWMPEvents*, UInt32),
-    open_state_change : Proc(IWMPEvents*, Int32, Void),
-    play_state_change : Proc(IWMPEvents*, Int32, Void),
-    audio_language_change : Proc(IWMPEvents*, Int32, Void),
-    status_change : Proc(IWMPEvents*, Void),
-    script_command : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    new_stream : Proc(IWMPEvents*, Void),
-    disconnect : Proc(IWMPEvents*, Int32, Void),
-    buffering : Proc(IWMPEvents*, Win32cr::Foundation::VARIANT_BOOL, Void),
-    error : Proc(IWMPEvents*, Void),
-    warning : Proc(IWMPEvents*, Int32, Int32, Win32cr::Foundation::BSTR, Void),
-    end_of_stream : Proc(IWMPEvents*, Int32, Void),
-    position_change : Proc(IWMPEvents*, Float64, Float64, Void),
-    marker_hit : Proc(IWMPEvents*, Int32, Void),
-    duration_unit_change : Proc(IWMPEvents*, Int32, Void),
-    cdrom_media_change : Proc(IWMPEvents*, Int32, Void),
-    playlist_change : Proc(IWMPEvents*, Void*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void),
-    current_playlist_change : Proc(IWMPEvents*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void),
-    current_playlist_item_available : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void),
-    media_change : Proc(IWMPEvents*, Void*, Void),
-    current_media_item_available : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void),
-    current_item_change : Proc(IWMPEvents*, Void*, Void),
-    media_collection_change : Proc(IWMPEvents*, Void),
-    media_collection_attribute_string_added : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    media_collection_attribute_string_removed : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    media_collection_attribute_string_changed : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_change : Proc(IWMPEvents*, Void),
-    playlist_collection_playlist_added : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_playlist_removed : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_playlist_set_as_deleted : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void),
-    mode_change : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void),
-    media_error : Proc(IWMPEvents*, Void*, Void),
-    open_playlist_switch : Proc(IWMPEvents*, Void*, Void),
-    domain_change : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void),
-    switched_to_player_application : Proc(IWMPEvents*, Void),
-    switched_to_control : Proc(IWMPEvents*, Void),
-    player_docked_state_change : Proc(IWMPEvents*, Void),
-    player_reconnect : Proc(IWMPEvents*, Void),
-    click : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void),
-    double_click : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void),
-    key_down : Proc(IWMPEvents*, Int16, Int16, Void),
-    key_press : Proc(IWMPEvents*, Int16, Void),
-    key_up : Proc(IWMPEvents*, Int16, Int16, Void),
-    mouse_down : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void),
-    mouse_move : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void),
-    mouse_up : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void)
-
+  struct IWMPEventsVtable
+    getter query_interface : Proc(IWMPEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPEvents*, UInt32)
+    getter release : Proc(IWMPEvents*, UInt32)
+    getter open_state_change : Proc(IWMPEvents*, Int32, Void)
+    getter play_state_change : Proc(IWMPEvents*, Int32, Void)
+    getter audio_language_change : Proc(IWMPEvents*, Int32, Void)
+    getter status_change : Proc(IWMPEvents*, Void)
+    getter script_command : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter new_stream : Proc(IWMPEvents*, Void)
+    getter disconnect : Proc(IWMPEvents*, Int32, Void)
+    getter buffering : Proc(IWMPEvents*, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter error : Proc(IWMPEvents*, Void)
+    getter warning : Proc(IWMPEvents*, Int32, Int32, Win32cr::Foundation::BSTR, Void)
+    getter end_of_stream : Proc(IWMPEvents*, Int32, Void)
+    getter position_change : Proc(IWMPEvents*, Float64, Float64, Void)
+    getter marker_hit : Proc(IWMPEvents*, Int32, Void)
+    getter duration_unit_change : Proc(IWMPEvents*, Int32, Void)
+    getter cdrom_media_change : Proc(IWMPEvents*, Int32, Void)
+    getter playlist_change : Proc(IWMPEvents*, Void*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void)
+    getter current_playlist_change : Proc(IWMPEvents*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void)
+    getter current_playlist_item_available : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void)
+    getter media_change : Proc(IWMPEvents*, Void*, Void)
+    getter current_media_item_available : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void)
+    getter current_item_change : Proc(IWMPEvents*, Void*, Void)
+    getter media_collection_change : Proc(IWMPEvents*, Void)
+    getter media_collection_attribute_string_added : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter media_collection_attribute_string_removed : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter media_collection_attribute_string_changed : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_change : Proc(IWMPEvents*, Void)
+    getter playlist_collection_playlist_added : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_playlist_removed : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_playlist_set_as_deleted : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter mode_change : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter media_error : Proc(IWMPEvents*, Void*, Void)
+    getter open_playlist_switch : Proc(IWMPEvents*, Void*, Void)
+    getter domain_change : Proc(IWMPEvents*, Win32cr::Foundation::BSTR, Void)
+    getter switched_to_player_application : Proc(IWMPEvents*, Void)
+    getter switched_to_control : Proc(IWMPEvents*, Void)
+    getter player_docked_state_change : Proc(IWMPEvents*, Void)
+    getter player_reconnect : Proc(IWMPEvents*, Void)
+    getter click : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void)
+    getter double_click : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void)
+    getter key_down : Proc(IWMPEvents*, Int16, Int16, Void)
+    getter key_press : Proc(IWMPEvents*, Int16, Void)
+    getter key_up : Proc(IWMPEvents*, Int16, Int16, Void)
+    getter mouse_down : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void)
+    getter mouse_move : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void)
+    getter mouse_up : Proc(IWMPEvents*, Int16, Int16, Int32, Int32, Void)
+    def initialize(@query_interface, @add_ref, @release, @open_state_change, @play_state_change, @audio_language_change, @status_change, @script_command, @new_stream, @disconnect, @buffering, @error, @warning, @end_of_stream, @position_change, @marker_hit, @duration_unit_change, @cdrom_media_change, @playlist_change, @current_playlist_change, @current_playlist_item_available, @media_change, @current_media_item_available, @current_item_change, @media_collection_change, @media_collection_attribute_string_added, @media_collection_attribute_string_removed, @media_collection_attribute_string_changed, @playlist_collection_change, @playlist_collection_playlist_added, @playlist_collection_playlist_removed, @playlist_collection_playlist_set_as_deleted, @mode_change, @media_error, @open_playlist_switch, @domain_change, @switched_to_player_application, @switched_to_control, @player_docked_state_change, @player_reconnect, @click, @double_click, @key_down, @key_press, @key_up, @mouse_down, @mouse_move, @mouse_up)
+    end
+  end
 
   @[Extern]
-  record IWMPEvents, lpVtbl : IWMPEventsVtable* do
+  struct IWMPEvents
     GUID = LibC::GUID.new(0x19a6627b_u32, 0xda9e_u16, 0x47c1_u16, StaticArray[0xbb_u8, 0x23_u8, 0x0_u8, 0xb5_u8, 0xe6_u8, 0x68_u8, 0x23_u8, 0x6a_u8])
+    getter lpVtbl : IWMPEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5431,67 +5635,71 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPEvents2Vtable,
-    query_interface : Proc(IWMPEvents2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPEvents2*, UInt32),
-    release : Proc(IWMPEvents2*, UInt32),
-    open_state_change : Proc(IWMPEvents2*, Int32, Void),
-    play_state_change : Proc(IWMPEvents2*, Int32, Void),
-    audio_language_change : Proc(IWMPEvents2*, Int32, Void),
-    status_change : Proc(IWMPEvents2*, Void),
-    script_command : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    new_stream : Proc(IWMPEvents2*, Void),
-    disconnect : Proc(IWMPEvents2*, Int32, Void),
-    buffering : Proc(IWMPEvents2*, Win32cr::Foundation::VARIANT_BOOL, Void),
-    error : Proc(IWMPEvents2*, Void),
-    warning : Proc(IWMPEvents2*, Int32, Int32, Win32cr::Foundation::BSTR, Void),
-    end_of_stream : Proc(IWMPEvents2*, Int32, Void),
-    position_change : Proc(IWMPEvents2*, Float64, Float64, Void),
-    marker_hit : Proc(IWMPEvents2*, Int32, Void),
-    duration_unit_change : Proc(IWMPEvents2*, Int32, Void),
-    cdrom_media_change : Proc(IWMPEvents2*, Int32, Void),
-    playlist_change : Proc(IWMPEvents2*, Void*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void),
-    current_playlist_change : Proc(IWMPEvents2*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void),
-    current_playlist_item_available : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void),
-    media_change : Proc(IWMPEvents2*, Void*, Void),
-    current_media_item_available : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void),
-    current_item_change : Proc(IWMPEvents2*, Void*, Void),
-    media_collection_change : Proc(IWMPEvents2*, Void),
-    media_collection_attribute_string_added : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    media_collection_attribute_string_removed : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    media_collection_attribute_string_changed : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_change : Proc(IWMPEvents2*, Void),
-    playlist_collection_playlist_added : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_playlist_removed : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_playlist_set_as_deleted : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void),
-    mode_change : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void),
-    media_error : Proc(IWMPEvents2*, Void*, Void),
-    open_playlist_switch : Proc(IWMPEvents2*, Void*, Void),
-    domain_change : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void),
-    switched_to_player_application : Proc(IWMPEvents2*, Void),
-    switched_to_control : Proc(IWMPEvents2*, Void),
-    player_docked_state_change : Proc(IWMPEvents2*, Void),
-    player_reconnect : Proc(IWMPEvents2*, Void),
-    click : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void),
-    double_click : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void),
-    key_down : Proc(IWMPEvents2*, Int16, Int16, Void),
-    key_press : Proc(IWMPEvents2*, Int16, Void),
-    key_up : Proc(IWMPEvents2*, Int16, Int16, Void),
-    mouse_down : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void),
-    mouse_move : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void),
-    mouse_up : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void),
-    device_connect : Proc(IWMPEvents2*, Void*, Void),
-    device_disconnect : Proc(IWMPEvents2*, Void*, Void),
-    device_status_change : Proc(IWMPEvents2*, Void*, Win32cr::Media::MediaPlayer::WMPDeviceStatus, Void),
-    device_sync_state_change : Proc(IWMPEvents2*, Void*, Win32cr::Media::MediaPlayer::WMPSyncState, Void),
-    device_sync_error : Proc(IWMPEvents2*, Void*, Void*, Void),
-    create_partnership_complete : Proc(IWMPEvents2*, Void*, Win32cr::Foundation::HRESULT, Void)
-
+  struct IWMPEvents2Vtable
+    getter query_interface : Proc(IWMPEvents2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPEvents2*, UInt32)
+    getter release : Proc(IWMPEvents2*, UInt32)
+    getter open_state_change : Proc(IWMPEvents2*, Int32, Void)
+    getter play_state_change : Proc(IWMPEvents2*, Int32, Void)
+    getter audio_language_change : Proc(IWMPEvents2*, Int32, Void)
+    getter status_change : Proc(IWMPEvents2*, Void)
+    getter script_command : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter new_stream : Proc(IWMPEvents2*, Void)
+    getter disconnect : Proc(IWMPEvents2*, Int32, Void)
+    getter buffering : Proc(IWMPEvents2*, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter error : Proc(IWMPEvents2*, Void)
+    getter warning : Proc(IWMPEvents2*, Int32, Int32, Win32cr::Foundation::BSTR, Void)
+    getter end_of_stream : Proc(IWMPEvents2*, Int32, Void)
+    getter position_change : Proc(IWMPEvents2*, Float64, Float64, Void)
+    getter marker_hit : Proc(IWMPEvents2*, Int32, Void)
+    getter duration_unit_change : Proc(IWMPEvents2*, Int32, Void)
+    getter cdrom_media_change : Proc(IWMPEvents2*, Int32, Void)
+    getter playlist_change : Proc(IWMPEvents2*, Void*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void)
+    getter current_playlist_change : Proc(IWMPEvents2*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void)
+    getter current_playlist_item_available : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void)
+    getter media_change : Proc(IWMPEvents2*, Void*, Void)
+    getter current_media_item_available : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void)
+    getter current_item_change : Proc(IWMPEvents2*, Void*, Void)
+    getter media_collection_change : Proc(IWMPEvents2*, Void)
+    getter media_collection_attribute_string_added : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter media_collection_attribute_string_removed : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter media_collection_attribute_string_changed : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_change : Proc(IWMPEvents2*, Void)
+    getter playlist_collection_playlist_added : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_playlist_removed : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_playlist_set_as_deleted : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter mode_change : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter media_error : Proc(IWMPEvents2*, Void*, Void)
+    getter open_playlist_switch : Proc(IWMPEvents2*, Void*, Void)
+    getter domain_change : Proc(IWMPEvents2*, Win32cr::Foundation::BSTR, Void)
+    getter switched_to_player_application : Proc(IWMPEvents2*, Void)
+    getter switched_to_control : Proc(IWMPEvents2*, Void)
+    getter player_docked_state_change : Proc(IWMPEvents2*, Void)
+    getter player_reconnect : Proc(IWMPEvents2*, Void)
+    getter click : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void)
+    getter double_click : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void)
+    getter key_down : Proc(IWMPEvents2*, Int16, Int16, Void)
+    getter key_press : Proc(IWMPEvents2*, Int16, Void)
+    getter key_up : Proc(IWMPEvents2*, Int16, Int16, Void)
+    getter mouse_down : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void)
+    getter mouse_move : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void)
+    getter mouse_up : Proc(IWMPEvents2*, Int16, Int16, Int32, Int32, Void)
+    getter device_connect : Proc(IWMPEvents2*, Void*, Void)
+    getter device_disconnect : Proc(IWMPEvents2*, Void*, Void)
+    getter device_status_change : Proc(IWMPEvents2*, Void*, Win32cr::Media::MediaPlayer::WMPDeviceStatus, Void)
+    getter device_sync_state_change : Proc(IWMPEvents2*, Void*, Win32cr::Media::MediaPlayer::WMPSyncState, Void)
+    getter device_sync_error : Proc(IWMPEvents2*, Void*, Void*, Void)
+    getter create_partnership_complete : Proc(IWMPEvents2*, Void*, Win32cr::Foundation::HRESULT, Void)
+    def initialize(@query_interface, @add_ref, @release, @open_state_change, @play_state_change, @audio_language_change, @status_change, @script_command, @new_stream, @disconnect, @buffering, @error, @warning, @end_of_stream, @position_change, @marker_hit, @duration_unit_change, @cdrom_media_change, @playlist_change, @current_playlist_change, @current_playlist_item_available, @media_change, @current_media_item_available, @current_item_change, @media_collection_change, @media_collection_attribute_string_added, @media_collection_attribute_string_removed, @media_collection_attribute_string_changed, @playlist_collection_change, @playlist_collection_playlist_added, @playlist_collection_playlist_removed, @playlist_collection_playlist_set_as_deleted, @mode_change, @media_error, @open_playlist_switch, @domain_change, @switched_to_player_application, @switched_to_control, @player_docked_state_change, @player_reconnect, @click, @double_click, @key_down, @key_press, @key_up, @mouse_down, @mouse_move, @mouse_up, @device_connect, @device_disconnect, @device_status_change, @device_sync_state_change, @device_sync_error, @create_partnership_complete)
+    end
+  end
 
   @[Extern]
-  record IWMPEvents2, lpVtbl : IWMPEvents2Vtable* do
+  struct IWMPEvents2
     GUID = LibC::GUID.new(0x1e7601fa_u32, 0x47ea_u16, 0x4107_u16, StaticArray[0x9e_u8, 0xa9_u8, 0x90_u8, 0x4_u8, 0xed_u8, 0x96_u8, 0x84_u8, 0xff_u8])
+    getter lpVtbl : IWMPEvents2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPEvents2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5658,78 +5866,82 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPEvents3Vtable,
-    query_interface : Proc(IWMPEvents3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPEvents3*, UInt32),
-    release : Proc(IWMPEvents3*, UInt32),
-    open_state_change : Proc(IWMPEvents3*, Int32, Void),
-    play_state_change : Proc(IWMPEvents3*, Int32, Void),
-    audio_language_change : Proc(IWMPEvents3*, Int32, Void),
-    status_change : Proc(IWMPEvents3*, Void),
-    script_command : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    new_stream : Proc(IWMPEvents3*, Void),
-    disconnect : Proc(IWMPEvents3*, Int32, Void),
-    buffering : Proc(IWMPEvents3*, Win32cr::Foundation::VARIANT_BOOL, Void),
-    error : Proc(IWMPEvents3*, Void),
-    warning : Proc(IWMPEvents3*, Int32, Int32, Win32cr::Foundation::BSTR, Void),
-    end_of_stream : Proc(IWMPEvents3*, Int32, Void),
-    position_change : Proc(IWMPEvents3*, Float64, Float64, Void),
-    marker_hit : Proc(IWMPEvents3*, Int32, Void),
-    duration_unit_change : Proc(IWMPEvents3*, Int32, Void),
-    cdrom_media_change : Proc(IWMPEvents3*, Int32, Void),
-    playlist_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void),
-    current_playlist_change : Proc(IWMPEvents3*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void),
-    current_playlist_item_available : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void),
-    media_change : Proc(IWMPEvents3*, Void*, Void),
-    current_media_item_available : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void),
-    current_item_change : Proc(IWMPEvents3*, Void*, Void),
-    media_collection_change : Proc(IWMPEvents3*, Void),
-    media_collection_attribute_string_added : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    media_collection_attribute_string_removed : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    media_collection_attribute_string_changed : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_change : Proc(IWMPEvents3*, Void),
-    playlist_collection_playlist_added : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_playlist_removed : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_playlist_set_as_deleted : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void),
-    mode_change : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void),
-    media_error : Proc(IWMPEvents3*, Void*, Void),
-    open_playlist_switch : Proc(IWMPEvents3*, Void*, Void),
-    domain_change : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void),
-    switched_to_player_application : Proc(IWMPEvents3*, Void),
-    switched_to_control : Proc(IWMPEvents3*, Void),
-    player_docked_state_change : Proc(IWMPEvents3*, Void),
-    player_reconnect : Proc(IWMPEvents3*, Void),
-    click : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void),
-    double_click : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void),
-    key_down : Proc(IWMPEvents3*, Int16, Int16, Void),
-    key_press : Proc(IWMPEvents3*, Int16, Void),
-    key_up : Proc(IWMPEvents3*, Int16, Int16, Void),
-    mouse_down : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void),
-    mouse_move : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void),
-    mouse_up : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void),
-    device_connect : Proc(IWMPEvents3*, Void*, Void),
-    device_disconnect : Proc(IWMPEvents3*, Void*, Void),
-    device_status_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPDeviceStatus, Void),
-    device_sync_state_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPSyncState, Void),
-    device_sync_error : Proc(IWMPEvents3*, Void*, Void*, Void),
-    create_partnership_complete : Proc(IWMPEvents3*, Void*, Win32cr::Foundation::HRESULT, Void),
-    cdrom_rip_state_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPRipState, Void),
-    cdrom_rip_media_error : Proc(IWMPEvents3*, Void*, Void*, Void),
-    cdrom_burn_state_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPBurnState, Void),
-    cdrom_burn_media_error : Proc(IWMPEvents3*, Void*, Void*, Void),
-    cdrom_burn_error : Proc(IWMPEvents3*, Void*, Win32cr::Foundation::HRESULT, Void),
-    library_connect : Proc(IWMPEvents3*, Void*, Void),
-    library_disconnect : Proc(IWMPEvents3*, Void*, Void),
-    folder_scan_state_change : Proc(IWMPEvents3*, Win32cr::Media::MediaPlayer::WMPFolderScanState, Void),
-    string_collection_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPStringCollectionChangeEventType, Int32, Void),
-    media_collection_media_added : Proc(IWMPEvents3*, Void*, Void),
-    media_collection_media_removed : Proc(IWMPEvents3*, Void*, Void)
-
+  struct IWMPEvents3Vtable
+    getter query_interface : Proc(IWMPEvents3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPEvents3*, UInt32)
+    getter release : Proc(IWMPEvents3*, UInt32)
+    getter open_state_change : Proc(IWMPEvents3*, Int32, Void)
+    getter play_state_change : Proc(IWMPEvents3*, Int32, Void)
+    getter audio_language_change : Proc(IWMPEvents3*, Int32, Void)
+    getter status_change : Proc(IWMPEvents3*, Void)
+    getter script_command : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter new_stream : Proc(IWMPEvents3*, Void)
+    getter disconnect : Proc(IWMPEvents3*, Int32, Void)
+    getter buffering : Proc(IWMPEvents3*, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter error : Proc(IWMPEvents3*, Void)
+    getter warning : Proc(IWMPEvents3*, Int32, Int32, Win32cr::Foundation::BSTR, Void)
+    getter end_of_stream : Proc(IWMPEvents3*, Int32, Void)
+    getter position_change : Proc(IWMPEvents3*, Float64, Float64, Void)
+    getter marker_hit : Proc(IWMPEvents3*, Int32, Void)
+    getter duration_unit_change : Proc(IWMPEvents3*, Int32, Void)
+    getter cdrom_media_change : Proc(IWMPEvents3*, Int32, Void)
+    getter playlist_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void)
+    getter current_playlist_change : Proc(IWMPEvents3*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void)
+    getter current_playlist_item_available : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void)
+    getter media_change : Proc(IWMPEvents3*, Void*, Void)
+    getter current_media_item_available : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void)
+    getter current_item_change : Proc(IWMPEvents3*, Void*, Void)
+    getter media_collection_change : Proc(IWMPEvents3*, Void)
+    getter media_collection_attribute_string_added : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter media_collection_attribute_string_removed : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter media_collection_attribute_string_changed : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_change : Proc(IWMPEvents3*, Void)
+    getter playlist_collection_playlist_added : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_playlist_removed : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_playlist_set_as_deleted : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter mode_change : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter media_error : Proc(IWMPEvents3*, Void*, Void)
+    getter open_playlist_switch : Proc(IWMPEvents3*, Void*, Void)
+    getter domain_change : Proc(IWMPEvents3*, Win32cr::Foundation::BSTR, Void)
+    getter switched_to_player_application : Proc(IWMPEvents3*, Void)
+    getter switched_to_control : Proc(IWMPEvents3*, Void)
+    getter player_docked_state_change : Proc(IWMPEvents3*, Void)
+    getter player_reconnect : Proc(IWMPEvents3*, Void)
+    getter click : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void)
+    getter double_click : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void)
+    getter key_down : Proc(IWMPEvents3*, Int16, Int16, Void)
+    getter key_press : Proc(IWMPEvents3*, Int16, Void)
+    getter key_up : Proc(IWMPEvents3*, Int16, Int16, Void)
+    getter mouse_down : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void)
+    getter mouse_move : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void)
+    getter mouse_up : Proc(IWMPEvents3*, Int16, Int16, Int32, Int32, Void)
+    getter device_connect : Proc(IWMPEvents3*, Void*, Void)
+    getter device_disconnect : Proc(IWMPEvents3*, Void*, Void)
+    getter device_status_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPDeviceStatus, Void)
+    getter device_sync_state_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPSyncState, Void)
+    getter device_sync_error : Proc(IWMPEvents3*, Void*, Void*, Void)
+    getter create_partnership_complete : Proc(IWMPEvents3*, Void*, Win32cr::Foundation::HRESULT, Void)
+    getter cdrom_rip_state_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPRipState, Void)
+    getter cdrom_rip_media_error : Proc(IWMPEvents3*, Void*, Void*, Void)
+    getter cdrom_burn_state_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPBurnState, Void)
+    getter cdrom_burn_media_error : Proc(IWMPEvents3*, Void*, Void*, Void)
+    getter cdrom_burn_error : Proc(IWMPEvents3*, Void*, Win32cr::Foundation::HRESULT, Void)
+    getter library_connect : Proc(IWMPEvents3*, Void*, Void)
+    getter library_disconnect : Proc(IWMPEvents3*, Void*, Void)
+    getter folder_scan_state_change : Proc(IWMPEvents3*, Win32cr::Media::MediaPlayer::WMPFolderScanState, Void)
+    getter string_collection_change : Proc(IWMPEvents3*, Void*, Win32cr::Media::MediaPlayer::WMPStringCollectionChangeEventType, Int32, Void)
+    getter media_collection_media_added : Proc(IWMPEvents3*, Void*, Void)
+    getter media_collection_media_removed : Proc(IWMPEvents3*, Void*, Void)
+    def initialize(@query_interface, @add_ref, @release, @open_state_change, @play_state_change, @audio_language_change, @status_change, @script_command, @new_stream, @disconnect, @buffering, @error, @warning, @end_of_stream, @position_change, @marker_hit, @duration_unit_change, @cdrom_media_change, @playlist_change, @current_playlist_change, @current_playlist_item_available, @media_change, @current_media_item_available, @current_item_change, @media_collection_change, @media_collection_attribute_string_added, @media_collection_attribute_string_removed, @media_collection_attribute_string_changed, @playlist_collection_change, @playlist_collection_playlist_added, @playlist_collection_playlist_removed, @playlist_collection_playlist_set_as_deleted, @mode_change, @media_error, @open_playlist_switch, @domain_change, @switched_to_player_application, @switched_to_control, @player_docked_state_change, @player_reconnect, @click, @double_click, @key_down, @key_press, @key_up, @mouse_down, @mouse_move, @mouse_up, @device_connect, @device_disconnect, @device_status_change, @device_sync_state_change, @device_sync_error, @create_partnership_complete, @cdrom_rip_state_change, @cdrom_rip_media_error, @cdrom_burn_state_change, @cdrom_burn_media_error, @cdrom_burn_error, @library_connect, @library_disconnect, @folder_scan_state_change, @string_collection_change, @media_collection_media_added, @media_collection_media_removed)
+    end
+  end
 
   @[Extern]
-  record IWMPEvents3, lpVtbl : IWMPEvents3Vtable* do
+  struct IWMPEvents3
     GUID = LibC::GUID.new(0x1f504270_u32, 0xa66b_u16, 0x4223_u16, StaticArray[0x8e_u8, 0x96_u8, 0x26_u8, 0xa0_u8, 0x6c_u8, 0x63_u8, 0xd6_u8, 0x9f_u8])
+    getter lpVtbl : IWMPEvents3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPEvents3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5929,79 +6141,83 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPEvents4Vtable,
-    query_interface : Proc(IWMPEvents4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPEvents4*, UInt32),
-    release : Proc(IWMPEvents4*, UInt32),
-    open_state_change : Proc(IWMPEvents4*, Int32, Void),
-    play_state_change : Proc(IWMPEvents4*, Int32, Void),
-    audio_language_change : Proc(IWMPEvents4*, Int32, Void),
-    status_change : Proc(IWMPEvents4*, Void),
-    script_command : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    new_stream : Proc(IWMPEvents4*, Void),
-    disconnect : Proc(IWMPEvents4*, Int32, Void),
-    buffering : Proc(IWMPEvents4*, Win32cr::Foundation::VARIANT_BOOL, Void),
-    error : Proc(IWMPEvents4*, Void),
-    warning : Proc(IWMPEvents4*, Int32, Int32, Win32cr::Foundation::BSTR, Void),
-    end_of_stream : Proc(IWMPEvents4*, Int32, Void),
-    position_change : Proc(IWMPEvents4*, Float64, Float64, Void),
-    marker_hit : Proc(IWMPEvents4*, Int32, Void),
-    duration_unit_change : Proc(IWMPEvents4*, Int32, Void),
-    cdrom_media_change : Proc(IWMPEvents4*, Int32, Void),
-    playlist_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void),
-    current_playlist_change : Proc(IWMPEvents4*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void),
-    current_playlist_item_available : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void),
-    media_change : Proc(IWMPEvents4*, Void*, Void),
-    current_media_item_available : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void),
-    current_item_change : Proc(IWMPEvents4*, Void*, Void),
-    media_collection_change : Proc(IWMPEvents4*, Void),
-    media_collection_attribute_string_added : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    media_collection_attribute_string_removed : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    media_collection_attribute_string_changed : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_change : Proc(IWMPEvents4*, Void),
-    playlist_collection_playlist_added : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_playlist_removed : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void),
-    playlist_collection_playlist_set_as_deleted : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void),
-    mode_change : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void),
-    media_error : Proc(IWMPEvents4*, Void*, Void),
-    open_playlist_switch : Proc(IWMPEvents4*, Void*, Void),
-    domain_change : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void),
-    switched_to_player_application : Proc(IWMPEvents4*, Void),
-    switched_to_control : Proc(IWMPEvents4*, Void),
-    player_docked_state_change : Proc(IWMPEvents4*, Void),
-    player_reconnect : Proc(IWMPEvents4*, Void),
-    click : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void),
-    double_click : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void),
-    key_down : Proc(IWMPEvents4*, Int16, Int16, Void),
-    key_press : Proc(IWMPEvents4*, Int16, Void),
-    key_up : Proc(IWMPEvents4*, Int16, Int16, Void),
-    mouse_down : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void),
-    mouse_move : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void),
-    mouse_up : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void),
-    device_connect : Proc(IWMPEvents4*, Void*, Void),
-    device_disconnect : Proc(IWMPEvents4*, Void*, Void),
-    device_status_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPDeviceStatus, Void),
-    device_sync_state_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPSyncState, Void),
-    device_sync_error : Proc(IWMPEvents4*, Void*, Void*, Void),
-    create_partnership_complete : Proc(IWMPEvents4*, Void*, Win32cr::Foundation::HRESULT, Void),
-    cdrom_rip_state_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPRipState, Void),
-    cdrom_rip_media_error : Proc(IWMPEvents4*, Void*, Void*, Void),
-    cdrom_burn_state_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPBurnState, Void),
-    cdrom_burn_media_error : Proc(IWMPEvents4*, Void*, Void*, Void),
-    cdrom_burn_error : Proc(IWMPEvents4*, Void*, Win32cr::Foundation::HRESULT, Void),
-    library_connect : Proc(IWMPEvents4*, Void*, Void),
-    library_disconnect : Proc(IWMPEvents4*, Void*, Void),
-    folder_scan_state_change : Proc(IWMPEvents4*, Win32cr::Media::MediaPlayer::WMPFolderScanState, Void),
-    string_collection_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPStringCollectionChangeEventType, Int32, Void),
-    media_collection_media_added : Proc(IWMPEvents4*, Void*, Void),
-    media_collection_media_removed : Proc(IWMPEvents4*, Void*, Void),
-    device_estimation : Proc(IWMPEvents4*, Void*, Win32cr::Foundation::HRESULT, Int64, Int64, Void)
-
+  struct IWMPEvents4Vtable
+    getter query_interface : Proc(IWMPEvents4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPEvents4*, UInt32)
+    getter release : Proc(IWMPEvents4*, UInt32)
+    getter open_state_change : Proc(IWMPEvents4*, Int32, Void)
+    getter play_state_change : Proc(IWMPEvents4*, Int32, Void)
+    getter audio_language_change : Proc(IWMPEvents4*, Int32, Void)
+    getter status_change : Proc(IWMPEvents4*, Void)
+    getter script_command : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter new_stream : Proc(IWMPEvents4*, Void)
+    getter disconnect : Proc(IWMPEvents4*, Int32, Void)
+    getter buffering : Proc(IWMPEvents4*, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter error : Proc(IWMPEvents4*, Void)
+    getter warning : Proc(IWMPEvents4*, Int32, Int32, Win32cr::Foundation::BSTR, Void)
+    getter end_of_stream : Proc(IWMPEvents4*, Int32, Void)
+    getter position_change : Proc(IWMPEvents4*, Float64, Float64, Void)
+    getter marker_hit : Proc(IWMPEvents4*, Int32, Void)
+    getter duration_unit_change : Proc(IWMPEvents4*, Int32, Void)
+    getter cdrom_media_change : Proc(IWMPEvents4*, Int32, Void)
+    getter playlist_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void)
+    getter current_playlist_change : Proc(IWMPEvents4*, Win32cr::Media::MediaPlayer::WMPPlaylistChangeEventType, Void)
+    getter current_playlist_item_available : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void)
+    getter media_change : Proc(IWMPEvents4*, Void*, Void)
+    getter current_media_item_available : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void)
+    getter current_item_change : Proc(IWMPEvents4*, Void*, Void)
+    getter media_collection_change : Proc(IWMPEvents4*, Void)
+    getter media_collection_attribute_string_added : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter media_collection_attribute_string_removed : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter media_collection_attribute_string_changed : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_change : Proc(IWMPEvents4*, Void)
+    getter playlist_collection_playlist_added : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_playlist_removed : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void)
+    getter playlist_collection_playlist_set_as_deleted : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter mode_change : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Void)
+    getter media_error : Proc(IWMPEvents4*, Void*, Void)
+    getter open_playlist_switch : Proc(IWMPEvents4*, Void*, Void)
+    getter domain_change : Proc(IWMPEvents4*, Win32cr::Foundation::BSTR, Void)
+    getter switched_to_player_application : Proc(IWMPEvents4*, Void)
+    getter switched_to_control : Proc(IWMPEvents4*, Void)
+    getter player_docked_state_change : Proc(IWMPEvents4*, Void)
+    getter player_reconnect : Proc(IWMPEvents4*, Void)
+    getter click : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void)
+    getter double_click : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void)
+    getter key_down : Proc(IWMPEvents4*, Int16, Int16, Void)
+    getter key_press : Proc(IWMPEvents4*, Int16, Void)
+    getter key_up : Proc(IWMPEvents4*, Int16, Int16, Void)
+    getter mouse_down : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void)
+    getter mouse_move : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void)
+    getter mouse_up : Proc(IWMPEvents4*, Int16, Int16, Int32, Int32, Void)
+    getter device_connect : Proc(IWMPEvents4*, Void*, Void)
+    getter device_disconnect : Proc(IWMPEvents4*, Void*, Void)
+    getter device_status_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPDeviceStatus, Void)
+    getter device_sync_state_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPSyncState, Void)
+    getter device_sync_error : Proc(IWMPEvents4*, Void*, Void*, Void)
+    getter create_partnership_complete : Proc(IWMPEvents4*, Void*, Win32cr::Foundation::HRESULT, Void)
+    getter cdrom_rip_state_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPRipState, Void)
+    getter cdrom_rip_media_error : Proc(IWMPEvents4*, Void*, Void*, Void)
+    getter cdrom_burn_state_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPBurnState, Void)
+    getter cdrom_burn_media_error : Proc(IWMPEvents4*, Void*, Void*, Void)
+    getter cdrom_burn_error : Proc(IWMPEvents4*, Void*, Win32cr::Foundation::HRESULT, Void)
+    getter library_connect : Proc(IWMPEvents4*, Void*, Void)
+    getter library_disconnect : Proc(IWMPEvents4*, Void*, Void)
+    getter folder_scan_state_change : Proc(IWMPEvents4*, Win32cr::Media::MediaPlayer::WMPFolderScanState, Void)
+    getter string_collection_change : Proc(IWMPEvents4*, Void*, Win32cr::Media::MediaPlayer::WMPStringCollectionChangeEventType, Int32, Void)
+    getter media_collection_media_added : Proc(IWMPEvents4*, Void*, Void)
+    getter media_collection_media_removed : Proc(IWMPEvents4*, Void*, Void)
+    getter device_estimation : Proc(IWMPEvents4*, Void*, Win32cr::Foundation::HRESULT, Int64, Int64, Void)
+    def initialize(@query_interface, @add_ref, @release, @open_state_change, @play_state_change, @audio_language_change, @status_change, @script_command, @new_stream, @disconnect, @buffering, @error, @warning, @end_of_stream, @position_change, @marker_hit, @duration_unit_change, @cdrom_media_change, @playlist_change, @current_playlist_change, @current_playlist_item_available, @media_change, @current_media_item_available, @current_item_change, @media_collection_change, @media_collection_attribute_string_added, @media_collection_attribute_string_removed, @media_collection_attribute_string_changed, @playlist_collection_change, @playlist_collection_playlist_added, @playlist_collection_playlist_removed, @playlist_collection_playlist_set_as_deleted, @mode_change, @media_error, @open_playlist_switch, @domain_change, @switched_to_player_application, @switched_to_control, @player_docked_state_change, @player_reconnect, @click, @double_click, @key_down, @key_press, @key_up, @mouse_down, @mouse_move, @mouse_up, @device_connect, @device_disconnect, @device_status_change, @device_sync_state_change, @device_sync_error, @create_partnership_complete, @cdrom_rip_state_change, @cdrom_rip_media_error, @cdrom_burn_state_change, @cdrom_burn_media_error, @cdrom_burn_error, @library_connect, @library_disconnect, @folder_scan_state_change, @string_collection_change, @media_collection_media_added, @media_collection_media_removed, @device_estimation)
+    end
+  end
 
   @[Extern]
-  record IWMPEvents4, lpVtbl : IWMPEvents4Vtable* do
+  struct IWMPEvents4
     GUID = LibC::GUID.new(0x26dabcfa_u32, 0x306b_u16, 0x404d_u16, StaticArray[0x9a_u8, 0x6f_u8, 0x63_u8, 0xa_u8, 0x84_u8, 0x5_u8, 0x4_u8, 0x8d_u8])
+    getter lpVtbl : IWMPEvents4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPEvents4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6204,20 +6420,24 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record WMPOCXEvents_Vtable,
-    query_interface : Proc(WMPOCXEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(WMPOCXEvents_*, UInt32),
-    release : Proc(WMPOCXEvents_*, UInt32),
-    get_type_info_count : Proc(WMPOCXEvents_*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(WMPOCXEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(WMPOCXEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(WMPOCXEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct WMPOCXEvents_Vtable
+    getter query_interface : Proc(WMPOCXEvents_*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(WMPOCXEvents_*, UInt32)
+    getter release : Proc(WMPOCXEvents_*, UInt32)
+    getter get_type_info_count : Proc(WMPOCXEvents_*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(WMPOCXEvents_*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(WMPOCXEvents_*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(WMPOCXEvents_*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record WMPOCXEvents_, lpVtbl : WMPOCXEvents_Vtable* do
+  struct WMPOCXEvents_
     GUID = LibC::GUID.new(0x6bf52a51_u32, 0x394a_u16, 0x11d3_u16, StaticArray[0xb1_u8, 0x53_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0xfa_u8, 0xa6_u8])
+    getter lpVtbl : WMPOCXEvents_Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : WMPOCXEvents_*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6243,23 +6463,27 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPNodeRealEstateVtable,
-    query_interface : Proc(IWMPNodeRealEstate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPNodeRealEstate*, UInt32),
-    release : Proc(IWMPNodeRealEstate*, UInt32),
-    get_desired_size : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    set_rects : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_rects : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_windowless : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_windowless : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_full_screen : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_full_screen : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPNodeRealEstateVtable
+    getter query_interface : Proc(IWMPNodeRealEstate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPNodeRealEstate*, UInt32)
+    getter release : Proc(IWMPNodeRealEstate*, UInt32)
+    getter get_desired_size : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter set_rects : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_rects : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_windowless : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_windowless : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_full_screen : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_full_screen : Proc(IWMPNodeRealEstate*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_desired_size, @set_rects, @get_rects, @set_windowless, @get_windowless, @set_full_screen, @get_full_screen)
+    end
+  end
 
   @[Extern]
-  record IWMPNodeRealEstate, lpVtbl : IWMPNodeRealEstateVtable* do
+  struct IWMPNodeRealEstate
     GUID = LibC::GUID.new(0x42751198_u32, 0x5a50_u16, 0x4460_u16, StaticArray[0xbc_u8, 0xb4_u8, 0x70_u8, 0x9f_u8, 0x8b_u8, 0xdc_u8, 0x8e_u8, 0x59_u8])
+    getter lpVtbl : IWMPNodeRealEstateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPNodeRealEstate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6294,18 +6518,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPNodeRealEstateHostVtable,
-    query_interface : Proc(IWMPNodeRealEstateHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPNodeRealEstateHost*, UInt32),
-    release : Proc(IWMPNodeRealEstateHost*, UInt32),
-    on_desired_size_change : Proc(IWMPNodeRealEstateHost*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT),
-    on_full_screen_transition : Proc(IWMPNodeRealEstateHost*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWMPNodeRealEstateHostVtable
+    getter query_interface : Proc(IWMPNodeRealEstateHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPNodeRealEstateHost*, UInt32)
+    getter release : Proc(IWMPNodeRealEstateHost*, UInt32)
+    getter on_desired_size_change : Proc(IWMPNodeRealEstateHost*, Win32cr::Foundation::SIZE*, Win32cr::Foundation::HRESULT)
+    getter on_full_screen_transition : Proc(IWMPNodeRealEstateHost*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_desired_size_change, @on_full_screen_transition)
+    end
+  end
 
   @[Extern]
-  record IWMPNodeRealEstateHost, lpVtbl : IWMPNodeRealEstateHostVtable* do
+  struct IWMPNodeRealEstateHost
     GUID = LibC::GUID.new(0x1491087d_u32, 0x2c6b_u16, 0x44c8_u16, StaticArray[0xb0_u8, 0x19_u8, 0xb3_u8, 0xc9_u8, 0x29_u8, 0xd2_u8, 0xad_u8, 0xa9_u8])
+    getter lpVtbl : IWMPNodeRealEstateHostVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPNodeRealEstateHost*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6325,18 +6553,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPNodeWindowedVtable,
-    query_interface : Proc(IWMPNodeWindowed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPNodeWindowed*, UInt32),
-    release : Proc(IWMPNodeWindowed*, UInt32),
-    set_owner_window : Proc(IWMPNodeWindowed*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_owner_window : Proc(IWMPNodeWindowed*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPNodeWindowedVtable
+    getter query_interface : Proc(IWMPNodeWindowed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPNodeWindowed*, UInt32)
+    getter release : Proc(IWMPNodeWindowed*, UInt32)
+    getter set_owner_window : Proc(IWMPNodeWindowed*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_owner_window : Proc(IWMPNodeWindowed*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_owner_window, @get_owner_window)
+    end
+  end
 
   @[Extern]
-  record IWMPNodeWindowed, lpVtbl : IWMPNodeWindowedVtable* do
+  struct IWMPNodeWindowed
     GUID = LibC::GUID.new(0x96740bfa_u32, 0xc56a_u16, 0x45d1_u16, StaticArray[0xa3_u8, 0xa4_u8, 0x76_u8, 0x29_u8, 0x14_u8, 0xd4_u8, 0xad_u8, 0xe9_u8])
+    getter lpVtbl : IWMPNodeWindowedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPNodeWindowed*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6356,17 +6588,21 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPNodeWindowedHostVtable,
-    query_interface : Proc(IWMPNodeWindowedHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPNodeWindowedHost*, UInt32),
-    release : Proc(IWMPNodeWindowedHost*, UInt32),
-    on_window_message_from_renderer : Proc(IWMPNodeWindowedHost*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPNodeWindowedHostVtable
+    getter query_interface : Proc(IWMPNodeWindowedHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPNodeWindowedHost*, UInt32)
+    getter release : Proc(IWMPNodeWindowedHost*, UInt32)
+    getter on_window_message_from_renderer : Proc(IWMPNodeWindowedHost*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_window_message_from_renderer)
+    end
+  end
 
   @[Extern]
-  record IWMPNodeWindowedHost, lpVtbl : IWMPNodeWindowedHostVtable* do
+  struct IWMPNodeWindowedHost
     GUID = LibC::GUID.new(0xa300415a_u32, 0x54aa_u16, 0x4081_u16, StaticArray[0xad_u8, 0xbf_u8, 0x3b_u8, 0x13_u8, 0x61_u8, 0xd_u8, 0x89_u8, 0x58_u8])
+    getter lpVtbl : IWMPNodeWindowedHostVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPNodeWindowedHost*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6383,17 +6619,21 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPWindowMessageSinkVtable,
-    query_interface : Proc(IWMPWindowMessageSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPWindowMessageSink*, UInt32),
-    release : Proc(IWMPWindowMessageSink*, UInt32),
-    on_window_message : Proc(IWMPWindowMessageSink*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPWindowMessageSinkVtable
+    getter query_interface : Proc(IWMPWindowMessageSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPWindowMessageSink*, UInt32)
+    getter release : Proc(IWMPWindowMessageSink*, UInt32)
+    getter on_window_message : Proc(IWMPWindowMessageSink*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_window_message)
+    end
+  end
 
   @[Extern]
-  record IWMPWindowMessageSink, lpVtbl : IWMPWindowMessageSinkVtable* do
+  struct IWMPWindowMessageSink
     GUID = LibC::GUID.new(0x3a0daa30_u32, 0x908d_u16, 0x4789_u16, StaticArray[0xba_u8, 0x87_u8, 0xae_u8, 0xd8_u8, 0x79_u8, 0xb5_u8, 0xc4_u8, 0x9b_u8])
+    getter lpVtbl : IWMPWindowMessageSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPWindowMessageSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6410,18 +6650,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPNodeWindowlessVtable,
-    query_interface : Proc(IWMPNodeWindowless*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPNodeWindowless*, UInt32),
-    release : Proc(IWMPNodeWindowless*, UInt32),
-    on_window_message : Proc(IWMPNodeWindowless*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    on_draw : Proc(IWMPNodeWindowless*, LibC::IntPtrT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPNodeWindowlessVtable
+    getter query_interface : Proc(IWMPNodeWindowless*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPNodeWindowless*, UInt32)
+    getter release : Proc(IWMPNodeWindowless*, UInt32)
+    getter on_window_message : Proc(IWMPNodeWindowless*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter on_draw : Proc(IWMPNodeWindowless*, LibC::IntPtrT, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_window_message, @on_draw)
+    end
+  end
 
   @[Extern]
-  record IWMPNodeWindowless, lpVtbl : IWMPNodeWindowlessVtable* do
+  struct IWMPNodeWindowless
     GUID = LibC::GUID.new(0x9b9199ad_u32, 0x780c_u16, 0x4eda_u16, StaticArray[0xb8_u8, 0x16_u8, 0x26_u8, 0x1e_u8, 0xba_u8, 0x5d_u8, 0x15_u8, 0x75_u8])
+    getter lpVtbl : IWMPNodeWindowlessVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPNodeWindowless*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6441,17 +6685,21 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPNodeWindowlessHostVtable,
-    query_interface : Proc(IWMPNodeWindowlessHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPNodeWindowlessHost*, UInt32),
-    release : Proc(IWMPNodeWindowlessHost*, UInt32),
-    invalidate_rect : Proc(IWMPNodeWindowlessHost*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWMPNodeWindowlessHostVtable
+    getter query_interface : Proc(IWMPNodeWindowlessHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPNodeWindowlessHost*, UInt32)
+    getter release : Proc(IWMPNodeWindowlessHost*, UInt32)
+    getter invalidate_rect : Proc(IWMPNodeWindowlessHost*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invalidate_rect)
+    end
+  end
 
   @[Extern]
-  record IWMPNodeWindowlessHost, lpVtbl : IWMPNodeWindowlessHostVtable* do
+  struct IWMPNodeWindowlessHost
     GUID = LibC::GUID.new(0xbe7017c6_u32, 0xce34_u16, 0x4901_u16, StaticArray[0x81_u8, 0x6_u8, 0x77_u8, 0x3_u8, 0x81_u8, 0xaa_u8, 0x6e_u8, 0x3e_u8])
+    getter lpVtbl : IWMPNodeWindowlessHostVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPNodeWindowlessHost*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6468,17 +6716,21 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPVideoRenderConfigVtable,
-    query_interface : Proc(IWMPVideoRenderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPVideoRenderConfig*, UInt32),
-    release : Proc(IWMPVideoRenderConfig*, UInt32),
-    put_presenterActivate : Proc(IWMPVideoRenderConfig*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPVideoRenderConfigVtable
+    getter query_interface : Proc(IWMPVideoRenderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPVideoRenderConfig*, UInt32)
+    getter release : Proc(IWMPVideoRenderConfig*, UInt32)
+    getter put_presenterActivate : Proc(IWMPVideoRenderConfig*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_presenterActivate)
+    end
+  end
 
   @[Extern]
-  record IWMPVideoRenderConfig, lpVtbl : IWMPVideoRenderConfigVtable* do
+  struct IWMPVideoRenderConfig
     GUID = LibC::GUID.new(0x6d6cf803_u32, 0x1ec0_u16, 0x4c8d_u16, StaticArray[0xb3_u8, 0xca_u8, 0xf1_u8, 0x8e_u8, 0x27_u8, 0x28_u8, 0x20_u8, 0x74_u8])
+    getter lpVtbl : IWMPVideoRenderConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPVideoRenderConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6495,18 +6747,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPAudioRenderConfigVtable,
-    query_interface : Proc(IWMPAudioRenderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPAudioRenderConfig*, UInt32),
-    release : Proc(IWMPAudioRenderConfig*, UInt32),
-    get_audioOutputDevice : Proc(IWMPAudioRenderConfig*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_audioOutputDevice : Proc(IWMPAudioRenderConfig*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWMPAudioRenderConfigVtable
+    getter query_interface : Proc(IWMPAudioRenderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPAudioRenderConfig*, UInt32)
+    getter release : Proc(IWMPAudioRenderConfig*, UInt32)
+    getter get_audioOutputDevice : Proc(IWMPAudioRenderConfig*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_audioOutputDevice : Proc(IWMPAudioRenderConfig*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_audioOutputDevice, @put_audioOutputDevice)
+    end
+  end
 
   @[Extern]
-  record IWMPAudioRenderConfig, lpVtbl : IWMPAudioRenderConfigVtable* do
+  struct IWMPAudioRenderConfig
     GUID = LibC::GUID.new(0xe79c6349_u32, 0x5997_u16, 0x4ce4_u16, StaticArray[0x91_u8, 0x7c_u8, 0x22_u8, 0xa3_u8, 0x39_u8, 0x1e_u8, 0xc5_u8, 0x64_u8])
+    getter lpVtbl : IWMPAudioRenderConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPAudioRenderConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6526,18 +6782,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPRenderConfigVtable,
-    query_interface : Proc(IWMPRenderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPRenderConfig*, UInt32),
-    release : Proc(IWMPRenderConfig*, UInt32),
-    put_inProcOnly : Proc(IWMPRenderConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_inProcOnly : Proc(IWMPRenderConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPRenderConfigVtable
+    getter query_interface : Proc(IWMPRenderConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPRenderConfig*, UInt32)
+    getter release : Proc(IWMPRenderConfig*, UInt32)
+    getter put_inProcOnly : Proc(IWMPRenderConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_inProcOnly : Proc(IWMPRenderConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_inProcOnly, @get_inProcOnly)
+    end
+  end
 
   @[Extern]
-  record IWMPRenderConfig, lpVtbl : IWMPRenderConfigVtable* do
+  struct IWMPRenderConfig
     GUID = LibC::GUID.new(0x959506c1_u32, 0x314_u16, 0x4ec5_u16, StaticArray[0x9e_u8, 0x61_u8, 0x85_u8, 0x28_u8, 0xdb_u8, 0x5e_u8, 0x54_u8, 0x78_u8])
+    getter lpVtbl : IWMPRenderConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPRenderConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6557,18 +6817,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPServicesVtable,
-    query_interface : Proc(IWMPServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPServices*, UInt32),
-    release : Proc(IWMPServices*, UInt32),
-    get_stream_time : Proc(IWMPServices*, Int64*, Win32cr::Foundation::HRESULT),
-    get_stream_state : Proc(IWMPServices*, Win32cr::Media::MediaPlayer::WMPServices_StreamState*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPServicesVtable
+    getter query_interface : Proc(IWMPServices*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPServices*, UInt32)
+    getter release : Proc(IWMPServices*, UInt32)
+    getter get_stream_time : Proc(IWMPServices*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_stream_state : Proc(IWMPServices*, Win32cr::Media::MediaPlayer::WMPServices_StreamState*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_stream_time, @get_stream_state)
+    end
+  end
 
   @[Extern]
-  record IWMPServices, lpVtbl : IWMPServicesVtable* do
+  struct IWMPServices
     GUID = LibC::GUID.new(0xafb6b76b_u32, 0x1e20_u16, 0x4198_u16, StaticArray[0x83_u8, 0xb3_u8, 0x19_u8, 0x1d_u8, 0xb6_u8, 0xe0_u8, 0xb1_u8, 0x49_u8])
+    getter lpVtbl : IWMPServicesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPServices*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6588,18 +6852,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPMediaPluginRegistrarVtable,
-    query_interface : Proc(IWMPMediaPluginRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPMediaPluginRegistrar*, UInt32),
-    release : Proc(IWMPMediaPluginRegistrar*, UInt32),
-    wmp_register_player_plugin : Proc(IWMPMediaPluginRegistrar*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID, LibC::GUID, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    wmp_un_register_player_plugin : Proc(IWMPMediaPluginRegistrar*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IWMPMediaPluginRegistrarVtable
+    getter query_interface : Proc(IWMPMediaPluginRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPMediaPluginRegistrar*, UInt32)
+    getter release : Proc(IWMPMediaPluginRegistrar*, UInt32)
+    getter wmp_register_player_plugin : Proc(IWMPMediaPluginRegistrar*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, LibC::GUID, LibC::GUID, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter wmp_un_register_player_plugin : Proc(IWMPMediaPluginRegistrar*, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @wmp_register_player_plugin, @wmp_un_register_player_plugin)
+    end
+  end
 
   @[Extern]
-  record IWMPMediaPluginRegistrar, lpVtbl : IWMPMediaPluginRegistrarVtable* do
+  struct IWMPMediaPluginRegistrar
     GUID = LibC::GUID.new(0x68e27045_u32, 0x5bd_u16, 0x40b2_u16, StaticArray[0x97_u8, 0x20_u8, 0x23_u8, 0x8_u8, 0x8c_u8, 0x78_u8, 0xe3_u8, 0x90_u8])
+    getter lpVtbl : IWMPMediaPluginRegistrarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPMediaPluginRegistrar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6619,22 +6887,26 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPluginVtable,
-    query_interface : Proc(IWMPPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPlugin*, UInt32),
-    release : Proc(IWMPPlugin*, UInt32),
-    init : Proc(IWMPPlugin*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    shutdown : Proc(IWMPPlugin*, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IWMPPlugin*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IWMPPlugin*, UInt32*, Win32cr::Foundation::HRESULT),
-    advise_wmp_services : Proc(IWMPPlugin*, Void*, Win32cr::Foundation::HRESULT),
-    un_advise_wmp_services : Proc(IWMPPlugin*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPluginVtable
+    getter query_interface : Proc(IWMPPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPlugin*, UInt32)
+    getter release : Proc(IWMPPlugin*, UInt32)
+    getter init : Proc(IWMPPlugin*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter shutdown : Proc(IWMPPlugin*, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IWMPPlugin*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IWMPPlugin*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter advise_wmp_services : Proc(IWMPPlugin*, Void*, Win32cr::Foundation::HRESULT)
+    getter un_advise_wmp_services : Proc(IWMPPlugin*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init, @shutdown, @get_id, @get_caps, @advise_wmp_services, @un_advise_wmp_services)
+    end
+  end
 
   @[Extern]
-  record IWMPPlugin, lpVtbl : IWMPPluginVtable* do
+  struct IWMPPlugin
     GUID = LibC::GUID.new(0xf1392a70_u32, 0x24c_u16, 0x42bb_u16, StaticArray[0xa9_u8, 0x98_u8, 0x73_u8, 0xdf_u8, 0xdf_u8, 0xe7_u8, 0xd5_u8, 0xa7_u8])
+    getter lpVtbl : IWMPPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6666,18 +6938,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPluginEnableVtable,
-    query_interface : Proc(IWMPPluginEnable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPluginEnable*, UInt32),
-    release : Proc(IWMPPluginEnable*, UInt32),
-    set_enable : Proc(IWMPPluginEnable*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_enable : Proc(IWMPPluginEnable*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPluginEnableVtable
+    getter query_interface : Proc(IWMPPluginEnable*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPluginEnable*, UInt32)
+    getter release : Proc(IWMPPluginEnable*, UInt32)
+    getter set_enable : Proc(IWMPPluginEnable*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_enable : Proc(IWMPPluginEnable*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_enable, @get_enable)
+    end
+  end
 
   @[Extern]
-  record IWMPPluginEnable, lpVtbl : IWMPPluginEnableVtable* do
+  struct IWMPPluginEnable
     GUID = LibC::GUID.new(0x5fca444c_u32, 0x7ad1_u16, 0x479d_u16, StaticArray[0xa4_u8, 0xef_u8, 0x40_u8, 0x56_u8, 0x6a_u8, 0x53_u8, 0x9_u8, 0xd6_u8])
+    getter lpVtbl : IWMPPluginEnableVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPluginEnable*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6697,19 +6973,23 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPGraphCreationVtable,
-    query_interface : Proc(IWMPGraphCreation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPGraphCreation*, UInt32),
-    release : Proc(IWMPGraphCreation*, UInt32),
-    graph_creation_pre_render : Proc(IWMPGraphCreation*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    graph_creation_post_render : Proc(IWMPGraphCreation*, Void*, Win32cr::Foundation::HRESULT),
-    get_graph_creation_flags : Proc(IWMPGraphCreation*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPGraphCreationVtable
+    getter query_interface : Proc(IWMPGraphCreation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPGraphCreation*, UInt32)
+    getter release : Proc(IWMPGraphCreation*, UInt32)
+    getter graph_creation_pre_render : Proc(IWMPGraphCreation*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter graph_creation_post_render : Proc(IWMPGraphCreation*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_graph_creation_flags : Proc(IWMPGraphCreation*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @graph_creation_pre_render, @graph_creation_post_render, @get_graph_creation_flags)
+    end
+  end
 
   @[Extern]
-  record IWMPGraphCreation, lpVtbl : IWMPGraphCreationVtable* do
+  struct IWMPGraphCreation
     GUID = LibC::GUID.new(0xbfb377e5_u32, 0xc594_u16, 0x4369_u16, StaticArray[0xa9_u8, 0x70_u8, 0xde_u8, 0x89_u8, 0x6d_u8, 0x5e_u8, 0xce_u8, 0x74_u8])
+    getter lpVtbl : IWMPGraphCreationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPGraphCreation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6732,18 +7012,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPConvertVtable,
-    query_interface : Proc(IWMPConvert*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPConvert*, UInt32),
-    release : Proc(IWMPConvert*, UInt32),
-    convert_file : Proc(IWMPConvert*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_error_url : Proc(IWMPConvert*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPConvertVtable
+    getter query_interface : Proc(IWMPConvert*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPConvert*, UInt32)
+    getter release : Proc(IWMPConvert*, UInt32)
+    getter convert_file : Proc(IWMPConvert*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_error_url : Proc(IWMPConvert*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @convert_file, @get_error_url)
+    end
+  end
 
   @[Extern]
-  record IWMPConvert, lpVtbl : IWMPConvertVtable* do
+  struct IWMPConvert
     GUID = LibC::GUID.new(0xd683162f_u32, 0x57d4_u16, 0x4108_u16, StaticArray[0x83_u8, 0x73_u8, 0x4a_u8, 0x96_u8, 0x76_u8, 0xd1_u8, 0xc2_u8, 0xe9_u8])
+    getter lpVtbl : IWMPConvertVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPConvert*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6763,17 +7047,21 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPTranscodePolicyVtable,
-    query_interface : Proc(IWMPTranscodePolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPTranscodePolicy*, UInt32),
-    release : Proc(IWMPTranscodePolicy*, UInt32),
-    allowTranscode : Proc(IWMPTranscodePolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPTranscodePolicyVtable
+    getter query_interface : Proc(IWMPTranscodePolicy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPTranscodePolicy*, UInt32)
+    getter release : Proc(IWMPTranscodePolicy*, UInt32)
+    getter allowTranscode : Proc(IWMPTranscodePolicy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @allowTranscode)
+    end
+  end
 
   @[Extern]
-  record IWMPTranscodePolicy, lpVtbl : IWMPTranscodePolicyVtable* do
+  struct IWMPTranscodePolicy
     GUID = LibC::GUID.new(0xb64cbac3_u32, 0x401c_u16, 0x4327_u16, StaticArray[0xa3_u8, 0xe8_u8, 0xb9_u8, 0xfe_u8, 0xb3_u8, 0xa8_u8, 0xc2_u8, 0x5c_u8])
+    getter lpVtbl : IWMPTranscodePolicyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPTranscodePolicy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6790,17 +7078,21 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPUserEventSinkVtable,
-    query_interface : Proc(IWMPUserEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPUserEventSink*, UInt32),
-    release : Proc(IWMPUserEventSink*, UInt32),
-    notify_user_event : Proc(IWMPUserEventSink*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IWMPUserEventSinkVtable
+    getter query_interface : Proc(IWMPUserEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPUserEventSink*, UInt32)
+    getter release : Proc(IWMPUserEventSink*, UInt32)
+    getter notify_user_event : Proc(IWMPUserEventSink*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify_user_event)
+    end
+  end
 
   @[Extern]
-  record IWMPUserEventSink, lpVtbl : IWMPUserEventSinkVtable* do
+  struct IWMPUserEventSink
     GUID = LibC::GUID.new(0xcfccfa72_u32, 0xc343_u16, 0x48c3_u16, StaticArray[0xa2_u8, 0xde_u8, 0xb7_u8, 0xa4_u8, 0x40_u8, 0x2e_u8, 0x39_u8, 0xf2_u8])
+    getter lpVtbl : IWMPUserEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPUserEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6817,32 +7109,36 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedsManagerVtable,
-    query_interface : Proc(IXFeedsManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeedsManager*, UInt32),
-    release : Proc(IXFeedsManager*, UInt32),
-    root_folder : Proc(IXFeedsManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_subscribed : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    exists_feed : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_feed : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_feed_by_url : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    exists_folder : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_folder : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    delete_feed : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    delete_folder : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    background_sync : Proc(IXFeedsManager*, Win32cr::Media::MediaPlayer::FEEDS_BACKGROUNDSYNC_ACTION, Win32cr::Foundation::HRESULT),
-    background_sync_status : Proc(IXFeedsManager*, Win32cr::Media::MediaPlayer::FEEDS_BACKGROUNDSYNC_STATUS*, Win32cr::Foundation::HRESULT),
-    default_interval : Proc(IXFeedsManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_default_interval : Proc(IXFeedsManager*, UInt32, Win32cr::Foundation::HRESULT),
-    async_sync_all : Proc(IXFeedsManager*, Win32cr::Foundation::HRESULT),
-    normalize : Proc(IXFeedsManager*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    item_count_limit : Proc(IXFeedsManager*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedsManagerVtable
+    getter query_interface : Proc(IXFeedsManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeedsManager*, UInt32)
+    getter release : Proc(IXFeedsManager*, UInt32)
+    getter root_folder : Proc(IXFeedsManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_subscribed : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter exists_feed : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_feed : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_feed_by_url : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter exists_folder : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_folder : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_feed : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter delete_folder : Proc(IXFeedsManager*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter background_sync : Proc(IXFeedsManager*, Win32cr::Media::MediaPlayer::FEEDS_BACKGROUNDSYNC_ACTION, Win32cr::Foundation::HRESULT)
+    getter background_sync_status : Proc(IXFeedsManager*, Win32cr::Media::MediaPlayer::FEEDS_BACKGROUNDSYNC_STATUS*, Win32cr::Foundation::HRESULT)
+    getter default_interval : Proc(IXFeedsManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_default_interval : Proc(IXFeedsManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter async_sync_all : Proc(IXFeedsManager*, Win32cr::Foundation::HRESULT)
+    getter normalize : Proc(IXFeedsManager*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter item_count_limit : Proc(IXFeedsManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @root_folder, @is_subscribed, @exists_feed, @get_feed, @get_feed_by_url, @exists_folder, @get_folder, @delete_feed, @delete_folder, @background_sync, @background_sync_status, @default_interval, @set_default_interval, @async_sync_all, @normalize, @item_count_limit)
+    end
+  end
 
   @[Extern]
-  record IXFeedsManager, lpVtbl : IXFeedsManagerVtable* do
+  struct IXFeedsManager
     GUID = LibC::GUID.new(0x5357e238_u32, 0xfb12_u16, 0x4aca_u16, StaticArray[0xa9_u8, 0x30_u8, 0xca_u8, 0xb7_u8, 0x83_u8, 0x2b_u8, 0x84_u8, 0xbf_u8])
+    getter lpVtbl : IXFeedsManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeedsManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6904,18 +7200,22 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedsEnumVtable,
-    query_interface : Proc(IXFeedsEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeedsEnum*, UInt32),
-    release : Proc(IXFeedsEnum*, UInt32),
-    count : Proc(IXFeedsEnum*, UInt32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IXFeedsEnum*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedsEnumVtable
+    getter query_interface : Proc(IXFeedsEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeedsEnum*, UInt32)
+    getter release : Proc(IXFeedsEnum*, UInt32)
+    getter count : Proc(IXFeedsEnum*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IXFeedsEnum*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @count, @item)
+    end
+  end
 
   @[Extern]
-  record IXFeedsEnum, lpVtbl : IXFeedsEnumVtable* do
+  struct IXFeedsEnum
     GUID = LibC::GUID.new(0xdc43a9d5_u32, 0x5015_u16, 0x4301_u16, StaticArray[0x8c_u8, 0x96_u8, 0xa4_u8, 0x74_u8, 0x34_u8, 0xb4_u8, 0xd6_u8, 0x58_u8])
+    getter lpVtbl : IXFeedsEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeedsEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6935,34 +7235,38 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedFolderVtable,
-    query_interface : Proc(IXFeedFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeedFolder*, UInt32),
-    release : Proc(IXFeedFolder*, UInt32),
-    feeds : Proc(IXFeedFolder*, Void**, Win32cr::Foundation::HRESULT),
-    subfolders : Proc(IXFeedFolder*, Void**, Win32cr::Foundation::HRESULT),
-    create_feed : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_subfolder : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    exists_feed : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    exists_subfolder : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_feed : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    get_subfolder : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IXFeedFolder*, Win32cr::Foundation::HRESULT),
-    name : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    path : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    parent : Proc(IXFeedFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_root : Proc(IXFeedFolder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_watcher : Proc(IXFeedFolder*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    total_unread_item_count : Proc(IXFeedFolder*, UInt32*, Win32cr::Foundation::HRESULT),
-    total_item_count : Proc(IXFeedFolder*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedFolderVtable
+    getter query_interface : Proc(IXFeedFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeedFolder*, UInt32)
+    getter release : Proc(IXFeedFolder*, UInt32)
+    getter feeds : Proc(IXFeedFolder*, Void**, Win32cr::Foundation::HRESULT)
+    getter subfolders : Proc(IXFeedFolder*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_feed : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_subfolder : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter exists_feed : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter exists_subfolder : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_feed : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_subfolder : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IXFeedFolder*, Win32cr::Foundation::HRESULT)
+    getter name : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter path : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IXFeedFolder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter parent : Proc(IXFeedFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_root : Proc(IXFeedFolder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_watcher : Proc(IXFeedFolder*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter total_unread_item_count : Proc(IXFeedFolder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter total_item_count : Proc(IXFeedFolder*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @feeds, @subfolders, @create_feed, @create_subfolder, @exists_feed, @exists_subfolder, @get_feed, @get_subfolder, @delete, @name, @rename, @path, @move, @parent, @is_root, @get_watcher, @total_unread_item_count, @total_item_count)
+    end
+  end
 
   @[Extern]
-  record IXFeedFolder, lpVtbl : IXFeedFolderVtable* do
+  struct IXFeedFolder
     GUID = LibC::GUID.new(0x4c963678_u32, 0x3a51_u16, 0x4b88_u16, StaticArray[0x85_u8, 0x31_u8, 0x98_u8, 0xb9_u8, 0xb_u8, 0x65_u8, 0x8_u8, 0xf2_u8])
+    getter lpVtbl : IXFeedFolderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeedFolder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7030,32 +7334,36 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedFolderEventsVtable,
-    query_interface : Proc(IXFeedFolderEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeedFolderEvents*, UInt32),
-    release : Proc(IXFeedFolderEvents*, UInt32),
-    error : Proc(IXFeedFolderEvents*, Win32cr::Foundation::HRESULT),
-    folder_added : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    folder_deleted : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    folder_renamed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    folder_moved_from : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    folder_moved_to : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    folder_item_count_changed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    feed_added : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_deleted : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_renamed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_url_changed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_moved_from : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_moved_to : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_downloading : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_download_completed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR, Win32cr::Foundation::HRESULT),
-    feed_item_count_changed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedFolderEventsVtable
+    getter query_interface : Proc(IXFeedFolderEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeedFolderEvents*, UInt32)
+    getter release : Proc(IXFeedFolderEvents*, UInt32)
+    getter error : Proc(IXFeedFolderEvents*, Win32cr::Foundation::HRESULT)
+    getter folder_added : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter folder_deleted : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter folder_renamed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter folder_moved_from : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter folder_moved_to : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter folder_item_count_changed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter feed_added : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_deleted : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_renamed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_url_changed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_moved_from : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_moved_to : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_downloading : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_download_completed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR, Win32cr::Foundation::HRESULT)
+    getter feed_item_count_changed : Proc(IXFeedFolderEvents*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @error, @folder_added, @folder_deleted, @folder_renamed, @folder_moved_from, @folder_moved_to, @folder_item_count_changed, @feed_added, @feed_deleted, @feed_renamed, @feed_url_changed, @feed_moved_from, @feed_moved_to, @feed_downloading, @feed_download_completed, @feed_item_count_changed)
+    end
+  end
 
   @[Extern]
-  record IXFeedFolderEvents, lpVtbl : IXFeedFolderEventsVtable* do
+  struct IXFeedFolderEvents
     GUID = LibC::GUID.new(0x7964b769_u32, 0x234a_u16, 0x4bb1_u16, StaticArray[0xa5_u8, 0xf4_u8, 0x90_u8, 0x45_u8, 0x4c_u8, 0x8a_u8, 0xd0_u8, 0x7e_u8])
+    getter lpVtbl : IXFeedFolderEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeedFolderEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7117,60 +7425,64 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedVtable,
-    query_interface : Proc(IXFeed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeed*, UInt32),
-    release : Proc(IXFeed*, UInt32),
-    xml : Proc(IXFeed*, UInt32, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_PROPERTY, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_ORDER, Win32cr::Media::MediaPlayer::FEEDS_XML_FILTER_FLAGS, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    name : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IXFeed*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    url : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_url : Proc(IXFeed*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    local_id : Proc(IXFeed*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    path : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IXFeed*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    parent : Proc(IXFeed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    last_write_time : Proc(IXFeed*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IXFeed*, Win32cr::Foundation::HRESULT),
-    download : Proc(IXFeed*, Win32cr::Foundation::HRESULT),
-    async_download : Proc(IXFeed*, Win32cr::Foundation::HRESULT),
-    cancel_async_download : Proc(IXFeed*, Win32cr::Foundation::HRESULT),
-    sync_setting : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING*, Win32cr::Foundation::HRESULT),
-    set_sync_setting : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING, Win32cr::Foundation::HRESULT),
-    interval : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_interval : Proc(IXFeed*, UInt32, Win32cr::Foundation::HRESULT),
-    last_download_time : Proc(IXFeed*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    local_enclosure_path : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    items : Proc(IXFeed*, Void**, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IXFeed*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    mark_all_items_read : Proc(IXFeed*, Win32cr::Foundation::HRESULT),
-    max_item_count : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_max_item_count : Proc(IXFeed*, UInt32, Win32cr::Foundation::HRESULT),
-    download_enclosures_automatically : Proc(IXFeed*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_download_enclosures_automatically : Proc(IXFeed*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    download_status : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT),
-    last_download_error : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT),
-    merge : Proc(IXFeed*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    download_url : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    title : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    description : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    link : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    image : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    last_build_date : Proc(IXFeed*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    pub_date : Proc(IXFeed*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    ttl : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT),
-    language : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    copyright : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_list : Proc(IXFeed*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_watcher : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    unread_item_count : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT),
-    item_count : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedVtable
+    getter query_interface : Proc(IXFeed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeed*, UInt32)
+    getter release : Proc(IXFeed*, UInt32)
+    getter xml : Proc(IXFeed*, UInt32, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_PROPERTY, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_ORDER, Win32cr::Media::MediaPlayer::FEEDS_XML_FILTER_FLAGS, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter name : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IXFeed*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter url : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_url : Proc(IXFeed*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter local_id : Proc(IXFeed*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter path : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IXFeed*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter parent : Proc(IXFeed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter last_write_time : Proc(IXFeed*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IXFeed*, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IXFeed*, Win32cr::Foundation::HRESULT)
+    getter async_download : Proc(IXFeed*, Win32cr::Foundation::HRESULT)
+    getter cancel_async_download : Proc(IXFeed*, Win32cr::Foundation::HRESULT)
+    getter sync_setting : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING*, Win32cr::Foundation::HRESULT)
+    getter set_sync_setting : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING, Win32cr::Foundation::HRESULT)
+    getter interval : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_interval : Proc(IXFeed*, UInt32, Win32cr::Foundation::HRESULT)
+    getter last_download_time : Proc(IXFeed*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter local_enclosure_path : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter items : Proc(IXFeed*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IXFeed*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter mark_all_items_read : Proc(IXFeed*, Win32cr::Foundation::HRESULT)
+    getter max_item_count : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_max_item_count : Proc(IXFeed*, UInt32, Win32cr::Foundation::HRESULT)
+    getter download_enclosures_automatically : Proc(IXFeed*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_download_enclosures_automatically : Proc(IXFeed*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter download_status : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter last_download_error : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IXFeed*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter download_url : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter title : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter description : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter link : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter image : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter last_build_date : Proc(IXFeed*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter pub_date : Proc(IXFeed*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter ttl : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter language : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter copyright : Proc(IXFeed*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_list : Proc(IXFeed*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_watcher : Proc(IXFeed*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter unread_item_count : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item_count : Proc(IXFeed*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @xml, @name, @rename, @url, @set_url, @local_id, @path, @move, @parent, @last_write_time, @delete, @download, @async_download, @cancel_async_download, @sync_setting, @set_sync_setting, @interval, @set_interval, @last_download_time, @local_enclosure_path, @items, @get_item, @mark_all_items_read, @max_item_count, @set_max_item_count, @download_enclosures_automatically, @set_download_enclosures_automatically, @download_status, @last_download_error, @merge, @download_url, @title, @description, @link, @image, @last_build_date, @pub_date, @ttl, @language, @copyright, @is_list, @get_watcher, @unread_item_count, @item_count)
+    end
+  end
 
   @[Extern]
-  record IXFeed, lpVtbl : IXFeedVtable* do
+  struct IXFeed
     GUID = LibC::GUID.new(0xa44179a4_u32, 0xe0f6_u16, 0x403b_u16, StaticArray[0xaf_u8, 0x8d_u8, 0xd0_u8, 0x80_u8, 0xf4_u8, 0x25_u8, 0xa4_u8, 0x51_u8])
+    getter lpVtbl : IXFeedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeed*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7316,66 +7628,70 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeed2Vtable,
-    query_interface : Proc(IXFeed2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeed2*, UInt32),
-    release : Proc(IXFeed2*, UInt32),
-    xml : Proc(IXFeed2*, UInt32, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_PROPERTY, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_ORDER, Win32cr::Media::MediaPlayer::FEEDS_XML_FILTER_FLAGS, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    name : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IXFeed2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    url : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_url : Proc(IXFeed2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    local_id : Proc(IXFeed2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    path : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IXFeed2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    parent : Proc(IXFeed2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    last_write_time : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IXFeed2*, Win32cr::Foundation::HRESULT),
-    download : Proc(IXFeed2*, Win32cr::Foundation::HRESULT),
-    async_download : Proc(IXFeed2*, Win32cr::Foundation::HRESULT),
-    cancel_async_download : Proc(IXFeed2*, Win32cr::Foundation::HRESULT),
-    sync_setting : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING*, Win32cr::Foundation::HRESULT),
-    set_sync_setting : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING, Win32cr::Foundation::HRESULT),
-    interval : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_interval : Proc(IXFeed2*, UInt32, Win32cr::Foundation::HRESULT),
-    last_download_time : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    local_enclosure_path : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    items : Proc(IXFeed2*, Void**, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IXFeed2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    mark_all_items_read : Proc(IXFeed2*, Win32cr::Foundation::HRESULT),
-    max_item_count : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_max_item_count : Proc(IXFeed2*, UInt32, Win32cr::Foundation::HRESULT),
-    download_enclosures_automatically : Proc(IXFeed2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_download_enclosures_automatically : Proc(IXFeed2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    download_status : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT),
-    last_download_error : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT),
-    merge : Proc(IXFeed2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    download_url : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    title : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    description : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    link : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    image : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    last_build_date : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    pub_date : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    ttl : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT),
-    language : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    copyright : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_list : Proc(IXFeed2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_watcher : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    unread_item_count : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT),
-    item_count : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item_by_effective_id : Proc(IXFeed2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    last_item_download_time : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    username : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    password : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IXFeed2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    clear_credentials : Proc(IXFeed2*, Win32cr::Foundation::HRESULT)
-
+  struct IXFeed2Vtable
+    getter query_interface : Proc(IXFeed2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeed2*, UInt32)
+    getter release : Proc(IXFeed2*, UInt32)
+    getter xml : Proc(IXFeed2*, UInt32, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_PROPERTY, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_ORDER, Win32cr::Media::MediaPlayer::FEEDS_XML_FILTER_FLAGS, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter name : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IXFeed2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter url : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_url : Proc(IXFeed2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter local_id : Proc(IXFeed2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter path : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IXFeed2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter parent : Proc(IXFeed2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter last_write_time : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IXFeed2*, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IXFeed2*, Win32cr::Foundation::HRESULT)
+    getter async_download : Proc(IXFeed2*, Win32cr::Foundation::HRESULT)
+    getter cancel_async_download : Proc(IXFeed2*, Win32cr::Foundation::HRESULT)
+    getter sync_setting : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING*, Win32cr::Foundation::HRESULT)
+    getter set_sync_setting : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING, Win32cr::Foundation::HRESULT)
+    getter interval : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_interval : Proc(IXFeed2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter last_download_time : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter local_enclosure_path : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter items : Proc(IXFeed2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IXFeed2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter mark_all_items_read : Proc(IXFeed2*, Win32cr::Foundation::HRESULT)
+    getter max_item_count : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_max_item_count : Proc(IXFeed2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter download_enclosures_automatically : Proc(IXFeed2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_download_enclosures_automatically : Proc(IXFeed2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter download_status : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter last_download_error : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IXFeed2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter download_url : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter title : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter description : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter link : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter image : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter last_build_date : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter pub_date : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter ttl : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter language : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter copyright : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_list : Proc(IXFeed2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_watcher : Proc(IXFeed2*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter unread_item_count : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter item_count : Proc(IXFeed2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item_by_effective_id : Proc(IXFeed2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter last_item_download_time : Proc(IXFeed2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter username : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter password : Proc(IXFeed2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IXFeed2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter clear_credentials : Proc(IXFeed2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @xml, @name, @rename, @url, @set_url, @local_id, @path, @move, @parent, @last_write_time, @delete, @download, @async_download, @cancel_async_download, @sync_setting, @set_sync_setting, @interval, @set_interval, @last_download_time, @local_enclosure_path, @items, @get_item, @mark_all_items_read, @max_item_count, @set_max_item_count, @download_enclosures_automatically, @set_download_enclosures_automatically, @download_status, @last_download_error, @merge, @download_url, @title, @description, @link, @image, @last_build_date, @pub_date, @ttl, @language, @copyright, @is_list, @get_watcher, @unread_item_count, @item_count, @get_item_by_effective_id, @last_item_download_time, @username, @password, @set_credentials, @clear_credentials)
+    end
+  end
 
   @[Extern]
-  record IXFeed2, lpVtbl : IXFeed2Vtable* do
+  struct IXFeed2
     GUID = LibC::GUID.new(0xce528e77_u32, 0x3716_u16, 0x4eb7_u16, StaticArray[0x95_u8, 0x6d_u8, 0xf5_u8, 0xe3_u8, 0x75_u8, 0x2_u8, 0xe1_u8, 0x2a_u8])
+    getter lpVtbl : IXFeed2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeed2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7539,24 +7855,28 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedEventsVtable,
-    query_interface : Proc(IXFeedEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeedEvents*, UInt32),
-    release : Proc(IXFeedEvents*, UInt32),
-    error : Proc(IXFeedEvents*, Win32cr::Foundation::HRESULT),
-    feed_deleted : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_renamed : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_url_changed : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_moved : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_downloading : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    feed_download_completed : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR, Win32cr::Foundation::HRESULT),
-    feed_item_count_changed : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedEventsVtable
+    getter query_interface : Proc(IXFeedEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeedEvents*, UInt32)
+    getter release : Proc(IXFeedEvents*, UInt32)
+    getter error : Proc(IXFeedEvents*, Win32cr::Foundation::HRESULT)
+    getter feed_deleted : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_renamed : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_url_changed : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_moved : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_downloading : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter feed_download_completed : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR, Win32cr::Foundation::HRESULT)
+    getter feed_item_count_changed : Proc(IXFeedEvents*, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @error, @feed_deleted, @feed_renamed, @feed_url_changed, @feed_moved, @feed_downloading, @feed_download_completed, @feed_item_count_changed)
+    end
+  end
 
   @[Extern]
-  record IXFeedEvents, lpVtbl : IXFeedEventsVtable* do
+  struct IXFeedEvents
     GUID = LibC::GUID.new(0x1630852e_u32, 0x1263_u16, 0x465b_u16, StaticArray[0x98_u8, 0xe5_u8, 0xfe_u8, 0x60_u8, 0xff_u8, 0xec_u8, 0x4a_u8, 0xc2_u8])
+    getter lpVtbl : IXFeedEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeedEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7594,33 +7914,37 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedItemVtable,
-    query_interface : Proc(IXFeedItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeedItem*, UInt32),
-    release : Proc(IXFeedItem*, UInt32),
-    xml : Proc(IXFeedItem*, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    title : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    link : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    guid : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    description : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    pub_date : Proc(IXFeedItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    comments : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    author : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enclosure : Proc(IXFeedItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_read : Proc(IXFeedItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_read : Proc(IXFeedItem*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    local_id : Proc(IXFeedItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    parent : Proc(IXFeedItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IXFeedItem*, Win32cr::Foundation::HRESULT),
-    download_url : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    last_download_time : Proc(IXFeedItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    modified : Proc(IXFeedItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedItemVtable
+    getter query_interface : Proc(IXFeedItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeedItem*, UInt32)
+    getter release : Proc(IXFeedItem*, UInt32)
+    getter xml : Proc(IXFeedItem*, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter title : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter link : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter guid : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter description : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter pub_date : Proc(IXFeedItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter comments : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter author : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enclosure : Proc(IXFeedItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_read : Proc(IXFeedItem*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_read : Proc(IXFeedItem*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter local_id : Proc(IXFeedItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter parent : Proc(IXFeedItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IXFeedItem*, Win32cr::Foundation::HRESULT)
+    getter download_url : Proc(IXFeedItem*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter last_download_time : Proc(IXFeedItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter modified : Proc(IXFeedItem*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @xml, @title, @link, @guid, @description, @pub_date, @comments, @author, @enclosure, @is_read, @set_is_read, @local_id, @parent, @delete, @download_url, @last_download_time, @modified)
+    end
+  end
 
   @[Extern]
-  record IXFeedItem, lpVtbl : IXFeedItemVtable* do
+  struct IXFeedItem
     GUID = LibC::GUID.new(0xe757b2f5_u32, 0xe73e_u16, 0x434e_u16, StaticArray[0xa1_u8, 0xbf_u8, 0x2b_u8, 0xd7_u8, 0xc3_u8, 0xe6_u8, 0xf_u8, 0xcb_u8])
+    getter lpVtbl : IXFeedItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeedItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7685,34 +8009,38 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedItem2Vtable,
-    query_interface : Proc(IXFeedItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeedItem2*, UInt32),
-    release : Proc(IXFeedItem2*, UInt32),
-    xml : Proc(IXFeedItem2*, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    title : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    link : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    guid : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    description : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    pub_date : Proc(IXFeedItem2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    comments : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    author : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    enclosure : Proc(IXFeedItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    is_read : Proc(IXFeedItem2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_is_read : Proc(IXFeedItem2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    local_id : Proc(IXFeedItem2*, UInt32*, Win32cr::Foundation::HRESULT),
-    parent : Proc(IXFeedItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IXFeedItem2*, Win32cr::Foundation::HRESULT),
-    download_url : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    last_download_time : Proc(IXFeedItem2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    modified : Proc(IXFeedItem2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    effective_id : Proc(IXFeedItem2*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedItem2Vtable
+    getter query_interface : Proc(IXFeedItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeedItem2*, UInt32)
+    getter release : Proc(IXFeedItem2*, UInt32)
+    getter xml : Proc(IXFeedItem2*, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter title : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter link : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter guid : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter description : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter pub_date : Proc(IXFeedItem2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter comments : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter author : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter enclosure : Proc(IXFeedItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_read : Proc(IXFeedItem2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_is_read : Proc(IXFeedItem2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter local_id : Proc(IXFeedItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter parent : Proc(IXFeedItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IXFeedItem2*, Win32cr::Foundation::HRESULT)
+    getter download_url : Proc(IXFeedItem2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter last_download_time : Proc(IXFeedItem2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter modified : Proc(IXFeedItem2*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter effective_id : Proc(IXFeedItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @xml, @title, @link, @guid, @description, @pub_date, @comments, @author, @enclosure, @is_read, @set_is_read, @local_id, @parent, @delete, @download_url, @last_download_time, @modified, @effective_id)
+    end
+  end
 
   @[Extern]
-  record IXFeedItem2, lpVtbl : IXFeedItem2Vtable* do
+  struct IXFeedItem2
     GUID = LibC::GUID.new(0x6cda2dc7_u32, 0x9013_u16, 0x4522_u16, StaticArray[0x99_u8, 0x70_u8, 0x2a_u8, 0x9d_u8, 0xd9_u8, 0xea_u8, 0xd5_u8, 0xa3_u8])
+    getter lpVtbl : IXFeedItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeedItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7780,29 +8108,33 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IXFeedEnclosureVtable,
-    query_interface : Proc(IXFeedEnclosure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IXFeedEnclosure*, UInt32),
-    release : Proc(IXFeedEnclosure*, UInt32),
-    url : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    type__ : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    length : Proc(IXFeedEnclosure*, UInt32*, Win32cr::Foundation::HRESULT),
-    async_download : Proc(IXFeedEnclosure*, Win32cr::Foundation::HRESULT),
-    cancel_async_download : Proc(IXFeedEnclosure*, Win32cr::Foundation::HRESULT),
-    download_status : Proc(IXFeedEnclosure*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT),
-    last_download_error : Proc(IXFeedEnclosure*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT),
-    local_path : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    parent : Proc(IXFeedEnclosure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    download_url : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    download_mime_type : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    remove_file : Proc(IXFeedEnclosure*, Win32cr::Foundation::HRESULT),
-    set_file : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IXFeedEnclosureVtable
+    getter query_interface : Proc(IXFeedEnclosure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IXFeedEnclosure*, UInt32)
+    getter release : Proc(IXFeedEnclosure*, UInt32)
+    getter url : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter type__ : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter length : Proc(IXFeedEnclosure*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter async_download : Proc(IXFeedEnclosure*, Win32cr::Foundation::HRESULT)
+    getter cancel_async_download : Proc(IXFeedEnclosure*, Win32cr::Foundation::HRESULT)
+    getter download_status : Proc(IXFeedEnclosure*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter last_download_error : Proc(IXFeedEnclosure*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT)
+    getter local_path : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter parent : Proc(IXFeedEnclosure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter download_url : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter download_mime_type : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter remove_file : Proc(IXFeedEnclosure*, Win32cr::Foundation::HRESULT)
+    getter set_file : Proc(IXFeedEnclosure*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @url, @type__, @length, @async_download, @cancel_async_download, @download_status, @last_download_error, @local_path, @parent, @download_url, @download_mime_type, @remove_file, @set_file)
+    end
+  end
 
   @[Extern]
-  record IXFeedEnclosure, lpVtbl : IXFeedEnclosureVtable* do
+  struct IXFeedEnclosure
     GUID = LibC::GUID.new(0xbfbfb953_u32, 0x644f_u16, 0x4792_u16, StaticArray[0xb6_u8, 0x9c_u8, 0xdf_u8, 0xac_u8, 0xa4_u8, 0xcb_u8, 0xf8_u8, 0x9a_u8])
+    getter lpVtbl : IXFeedEnclosureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IXFeedEnclosure*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7855,36 +8187,40 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedsManagerVtable,
-    query_interface : Proc(IFeedsManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeedsManager*, UInt32),
-    release : Proc(IFeedsManager*, UInt32),
-    get_type_info_count : Proc(IFeedsManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeedsManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeedsManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeedsManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RootFolder : Proc(IFeedsManager*, Void**, Win32cr::Foundation::HRESULT),
-    is_subscribed : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    exists_feed : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_feed : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_feed_by_url : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    exists_folder : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_folder : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete_feed : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    delete_folder : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    background_sync : Proc(IFeedsManager*, Win32cr::Media::MediaPlayer::FEEDS_BACKGROUNDSYNC_ACTION, Win32cr::Foundation::HRESULT),
-    get_BackgroundSyncStatus : Proc(IFeedsManager*, Win32cr::Media::MediaPlayer::FEEDS_BACKGROUNDSYNC_STATUS*, Win32cr::Foundation::HRESULT),
-    get_DefaultInterval : Proc(IFeedsManager*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DefaultInterval : Proc(IFeedsManager*, Int32, Win32cr::Foundation::HRESULT),
-    async_sync_all : Proc(IFeedsManager*, Win32cr::Foundation::HRESULT),
-    normalize : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ItemCountLimit : Proc(IFeedsManager*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFeedsManagerVtable
+    getter query_interface : Proc(IFeedsManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeedsManager*, UInt32)
+    getter release : Proc(IFeedsManager*, UInt32)
+    getter get_type_info_count : Proc(IFeedsManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeedsManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeedsManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeedsManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RootFolder : Proc(IFeedsManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_subscribed : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter exists_feed : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_feed : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_feed_by_url : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter exists_folder : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_folder : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_feed : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter delete_folder : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter background_sync : Proc(IFeedsManager*, Win32cr::Media::MediaPlayer::FEEDS_BACKGROUNDSYNC_ACTION, Win32cr::Foundation::HRESULT)
+    getter get_BackgroundSyncStatus : Proc(IFeedsManager*, Win32cr::Media::MediaPlayer::FEEDS_BACKGROUNDSYNC_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultInterval : Proc(IFeedsManager*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultInterval : Proc(IFeedsManager*, Int32, Win32cr::Foundation::HRESULT)
+    getter async_sync_all : Proc(IFeedsManager*, Win32cr::Foundation::HRESULT)
+    getter normalize : Proc(IFeedsManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ItemCountLimit : Proc(IFeedsManager*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RootFolder, @is_subscribed, @exists_feed, @get_feed, @get_feed_by_url, @exists_folder, @get_folder, @delete_feed, @delete_folder, @background_sync, @get_BackgroundSyncStatus, @get_DefaultInterval, @put_DefaultInterval, @async_sync_all, @normalize, @get_ItemCountLimit)
+    end
+  end
 
   @[Extern]
-  record IFeedsManager, lpVtbl : IFeedsManagerVtable* do
+  struct IFeedsManager
     GUID = LibC::GUID.new(0xa74029cc_u32, 0x1f1a_u16, 0x4906_u16, StaticArray[0x88_u8, 0xf0_u8, 0x81_u8, 0x6_u8, 0x38_u8, 0xd8_u8, 0x65_u8, 0x91_u8])
+    getter lpVtbl : IFeedsManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeedsManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7958,23 +8294,27 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedsEnumVtable,
-    query_interface : Proc(IFeedsEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeedsEnum*, UInt32),
-    release : Proc(IFeedsEnum*, UInt32),
-    get_type_info_count : Proc(IFeedsEnum*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeedsEnum*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeedsEnum*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeedsEnum*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IFeedsEnum*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IFeedsEnum*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IFeedsEnum*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFeedsEnumVtable
+    getter query_interface : Proc(IFeedsEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeedsEnum*, UInt32)
+    getter release : Proc(IFeedsEnum*, UInt32)
+    getter get_type_info_count : Proc(IFeedsEnum*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeedsEnum*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeedsEnum*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeedsEnum*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IFeedsEnum*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IFeedsEnum*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IFeedsEnum*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IFeedsEnum, lpVtbl : IFeedsEnumVtable* do
+  struct IFeedsEnum
     GUID = LibC::GUID.new(0xe3cd0028_u32, 0x2eed_u16, 0x4c60_u16, StaticArray[0x8f_u8, 0xae_u8, 0xa3_u8, 0x22_u8, 0x53_u8, 0x9_u8, 0xa8_u8, 0x36_u8])
+    getter lpVtbl : IFeedsEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeedsEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8009,38 +8349,42 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedFolderVtable,
-    query_interface : Proc(IFeedFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeedFolder*, UInt32),
-    release : Proc(IFeedFolder*, UInt32),
-    get_type_info_count : Proc(IFeedFolder*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeedFolder*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeedFolder*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeedFolder*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Feeds : Proc(IFeedFolder*, Void**, Win32cr::Foundation::HRESULT),
-    get_Subfolders : Proc(IFeedFolder*, Void**, Win32cr::Foundation::HRESULT),
-    create_feed : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    create_subfolder : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    exists_feed : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_feed : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    exists_subfolder : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_subfolder : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFeedFolder*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFeedFolder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IFeedFolder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IFeedFolder*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsRoot : Proc(IFeedFolder*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_TotalUnreadItemCount : Proc(IFeedFolder*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalItemCount : Proc(IFeedFolder*, Int32*, Win32cr::Foundation::HRESULT),
-    get_watcher : Proc(IFeedFolder*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFeedFolderVtable
+    getter query_interface : Proc(IFeedFolder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeedFolder*, UInt32)
+    getter release : Proc(IFeedFolder*, UInt32)
+    getter get_type_info_count : Proc(IFeedFolder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeedFolder*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeedFolder*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeedFolder*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Feeds : Proc(IFeedFolder*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Subfolders : Proc(IFeedFolder*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_feed : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter create_subfolder : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter exists_feed : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_feed : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter exists_subfolder : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_subfolder : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFeedFolder*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFeedFolder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IFeedFolder*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IFeedFolder*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IFeedFolder*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsRoot : Proc(IFeedFolder*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_TotalUnreadItemCount : Proc(IFeedFolder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalItemCount : Proc(IFeedFolder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_watcher : Proc(IFeedFolder*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Feeds, @get_Subfolders, @create_feed, @create_subfolder, @exists_feed, @get_feed, @exists_subfolder, @get_subfolder, @delete, @get_Name, @rename, @get_Path, @move, @get_Parent, @get_IsRoot, @get_TotalUnreadItemCount, @get_TotalItemCount, @get_watcher)
+    end
+  end
 
   @[Extern]
-  record IFeedFolder, lpVtbl : IFeedFolderVtable* do
+  struct IFeedFolder
     GUID = LibC::GUID.new(0x81f04ad1_u32, 0x4194_u16, 0x4d7d_u16, StaticArray[0x86_u8, 0xd6_u8, 0x11_u8, 0x81_u8, 0x3c_u8, 0xec_u8, 0x16_u8, 0x3c_u8])
+    getter lpVtbl : IFeedFolderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeedFolder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8120,36 +8464,40 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedFolderEventsVtable,
-    query_interface : Proc(IFeedFolderEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeedFolderEvents*, UInt32),
-    release : Proc(IFeedFolderEvents*, UInt32),
-    get_type_info_count : Proc(IFeedFolderEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeedFolderEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeedFolderEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeedFolderEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    error : Proc(IFeedFolderEvents*, Win32cr::Foundation::HRESULT),
-    folder_added : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    folder_deleted : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    folder_renamed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    folder_moved_from : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    folder_moved_to : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    folder_item_count_changed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT),
-    feed_added : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_deleted : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_renamed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_url_changed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_moved_from : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_moved_to : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_downloading : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_download_completed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR, Win32cr::Foundation::HRESULT),
-    feed_item_count_changed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IFeedFolderEventsVtable
+    getter query_interface : Proc(IFeedFolderEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeedFolderEvents*, UInt32)
+    getter release : Proc(IFeedFolderEvents*, UInt32)
+    getter get_type_info_count : Proc(IFeedFolderEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeedFolderEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeedFolderEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeedFolderEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter error : Proc(IFeedFolderEvents*, Win32cr::Foundation::HRESULT)
+    getter folder_added : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter folder_deleted : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter folder_renamed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter folder_moved_from : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter folder_moved_to : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter folder_item_count_changed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter feed_added : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_deleted : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_renamed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_url_changed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_moved_from : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_moved_to : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_downloading : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_download_completed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR, Win32cr::Foundation::HRESULT)
+    getter feed_item_count_changed : Proc(IFeedFolderEvents*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @error, @folder_added, @folder_deleted, @folder_renamed, @folder_moved_from, @folder_moved_to, @folder_item_count_changed, @feed_added, @feed_deleted, @feed_renamed, @feed_url_changed, @feed_moved_from, @feed_moved_to, @feed_downloading, @feed_download_completed, @feed_item_count_changed)
+    end
+  end
 
   @[Extern]
-  record IFeedFolderEvents, lpVtbl : IFeedFolderEventsVtable* do
+  struct IFeedFolderEvents
     GUID = LibC::GUID.new(0x20a59fa6_u32, 0xa844_u16, 0x4630_u16, StaticArray[0x9e_u8, 0x98_u8, 0x17_u8, 0x5f_u8, 0x70_u8, 0xb4_u8, 0xd5_u8, 0x5b_u8])
+    getter lpVtbl : IFeedFolderEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeedFolderEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8223,64 +8571,68 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedVtable,
-    query_interface : Proc(IFeed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeed*, UInt32),
-    release : Proc(IFeed*, UInt32),
-    get_type_info_count : Proc(IFeed*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeed*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeed*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeed*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    xml : Proc(IFeed*, Int32, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_PROPERTY, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_ORDER, Win32cr::Media::MediaPlayer::FEEDS_XML_FILTER_FLAGS, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IFeed*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Url : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Url : Proc(IFeed*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalId : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IFeed*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IFeed*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastWriteTime : Proc(IFeed*, Float64*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFeed*, Win32cr::Foundation::HRESULT),
-    download : Proc(IFeed*, Win32cr::Foundation::HRESULT),
-    async_download : Proc(IFeed*, Win32cr::Foundation::HRESULT),
-    cancel_async_download : Proc(IFeed*, Win32cr::Foundation::HRESULT),
-    get_SyncSetting : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING*, Win32cr::Foundation::HRESULT),
-    put_SyncSetting : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING, Win32cr::Foundation::HRESULT),
-    get_Interval : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Interval : Proc(IFeed*, Int32, Win32cr::Foundation::HRESULT),
-    get_LastDownloadTime : Proc(IFeed*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LocalEnclosurePath : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Items : Proc(IFeed*, Void**, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IFeed*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Link : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LastBuildDate : Proc(IFeed*, Float64*, Win32cr::Foundation::HRESULT),
-    get_PubDate : Proc(IFeed*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Ttl : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Language : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Copyright : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MaxItemCount : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxItemCount : Proc(IFeed*, Int32, Win32cr::Foundation::HRESULT),
-    get_DownloadEnclosuresAutomatically : Proc(IFeed*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DownloadEnclosuresAutomatically : Proc(IFeed*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadStatus : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT),
-    get_LastDownloadError : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT),
-    merge : Proc(IFeed*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DownloadUrl : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsList : Proc(IFeed*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    mark_all_items_read : Proc(IFeed*, Win32cr::Foundation::HRESULT),
-    get_watcher : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, Void**, Win32cr::Foundation::HRESULT),
-    get_UnreadItemCount : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ItemCount : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFeedVtable
+    getter query_interface : Proc(IFeed*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeed*, UInt32)
+    getter release : Proc(IFeed*, UInt32)
+    getter get_type_info_count : Proc(IFeed*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeed*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeed*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeed*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter xml : Proc(IFeed*, Int32, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_PROPERTY, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_ORDER, Win32cr::Media::MediaPlayer::FEEDS_XML_FILTER_FLAGS, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IFeed*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Url : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Url : Proc(IFeed*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalId : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IFeed*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IFeed*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastWriteTime : Proc(IFeed*, Float64*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFeed*, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IFeed*, Win32cr::Foundation::HRESULT)
+    getter async_download : Proc(IFeed*, Win32cr::Foundation::HRESULT)
+    getter cancel_async_download : Proc(IFeed*, Win32cr::Foundation::HRESULT)
+    getter get_SyncSetting : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING*, Win32cr::Foundation::HRESULT)
+    getter put_SyncSetting : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING, Win32cr::Foundation::HRESULT)
+    getter get_Interval : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Interval : Proc(IFeed*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LastDownloadTime : Proc(IFeed*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LocalEnclosurePath : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Items : Proc(IFeed*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IFeed*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Link : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LastBuildDate : Proc(IFeed*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_PubDate : Proc(IFeed*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Ttl : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Language : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Copyright : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MaxItemCount : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxItemCount : Proc(IFeed*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DownloadEnclosuresAutomatically : Proc(IFeed*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DownloadEnclosuresAutomatically : Proc(IFeed*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadStatus : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_LastDownloadError : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IFeed*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DownloadUrl : Proc(IFeed*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsList : Proc(IFeed*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter mark_all_items_read : Proc(IFeed*, Win32cr::Foundation::HRESULT)
+    getter get_watcher : Proc(IFeed*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UnreadItemCount : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ItemCount : Proc(IFeed*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @xml, @get_Name, @rename, @get_Url, @put_Url, @get_LocalId, @get_Path, @move, @get_Parent, @get_LastWriteTime, @delete, @download, @async_download, @cancel_async_download, @get_SyncSetting, @put_SyncSetting, @get_Interval, @put_Interval, @get_LastDownloadTime, @get_LocalEnclosurePath, @get_Items, @get_item, @get_Title, @get_Description, @get_Link, @get_Image, @get_LastBuildDate, @get_PubDate, @get_Ttl, @get_Language, @get_Copyright, @get_MaxItemCount, @put_MaxItemCount, @get_DownloadEnclosuresAutomatically, @put_DownloadEnclosuresAutomatically, @get_DownloadStatus, @get_LastDownloadError, @merge, @get_DownloadUrl, @get_IsList, @mark_all_items_read, @get_watcher, @get_UnreadItemCount, @get_ItemCount)
+    end
+  end
 
   @[Extern]
-  record IFeed, lpVtbl : IFeedVtable* do
+  struct IFeed
     GUID = LibC::GUID.new(0xf7f915d8_u32, 0x2ede_u16, 0x42bc_u16, StaticArray[0x98_u8, 0xe7_u8, 0xa5_u8, 0xd0_u8, 0x50_u8, 0x63_u8, 0xa7_u8, 0x57_u8])
+    getter lpVtbl : IFeedVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeed*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8438,70 +8790,74 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeed2Vtable,
-    query_interface : Proc(IFeed2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeed2*, UInt32),
-    release : Proc(IFeed2*, UInt32),
-    get_type_info_count : Proc(IFeed2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeed2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeed2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeed2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    xml : Proc(IFeed2*, Int32, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_PROPERTY, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_ORDER, Win32cr::Media::MediaPlayer::FEEDS_XML_FILTER_FLAGS, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    rename : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Url : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Url : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_LocalId : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Path : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    move : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IFeed2*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastWriteTime : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFeed2*, Win32cr::Foundation::HRESULT),
-    download : Proc(IFeed2*, Win32cr::Foundation::HRESULT),
-    async_download : Proc(IFeed2*, Win32cr::Foundation::HRESULT),
-    cancel_async_download : Proc(IFeed2*, Win32cr::Foundation::HRESULT),
-    get_SyncSetting : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING*, Win32cr::Foundation::HRESULT),
-    put_SyncSetting : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING, Win32cr::Foundation::HRESULT),
-    get_Interval : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Interval : Proc(IFeed2*, Int32, Win32cr::Foundation::HRESULT),
-    get_LastDownloadTime : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_LocalEnclosurePath : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Items : Proc(IFeed2*, Void**, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IFeed2*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Link : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LastBuildDate : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_PubDate : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Ttl : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Language : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Copyright : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MaxItemCount : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_MaxItemCount : Proc(IFeed2*, Int32, Win32cr::Foundation::HRESULT),
-    get_DownloadEnclosuresAutomatically : Proc(IFeed2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_DownloadEnclosuresAutomatically : Proc(IFeed2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadStatus : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT),
-    get_LastDownloadError : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT),
-    merge : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_DownloadUrl : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsList : Proc(IFeed2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    mark_all_items_read : Proc(IFeed2*, Win32cr::Foundation::HRESULT),
-    get_watcher : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, Void**, Win32cr::Foundation::HRESULT),
-    get_UnreadItemCount : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ItemCount : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_item_by_effective_id : Proc(IFeed2*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_LastItemDownloadTime : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Username : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Password : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_credentials : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    clear_credentials : Proc(IFeed2*, Win32cr::Foundation::HRESULT)
-
+  struct IFeed2Vtable
+    getter query_interface : Proc(IFeed2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeed2*, UInt32)
+    getter release : Proc(IFeed2*, UInt32)
+    getter get_type_info_count : Proc(IFeed2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeed2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeed2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeed2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter xml : Proc(IFeed2*, Int32, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_PROPERTY, Win32cr::Media::MediaPlayer::FEEDS_XML_SORT_ORDER, Win32cr::Media::MediaPlayer::FEEDS_XML_FILTER_FLAGS, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter rename : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Url : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Url : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_LocalId : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Path : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter move : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IFeed2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastWriteTime : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFeed2*, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IFeed2*, Win32cr::Foundation::HRESULT)
+    getter async_download : Proc(IFeed2*, Win32cr::Foundation::HRESULT)
+    getter cancel_async_download : Proc(IFeed2*, Win32cr::Foundation::HRESULT)
+    getter get_SyncSetting : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING*, Win32cr::Foundation::HRESULT)
+    getter put_SyncSetting : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_SYNC_SETTING, Win32cr::Foundation::HRESULT)
+    getter get_Interval : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Interval : Proc(IFeed2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LastDownloadTime : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_LocalEnclosurePath : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Items : Proc(IFeed2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IFeed2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Link : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LastBuildDate : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_PubDate : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Ttl : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Language : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Copyright : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MaxItemCount : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_MaxItemCount : Proc(IFeed2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DownloadEnclosuresAutomatically : Proc(IFeed2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_DownloadEnclosuresAutomatically : Proc(IFeed2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadStatus : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_LastDownloadError : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT)
+    getter merge : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_DownloadUrl : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsList : Proc(IFeed2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter mark_all_items_read : Proc(IFeed2*, Win32cr::Foundation::HRESULT)
+    getter get_watcher : Proc(IFeed2*, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_SCOPE, Win32cr::Media::MediaPlayer::FEEDS_EVENTS_MASK, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UnreadItemCount : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ItemCount : Proc(IFeed2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_item_by_effective_id : Proc(IFeed2*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastItemDownloadTime : Proc(IFeed2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Username : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Password : Proc(IFeed2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_credentials : Proc(IFeed2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter clear_credentials : Proc(IFeed2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @xml, @get_Name, @rename, @get_Url, @put_Url, @get_LocalId, @get_Path, @move, @get_Parent, @get_LastWriteTime, @delete, @download, @async_download, @cancel_async_download, @get_SyncSetting, @put_SyncSetting, @get_Interval, @put_Interval, @get_LastDownloadTime, @get_LocalEnclosurePath, @get_Items, @get_item, @get_Title, @get_Description, @get_Link, @get_Image, @get_LastBuildDate, @get_PubDate, @get_Ttl, @get_Language, @get_Copyright, @get_MaxItemCount, @put_MaxItemCount, @get_DownloadEnclosuresAutomatically, @put_DownloadEnclosuresAutomatically, @get_DownloadStatus, @get_LastDownloadError, @merge, @get_DownloadUrl, @get_IsList, @mark_all_items_read, @get_watcher, @get_UnreadItemCount, @get_ItemCount, @get_item_by_effective_id, @get_LastItemDownloadTime, @get_Username, @get_Password, @set_credentials, @clear_credentials)
+    end
+  end
 
   @[Extern]
-  record IFeed2, lpVtbl : IFeed2Vtable* do
+  struct IFeed2
     GUID = LibC::GUID.new(0x33f2ea09_u32, 0x1398_u16, 0x4ab9_u16, StaticArray[0xb6_u8, 0xa4_u8, 0xf9_u8, 0x4b_u8, 0x49_u8, 0xd0_u8, 0xa4_u8, 0x2e_u8])
+    getter lpVtbl : IFeed2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeed2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8677,28 +9033,32 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedEventsVtable,
-    query_interface : Proc(IFeedEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeedEvents*, UInt32),
-    release : Proc(IFeedEvents*, UInt32),
-    get_type_info_count : Proc(IFeedEvents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeedEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeedEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeedEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    error : Proc(IFeedEvents*, Win32cr::Foundation::HRESULT),
-    feed_deleted : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_renamed : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_url_changed : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_moved : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_downloading : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    feed_download_completed : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR, Win32cr::Foundation::HRESULT),
-    feed_item_count_changed : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IFeedEventsVtable
+    getter query_interface : Proc(IFeedEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeedEvents*, UInt32)
+    getter release : Proc(IFeedEvents*, UInt32)
+    getter get_type_info_count : Proc(IFeedEvents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeedEvents*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeedEvents*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeedEvents*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter error : Proc(IFeedEvents*, Win32cr::Foundation::HRESULT)
+    getter feed_deleted : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_renamed : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_url_changed : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_moved : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_downloading : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter feed_download_completed : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR, Win32cr::Foundation::HRESULT)
+    getter feed_item_count_changed : Proc(IFeedEvents*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @error, @feed_deleted, @feed_renamed, @feed_url_changed, @feed_moved, @feed_downloading, @feed_download_completed, @feed_item_count_changed)
+    end
+  end
 
   @[Extern]
-  record IFeedEvents, lpVtbl : IFeedEventsVtable* do
+  struct IFeedEvents
     GUID = LibC::GUID.new(0xabf35c99_u32, 0x681_u16, 0x47ea_u16, StaticArray[0x9a_u8, 0x8c_u8, 0x14_u8, 0x36_u8, 0xa3_u8, 0x75_u8, 0xa9_u8, 0x9e_u8])
+    getter lpVtbl : IFeedEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeedEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8748,37 +9108,41 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedItemVtable,
-    query_interface : Proc(IFeedItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeedItem*, UInt32),
-    release : Proc(IFeedItem*, UInt32),
-    get_type_info_count : Proc(IFeedItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeedItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeedItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeedItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    xml : Proc(IFeedItem*, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Link : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Guid : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PubDate : Proc(IFeedItem*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Comments : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Author : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Enclosure : Proc(IFeedItem*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsRead : Proc(IFeedItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsRead : Proc(IFeedItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LocalId : Proc(IFeedItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IFeedItem*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFeedItem*, Win32cr::Foundation::HRESULT),
-    get_DownloadUrl : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LastDownloadTime : Proc(IFeedItem*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Modified : Proc(IFeedItem*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IFeedItemVtable
+    getter query_interface : Proc(IFeedItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeedItem*, UInt32)
+    getter release : Proc(IFeedItem*, UInt32)
+    getter get_type_info_count : Proc(IFeedItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeedItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeedItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeedItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter xml : Proc(IFeedItem*, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Link : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Guid : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PubDate : Proc(IFeedItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Comments : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Author : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Enclosure : Proc(IFeedItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsRead : Proc(IFeedItem*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsRead : Proc(IFeedItem*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LocalId : Proc(IFeedItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IFeedItem*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFeedItem*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadUrl : Proc(IFeedItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LastDownloadTime : Proc(IFeedItem*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Modified : Proc(IFeedItem*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @xml, @get_Title, @get_Link, @get_Guid, @get_Description, @get_PubDate, @get_Comments, @get_Author, @get_Enclosure, @get_IsRead, @put_IsRead, @get_LocalId, @get_Parent, @delete, @get_DownloadUrl, @get_LastDownloadTime, @get_Modified)
+    end
+  end
 
   @[Extern]
-  record IFeedItem, lpVtbl : IFeedItemVtable* do
+  struct IFeedItem
     GUID = LibC::GUID.new(0xa1e6cad_u32, 0xa47_u16, 0x4da2_u16, StaticArray[0xa1_u8, 0x3d_u8, 0x5b_u8, 0xaa_u8, 0xa5_u8, 0xc8_u8, 0xbd_u8, 0x4f_u8])
+    getter lpVtbl : IFeedItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeedItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8855,38 +9219,42 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedItem2Vtable,
-    query_interface : Proc(IFeedItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeedItem2*, UInt32),
-    release : Proc(IFeedItem2*, UInt32),
-    get_type_info_count : Proc(IFeedItem2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeedItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeedItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeedItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    xml : Proc(IFeedItem2*, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Link : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Guid : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PubDate : Proc(IFeedItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Comments : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Author : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Enclosure : Proc(IFeedItem2*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsRead : Proc(IFeedItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsRead : Proc(IFeedItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_LocalId : Proc(IFeedItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IFeedItem2*, Void**, Win32cr::Foundation::HRESULT),
-    delete : Proc(IFeedItem2*, Win32cr::Foundation::HRESULT),
-    get_DownloadUrl : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LastDownloadTime : Proc(IFeedItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_Modified : Proc(IFeedItem2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_EffectiveId : Proc(IFeedItem2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFeedItem2Vtable
+    getter query_interface : Proc(IFeedItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeedItem2*, UInt32)
+    getter release : Proc(IFeedItem2*, UInt32)
+    getter get_type_info_count : Proc(IFeedItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeedItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeedItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeedItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter xml : Proc(IFeedItem2*, Win32cr::Media::MediaPlayer::FEEDS_XML_INCLUDE_FLAGS, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Link : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Guid : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PubDate : Proc(IFeedItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Comments : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Author : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Enclosure : Proc(IFeedItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsRead : Proc(IFeedItem2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsRead : Proc(IFeedItem2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_LocalId : Proc(IFeedItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IFeedItem2*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IFeedItem2*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadUrl : Proc(IFeedItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LastDownloadTime : Proc(IFeedItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_Modified : Proc(IFeedItem2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_EffectiveId : Proc(IFeedItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @xml, @get_Title, @get_Link, @get_Guid, @get_Description, @get_PubDate, @get_Comments, @get_Author, @get_Enclosure, @get_IsRead, @put_IsRead, @get_LocalId, @get_Parent, @delete, @get_DownloadUrl, @get_LastDownloadTime, @get_Modified, @get_EffectiveId)
+    end
+  end
 
   @[Extern]
-  record IFeedItem2, lpVtbl : IFeedItem2Vtable* do
+  struct IFeedItem2
     GUID = LibC::GUID.new(0x79ac9ef4_u32, 0xf9c1_u16, 0x4d2b_u16, StaticArray[0xa5_u8, 0xb_u8, 0xa7_u8, 0xff_u8, 0xba_u8, 0x4d_u8, 0xcf_u8, 0x37_u8])
+    getter lpVtbl : IFeedItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeedItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8966,33 +9334,37 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IFeedEnclosureVtable,
-    query_interface : Proc(IFeedEnclosure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFeedEnclosure*, UInt32),
-    release : Proc(IFeedEnclosure*, UInt32),
-    get_type_info_count : Proc(IFeedEnclosure*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFeedEnclosure*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFeedEnclosure*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFeedEnclosure*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Url : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Length : Proc(IFeedEnclosure*, Int32*, Win32cr::Foundation::HRESULT),
-    async_download : Proc(IFeedEnclosure*, Win32cr::Foundation::HRESULT),
-    cancel_async_download : Proc(IFeedEnclosure*, Win32cr::Foundation::HRESULT),
-    get_DownloadStatus : Proc(IFeedEnclosure*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT),
-    get_LastDownloadError : Proc(IFeedEnclosure*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT),
-    get_LocalPath : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(IFeedEnclosure*, Void**, Win32cr::Foundation::HRESULT),
-    get_DownloadUrl : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DownloadMimeType : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    remove_file : Proc(IFeedEnclosure*, Win32cr::Foundation::HRESULT),
-    set_file : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFeedEnclosureVtable
+    getter query_interface : Proc(IFeedEnclosure*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFeedEnclosure*, UInt32)
+    getter release : Proc(IFeedEnclosure*, UInt32)
+    getter get_type_info_count : Proc(IFeedEnclosure*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFeedEnclosure*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFeedEnclosure*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFeedEnclosure*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Url : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Length : Proc(IFeedEnclosure*, Int32*, Win32cr::Foundation::HRESULT)
+    getter async_download : Proc(IFeedEnclosure*, Win32cr::Foundation::HRESULT)
+    getter cancel_async_download : Proc(IFeedEnclosure*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadStatus : Proc(IFeedEnclosure*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_LastDownloadError : Proc(IFeedEnclosure*, Win32cr::Media::MediaPlayer::FEEDS_DOWNLOAD_ERROR*, Win32cr::Foundation::HRESULT)
+    getter get_LocalPath : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(IFeedEnclosure*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DownloadUrl : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadMimeType : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter remove_file : Proc(IFeedEnclosure*, Win32cr::Foundation::HRESULT)
+    getter set_file : Proc(IFeedEnclosure*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Url, @get_Type, @get_Length, @async_download, @cancel_async_download, @get_DownloadStatus, @get_LastDownloadError, @get_LocalPath, @get_Parent, @get_DownloadUrl, @get_DownloadMimeType, @remove_file, @set_file)
+    end
+  end
 
   @[Extern]
-  record IFeedEnclosure, lpVtbl : IFeedEnclosureVtable* do
+  struct IFeedEnclosure
     GUID = LibC::GUID.new(0x361c26f7_u32, 0x90a4_u16, 0x4e67_u16, StaticArray[0xae_u8, 0x9_u8, 0x3a_u8, 0x36_u8, 0xa5_u8, 0x46_u8, 0x43_u8, 0x6a_u8])
+    getter lpVtbl : IFeedEnclosureVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFeedEnclosure*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9057,27 +9429,31 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPEffectsVtable,
-    query_interface : Proc(IWMPEffects*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPEffects*, UInt32),
-    release : Proc(IWMPEffects*, UInt32),
-    render : Proc(IWMPEffects*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    media_info : Proc(IWMPEffects*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IWMPEffects*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_title : Proc(IWMPEffects*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_preset_title : Proc(IWMPEffects*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_preset_count : Proc(IWMPEffects*, Int32*, Win32cr::Foundation::HRESULT),
-    set_current_preset : Proc(IWMPEffects*, Int32, Win32cr::Foundation::HRESULT),
-    get_current_preset : Proc(IWMPEffects*, Int32*, Win32cr::Foundation::HRESULT),
-    display_property_page : Proc(IWMPEffects*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    go_fullscreen : Proc(IWMPEffects*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    render_full_screen : Proc(IWMPEffects*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPEffectsVtable
+    getter query_interface : Proc(IWMPEffects*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPEffects*, UInt32)
+    getter release : Proc(IWMPEffects*, UInt32)
+    getter render : Proc(IWMPEffects*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter media_info : Proc(IWMPEffects*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IWMPEffects*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_title : Proc(IWMPEffects*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_preset_title : Proc(IWMPEffects*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_preset_count : Proc(IWMPEffects*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_current_preset : Proc(IWMPEffects*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_current_preset : Proc(IWMPEffects*, Int32*, Win32cr::Foundation::HRESULT)
+    getter display_property_page : Proc(IWMPEffects*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter go_fullscreen : Proc(IWMPEffects*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter render_full_screen : Proc(IWMPEffects*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @render, @media_info, @get_capabilities, @get_title, @get_preset_title, @get_preset_count, @set_current_preset, @get_current_preset, @display_property_page, @go_fullscreen, @render_full_screen)
+    end
+  end
 
   @[Extern]
-  record IWMPEffects, lpVtbl : IWMPEffectsVtable* do
+  struct IWMPEffects
     GUID = LibC::GUID.new(0xd3984c13_u32, 0xc3cb_u16, 0x48e2_u16, StaticArray[0x8b_u8, 0xe5_u8, 0x51_u8, 0x68_u8, 0x34_u8, 0xb_u8, 0x4f_u8, 0x35_u8])
+    getter lpVtbl : IWMPEffectsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPEffects*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9124,33 +9500,37 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPEffects2Vtable,
-    query_interface : Proc(IWMPEffects2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPEffects2*, UInt32),
-    release : Proc(IWMPEffects2*, UInt32),
-    render : Proc(IWMPEffects2*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    media_info : Proc(IWMPEffects2*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(IWMPEffects2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_title : Proc(IWMPEffects2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_preset_title : Proc(IWMPEffects2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_preset_count : Proc(IWMPEffects2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_current_preset : Proc(IWMPEffects2*, Int32, Win32cr::Foundation::HRESULT),
-    get_current_preset : Proc(IWMPEffects2*, Int32*, Win32cr::Foundation::HRESULT),
-    display_property_page : Proc(IWMPEffects2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    go_fullscreen : Proc(IWMPEffects2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    render_full_screen : Proc(IWMPEffects2*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Foundation::HRESULT),
-    set_core : Proc(IWMPEffects2*, Void*, Win32cr::Foundation::HRESULT),
-    create : Proc(IWMPEffects2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IWMPEffects2*, Win32cr::Foundation::HRESULT),
-    notify_new_media : Proc(IWMPEffects2*, Void*, Win32cr::Foundation::HRESULT),
-    on_window_message : Proc(IWMPEffects2*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT),
-    render_windowed : Proc(IWMPEffects2*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWMPEffects2Vtable
+    getter query_interface : Proc(IWMPEffects2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPEffects2*, UInt32)
+    getter release : Proc(IWMPEffects2*, UInt32)
+    getter render : Proc(IWMPEffects2*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter media_info : Proc(IWMPEffects2*, Int32, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(IWMPEffects2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_title : Proc(IWMPEffects2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_preset_title : Proc(IWMPEffects2*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_preset_count : Proc(IWMPEffects2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_current_preset : Proc(IWMPEffects2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_current_preset : Proc(IWMPEffects2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter display_property_page : Proc(IWMPEffects2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter go_fullscreen : Proc(IWMPEffects2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter render_full_screen : Proc(IWMPEffects2*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Foundation::HRESULT)
+    getter set_core : Proc(IWMPEffects2*, Void*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IWMPEffects2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IWMPEffects2*, Win32cr::Foundation::HRESULT)
+    getter notify_new_media : Proc(IWMPEffects2*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_window_message : Proc(IWMPEffects2*, UInt32, Win32cr::Foundation::WPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LRESULT*, Win32cr::Foundation::HRESULT)
+    getter render_windowed : Proc(IWMPEffects2*, Win32cr::Media::MediaPlayer::TimedLevel*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @render, @media_info, @get_capabilities, @get_title, @get_preset_title, @get_preset_count, @set_current_preset, @get_current_preset, @display_property_page, @go_fullscreen, @render_full_screen, @set_core, @create, @destroy, @notify_new_media, @on_window_message, @render_windowed)
+    end
+  end
 
   @[Extern]
-  record IWMPEffects2, lpVtbl : IWMPEffects2Vtable* do
+  struct IWMPEffects2
     GUID = LibC::GUID.new(0x695386ec_u32, 0xaa3c_u16, 0x4618_u16, StaticArray[0xa5_u8, 0xe1_u8, 0xdd_u8, 0x9a_u8, 0x8b_u8, 0x98_u8, 0x76_u8, 0x32_u8])
+    getter lpVtbl : IWMPEffects2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPEffects2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9215,23 +9595,27 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPPluginUIVtable,
-    query_interface : Proc(IWMPPluginUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPPluginUI*, UInt32),
-    release : Proc(IWMPPluginUI*, UInt32),
-    set_core : Proc(IWMPPluginUI*, Void*, Win32cr::Foundation::HRESULT),
-    create : Proc(IWMPPluginUI*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    destroy : Proc(IWMPPluginUI*, Win32cr::Foundation::HRESULT),
-    display_property_page : Proc(IWMPPluginUI*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IWMPPluginUI*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IWMPPluginUI*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    translate_accelerator : Proc(IWMPPluginUI*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPPluginUIVtable
+    getter query_interface : Proc(IWMPPluginUI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPPluginUI*, UInt32)
+    getter release : Proc(IWMPPluginUI*, UInt32)
+    getter set_core : Proc(IWMPPluginUI*, Void*, Win32cr::Foundation::HRESULT)
+    getter create : Proc(IWMPPluginUI*, Win32cr::Foundation::HWND, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter destroy : Proc(IWMPPluginUI*, Win32cr::Foundation::HRESULT)
+    getter display_property_page : Proc(IWMPPluginUI*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IWMPPluginUI*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IWMPPluginUI*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter translate_accelerator : Proc(IWMPPluginUI*, Win32cr::UI::WindowsAndMessaging::MSG*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_core, @create, @destroy, @display_property_page, @get_property, @set_property, @translate_accelerator)
+    end
+  end
 
   @[Extern]
-  record IWMPPluginUI, lpVtbl : IWMPPluginUIVtable* do
+  struct IWMPPluginUI
     GUID = LibC::GUID.new(0x4c5e8f9f_u32, 0xad3e_u16, 0x4bf9_u16, StaticArray[0x97_u8, 0x53_u8, 0xfc_u8, 0xd3_u8, 0xd_u8, 0x6d_u8, 0x38_u8, 0xdd_u8])
+    getter lpVtbl : IWMPPluginUIVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPPluginUI*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9266,22 +9650,26 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPContentContainerVtable,
-    query_interface : Proc(IWMPContentContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPContentContainer*, UInt32),
-    release : Proc(IWMPContentContainer*, UInt32),
-    get_id : Proc(IWMPContentContainer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_price : Proc(IWMPContentContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWMPContentContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_content_count : Proc(IWMPContentContainer*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_content_price : Proc(IWMPContentContainer*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_content_id : Proc(IWMPContentContainer*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPContentContainerVtable
+    getter query_interface : Proc(IWMPContentContainer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPContentContainer*, UInt32)
+    getter release : Proc(IWMPContentContainer*, UInt32)
+    getter get_id : Proc(IWMPContentContainer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_price : Proc(IWMPContentContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWMPContentContainer*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_content_count : Proc(IWMPContentContainer*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_content_price : Proc(IWMPContentContainer*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_content_id : Proc(IWMPContentContainer*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_id, @get_price, @get_type, @get_content_count, @get_content_price, @get_content_id)
+    end
+  end
 
   @[Extern]
-  record IWMPContentContainer, lpVtbl : IWMPContentContainerVtable* do
+  struct IWMPContentContainer
     GUID = LibC::GUID.new(0xad7f4d9c_u32, 0x1a9f_u16, 0x4ed2_u16, StaticArray[0x98_u8, 0x15_u8, 0xec_u8, 0xc0_u8, 0xb5_u8, 0x8c_u8, 0xb6_u8, 0x16_u8])
+    getter lpVtbl : IWMPContentContainerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPContentContainer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9313,19 +9701,23 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPContentContainerListVtable,
-    query_interface : Proc(IWMPContentContainerList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPContentContainerList*, UInt32),
-    release : Proc(IWMPContentContainerList*, UInt32),
-    get_transaction_type : Proc(IWMPContentContainerList*, Win32cr::Media::MediaPlayer::WMPTransactionType*, Win32cr::Foundation::HRESULT),
-    get_container_count : Proc(IWMPContentContainerList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_container : Proc(IWMPContentContainerList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPContentContainerListVtable
+    getter query_interface : Proc(IWMPContentContainerList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPContentContainerList*, UInt32)
+    getter release : Proc(IWMPContentContainerList*, UInt32)
+    getter get_transaction_type : Proc(IWMPContentContainerList*, Win32cr::Media::MediaPlayer::WMPTransactionType*, Win32cr::Foundation::HRESULT)
+    getter get_container_count : Proc(IWMPContentContainerList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_container : Proc(IWMPContentContainerList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_transaction_type, @get_container_count, @get_container)
+    end
+  end
 
   @[Extern]
-  record IWMPContentContainerList, lpVtbl : IWMPContentContainerListVtable* do
+  struct IWMPContentContainerList
     GUID = LibC::GUID.new(0xa9937f78_u32, 0x802_u16, 0x4af8_u16, StaticArray[0x8b_u8, 0x8d_u8, 0xe3_u8, 0xf0_u8, 0x45_u8, 0xbc_u8, 0x8a_u8, 0xb5_u8])
+    getter lpVtbl : IWMPContentContainerListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPContentContainerList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9348,29 +9740,33 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPContentPartnerCallbackVtable,
-    query_interface : Proc(IWMPContentPartnerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPContentPartnerCallback*, UInt32),
-    release : Proc(IWMPContentPartnerCallback*, UInt32),
-    notify : Proc(IWMPContentPartnerCallback*, Win32cr::Media::MediaPlayer::WMPCallbackNotification, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    buy_complete : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT),
-    download_track : Proc(IWMPContentPartnerCallback*, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    get_catalog_version : Proc(IWMPContentPartnerCallback*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    update_device_complete : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    change_view : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_list_contents : Proc(IWMPContentPartnerCallback*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    list_contents_complete : Proc(IWMPContentPartnerCallback*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    send_message_complete : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_content_i_ds_in_library : Proc(IWMPContentPartnerCallback*, UInt32*, UInt32**, Win32cr::Foundation::HRESULT),
-    refresh_license_complete : Proc(IWMPContentPartnerCallback*, UInt32, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    show_popup : Proc(IWMPContentPartnerCallback*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    verify_permission_complete : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IWMPContentPartnerCallbackVtable
+    getter query_interface : Proc(IWMPContentPartnerCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPContentPartnerCallback*, UInt32)
+    getter release : Proc(IWMPContentPartnerCallback*, UInt32)
+    getter notify : Proc(IWMPContentPartnerCallback*, Win32cr::Media::MediaPlayer::WMPCallbackNotification, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter buy_complete : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    getter download_track : Proc(IWMPContentPartnerCallback*, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter get_catalog_version : Proc(IWMPContentPartnerCallback*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter update_device_complete : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter change_view : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_list_contents : Proc(IWMPContentPartnerCallback*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter list_contents_complete : Proc(IWMPContentPartnerCallback*, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter send_message_complete : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_content_i_ds_in_library : Proc(IWMPContentPartnerCallback*, UInt32*, UInt32**, Win32cr::Foundation::HRESULT)
+    getter refresh_license_complete : Proc(IWMPContentPartnerCallback*, UInt32, UInt32, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter show_popup : Proc(IWMPContentPartnerCallback*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter verify_permission_complete : Proc(IWMPContentPartnerCallback*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify, @buy_complete, @download_track, @get_catalog_version, @update_device_complete, @change_view, @add_list_contents, @list_contents_complete, @send_message_complete, @get_content_i_ds_in_library, @refresh_license_complete, @show_popup, @verify_permission_complete)
+    end
+  end
 
   @[Extern]
-  record IWMPContentPartnerCallback, lpVtbl : IWMPContentPartnerCallbackVtable* do
+  struct IWMPContentPartnerCallback
     GUID = LibC::GUID.new(0x9e8f7da2_u32, 0x695_u16, 0x403c_u16, StaticArray[0xb6_u8, 0x97_u8, 0xda_u8, 0x10_u8, 0xfa_u8, 0xfa_u8, 0xa6_u8, 0x76_u8])
+    getter lpVtbl : IWMPContentPartnerCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPContentPartnerCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9423,39 +9819,43 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPContentPartnerVtable,
-    query_interface : Proc(IWMPContentPartner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPContentPartner*, UInt32),
-    release : Proc(IWMPContentPartner*, UInt32),
-    set_callback : Proc(IWMPContentPartner*, Void*, Win32cr::Foundation::HRESULT),
-    notify : Proc(IWMPContentPartner*, Win32cr::Media::MediaPlayer::WMPPartnerNotification, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_item_info : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_content_partner_info : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_commands : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, UInt32, UInt32*, UInt32*, Win32cr::Media::MediaPlayer::WMPContextMenuInfo**, Win32cr::Foundation::HRESULT),
-    invoke_command : Proc(IWMPContentPartner*, UInt32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    can_buy_silent : Proc(IWMPContentPartner*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    buy : Proc(IWMPContentPartner*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_streaming_url : Proc(IWMPContentPartner*, Win32cr::Media::MediaPlayer::WMPStreamingType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    download : Proc(IWMPContentPartner*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    download_track_complete : Proc(IWMPContentPartner*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    refresh_license : Proc(IWMPContentPartner*, UInt32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Media::MediaPlayer::WMPStreamingType, UInt32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_catalog_url : Proc(IWMPContentPartner*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_template : Proc(IWMPContentPartner*, Win32cr::Media::MediaPlayer::WMPTaskType, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Media::MediaPlayer::WMPTemplateSize*, Win32cr::Foundation::HRESULT),
-    update_device : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_list_contents : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    login : Proc(IWMPContentPartner*, Win32cr::System::Com::BLOB, Win32cr::System::Com::BLOB, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    authenticate : Proc(IWMPContentPartner*, Win32cr::System::Com::BLOB, Win32cr::System::Com::BLOB, Win32cr::Foundation::HRESULT),
-    logout : Proc(IWMPContentPartner*, Win32cr::Foundation::HRESULT),
-    send_message : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    station_event : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    compare_container_list_prices : Proc(IWMPContentPartner*, Void*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    verify_permission : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPContentPartnerVtable
+    getter query_interface : Proc(IWMPContentPartner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPContentPartner*, UInt32)
+    getter release : Proc(IWMPContentPartner*, UInt32)
+    getter set_callback : Proc(IWMPContentPartner*, Void*, Win32cr::Foundation::HRESULT)
+    getter notify : Proc(IWMPContentPartner*, Win32cr::Media::MediaPlayer::WMPPartnerNotification, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_item_info : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_content_partner_info : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_commands : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, UInt32, UInt32*, UInt32*, Win32cr::Media::MediaPlayer::WMPContextMenuInfo**, Win32cr::Foundation::HRESULT)
+    getter invoke_command : Proc(IWMPContentPartner*, UInt32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter can_buy_silent : Proc(IWMPContentPartner*, Void*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter buy : Proc(IWMPContentPartner*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_streaming_url : Proc(IWMPContentPartner*, Win32cr::Media::MediaPlayer::WMPStreamingType, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IWMPContentPartner*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter download_track_complete : Proc(IWMPContentPartner*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter refresh_license : Proc(IWMPContentPartner*, UInt32, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::BSTR, Win32cr::Media::MediaPlayer::WMPStreamingType, UInt32, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_catalog_url : Proc(IWMPContentPartner*, UInt32, UInt32, UInt32, UInt32*, Win32cr::Foundation::BSTR*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_template : Proc(IWMPContentPartner*, Win32cr::Media::MediaPlayer::WMPTaskType, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Media::MediaPlayer::WMPTemplateSize*, Win32cr::Foundation::HRESULT)
+    getter update_device : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_list_contents : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter login : Proc(IWMPContentPartner*, Win32cr::System::Com::BLOB, Win32cr::System::Com::BLOB, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter authenticate : Proc(IWMPContentPartner*, Win32cr::System::Com::BLOB, Win32cr::System::Com::BLOB, Win32cr::Foundation::HRESULT)
+    getter logout : Proc(IWMPContentPartner*, Win32cr::Foundation::HRESULT)
+    getter send_message : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter station_event : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, UInt32, UInt32, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter compare_container_list_prices : Proc(IWMPContentPartner*, Void*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter verify_permission : Proc(IWMPContentPartner*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_callback, @notify, @get_item_info, @get_content_partner_info, @get_commands, @invoke_command, @can_buy_silent, @buy, @get_streaming_url, @download, @download_track_complete, @refresh_license, @get_catalog_url, @get_template, @update_device, @get_list_contents, @login, @authenticate, @logout, @send_message, @station_event, @compare_container_list_prices, @verify_permission)
+    end
+  end
 
   @[Extern]
-  record IWMPContentPartner, lpVtbl : IWMPContentPartnerVtable* do
+  struct IWMPContentPartner
     GUID = LibC::GUID.new(0x55455073_u32, 0x41b5_u16, 0x4e75_u16, StaticArray[0x87_u8, 0xb8_u8, 0xf1_u8, 0x3b_u8, 0xdb_u8, 0x29_u8, 0x1d_u8, 0x8_u8])
+    getter lpVtbl : IWMPContentPartnerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPContentPartner*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9538,20 +9938,24 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSubscriptionServiceVtable,
-    query_interface : Proc(IWMPSubscriptionService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSubscriptionService*, UInt32),
-    release : Proc(IWMPSubscriptionService*, UInt32),
-    allowPlay : Proc(IWMPSubscriptionService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    allowCDBurn : Proc(IWMPSubscriptionService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    allowPDATransfer : Proc(IWMPSubscriptionService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    startBackgroundProcessing : Proc(IWMPSubscriptionService*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSubscriptionServiceVtable
+    getter query_interface : Proc(IWMPSubscriptionService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSubscriptionService*, UInt32)
+    getter release : Proc(IWMPSubscriptionService*, UInt32)
+    getter allowPlay : Proc(IWMPSubscriptionService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter allowCDBurn : Proc(IWMPSubscriptionService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter allowPDATransfer : Proc(IWMPSubscriptionService*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter startBackgroundProcessing : Proc(IWMPSubscriptionService*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @allowPlay, @allowCDBurn, @allowPDATransfer, @startBackgroundProcessing)
+    end
+  end
 
   @[Extern]
-  record IWMPSubscriptionService, lpVtbl : IWMPSubscriptionServiceVtable* do
+  struct IWMPSubscriptionService
     GUID = LibC::GUID.new(0x376055f8_u32, 0x2a59_u16, 0x4a73_u16, StaticArray[0x95_u8, 0x1_u8, 0xdc_u8, 0xa5_u8, 0x27_u8, 0x3a_u8, 0x7a_u8, 0x10_u8])
+    getter lpVtbl : IWMPSubscriptionServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSubscriptionService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9577,17 +9981,21 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSubscriptionServiceCallbackVtable,
-    query_interface : Proc(IWMPSubscriptionServiceCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSubscriptionServiceCallback*, UInt32),
-    release : Proc(IWMPSubscriptionServiceCallback*, UInt32),
-    onComplete : Proc(IWMPSubscriptionServiceCallback*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSubscriptionServiceCallbackVtable
+    getter query_interface : Proc(IWMPSubscriptionServiceCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSubscriptionServiceCallback*, UInt32)
+    getter release : Proc(IWMPSubscriptionServiceCallback*, UInt32)
+    getter onComplete : Proc(IWMPSubscriptionServiceCallback*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @onComplete)
+    end
+  end
 
   @[Extern]
-  record IWMPSubscriptionServiceCallback, lpVtbl : IWMPSubscriptionServiceCallbackVtable* do
+  struct IWMPSubscriptionServiceCallback
     GUID = LibC::GUID.new(0xdd01d127_u32, 0x2dc2_u16, 0x4c3a_u16, StaticArray[0x87_u8, 0x6e_u8, 0x63_u8, 0x31_u8, 0x20_u8, 0x79_u8, 0xf9_u8, 0xb0_u8])
+    getter lpVtbl : IWMPSubscriptionServiceCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSubscriptionServiceCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9604,24 +10012,28 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPSubscriptionService2Vtable,
-    query_interface : Proc(IWMPSubscriptionService2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPSubscriptionService2*, UInt32),
-    release : Proc(IWMPSubscriptionService2*, UInt32),
-    allowPlay : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    allowCDBurn : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    allowPDATransfer : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    startBackgroundProcessing : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    stopBackgroundProcessing : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HRESULT),
-    serviceEvent : Proc(IWMPSubscriptionService2*, Win32cr::Media::MediaPlayer::WMPSubscriptionServiceEvent, Win32cr::Foundation::HRESULT),
-    deviceAvailable : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT),
-    prepareForSync : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPSubscriptionService2Vtable
+    getter query_interface : Proc(IWMPSubscriptionService2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPSubscriptionService2*, UInt32)
+    getter release : Proc(IWMPSubscriptionService2*, UInt32)
+    getter allowPlay : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter allowCDBurn : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter allowPDATransfer : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter startBackgroundProcessing : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter stopBackgroundProcessing : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::HRESULT)
+    getter serviceEvent : Proc(IWMPSubscriptionService2*, Win32cr::Media::MediaPlayer::WMPSubscriptionServiceEvent, Win32cr::Foundation::HRESULT)
+    getter deviceAvailable : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter prepareForSync : Proc(IWMPSubscriptionService2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @allowPlay, @allowCDBurn, @allowPDATransfer, @startBackgroundProcessing, @stopBackgroundProcessing, @serviceEvent, @deviceAvailable, @prepareForSync)
+    end
+  end
 
   @[Extern]
-  record IWMPSubscriptionService2, lpVtbl : IWMPSubscriptionService2Vtable* do
+  struct IWMPSubscriptionService2
     GUID = LibC::GUID.new(0xa94c120e_u32, 0xd600_u16, 0x4ec6_u16, StaticArray[0xb0_u8, 0x5e_u8, 0xec_u8, 0x9d_u8, 0x56_u8, 0xd8_u8, 0x4d_u8, 0xe0_u8])
+    getter lpVtbl : IWMPSubscriptionService2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPSubscriptionService2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9659,28 +10071,32 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPDownloadItemVtable,
-    query_interface : Proc(IWMPDownloadItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPDownloadItem*, UInt32),
-    release : Proc(IWMPDownloadItem*, UInt32),
-    get_type_info_count : Proc(IWMPDownloadItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPDownloadItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPDownloadItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPDownloadItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sourceURL : Proc(IWMPDownloadItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IWMPDownloadItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWMPDownloadItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IWMPDownloadItem*, Int32*, Win32cr::Foundation::HRESULT),
-    get_downloadState : Proc(IWMPDownloadItem*, Win32cr::Media::MediaPlayer::WMPSubscriptionDownloadState*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IWMPDownloadItem*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IWMPDownloadItem*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IWMPDownloadItem*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPDownloadItemVtable
+    getter query_interface : Proc(IWMPDownloadItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPDownloadItem*, UInt32)
+    getter release : Proc(IWMPDownloadItem*, UInt32)
+    getter get_type_info_count : Proc(IWMPDownloadItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPDownloadItem*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPDownloadItem*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPDownloadItem*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sourceURL : Proc(IWMPDownloadItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IWMPDownloadItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWMPDownloadItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IWMPDownloadItem*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_downloadState : Proc(IWMPDownloadItem*, Win32cr::Media::MediaPlayer::WMPSubscriptionDownloadState*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IWMPDownloadItem*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IWMPDownloadItem*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IWMPDownloadItem*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_sourceURL, @get_size, @get_type, @get_progress, @get_downloadState, @pause, @resume, @cancel)
+    end
+  end
 
   @[Extern]
-  record IWMPDownloadItem, lpVtbl : IWMPDownloadItemVtable* do
+  struct IWMPDownloadItem
     GUID = LibC::GUID.new(0xc9470e8e_u32, 0x3f6b_u16, 0x46a9_u16, StaticArray[0xa0_u8, 0xa9_u8, 0x45_u8, 0x28_u8, 0x15_u8, 0xc3_u8, 0x42_u8, 0x97_u8])
+    getter lpVtbl : IWMPDownloadItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPDownloadItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9730,29 +10146,33 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPDownloadItem2Vtable,
-    query_interface : Proc(IWMPDownloadItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPDownloadItem2*, UInt32),
-    release : Proc(IWMPDownloadItem2*, UInt32),
-    get_type_info_count : Proc(IWMPDownloadItem2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPDownloadItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPDownloadItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPDownloadItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_sourceURL : Proc(IWMPDownloadItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IWMPDownloadItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_type : Proc(IWMPDownloadItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IWMPDownloadItem2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_downloadState : Proc(IWMPDownloadItem2*, Win32cr::Media::MediaPlayer::WMPSubscriptionDownloadState*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IWMPDownloadItem2*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IWMPDownloadItem2*, Win32cr::Foundation::HRESULT),
-    cancel : Proc(IWMPDownloadItem2*, Win32cr::Foundation::HRESULT),
-    getItemInfo : Proc(IWMPDownloadItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPDownloadItem2Vtable
+    getter query_interface : Proc(IWMPDownloadItem2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPDownloadItem2*, UInt32)
+    getter release : Proc(IWMPDownloadItem2*, UInt32)
+    getter get_type_info_count : Proc(IWMPDownloadItem2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPDownloadItem2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPDownloadItem2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPDownloadItem2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_sourceURL : Proc(IWMPDownloadItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IWMPDownloadItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_type : Proc(IWMPDownloadItem2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IWMPDownloadItem2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_downloadState : Proc(IWMPDownloadItem2*, Win32cr::Media::MediaPlayer::WMPSubscriptionDownloadState*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IWMPDownloadItem2*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IWMPDownloadItem2*, Win32cr::Foundation::HRESULT)
+    getter cancel : Proc(IWMPDownloadItem2*, Win32cr::Foundation::HRESULT)
+    getter getItemInfo : Proc(IWMPDownloadItem2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_sourceURL, @get_size, @get_type, @get_progress, @get_downloadState, @pause, @resume, @cancel, @getItemInfo)
+    end
+  end
 
   @[Extern]
-  record IWMPDownloadItem2, lpVtbl : IWMPDownloadItem2Vtable* do
+  struct IWMPDownloadItem2
     GUID = LibC::GUID.new(0x9fbb3336_u32, 0x6da3_u16, 0x479d_u16, StaticArray[0xb8_u8, 0xff_u8, 0x67_u8, 0xd4_u8, 0x6e_u8, 0x20_u8, 0xa9_u8, 0x87_u8])
+    getter lpVtbl : IWMPDownloadItem2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPDownloadItem2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9805,26 +10225,30 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPDownloadCollectionVtable,
-    query_interface : Proc(IWMPDownloadCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPDownloadCollection*, UInt32),
-    release : Proc(IWMPDownloadCollection*, UInt32),
-    get_type_info_count : Proc(IWMPDownloadCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPDownloadCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPDownloadCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPDownloadCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_id : Proc(IWMPDownloadCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(IWMPDownloadCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IWMPDownloadCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    startDownload : Proc(IWMPDownloadCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    removeItem : Proc(IWMPDownloadCollection*, Int32, Win32cr::Foundation::HRESULT),
-    clear : Proc(IWMPDownloadCollection*, Win32cr::Foundation::HRESULT)
-
+  struct IWMPDownloadCollectionVtable
+    getter query_interface : Proc(IWMPDownloadCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPDownloadCollection*, UInt32)
+    getter release : Proc(IWMPDownloadCollection*, UInt32)
+    getter get_type_info_count : Proc(IWMPDownloadCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPDownloadCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPDownloadCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPDownloadCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_id : Proc(IWMPDownloadCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(IWMPDownloadCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IWMPDownloadCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter startDownload : Proc(IWMPDownloadCollection*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter removeItem : Proc(IWMPDownloadCollection*, Int32, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IWMPDownloadCollection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_id, @get_count, @item, @startDownload, @removeItem, @clear)
+    end
+  end
 
   @[Extern]
-  record IWMPDownloadCollection, lpVtbl : IWMPDownloadCollectionVtable* do
+  struct IWMPDownloadCollection
     GUID = LibC::GUID.new(0xa319c7f_u32, 0x85f9_u16, 0x436c_u16, StaticArray[0xb8_u8, 0x8e_u8, 0x82_u8, 0xfd_u8, 0x88_u8, 0x0_u8, 0xe_u8, 0x1c_u8])
+    getter lpVtbl : IWMPDownloadCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPDownloadCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9868,22 +10292,26 @@ module Win32cr::Media::MediaPlayer
   end
 
   @[Extern]
-
-  record IWMPDownloadManagerVtable,
-    query_interface : Proc(IWMPDownloadManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMPDownloadManager*, UInt32),
-    release : Proc(IWMPDownloadManager*, UInt32),
-    get_type_info_count : Proc(IWMPDownloadManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWMPDownloadManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWMPDownloadManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWMPDownloadManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    getDownloadCollection : Proc(IWMPDownloadManager*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    createDownloadCollection : Proc(IWMPDownloadManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWMPDownloadManagerVtable
+    getter query_interface : Proc(IWMPDownloadManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMPDownloadManager*, UInt32)
+    getter release : Proc(IWMPDownloadManager*, UInt32)
+    getter get_type_info_count : Proc(IWMPDownloadManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWMPDownloadManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWMPDownloadManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWMPDownloadManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter getDownloadCollection : Proc(IWMPDownloadManager*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter createDownloadCollection : Proc(IWMPDownloadManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @getDownloadCollection, @createDownloadCollection)
+    end
+  end
 
   @[Extern]
-  record IWMPDownloadManager, lpVtbl : IWMPDownloadManagerVtable* do
+  struct IWMPDownloadManager
     GUID = LibC::GUID.new(0xe15e9ad1_u32, 0x8f20_u16, 0x4cc4_u16, StaticArray[0x9e_u8, 0xc7_u8, 0x1a_u8, 0x32_u8, 0x8c_u8, 0xa8_u8, 0x6a_u8, 0xd_u8])
+    getter lpVtbl : IWMPDownloadManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMPDownloadManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

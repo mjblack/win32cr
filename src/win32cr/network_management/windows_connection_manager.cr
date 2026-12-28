@@ -2,7 +2,7 @@ require "./../foundation.cr"
 
 module Win32cr::NetworkManagement::WindowsConnectionManager
   extend self
-  alias ONDEMAND_NOTIFICATION_CALLBACK = Proc(Void*, Void)
+  alias ONDEMAND_NOTIFICATION_CALLBACK = Proc(Void*, Nil)
 
   WCM_API_VERSION_1_0 = 1_u32
   WCM_API_VERSION = 1_u32

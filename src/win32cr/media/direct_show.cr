@@ -4730,17 +4730,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record ICreateDevEnumVtable,
-    query_interface : Proc(ICreateDevEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICreateDevEnum*, UInt32),
-    release : Proc(ICreateDevEnum*, UInt32),
-    create_class_enumerator : Proc(ICreateDevEnum*, LibC::GUID*, Void**, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ICreateDevEnumVtable
+    getter query_interface : Proc(ICreateDevEnum*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICreateDevEnum*, UInt32)
+    getter release : Proc(ICreateDevEnum*, UInt32)
+    getter create_class_enumerator : Proc(ICreateDevEnum*, LibC::GUID*, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_class_enumerator)
+    end
+  end
 
   @[Extern]
-  record ICreateDevEnum, lpVtbl : ICreateDevEnumVtable* do
+  struct ICreateDevEnum
     GUID = LibC::GUID.new(0x29840822_u32, 0x5b84_u16, 0x11d0_u16, StaticArray[0xbd_u8, 0x3b_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xce_u8, 0x86_u8])
+    getter lpVtbl : ICreateDevEnumVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICreateDevEnum*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4757,31 +4761,35 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IPinVtable,
-    query_interface : Proc(IPin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPin*, UInt32),
-    release : Proc(IPin*, UInt32),
-    connect : Proc(IPin*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    receive_connection : Proc(IPin*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IPin*, Win32cr::Foundation::HRESULT),
-    connected_to : Proc(IPin*, Void**, Win32cr::Foundation::HRESULT),
-    connection_media_type : Proc(IPin*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    query_pin_info : Proc(IPin*, Win32cr::Media::DirectShow::PIN_INFO*, Win32cr::Foundation::HRESULT),
-    query_direction : Proc(IPin*, Win32cr::Media::DirectShow::PIN_DIRECTION*, Win32cr::Foundation::HRESULT),
-    query_id : Proc(IPin*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    query_accept : Proc(IPin*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    enum_media_types : Proc(IPin*, Void**, Win32cr::Foundation::HRESULT),
-    query_internal_connections : Proc(IPin*, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    end_of_stream : Proc(IPin*, Win32cr::Foundation::HRESULT),
-    begin_flush : Proc(IPin*, Win32cr::Foundation::HRESULT),
-    end_flush : Proc(IPin*, Win32cr::Foundation::HRESULT),
-    new_segment : Proc(IPin*, Int64, Int64, Float64, Win32cr::Foundation::HRESULT)
-
+  struct IPinVtable
+    getter query_interface : Proc(IPin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPin*, UInt32)
+    getter release : Proc(IPin*, UInt32)
+    getter connect : Proc(IPin*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter receive_connection : Proc(IPin*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IPin*, Win32cr::Foundation::HRESULT)
+    getter connected_to : Proc(IPin*, Void**, Win32cr::Foundation::HRESULT)
+    getter connection_media_type : Proc(IPin*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter query_pin_info : Proc(IPin*, Win32cr::Media::DirectShow::PIN_INFO*, Win32cr::Foundation::HRESULT)
+    getter query_direction : Proc(IPin*, Win32cr::Media::DirectShow::PIN_DIRECTION*, Win32cr::Foundation::HRESULT)
+    getter query_id : Proc(IPin*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter query_accept : Proc(IPin*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter enum_media_types : Proc(IPin*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_internal_connections : Proc(IPin*, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter end_of_stream : Proc(IPin*, Win32cr::Foundation::HRESULT)
+    getter begin_flush : Proc(IPin*, Win32cr::Foundation::HRESULT)
+    getter end_flush : Proc(IPin*, Win32cr::Foundation::HRESULT)
+    getter new_segment : Proc(IPin*, Int64, Int64, Float64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connect, @receive_connection, @disconnect, @connected_to, @connection_media_type, @query_pin_info, @query_direction, @query_id, @query_accept, @enum_media_types, @query_internal_connections, @end_of_stream, @begin_flush, @end_flush, @new_segment)
+    end
+  end
 
   @[Extern]
-  record IPin, lpVtbl : IPinVtable* do
+  struct IPin
     GUID = LibC::GUID.new(0x56a86891_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IPinVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4840,20 +4848,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IEnumPinsVtable,
-    query_interface : Proc(IEnumPins*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumPins*, UInt32),
-    release : Proc(IEnumPins*, UInt32),
-    next__ : Proc(IEnumPins*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumPins*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumPins*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumPins*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumPinsVtable
+    getter query_interface : Proc(IEnumPins*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumPins*, UInt32)
+    getter release : Proc(IEnumPins*, UInt32)
+    getter next__ : Proc(IEnumPins*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumPins*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumPins*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumPins*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumPins, lpVtbl : IEnumPinsVtable* do
+  struct IEnumPins
     GUID = LibC::GUID.new(0x56a86892_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IEnumPinsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumPins*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4879,20 +4891,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IEnumMediaTypesVtable,
-    query_interface : Proc(IEnumMediaTypes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumMediaTypes*, UInt32),
-    release : Proc(IEnumMediaTypes*, UInt32),
-    next__ : Proc(IEnumMediaTypes*, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumMediaTypes*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumMediaTypes*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumMediaTypes*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumMediaTypesVtable
+    getter query_interface : Proc(IEnumMediaTypes*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumMediaTypes*, UInt32)
+    getter release : Proc(IEnumMediaTypes*, UInt32)
+    getter next__ : Proc(IEnumMediaTypes*, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumMediaTypes*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumMediaTypes*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumMediaTypes*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumMediaTypes, lpVtbl : IEnumMediaTypesVtable* do
+  struct IEnumMediaTypes
     GUID = LibC::GUID.new(0x89c31040_u32, 0x846b_u16, 0x11ce_u16, StaticArray[0x97_u8, 0xd3_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x55_u8, 0x59_u8, 0x5a_u8])
+    getter lpVtbl : IEnumMediaTypesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumMediaTypes*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4918,24 +4934,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFilterGraphVtable,
-    query_interface : Proc(IFilterGraph*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilterGraph*, UInt32),
-    release : Proc(IFilterGraph*, UInt32),
-    add_filter : Proc(IFilterGraph*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_filter : Proc(IFilterGraph*, Void*, Win32cr::Foundation::HRESULT),
-    enum_filters : Proc(IFilterGraph*, Void**, Win32cr::Foundation::HRESULT),
-    find_filter_by_name : Proc(IFilterGraph*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    connect_direct : Proc(IFilterGraph*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    reconnect : Proc(IFilterGraph*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IFilterGraph*, Void*, Win32cr::Foundation::HRESULT),
-    set_default_sync_source : Proc(IFilterGraph*, Win32cr::Foundation::HRESULT)
-
+  struct IFilterGraphVtable
+    getter query_interface : Proc(IFilterGraph*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilterGraph*, UInt32)
+    getter release : Proc(IFilterGraph*, UInt32)
+    getter add_filter : Proc(IFilterGraph*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_filter : Proc(IFilterGraph*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_filters : Proc(IFilterGraph*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_filter_by_name : Proc(IFilterGraph*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter connect_direct : Proc(IFilterGraph*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter reconnect : Proc(IFilterGraph*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IFilterGraph*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_default_sync_source : Proc(IFilterGraph*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_filter, @remove_filter, @enum_filters, @find_filter_by_name, @connect_direct, @reconnect, @disconnect, @set_default_sync_source)
+    end
+  end
 
   @[Extern]
-  record IFilterGraph, lpVtbl : IFilterGraphVtable* do
+  struct IFilterGraph
     GUID = LibC::GUID.new(0x56a8689f_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IFilterGraphVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilterGraph*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4973,20 +4993,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IEnumFiltersVtable,
-    query_interface : Proc(IEnumFilters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumFilters*, UInt32),
-    release : Proc(IEnumFilters*, UInt32),
-    next__ : Proc(IEnumFilters*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumFilters*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumFilters*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumFilters*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumFiltersVtable
+    getter query_interface : Proc(IEnumFilters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumFilters*, UInt32)
+    getter release : Proc(IEnumFilters*, UInt32)
+    getter next__ : Proc(IEnumFilters*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumFilters*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumFilters*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumFilters*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumFilters, lpVtbl : IEnumFiltersVtable* do
+  struct IEnumFilters
     GUID = LibC::GUID.new(0x56a86893_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IEnumFiltersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumFilters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5012,23 +5036,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaFilterVtable,
-    query_interface : Proc(IMediaFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaFilter*, UInt32),
-    release : Proc(IMediaFilter*, UInt32),
-    get_class_id : Proc(IMediaFilter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IMediaFilter*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IMediaFilter*, Win32cr::Foundation::HRESULT),
-    run : Proc(IMediaFilter*, Int64, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IMediaFilter*, UInt32, Win32cr::Media::DirectShow::FILTER_STATE*, Win32cr::Foundation::HRESULT),
-    set_sync_source : Proc(IMediaFilter*, Void*, Win32cr::Foundation::HRESULT),
-    get_sync_source : Proc(IMediaFilter*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMediaFilterVtable
+    getter query_interface : Proc(IMediaFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaFilter*, UInt32)
+    getter release : Proc(IMediaFilter*, UInt32)
+    getter get_class_id : Proc(IMediaFilter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IMediaFilter*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IMediaFilter*, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IMediaFilter*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IMediaFilter*, UInt32, Win32cr::Media::DirectShow::FILTER_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_sync_source : Proc(IMediaFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_sync_source : Proc(IMediaFilter*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @stop, @pause, @run, @get_state, @set_sync_source, @get_sync_source)
+    end
+  end
 
   @[Extern]
-  record IMediaFilter, lpVtbl : IMediaFilterVtable* do
+  struct IMediaFilter
     GUID = LibC::GUID.new(0x56a86899_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMediaFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5063,28 +5091,32 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBaseFilterVtable,
-    query_interface : Proc(IBaseFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBaseFilter*, UInt32),
-    release : Proc(IBaseFilter*, UInt32),
-    get_class_id : Proc(IBaseFilter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IBaseFilter*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IBaseFilter*, Win32cr::Foundation::HRESULT),
-    run : Proc(IBaseFilter*, Int64, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IBaseFilter*, UInt32, Win32cr::Media::DirectShow::FILTER_STATE*, Win32cr::Foundation::HRESULT),
-    set_sync_source : Proc(IBaseFilter*, Void*, Win32cr::Foundation::HRESULT),
-    get_sync_source : Proc(IBaseFilter*, Void**, Win32cr::Foundation::HRESULT),
-    enum_pins : Proc(IBaseFilter*, Void**, Win32cr::Foundation::HRESULT),
-    find_pin : Proc(IBaseFilter*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    query_filter_info : Proc(IBaseFilter*, Win32cr::Media::DirectShow::FILTER_INFO*, Win32cr::Foundation::HRESULT),
-    join_filter_graph : Proc(IBaseFilter*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    query_vendor_info : Proc(IBaseFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IBaseFilterVtable
+    getter query_interface : Proc(IBaseFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBaseFilter*, UInt32)
+    getter release : Proc(IBaseFilter*, UInt32)
+    getter get_class_id : Proc(IBaseFilter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IBaseFilter*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IBaseFilter*, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IBaseFilter*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IBaseFilter*, UInt32, Win32cr::Media::DirectShow::FILTER_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_sync_source : Proc(IBaseFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_sync_source : Proc(IBaseFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_pins : Proc(IBaseFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_pin : Proc(IBaseFilter*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter query_filter_info : Proc(IBaseFilter*, Win32cr::Media::DirectShow::FILTER_INFO*, Win32cr::Foundation::HRESULT)
+    getter join_filter_graph : Proc(IBaseFilter*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter query_vendor_info : Proc(IBaseFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @stop, @pause, @run, @get_state, @set_sync_source, @get_sync_source, @enum_pins, @find_pin, @query_filter_info, @join_filter_graph, @query_vendor_info)
+    end
+  end
 
   @[Extern]
-  record IBaseFilter, lpVtbl : IBaseFilterVtable* do
+  struct IBaseFilter
     GUID = LibC::GUID.new(0x56a86895_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IBaseFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBaseFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5134,32 +5166,36 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaSampleVtable,
-    query_interface : Proc(IMediaSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaSample*, UInt32),
-    release : Proc(IMediaSample*, UInt32),
-    get_pointer : Proc(IMediaSample*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IMediaSample*, Int32),
-    get_time : Proc(IMediaSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_time : Proc(IMediaSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    is_sync_point : Proc(IMediaSample*, Win32cr::Foundation::HRESULT),
-    set_sync_point : Proc(IMediaSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_preroll : Proc(IMediaSample*, Win32cr::Foundation::HRESULT),
-    set_preroll : Proc(IMediaSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_actual_data_length : Proc(IMediaSample*, Int32),
-    set_actual_data_length : Proc(IMediaSample*, Int32, Win32cr::Foundation::HRESULT),
-    get_media_type : Proc(IMediaSample*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT),
-    set_media_type : Proc(IMediaSample*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    is_discontinuity : Proc(IMediaSample*, Win32cr::Foundation::HRESULT),
-    set_discontinuity : Proc(IMediaSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_media_time : Proc(IMediaSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_media_time : Proc(IMediaSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaSampleVtable
+    getter query_interface : Proc(IMediaSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaSample*, UInt32)
+    getter release : Proc(IMediaSample*, UInt32)
+    getter get_pointer : Proc(IMediaSample*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IMediaSample*, Int32)
+    getter get_time : Proc(IMediaSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_time : Proc(IMediaSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter is_sync_point : Proc(IMediaSample*, Win32cr::Foundation::HRESULT)
+    getter set_sync_point : Proc(IMediaSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_preroll : Proc(IMediaSample*, Win32cr::Foundation::HRESULT)
+    getter set_preroll : Proc(IMediaSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_actual_data_length : Proc(IMediaSample*, Int32)
+    getter set_actual_data_length : Proc(IMediaSample*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_media_type : Proc(IMediaSample*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT)
+    getter set_media_type : Proc(IMediaSample*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter is_discontinuity : Proc(IMediaSample*, Win32cr::Foundation::HRESULT)
+    getter set_discontinuity : Proc(IMediaSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_media_time : Proc(IMediaSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_media_time : Proc(IMediaSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_pointer, @get_size, @get_time, @set_time, @is_sync_point, @set_sync_point, @is_preroll, @set_preroll, @get_actual_data_length, @set_actual_data_length, @get_media_type, @set_media_type, @is_discontinuity, @set_discontinuity, @get_media_time, @set_media_time)
+    end
+  end
 
   @[Extern]
-  record IMediaSample, lpVtbl : IMediaSampleVtable* do
+  struct IMediaSample
     GUID = LibC::GUID.new(0x56a8689a_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMediaSampleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaSample*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5221,34 +5257,38 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaSample2Vtable,
-    query_interface : Proc(IMediaSample2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaSample2*, UInt32),
-    release : Proc(IMediaSample2*, UInt32),
-    get_pointer : Proc(IMediaSample2*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IMediaSample2*, Int32),
-    get_time : Proc(IMediaSample2*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_time : Proc(IMediaSample2*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    is_sync_point : Proc(IMediaSample2*, Win32cr::Foundation::HRESULT),
-    set_sync_point : Proc(IMediaSample2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_preroll : Proc(IMediaSample2*, Win32cr::Foundation::HRESULT),
-    set_preroll : Proc(IMediaSample2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_actual_data_length : Proc(IMediaSample2*, Int32),
-    set_actual_data_length : Proc(IMediaSample2*, Int32, Win32cr::Foundation::HRESULT),
-    get_media_type : Proc(IMediaSample2*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT),
-    set_media_type : Proc(IMediaSample2*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    is_discontinuity : Proc(IMediaSample2*, Win32cr::Foundation::HRESULT),
-    set_discontinuity : Proc(IMediaSample2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_media_time : Proc(IMediaSample2*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_media_time : Proc(IMediaSample2*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IMediaSample2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    set_properties : Proc(IMediaSample2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaSample2Vtable
+    getter query_interface : Proc(IMediaSample2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaSample2*, UInt32)
+    getter release : Proc(IMediaSample2*, UInt32)
+    getter get_pointer : Proc(IMediaSample2*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IMediaSample2*, Int32)
+    getter get_time : Proc(IMediaSample2*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_time : Proc(IMediaSample2*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter is_sync_point : Proc(IMediaSample2*, Win32cr::Foundation::HRESULT)
+    getter set_sync_point : Proc(IMediaSample2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_preroll : Proc(IMediaSample2*, Win32cr::Foundation::HRESULT)
+    getter set_preroll : Proc(IMediaSample2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_actual_data_length : Proc(IMediaSample2*, Int32)
+    getter set_actual_data_length : Proc(IMediaSample2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_media_type : Proc(IMediaSample2*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT)
+    getter set_media_type : Proc(IMediaSample2*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter is_discontinuity : Proc(IMediaSample2*, Win32cr::Foundation::HRESULT)
+    getter set_discontinuity : Proc(IMediaSample2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_media_time : Proc(IMediaSample2*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_media_time : Proc(IMediaSample2*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IMediaSample2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_properties : Proc(IMediaSample2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_pointer, @get_size, @get_time, @set_time, @is_sync_point, @set_sync_point, @is_preroll, @set_preroll, @get_actual_data_length, @set_actual_data_length, @get_media_type, @set_media_type, @is_discontinuity, @set_discontinuity, @get_media_time, @set_media_time, @get_properties, @set_properties)
+    end
+  end
 
   @[Extern]
-  record IMediaSample2, lpVtbl : IMediaSample2Vtable* do
+  struct IMediaSample2
     GUID = LibC::GUID.new(0x36b73884_u32, 0xc2c8_u16, 0x11cf_u16, StaticArray[0x8b_u8, 0x46_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x6c_u8, 0xef_u8, 0x60_u8])
+    getter lpVtbl : IMediaSample2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaSample2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5316,17 +5356,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaSample2ConfigVtable,
-    query_interface : Proc(IMediaSample2Config*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaSample2Config*, UInt32),
-    release : Proc(IMediaSample2Config*, UInt32),
-    get_surface : Proc(IMediaSample2Config*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMediaSample2ConfigVtable
+    getter query_interface : Proc(IMediaSample2Config*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaSample2Config*, UInt32)
+    getter release : Proc(IMediaSample2Config*, UInt32)
+    getter get_surface : Proc(IMediaSample2Config*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_surface)
+    end
+  end
 
   @[Extern]
-  record IMediaSample2Config, lpVtbl : IMediaSample2ConfigVtable* do
+  struct IMediaSample2Config
     GUID = LibC::GUID.new(0x68961e68_u32, 0x832b_u16, 0x41ea_u16, StaticArray[0xbc_u8, 0x91_u8, 0x63_u8, 0x59_u8, 0x3f_u8, 0x3e_u8, 0x70_u8, 0xe3_u8])
+    getter lpVtbl : IMediaSample2ConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaSample2Config*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5343,22 +5387,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMemAllocatorVtable,
-    query_interface : Proc(IMemAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMemAllocator*, UInt32),
-    release : Proc(IMemAllocator*, UInt32),
-    set_properties : Proc(IMemAllocator*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IMemAllocator*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IMemAllocator*, Win32cr::Foundation::HRESULT),
-    decommit : Proc(IMemAllocator*, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IMemAllocator*, Void**, Int64*, Int64*, UInt32, Win32cr::Foundation::HRESULT),
-    release_buffer : Proc(IMemAllocator*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IMemAllocatorVtable
+    getter query_interface : Proc(IMemAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMemAllocator*, UInt32)
+    getter release : Proc(IMemAllocator*, UInt32)
+    getter set_properties : Proc(IMemAllocator*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IMemAllocator*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IMemAllocator*, Win32cr::Foundation::HRESULT)
+    getter decommit : Proc(IMemAllocator*, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IMemAllocator*, Void**, Int64*, Int64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter release_buffer : Proc(IMemAllocator*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_properties, @get_properties, @commit, @decommit, @get_buffer, @release_buffer)
+    end
+  end
 
   @[Extern]
-  record IMemAllocator, lpVtbl : IMemAllocatorVtable* do
+  struct IMemAllocator
     GUID = LibC::GUID.new(0x56a8689c_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMemAllocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMemAllocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5390,24 +5438,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMemAllocatorCallbackTempVtable,
-    query_interface : Proc(IMemAllocatorCallbackTemp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMemAllocatorCallbackTemp*, UInt32),
-    release : Proc(IMemAllocatorCallbackTemp*, UInt32),
-    set_properties : Proc(IMemAllocatorCallbackTemp*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    get_properties : Proc(IMemAllocatorCallbackTemp*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    commit : Proc(IMemAllocatorCallbackTemp*, Win32cr::Foundation::HRESULT),
-    decommit : Proc(IMemAllocatorCallbackTemp*, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IMemAllocatorCallbackTemp*, Void**, Int64*, Int64*, UInt32, Win32cr::Foundation::HRESULT),
-    release_buffer : Proc(IMemAllocatorCallbackTemp*, Void*, Win32cr::Foundation::HRESULT),
-    set_notify : Proc(IMemAllocatorCallbackTemp*, Void*, Win32cr::Foundation::HRESULT),
-    get_free_count : Proc(IMemAllocatorCallbackTemp*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMemAllocatorCallbackTempVtable
+    getter query_interface : Proc(IMemAllocatorCallbackTemp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMemAllocatorCallbackTemp*, UInt32)
+    getter release : Proc(IMemAllocatorCallbackTemp*, UInt32)
+    getter set_properties : Proc(IMemAllocatorCallbackTemp*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter get_properties : Proc(IMemAllocatorCallbackTemp*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IMemAllocatorCallbackTemp*, Win32cr::Foundation::HRESULT)
+    getter decommit : Proc(IMemAllocatorCallbackTemp*, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IMemAllocatorCallbackTemp*, Void**, Int64*, Int64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter release_buffer : Proc(IMemAllocatorCallbackTemp*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_notify : Proc(IMemAllocatorCallbackTemp*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_free_count : Proc(IMemAllocatorCallbackTemp*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_properties, @get_properties, @commit, @decommit, @get_buffer, @release_buffer, @set_notify, @get_free_count)
+    end
+  end
 
   @[Extern]
-  record IMemAllocatorCallbackTemp, lpVtbl : IMemAllocatorCallbackTempVtable* do
+  struct IMemAllocatorCallbackTemp
     GUID = LibC::GUID.new(0x379a0cf0_u32, 0xc1de_u16, 0x11d2_u16, StaticArray[0xab_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IMemAllocatorCallbackTempVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMemAllocatorCallbackTemp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5445,17 +5497,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMemAllocatorNotifyCallbackTempVtable,
-    query_interface : Proc(IMemAllocatorNotifyCallbackTemp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMemAllocatorNotifyCallbackTemp*, UInt32),
-    release : Proc(IMemAllocatorNotifyCallbackTemp*, UInt32),
-    notify_release : Proc(IMemAllocatorNotifyCallbackTemp*, Win32cr::Foundation::HRESULT)
-
+  struct IMemAllocatorNotifyCallbackTempVtable
+    getter query_interface : Proc(IMemAllocatorNotifyCallbackTemp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMemAllocatorNotifyCallbackTemp*, UInt32)
+    getter release : Proc(IMemAllocatorNotifyCallbackTemp*, UInt32)
+    getter notify_release : Proc(IMemAllocatorNotifyCallbackTemp*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify_release)
+    end
+  end
 
   @[Extern]
-  record IMemAllocatorNotifyCallbackTemp, lpVtbl : IMemAllocatorNotifyCallbackTempVtable* do
+  struct IMemAllocatorNotifyCallbackTemp
     GUID = LibC::GUID.new(0x92980b30_u32, 0xc1de_u16, 0x11d2_u16, StaticArray[0xab_u8, 0xf5_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IMemAllocatorNotifyCallbackTempVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMemAllocatorNotifyCallbackTemp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5472,22 +5528,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMemInputPinVtable,
-    query_interface : Proc(IMemInputPin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMemInputPin*, UInt32),
-    release : Proc(IMemInputPin*, UInt32),
-    get_allocator : Proc(IMemInputPin*, Void**, Win32cr::Foundation::HRESULT),
-    notify_allocator : Proc(IMemInputPin*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_allocator_requirements : Proc(IMemInputPin*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    receive : Proc(IMemInputPin*, Void*, Win32cr::Foundation::HRESULT),
-    receive_multiple : Proc(IMemInputPin*, Void**, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    receive_can_block : Proc(IMemInputPin*, Win32cr::Foundation::HRESULT)
-
+  struct IMemInputPinVtable
+    getter query_interface : Proc(IMemInputPin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMemInputPin*, UInt32)
+    getter release : Proc(IMemInputPin*, UInt32)
+    getter get_allocator : Proc(IMemInputPin*, Void**, Win32cr::Foundation::HRESULT)
+    getter notify_allocator : Proc(IMemInputPin*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_allocator_requirements : Proc(IMemInputPin*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter receive : Proc(IMemInputPin*, Void*, Win32cr::Foundation::HRESULT)
+    getter receive_multiple : Proc(IMemInputPin*, Void**, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter receive_can_block : Proc(IMemInputPin*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_allocator, @notify_allocator, @get_allocator_requirements, @receive, @receive_multiple, @receive_can_block)
+    end
+  end
 
   @[Extern]
-  record IMemInputPin, lpVtbl : IMemInputPinVtable* do
+  struct IMemInputPin
     GUID = LibC::GUID.new(0x56a8689d_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMemInputPinVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMemInputPin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5519,18 +5579,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMovieSetupVtable,
-    query_interface : Proc(IAMovieSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMovieSetup*, UInt32),
-    release : Proc(IAMovieSetup*, UInt32),
-    register : Proc(IAMovieSetup*, Win32cr::Foundation::HRESULT),
-    unregister : Proc(IAMovieSetup*, Win32cr::Foundation::HRESULT)
-
+  struct IAMovieSetupVtable
+    getter query_interface : Proc(IAMovieSetup*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMovieSetup*, UInt32)
+    getter release : Proc(IAMovieSetup*, UInt32)
+    getter register : Proc(IAMovieSetup*, Win32cr::Foundation::HRESULT)
+    getter unregister : Proc(IAMovieSetup*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register, @unregister)
+    end
+  end
 
   @[Extern]
-  record IAMovieSetup, lpVtbl : IAMovieSetupVtable* do
+  struct IAMovieSetup
     GUID = LibC::GUID.new(0xa3d8cec0_u32, 0x7e5a_u16, 0x11cf_u16, StaticArray[0xbb_u8, 0xc5_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x6c_u8, 0xef_u8, 0x20_u8])
+    getter lpVtbl : IAMovieSetupVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMovieSetup*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5550,33 +5614,37 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaSeekingVtable,
-    query_interface : Proc(IMediaSeeking*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaSeeking*, UInt32),
-    release : Proc(IMediaSeeking*, UInt32),
-    get_capabilities : Proc(IMediaSeeking*, UInt32*, Win32cr::Foundation::HRESULT),
-    check_capabilities : Proc(IMediaSeeking*, UInt32*, Win32cr::Foundation::HRESULT),
-    is_format_supported : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    query_preferred_format : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_time_format : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_using_time_format : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_time_format : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IMediaSeeking*, Int64*, Win32cr::Foundation::HRESULT),
-    get_stop_position : Proc(IMediaSeeking*, Int64*, Win32cr::Foundation::HRESULT),
-    get_current_position : Proc(IMediaSeeking*, Int64*, Win32cr::Foundation::HRESULT),
-    convert_time_format : Proc(IMediaSeeking*, Int64*, LibC::GUID*, Int64, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_positions : Proc(IMediaSeeking*, Int64*, UInt32, Int64*, UInt32, Win32cr::Foundation::HRESULT),
-    get_positions : Proc(IMediaSeeking*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    get_available : Proc(IMediaSeeking*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_rate : Proc(IMediaSeeking*, Float64, Win32cr::Foundation::HRESULT),
-    get_rate : Proc(IMediaSeeking*, Float64*, Win32cr::Foundation::HRESULT),
-    get_preroll : Proc(IMediaSeeking*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaSeekingVtable
+    getter query_interface : Proc(IMediaSeeking*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaSeeking*, UInt32)
+    getter release : Proc(IMediaSeeking*, UInt32)
+    getter get_capabilities : Proc(IMediaSeeking*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_capabilities : Proc(IMediaSeeking*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_format_supported : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter query_preferred_format : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_time_format : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_using_time_format : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_time_format : Proc(IMediaSeeking*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IMediaSeeking*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_stop_position : Proc(IMediaSeeking*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_current_position : Proc(IMediaSeeking*, Int64*, Win32cr::Foundation::HRESULT)
+    getter convert_time_format : Proc(IMediaSeeking*, Int64*, LibC::GUID*, Int64, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_positions : Proc(IMediaSeeking*, Int64*, UInt32, Int64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_positions : Proc(IMediaSeeking*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_available : Proc(IMediaSeeking*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_rate : Proc(IMediaSeeking*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_rate : Proc(IMediaSeeking*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_preroll : Proc(IMediaSeeking*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_capabilities, @check_capabilities, @is_format_supported, @query_preferred_format, @get_time_format, @is_using_time_format, @set_time_format, @get_duration, @get_stop_position, @get_current_position, @convert_time_format, @set_positions, @get_positions, @get_available, @set_rate, @get_rate, @get_preroll)
+    end
+  end
 
   @[Extern]
-  record IMediaSeeking, lpVtbl : IMediaSeekingVtable* do
+  struct IMediaSeeking
     GUID = LibC::GUID.new(0x36b73880_u32, 0xc2c8_u16, 0x11cf_u16, StaticArray[0x8b_u8, 0x46_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x6c_u8, 0xef_u8, 0x60_u8])
+    getter lpVtbl : IMediaSeekingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaSeeking*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5641,20 +5709,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IEnumRegFiltersVtable,
-    query_interface : Proc(IEnumRegFilters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumRegFilters*, UInt32),
-    release : Proc(IEnumRegFilters*, UInt32),
-    next__ : Proc(IEnumRegFilters*, UInt32, Win32cr::Media::DirectShow::REGFILTER**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumRegFilters*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumRegFilters*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumRegFilters*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumRegFiltersVtable
+    getter query_interface : Proc(IEnumRegFilters*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumRegFilters*, UInt32)
+    getter release : Proc(IEnumRegFilters*, UInt32)
+    getter next__ : Proc(IEnumRegFilters*, UInt32, Win32cr::Media::DirectShow::REGFILTER**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumRegFilters*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumRegFilters*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumRegFilters*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumRegFilters, lpVtbl : IEnumRegFiltersVtable* do
+  struct IEnumRegFilters
     GUID = LibC::GUID.new(0x56a868a4_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IEnumRegFiltersVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumRegFilters*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5680,24 +5752,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFilterMapperVtable,
-    query_interface : Proc(IFilterMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilterMapper*, UInt32),
-    release : Proc(IFilterMapper*, UInt32),
-    register_filter : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    register_filter_instance : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    register_pin : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    register_pin_type : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unregister_filter : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unregister_filter_instance : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unregister_pin : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    enum_matching_filters : Proc(IFilterMapper*, Void**, UInt32, Win32cr::Foundation::BOOL, LibC::GUID, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IFilterMapperVtable
+    getter query_interface : Proc(IFilterMapper*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilterMapper*, UInt32)
+    getter release : Proc(IFilterMapper*, UInt32)
+    getter register_filter : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter register_filter_instance : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter register_pin : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter register_pin_type : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unregister_filter : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unregister_filter_instance : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unregister_pin : Proc(IFilterMapper*, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter enum_matching_filters : Proc(IFilterMapper*, Void**, UInt32, Win32cr::Foundation::BOOL, LibC::GUID, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, LibC::GUID, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_filter, @register_filter_instance, @register_pin, @register_pin_type, @unregister_filter, @unregister_filter_instance, @unregister_pin, @enum_matching_filters)
+    end
+  end
 
   @[Extern]
-  record IFilterMapper, lpVtbl : IFilterMapperVtable* do
+  struct IFilterMapper
     GUID = LibC::GUID.new(0x56a868a3_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IFilterMapperVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilterMapper*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5735,20 +5811,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFilterMapper2Vtable,
-    query_interface : Proc(IFilterMapper2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilterMapper2*, UInt32),
-    release : Proc(IFilterMapper2*, UInt32),
-    create_category : Proc(IFilterMapper2*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_filter : Proc(IFilterMapper2*, LibC::GUID*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    register_filter : Proc(IFilterMapper2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Media::DirectShow::REGFILTER2*, Win32cr::Foundation::HRESULT),
-    enum_matching_filters : Proc(IFilterMapper2*, Void**, UInt32, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::REGPINMEDIUM*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::REGPINMEDIUM*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IFilterMapper2Vtable
+    getter query_interface : Proc(IFilterMapper2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilterMapper2*, UInt32)
+    getter release : Proc(IFilterMapper2*, UInt32)
+    getter create_category : Proc(IFilterMapper2*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_filter : Proc(IFilterMapper2*, LibC::GUID*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter register_filter : Proc(IFilterMapper2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Media::DirectShow::REGFILTER2*, Win32cr::Foundation::HRESULT)
+    getter enum_matching_filters : Proc(IFilterMapper2*, Void**, UInt32, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::REGPINMEDIUM*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::REGPINMEDIUM*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_category, @unregister_filter, @register_filter, @enum_matching_filters)
+    end
+  end
 
   @[Extern]
-  record IFilterMapper2, lpVtbl : IFilterMapper2Vtable* do
+  struct IFilterMapper2
     GUID = LibC::GUID.new(0xb79bb0b0_u32, 0x33c1_u16, 0x11d1_u16, StaticArray[0xab_u8, 0xe1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IFilterMapper2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilterMapper2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5774,21 +5854,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFilterMapper3Vtable,
-    query_interface : Proc(IFilterMapper3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilterMapper3*, UInt32),
-    release : Proc(IFilterMapper3*, UInt32),
-    create_category : Proc(IFilterMapper3*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_filter : Proc(IFilterMapper3*, LibC::GUID*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    register_filter : Proc(IFilterMapper3*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Media::DirectShow::REGFILTER2*, Win32cr::Foundation::HRESULT),
-    enum_matching_filters : Proc(IFilterMapper3*, Void**, UInt32, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::REGPINMEDIUM*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::REGPINMEDIUM*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_i_create_dev_enum : Proc(IFilterMapper3*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IFilterMapper3Vtable
+    getter query_interface : Proc(IFilterMapper3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilterMapper3*, UInt32)
+    getter release : Proc(IFilterMapper3*, UInt32)
+    getter create_category : Proc(IFilterMapper3*, LibC::GUID*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_filter : Proc(IFilterMapper3*, LibC::GUID*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter register_filter : Proc(IFilterMapper3*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Media::DirectShow::REGFILTER2*, Win32cr::Foundation::HRESULT)
+    getter enum_matching_filters : Proc(IFilterMapper3*, Void**, UInt32, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::REGPINMEDIUM*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::REGPINMEDIUM*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_i_create_dev_enum : Proc(IFilterMapper3*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_category, @unregister_filter, @register_filter, @enum_matching_filters, @get_i_create_dev_enum)
+    end
+  end
 
   @[Extern]
-  record IFilterMapper3, lpVtbl : IFilterMapper3Vtable* do
+  struct IFilterMapper3
     GUID = LibC::GUID.new(0xb79bb0b1_u32, 0x33c1_u16, 0x11d1_u16, StaticArray[0xab_u8, 0xe1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IFilterMapper3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilterMapper3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5817,18 +5901,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IQualityControlVtable,
-    query_interface : Proc(IQualityControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IQualityControl*, UInt32),
-    release : Proc(IQualityControl*, UInt32),
-    notify : Proc(IQualityControl*, Void*, Win32cr::Media::DirectShow::Quality, Win32cr::Foundation::HRESULT),
-    set_sink : Proc(IQualityControl*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IQualityControlVtable
+    getter query_interface : Proc(IQualityControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IQualityControl*, UInt32)
+    getter release : Proc(IQualityControl*, UInt32)
+    getter notify : Proc(IQualityControl*, Void*, Win32cr::Media::DirectShow::Quality, Win32cr::Foundation::HRESULT)
+    getter set_sink : Proc(IQualityControl*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify, @set_sink)
+    end
+  end
 
   @[Extern]
-  record IQualityControl, lpVtbl : IQualityControlVtable* do
+  struct IQualityControl
     GUID = LibC::GUID.new(0x56a868a5_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IQualityControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IQualityControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5848,20 +5936,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IOverlayNotifyVtable,
-    query_interface : Proc(IOverlayNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOverlayNotify*, UInt32),
-    release : Proc(IOverlayNotify*, UInt32),
-    on_palette_change : Proc(IOverlayNotify*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    on_clip_change : Proc(IOverlayNotify*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::RGNDATA*, Win32cr::Foundation::HRESULT),
-    on_color_key_change : Proc(IOverlayNotify*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT),
-    on_position_change : Proc(IOverlayNotify*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IOverlayNotifyVtable
+    getter query_interface : Proc(IOverlayNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOverlayNotify*, UInt32)
+    getter release : Proc(IOverlayNotify*, UInt32)
+    getter on_palette_change : Proc(IOverlayNotify*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter on_clip_change : Proc(IOverlayNotify*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::RGNDATA*, Win32cr::Foundation::HRESULT)
+    getter on_color_key_change : Proc(IOverlayNotify*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT)
+    getter on_position_change : Proc(IOverlayNotify*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_palette_change, @on_clip_change, @on_color_key_change, @on_position_change)
+    end
+  end
 
   @[Extern]
-  record IOverlayNotify, lpVtbl : IOverlayNotifyVtable* do
+  struct IOverlayNotify
     GUID = LibC::GUID.new(0x56a868a0_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IOverlayNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOverlayNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5887,21 +5979,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IOverlayNotify2Vtable,
-    query_interface : Proc(IOverlayNotify2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOverlayNotify2*, UInt32),
-    release : Proc(IOverlayNotify2*, UInt32),
-    on_palette_change : Proc(IOverlayNotify2*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    on_clip_change : Proc(IOverlayNotify2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::RGNDATA*, Win32cr::Foundation::HRESULT),
-    on_color_key_change : Proc(IOverlayNotify2*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT),
-    on_position_change : Proc(IOverlayNotify2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_display_change : Proc(IOverlayNotify2*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT)
-
+  struct IOverlayNotify2Vtable
+    getter query_interface : Proc(IOverlayNotify2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOverlayNotify2*, UInt32)
+    getter release : Proc(IOverlayNotify2*, UInt32)
+    getter on_palette_change : Proc(IOverlayNotify2*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter on_clip_change : Proc(IOverlayNotify2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::RGNDATA*, Win32cr::Foundation::HRESULT)
+    getter on_color_key_change : Proc(IOverlayNotify2*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT)
+    getter on_position_change : Proc(IOverlayNotify2*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_display_change : Proc(IOverlayNotify2*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_palette_change, @on_clip_change, @on_color_key_change, @on_position_change, @on_display_change)
+    end
+  end
 
   @[Extern]
-  record IOverlayNotify2, lpVtbl : IOverlayNotify2Vtable* do
+  struct IOverlayNotify2
     GUID = LibC::GUID.new(0x680efa10_u32, 0xd535_u16, 0x11d1_u16, StaticArray[0x87_u8, 0xc8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x22_u8, 0x31_u8, 0x96_u8])
+    getter lpVtbl : IOverlayNotify2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOverlayNotify2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5930,26 +6026,30 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IOverlayVtable,
-    query_interface : Proc(IOverlay*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOverlay*, UInt32),
-    release : Proc(IOverlay*, UInt32),
-    get_palette : Proc(IOverlay*, UInt32*, Win32cr::Graphics::Gdi::PALETTEENTRY**, Win32cr::Foundation::HRESULT),
-    set_palette : Proc(IOverlay*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT),
-    get_default_color_key : Proc(IOverlay*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IOverlay*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IOverlay*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT),
-    get_window_handle : Proc(IOverlay*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    get_clip_list : Proc(IOverlay*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::RGNDATA**, Win32cr::Foundation::HRESULT),
-    get_video_position : Proc(IOverlay*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    advise : Proc(IOverlay*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    unadvise : Proc(IOverlay*, Win32cr::Foundation::HRESULT)
-
+  struct IOverlayVtable
+    getter query_interface : Proc(IOverlay*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOverlay*, UInt32)
+    getter release : Proc(IOverlay*, UInt32)
+    getter get_palette : Proc(IOverlay*, UInt32*, Win32cr::Graphics::Gdi::PALETTEENTRY**, Win32cr::Foundation::HRESULT)
+    getter set_palette : Proc(IOverlay*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Win32cr::Foundation::HRESULT)
+    getter get_default_color_key : Proc(IOverlay*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IOverlay*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IOverlay*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_window_handle : Proc(IOverlay*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter get_clip_list : Proc(IOverlay*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Graphics::Gdi::RGNDATA**, Win32cr::Foundation::HRESULT)
+    getter get_video_position : Proc(IOverlay*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IOverlay*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter unadvise : Proc(IOverlay*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_palette, @set_palette, @get_default_color_key, @get_color_key, @set_color_key, @get_window_handle, @get_clip_list, @get_video_position, @advise, @unadvise)
+    end
+  end
 
   @[Extern]
-  record IOverlay, lpVtbl : IOverlayVtable* do
+  struct IOverlay
     GUID = LibC::GUID.new(0x56a868a1_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IOverlayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOverlay*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5993,17 +6093,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaEventSinkVtable,
-    query_interface : Proc(IMediaEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaEventSink*, UInt32),
-    release : Proc(IMediaEventSink*, UInt32),
-    notify : Proc(IMediaEventSink*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IMediaEventSinkVtable
+    getter query_interface : Proc(IMediaEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaEventSink*, UInt32)
+    getter release : Proc(IMediaEventSink*, UInt32)
+    getter notify : Proc(IMediaEventSink*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify)
+    end
+  end
 
   @[Extern]
-  record IMediaEventSink, lpVtbl : IMediaEventSinkVtable* do
+  struct IMediaEventSink
     GUID = LibC::GUID.new(0x56a868a2_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMediaEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6020,18 +6124,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFileSourceFilterVtable,
-    query_interface : Proc(IFileSourceFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFileSourceFilter*, UInt32),
-    release : Proc(IFileSourceFilter*, UInt32),
-    load : Proc(IFileSourceFilter*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    get_cur_file : Proc(IFileSourceFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IFileSourceFilterVtable
+    getter query_interface : Proc(IFileSourceFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFileSourceFilter*, UInt32)
+    getter release : Proc(IFileSourceFilter*, UInt32)
+    getter load : Proc(IFileSourceFilter*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_cur_file : Proc(IFileSourceFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @load, @get_cur_file)
+    end
+  end
 
   @[Extern]
-  record IFileSourceFilter, lpVtbl : IFileSourceFilterVtable* do
+  struct IFileSourceFilter
     GUID = LibC::GUID.new(0x56a868a6_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IFileSourceFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFileSourceFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6051,18 +6159,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFileSinkFilterVtable,
-    query_interface : Proc(IFileSinkFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFileSinkFilter*, UInt32),
-    release : Proc(IFileSinkFilter*, UInt32),
-    set_file_name : Proc(IFileSinkFilter*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    get_cur_file : Proc(IFileSinkFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IFileSinkFilterVtable
+    getter query_interface : Proc(IFileSinkFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFileSinkFilter*, UInt32)
+    getter release : Proc(IFileSinkFilter*, UInt32)
+    getter set_file_name : Proc(IFileSinkFilter*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_cur_file : Proc(IFileSinkFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_file_name, @get_cur_file)
+    end
+  end
 
   @[Extern]
-  record IFileSinkFilter, lpVtbl : IFileSinkFilterVtable* do
+  struct IFileSinkFilter
     GUID = LibC::GUID.new(0xa2104830_u32, 0x7c70_u16, 0x11cf_u16, StaticArray[0x8b_u8, 0xce_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa3_u8, 0xf1_u8, 0xa6_u8])
+    getter lpVtbl : IFileSinkFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFileSinkFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6082,20 +6194,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFileSinkFilter2Vtable,
-    query_interface : Proc(IFileSinkFilter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFileSinkFilter2*, UInt32),
-    release : Proc(IFileSinkFilter2*, UInt32),
-    set_file_name : Proc(IFileSinkFilter2*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    get_cur_file : Proc(IFileSinkFilter2*, Win32cr::Foundation::PWSTR*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    set_mode : Proc(IFileSinkFilter2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_mode : Proc(IFileSinkFilter2*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IFileSinkFilter2Vtable
+    getter query_interface : Proc(IFileSinkFilter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFileSinkFilter2*, UInt32)
+    getter release : Proc(IFileSinkFilter2*, UInt32)
+    getter set_file_name : Proc(IFileSinkFilter2*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_cur_file : Proc(IFileSinkFilter2*, Win32cr::Foundation::PWSTR*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_mode : Proc(IFileSinkFilter2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_mode : Proc(IFileSinkFilter2*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_file_name, @get_cur_file, @set_mode, @get_mode)
+    end
+  end
 
   @[Extern]
-  record IFileSinkFilter2, lpVtbl : IFileSinkFilter2Vtable* do
+  struct IFileSinkFilter2
     GUID = LibC::GUID.new(0x855b90_u32, 0xce1b_u16, 0x11d0_u16, StaticArray[0xbd_u8, 0x4f_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xce_u8, 0x86_u8])
+    getter lpVtbl : IFileSinkFilter2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFileSinkFilter2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6121,31 +6237,35 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IGraphBuilderVtable,
-    query_interface : Proc(IGraphBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGraphBuilder*, UInt32),
-    release : Proc(IGraphBuilder*, UInt32),
-    add_filter : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_filter : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    enum_filters : Proc(IGraphBuilder*, Void**, Win32cr::Foundation::HRESULT),
-    find_filter_by_name : Proc(IGraphBuilder*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    connect_direct : Proc(IGraphBuilder*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    reconnect : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    set_default_sync_source : Proc(IGraphBuilder*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IGraphBuilder*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    render : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    render_file : Proc(IGraphBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_source_filter : Proc(IGraphBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_log_file : Proc(IGraphBuilder*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    abort : Proc(IGraphBuilder*, Win32cr::Foundation::HRESULT),
-    should_operation_continue : Proc(IGraphBuilder*, Win32cr::Foundation::HRESULT)
-
+  struct IGraphBuilderVtable
+    getter query_interface : Proc(IGraphBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGraphBuilder*, UInt32)
+    getter release : Proc(IGraphBuilder*, UInt32)
+    getter add_filter : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_filter : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_filters : Proc(IGraphBuilder*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_filter_by_name : Proc(IGraphBuilder*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter connect_direct : Proc(IGraphBuilder*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter reconnect : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_default_sync_source : Proc(IGraphBuilder*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IGraphBuilder*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter render : Proc(IGraphBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter render_file : Proc(IGraphBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_source_filter : Proc(IGraphBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_log_file : Proc(IGraphBuilder*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IGraphBuilder*, Win32cr::Foundation::HRESULT)
+    getter should_operation_continue : Proc(IGraphBuilder*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_filter, @remove_filter, @enum_filters, @find_filter_by_name, @connect_direct, @reconnect, @disconnect, @set_default_sync_source, @connect, @render, @render_file, @add_source_filter, @set_log_file, @abort, @should_operation_continue)
+    end
+  end
 
   @[Extern]
-  record IGraphBuilder, lpVtbl : IGraphBuilderVtable* do
+  struct IGraphBuilder
     GUID = LibC::GUID.new(0x56a868a9_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IGraphBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGraphBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6204,24 +6324,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record ICaptureGraphBuilderVtable,
-    query_interface : Proc(ICaptureGraphBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICaptureGraphBuilder*, UInt32),
-    release : Proc(ICaptureGraphBuilder*, UInt32),
-    set_filtergraph : Proc(ICaptureGraphBuilder*, Void*, Win32cr::Foundation::HRESULT),
-    get_filtergraph : Proc(ICaptureGraphBuilder*, Void**, Win32cr::Foundation::HRESULT),
-    set_output_file_name : Proc(ICaptureGraphBuilder*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, Void**, Win32cr::Foundation::HRESULT),
-    find_interface : Proc(ICaptureGraphBuilder*, LibC::GUID*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    render_stream : Proc(ICaptureGraphBuilder*, LibC::GUID*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    control_stream : Proc(ICaptureGraphBuilder*, LibC::GUID*, Void*, Int64*, Int64*, UInt16, UInt16, Win32cr::Foundation::HRESULT),
-    alloc_cap_file : Proc(ICaptureGraphBuilder*, Win32cr::Foundation::PWSTR, UInt64, Win32cr::Foundation::HRESULT),
-    copy_capture_file : Proc(ICaptureGraphBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ICaptureGraphBuilderVtable
+    getter query_interface : Proc(ICaptureGraphBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICaptureGraphBuilder*, UInt32)
+    getter release : Proc(ICaptureGraphBuilder*, UInt32)
+    getter set_filtergraph : Proc(ICaptureGraphBuilder*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_filtergraph : Proc(ICaptureGraphBuilder*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_output_file_name : Proc(ICaptureGraphBuilder*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter find_interface : Proc(ICaptureGraphBuilder*, LibC::GUID*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter render_stream : Proc(ICaptureGraphBuilder*, LibC::GUID*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter control_stream : Proc(ICaptureGraphBuilder*, LibC::GUID*, Void*, Int64*, Int64*, UInt16, UInt16, Win32cr::Foundation::HRESULT)
+    getter alloc_cap_file : Proc(ICaptureGraphBuilder*, Win32cr::Foundation::PWSTR, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_capture_file : Proc(ICaptureGraphBuilder*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_filtergraph, @get_filtergraph, @set_output_file_name, @find_interface, @render_stream, @control_stream, @alloc_cap_file, @copy_capture_file)
+    end
+  end
 
   @[Extern]
-  record ICaptureGraphBuilder, lpVtbl : ICaptureGraphBuilderVtable* do
+  struct ICaptureGraphBuilder
     GUID = LibC::GUID.new(0xbf87b6e0_u32, 0x8c27_u16, 0x11d0_u16, StaticArray[0xb3_u8, 0xf0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x37_u8, 0x61_u8, 0xc5_u8])
+    getter lpVtbl : ICaptureGraphBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICaptureGraphBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6259,17 +6383,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMCopyCaptureFileProgressVtable,
-    query_interface : Proc(IAMCopyCaptureFileProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMCopyCaptureFileProgress*, UInt32),
-    release : Proc(IAMCopyCaptureFileProgress*, UInt32),
-    progress : Proc(IAMCopyCaptureFileProgress*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAMCopyCaptureFileProgressVtable
+    getter query_interface : Proc(IAMCopyCaptureFileProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMCopyCaptureFileProgress*, UInt32)
+    getter release : Proc(IAMCopyCaptureFileProgress*, UInt32)
+    getter progress : Proc(IAMCopyCaptureFileProgress*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @progress)
+    end
+  end
 
   @[Extern]
-  record IAMCopyCaptureFileProgress, lpVtbl : IAMCopyCaptureFileProgressVtable* do
+  struct IAMCopyCaptureFileProgress
     GUID = LibC::GUID.new(0x670d1d20_u32, 0xa068_u16, 0x11d0_u16, StaticArray[0xb3_u8, 0xf0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x37_u8, 0x61_u8, 0xc5_u8])
+    getter lpVtbl : IAMCopyCaptureFileProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMCopyCaptureFileProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6286,25 +6414,29 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record ICaptureGraphBuilder2Vtable,
-    query_interface : Proc(ICaptureGraphBuilder2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICaptureGraphBuilder2*, UInt32),
-    release : Proc(ICaptureGraphBuilder2*, UInt32),
-    set_filtergraph : Proc(ICaptureGraphBuilder2*, Void*, Win32cr::Foundation::HRESULT),
-    get_filtergraph : Proc(ICaptureGraphBuilder2*, Void**, Win32cr::Foundation::HRESULT),
-    set_output_file_name : Proc(ICaptureGraphBuilder2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, Void**, Win32cr::Foundation::HRESULT),
-    find_interface : Proc(ICaptureGraphBuilder2*, LibC::GUID*, LibC::GUID*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    render_stream : Proc(ICaptureGraphBuilder2*, LibC::GUID*, LibC::GUID*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    control_stream : Proc(ICaptureGraphBuilder2*, LibC::GUID*, LibC::GUID*, Void*, Int64*, Int64*, UInt16, UInt16, Win32cr::Foundation::HRESULT),
-    alloc_cap_file : Proc(ICaptureGraphBuilder2*, Win32cr::Foundation::PWSTR, UInt64, Win32cr::Foundation::HRESULT),
-    copy_capture_file : Proc(ICaptureGraphBuilder2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, Win32cr::Foundation::HRESULT),
-    find_pin : Proc(ICaptureGraphBuilder2*, Void*, Win32cr::Media::DirectShow::PIN_DIRECTION, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BOOL, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICaptureGraphBuilder2Vtable
+    getter query_interface : Proc(ICaptureGraphBuilder2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICaptureGraphBuilder2*, UInt32)
+    getter release : Proc(ICaptureGraphBuilder2*, UInt32)
+    getter set_filtergraph : Proc(ICaptureGraphBuilder2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_filtergraph : Proc(ICaptureGraphBuilder2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_output_file_name : Proc(ICaptureGraphBuilder2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter find_interface : Proc(ICaptureGraphBuilder2*, LibC::GUID*, LibC::GUID*, Void*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter render_stream : Proc(ICaptureGraphBuilder2*, LibC::GUID*, LibC::GUID*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter control_stream : Proc(ICaptureGraphBuilder2*, LibC::GUID*, LibC::GUID*, Void*, Int64*, Int64*, UInt16, UInt16, Win32cr::Foundation::HRESULT)
+    getter alloc_cap_file : Proc(ICaptureGraphBuilder2*, Win32cr::Foundation::PWSTR, UInt64, Win32cr::Foundation::HRESULT)
+    getter copy_capture_file : Proc(ICaptureGraphBuilder2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter find_pin : Proc(ICaptureGraphBuilder2*, Void*, Win32cr::Media::DirectShow::PIN_DIRECTION, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BOOL, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_filtergraph, @get_filtergraph, @set_output_file_name, @find_interface, @render_stream, @control_stream, @alloc_cap_file, @copy_capture_file, @find_pin)
+    end
+  end
 
   @[Extern]
-  record ICaptureGraphBuilder2, lpVtbl : ICaptureGraphBuilder2Vtable* do
+  struct ICaptureGraphBuilder2
     GUID = LibC::GUID.new(0x93e5a4e0_u32, 0x2d50_u16, 0x11d2_u16, StaticArray[0xab_u8, 0xfa_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xc6_u8, 0xe3_u8, 0x8d_u8])
+    getter lpVtbl : ICaptureGraphBuilder2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICaptureGraphBuilder2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6345,34 +6477,38 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFilterGraph2Vtable,
-    query_interface : Proc(IFilterGraph2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilterGraph2*, UInt32),
-    release : Proc(IFilterGraph2*, UInt32),
-    add_filter : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_filter : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::HRESULT),
-    enum_filters : Proc(IFilterGraph2*, Void**, Win32cr::Foundation::HRESULT),
-    find_filter_by_name : Proc(IFilterGraph2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    connect_direct : Proc(IFilterGraph2*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    reconnect : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::HRESULT),
-    set_default_sync_source : Proc(IFilterGraph2*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IFilterGraph2*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    render : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::HRESULT),
-    render_file : Proc(IFilterGraph2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_source_filter : Proc(IFilterGraph2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_log_file : Proc(IFilterGraph2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    abort : Proc(IFilterGraph2*, Win32cr::Foundation::HRESULT),
-    should_operation_continue : Proc(IFilterGraph2*, Win32cr::Foundation::HRESULT),
-    add_source_filter_for_moniker : Proc(IFilterGraph2*, Void*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    reconnect_ex : Proc(IFilterGraph2*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    render_ex : Proc(IFilterGraph2*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IFilterGraph2Vtable
+    getter query_interface : Proc(IFilterGraph2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilterGraph2*, UInt32)
+    getter release : Proc(IFilterGraph2*, UInt32)
+    getter add_filter : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_filter : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_filters : Proc(IFilterGraph2*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_filter_by_name : Proc(IFilterGraph2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter connect_direct : Proc(IFilterGraph2*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter reconnect : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_default_sync_source : Proc(IFilterGraph2*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IFilterGraph2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter render : Proc(IFilterGraph2*, Void*, Win32cr::Foundation::HRESULT)
+    getter render_file : Proc(IFilterGraph2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_source_filter : Proc(IFilterGraph2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_log_file : Proc(IFilterGraph2*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IFilterGraph2*, Win32cr::Foundation::HRESULT)
+    getter should_operation_continue : Proc(IFilterGraph2*, Win32cr::Foundation::HRESULT)
+    getter add_source_filter_for_moniker : Proc(IFilterGraph2*, Void*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter reconnect_ex : Proc(IFilterGraph2*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter render_ex : Proc(IFilterGraph2*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_filter, @remove_filter, @enum_filters, @find_filter_by_name, @connect_direct, @reconnect, @disconnect, @set_default_sync_source, @connect, @render, @render_file, @add_source_filter, @set_log_file, @abort, @should_operation_continue, @add_source_filter_for_moniker, @reconnect_ex, @render_ex)
+    end
+  end
 
   @[Extern]
-  record IFilterGraph2, lpVtbl : IFilterGraph2Vtable* do
+  struct IFilterGraph2
     GUID = LibC::GUID.new(0x36b73882_u32, 0xc2c8_u16, 0x11cf_u16, StaticArray[0x8b_u8, 0x46_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x6c_u8, 0xef_u8, 0x60_u8])
+    getter lpVtbl : IFilterGraph2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilterGraph2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6440,35 +6576,39 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFilterGraph3Vtable,
-    query_interface : Proc(IFilterGraph3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilterGraph3*, UInt32),
-    release : Proc(IFilterGraph3*, UInt32),
-    add_filter : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    remove_filter : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::HRESULT),
-    enum_filters : Proc(IFilterGraph3*, Void**, Win32cr::Foundation::HRESULT),
-    find_filter_by_name : Proc(IFilterGraph3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    connect_direct : Proc(IFilterGraph3*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    reconnect : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::HRESULT),
-    set_default_sync_source : Proc(IFilterGraph3*, Win32cr::Foundation::HRESULT),
-    connect : Proc(IFilterGraph3*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    render : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::HRESULT),
-    render_file : Proc(IFilterGraph3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_source_filter : Proc(IFilterGraph3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_log_file : Proc(IFilterGraph3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    abort : Proc(IFilterGraph3*, Win32cr::Foundation::HRESULT),
-    should_operation_continue : Proc(IFilterGraph3*, Win32cr::Foundation::HRESULT),
-    add_source_filter_for_moniker : Proc(IFilterGraph3*, Void*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    reconnect_ex : Proc(IFilterGraph3*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    render_ex : Proc(IFilterGraph3*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_sync_source_ex : Proc(IFilterGraph3*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFilterGraph3Vtable
+    getter query_interface : Proc(IFilterGraph3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilterGraph3*, UInt32)
+    getter release : Proc(IFilterGraph3*, UInt32)
+    getter add_filter : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter remove_filter : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_filters : Proc(IFilterGraph3*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_filter_by_name : Proc(IFilterGraph3*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter connect_direct : Proc(IFilterGraph3*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter reconnect : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_default_sync_source : Proc(IFilterGraph3*, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IFilterGraph3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter render : Proc(IFilterGraph3*, Void*, Win32cr::Foundation::HRESULT)
+    getter render_file : Proc(IFilterGraph3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_source_filter : Proc(IFilterGraph3*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_log_file : Proc(IFilterGraph3*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter abort : Proc(IFilterGraph3*, Win32cr::Foundation::HRESULT)
+    getter should_operation_continue : Proc(IFilterGraph3*, Win32cr::Foundation::HRESULT)
+    getter add_source_filter_for_moniker : Proc(IFilterGraph3*, Void*, Void*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter reconnect_ex : Proc(IFilterGraph3*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter render_ex : Proc(IFilterGraph3*, Void*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_sync_source_ex : Proc(IFilterGraph3*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_filter, @remove_filter, @enum_filters, @find_filter_by_name, @connect_direct, @reconnect, @disconnect, @set_default_sync_source, @connect, @render, @render_file, @add_source_filter, @set_log_file, @abort, @should_operation_continue, @add_source_filter_for_moniker, @reconnect_ex, @render_ex, @set_sync_source_ex)
+    end
+  end
 
   @[Extern]
-  record IFilterGraph3, lpVtbl : IFilterGraph3Vtable* do
+  struct IFilterGraph3
     GUID = LibC::GUID.new(0xaaf38154_u32, 0xb80b_u16, 0x422f_u16, StaticArray[0x91_u8, 0xe6_u8, 0xb6_u8, 0x64_u8, 0x67_u8, 0x50_u8, 0x9a_u8, 0x7_u8])
+    getter lpVtbl : IFilterGraph3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilterGraph3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6539,18 +6679,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IStreamBuilderVtable,
-    query_interface : Proc(IStreamBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStreamBuilder*, UInt32),
-    release : Proc(IStreamBuilder*, UInt32),
-    render : Proc(IStreamBuilder*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    backout : Proc(IStreamBuilder*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IStreamBuilderVtable
+    getter query_interface : Proc(IStreamBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStreamBuilder*, UInt32)
+    getter release : Proc(IStreamBuilder*, UInt32)
+    getter render : Proc(IStreamBuilder*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter backout : Proc(IStreamBuilder*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @render, @backout)
+    end
+  end
 
   @[Extern]
-  record IStreamBuilder, lpVtbl : IStreamBuilderVtable* do
+  struct IStreamBuilder
     GUID = LibC::GUID.new(0x56a868bf_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IStreamBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStreamBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6570,24 +6714,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAsyncReaderVtable,
-    query_interface : Proc(IAsyncReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAsyncReader*, UInt32),
-    release : Proc(IAsyncReader*, UInt32),
-    request_allocator : Proc(IAsyncReader*, Void*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT),
-    request : Proc(IAsyncReader*, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    wait_for_next : Proc(IAsyncReader*, UInt32, Void**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    sync_read_aligned : Proc(IAsyncReader*, Void*, Win32cr::Foundation::HRESULT),
-    sync_read : Proc(IAsyncReader*, Int64, Int32, UInt8*, Win32cr::Foundation::HRESULT),
-    length : Proc(IAsyncReader*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    begin_flush : Proc(IAsyncReader*, Win32cr::Foundation::HRESULT),
-    end_flush : Proc(IAsyncReader*, Win32cr::Foundation::HRESULT)
-
+  struct IAsyncReaderVtable
+    getter query_interface : Proc(IAsyncReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAsyncReader*, UInt32)
+    getter release : Proc(IAsyncReader*, UInt32)
+    getter request_allocator : Proc(IAsyncReader*, Void*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Void**, Win32cr::Foundation::HRESULT)
+    getter request : Proc(IAsyncReader*, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter wait_for_next : Proc(IAsyncReader*, UInt32, Void**, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter sync_read_aligned : Proc(IAsyncReader*, Void*, Win32cr::Foundation::HRESULT)
+    getter sync_read : Proc(IAsyncReader*, Int64, Int32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter length : Proc(IAsyncReader*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter begin_flush : Proc(IAsyncReader*, Win32cr::Foundation::HRESULT)
+    getter end_flush : Proc(IAsyncReader*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @request_allocator, @request, @wait_for_next, @sync_read_aligned, @sync_read, @length, @begin_flush, @end_flush)
+    end
+  end
 
   @[Extern]
-  record IAsyncReader, lpVtbl : IAsyncReaderVtable* do
+  struct IAsyncReader
     GUID = LibC::GUID.new(0x56a868aa_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IAsyncReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAsyncReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6625,17 +6773,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IGraphVersionVtable,
-    query_interface : Proc(IGraphVersion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGraphVersion*, UInt32),
-    release : Proc(IGraphVersion*, UInt32),
-    query_version : Proc(IGraphVersion*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IGraphVersionVtable
+    getter query_interface : Proc(IGraphVersion*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGraphVersion*, UInt32)
+    getter release : Proc(IGraphVersion*, UInt32)
+    getter query_version : Proc(IGraphVersion*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_version)
+    end
+  end
 
   @[Extern]
-  record IGraphVersion, lpVtbl : IGraphVersionVtable* do
+  struct IGraphVersion
     GUID = LibC::GUID.new(0x56a868ab_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IGraphVersionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGraphVersion*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6652,18 +6804,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IResourceConsumerVtable,
-    query_interface : Proc(IResourceConsumer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResourceConsumer*, UInt32),
-    release : Proc(IResourceConsumer*, UInt32),
-    acquire_resource : Proc(IResourceConsumer*, Int32, Win32cr::Foundation::HRESULT),
-    release_resource : Proc(IResourceConsumer*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IResourceConsumerVtable
+    getter query_interface : Proc(IResourceConsumer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResourceConsumer*, UInt32)
+    getter release : Proc(IResourceConsumer*, UInt32)
+    getter acquire_resource : Proc(IResourceConsumer*, Int32, Win32cr::Foundation::HRESULT)
+    getter release_resource : Proc(IResourceConsumer*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @acquire_resource, @release_resource)
+    end
+  end
 
   @[Extern]
-  record IResourceConsumer, lpVtbl : IResourceConsumerVtable* do
+  struct IResourceConsumer
     GUID = LibC::GUID.new(0x56a868ad_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IResourceConsumerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResourceConsumer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6683,24 +6839,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IResourceManagerVtable,
-    query_interface : Proc(IResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IResourceManager*, UInt32),
-    release : Proc(IResourceManager*, UInt32),
-    register : Proc(IResourceManager*, Win32cr::Foundation::PWSTR, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    register_group : Proc(IResourceManager*, Win32cr::Foundation::PWSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    request_resource : Proc(IResourceManager*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    notify_acquire : Proc(IResourceManager*, Int32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    notify_release : Proc(IResourceManager*, Int32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    cancel_request : Proc(IResourceManager*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    set_focus : Proc(IResourceManager*, Void*, Win32cr::Foundation::HRESULT),
-    release_focus : Proc(IResourceManager*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IResourceManagerVtable
+    getter query_interface : Proc(IResourceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IResourceManager*, UInt32)
+    getter release : Proc(IResourceManager*, UInt32)
+    getter register : Proc(IResourceManager*, Win32cr::Foundation::PWSTR, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter register_group : Proc(IResourceManager*, Win32cr::Foundation::PWSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter request_resource : Proc(IResourceManager*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter notify_acquire : Proc(IResourceManager*, Int32, Void*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter notify_release : Proc(IResourceManager*, Int32, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter cancel_request : Proc(IResourceManager*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter set_focus : Proc(IResourceManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter release_focus : Proc(IResourceManager*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register, @register_group, @request_resource, @notify_acquire, @notify_release, @cancel_request, @set_focus, @release_focus)
+    end
+  end
 
   @[Extern]
-  record IResourceManager, lpVtbl : IResourceManagerVtable* do
+  struct IResourceManager
     GUID = LibC::GUID.new(0x56a868ac_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IResourceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IResourceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6738,21 +6898,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDistributorNotifyVtable,
-    query_interface : Proc(IDistributorNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDistributorNotify*, UInt32),
-    release : Proc(IDistributorNotify*, UInt32),
-    stop : Proc(IDistributorNotify*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IDistributorNotify*, Win32cr::Foundation::HRESULT),
-    run : Proc(IDistributorNotify*, Int64, Win32cr::Foundation::HRESULT),
-    set_sync_source : Proc(IDistributorNotify*, Void*, Win32cr::Foundation::HRESULT),
-    notify_graph_change : Proc(IDistributorNotify*, Win32cr::Foundation::HRESULT)
-
+  struct IDistributorNotifyVtable
+    getter query_interface : Proc(IDistributorNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDistributorNotify*, UInt32)
+    getter release : Proc(IDistributorNotify*, UInt32)
+    getter stop : Proc(IDistributorNotify*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IDistributorNotify*, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IDistributorNotify*, Int64, Win32cr::Foundation::HRESULT)
+    getter set_sync_source : Proc(IDistributorNotify*, Void*, Win32cr::Foundation::HRESULT)
+    getter notify_graph_change : Proc(IDistributorNotify*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @stop, @pause, @run, @set_sync_source, @notify_graph_change)
+    end
+  end
 
   @[Extern]
-  record IDistributorNotify, lpVtbl : IDistributorNotifyVtable* do
+  struct IDistributorNotify
     GUID = LibC::GUID.new(0x56a868af_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IDistributorNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDistributorNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6781,19 +6945,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMStreamControlVtable,
-    query_interface : Proc(IAMStreamControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMStreamControl*, UInt32),
-    release : Proc(IAMStreamControl*, UInt32),
-    start_at : Proc(IAMStreamControl*, Int64*, UInt32, Win32cr::Foundation::HRESULT),
-    stop_at : Proc(IAMStreamControl*, Int64*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IAMStreamControl*, Win32cr::Media::DirectShow::AM_STREAM_INFO*, Win32cr::Foundation::HRESULT)
-
+  struct IAMStreamControlVtable
+    getter query_interface : Proc(IAMStreamControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMStreamControl*, UInt32)
+    getter release : Proc(IAMStreamControl*, UInt32)
+    getter start_at : Proc(IAMStreamControl*, Int64*, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_at : Proc(IAMStreamControl*, Int64*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IAMStreamControl*, Win32cr::Media::DirectShow::AM_STREAM_INFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_at, @stop_at, @get_info)
+    end
+  end
 
   @[Extern]
-  record IAMStreamControl, lpVtbl : IAMStreamControlVtable* do
+  struct IAMStreamControl
     GUID = LibC::GUID.new(0x36b73881_u32, 0xc2c8_u16, 0x11cf_u16, StaticArray[0x8b_u8, 0x46_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x6c_u8, 0xef_u8, 0x60_u8])
+    getter lpVtbl : IAMStreamControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMStreamControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6816,17 +6984,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record ISeekingPassThruVtable,
-    query_interface : Proc(ISeekingPassThru*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISeekingPassThru*, UInt32),
-    release : Proc(ISeekingPassThru*, UInt32),
-    init : Proc(ISeekingPassThru*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISeekingPassThruVtable
+    getter query_interface : Proc(ISeekingPassThru*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISeekingPassThru*, UInt32)
+    getter release : Proc(ISeekingPassThru*, UInt32)
+    getter init : Proc(ISeekingPassThru*, Win32cr::Foundation::BOOL, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init)
+    end
+  end
 
   @[Extern]
-  record ISeekingPassThru, lpVtbl : ISeekingPassThruVtable* do
+  struct ISeekingPassThru
     GUID = LibC::GUID.new(0x36b73883_u32, 0xc2c8_u16, 0x11cf_u16, StaticArray[0x8b_u8, 0x46_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x6c_u8, 0xef_u8, 0x60_u8])
+    getter lpVtbl : ISeekingPassThruVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISeekingPassThru*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6843,20 +7015,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMStreamConfigVtable,
-    query_interface : Proc(IAMStreamConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMStreamConfig*, UInt32),
-    release : Proc(IAMStreamConfig*, UInt32),
-    set_format : Proc(IAMStreamConfig*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IAMStreamConfig*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT),
-    get_number_of_capabilities : Proc(IAMStreamConfig*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_stream_caps : Proc(IAMStreamConfig*, Int32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IAMStreamConfigVtable
+    getter query_interface : Proc(IAMStreamConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMStreamConfig*, UInt32)
+    getter release : Proc(IAMStreamConfig*, UInt32)
+    getter set_format : Proc(IAMStreamConfig*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IAMStreamConfig*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT)
+    getter get_number_of_capabilities : Proc(IAMStreamConfig*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_stream_caps : Proc(IAMStreamConfig*, Int32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_format, @get_format, @get_number_of_capabilities, @get_stream_caps)
+    end
+  end
 
   @[Extern]
-  record IAMStreamConfig, lpVtbl : IAMStreamConfigVtable* do
+  struct IAMStreamConfig
     GUID = LibC::GUID.new(0xc6e13340_u32, 0x30ac_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMStreamConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMStreamConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6882,20 +7058,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IConfigInterleavingVtable,
-    query_interface : Proc(IConfigInterleaving*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConfigInterleaving*, UInt32),
-    release : Proc(IConfigInterleaving*, UInt32),
-    put_Mode : Proc(IConfigInterleaving*, Win32cr::Media::DirectShow::InterleavingMode, Win32cr::Foundation::HRESULT),
-    get_Mode : Proc(IConfigInterleaving*, Win32cr::Media::DirectShow::InterleavingMode*, Win32cr::Foundation::HRESULT),
-    put_Interleaving : Proc(IConfigInterleaving*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    get_Interleaving : Proc(IConfigInterleaving*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IConfigInterleavingVtable
+    getter query_interface : Proc(IConfigInterleaving*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConfigInterleaving*, UInt32)
+    getter release : Proc(IConfigInterleaving*, UInt32)
+    getter put_Mode : Proc(IConfigInterleaving*, Win32cr::Media::DirectShow::InterleavingMode, Win32cr::Foundation::HRESULT)
+    getter get_Mode : Proc(IConfigInterleaving*, Win32cr::Media::DirectShow::InterleavingMode*, Win32cr::Foundation::HRESULT)
+    getter put_Interleaving : Proc(IConfigInterleaving*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_Interleaving : Proc(IConfigInterleaving*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_Mode, @get_Mode, @put_Interleaving, @get_Interleaving)
+    end
+  end
 
   @[Extern]
-  record IConfigInterleaving, lpVtbl : IConfigInterleavingVtable* do
+  struct IConfigInterleaving
     GUID = LibC::GUID.new(0xbee3d220_u32, 0x157b_u16, 0x11d0_u16, StaticArray[0xbd_u8, 0x23_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xce_u8, 0x86_u8])
+    getter lpVtbl : IConfigInterleavingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConfigInterleaving*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6921,20 +7101,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IConfigAviMuxVtable,
-    query_interface : Proc(IConfigAviMux*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConfigAviMux*, UInt32),
-    release : Proc(IConfigAviMux*, UInt32),
-    set_master_stream : Proc(IConfigAviMux*, Int32, Win32cr::Foundation::HRESULT),
-    get_master_stream : Proc(IConfigAviMux*, Int32*, Win32cr::Foundation::HRESULT),
-    set_output_compatibility_index : Proc(IConfigAviMux*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_output_compatibility_index : Proc(IConfigAviMux*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IConfigAviMuxVtable
+    getter query_interface : Proc(IConfigAviMux*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConfigAviMux*, UInt32)
+    getter release : Proc(IConfigAviMux*, UInt32)
+    getter set_master_stream : Proc(IConfigAviMux*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_master_stream : Proc(IConfigAviMux*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_output_compatibility_index : Proc(IConfigAviMux*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_output_compatibility_index : Proc(IConfigAviMux*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_master_stream, @get_master_stream, @set_output_compatibility_index, @get_output_compatibility_index)
+    end
+  end
 
   @[Extern]
-  record IConfigAviMux, lpVtbl : IConfigAviMuxVtable* do
+  struct IConfigAviMux
     GUID = LibC::GUID.new(0x5acd6aa0_u32, 0xf482_u16, 0x11ce_u16, StaticArray[0x8b_u8, 0x67_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xa3_u8, 0xf1_u8, 0xa6_u8])
+    getter lpVtbl : IConfigAviMuxVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConfigAviMux*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6960,27 +7144,31 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMVideoCompressionVtable,
-    query_interface : Proc(IAMVideoCompression*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMVideoCompression*, UInt32),
-    release : Proc(IAMVideoCompression*, UInt32),
-    put_KeyFrameRate : Proc(IAMVideoCompression*, Int32, Win32cr::Foundation::HRESULT),
-    get_KeyFrameRate : Proc(IAMVideoCompression*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PFramesPerKeyFrame : Proc(IAMVideoCompression*, Int32, Win32cr::Foundation::HRESULT),
-    get_PFramesPerKeyFrame : Proc(IAMVideoCompression*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Quality : Proc(IAMVideoCompression*, Float64, Win32cr::Foundation::HRESULT),
-    get_Quality : Proc(IAMVideoCompression*, Float64*, Win32cr::Foundation::HRESULT),
-    put_WindowSize : Proc(IAMVideoCompression*, UInt64, Win32cr::Foundation::HRESULT),
-    get_WindowSize : Proc(IAMVideoCompression*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IAMVideoCompression*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::PWSTR, Int32*, Int32*, Int32*, Float64*, Int32*, Win32cr::Foundation::HRESULT),
-    override_key_frame : Proc(IAMVideoCompression*, Int32, Win32cr::Foundation::HRESULT),
-    override_frame_size : Proc(IAMVideoCompression*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAMVideoCompressionVtable
+    getter query_interface : Proc(IAMVideoCompression*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMVideoCompression*, UInt32)
+    getter release : Proc(IAMVideoCompression*, UInt32)
+    getter put_KeyFrameRate : Proc(IAMVideoCompression*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_KeyFrameRate : Proc(IAMVideoCompression*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PFramesPerKeyFrame : Proc(IAMVideoCompression*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PFramesPerKeyFrame : Proc(IAMVideoCompression*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Quality : Proc(IAMVideoCompression*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Quality : Proc(IAMVideoCompression*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_WindowSize : Proc(IAMVideoCompression*, UInt64, Win32cr::Foundation::HRESULT)
+    getter get_WindowSize : Proc(IAMVideoCompression*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IAMVideoCompression*, Win32cr::Foundation::PWSTR, Int32*, Win32cr::Foundation::PWSTR, Int32*, Int32*, Int32*, Float64*, Int32*, Win32cr::Foundation::HRESULT)
+    getter override_key_frame : Proc(IAMVideoCompression*, Int32, Win32cr::Foundation::HRESULT)
+    getter override_frame_size : Proc(IAMVideoCompression*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_KeyFrameRate, @get_KeyFrameRate, @put_PFramesPerKeyFrame, @get_PFramesPerKeyFrame, @put_Quality, @get_Quality, @put_WindowSize, @get_WindowSize, @get_info, @override_key_frame, @override_frame_size)
+    end
+  end
 
   @[Extern]
-  record IAMVideoCompression, lpVtbl : IAMVideoCompressionVtable* do
+  struct IAMVideoCompression
     GUID = LibC::GUID.new(0xc6e13343_u32, 0x30ac_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMVideoCompressionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMVideoCompression*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7027,19 +7215,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMVfwCaptureDialogsVtable,
-    query_interface : Proc(IAMVfwCaptureDialogs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMVfwCaptureDialogs*, UInt32),
-    release : Proc(IAMVfwCaptureDialogs*, UInt32),
-    has_dialog : Proc(IAMVfwCaptureDialogs*, Int32, Win32cr::Foundation::HRESULT),
-    show_dialog : Proc(IAMVfwCaptureDialogs*, Int32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    send_driver_message : Proc(IAMVfwCaptureDialogs*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAMVfwCaptureDialogsVtable
+    getter query_interface : Proc(IAMVfwCaptureDialogs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMVfwCaptureDialogs*, UInt32)
+    getter release : Proc(IAMVfwCaptureDialogs*, UInt32)
+    getter has_dialog : Proc(IAMVfwCaptureDialogs*, Int32, Win32cr::Foundation::HRESULT)
+    getter show_dialog : Proc(IAMVfwCaptureDialogs*, Int32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter send_driver_message : Proc(IAMVfwCaptureDialogs*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @has_dialog, @show_dialog, @send_driver_message)
+    end
+  end
 
   @[Extern]
-  record IAMVfwCaptureDialogs, lpVtbl : IAMVfwCaptureDialogsVtable* do
+  struct IAMVfwCaptureDialogs
     GUID = LibC::GUID.new(0xd8d715a0_u32, 0x6e5e_u16, 0x11d0_u16, StaticArray[0xb3_u8, 0xf0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x37_u8, 0x61_u8, 0xc5_u8])
+    getter lpVtbl : IAMVfwCaptureDialogsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMVfwCaptureDialogs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7062,20 +7254,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMVfwCompressDialogsVtable,
-    query_interface : Proc(IAMVfwCompressDialogs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMVfwCompressDialogs*, UInt32),
-    release : Proc(IAMVfwCompressDialogs*, UInt32),
-    show_dialog : Proc(IAMVfwCompressDialogs*, Int32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IAMVfwCompressDialogs*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    set_state : Proc(IAMVfwCompressDialogs*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    send_driver_message : Proc(IAMVfwCompressDialogs*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAMVfwCompressDialogsVtable
+    getter query_interface : Proc(IAMVfwCompressDialogs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMVfwCompressDialogs*, UInt32)
+    getter release : Proc(IAMVfwCompressDialogs*, UInt32)
+    getter show_dialog : Proc(IAMVfwCompressDialogs*, Int32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IAMVfwCompressDialogs*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(IAMVfwCompressDialogs*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter send_driver_message : Proc(IAMVfwCompressDialogs*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @show_dialog, @get_state, @set_state, @send_driver_message)
+    end
+  end
 
   @[Extern]
-  record IAMVfwCompressDialogs, lpVtbl : IAMVfwCompressDialogsVtable* do
+  struct IAMVfwCompressDialogs
     GUID = LibC::GUID.new(0xd8d715a3_u32, 0x6e5e_u16, 0x11d0_u16, StaticArray[0xb3_u8, 0xf0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x37_u8, 0x61_u8, 0xc5_u8])
+    getter lpVtbl : IAMVfwCompressDialogsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMVfwCompressDialogs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7101,20 +7297,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMDroppedFramesVtable,
-    query_interface : Proc(IAMDroppedFrames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMDroppedFrames*, UInt32),
-    release : Proc(IAMDroppedFrames*, UInt32),
-    get_num_dropped : Proc(IAMDroppedFrames*, Int32*, Win32cr::Foundation::HRESULT),
-    get_num_not_dropped : Proc(IAMDroppedFrames*, Int32*, Win32cr::Foundation::HRESULT),
-    get_dropped_info : Proc(IAMDroppedFrames*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_average_frame_size : Proc(IAMDroppedFrames*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMDroppedFramesVtable
+    getter query_interface : Proc(IAMDroppedFrames*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMDroppedFrames*, UInt32)
+    getter release : Proc(IAMDroppedFrames*, UInt32)
+    getter get_num_dropped : Proc(IAMDroppedFrames*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_num_not_dropped : Proc(IAMDroppedFrames*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_dropped_info : Proc(IAMDroppedFrames*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_average_frame_size : Proc(IAMDroppedFrames*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_num_dropped, @get_num_not_dropped, @get_dropped_info, @get_average_frame_size)
+    end
+  end
 
   @[Extern]
-  record IAMDroppedFrames, lpVtbl : IAMDroppedFramesVtable* do
+  struct IAMDroppedFrames
     GUID = LibC::GUID.new(0xc6e13344_u32, 0x30ac_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMDroppedFramesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMDroppedFrames*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7140,32 +7340,36 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMAudioInputMixerVtable,
-    query_interface : Proc(IAMAudioInputMixer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMAudioInputMixer*, UInt32),
-    release : Proc(IAMAudioInputMixer*, UInt32),
-    put_Enable : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Enable : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_Mono : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Mono : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_MixLevel : Proc(IAMAudioInputMixer*, Float64, Win32cr::Foundation::HRESULT),
-    get_MixLevel : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT),
-    put_Pan : Proc(IAMAudioInputMixer*, Float64, Win32cr::Foundation::HRESULT),
-    get_Pan : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT),
-    put_Loudness : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_Loudness : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    put_Treble : Proc(IAMAudioInputMixer*, Float64, Win32cr::Foundation::HRESULT),
-    get_Treble : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT),
-    get_TrebleRange : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT),
-    put_Bass : Proc(IAMAudioInputMixer*, Float64, Win32cr::Foundation::HRESULT),
-    get_Bass : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT),
-    get_BassRange : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IAMAudioInputMixerVtable
+    getter query_interface : Proc(IAMAudioInputMixer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMAudioInputMixer*, UInt32)
+    getter release : Proc(IAMAudioInputMixer*, UInt32)
+    getter put_Enable : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Enable : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Mono : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Mono : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_MixLevel : Proc(IAMAudioInputMixer*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_MixLevel : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_Pan : Proc(IAMAudioInputMixer*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Pan : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_Loudness : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Loudness : Proc(IAMAudioInputMixer*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Treble : Proc(IAMAudioInputMixer*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Treble : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_TrebleRange : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_Bass : Proc(IAMAudioInputMixer*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Bass : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_BassRange : Proc(IAMAudioInputMixer*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_Enable, @get_Enable, @put_Mono, @get_Mono, @put_MixLevel, @get_MixLevel, @put_Pan, @get_Pan, @put_Loudness, @get_Loudness, @put_Treble, @get_Treble, @get_TrebleRange, @put_Bass, @get_Bass, @get_BassRange)
+    end
+  end
 
   @[Extern]
-  record IAMAudioInputMixer, lpVtbl : IAMAudioInputMixerVtable* do
+  struct IAMAudioInputMixer
     GUID = LibC::GUID.new(0x54c39221_u32, 0x8380_u16, 0x11d0_u16, StaticArray[0xb3_u8, 0xf0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x37_u8, 0x61_u8, 0xc5_u8])
+    getter lpVtbl : IAMAudioInputMixerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMAudioInputMixer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7227,18 +7431,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMBufferNegotiationVtable,
-    query_interface : Proc(IAMBufferNegotiation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMBufferNegotiation*, UInt32),
-    release : Proc(IAMBufferNegotiation*, UInt32),
-    suggest_allocator_properties : Proc(IAMBufferNegotiation*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    get_allocator_properties : Proc(IAMBufferNegotiation*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
-
+  struct IAMBufferNegotiationVtable
+    getter query_interface : Proc(IAMBufferNegotiation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMBufferNegotiation*, UInt32)
+    getter release : Proc(IAMBufferNegotiation*, UInt32)
+    getter suggest_allocator_properties : Proc(IAMBufferNegotiation*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter get_allocator_properties : Proc(IAMBufferNegotiation*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @suggest_allocator_properties, @get_allocator_properties)
+    end
+  end
 
   @[Extern]
-  record IAMBufferNegotiation, lpVtbl : IAMBufferNegotiationVtable* do
+  struct IAMBufferNegotiation
     GUID = LibC::GUID.new(0x56ed71a0_u32, 0xaf5f_u16, 0x11d0_u16, StaticArray[0xb3_u8, 0xf0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x37_u8, 0x61_u8, 0xc5_u8])
+    getter lpVtbl : IAMBufferNegotiationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMBufferNegotiation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7258,25 +7466,29 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMAnalogVideoDecoderVtable,
-    query_interface : Proc(IAMAnalogVideoDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMAnalogVideoDecoder*, UInt32),
-    release : Proc(IAMAnalogVideoDecoder*, UInt32),
-    get_AvailableTVFormats : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TVFormat : Proc(IAMAnalogVideoDecoder*, Int32, Win32cr::Foundation::HRESULT),
-    get_TVFormat : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT),
-    get_HorizontalLocked : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT),
-    put_VCRHorizontalLocking : Proc(IAMAnalogVideoDecoder*, Int32, Win32cr::Foundation::HRESULT),
-    get_VCRHorizontalLocking : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT),
-    get_NumberOfLines : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT),
-    put_OutputEnable : Proc(IAMAnalogVideoDecoder*, Int32, Win32cr::Foundation::HRESULT),
-    get_OutputEnable : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMAnalogVideoDecoderVtable
+    getter query_interface : Proc(IAMAnalogVideoDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMAnalogVideoDecoder*, UInt32)
+    getter release : Proc(IAMAnalogVideoDecoder*, UInt32)
+    getter get_AvailableTVFormats : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TVFormat : Proc(IAMAnalogVideoDecoder*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TVFormat : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_HorizontalLocked : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_VCRHorizontalLocking : Proc(IAMAnalogVideoDecoder*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_VCRHorizontalLocking : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_NumberOfLines : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_OutputEnable : Proc(IAMAnalogVideoDecoder*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_OutputEnable : Proc(IAMAnalogVideoDecoder*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AvailableTVFormats, @put_TVFormat, @get_TVFormat, @get_HorizontalLocked, @put_VCRHorizontalLocking, @get_VCRHorizontalLocking, @get_NumberOfLines, @put_OutputEnable, @get_OutputEnable)
+    end
+  end
 
   @[Extern]
-  record IAMAnalogVideoDecoder, lpVtbl : IAMAnalogVideoDecoderVtable* do
+  struct IAMAnalogVideoDecoder
     GUID = LibC::GUID.new(0xc6e13350_u32, 0x30ac_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMAnalogVideoDecoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMAnalogVideoDecoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7317,19 +7529,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMVideoProcAmpVtable,
-    query_interface : Proc(IAMVideoProcAmp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMVideoProcAmp*, UInt32),
-    release : Proc(IAMVideoProcAmp*, UInt32),
-    get_range : Proc(IAMVideoProcAmp*, Int32, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set : Proc(IAMVideoProcAmp*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get : Proc(IAMVideoProcAmp*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMVideoProcAmpVtable
+    getter query_interface : Proc(IAMVideoProcAmp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMVideoProcAmp*, UInt32)
+    getter release : Proc(IAMVideoProcAmp*, UInt32)
+    getter get_range : Proc(IAMVideoProcAmp*, Int32, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set : Proc(IAMVideoProcAmp*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IAMVideoProcAmp*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_range, @set, @get)
+    end
+  end
 
   @[Extern]
-  record IAMVideoProcAmp, lpVtbl : IAMVideoProcAmpVtable* do
+  struct IAMVideoProcAmp
     GUID = LibC::GUID.new(0xc6e13360_u32, 0x30ac_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMVideoProcAmpVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMVideoProcAmp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7352,19 +7568,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMCameraControlVtable,
-    query_interface : Proc(IAMCameraControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMCameraControl*, UInt32),
-    release : Proc(IAMCameraControl*, UInt32),
-    get_range : Proc(IAMCameraControl*, Int32, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set : Proc(IAMCameraControl*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get : Proc(IAMCameraControl*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMCameraControlVtable
+    getter query_interface : Proc(IAMCameraControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMCameraControl*, UInt32)
+    getter release : Proc(IAMCameraControl*, UInt32)
+    getter get_range : Proc(IAMCameraControl*, Int32, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set : Proc(IAMCameraControl*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get : Proc(IAMCameraControl*, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_range, @set, @get)
+    end
+  end
 
   @[Extern]
-  record IAMCameraControl, lpVtbl : IAMCameraControlVtable* do
+  struct IAMCameraControl
     GUID = LibC::GUID.new(0xc6e13370_u32, 0x30ac_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMCameraControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMCameraControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7387,22 +7607,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMVideoControlVtable,
-    query_interface : Proc(IAMVideoControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMVideoControl*, UInt32),
-    release : Proc(IAMVideoControl*, UInt32),
-    get_caps : Proc(IAMVideoControl*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    set_mode : Proc(IAMVideoControl*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    get_mode : Proc(IAMVideoControl*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    get_current_actual_frame_rate : Proc(IAMVideoControl*, Void*, Int64*, Win32cr::Foundation::HRESULT),
-    get_max_available_frame_rate : Proc(IAMVideoControl*, Void*, Int32, Win32cr::Foundation::SIZE, Int64*, Win32cr::Foundation::HRESULT),
-    get_frame_rate_list : Proc(IAMVideoControl*, Void*, Int32, Win32cr::Foundation::SIZE, Int32*, Int64**, Win32cr::Foundation::HRESULT)
-
+  struct IAMVideoControlVtable
+    getter query_interface : Proc(IAMVideoControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMVideoControl*, UInt32)
+    getter release : Proc(IAMVideoControl*, UInt32)
+    getter get_caps : Proc(IAMVideoControl*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_mode : Proc(IAMVideoControl*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_mode : Proc(IAMVideoControl*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_current_actual_frame_rate : Proc(IAMVideoControl*, Void*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_max_available_frame_rate : Proc(IAMVideoControl*, Void*, Int32, Win32cr::Foundation::SIZE, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_frame_rate_list : Proc(IAMVideoControl*, Void*, Int32, Win32cr::Foundation::SIZE, Int32*, Int64**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_caps, @set_mode, @get_mode, @get_current_actual_frame_rate, @get_max_available_frame_rate, @get_frame_rate_list)
+    end
+  end
 
   @[Extern]
-  record IAMVideoControl, lpVtbl : IAMVideoControlVtable* do
+  struct IAMVideoControl
     GUID = LibC::GUID.new(0x6a2e0670_u32, 0x28e4_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMVideoControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMVideoControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7434,21 +7658,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMCrossbarVtable,
-    query_interface : Proc(IAMCrossbar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMCrossbar*, UInt32),
-    release : Proc(IAMCrossbar*, UInt32),
-    get_PinCounts : Proc(IAMCrossbar*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    can_route : Proc(IAMCrossbar*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    route : Proc(IAMCrossbar*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_IsRoutedTo : Proc(IAMCrossbar*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_CrossbarPinInfo : Proc(IAMCrossbar*, Win32cr::Foundation::BOOL, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMCrossbarVtable
+    getter query_interface : Proc(IAMCrossbar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMCrossbar*, UInt32)
+    getter release : Proc(IAMCrossbar*, UInt32)
+    getter get_PinCounts : Proc(IAMCrossbar*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter can_route : Proc(IAMCrossbar*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter route : Proc(IAMCrossbar*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_IsRoutedTo : Proc(IAMCrossbar*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CrossbarPinInfo : Proc(IAMCrossbar*, Win32cr::Foundation::BOOL, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PinCounts, @can_route, @route, @get_IsRoutedTo, @get_CrossbarPinInfo)
+    end
+  end
 
   @[Extern]
-  record IAMCrossbar, lpVtbl : IAMCrossbarVtable* do
+  struct IAMCrossbar
     GUID = LibC::GUID.new(0xc6e13380_u32, 0x30ac_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMCrossbarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMCrossbar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7477,31 +7705,35 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMTunerVtable,
-    query_interface : Proc(IAMTuner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMTuner*, UInt32),
-    release : Proc(IAMTuner*, UInt32),
-    put_Channel : Proc(IAMTuner*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_Channel : Proc(IAMTuner*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    channel_min_max : Proc(IAMTuner*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CountryCode : Proc(IAMTuner*, Int32, Win32cr::Foundation::HRESULT),
-    get_CountryCode : Proc(IAMTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TuningSpace : Proc(IAMTuner*, Int32, Win32cr::Foundation::HRESULT),
-    get_TuningSpace : Proc(IAMTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    logon : Proc(IAMTuner*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    logout : Proc(IAMTuner*, Win32cr::Foundation::HRESULT),
-    signal_present : Proc(IAMTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Mode : Proc(IAMTuner*, Win32cr::Media::DirectShow::AMTunerModeType, Win32cr::Foundation::HRESULT),
-    get_Mode : Proc(IAMTuner*, Win32cr::Media::DirectShow::AMTunerModeType*, Win32cr::Foundation::HRESULT),
-    get_available_modes : Proc(IAMTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    register_notification_call_back : Proc(IAMTuner*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    un_register_notification_call_back : Proc(IAMTuner*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMTunerVtable
+    getter query_interface : Proc(IAMTuner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMTuner*, UInt32)
+    getter release : Proc(IAMTuner*, UInt32)
+    getter put_Channel : Proc(IAMTuner*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Channel : Proc(IAMTuner*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter channel_min_max : Proc(IAMTuner*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CountryCode : Proc(IAMTuner*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CountryCode : Proc(IAMTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TuningSpace : Proc(IAMTuner*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TuningSpace : Proc(IAMTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter logon : Proc(IAMTuner*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter logout : Proc(IAMTuner*, Win32cr::Foundation::HRESULT)
+    getter signal_present : Proc(IAMTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Mode : Proc(IAMTuner*, Win32cr::Media::DirectShow::AMTunerModeType, Win32cr::Foundation::HRESULT)
+    getter get_Mode : Proc(IAMTuner*, Win32cr::Media::DirectShow::AMTunerModeType*, Win32cr::Foundation::HRESULT)
+    getter get_available_modes : Proc(IAMTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter register_notification_call_back : Proc(IAMTuner*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter un_register_notification_call_back : Proc(IAMTuner*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_Channel, @get_Channel, @channel_min_max, @put_CountryCode, @get_CountryCode, @put_TuningSpace, @get_TuningSpace, @logon, @logout, @signal_present, @put_Mode, @get_Mode, @get_available_modes, @register_notification_call_back, @un_register_notification_call_back)
+    end
+  end
 
   @[Extern]
-  record IAMTuner, lpVtbl : IAMTunerVtable* do
+  struct IAMTuner
     GUID = LibC::GUID.new(0x211a8761_u32, 0x3ac_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0x13_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0x83_u8, 0x39_u8])
+    getter lpVtbl : IAMTunerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMTuner*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7560,17 +7792,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMTunerNotificationVtable,
-    query_interface : Proc(IAMTunerNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMTunerNotification*, UInt32),
-    release : Proc(IAMTunerNotification*, UInt32),
-    on_event : Proc(IAMTunerNotification*, Win32cr::Media::DirectShow::AMTunerEventType, Win32cr::Foundation::HRESULT)
-
+  struct IAMTunerNotificationVtable
+    getter query_interface : Proc(IAMTunerNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMTunerNotification*, UInt32)
+    getter release : Proc(IAMTunerNotification*, UInt32)
+    getter on_event : Proc(IAMTunerNotification*, Win32cr::Media::DirectShow::AMTunerEventType, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_event)
+    end
+  end
 
   @[Extern]
-  record IAMTunerNotification, lpVtbl : IAMTunerNotificationVtable* do
+  struct IAMTunerNotification
     GUID = LibC::GUID.new(0x211a8760_u32, 0x3ac_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0x13_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0x83_u8, 0x39_u8])
+    getter lpVtbl : IAMTunerNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMTunerNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7587,42 +7823,46 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMTVTunerVtable,
-    query_interface : Proc(IAMTVTuner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMTVTuner*, UInt32),
-    release : Proc(IAMTVTuner*, UInt32),
-    put_Channel : Proc(IAMTVTuner*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_Channel : Proc(IAMTVTuner*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    channel_min_max : Proc(IAMTVTuner*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CountryCode : Proc(IAMTVTuner*, Int32, Win32cr::Foundation::HRESULT),
-    get_CountryCode : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TuningSpace : Proc(IAMTVTuner*, Int32, Win32cr::Foundation::HRESULT),
-    get_TuningSpace : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    logon : Proc(IAMTVTuner*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    logout : Proc(IAMTVTuner*, Win32cr::Foundation::HRESULT),
-    signal_present : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Mode : Proc(IAMTVTuner*, Win32cr::Media::DirectShow::AMTunerModeType, Win32cr::Foundation::HRESULT),
-    get_Mode : Proc(IAMTVTuner*, Win32cr::Media::DirectShow::AMTunerModeType*, Win32cr::Foundation::HRESULT),
-    get_available_modes : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    register_notification_call_back : Proc(IAMTVTuner*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    un_register_notification_call_back : Proc(IAMTVTuner*, Void*, Win32cr::Foundation::HRESULT),
-    get_AvailableTVFormats : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TVFormat : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    auto_tune : Proc(IAMTVTuner*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    store_auto_tune : Proc(IAMTVTuner*, Win32cr::Foundation::HRESULT),
-    get_NumInputConnections : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    put_InputType : Proc(IAMTVTuner*, Int32, Win32cr::Media::DirectShow::TunerInputType, Win32cr::Foundation::HRESULT),
-    get_InputType : Proc(IAMTVTuner*, Int32, Win32cr::Media::DirectShow::TunerInputType*, Win32cr::Foundation::HRESULT),
-    put_ConnectInput : Proc(IAMTVTuner*, Int32, Win32cr::Foundation::HRESULT),
-    get_ConnectInput : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VideoFrequency : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AudioFrequency : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMTVTunerVtable
+    getter query_interface : Proc(IAMTVTuner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMTVTuner*, UInt32)
+    getter release : Proc(IAMTVTuner*, UInt32)
+    getter put_Channel : Proc(IAMTVTuner*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Channel : Proc(IAMTVTuner*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter channel_min_max : Proc(IAMTVTuner*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CountryCode : Proc(IAMTVTuner*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CountryCode : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TuningSpace : Proc(IAMTVTuner*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TuningSpace : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter logon : Proc(IAMTVTuner*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter logout : Proc(IAMTVTuner*, Win32cr::Foundation::HRESULT)
+    getter signal_present : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Mode : Proc(IAMTVTuner*, Win32cr::Media::DirectShow::AMTunerModeType, Win32cr::Foundation::HRESULT)
+    getter get_Mode : Proc(IAMTVTuner*, Win32cr::Media::DirectShow::AMTunerModeType*, Win32cr::Foundation::HRESULT)
+    getter get_available_modes : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter register_notification_call_back : Proc(IAMTVTuner*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter un_register_notification_call_back : Proc(IAMTVTuner*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_AvailableTVFormats : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TVFormat : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter auto_tune : Proc(IAMTVTuner*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter store_auto_tune : Proc(IAMTVTuner*, Win32cr::Foundation::HRESULT)
+    getter get_NumInputConnections : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_InputType : Proc(IAMTVTuner*, Int32, Win32cr::Media::DirectShow::TunerInputType, Win32cr::Foundation::HRESULT)
+    getter get_InputType : Proc(IAMTVTuner*, Int32, Win32cr::Media::DirectShow::TunerInputType*, Win32cr::Foundation::HRESULT)
+    getter put_ConnectInput : Proc(IAMTVTuner*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ConnectInput : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VideoFrequency : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AudioFrequency : Proc(IAMTVTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_Channel, @get_Channel, @channel_min_max, @put_CountryCode, @get_CountryCode, @put_TuningSpace, @get_TuningSpace, @logon, @logout, @signal_present, @put_Mode, @get_Mode, @get_available_modes, @register_notification_call_back, @un_register_notification_call_back, @get_AvailableTVFormats, @get_TVFormat, @auto_tune, @store_auto_tune, @get_NumInputConnections, @put_InputType, @get_InputType, @put_ConnectInput, @get_ConnectInput, @get_VideoFrequency, @get_AudioFrequency)
+    end
+  end
 
   @[Extern]
-  record IAMTVTuner, lpVtbl : IAMTVTunerVtable* do
+  struct IAMTVTuner
     GUID = LibC::GUID.new(0x211a8766_u32, 0x3ac_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0x13_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0x83_u8, 0x39_u8])
+    getter lpVtbl : IAMTVTunerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMTVTuner*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7714,34 +7954,38 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBPCSatelliteTunerVtable,
-    query_interface : Proc(IBPCSatelliteTuner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBPCSatelliteTuner*, UInt32),
-    release : Proc(IBPCSatelliteTuner*, UInt32),
-    put_Channel : Proc(IBPCSatelliteTuner*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_Channel : Proc(IBPCSatelliteTuner*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    channel_min_max : Proc(IBPCSatelliteTuner*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CountryCode : Proc(IBPCSatelliteTuner*, Int32, Win32cr::Foundation::HRESULT),
-    get_CountryCode : Proc(IBPCSatelliteTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TuningSpace : Proc(IBPCSatelliteTuner*, Int32, Win32cr::Foundation::HRESULT),
-    get_TuningSpace : Proc(IBPCSatelliteTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    logon : Proc(IBPCSatelliteTuner*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    logout : Proc(IBPCSatelliteTuner*, Win32cr::Foundation::HRESULT),
-    signal_present : Proc(IBPCSatelliteTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Mode : Proc(IBPCSatelliteTuner*, Win32cr::Media::DirectShow::AMTunerModeType, Win32cr::Foundation::HRESULT),
-    get_Mode : Proc(IBPCSatelliteTuner*, Win32cr::Media::DirectShow::AMTunerModeType*, Win32cr::Foundation::HRESULT),
-    get_available_modes : Proc(IBPCSatelliteTuner*, Int32*, Win32cr::Foundation::HRESULT),
-    register_notification_call_back : Proc(IBPCSatelliteTuner*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    un_register_notification_call_back : Proc(IBPCSatelliteTuner*, Void*, Win32cr::Foundation::HRESULT),
-    get_DefaultSubChannelTypes : Proc(IBPCSatelliteTuner*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DefaultSubChannelTypes : Proc(IBPCSatelliteTuner*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    is_taping_permitted : Proc(IBPCSatelliteTuner*, Win32cr::Foundation::HRESULT)
-
+  struct IBPCSatelliteTunerVtable
+    getter query_interface : Proc(IBPCSatelliteTuner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBPCSatelliteTuner*, UInt32)
+    getter release : Proc(IBPCSatelliteTuner*, UInt32)
+    getter put_Channel : Proc(IBPCSatelliteTuner*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Channel : Proc(IBPCSatelliteTuner*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter channel_min_max : Proc(IBPCSatelliteTuner*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CountryCode : Proc(IBPCSatelliteTuner*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CountryCode : Proc(IBPCSatelliteTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TuningSpace : Proc(IBPCSatelliteTuner*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TuningSpace : Proc(IBPCSatelliteTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter logon : Proc(IBPCSatelliteTuner*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter logout : Proc(IBPCSatelliteTuner*, Win32cr::Foundation::HRESULT)
+    getter signal_present : Proc(IBPCSatelliteTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Mode : Proc(IBPCSatelliteTuner*, Win32cr::Media::DirectShow::AMTunerModeType, Win32cr::Foundation::HRESULT)
+    getter get_Mode : Proc(IBPCSatelliteTuner*, Win32cr::Media::DirectShow::AMTunerModeType*, Win32cr::Foundation::HRESULT)
+    getter get_available_modes : Proc(IBPCSatelliteTuner*, Int32*, Win32cr::Foundation::HRESULT)
+    getter register_notification_call_back : Proc(IBPCSatelliteTuner*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter un_register_notification_call_back : Proc(IBPCSatelliteTuner*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_DefaultSubChannelTypes : Proc(IBPCSatelliteTuner*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DefaultSubChannelTypes : Proc(IBPCSatelliteTuner*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter is_taping_permitted : Proc(IBPCSatelliteTuner*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_Channel, @get_Channel, @channel_min_max, @put_CountryCode, @get_CountryCode, @put_TuningSpace, @get_TuningSpace, @logon, @logout, @signal_present, @put_Mode, @get_Mode, @get_available_modes, @register_notification_call_back, @un_register_notification_call_back, @get_DefaultSubChannelTypes, @put_DefaultSubChannelTypes, @is_taping_permitted)
+    end
+  end
 
   @[Extern]
-  record IBPCSatelliteTuner, lpVtbl : IBPCSatelliteTunerVtable* do
+  struct IBPCSatelliteTuner
     GUID = LibC::GUID.new(0x211a8765_u32, 0x3ac_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0x13_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xbd_u8, 0x83_u8, 0x39_u8])
+    getter lpVtbl : IBPCSatelliteTunerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBPCSatelliteTuner*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7809,22 +8053,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMTVAudioVtable,
-    query_interface : Proc(IAMTVAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMTVAudio*, UInt32),
-    release : Proc(IAMTVAudio*, UInt32),
-    get_hardware_supported_tv_audio_modes : Proc(IAMTVAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    get_available_tv_audio_modes : Proc(IAMTVAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TVAudioMode : Proc(IAMTVAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TVAudioMode : Proc(IAMTVAudio*, Int32, Win32cr::Foundation::HRESULT),
-    register_notification_call_back : Proc(IAMTVAudio*, Void*, Int32, Win32cr::Foundation::HRESULT),
-    un_register_notification_call_back : Proc(IAMTVAudio*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMTVAudioVtable
+    getter query_interface : Proc(IAMTVAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMTVAudio*, UInt32)
+    getter release : Proc(IAMTVAudio*, UInt32)
+    getter get_hardware_supported_tv_audio_modes : Proc(IAMTVAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_available_tv_audio_modes : Proc(IAMTVAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TVAudioMode : Proc(IAMTVAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TVAudioMode : Proc(IAMTVAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter register_notification_call_back : Proc(IAMTVAudio*, Void*, Int32, Win32cr::Foundation::HRESULT)
+    getter un_register_notification_call_back : Proc(IAMTVAudio*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_hardware_supported_tv_audio_modes, @get_available_tv_audio_modes, @get_TVAudioMode, @put_TVAudioMode, @register_notification_call_back, @un_register_notification_call_back)
+    end
+  end
 
   @[Extern]
-  record IAMTVAudio, lpVtbl : IAMTVAudioVtable* do
+  struct IAMTVAudio
     GUID = LibC::GUID.new(0x83ec1c30_u32, 0x23d1_u16, 0x11d1_u16, StaticArray[0x99_u8, 0xe6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x56_u8, 0x2_u8, 0x66_u8])
+    getter lpVtbl : IAMTVAudioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMTVAudio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7856,17 +8104,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMTVAudioNotificationVtable,
-    query_interface : Proc(IAMTVAudioNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMTVAudioNotification*, UInt32),
-    release : Proc(IAMTVAudioNotification*, UInt32),
-    on_event : Proc(IAMTVAudioNotification*, Win32cr::Media::DirectShow::AMTVAudioEventType, Win32cr::Foundation::HRESULT)
-
+  struct IAMTVAudioNotificationVtable
+    getter query_interface : Proc(IAMTVAudioNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMTVAudioNotification*, UInt32)
+    getter release : Proc(IAMTVAudioNotification*, UInt32)
+    getter on_event : Proc(IAMTVAudioNotification*, Win32cr::Media::DirectShow::AMTVAudioEventType, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_event)
+    end
+  end
 
   @[Extern]
-  record IAMTVAudioNotification, lpVtbl : IAMTVAudioNotificationVtable* do
+  struct IAMTVAudioNotification
     GUID = LibC::GUID.new(0x83ec1c33_u32, 0x23d1_u16, 0x11d1_u16, StaticArray[0x99_u8, 0xe6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x56_u8, 0x2_u8, 0x66_u8])
+    getter lpVtbl : IAMTVAudioNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMTVAudioNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7883,23 +8135,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMAnalogVideoEncoderVtable,
-    query_interface : Proc(IAMAnalogVideoEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMAnalogVideoEncoder*, UInt32),
-    release : Proc(IAMAnalogVideoEncoder*, UInt32),
-    get_AvailableTVFormats : Proc(IAMAnalogVideoEncoder*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TVFormat : Proc(IAMAnalogVideoEncoder*, Int32, Win32cr::Foundation::HRESULT),
-    get_TVFormat : Proc(IAMAnalogVideoEncoder*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CopyProtection : Proc(IAMAnalogVideoEncoder*, Int32, Win32cr::Foundation::HRESULT),
-    get_CopyProtection : Proc(IAMAnalogVideoEncoder*, Int32*, Win32cr::Foundation::HRESULT),
-    put_CCEnable : Proc(IAMAnalogVideoEncoder*, Int32, Win32cr::Foundation::HRESULT),
-    get_CCEnable : Proc(IAMAnalogVideoEncoder*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMAnalogVideoEncoderVtable
+    getter query_interface : Proc(IAMAnalogVideoEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMAnalogVideoEncoder*, UInt32)
+    getter release : Proc(IAMAnalogVideoEncoder*, UInt32)
+    getter get_AvailableTVFormats : Proc(IAMAnalogVideoEncoder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TVFormat : Proc(IAMAnalogVideoEncoder*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TVFormat : Proc(IAMAnalogVideoEncoder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CopyProtection : Proc(IAMAnalogVideoEncoder*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CopyProtection : Proc(IAMAnalogVideoEncoder*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_CCEnable : Proc(IAMAnalogVideoEncoder*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_CCEnable : Proc(IAMAnalogVideoEncoder*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_AvailableTVFormats, @put_TVFormat, @get_TVFormat, @put_CopyProtection, @get_CopyProtection, @put_CCEnable, @get_CCEnable)
+    end
+  end
 
   @[Extern]
-  record IAMAnalogVideoEncoder, lpVtbl : IAMAnalogVideoEncoderVtable* do
+  struct IAMAnalogVideoEncoder
     GUID = LibC::GUID.new(0xc6e133b0_u32, 0x30ac_u16, 0x11d0_u16, StaticArray[0xa1_u8, 0x8c_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0x89_u8, 0x56_u8])
+    getter lpVtbl : IAMAnalogVideoEncoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMAnalogVideoEncoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7934,19 +8190,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaPropertyBagVtable,
-    query_interface : Proc(IMediaPropertyBag*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaPropertyBag*, UInt32),
-    release : Proc(IMediaPropertyBag*, UInt32),
-    read : Proc(IMediaPropertyBag*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(IMediaPropertyBag*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    enum_property : Proc(IMediaPropertyBag*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaPropertyBagVtable
+    getter query_interface : Proc(IMediaPropertyBag*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaPropertyBag*, UInt32)
+    getter release : Proc(IMediaPropertyBag*, UInt32)
+    getter read : Proc(IMediaPropertyBag*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IMediaPropertyBag*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter enum_property : Proc(IMediaPropertyBag*, UInt32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write, @enum_property)
+    end
+  end
 
   @[Extern]
-  record IMediaPropertyBag, lpVtbl : IMediaPropertyBagVtable* do
+  struct IMediaPropertyBag
     GUID = LibC::GUID.new(0x6025a880_u32, 0xc0d5_u16, 0x11d0_u16, StaticArray[0xbd_u8, 0x4e_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xce_u8, 0x86_u8])
+    getter lpVtbl : IMediaPropertyBagVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaPropertyBag*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7969,20 +8229,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IPersistMediaPropertyBagVtable,
-    query_interface : Proc(IPersistMediaPropertyBag*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPersistMediaPropertyBag*, UInt32),
-    release : Proc(IPersistMediaPropertyBag*, UInt32),
-    get_class_id : Proc(IPersistMediaPropertyBag*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    init_new : Proc(IPersistMediaPropertyBag*, Win32cr::Foundation::HRESULT),
-    load : Proc(IPersistMediaPropertyBag*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    save : Proc(IPersistMediaPropertyBag*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IPersistMediaPropertyBagVtable
+    getter query_interface : Proc(IPersistMediaPropertyBag*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPersistMediaPropertyBag*, UInt32)
+    getter release : Proc(IPersistMediaPropertyBag*, UInt32)
+    getter get_class_id : Proc(IPersistMediaPropertyBag*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter init_new : Proc(IPersistMediaPropertyBag*, Win32cr::Foundation::HRESULT)
+    getter load : Proc(IPersistMediaPropertyBag*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IPersistMediaPropertyBag*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @init_new, @load, @save)
+    end
+  end
 
   @[Extern]
-  record IPersistMediaPropertyBag, lpVtbl : IPersistMediaPropertyBagVtable* do
+  struct IPersistMediaPropertyBag
     GUID = LibC::GUID.new(0x5738e040_u32, 0xb67f_u16, 0x11d0_u16, StaticArray[0xbd_u8, 0x4d_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xce_u8, 0x86_u8])
+    getter lpVtbl : IPersistMediaPropertyBagVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPersistMediaPropertyBag*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8008,17 +8272,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMPhysicalPinInfoVtable,
-    query_interface : Proc(IAMPhysicalPinInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMPhysicalPinInfo*, UInt32),
-    release : Proc(IAMPhysicalPinInfo*, UInt32),
-    get_physical_type : Proc(IAMPhysicalPinInfo*, Int32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAMPhysicalPinInfoVtable
+    getter query_interface : Proc(IAMPhysicalPinInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMPhysicalPinInfo*, UInt32)
+    getter release : Proc(IAMPhysicalPinInfo*, UInt32)
+    getter get_physical_type : Proc(IAMPhysicalPinInfo*, Int32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_physical_type)
+    end
+  end
 
   @[Extern]
-  record IAMPhysicalPinInfo, lpVtbl : IAMPhysicalPinInfoVtable* do
+  struct IAMPhysicalPinInfo
     GUID = LibC::GUID.new(0xf938c991_u32, 0x3029_u16, 0x11cf_u16, StaticArray[0x8c_u8, 0x44_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0x68_u8, 0x14_u8])
+    getter lpVtbl : IAMPhysicalPinInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMPhysicalPinInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8035,24 +8303,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMExtDeviceVtable,
-    query_interface : Proc(IAMExtDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMExtDevice*, UInt32),
-    release : Proc(IAMExtDevice*, UInt32),
-    get_capability : Proc(IAMExtDevice*, Int32, Int32*, Float64*, Win32cr::Foundation::HRESULT),
-    get_ExternalDeviceID : Proc(IAMExtDevice*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_ExternalDeviceVersion : Proc(IAMExtDevice*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_DevicePower : Proc(IAMExtDevice*, Int32, Win32cr::Foundation::HRESULT),
-    get_DevicePower : Proc(IAMExtDevice*, Int32*, Win32cr::Foundation::HRESULT),
-    calibrate : Proc(IAMExtDevice*, LibC::UIntPtrT, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    put_DevicePort : Proc(IAMExtDevice*, Int32, Win32cr::Foundation::HRESULT),
-    get_DevicePort : Proc(IAMExtDevice*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMExtDeviceVtable
+    getter query_interface : Proc(IAMExtDevice*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMExtDevice*, UInt32)
+    getter release : Proc(IAMExtDevice*, UInt32)
+    getter get_capability : Proc(IAMExtDevice*, Int32, Int32*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_ExternalDeviceID : Proc(IAMExtDevice*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ExternalDeviceVersion : Proc(IAMExtDevice*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_DevicePower : Proc(IAMExtDevice*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DevicePower : Proc(IAMExtDevice*, Int32*, Win32cr::Foundation::HRESULT)
+    getter calibrate : Proc(IAMExtDevice*, LibC::UIntPtrT, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DevicePort : Proc(IAMExtDevice*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DevicePort : Proc(IAMExtDevice*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_capability, @get_ExternalDeviceID, @get_ExternalDeviceVersion, @put_DevicePower, @get_DevicePower, @calibrate, @put_DevicePort, @get_DevicePort)
+    end
+  end
 
   @[Extern]
-  record IAMExtDevice, lpVtbl : IAMExtDeviceVtable* do
+  struct IAMExtDevice
     GUID = LibC::GUID.new(0xb5730a90_u32, 0x1a2c_u16, 0x11cf_u16, StaticArray[0x8c_u8, 0x23_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0x68_u8, 0x14_u8])
+    getter lpVtbl : IAMExtDeviceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMExtDevice*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8090,44 +8362,48 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMExtTransportVtable,
-    query_interface : Proc(IAMExtTransport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMExtTransport*, UInt32),
-    release : Proc(IAMExtTransport*, UInt32),
-    get_capability : Proc(IAMExtTransport*, Int32, Int32*, Float64*, Win32cr::Foundation::HRESULT),
-    put_MediaState : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT),
-    get_MediaState : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT),
-    put_LocalControl : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT),
-    get_LocalControl : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    get_transport_basic_parameters : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    set_transport_basic_parameters : Proc(IAMExtTransport*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_transport_video_parameters : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_transport_video_parameters : Proc(IAMExtTransport*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_transport_audio_parameters : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_transport_audio_parameters : Proc(IAMExtTransport*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    put_Mode : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT),
-    get_Mode : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Rate : Proc(IAMExtTransport*, Float64, Win32cr::Foundation::HRESULT),
-    get_Rate : Proc(IAMExtTransport*, Float64*, Win32cr::Foundation::HRESULT),
-    get_chase : Proc(IAMExtTransport*, Int32*, Int32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_chase : Proc(IAMExtTransport*, Int32, Int32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_bump : Proc(IAMExtTransport*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_bump : Proc(IAMExtTransport*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_AntiClogControl : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AntiClogControl : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT),
-    get_edit_property_set : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_edit_property_set : Proc(IAMExtTransport*, Int32*, Int32, Win32cr::Foundation::HRESULT),
-    get_edit_property : Proc(IAMExtTransport*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_edit_property : Proc(IAMExtTransport*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_EditStart : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT),
-    put_EditStart : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAMExtTransportVtable
+    getter query_interface : Proc(IAMExtTransport*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMExtTransport*, UInt32)
+    getter release : Proc(IAMExtTransport*, UInt32)
+    getter get_capability : Proc(IAMExtTransport*, Int32, Int32*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_MediaState : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_MediaState : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_LocalControl : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_LocalControl : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_transport_basic_parameters : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter set_transport_basic_parameters : Proc(IAMExtTransport*, Int32, Int32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_transport_video_parameters : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_transport_video_parameters : Proc(IAMExtTransport*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_transport_audio_parameters : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_transport_audio_parameters : Proc(IAMExtTransport*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter put_Mode : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Mode : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Rate : Proc(IAMExtTransport*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Rate : Proc(IAMExtTransport*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_chase : Proc(IAMExtTransport*, Int32*, Int32*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_chase : Proc(IAMExtTransport*, Int32, Int32, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_bump : Proc(IAMExtTransport*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_bump : Proc(IAMExtTransport*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AntiClogControl : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AntiClogControl : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_edit_property_set : Proc(IAMExtTransport*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_edit_property_set : Proc(IAMExtTransport*, Int32*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_edit_property : Proc(IAMExtTransport*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_edit_property : Proc(IAMExtTransport*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EditStart : Proc(IAMExtTransport*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_EditStart : Proc(IAMExtTransport*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_capability, @put_MediaState, @get_MediaState, @put_LocalControl, @get_LocalControl, @get_status, @get_transport_basic_parameters, @set_transport_basic_parameters, @get_transport_video_parameters, @set_transport_video_parameters, @get_transport_audio_parameters, @set_transport_audio_parameters, @put_Mode, @get_Mode, @put_Rate, @get_Rate, @get_chase, @set_chase, @get_bump, @set_bump, @get_AntiClogControl, @put_AntiClogControl, @get_edit_property_set, @set_edit_property_set, @get_edit_property, @set_edit_property, @get_EditStart, @put_EditStart)
+    end
+  end
 
   @[Extern]
-  record IAMExtTransport, lpVtbl : IAMExtTransportVtable* do
+  struct IAMExtTransport
     GUID = LibC::GUID.new(0xa03cd5f0_u32, 0x3045_u16, 0x11cf_u16, StaticArray[0x8c_u8, 0x44_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0x68_u8, 0x14_u8])
+    getter lpVtbl : IAMExtTransportVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMExtTransport*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8225,21 +8501,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMTimecodeReaderVtable,
-    query_interface : Proc(IAMTimecodeReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMTimecodeReader*, UInt32),
-    release : Proc(IAMTimecodeReader*, UInt32),
-    get_tcr_mode : Proc(IAMTimecodeReader*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_tcr_mode : Proc(IAMTimecodeReader*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    put_VITCLine : Proc(IAMTimecodeReader*, Int32, Win32cr::Foundation::HRESULT),
-    get_VITCLine : Proc(IAMTimecodeReader*, Int32*, Win32cr::Foundation::HRESULT),
-    get_timecode : Proc(IAMTimecodeReader*, Win32cr::Media::TIMECODE_SAMPLE*, Win32cr::Foundation::HRESULT)
-
+  struct IAMTimecodeReaderVtable
+    getter query_interface : Proc(IAMTimecodeReader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMTimecodeReader*, UInt32)
+    getter release : Proc(IAMTimecodeReader*, UInt32)
+    getter get_tcr_mode : Proc(IAMTimecodeReader*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_tcr_mode : Proc(IAMTimecodeReader*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter put_VITCLine : Proc(IAMTimecodeReader*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_VITCLine : Proc(IAMTimecodeReader*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_timecode : Proc(IAMTimecodeReader*, Win32cr::Media::TIMECODE_SAMPLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_tcr_mode, @set_tcr_mode, @put_VITCLine, @get_VITCLine, @get_timecode)
+    end
+  end
 
   @[Extern]
-  record IAMTimecodeReader, lpVtbl : IAMTimecodeReaderVtable* do
+  struct IAMTimecodeReader
     GUID = LibC::GUID.new(0x9b496ce1_u32, 0x811b_u16, 0x11cf_u16, StaticArray[0x8c_u8, 0x77_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0x68_u8, 0x14_u8])
+    getter lpVtbl : IAMTimecodeReaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMTimecodeReader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8268,22 +8548,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMTimecodeGeneratorVtable,
-    query_interface : Proc(IAMTimecodeGenerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMTimecodeGenerator*, UInt32),
-    release : Proc(IAMTimecodeGenerator*, UInt32),
-    get_tcg_mode : Proc(IAMTimecodeGenerator*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_tcg_mode : Proc(IAMTimecodeGenerator*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    put_VITCLine : Proc(IAMTimecodeGenerator*, Int32, Win32cr::Foundation::HRESULT),
-    get_VITCLine : Proc(IAMTimecodeGenerator*, Int32*, Win32cr::Foundation::HRESULT),
-    set_timecode : Proc(IAMTimecodeGenerator*, Win32cr::Media::TIMECODE_SAMPLE*, Win32cr::Foundation::HRESULT),
-    get_timecode : Proc(IAMTimecodeGenerator*, Win32cr::Media::TIMECODE_SAMPLE*, Win32cr::Foundation::HRESULT)
-
+  struct IAMTimecodeGeneratorVtable
+    getter query_interface : Proc(IAMTimecodeGenerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMTimecodeGenerator*, UInt32)
+    getter release : Proc(IAMTimecodeGenerator*, UInt32)
+    getter get_tcg_mode : Proc(IAMTimecodeGenerator*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_tcg_mode : Proc(IAMTimecodeGenerator*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter put_VITCLine : Proc(IAMTimecodeGenerator*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_VITCLine : Proc(IAMTimecodeGenerator*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_timecode : Proc(IAMTimecodeGenerator*, Win32cr::Media::TIMECODE_SAMPLE*, Win32cr::Foundation::HRESULT)
+    getter get_timecode : Proc(IAMTimecodeGenerator*, Win32cr::Media::TIMECODE_SAMPLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_tcg_mode, @set_tcg_mode, @put_VITCLine, @get_VITCLine, @set_timecode, @get_timecode)
+    end
+  end
 
   @[Extern]
-  record IAMTimecodeGenerator, lpVtbl : IAMTimecodeGeneratorVtable* do
+  struct IAMTimecodeGenerator
     GUID = LibC::GUID.new(0x9b496ce0_u32, 0x811b_u16, 0x11cf_u16, StaticArray[0x8c_u8, 0x77_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0x68_u8, 0x14_u8])
+    getter lpVtbl : IAMTimecodeGeneratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMTimecodeGenerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8315,20 +8599,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMTimecodeDisplayVtable,
-    query_interface : Proc(IAMTimecodeDisplay*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMTimecodeDisplay*, UInt32),
-    release : Proc(IAMTimecodeDisplay*, UInt32),
-    get_tc_display_enable : Proc(IAMTimecodeDisplay*, Int32*, Win32cr::Foundation::HRESULT),
-    set_tc_display_enable : Proc(IAMTimecodeDisplay*, Int32, Win32cr::Foundation::HRESULT),
-    get_tc_display : Proc(IAMTimecodeDisplay*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    set_tc_display : Proc(IAMTimecodeDisplay*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IAMTimecodeDisplayVtable
+    getter query_interface : Proc(IAMTimecodeDisplay*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMTimecodeDisplay*, UInt32)
+    getter release : Proc(IAMTimecodeDisplay*, UInt32)
+    getter get_tc_display_enable : Proc(IAMTimecodeDisplay*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_tc_display_enable : Proc(IAMTimecodeDisplay*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_tc_display : Proc(IAMTimecodeDisplay*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_tc_display : Proc(IAMTimecodeDisplay*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_tc_display_enable, @set_tc_display_enable, @get_tc_display, @set_tc_display)
+    end
+  end
 
   @[Extern]
-  record IAMTimecodeDisplay, lpVtbl : IAMTimecodeDisplayVtable* do
+  struct IAMTimecodeDisplay
     GUID = LibC::GUID.new(0x9b496ce2_u32, 0x811b_u16, 0x11cf_u16, StaticArray[0x8c_u8, 0x77_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x6b_u8, 0x68_u8, 0x14_u8])
+    getter lpVtbl : IAMTimecodeDisplayVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMTimecodeDisplay*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8354,21 +8642,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMDevMemoryAllocatorVtable,
-    query_interface : Proc(IAMDevMemoryAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMDevMemoryAllocator*, UInt32),
-    release : Proc(IAMDevMemoryAllocator*, UInt32),
-    get_info : Proc(IAMDevMemoryAllocator*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    check_memory : Proc(IAMDevMemoryAllocator*, UInt8*, Win32cr::Foundation::HRESULT),
-    alloc : Proc(IAMDevMemoryAllocator*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    free : Proc(IAMDevMemoryAllocator*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_dev_memory_object : Proc(IAMDevMemoryAllocator*, Void**, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMDevMemoryAllocatorVtable
+    getter query_interface : Proc(IAMDevMemoryAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMDevMemoryAllocator*, UInt32)
+    getter release : Proc(IAMDevMemoryAllocator*, UInt32)
+    getter get_info : Proc(IAMDevMemoryAllocator*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter check_memory : Proc(IAMDevMemoryAllocator*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter alloc : Proc(IAMDevMemoryAllocator*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free : Proc(IAMDevMemoryAllocator*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_dev_memory_object : Proc(IAMDevMemoryAllocator*, Void**, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_info, @check_memory, @alloc, @free, @get_dev_memory_object)
+    end
+  end
 
   @[Extern]
-  record IAMDevMemoryAllocator, lpVtbl : IAMDevMemoryAllocatorVtable* do
+  struct IAMDevMemoryAllocator
     GUID = LibC::GUID.new(0xc6545bf0_u32, 0xe76b_u16, 0x11d0_u16, StaticArray[0xbd_u8, 0x52_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xce_u8, 0x86_u8])
+    getter lpVtbl : IAMDevMemoryAllocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMDevMemoryAllocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8397,19 +8689,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMDevMemoryControlVtable,
-    query_interface : Proc(IAMDevMemoryControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMDevMemoryControl*, UInt32),
-    release : Proc(IAMDevMemoryControl*, UInt32),
-    query_write_sync : Proc(IAMDevMemoryControl*, Win32cr::Foundation::HRESULT),
-    write_sync : Proc(IAMDevMemoryControl*, Win32cr::Foundation::HRESULT),
-    get_dev_id : Proc(IAMDevMemoryControl*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMDevMemoryControlVtable
+    getter query_interface : Proc(IAMDevMemoryControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMDevMemoryControl*, UInt32)
+    getter release : Proc(IAMDevMemoryControl*, UInt32)
+    getter query_write_sync : Proc(IAMDevMemoryControl*, Win32cr::Foundation::HRESULT)
+    getter write_sync : Proc(IAMDevMemoryControl*, Win32cr::Foundation::HRESULT)
+    getter get_dev_id : Proc(IAMDevMemoryControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_write_sync, @write_sync, @get_dev_id)
+    end
+  end
 
   @[Extern]
-  record IAMDevMemoryControl, lpVtbl : IAMDevMemoryControlVtable* do
+  struct IAMDevMemoryControl
     GUID = LibC::GUID.new(0xc6545bf1_u32, 0xe76b_u16, 0x11d0_u16, StaticArray[0xbd_u8, 0x52_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x11_u8, 0xce_u8, 0x86_u8])
+    getter lpVtbl : IAMDevMemoryControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMDevMemoryControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8432,19 +8728,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMStreamSelectVtable,
-    query_interface : Proc(IAMStreamSelect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMStreamSelect*, UInt32),
-    release : Proc(IAMStreamSelect*, UInt32),
-    count : Proc(IAMStreamSelect*, UInt32*, Win32cr::Foundation::HRESULT),
-    info : Proc(IAMStreamSelect*, Int32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::PWSTR*, Void**, Void**, Win32cr::Foundation::HRESULT),
-    enable : Proc(IAMStreamSelect*, Int32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IAMStreamSelectVtable
+    getter query_interface : Proc(IAMStreamSelect*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMStreamSelect*, UInt32)
+    getter release : Proc(IAMStreamSelect*, UInt32)
+    getter count : Proc(IAMStreamSelect*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter info : Proc(IAMStreamSelect*, Int32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::PWSTR*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    getter enable : Proc(IAMStreamSelect*, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @count, @info, @enable)
+    end
+  end
 
   @[Extern]
-  record IAMStreamSelect, lpVtbl : IAMStreamSelectVtable* do
+  struct IAMStreamSelect
     GUID = LibC::GUID.new(0xc1960960_u32, 0x17f5_u16, 0x11d1_u16, StaticArray[0xab_u8, 0xe1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IAMStreamSelectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMStreamSelect*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8467,17 +8767,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMResourceControlVtable,
-    query_interface : Proc(IAMResourceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMResourceControl*, UInt32),
-    release : Proc(IAMResourceControl*, UInt32),
-    reserve : Proc(IAMResourceControl*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMResourceControlVtable
+    getter query_interface : Proc(IAMResourceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMResourceControl*, UInt32)
+    getter release : Proc(IAMResourceControl*, UInt32)
+    getter reserve : Proc(IAMResourceControl*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reserve)
+    end
+  end
 
   @[Extern]
-  record IAMResourceControl, lpVtbl : IAMResourceControlVtable* do
+  struct IAMResourceControl
     GUID = LibC::GUID.new(0x8389d2d0_u32, 0x77d7_u16, 0x11d1_u16, StaticArray[0xab_u8, 0xe6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IAMResourceControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMResourceControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8494,17 +8798,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMClockAdjustVtable,
-    query_interface : Proc(IAMClockAdjust*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMClockAdjust*, UInt32),
-    release : Proc(IAMClockAdjust*, UInt32),
-    set_clock_delta : Proc(IAMClockAdjust*, Int64, Win32cr::Foundation::HRESULT)
-
+  struct IAMClockAdjustVtable
+    getter query_interface : Proc(IAMClockAdjust*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMClockAdjust*, UInt32)
+    getter release : Proc(IAMClockAdjust*, UInt32)
+    getter set_clock_delta : Proc(IAMClockAdjust*, Int64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_clock_delta)
+    end
+  end
 
   @[Extern]
-  record IAMClockAdjust, lpVtbl : IAMClockAdjustVtable* do
+  struct IAMClockAdjust
     GUID = LibC::GUID.new(0x4d5466b0_u32, 0xa49c_u16, 0x11d1_u16, StaticArray[0xab_u8, 0xe8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IAMClockAdjustVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMClockAdjust*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8521,17 +8829,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMFilterMiscFlagsVtable,
-    query_interface : Proc(IAMFilterMiscFlags*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMFilterMiscFlags*, UInt32),
-    release : Proc(IAMFilterMiscFlags*, UInt32),
-    get_misc_flags : Proc(IAMFilterMiscFlags*, UInt32)
-
+  struct IAMFilterMiscFlagsVtable
+    getter query_interface : Proc(IAMFilterMiscFlags*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMFilterMiscFlags*, UInt32)
+    getter release : Proc(IAMFilterMiscFlags*, UInt32)
+    getter get_misc_flags : Proc(IAMFilterMiscFlags*, UInt32)
+    def initialize(@query_interface, @add_ref, @release, @get_misc_flags)
+    end
+  end
 
   @[Extern]
-  record IAMFilterMiscFlags, lpVtbl : IAMFilterMiscFlagsVtable* do
+  struct IAMFilterMiscFlags
     GUID = LibC::GUID.new(0x2dd74950_u32, 0xa890_u16, 0x11d1_u16, StaticArray[0xab_u8, 0xe8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IAMFilterMiscFlagsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMFilterMiscFlags*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8548,19 +8860,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDrawVideoImageVtable,
-    query_interface : Proc(IDrawVideoImage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDrawVideoImage*, UInt32),
-    release : Proc(IDrawVideoImage*, UInt32),
-    draw_video_image_begin : Proc(IDrawVideoImage*, Win32cr::Foundation::HRESULT),
-    draw_video_image_end : Proc(IDrawVideoImage*, Win32cr::Foundation::HRESULT),
-    draw_video_image_draw : Proc(IDrawVideoImage*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IDrawVideoImageVtable
+    getter query_interface : Proc(IDrawVideoImage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDrawVideoImage*, UInt32)
+    getter release : Proc(IDrawVideoImage*, UInt32)
+    getter draw_video_image_begin : Proc(IDrawVideoImage*, Win32cr::Foundation::HRESULT)
+    getter draw_video_image_end : Proc(IDrawVideoImage*, Win32cr::Foundation::HRESULT)
+    getter draw_video_image_draw : Proc(IDrawVideoImage*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @draw_video_image_begin, @draw_video_image_end, @draw_video_image_draw)
+    end
+  end
 
   @[Extern]
-  record IDrawVideoImage, lpVtbl : IDrawVideoImageVtable* do
+  struct IDrawVideoImage
     GUID = LibC::GUID.new(0x48efb120_u32, 0xab49_u16, 0x11d2_u16, StaticArray[0xae_u8, 0xd2_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x95_u8, 0xe8_u8, 0xd5_u8])
+    getter lpVtbl : IDrawVideoImageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDrawVideoImage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8583,18 +8899,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDecimateVideoImageVtable,
-    query_interface : Proc(IDecimateVideoImage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDecimateVideoImage*, UInt32),
-    release : Proc(IDecimateVideoImage*, UInt32),
-    set_decimation_image_size : Proc(IDecimateVideoImage*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    reset_decimation_image_size : Proc(IDecimateVideoImage*, Win32cr::Foundation::HRESULT)
-
+  struct IDecimateVideoImageVtable
+    getter query_interface : Proc(IDecimateVideoImage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDecimateVideoImage*, UInt32)
+    getter release : Proc(IDecimateVideoImage*, UInt32)
+    getter set_decimation_image_size : Proc(IDecimateVideoImage*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter reset_decimation_image_size : Proc(IDecimateVideoImage*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_decimation_image_size, @reset_decimation_image_size)
+    end
+  end
 
   @[Extern]
-  record IDecimateVideoImage, lpVtbl : IDecimateVideoImageVtable* do
+  struct IDecimateVideoImage
     GUID = LibC::GUID.new(0x2e5ea3e0_u32, 0xe924_u16, 0x11d2_u16, StaticArray[0xb6_u8, 0xda_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x95_u8, 0xe8_u8, 0xdf_u8])
+    getter lpVtbl : IDecimateVideoImageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDecimateVideoImage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8614,18 +8934,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMVideoDecimationPropertiesVtable,
-    query_interface : Proc(IAMVideoDecimationProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMVideoDecimationProperties*, UInt32),
-    release : Proc(IAMVideoDecimationProperties*, UInt32),
-    query_decimation_usage : Proc(IAMVideoDecimationProperties*, Win32cr::Media::DirectShow::DECIMATION_USAGE*, Win32cr::Foundation::HRESULT),
-    set_decimation_usage : Proc(IAMVideoDecimationProperties*, Win32cr::Media::DirectShow::DECIMATION_USAGE, Win32cr::Foundation::HRESULT)
-
+  struct IAMVideoDecimationPropertiesVtable
+    getter query_interface : Proc(IAMVideoDecimationProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMVideoDecimationProperties*, UInt32)
+    getter release : Proc(IAMVideoDecimationProperties*, UInt32)
+    getter query_decimation_usage : Proc(IAMVideoDecimationProperties*, Win32cr::Media::DirectShow::DECIMATION_USAGE*, Win32cr::Foundation::HRESULT)
+    getter set_decimation_usage : Proc(IAMVideoDecimationProperties*, Win32cr::Media::DirectShow::DECIMATION_USAGE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_decimation_usage, @set_decimation_usage)
+    end
+  end
 
   @[Extern]
-  record IAMVideoDecimationProperties, lpVtbl : IAMVideoDecimationPropertiesVtable* do
+  struct IAMVideoDecimationProperties
     GUID = LibC::GUID.new(0x60d32930_u32, 0x13da_u16, 0x11d3_u16, StaticArray[0x9e_u8, 0xc6_u8, 0xc4_u8, 0xfc_u8, 0xae_u8, 0xf5_u8, 0xc7_u8, 0xbe_u8])
+    getter lpVtbl : IAMVideoDecimationPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMVideoDecimationProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8645,19 +8969,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVideoFrameStepVtable,
-    query_interface : Proc(IVideoFrameStep*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVideoFrameStep*, UInt32),
-    release : Proc(IVideoFrameStep*, UInt32),
-    step : Proc(IVideoFrameStep*, UInt32, Void*, Win32cr::Foundation::HRESULT),
-    can_step : Proc(IVideoFrameStep*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    cancel_step : Proc(IVideoFrameStep*, Win32cr::Foundation::HRESULT)
-
+  struct IVideoFrameStepVtable
+    getter query_interface : Proc(IVideoFrameStep*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVideoFrameStep*, UInt32)
+    getter release : Proc(IVideoFrameStep*, UInt32)
+    getter step : Proc(IVideoFrameStep*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter can_step : Proc(IVideoFrameStep*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter cancel_step : Proc(IVideoFrameStep*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @step, @can_step, @cancel_step)
+    end
+  end
 
   @[Extern]
-  record IVideoFrameStep, lpVtbl : IVideoFrameStepVtable* do
+  struct IVideoFrameStep
     GUID = LibC::GUID.new(0xe46a9787_u32, 0x2b71_u16, 0x444d_u16, StaticArray[0xa4_u8, 0xb5_u8, 0x1f_u8, 0xab_u8, 0x7b_u8, 0x70_u8, 0x8d_u8, 0x6a_u8])
+    getter lpVtbl : IVideoFrameStepVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVideoFrameStep*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8680,17 +9008,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMLatencyVtable,
-    query_interface : Proc(IAMLatency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMLatency*, UInt32),
-    release : Proc(IAMLatency*, UInt32),
-    get_latency : Proc(IAMLatency*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IAMLatencyVtable
+    getter query_interface : Proc(IAMLatency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMLatency*, UInt32)
+    getter release : Proc(IAMLatency*, UInt32)
+    getter get_latency : Proc(IAMLatency*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_latency)
+    end
+  end
 
   @[Extern]
-  record IAMLatency, lpVtbl : IAMLatencyVtable* do
+  struct IAMLatency
     GUID = LibC::GUID.new(0x62ea93ba_u32, 0xec62_u16, 0x11d2_u16, StaticArray[0xb7_u8, 0x70_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xbd_u8, 0x3d_u8])
+    getter lpVtbl : IAMLatencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMLatency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8707,23 +9039,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMPushSourceVtable,
-    query_interface : Proc(IAMPushSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMPushSource*, UInt32),
-    release : Proc(IAMPushSource*, UInt32),
-    get_latency : Proc(IAMPushSource*, Int64*, Win32cr::Foundation::HRESULT),
-    get_push_source_flags : Proc(IAMPushSource*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_push_source_flags : Proc(IAMPushSource*, UInt32, Win32cr::Foundation::HRESULT),
-    set_stream_offset : Proc(IAMPushSource*, Int64, Win32cr::Foundation::HRESULT),
-    get_stream_offset : Proc(IAMPushSource*, Int64*, Win32cr::Foundation::HRESULT),
-    get_max_stream_offset : Proc(IAMPushSource*, Int64*, Win32cr::Foundation::HRESULT),
-    set_max_stream_offset : Proc(IAMPushSource*, Int64, Win32cr::Foundation::HRESULT)
-
+  struct IAMPushSourceVtable
+    getter query_interface : Proc(IAMPushSource*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMPushSource*, UInt32)
+    getter release : Proc(IAMPushSource*, UInt32)
+    getter get_latency : Proc(IAMPushSource*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_push_source_flags : Proc(IAMPushSource*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_push_source_flags : Proc(IAMPushSource*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_stream_offset : Proc(IAMPushSource*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_stream_offset : Proc(IAMPushSource*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_max_stream_offset : Proc(IAMPushSource*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_max_stream_offset : Proc(IAMPushSource*, Int64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_latency, @get_push_source_flags, @set_push_source_flags, @set_stream_offset, @get_stream_offset, @get_max_stream_offset, @set_max_stream_offset)
+    end
+  end
 
   @[Extern]
-  record IAMPushSource, lpVtbl : IAMPushSourceVtable* do
+  struct IAMPushSource
     GUID = LibC::GUID.new(0xf185fe76_u32, 0xe64e_u16, 0x11d2_u16, StaticArray[0xb7_u8, 0x6e_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xbd_u8, 0x3d_u8])
+    getter lpVtbl : IAMPushSourceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMPushSource*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8758,19 +9094,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMDeviceRemovalVtable,
-    query_interface : Proc(IAMDeviceRemoval*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMDeviceRemoval*, UInt32),
-    release : Proc(IAMDeviceRemoval*, UInt32),
-    device_info : Proc(IAMDeviceRemoval*, LibC::GUID*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    reassociate : Proc(IAMDeviceRemoval*, Win32cr::Foundation::HRESULT),
-    disassociate : Proc(IAMDeviceRemoval*, Win32cr::Foundation::HRESULT)
-
+  struct IAMDeviceRemovalVtable
+    getter query_interface : Proc(IAMDeviceRemoval*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMDeviceRemoval*, UInt32)
+    getter release : Proc(IAMDeviceRemoval*, UInt32)
+    getter device_info : Proc(IAMDeviceRemoval*, LibC::GUID*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter reassociate : Proc(IAMDeviceRemoval*, Win32cr::Foundation::HRESULT)
+    getter disassociate : Proc(IAMDeviceRemoval*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @device_info, @reassociate, @disassociate)
+    end
+  end
 
   @[Extern]
-  record IAMDeviceRemoval, lpVtbl : IAMDeviceRemovalVtable* do
+  struct IAMDeviceRemoval
     GUID = LibC::GUID.new(0xf90a6130_u32, 0xb658_u16, 0x11d2_u16, StaticArray[0xae_u8, 0x49_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x75_u8, 0x4b_u8, 0x99_u8])
+    getter lpVtbl : IAMDeviceRemovalVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMDeviceRemoval*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8793,18 +9133,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDVEncVtable,
-    query_interface : Proc(IDVEnc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDVEnc*, UInt32),
-    release : Proc(IDVEnc*, UInt32),
-    get_IFormatResolution : Proc(IDVEnc*, Int32*, Int32*, Int32*, UInt8, Win32cr::Media::DirectShow::DVINFO*, Win32cr::Foundation::HRESULT),
-    put_IFormatResolution : Proc(IDVEnc*, Int32, Int32, Int32, UInt8, Win32cr::Media::DirectShow::DVINFO*, Win32cr::Foundation::HRESULT)
-
+  struct IDVEncVtable
+    getter query_interface : Proc(IDVEnc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDVEnc*, UInt32)
+    getter release : Proc(IDVEnc*, UInt32)
+    getter get_IFormatResolution : Proc(IDVEnc*, Int32*, Int32*, Int32*, UInt8, Win32cr::Media::DirectShow::DVINFO*, Win32cr::Foundation::HRESULT)
+    getter put_IFormatResolution : Proc(IDVEnc*, Int32, Int32, Int32, UInt8, Win32cr::Media::DirectShow::DVINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_IFormatResolution, @put_IFormatResolution)
+    end
+  end
 
   @[Extern]
-  record IDVEnc, lpVtbl : IDVEncVtable* do
+  struct IDVEnc
     GUID = LibC::GUID.new(0xd18e17a0_u32, 0xaacb_u16, 0x11d0_u16, StaticArray[0xaf_u8, 0xb0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xb6_u8, 0x7a_u8, 0x42_u8])
+    getter lpVtbl : IDVEncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDVEnc*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8824,18 +9168,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IIPDVDecVtable,
-    query_interface : Proc(IIPDVDec*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IIPDVDec*, UInt32),
-    release : Proc(IIPDVDec*, UInt32),
-    get_IPDisplay : Proc(IIPDVDec*, Int32*, Win32cr::Foundation::HRESULT),
-    put_IPDisplay : Proc(IIPDVDec*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IIPDVDecVtable
+    getter query_interface : Proc(IIPDVDec*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IIPDVDec*, UInt32)
+    getter release : Proc(IIPDVDec*, UInt32)
+    getter get_IPDisplay : Proc(IIPDVDec*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_IPDisplay : Proc(IIPDVDec*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_IPDisplay, @put_IPDisplay)
+    end
+  end
 
   @[Extern]
-  record IIPDVDec, lpVtbl : IIPDVDecVtable* do
+  struct IIPDVDec
     GUID = LibC::GUID.new(0xb8e8bd60_u32, 0xbfe_u16, 0x11d0_u16, StaticArray[0xaf_u8, 0x91_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xb6_u8, 0x7a_u8, 0x42_u8])
+    getter lpVtbl : IIPDVDecVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IIPDVDec*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8855,17 +9203,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDVRGB219Vtable,
-    query_interface : Proc(IDVRGB219*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDVRGB219*, UInt32),
-    release : Proc(IDVRGB219*, UInt32),
-    set_rgb219 : Proc(IDVRGB219*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IDVRGB219Vtable
+    getter query_interface : Proc(IDVRGB219*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDVRGB219*, UInt32)
+    getter release : Proc(IDVRGB219*, UInt32)
+    getter set_rgb219 : Proc(IDVRGB219*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_rgb219)
+    end
+  end
 
   @[Extern]
-  record IDVRGB219, lpVtbl : IDVRGB219Vtable* do
+  struct IDVRGB219
     GUID = LibC::GUID.new(0x58473a19_u32, 0x2bc8_u16, 0x4663_u16, StaticArray[0x80_u8, 0x12_u8, 0x25_u8, 0xf8_u8, 0x1b_u8, 0xab_u8, 0xdd_u8, 0xd1_u8])
+    getter lpVtbl : IDVRGB219Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDVRGB219*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8882,17 +9234,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDVSplitterVtable,
-    query_interface : Proc(IDVSplitter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDVSplitter*, UInt32),
-    release : Proc(IDVSplitter*, UInt32),
-    discard_alternate_video_frames : Proc(IDVSplitter*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IDVSplitterVtable
+    getter query_interface : Proc(IDVSplitter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDVSplitter*, UInt32)
+    getter release : Proc(IDVSplitter*, UInt32)
+    getter discard_alternate_video_frames : Proc(IDVSplitter*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @discard_alternate_video_frames)
+    end
+  end
 
   @[Extern]
-  record IDVSplitter, lpVtbl : IDVSplitterVtable* do
+  struct IDVSplitter
     GUID = LibC::GUID.new(0x92a3a302_u32, 0xda7c_u16, 0x4a1f_u16, StaticArray[0xba_u8, 0x7e_u8, 0x18_u8, 0x2_u8, 0xbb_u8, 0x5d_u8, 0x2d_u8, 0x2_u8])
+    getter lpVtbl : IDVSplitterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDVSplitter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8909,17 +9265,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMAudioRendererStatsVtable,
-    query_interface : Proc(IAMAudioRendererStats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMAudioRendererStats*, UInt32),
-    release : Proc(IAMAudioRendererStats*, UInt32),
-    get_stat_param : Proc(IAMAudioRendererStats*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMAudioRendererStatsVtable
+    getter query_interface : Proc(IAMAudioRendererStats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMAudioRendererStats*, UInt32)
+    getter release : Proc(IAMAudioRendererStats*, UInt32)
+    getter get_stat_param : Proc(IAMAudioRendererStats*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_stat_param)
+    end
+  end
 
   @[Extern]
-  record IAMAudioRendererStats, lpVtbl : IAMAudioRendererStatsVtable* do
+  struct IAMAudioRendererStats
     GUID = LibC::GUID.new(0x22320cb2_u32, 0xd41a_u16, 0x11d2_u16, StaticArray[0xbf_u8, 0x7c_u8, 0xd7_u8, 0xcb_u8, 0x9d_u8, 0xf0_u8, 0xbf_u8, 0x93_u8])
+    getter lpVtbl : IAMAudioRendererStatsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMAudioRendererStats*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8936,19 +9296,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMGraphStreamsVtable,
-    query_interface : Proc(IAMGraphStreams*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMGraphStreams*, UInt32),
-    release : Proc(IAMGraphStreams*, UInt32),
-    find_upstream_interface : Proc(IAMGraphStreams*, Void*, LibC::GUID*, Void**, UInt32, Win32cr::Foundation::HRESULT),
-    sync_using_stream_offset : Proc(IAMGraphStreams*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_max_graph_latency : Proc(IAMGraphStreams*, Int64, Win32cr::Foundation::HRESULT)
-
+  struct IAMGraphStreamsVtable
+    getter query_interface : Proc(IAMGraphStreams*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMGraphStreams*, UInt32)
+    getter release : Proc(IAMGraphStreams*, UInt32)
+    getter find_upstream_interface : Proc(IAMGraphStreams*, Void*, LibC::GUID*, Void**, UInt32, Win32cr::Foundation::HRESULT)
+    getter sync_using_stream_offset : Proc(IAMGraphStreams*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_max_graph_latency : Proc(IAMGraphStreams*, Int64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @find_upstream_interface, @sync_using_stream_offset, @set_max_graph_latency)
+    end
+  end
 
   @[Extern]
-  record IAMGraphStreams, lpVtbl : IAMGraphStreamsVtable* do
+  struct IAMGraphStreams
     GUID = LibC::GUID.new(0x632105fa_u32, 0x72e_u16, 0x11d3_u16, StaticArray[0x8a_u8, 0xf9_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xbd_u8, 0x3d_u8])
+    getter lpVtbl : IAMGraphStreamsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMGraphStreams*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -8971,19 +9335,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMOverlayFXVtable,
-    query_interface : Proc(IAMOverlayFX*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMOverlayFX*, UInt32),
-    release : Proc(IAMOverlayFX*, UInt32),
-    query_overlay_fx_caps : Proc(IAMOverlayFX*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_overlay_fx : Proc(IAMOverlayFX*, UInt32, Win32cr::Foundation::HRESULT),
-    get_overlay_fx : Proc(IAMOverlayFX*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMOverlayFXVtable
+    getter query_interface : Proc(IAMOverlayFX*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMOverlayFX*, UInt32)
+    getter release : Proc(IAMOverlayFX*, UInt32)
+    getter query_overlay_fx_caps : Proc(IAMOverlayFX*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_fx : Proc(IAMOverlayFX*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_overlay_fx : Proc(IAMOverlayFX*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_overlay_fx_caps, @set_overlay_fx, @get_overlay_fx)
+    end
+  end
 
   @[Extern]
-  record IAMOverlayFX, lpVtbl : IAMOverlayFXVtable* do
+  struct IAMOverlayFX
     GUID = LibC::GUID.new(0x62fae250_u32, 0x7e65_u16, 0x4460_u16, StaticArray[0xbf_u8, 0xc9_u8, 0x63_u8, 0x98_u8, 0xb3_u8, 0x22_u8, 0x7_u8, 0x3c_u8])
+    getter lpVtbl : IAMOverlayFXVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMOverlayFX*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9006,18 +9374,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMOpenProgressVtable,
-    query_interface : Proc(IAMOpenProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMOpenProgress*, UInt32),
-    release : Proc(IAMOpenProgress*, UInt32),
-    query_progress : Proc(IAMOpenProgress*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    abort_operation : Proc(IAMOpenProgress*, Win32cr::Foundation::HRESULT)
-
+  struct IAMOpenProgressVtable
+    getter query_interface : Proc(IAMOpenProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMOpenProgress*, UInt32)
+    getter release : Proc(IAMOpenProgress*, UInt32)
+    getter query_progress : Proc(IAMOpenProgress*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter abort_operation : Proc(IAMOpenProgress*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_progress, @abort_operation)
+    end
+  end
 
   @[Extern]
-  record IAMOpenProgress, lpVtbl : IAMOpenProgressVtable* do
+  struct IAMOpenProgress
     GUID = LibC::GUID.new(0x8e1c39a1_u32, 0xde53_u16, 0x11cf_u16, StaticArray[0xaa_u8, 0x63_u8, 0x0_u8, 0x80_u8, 0xc7_u8, 0x44_u8, 0x52_u8, 0x8d_u8])
+    getter lpVtbl : IAMOpenProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMOpenProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9037,19 +9409,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMpeg2DemultiplexerVtable,
-    query_interface : Proc(IMpeg2Demultiplexer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMpeg2Demultiplexer*, UInt32),
-    release : Proc(IMpeg2Demultiplexer*, UInt32),
-    create_output_pin : Proc(IMpeg2Demultiplexer*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    set_output_pin_media_type : Proc(IMpeg2Demultiplexer*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    delete_output_pin : Proc(IMpeg2Demultiplexer*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMpeg2DemultiplexerVtable
+    getter query_interface : Proc(IMpeg2Demultiplexer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMpeg2Demultiplexer*, UInt32)
+    getter release : Proc(IMpeg2Demultiplexer*, UInt32)
+    getter create_output_pin : Proc(IMpeg2Demultiplexer*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter set_output_pin_media_type : Proc(IMpeg2Demultiplexer*, Win32cr::Foundation::PWSTR, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter delete_output_pin : Proc(IMpeg2Demultiplexer*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_output_pin, @set_output_pin_media_type, @delete_output_pin)
+    end
+  end
 
   @[Extern]
-  record IMpeg2Demultiplexer, lpVtbl : IMpeg2DemultiplexerVtable* do
+  struct IMpeg2Demultiplexer
     GUID = LibC::GUID.new(0x436eee9c_u32, 0x264f_u16, 0x4242_u16, StaticArray[0x90_u8, 0xe1_u8, 0x4e_u8, 0x33_u8, 0xc_u8, 0x10_u8, 0x75_u8, 0x12_u8])
+    getter lpVtbl : IMpeg2DemultiplexerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMpeg2Demultiplexer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9072,20 +9448,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IEnumStreamIdMapVtable,
-    query_interface : Proc(IEnumStreamIdMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumStreamIdMap*, UInt32),
-    release : Proc(IEnumStreamIdMap*, UInt32),
-    next__ : Proc(IEnumStreamIdMap*, UInt32, Win32cr::Media::DirectShow::STREAM_ID_MAP*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumStreamIdMap*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumStreamIdMap*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumStreamIdMap*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumStreamIdMapVtable
+    getter query_interface : Proc(IEnumStreamIdMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumStreamIdMap*, UInt32)
+    getter release : Proc(IEnumStreamIdMap*, UInt32)
+    getter next__ : Proc(IEnumStreamIdMap*, UInt32, Win32cr::Media::DirectShow::STREAM_ID_MAP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumStreamIdMap*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumStreamIdMap*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumStreamIdMap*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumStreamIdMap, lpVtbl : IEnumStreamIdMapVtable* do
+  struct IEnumStreamIdMap
     GUID = LibC::GUID.new(0x945c1566_u32, 0x6202_u16, 0x46fc_u16, StaticArray[0x96_u8, 0xc7_u8, 0xd8_u8, 0x7f_u8, 0x28_u8, 0x9c_u8, 0x65_u8, 0x34_u8])
+    getter lpVtbl : IEnumStreamIdMapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumStreamIdMap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9111,19 +9491,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMPEG2StreamIdMapVtable,
-    query_interface : Proc(IMPEG2StreamIdMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMPEG2StreamIdMap*, UInt32),
-    release : Proc(IMPEG2StreamIdMap*, UInt32),
-    map_stream_id : Proc(IMPEG2StreamIdMap*, UInt32, UInt32, UInt32, Int32, Win32cr::Foundation::HRESULT),
-    unmap_stream_id : Proc(IMPEG2StreamIdMap*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_stream_id_map : Proc(IMPEG2StreamIdMap*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMPEG2StreamIdMapVtable
+    getter query_interface : Proc(IMPEG2StreamIdMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMPEG2StreamIdMap*, UInt32)
+    getter release : Proc(IMPEG2StreamIdMap*, UInt32)
+    getter map_stream_id : Proc(IMPEG2StreamIdMap*, UInt32, UInt32, UInt32, Int32, Win32cr::Foundation::HRESULT)
+    getter unmap_stream_id : Proc(IMPEG2StreamIdMap*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_stream_id_map : Proc(IMPEG2StreamIdMap*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @map_stream_id, @unmap_stream_id, @enum_stream_id_map)
+    end
+  end
 
   @[Extern]
-  record IMPEG2StreamIdMap, lpVtbl : IMPEG2StreamIdMapVtable* do
+  struct IMPEG2StreamIdMap
     GUID = LibC::GUID.new(0xd0e04c47_u32, 0x25b8_u16, 0x4369_u16, StaticArray[0x92_u8, 0x5a_u8, 0x36_u8, 0x2a_u8, 0x1_u8, 0xd9_u8, 0x54_u8, 0x44_u8])
+    getter lpVtbl : IMPEG2StreamIdMapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMPEG2StreamIdMap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9146,17 +9530,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IRegisterServiceProviderVtable,
-    query_interface : Proc(IRegisterServiceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRegisterServiceProvider*, UInt32),
-    release : Proc(IRegisterServiceProvider*, UInt32),
-    register_service : Proc(IRegisterServiceProvider*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IRegisterServiceProviderVtable
+    getter query_interface : Proc(IRegisterServiceProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRegisterServiceProvider*, UInt32)
+    getter release : Proc(IRegisterServiceProvider*, UInt32)
+    getter register_service : Proc(IRegisterServiceProvider*, LibC::GUID*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_service)
+    end
+  end
 
   @[Extern]
-  record IRegisterServiceProvider, lpVtbl : IRegisterServiceProviderVtable* do
+  struct IRegisterServiceProvider
     GUID = LibC::GUID.new(0x7b3a2f01_u32, 0x751_u16, 0x48dd_u16, StaticArray[0xb5_u8, 0x56_u8, 0x0_u8, 0x47_u8, 0x85_u8, 0x17_u8, 0x1c_u8, 0x54_u8])
+    getter lpVtbl : IRegisterServiceProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRegisterServiceProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9173,18 +9561,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMClockSlaveVtable,
-    query_interface : Proc(IAMClockSlave*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMClockSlave*, UInt32),
-    release : Proc(IAMClockSlave*, UInt32),
-    set_error_tolerance : Proc(IAMClockSlave*, UInt32, Win32cr::Foundation::HRESULT),
-    get_error_tolerance : Proc(IAMClockSlave*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMClockSlaveVtable
+    getter query_interface : Proc(IAMClockSlave*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMClockSlave*, UInt32)
+    getter release : Proc(IAMClockSlave*, UInt32)
+    getter set_error_tolerance : Proc(IAMClockSlave*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_error_tolerance : Proc(IAMClockSlave*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_error_tolerance, @get_error_tolerance)
+    end
+  end
 
   @[Extern]
-  record IAMClockSlave, lpVtbl : IAMClockSlaveVtable* do
+  struct IAMClockSlave
     GUID = LibC::GUID.new(0x9fd52741_u32, 0x176d_u16, 0x4b36_u16, StaticArray[0x8f_u8, 0x51_u8, 0xca_u8, 0x8f_u8, 0x93_u8, 0x32_u8, 0x23_u8, 0xbe_u8])
+    getter lpVtbl : IAMClockSlaveVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMClockSlave*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9204,18 +9596,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMGraphBuilderCallbackVtable,
-    query_interface : Proc(IAMGraphBuilderCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMGraphBuilderCallback*, UInt32),
-    release : Proc(IAMGraphBuilderCallback*, UInt32),
-    selected_filter : Proc(IAMGraphBuilderCallback*, Void*, Win32cr::Foundation::HRESULT),
-    created_filter : Proc(IAMGraphBuilderCallback*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMGraphBuilderCallbackVtable
+    getter query_interface : Proc(IAMGraphBuilderCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMGraphBuilderCallback*, UInt32)
+    getter release : Proc(IAMGraphBuilderCallback*, UInt32)
+    getter selected_filter : Proc(IAMGraphBuilderCallback*, Void*, Win32cr::Foundation::HRESULT)
+    getter created_filter : Proc(IAMGraphBuilderCallback*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @selected_filter, @created_filter)
+    end
+  end
 
   @[Extern]
-  record IAMGraphBuilderCallback, lpVtbl : IAMGraphBuilderCallbackVtable* do
+  struct IAMGraphBuilderCallback
     GUID = LibC::GUID.new(0x4995f511_u32, 0x9ddb_u16, 0x4f12_u16, StaticArray[0xbd_u8, 0x3b_u8, 0xf0_u8, 0x46_u8, 0x11_u8, 0x80_u8, 0x7b_u8, 0x79_u8])
+    getter lpVtbl : IAMGraphBuilderCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMGraphBuilderCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9235,17 +9631,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMFilterGraphCallbackVtable,
-    query_interface : Proc(IAMFilterGraphCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMFilterGraphCallback*, UInt32),
-    release : Proc(IAMFilterGraphCallback*, UInt32),
-    unable_to_render : Proc(IAMFilterGraphCallback*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMFilterGraphCallbackVtable
+    getter query_interface : Proc(IAMFilterGraphCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMFilterGraphCallback*, UInt32)
+    getter release : Proc(IAMFilterGraphCallback*, UInt32)
+    getter unable_to_render : Proc(IAMFilterGraphCallback*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @unable_to_render)
+    end
+  end
 
   @[Extern]
-  record IAMFilterGraphCallback, lpVtbl : IAMFilterGraphCallbackVtable* do
+  struct IAMFilterGraphCallback
     GUID = LibC::GUID.new(0x56a868fd_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0xa3_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IAMFilterGraphCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMFilterGraphCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9262,17 +9662,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IGetCapabilitiesKeyVtable,
-    query_interface : Proc(IGetCapabilitiesKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGetCapabilitiesKey*, UInt32),
-    release : Proc(IGetCapabilitiesKey*, UInt32),
-    get_capabilities_key : Proc(IGetCapabilitiesKey*, Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT)
-
+  struct IGetCapabilitiesKeyVtable
+    getter query_interface : Proc(IGetCapabilitiesKey*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGetCapabilitiesKey*, UInt32)
+    getter release : Proc(IGetCapabilitiesKey*, UInt32)
+    getter get_capabilities_key : Proc(IGetCapabilitiesKey*, Win32cr::System::Registry::HKEY*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_capabilities_key)
+    end
+  end
 
   @[Extern]
-  record IGetCapabilitiesKey, lpVtbl : IGetCapabilitiesKeyVtable* do
+  struct IGetCapabilitiesKey
     GUID = LibC::GUID.new(0xa8809222_u32, 0x7bb_u16, 0x48ea_u16, StaticArray[0x95_u8, 0x1c_u8, 0x33_u8, 0x15_u8, 0x81_u8, 0x0_u8, 0x62_u8, 0x5b_u8])
+    getter lpVtbl : IGetCapabilitiesKeyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGetCapabilitiesKey*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9289,23 +9693,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IEncoderAPIVtable,
-    query_interface : Proc(IEncoderAPI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEncoderAPI*, UInt32),
-    release : Proc(IEncoderAPI*, UInt32),
-    is_supported : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_available : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_parameter_range : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_parameter_values : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_default_value : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IEncoderAPIVtable
+    getter query_interface : Proc(IEncoderAPI*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEncoderAPI*, UInt32)
+    getter release : Proc(IEncoderAPI*, UInt32)
+    getter is_supported : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_available : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_parameter_range : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_parameter_values : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_default_value : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IEncoderAPI*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_supported, @is_available, @get_parameter_range, @get_parameter_values, @get_default_value, @get_value, @set_value)
+    end
+  end
 
   @[Extern]
-  record IEncoderAPI, lpVtbl : IEncoderAPIVtable* do
+  struct IEncoderAPI
     GUID = LibC::GUID.new(0x70423839_u32, 0x6acc_u16, 0x4b23_u16, StaticArray[0xb0_u8, 0x79_u8, 0x21_u8, 0xdb_u8, 0xf0_u8, 0x81_u8, 0x56_u8, 0xa5_u8])
+    getter lpVtbl : IEncoderAPIVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEncoderAPI*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9340,23 +9748,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVideoEncoderVtable,
-    query_interface : Proc(IVideoEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVideoEncoder*, UInt32),
-    release : Proc(IVideoEncoder*, UInt32),
-    is_supported : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_available : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_parameter_range : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_parameter_values : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_default_value : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IVideoEncoderVtable
+    getter query_interface : Proc(IVideoEncoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVideoEncoder*, UInt32)
+    getter release : Proc(IVideoEncoder*, UInt32)
+    getter is_supported : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_available : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_parameter_range : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_parameter_values : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_default_value : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IVideoEncoder*, LibC::GUID*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_supported, @is_available, @get_parameter_range, @get_parameter_values, @get_default_value, @get_value, @set_value)
+    end
+  end
 
   @[Extern]
-  record IVideoEncoder, lpVtbl : IVideoEncoderVtable* do
+  struct IVideoEncoder
     GUID = LibC::GUID.new(0x2997c3b_u32, 0x8e1b_u16, 0x460e_u16, StaticArray[0x92_u8, 0x70_u8, 0x54_u8, 0x5e_u8, 0xd_u8, 0xe9_u8, 0x56_u8, 0x3e_u8])
+    getter lpVtbl : IVideoEncoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVideoEncoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9391,17 +9803,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMDecoderCapsVtable,
-    query_interface : Proc(IAMDecoderCaps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMDecoderCaps*, UInt32),
-    release : Proc(IAMDecoderCaps*, UInt32),
-    get_decoder_caps : Proc(IAMDecoderCaps*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMDecoderCapsVtable
+    getter query_interface : Proc(IAMDecoderCaps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMDecoderCaps*, UInt32)
+    getter release : Proc(IAMDecoderCaps*, UInt32)
+    getter get_decoder_caps : Proc(IAMDecoderCaps*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_decoder_caps)
+    end
+  end
 
   @[Extern]
-  record IAMDecoderCaps, lpVtbl : IAMDecoderCapsVtable* do
+  struct IAMDecoderCaps
     GUID = LibC::GUID.new(0xc0dff467_u32, 0xd499_u16, 0x4986_u16, StaticArray[0x97_u8, 0x2b_u8, 0xe1_u8, 0xd9_u8, 0x9_u8, 0xf_u8, 0xa9_u8, 0x41_u8])
+    getter lpVtbl : IAMDecoderCapsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMDecoderCaps*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9418,20 +9834,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMCertifiedOutputProtectionVtable,
-    query_interface : Proc(IAMCertifiedOutputProtection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMCertifiedOutputProtection*, UInt32),
-    release : Proc(IAMCertifiedOutputProtection*, UInt32),
-    key_exchange : Proc(IAMCertifiedOutputProtection*, LibC::GUID*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    session_sequence_start : Proc(IAMCertifiedOutputProtection*, Win32cr::Media::DirectShow::AMCOPPSignature*, Win32cr::Foundation::HRESULT),
-    protection_command : Proc(IAMCertifiedOutputProtection*, Win32cr::Media::DirectShow::AMCOPPCommand*, Win32cr::Foundation::HRESULT),
-    protection_status : Proc(IAMCertifiedOutputProtection*, Win32cr::Media::DirectShow::AMCOPPStatusInput*, Win32cr::Media::DirectShow::AMCOPPStatusOutput*, Win32cr::Foundation::HRESULT)
-
+  struct IAMCertifiedOutputProtectionVtable
+    getter query_interface : Proc(IAMCertifiedOutputProtection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMCertifiedOutputProtection*, UInt32)
+    getter release : Proc(IAMCertifiedOutputProtection*, UInt32)
+    getter key_exchange : Proc(IAMCertifiedOutputProtection*, LibC::GUID*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter session_sequence_start : Proc(IAMCertifiedOutputProtection*, Win32cr::Media::DirectShow::AMCOPPSignature*, Win32cr::Foundation::HRESULT)
+    getter protection_command : Proc(IAMCertifiedOutputProtection*, Win32cr::Media::DirectShow::AMCOPPCommand*, Win32cr::Foundation::HRESULT)
+    getter protection_status : Proc(IAMCertifiedOutputProtection*, Win32cr::Media::DirectShow::AMCOPPStatusInput*, Win32cr::Media::DirectShow::AMCOPPStatusOutput*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @key_exchange, @session_sequence_start, @protection_command, @protection_status)
+    end
+  end
 
   @[Extern]
-  record IAMCertifiedOutputProtection, lpVtbl : IAMCertifiedOutputProtectionVtable* do
+  struct IAMCertifiedOutputProtection
     GUID = LibC::GUID.new(0x6feded3e_u32, 0xff1_u16, 0x4901_u16, StaticArray[0xa2_u8, 0xf1_u8, 0x43_u8, 0xf7_u8, 0x1_u8, 0x2c_u8, 0x85_u8, 0x15_u8])
+    getter lpVtbl : IAMCertifiedOutputProtectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMCertifiedOutputProtection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9457,18 +9877,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMAsyncReaderTimestampScalingVtable,
-    query_interface : Proc(IAMAsyncReaderTimestampScaling*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMAsyncReaderTimestampScaling*, UInt32),
-    release : Proc(IAMAsyncReaderTimestampScaling*, UInt32),
-    get_timestamp_mode : Proc(IAMAsyncReaderTimestampScaling*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_timestamp_mode : Proc(IAMAsyncReaderTimestampScaling*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IAMAsyncReaderTimestampScalingVtable
+    getter query_interface : Proc(IAMAsyncReaderTimestampScaling*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMAsyncReaderTimestampScaling*, UInt32)
+    getter release : Proc(IAMAsyncReaderTimestampScaling*, UInt32)
+    getter get_timestamp_mode : Proc(IAMAsyncReaderTimestampScaling*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_timestamp_mode : Proc(IAMAsyncReaderTimestampScaling*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_timestamp_mode, @set_timestamp_mode)
+    end
+  end
 
   @[Extern]
-  record IAMAsyncReaderTimestampScaling, lpVtbl : IAMAsyncReaderTimestampScalingVtable* do
+  struct IAMAsyncReaderTimestampScaling
     GUID = LibC::GUID.new(0xcf7b26fc_u32, 0x9a00_u16, 0x485b_u16, StaticArray[0x81_u8, 0x47_u8, 0x3e_u8, 0x78_u8, 0x9d_u8, 0x5e_u8, 0x8f_u8, 0x67_u8])
+    getter lpVtbl : IAMAsyncReaderTimestampScalingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMAsyncReaderTimestampScaling*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9488,23 +9912,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMPluginControlVtable,
-    query_interface : Proc(IAMPluginControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMPluginControl*, UInt32),
-    release : Proc(IAMPluginControl*, UInt32),
-    get_preferred_clsid : Proc(IAMPluginControl*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_preferred_clsid_by_index : Proc(IAMPluginControl*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_preferred_clsid : Proc(IAMPluginControl*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    is_disabled : Proc(IAMPluginControl*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_disabled_by_index : Proc(IAMPluginControl*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_disabled : Proc(IAMPluginControl*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_legacy_disabled : Proc(IAMPluginControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IAMPluginControlVtable
+    getter query_interface : Proc(IAMPluginControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMPluginControl*, UInt32)
+    getter release : Proc(IAMPluginControl*, UInt32)
+    getter get_preferred_clsid : Proc(IAMPluginControl*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_preferred_clsid_by_index : Proc(IAMPluginControl*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_preferred_clsid : Proc(IAMPluginControl*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter is_disabled : Proc(IAMPluginControl*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_disabled_by_index : Proc(IAMPluginControl*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_disabled : Proc(IAMPluginControl*, LibC::GUID*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_legacy_disabled : Proc(IAMPluginControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_preferred_clsid, @get_preferred_clsid_by_index, @set_preferred_clsid, @is_disabled, @get_disabled_by_index, @set_disabled, @is_legacy_disabled)
+    end
+  end
 
   @[Extern]
-  record IAMPluginControl, lpVtbl : IAMPluginControlVtable* do
+  struct IAMPluginControl
     GUID = LibC::GUID.new(0xe26a181_u32, 0xf40c_u16, 0x4635_u16, StaticArray[0x87_u8, 0x86_u8, 0x97_u8, 0x62_u8, 0x84_u8, 0xb5_u8, 0x29_u8, 0x81_u8])
+    getter lpVtbl : IAMPluginControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMPluginControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9539,20 +9967,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IPinConnectionVtable,
-    query_interface : Proc(IPinConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPinConnection*, UInt32),
-    release : Proc(IPinConnection*, UInt32),
-    dynamic_query_accept : Proc(IPinConnection*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    notify_end_of_stream : Proc(IPinConnection*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    is_end_pin : Proc(IPinConnection*, Win32cr::Foundation::HRESULT),
-    dynamic_disconnect : Proc(IPinConnection*, Win32cr::Foundation::HRESULT)
-
+  struct IPinConnectionVtable
+    getter query_interface : Proc(IPinConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPinConnection*, UInt32)
+    getter release : Proc(IPinConnection*, UInt32)
+    getter dynamic_query_accept : Proc(IPinConnection*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter notify_end_of_stream : Proc(IPinConnection*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter is_end_pin : Proc(IPinConnection*, Win32cr::Foundation::HRESULT)
+    getter dynamic_disconnect : Proc(IPinConnection*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @dynamic_query_accept, @notify_end_of_stream, @is_end_pin, @dynamic_disconnect)
+    end
+  end
 
   @[Extern]
-  record IPinConnection, lpVtbl : IPinConnectionVtable* do
+  struct IPinConnection
     GUID = LibC::GUID.new(0x4a9a62d3_u32, 0x27d4_u16, 0x403d_u16, StaticArray[0x91_u8, 0xe9_u8, 0x89_u8, 0xf5_u8, 0x40_u8, 0xe5_u8, 0x55_u8, 0x34_u8])
+    getter lpVtbl : IPinConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPinConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9578,17 +10010,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IPinFlowControlVtable,
-    query_interface : Proc(IPinFlowControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPinFlowControl*, UInt32),
-    release : Proc(IPinFlowControl*, UInt32),
-    block : Proc(IPinFlowControl*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
-
+  struct IPinFlowControlVtable
+    getter query_interface : Proc(IPinFlowControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPinFlowControl*, UInt32)
+    getter release : Proc(IPinFlowControl*, UInt32)
+    getter block : Proc(IPinFlowControl*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @block)
+    end
+  end
 
   @[Extern]
-  record IPinFlowControl, lpVtbl : IPinFlowControlVtable* do
+  struct IPinFlowControl
     GUID = LibC::GUID.new(0xc56e9858_u32, 0xdbf3_u16, 0x4f6b_u16, StaticArray[0x81_u8, 0x19_u8, 0x38_u8, 0x4a_u8, 0xf2_u8, 0x6_u8, 0xd_u8, 0xeb_u8])
+    getter lpVtbl : IPinFlowControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPinFlowControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9605,26 +10041,30 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IGraphConfigVtable,
-    query_interface : Proc(IGraphConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGraphConfig*, UInt32),
-    release : Proc(IGraphConfig*, UInt32),
-    reconnect : Proc(IGraphConfig*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Void*, Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::HRESULT),
-    reconfigure : Proc(IGraphConfig*, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    add_filter_to_cache : Proc(IGraphConfig*, Void*, Win32cr::Foundation::HRESULT),
-    enum_cache_filter : Proc(IGraphConfig*, Void**, Win32cr::Foundation::HRESULT),
-    remove_filter_from_cache : Proc(IGraphConfig*, Void*, Win32cr::Foundation::HRESULT),
-    get_start_time : Proc(IGraphConfig*, Int64*, Win32cr::Foundation::HRESULT),
-    push_through_data : Proc(IGraphConfig*, Void*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT),
-    set_filter_flags : Proc(IGraphConfig*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    get_filter_flags : Proc(IGraphConfig*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_filter_ex : Proc(IGraphConfig*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IGraphConfigVtable
+    getter query_interface : Proc(IGraphConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGraphConfig*, UInt32)
+    getter release : Proc(IGraphConfig*, UInt32)
+    getter reconnect : Proc(IGraphConfig*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Void*, Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::HRESULT)
+    getter reconfigure : Proc(IGraphConfig*, Void*, Void*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter add_filter_to_cache : Proc(IGraphConfig*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_cache_filter : Proc(IGraphConfig*, Void**, Win32cr::Foundation::HRESULT)
+    getter remove_filter_from_cache : Proc(IGraphConfig*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_start_time : Proc(IGraphConfig*, Int64*, Win32cr::Foundation::HRESULT)
+    getter push_through_data : Proc(IGraphConfig*, Void*, Void*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HRESULT)
+    getter set_filter_flags : Proc(IGraphConfig*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_filter_flags : Proc(IGraphConfig*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_filter_ex : Proc(IGraphConfig*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reconnect, @reconfigure, @add_filter_to_cache, @enum_cache_filter, @remove_filter_from_cache, @get_start_time, @push_through_data, @set_filter_flags, @get_filter_flags, @remove_filter_ex)
+    end
+  end
 
   @[Extern]
-  record IGraphConfig, lpVtbl : IGraphConfigVtable* do
+  struct IGraphConfig
     GUID = LibC::GUID.new(0x3a1eb8e_u32, 0x32bf_u16, 0x4245_u16, StaticArray[0x85_u8, 0x2_u8, 0x11_u8, 0x4d_u8, 0x8_u8, 0xa9_u8, 0xcb_u8, 0x88_u8])
+    getter lpVtbl : IGraphConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGraphConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9668,17 +10108,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IGraphConfigCallbackVtable,
-    query_interface : Proc(IGraphConfigCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IGraphConfigCallback*, UInt32),
-    release : Proc(IGraphConfigCallback*, UInt32),
-    reconfigure : Proc(IGraphConfigCallback*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IGraphConfigCallbackVtable
+    getter query_interface : Proc(IGraphConfigCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IGraphConfigCallback*, UInt32)
+    getter release : Proc(IGraphConfigCallback*, UInt32)
+    getter reconfigure : Proc(IGraphConfigCallback*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @reconfigure)
+    end
+  end
 
   @[Extern]
-  record IGraphConfigCallback, lpVtbl : IGraphConfigCallbackVtable* do
+  struct IGraphConfigCallback
     GUID = LibC::GUID.new(0xade0fd60_u32, 0xd19d_u16, 0x11d2_u16, StaticArray[0xab_u8, 0xf6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IGraphConfigCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IGraphConfigCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9695,20 +10139,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFilterChainVtable,
-    query_interface : Proc(IFilterChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilterChain*, UInt32),
-    release : Proc(IFilterChain*, UInt32),
-    start_chain : Proc(IFilterChain*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    pause_chain : Proc(IFilterChain*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    stop_chain : Proc(IFilterChain*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    remove_chain : Proc(IFilterChain*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IFilterChainVtable
+    getter query_interface : Proc(IFilterChain*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilterChain*, UInt32)
+    getter release : Proc(IFilterChain*, UInt32)
+    getter start_chain : Proc(IFilterChain*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter pause_chain : Proc(IFilterChain*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter stop_chain : Proc(IFilterChain*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_chain : Proc(IFilterChain*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_chain, @pause_chain, @stop_chain, @remove_chain)
+    end
+  end
 
   @[Extern]
-  record IFilterChain, lpVtbl : IFilterChainVtable* do
+  struct IFilterChain
     GUID = LibC::GUID.new(0xdcfbdcf6_u32, 0xdc2_u16, 0x45f5_u16, StaticArray[0x9a_u8, 0xb2_u8, 0x7c_u8, 0x33_u8, 0xe_u8, 0xa0_u8, 0x9c_u8, 0x29_u8])
+    getter lpVtbl : IFilterChainVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilterChain*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9734,19 +10182,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRImagePresenterVtable,
-    query_interface : Proc(IVMRImagePresenter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRImagePresenter*, UInt32),
-    release : Proc(IVMRImagePresenter*, UInt32),
-    start_presenting : Proc(IVMRImagePresenter*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    stop_presenting : Proc(IVMRImagePresenter*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    present_image : Proc(IVMRImagePresenter*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMRPRESENTATIONINFO*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRImagePresenterVtable
+    getter query_interface : Proc(IVMRImagePresenter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRImagePresenter*, UInt32)
+    getter release : Proc(IVMRImagePresenter*, UInt32)
+    getter start_presenting : Proc(IVMRImagePresenter*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter stop_presenting : Proc(IVMRImagePresenter*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter present_image : Proc(IVMRImagePresenter*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMRPRESENTATIONINFO*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_presenting, @stop_presenting, @present_image)
+    end
+  end
 
   @[Extern]
-  record IVMRImagePresenter, lpVtbl : IVMRImagePresenterVtable* do
+  struct IVMRImagePresenter
     GUID = LibC::GUID.new(0xce704fe7_u32, 0xe71e_u16, 0x41fb_u16, StaticArray[0xba_u8, 0xa2_u8, 0xc4_u8, 0x40_u8, 0x3e_u8, 0x11_u8, 0x82_u8, 0xf5_u8])
+    getter lpVtbl : IVMRImagePresenterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRImagePresenter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9769,20 +10221,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRSurfaceAllocatorVtable,
-    query_interface : Proc(IVMRSurfaceAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRSurfaceAllocator*, UInt32),
-    release : Proc(IVMRSurfaceAllocator*, UInt32),
-    allocate_surface : Proc(IVMRSurfaceAllocator*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMRALLOCATIONINFO*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    free_surface : Proc(IVMRSurfaceAllocator*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    prepare_surface : Proc(IVMRSurfaceAllocator*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    advise_notify : Proc(IVMRSurfaceAllocator*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRSurfaceAllocatorVtable
+    getter query_interface : Proc(IVMRSurfaceAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRSurfaceAllocator*, UInt32)
+    getter release : Proc(IVMRSurfaceAllocator*, UInt32)
+    getter allocate_surface : Proc(IVMRSurfaceAllocator*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMRALLOCATIONINFO*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter free_surface : Proc(IVMRSurfaceAllocator*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter prepare_surface : Proc(IVMRSurfaceAllocator*, LibC::UIntPtrT, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter advise_notify : Proc(IVMRSurfaceAllocator*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @allocate_surface, @free_surface, @prepare_surface, @advise_notify)
+    end
+  end
 
   @[Extern]
-  record IVMRSurfaceAllocator, lpVtbl : IVMRSurfaceAllocatorVtable* do
+  struct IVMRSurfaceAllocator
     GUID = LibC::GUID.new(0x31ce832e_u32, 0x4484_u16, 0x458b_u16, StaticArray[0x8c_u8, 0xca_u8, 0xf4_u8, 0xd7_u8, 0xe3_u8, 0xdb_u8, 0xb_u8, 0x52_u8])
+    getter lpVtbl : IVMRSurfaceAllocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRSurfaceAllocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9808,22 +10264,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRSurfaceAllocatorNotifyVtable,
-    query_interface : Proc(IVMRSurfaceAllocatorNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRSurfaceAllocatorNotify*, UInt32),
-    release : Proc(IVMRSurfaceAllocatorNotify*, UInt32),
-    advise_surface_allocator : Proc(IVMRSurfaceAllocatorNotify*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    set_d_draw_device : Proc(IVMRSurfaceAllocatorNotify*, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT),
-    change_d_draw_device : Proc(IVMRSurfaceAllocatorNotify*, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT),
-    restore_d_draw_surfaces : Proc(IVMRSurfaceAllocatorNotify*, Win32cr::Foundation::HRESULT),
-    notify_event : Proc(IVMRSurfaceAllocatorNotify*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    set_border_color : Proc(IVMRSurfaceAllocatorNotify*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
-
+  struct IVMRSurfaceAllocatorNotifyVtable
+    getter query_interface : Proc(IVMRSurfaceAllocatorNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRSurfaceAllocatorNotify*, UInt32)
+    getter release : Proc(IVMRSurfaceAllocatorNotify*, UInt32)
+    getter advise_surface_allocator : Proc(IVMRSurfaceAllocatorNotify*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter set_d_draw_device : Proc(IVMRSurfaceAllocatorNotify*, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT)
+    getter change_d_draw_device : Proc(IVMRSurfaceAllocatorNotify*, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT)
+    getter restore_d_draw_surfaces : Proc(IVMRSurfaceAllocatorNotify*, Win32cr::Foundation::HRESULT)
+    getter notify_event : Proc(IVMRSurfaceAllocatorNotify*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_border_color : Proc(IVMRSurfaceAllocatorNotify*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_surface_allocator, @set_d_draw_device, @change_d_draw_device, @restore_d_draw_surfaces, @notify_event, @set_border_color)
+    end
+  end
 
   @[Extern]
-  record IVMRSurfaceAllocatorNotify, lpVtbl : IVMRSurfaceAllocatorNotifyVtable* do
+  struct IVMRSurfaceAllocatorNotify
     GUID = LibC::GUID.new(0xaada05a8_u32, 0x5a4e_u16, 0x4729_u16, StaticArray[0xaf_u8, 0xb_u8, 0xce_u8, 0xa2_u8, 0x7a_u8, 0xed_u8, 0x51_u8, 0xe2_u8])
+    getter lpVtbl : IVMRSurfaceAllocatorNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRSurfaceAllocatorNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9855,31 +10315,35 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRWindowlessControlVtable,
-    query_interface : Proc(IVMRWindowlessControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRWindowlessControl*, UInt32),
-    release : Proc(IVMRWindowlessControl*, UInt32),
-    get_native_video_size : Proc(IVMRWindowlessControl*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_min_ideal_video_size : Proc(IVMRWindowlessControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_max_ideal_video_size : Proc(IVMRWindowlessControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_video_position : Proc(IVMRWindowlessControl*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_video_position : Proc(IVMRWindowlessControl*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_aspect_ratio_mode : Proc(IVMRWindowlessControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_aspect_ratio_mode : Proc(IVMRWindowlessControl*, UInt32, Win32cr::Foundation::HRESULT),
-    set_video_clipping_window : Proc(IVMRWindowlessControl*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    repaint_video : Proc(IVMRWindowlessControl*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT),
-    display_mode_changed : Proc(IVMRWindowlessControl*, Win32cr::Foundation::HRESULT),
-    get_current_image : Proc(IVMRWindowlessControl*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_border_color : Proc(IVMRWindowlessControl*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT),
-    get_border_color : Proc(IVMRWindowlessControl*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IVMRWindowlessControl*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IVMRWindowlessControl*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRWindowlessControlVtable
+    getter query_interface : Proc(IVMRWindowlessControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRWindowlessControl*, UInt32)
+    getter release : Proc(IVMRWindowlessControl*, UInt32)
+    getter get_native_video_size : Proc(IVMRWindowlessControl*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_min_ideal_video_size : Proc(IVMRWindowlessControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_max_ideal_video_size : Proc(IVMRWindowlessControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_video_position : Proc(IVMRWindowlessControl*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_video_position : Proc(IVMRWindowlessControl*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_aspect_ratio_mode : Proc(IVMRWindowlessControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_aspect_ratio_mode : Proc(IVMRWindowlessControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_video_clipping_window : Proc(IVMRWindowlessControl*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter repaint_video : Proc(IVMRWindowlessControl*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    getter display_mode_changed : Proc(IVMRWindowlessControl*, Win32cr::Foundation::HRESULT)
+    getter get_current_image : Proc(IVMRWindowlessControl*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_border_color : Proc(IVMRWindowlessControl*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    getter get_border_color : Proc(IVMRWindowlessControl*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IVMRWindowlessControl*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IVMRWindowlessControl*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_native_video_size, @get_min_ideal_video_size, @get_max_ideal_video_size, @set_video_position, @get_video_position, @get_aspect_ratio_mode, @set_aspect_ratio_mode, @set_video_clipping_window, @repaint_video, @display_mode_changed, @get_current_image, @set_border_color, @get_border_color, @set_color_key, @get_color_key)
+    end
+  end
 
   @[Extern]
-  record IVMRWindowlessControl, lpVtbl : IVMRWindowlessControlVtable* do
+  struct IVMRWindowlessControl
     GUID = LibC::GUID.new(0xeb1088c_u32, 0x4dcd_u16, 0x46f0_u16, StaticArray[0x87_u8, 0x8f_u8, 0x39_u8, 0xda_u8, 0xe8_u8, 0x6a_u8, 0x51_u8, 0xb7_u8])
+    getter lpVtbl : IVMRWindowlessControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRWindowlessControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -9938,26 +10402,30 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRMixerControlVtable,
-    query_interface : Proc(IVMRMixerControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRMixerControl*, UInt32),
-    release : Proc(IVMRMixerControl*, UInt32),
-    set_alpha : Proc(IVMRMixerControl*, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    get_alpha : Proc(IVMRMixerControl*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_z_order : Proc(IVMRMixerControl*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_z_order : Proc(IVMRMixerControl*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_output_rect : Proc(IVMRMixerControl*, UInt32, Win32cr::Media::DirectShow::NORMALIZEDRECT*, Win32cr::Foundation::HRESULT),
-    get_output_rect : Proc(IVMRMixerControl*, UInt32, Win32cr::Media::DirectShow::NORMALIZEDRECT*, Win32cr::Foundation::HRESULT),
-    set_background_clr : Proc(IVMRMixerControl*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT),
-    get_background_clr : Proc(IVMRMixerControl*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT),
-    set_mixing_prefs : Proc(IVMRMixerControl*, UInt32, Win32cr::Foundation::HRESULT),
-    get_mixing_prefs : Proc(IVMRMixerControl*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRMixerControlVtable
+    getter query_interface : Proc(IVMRMixerControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRMixerControl*, UInt32)
+    getter release : Proc(IVMRMixerControl*, UInt32)
+    getter set_alpha : Proc(IVMRMixerControl*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_alpha : Proc(IVMRMixerControl*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_z_order : Proc(IVMRMixerControl*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_z_order : Proc(IVMRMixerControl*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_output_rect : Proc(IVMRMixerControl*, UInt32, Win32cr::Media::DirectShow::NORMALIZEDRECT*, Win32cr::Foundation::HRESULT)
+    getter get_output_rect : Proc(IVMRMixerControl*, UInt32, Win32cr::Media::DirectShow::NORMALIZEDRECT*, Win32cr::Foundation::HRESULT)
+    getter set_background_clr : Proc(IVMRMixerControl*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    getter get_background_clr : Proc(IVMRMixerControl*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    getter set_mixing_prefs : Proc(IVMRMixerControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_mixing_prefs : Proc(IVMRMixerControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_alpha, @get_alpha, @set_z_order, @get_z_order, @set_output_rect, @get_output_rect, @set_background_clr, @get_background_clr, @set_mixing_prefs, @get_mixing_prefs)
+    end
+  end
 
   @[Extern]
-  record IVMRMixerControl, lpVtbl : IVMRMixerControlVtable* do
+  struct IVMRMixerControl
     GUID = LibC::GUID.new(0x1c1a17b0_u32, 0xbed0_u16, 0x415d_u16, StaticArray[0x97_u8, 0x4b_u8, 0xdc_u8, 0x66_u8, 0x96_u8, 0x13_u8, 0x15_u8, 0x99_u8])
+    getter lpVtbl : IVMRMixerControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRMixerControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10001,21 +10469,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRMonitorConfigVtable,
-    query_interface : Proc(IVMRMonitorConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRMonitorConfig*, UInt32),
-    release : Proc(IVMRMonitorConfig*, UInt32),
-    set_monitor : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRGUID*, Win32cr::Foundation::HRESULT),
-    get_monitor : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRGUID*, Win32cr::Foundation::HRESULT),
-    set_default_monitor : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRGUID*, Win32cr::Foundation::HRESULT),
-    get_default_monitor : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRGUID*, Win32cr::Foundation::HRESULT),
-    get_available_monitors : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRMONITORINFO*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRMonitorConfigVtable
+    getter query_interface : Proc(IVMRMonitorConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRMonitorConfig*, UInt32)
+    getter release : Proc(IVMRMonitorConfig*, UInt32)
+    getter set_monitor : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRGUID*, Win32cr::Foundation::HRESULT)
+    getter get_monitor : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRGUID*, Win32cr::Foundation::HRESULT)
+    getter set_default_monitor : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRGUID*, Win32cr::Foundation::HRESULT)
+    getter get_default_monitor : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRGUID*, Win32cr::Foundation::HRESULT)
+    getter get_available_monitors : Proc(IVMRMonitorConfig*, Win32cr::Media::DirectShow::VMRMONITORINFO*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_monitor, @get_monitor, @set_default_monitor, @get_default_monitor, @get_available_monitors)
+    end
+  end
 
   @[Extern]
-  record IVMRMonitorConfig, lpVtbl : IVMRMonitorConfigVtable* do
+  struct IVMRMonitorConfig
     GUID = LibC::GUID.new(0x9cf0b1b6_u32, 0xfbaa_u16, 0x4b7f_u16, StaticArray[0x88_u8, 0xcf_u8, 0xcf_u8, 0x1f_u8, 0x13_u8, 0xa_u8, 0xd_u8, 0xce_u8])
+    getter lpVtbl : IVMRMonitorConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRMonitorConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10044,23 +10516,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRFilterConfigVtable,
-    query_interface : Proc(IVMRFilterConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRFilterConfig*, UInt32),
-    release : Proc(IVMRFilterConfig*, UInt32),
-    set_image_compositor : Proc(IVMRFilterConfig*, Void*, Win32cr::Foundation::HRESULT),
-    set_number_of_streams : Proc(IVMRFilterConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_number_of_streams : Proc(IVMRFilterConfig*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_rendering_prefs : Proc(IVMRFilterConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_rendering_prefs : Proc(IVMRFilterConfig*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_rendering_mode : Proc(IVMRFilterConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_rendering_mode : Proc(IVMRFilterConfig*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRFilterConfigVtable
+    getter query_interface : Proc(IVMRFilterConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRFilterConfig*, UInt32)
+    getter release : Proc(IVMRFilterConfig*, UInt32)
+    getter set_image_compositor : Proc(IVMRFilterConfig*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_number_of_streams : Proc(IVMRFilterConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_number_of_streams : Proc(IVMRFilterConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_rendering_prefs : Proc(IVMRFilterConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rendering_prefs : Proc(IVMRFilterConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_rendering_mode : Proc(IVMRFilterConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rendering_mode : Proc(IVMRFilterConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_image_compositor, @set_number_of_streams, @get_number_of_streams, @set_rendering_prefs, @get_rendering_prefs, @set_rendering_mode, @get_rendering_mode)
+    end
+  end
 
   @[Extern]
-  record IVMRFilterConfig, lpVtbl : IVMRFilterConfigVtable* do
+  struct IVMRFilterConfig
     GUID = LibC::GUID.new(0x9e5530c5_u32, 0x7034_u16, 0x48b4_u16, StaticArray[0xbb_u8, 0x46_u8, 0xb_u8, 0x8a_u8, 0x6e_u8, 0xfc_u8, 0x8e_u8, 0x36_u8])
+    getter lpVtbl : IVMRFilterConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRFilterConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10095,18 +10571,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRAspectRatioControlVtable,
-    query_interface : Proc(IVMRAspectRatioControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRAspectRatioControl*, UInt32),
-    release : Proc(IVMRAspectRatioControl*, UInt32),
-    get_aspect_ratio_mode : Proc(IVMRAspectRatioControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_aspect_ratio_mode : Proc(IVMRAspectRatioControl*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVMRAspectRatioControlVtable
+    getter query_interface : Proc(IVMRAspectRatioControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRAspectRatioControl*, UInt32)
+    getter release : Proc(IVMRAspectRatioControl*, UInt32)
+    getter get_aspect_ratio_mode : Proc(IVMRAspectRatioControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_aspect_ratio_mode : Proc(IVMRAspectRatioControl*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_aspect_ratio_mode, @set_aspect_ratio_mode)
+    end
+  end
 
   @[Extern]
-  record IVMRAspectRatioControl, lpVtbl : IVMRAspectRatioControlVtable* do
+  struct IVMRAspectRatioControl
     GUID = LibC::GUID.new(0xede80b5c_u32, 0xbad6_u16, 0x4623_u16, StaticArray[0xb5_u8, 0x37_u8, 0x65_u8, 0x58_u8, 0x6c_u8, 0x9f_u8, 0x8d_u8, 0xfd_u8])
+    getter lpVtbl : IVMRAspectRatioControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRAspectRatioControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10126,23 +10606,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRDeinterlaceControlVtable,
-    query_interface : Proc(IVMRDeinterlaceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRDeinterlaceControl*, UInt32),
-    release : Proc(IVMRDeinterlaceControl*, UInt32),
-    get_number_of_deinterlace_modes : Proc(IVMRDeinterlaceControl*, Win32cr::Media::DirectShow::VMRVideoDesc*, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_deinterlace_mode_caps : Proc(IVMRDeinterlaceControl*, LibC::GUID*, Win32cr::Media::DirectShow::VMRVideoDesc*, Win32cr::Media::DirectShow::VMRDeinterlaceCaps*, Win32cr::Foundation::HRESULT),
-    get_deinterlace_mode : Proc(IVMRDeinterlaceControl*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_deinterlace_mode : Proc(IVMRDeinterlaceControl*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_deinterlace_prefs : Proc(IVMRDeinterlaceControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_deinterlace_prefs : Proc(IVMRDeinterlaceControl*, UInt32, Win32cr::Foundation::HRESULT),
-    get_actual_deinterlace_mode : Proc(IVMRDeinterlaceControl*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRDeinterlaceControlVtable
+    getter query_interface : Proc(IVMRDeinterlaceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRDeinterlaceControl*, UInt32)
+    getter release : Proc(IVMRDeinterlaceControl*, UInt32)
+    getter get_number_of_deinterlace_modes : Proc(IVMRDeinterlaceControl*, Win32cr::Media::DirectShow::VMRVideoDesc*, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_deinterlace_mode_caps : Proc(IVMRDeinterlaceControl*, LibC::GUID*, Win32cr::Media::DirectShow::VMRVideoDesc*, Win32cr::Media::DirectShow::VMRDeinterlaceCaps*, Win32cr::Foundation::HRESULT)
+    getter get_deinterlace_mode : Proc(IVMRDeinterlaceControl*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_deinterlace_mode : Proc(IVMRDeinterlaceControl*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_deinterlace_prefs : Proc(IVMRDeinterlaceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_deinterlace_prefs : Proc(IVMRDeinterlaceControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_actual_deinterlace_mode : Proc(IVMRDeinterlaceControl*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_number_of_deinterlace_modes, @get_deinterlace_mode_caps, @get_deinterlace_mode, @set_deinterlace_mode, @get_deinterlace_prefs, @set_deinterlace_prefs, @get_actual_deinterlace_mode)
+    end
+  end
 
   @[Extern]
-  record IVMRDeinterlaceControl, lpVtbl : IVMRDeinterlaceControlVtable* do
+  struct IVMRDeinterlaceControl
     GUID = LibC::GUID.new(0xbb057577_u32, 0xdb8_u16, 0x4e6a_u16, StaticArray[0x87_u8, 0xa7_u8, 0x1a_u8, 0x8c_u8, 0x9a_u8, 0x50_u8, 0x5a_u8, 0xf_u8])
+    getter lpVtbl : IVMRDeinterlaceControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRDeinterlaceControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10177,19 +10661,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRMixerBitmapVtable,
-    query_interface : Proc(IVMRMixerBitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRMixerBitmap*, UInt32),
-    release : Proc(IVMRMixerBitmap*, UInt32),
-    set_alpha_bitmap : Proc(IVMRMixerBitmap*, Win32cr::Media::DirectShow::VMRALPHABITMAP*, Win32cr::Foundation::HRESULT),
-    update_alpha_bitmap_parameters : Proc(IVMRMixerBitmap*, Win32cr::Media::DirectShow::VMRALPHABITMAP*, Win32cr::Foundation::HRESULT),
-    get_alpha_bitmap_parameters : Proc(IVMRMixerBitmap*, Win32cr::Media::DirectShow::VMRALPHABITMAP*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRMixerBitmapVtable
+    getter query_interface : Proc(IVMRMixerBitmap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRMixerBitmap*, UInt32)
+    getter release : Proc(IVMRMixerBitmap*, UInt32)
+    getter set_alpha_bitmap : Proc(IVMRMixerBitmap*, Win32cr::Media::DirectShow::VMRALPHABITMAP*, Win32cr::Foundation::HRESULT)
+    getter update_alpha_bitmap_parameters : Proc(IVMRMixerBitmap*, Win32cr::Media::DirectShow::VMRALPHABITMAP*, Win32cr::Foundation::HRESULT)
+    getter get_alpha_bitmap_parameters : Proc(IVMRMixerBitmap*, Win32cr::Media::DirectShow::VMRALPHABITMAP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_alpha_bitmap, @update_alpha_bitmap_parameters, @get_alpha_bitmap_parameters)
+    end
+  end
 
   @[Extern]
-  record IVMRMixerBitmap, lpVtbl : IVMRMixerBitmapVtable* do
+  struct IVMRMixerBitmap
     GUID = LibC::GUID.new(0x1e673275_u32, 0x257_u16, 0x40aa_u16, StaticArray[0xaf_u8, 0x20_u8, 0x7c_u8, 0x60_u8, 0x8d_u8, 0x4a_u8, 0x4_u8, 0x28_u8])
+    getter lpVtbl : IVMRMixerBitmapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRMixerBitmap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10212,20 +10700,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRImageCompositorVtable,
-    query_interface : Proc(IVMRImageCompositor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRImageCompositor*, UInt32),
-    release : Proc(IVMRImageCompositor*, UInt32),
-    init_composition_target : Proc(IVMRImageCompositor*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    term_composition_target : Proc(IVMRImageCompositor*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    set_stream_media_type : Proc(IVMRImageCompositor*, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    composite_image : Proc(IVMRImageCompositor*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Int64, Int64, UInt32, Win32cr::Media::DirectShow::VMRVIDEOSTREAMINFO*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVMRImageCompositorVtable
+    getter query_interface : Proc(IVMRImageCompositor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRImageCompositor*, UInt32)
+    getter release : Proc(IVMRImageCompositor*, UInt32)
+    getter init_composition_target : Proc(IVMRImageCompositor*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter term_composition_target : Proc(IVMRImageCompositor*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_stream_media_type : Proc(IVMRImageCompositor*, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter composite_image : Proc(IVMRImageCompositor*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Int64, Int64, UInt32, Win32cr::Media::DirectShow::VMRVIDEOSTREAMINFO*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init_composition_target, @term_composition_target, @set_stream_media_type, @composite_image)
+    end
+  end
 
   @[Extern]
-  record IVMRImageCompositor, lpVtbl : IVMRImageCompositorVtable* do
+  struct IVMRImageCompositor
     GUID = LibC::GUID.new(0x7a4fb5af_u32, 0x479f_u16, 0x4074_u16, StaticArray[0xbb_u8, 0x40_u8, 0xce_u8, 0x67_u8, 0x22_u8, 0xe4_u8, 0x3c_u8, 0x82_u8])
+    getter lpVtbl : IVMRImageCompositorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRImageCompositor*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10251,20 +10743,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRVideoStreamControlVtable,
-    query_interface : Proc(IVMRVideoStreamControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRVideoStreamControl*, UInt32),
-    release : Proc(IVMRVideoStreamControl*, UInt32),
-    set_color_key : Proc(IVMRVideoStreamControl*, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IVMRVideoStreamControl*, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT),
-    set_stream_active_state : Proc(IVMRVideoStreamControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_stream_active_state : Proc(IVMRVideoStreamControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRVideoStreamControlVtable
+    getter query_interface : Proc(IVMRVideoStreamControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRVideoStreamControl*, UInt32)
+    getter release : Proc(IVMRVideoStreamControl*, UInt32)
+    getter set_color_key : Proc(IVMRVideoStreamControl*, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IVMRVideoStreamControl*, Win32cr::Graphics::DirectDraw::DDCOLORKEY*, Win32cr::Foundation::HRESULT)
+    getter set_stream_active_state : Proc(IVMRVideoStreamControl*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_stream_active_state : Proc(IVMRVideoStreamControl*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_color_key, @get_color_key, @set_stream_active_state, @get_stream_active_state)
+    end
+  end
 
   @[Extern]
-  record IVMRVideoStreamControl, lpVtbl : IVMRVideoStreamControlVtable* do
+  struct IVMRVideoStreamControl
     GUID = LibC::GUID.new(0x58d1f11_u32, 0x2a54_u16, 0x4bef_u16, StaticArray[0xbd_u8, 0x54_u8, 0xdf_u8, 0x70_u8, 0x66_u8, 0x26_u8, 0xb7_u8, 0x27_u8])
+    getter lpVtbl : IVMRVideoStreamControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRVideoStreamControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10290,20 +10786,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRSurfaceVtable,
-    query_interface : Proc(IVMRSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRSurface*, UInt32),
-    release : Proc(IVMRSurface*, UInt32),
-    is_surface_locked : Proc(IVMRSurface*, Win32cr::Foundation::HRESULT),
-    lock_surface : Proc(IVMRSurface*, UInt8**, Win32cr::Foundation::HRESULT),
-    unlock_surface : Proc(IVMRSurface*, Win32cr::Foundation::HRESULT),
-    get_surface : Proc(IVMRSurface*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVMRSurfaceVtable
+    getter query_interface : Proc(IVMRSurface*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRSurface*, UInt32)
+    getter release : Proc(IVMRSurface*, UInt32)
+    getter is_surface_locked : Proc(IVMRSurface*, Win32cr::Foundation::HRESULT)
+    getter lock_surface : Proc(IVMRSurface*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter unlock_surface : Proc(IVMRSurface*, Win32cr::Foundation::HRESULT)
+    getter get_surface : Proc(IVMRSurface*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_surface_locked, @lock_surface, @unlock_surface, @get_surface)
+    end
+  end
 
   @[Extern]
-  record IVMRSurface, lpVtbl : IVMRSurfaceVtable* do
+  struct IVMRSurface
     GUID = LibC::GUID.new(0xa9849bbe_u32, 0x9ec8_u16, 0x4263_u16, StaticArray[0xb7_u8, 0x64_u8, 0x62_u8, 0x73_u8, 0xf_u8, 0xd_u8, 0x15_u8, 0xd0_u8])
+    getter lpVtbl : IVMRSurfaceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRSurface*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10329,18 +10829,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRImagePresenterConfigVtable,
-    query_interface : Proc(IVMRImagePresenterConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRImagePresenterConfig*, UInt32),
-    release : Proc(IVMRImagePresenterConfig*, UInt32),
-    set_rendering_prefs : Proc(IVMRImagePresenterConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_rendering_prefs : Proc(IVMRImagePresenterConfig*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRImagePresenterConfigVtable
+    getter query_interface : Proc(IVMRImagePresenterConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRImagePresenterConfig*, UInt32)
+    getter release : Proc(IVMRImagePresenterConfig*, UInt32)
+    getter set_rendering_prefs : Proc(IVMRImagePresenterConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rendering_prefs : Proc(IVMRImagePresenterConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_rendering_prefs, @get_rendering_prefs)
+    end
+  end
 
   @[Extern]
-  record IVMRImagePresenterConfig, lpVtbl : IVMRImagePresenterConfigVtable* do
+  struct IVMRImagePresenterConfig
     GUID = LibC::GUID.new(0x9f3a1c85_u32, 0x8555_u16, 0x49ba_u16, StaticArray[0x93_u8, 0x5f_u8, 0xbe_u8, 0x5b_u8, 0x5b_u8, 0x29_u8, 0xd1_u8, 0x78_u8])
+    getter lpVtbl : IVMRImagePresenterConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRImagePresenterConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10360,20 +10864,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRImagePresenterExclModeConfigVtable,
-    query_interface : Proc(IVMRImagePresenterExclModeConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRImagePresenterExclModeConfig*, UInt32),
-    release : Proc(IVMRImagePresenterExclModeConfig*, UInt32),
-    set_rendering_prefs : Proc(IVMRImagePresenterExclModeConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_rendering_prefs : Proc(IVMRImagePresenterExclModeConfig*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_xlc_mode_dd_obj_and_primary_surface : Proc(IVMRImagePresenterExclModeConfig*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    get_xlc_mode_dd_obj_and_primary_surface : Proc(IVMRImagePresenterExclModeConfig*, Void**, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVMRImagePresenterExclModeConfigVtable
+    getter query_interface : Proc(IVMRImagePresenterExclModeConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRImagePresenterExclModeConfig*, UInt32)
+    getter release : Proc(IVMRImagePresenterExclModeConfig*, UInt32)
+    getter set_rendering_prefs : Proc(IVMRImagePresenterExclModeConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rendering_prefs : Proc(IVMRImagePresenterExclModeConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_xlc_mode_dd_obj_and_primary_surface : Proc(IVMRImagePresenterExclModeConfig*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_xlc_mode_dd_obj_and_primary_surface : Proc(IVMRImagePresenterExclModeConfig*, Void**, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_rendering_prefs, @get_rendering_prefs, @set_xlc_mode_dd_obj_and_primary_surface, @get_xlc_mode_dd_obj_and_primary_surface)
+    end
+  end
 
   @[Extern]
-  record IVMRImagePresenterExclModeConfig, lpVtbl : IVMRImagePresenterExclModeConfigVtable* do
+  struct IVMRImagePresenterExclModeConfig
     GUID = LibC::GUID.new(0xe6f7ce40_u32, 0x4673_u16, 0x44f1_u16, StaticArray[0x8f_u8, 0x77_u8, 0x54_u8, 0x99_u8, 0xd6_u8, 0x8c_u8, 0xb4_u8, 0xea_u8])
+    getter lpVtbl : IVMRImagePresenterExclModeConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRImagePresenterExclModeConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10399,18 +10907,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVPManagerVtable,
-    query_interface : Proc(IVPManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVPManager*, UInt32),
-    release : Proc(IVPManager*, UInt32),
-    set_video_port_index : Proc(IVPManager*, UInt32, Win32cr::Foundation::HRESULT),
-    get_video_port_index : Proc(IVPManager*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVPManagerVtable
+    getter query_interface : Proc(IVPManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVPManager*, UInt32)
+    getter release : Proc(IVPManager*, UInt32)
+    getter set_video_port_index : Proc(IVPManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_video_port_index : Proc(IVPManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_video_port_index, @get_video_port_index)
+    end
+  end
 
   @[Extern]
-  record IVPManager, lpVtbl : IVPManagerVtable* do
+  struct IVPManager
     GUID = LibC::GUID.new(0xaac18c18_u32, 0xe186_u16, 0x46d2_u16, StaticArray[0x82_u8, 0x5d_u8, 0xa1_u8, 0xf8_u8, 0xdc_u8, 0x8e_u8, 0x39_u8, 0x5a_u8])
+    getter lpVtbl : IVPManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVPManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10430,51 +10942,55 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDvdControlVtable,
-    query_interface : Proc(IDvdControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDvdControl*, UInt32),
-    release : Proc(IDvdControl*, UInt32),
-    title_play : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    chapter_play : Proc(IDvdControl*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    time_play : Proc(IDvdControl*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    stop_for_resume : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    go_up : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    time_search : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    chapter_search : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    prev_pg_search : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    top_pg_search : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    next_pg_search : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    forward_scan : Proc(IDvdControl*, Float64, Win32cr::Foundation::HRESULT),
-    backward_scan : Proc(IDvdControl*, Float64, Win32cr::Foundation::HRESULT),
-    menu_call : Proc(IDvdControl*, Win32cr::Media::DirectShow::DVD_MENU_ID, Win32cr::Foundation::HRESULT),
-    resume : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    upper_button_select : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    lower_button_select : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    left_button_select : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    right_button_select : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    button_activate : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    button_select_and_activate : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    still_off : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    pause_on : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    pause_off : Proc(IDvdControl*, Win32cr::Foundation::HRESULT),
-    menu_language_select : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    audio_stream_change : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    subpicture_stream_change : Proc(IDvdControl*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    angle_change : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    parental_level_select : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    parental_country_select : Proc(IDvdControl*, UInt16, Win32cr::Foundation::HRESULT),
-    karaoke_audio_presentation_mode_change : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    video_mode_preferrence : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT),
-    set_root : Proc(IDvdControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    mouse_activate : Proc(IDvdControl*, Win32cr::Foundation::POINT, Win32cr::Foundation::HRESULT),
-    mouse_select : Proc(IDvdControl*, Win32cr::Foundation::POINT, Win32cr::Foundation::HRESULT),
-    chapter_play_auto_stop : Proc(IDvdControl*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDvdControlVtable
+    getter query_interface : Proc(IDvdControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDvdControl*, UInt32)
+    getter release : Proc(IDvdControl*, UInt32)
+    getter title_play : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter chapter_play : Proc(IDvdControl*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter time_play : Proc(IDvdControl*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter stop_for_resume : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter go_up : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter time_search : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter chapter_search : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter prev_pg_search : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter top_pg_search : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter next_pg_search : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter forward_scan : Proc(IDvdControl*, Float64, Win32cr::Foundation::HRESULT)
+    getter backward_scan : Proc(IDvdControl*, Float64, Win32cr::Foundation::HRESULT)
+    getter menu_call : Proc(IDvdControl*, Win32cr::Media::DirectShow::DVD_MENU_ID, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter upper_button_select : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter lower_button_select : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter left_button_select : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter right_button_select : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter button_activate : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter button_select_and_activate : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter still_off : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter pause_on : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter pause_off : Proc(IDvdControl*, Win32cr::Foundation::HRESULT)
+    getter menu_language_select : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter audio_stream_change : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter subpicture_stream_change : Proc(IDvdControl*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter angle_change : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter parental_level_select : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter parental_country_select : Proc(IDvdControl*, UInt16, Win32cr::Foundation::HRESULT)
+    getter karaoke_audio_presentation_mode_change : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter video_mode_preferrence : Proc(IDvdControl*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_root : Proc(IDvdControl*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter mouse_activate : Proc(IDvdControl*, Win32cr::Foundation::POINT, Win32cr::Foundation::HRESULT)
+    getter mouse_select : Proc(IDvdControl*, Win32cr::Foundation::POINT, Win32cr::Foundation::HRESULT)
+    getter chapter_play_auto_stop : Proc(IDvdControl*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @title_play, @chapter_play, @time_play, @stop_for_resume, @go_up, @time_search, @chapter_search, @prev_pg_search, @top_pg_search, @next_pg_search, @forward_scan, @backward_scan, @menu_call, @resume, @upper_button_select, @lower_button_select, @left_button_select, @right_button_select, @button_activate, @button_select_and_activate, @still_off, @pause_on, @pause_off, @menu_language_select, @audio_stream_change, @subpicture_stream_change, @angle_change, @parental_level_select, @parental_country_select, @karaoke_audio_presentation_mode_change, @video_mode_preferrence, @set_root, @mouse_activate, @mouse_select, @chapter_play_auto_stop)
+    end
+  end
 
   @[Extern]
-  record IDvdControl, lpVtbl : IDvdControlVtable* do
+  struct IDvdControl
     GUID = LibC::GUID.new(0xa70efe61_u32, 0xe2a3_u16, 0x11d0_u16, StaticArray[0xa9_u8, 0xbe_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x61_u8, 0xbe_u8, 0x93_u8])
+    getter lpVtbl : IDvdControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDvdControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10593,39 +11109,43 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDvdInfoVtable,
-    query_interface : Proc(IDvdInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDvdInfo*, UInt32),
-    release : Proc(IDvdInfo*, UInt32),
-    get_current_domain : Proc(IDvdInfo*, Win32cr::Media::DirectShow::DVD_DOMAIN*, Win32cr::Foundation::HRESULT),
-    get_current_location : Proc(IDvdInfo*, Win32cr::Media::DirectShow::DVD_PLAYBACK_LOCATION*, Win32cr::Foundation::HRESULT),
-    get_total_title_time : Proc(IDvdInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_button : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_angle : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_audio : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_subpicture : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_uops : Proc(IDvdInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_all_spr_ms : Proc(IDvdInfo*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_all_gpr_ms : Proc(IDvdInfo*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_audio_language : Proc(IDvdInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_subpicture_language : Proc(IDvdInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_title_attributes : Proc(IDvdInfo*, UInt32, Win32cr::Media::DirectShow::DVD_ATR*, Win32cr::Foundation::HRESULT),
-    get_vmg_attributes : Proc(IDvdInfo*, Win32cr::Media::DirectShow::DVD_ATR*, Win32cr::Foundation::HRESULT),
-    get_current_video_attributes : Proc(IDvdInfo*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_current_audio_attributes : Proc(IDvdInfo*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_current_subpicture_attributes : Proc(IDvdInfo*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_current_volume_info : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Media::DirectShow::DVD_DISC_SIDE*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_dvd_text_info : Proc(IDvdInfo*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_player_parental_level : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_number_of_chapters : Proc(IDvdInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_title_parental_levels : Proc(IDvdInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_root : Proc(IDvdInfo*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDvdInfoVtable
+    getter query_interface : Proc(IDvdInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDvdInfo*, UInt32)
+    getter release : Proc(IDvdInfo*, UInt32)
+    getter get_current_domain : Proc(IDvdInfo*, Win32cr::Media::DirectShow::DVD_DOMAIN*, Win32cr::Foundation::HRESULT)
+    getter get_current_location : Proc(IDvdInfo*, Win32cr::Media::DirectShow::DVD_PLAYBACK_LOCATION*, Win32cr::Foundation::HRESULT)
+    getter get_total_title_time : Proc(IDvdInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_button : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_angle : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_audio : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_subpicture : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_uops : Proc(IDvdInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_all_spr_ms : Proc(IDvdInfo*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_all_gpr_ms : Proc(IDvdInfo*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_audio_language : Proc(IDvdInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_subpicture_language : Proc(IDvdInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_title_attributes : Proc(IDvdInfo*, UInt32, Win32cr::Media::DirectShow::DVD_ATR*, Win32cr::Foundation::HRESULT)
+    getter get_vmg_attributes : Proc(IDvdInfo*, Win32cr::Media::DirectShow::DVD_ATR*, Win32cr::Foundation::HRESULT)
+    getter get_current_video_attributes : Proc(IDvdInfo*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_current_audio_attributes : Proc(IDvdInfo*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_current_subpicture_attributes : Proc(IDvdInfo*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_current_volume_info : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Media::DirectShow::DVD_DISC_SIDE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_dvd_text_info : Proc(IDvdInfo*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_player_parental_level : Proc(IDvdInfo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_number_of_chapters : Proc(IDvdInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_title_parental_levels : Proc(IDvdInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_root : Proc(IDvdInfo*, Win32cr::Foundation::PSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current_domain, @get_current_location, @get_total_title_time, @get_current_button, @get_current_angle, @get_current_audio, @get_current_subpicture, @get_current_uops, @get_all_spr_ms, @get_all_gpr_ms, @get_audio_language, @get_subpicture_language, @get_title_attributes, @get_vmg_attributes, @get_current_video_attributes, @get_current_audio_attributes, @get_current_subpicture_attributes, @get_current_volume_info, @get_dvd_text_info, @get_player_parental_level, @get_number_of_chapters, @get_title_parental_levels, @get_root)
+    end
+  end
 
   @[Extern]
-  record IDvdInfo, lpVtbl : IDvdInfoVtable* do
+  struct IDvdInfo
     GUID = LibC::GUID.new(0xa70efe60_u32, 0xe2a3_u16, 0x11d0_u16, StaticArray[0xa9_u8, 0xbe_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x61_u8, 0xbe_u8, 0x93_u8])
+    getter lpVtbl : IDvdInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDvdInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10708,18 +11228,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDvdCmdVtable,
-    query_interface : Proc(IDvdCmd*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDvdCmd*, UInt32),
-    release : Proc(IDvdCmd*, UInt32),
-    wait_for_start : Proc(IDvdCmd*, Win32cr::Foundation::HRESULT),
-    wait_for_end : Proc(IDvdCmd*, Win32cr::Foundation::HRESULT)
-
+  struct IDvdCmdVtable
+    getter query_interface : Proc(IDvdCmd*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDvdCmd*, UInt32)
+    getter release : Proc(IDvdCmd*, UInt32)
+    getter wait_for_start : Proc(IDvdCmd*, Win32cr::Foundation::HRESULT)
+    getter wait_for_end : Proc(IDvdCmd*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @wait_for_start, @wait_for_end)
+    end
+  end
 
   @[Extern]
-  record IDvdCmd, lpVtbl : IDvdCmdVtable* do
+  struct IDvdCmd
     GUID = LibC::GUID.new(0x5a4a97e4_u32, 0x94ee_u16, 0x4a55_u16, StaticArray[0x97_u8, 0x51_u8, 0x74_u8, 0xb5_u8, 0x64_u8, 0x3a_u8, 0xa2_u8, 0x7d_u8])
+    getter lpVtbl : IDvdCmdVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDvdCmd*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10739,18 +11263,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDvdStateVtable,
-    query_interface : Proc(IDvdState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDvdState*, UInt32),
-    release : Proc(IDvdState*, UInt32),
-    get_disc_id : Proc(IDvdState*, UInt64*, Win32cr::Foundation::HRESULT),
-    get_parental_level : Proc(IDvdState*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDvdStateVtable
+    getter query_interface : Proc(IDvdState*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDvdState*, UInt32)
+    getter release : Proc(IDvdState*, UInt32)
+    getter get_disc_id : Proc(IDvdState*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_parental_level : Proc(IDvdState*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_disc_id, @get_parental_level)
+    end
+  end
 
   @[Extern]
-  record IDvdState, lpVtbl : IDvdStateVtable* do
+  struct IDvdState
     GUID = LibC::GUID.new(0x86303d6d_u32, 0x1c4a_u16, 0x4087_u16, StaticArray[0xab_u8, 0x42_u8, 0xf7_u8, 0x11_u8, 0x16_u8, 0x70_u8, 0x48_u8, 0xef_u8])
+    getter lpVtbl : IDvdStateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDvdState*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10770,56 +11298,60 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDvdControl2Vtable,
-    query_interface : Proc(IDvdControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDvdControl2*, UInt32),
-    release : Proc(IDvdControl2*, UInt32),
-    play_title : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_chapter_in_title : Proc(IDvdControl2*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_at_time_in_title : Proc(IDvdControl2*, UInt32, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    stop : Proc(IDvdControl2*, Win32cr::Foundation::HRESULT),
-    return_from_submenu : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_at_time : Proc(IDvdControl2*, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_chapter : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_prev_chapter : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    replay_chapter : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_next_chapter : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_forwards : Proc(IDvdControl2*, Float64, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_backwards : Proc(IDvdControl2*, Float64, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    show_menu : Proc(IDvdControl2*, Win32cr::Media::DirectShow::DVD_MENU_ID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    resume : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    select_relative_button : Proc(IDvdControl2*, Win32cr::Media::DirectShow::DVD_RELATIVE_BUTTON, Win32cr::Foundation::HRESULT),
-    activate_button : Proc(IDvdControl2*, Win32cr::Foundation::HRESULT),
-    select_button : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT),
-    select_and_activate_button : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT),
-    still_off : Proc(IDvdControl2*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IDvdControl2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    select_audio_stream : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    select_subpicture_stream : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_subpicture_state : Proc(IDvdControl2*, Win32cr::Foundation::BOOL, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    select_angle : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    select_parental_level : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT),
-    select_parental_country : Proc(IDvdControl2*, UInt8*, Win32cr::Foundation::HRESULT),
-    select_karaoke_audio_presentation_mode : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT),
-    select_video_mode_preference : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_dvd_directory : Proc(IDvdControl2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    activate_at_position : Proc(IDvdControl2*, Win32cr::Foundation::POINT, Win32cr::Foundation::HRESULT),
-    select_at_position : Proc(IDvdControl2*, Win32cr::Foundation::POINT, Win32cr::Foundation::HRESULT),
-    play_chapters_auto_stop : Proc(IDvdControl2*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    accept_parental_level_change : Proc(IDvdControl2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_option : Proc(IDvdControl2*, Win32cr::Media::DirectShow::DVD_OPTION_FLAG, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    set_state : Proc(IDvdControl2*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    play_period_in_title_auto_stop : Proc(IDvdControl2*, UInt32, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_gprm : Proc(IDvdControl2*, UInt32, UInt16, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    select_default_menu_language : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT),
-    select_default_audio_language : Proc(IDvdControl2*, UInt32, Win32cr::Media::DirectShow::DVD_AUDIO_LANG_EXT, Win32cr::Foundation::HRESULT),
-    select_default_subpicture_language : Proc(IDvdControl2*, UInt32, Win32cr::Media::DirectShow::DVD_SUBPICTURE_LANG_EXT, Win32cr::Foundation::HRESULT)
-
+  struct IDvdControl2Vtable
+    getter query_interface : Proc(IDvdControl2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDvdControl2*, UInt32)
+    getter release : Proc(IDvdControl2*, UInt32)
+    getter play_title : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_chapter_in_title : Proc(IDvdControl2*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_at_time_in_title : Proc(IDvdControl2*, UInt32, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IDvdControl2*, Win32cr::Foundation::HRESULT)
+    getter return_from_submenu : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_at_time : Proc(IDvdControl2*, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_chapter : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_prev_chapter : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter replay_chapter : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_next_chapter : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_forwards : Proc(IDvdControl2*, Float64, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_backwards : Proc(IDvdControl2*, Float64, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter show_menu : Proc(IDvdControl2*, Win32cr::Media::DirectShow::DVD_MENU_ID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IDvdControl2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter select_relative_button : Proc(IDvdControl2*, Win32cr::Media::DirectShow::DVD_RELATIVE_BUTTON, Win32cr::Foundation::HRESULT)
+    getter activate_button : Proc(IDvdControl2*, Win32cr::Foundation::HRESULT)
+    getter select_button : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter select_and_activate_button : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter still_off : Proc(IDvdControl2*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IDvdControl2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter select_audio_stream : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter select_subpicture_stream : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_subpicture_state : Proc(IDvdControl2*, Win32cr::Foundation::BOOL, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter select_angle : Proc(IDvdControl2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter select_parental_level : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter select_parental_country : Proc(IDvdControl2*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter select_karaoke_audio_presentation_mode : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter select_video_mode_preference : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_dvd_directory : Proc(IDvdControl2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter activate_at_position : Proc(IDvdControl2*, Win32cr::Foundation::POINT, Win32cr::Foundation::HRESULT)
+    getter select_at_position : Proc(IDvdControl2*, Win32cr::Foundation::POINT, Win32cr::Foundation::HRESULT)
+    getter play_chapters_auto_stop : Proc(IDvdControl2*, UInt32, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_parental_level_change : Proc(IDvdControl2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_option : Proc(IDvdControl2*, Win32cr::Media::DirectShow::DVD_OPTION_FLAG, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(IDvdControl2*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter play_period_in_title_auto_stop : Proc(IDvdControl2*, UInt32, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_gprm : Proc(IDvdControl2*, UInt32, UInt16, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter select_default_menu_language : Proc(IDvdControl2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter select_default_audio_language : Proc(IDvdControl2*, UInt32, Win32cr::Media::DirectShow::DVD_AUDIO_LANG_EXT, Win32cr::Foundation::HRESULT)
+    getter select_default_subpicture_language : Proc(IDvdControl2*, UInt32, Win32cr::Media::DirectShow::DVD_SUBPICTURE_LANG_EXT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @play_title, @play_chapter_in_title, @play_at_time_in_title, @stop, @return_from_submenu, @play_at_time, @play_chapter, @play_prev_chapter, @replay_chapter, @play_next_chapter, @play_forwards, @play_backwards, @show_menu, @resume, @select_relative_button, @activate_button, @select_button, @select_and_activate_button, @still_off, @pause, @select_audio_stream, @select_subpicture_stream, @set_subpicture_state, @select_angle, @select_parental_level, @select_parental_country, @select_karaoke_audio_presentation_mode, @select_video_mode_preference, @set_dvd_directory, @activate_at_position, @select_at_position, @play_chapters_auto_stop, @accept_parental_level_change, @set_option, @set_state, @play_period_in_title_auto_stop, @set_gprm, @select_default_menu_language, @select_default_audio_language, @select_default_subpicture_language)
+    end
+  end
 
   @[Extern]
-  record IDvdControl2, lpVtbl : IDvdControl2Vtable* do
+  struct IDvdControl2
     GUID = LibC::GUID.new(0x33bc7430_u32, 0xeec0_u16, 0x11d2_u16, StaticArray[0x82_u8, 0x1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd7_u8, 0x48_u8, 0x42_u8])
+    getter lpVtbl : IDvdControl2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDvdControl2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -10953,55 +11485,59 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDvdInfo2Vtable,
-    query_interface : Proc(IDvdInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDvdInfo2*, UInt32),
-    release : Proc(IDvdInfo2*, UInt32),
-    get_current_domain : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_DOMAIN*, Win32cr::Foundation::HRESULT),
-    get_current_location : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_PLAYBACK_LOCATION2*, Win32cr::Foundation::HRESULT),
-    get_total_title_time : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_button : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_angle : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_audio : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_current_subpicture : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_uops : Proc(IDvdInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_all_spr_ms : Proc(IDvdInfo2*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_all_gpr_ms : Proc(IDvdInfo2*, UInt16**, Win32cr::Foundation::HRESULT),
-    get_audio_language : Proc(IDvdInfo2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_subpicture_language : Proc(IDvdInfo2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_title_attributes : Proc(IDvdInfo2*, UInt32, Win32cr::Media::DirectShow::DVD_MenuAttributes*, Win32cr::Media::DirectShow::DVD_TitleAttributes*, Win32cr::Foundation::HRESULT),
-    get_vmg_attributes : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_MenuAttributes*, Win32cr::Foundation::HRESULT),
-    get_current_video_attributes : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_VideoAttributes*, Win32cr::Foundation::HRESULT),
-    get_audio_attributes : Proc(IDvdInfo2*, UInt32, Win32cr::Media::DirectShow::DVD_AudioAttributes*, Win32cr::Foundation::HRESULT),
-    get_karaoke_attributes : Proc(IDvdInfo2*, UInt32, Win32cr::Media::DirectShow::DVD_KaraokeAttributes*, Win32cr::Foundation::HRESULT),
-    get_subpicture_attributes : Proc(IDvdInfo2*, UInt32, Win32cr::Media::DirectShow::DVD_SubpictureAttributes*, Win32cr::Foundation::HRESULT),
-    get_dvd_volume_info : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Media::DirectShow::DVD_DISC_SIDE*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_dvd_text_number_of_languages : Proc(IDvdInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_dvd_text_language_info : Proc(IDvdInfo2*, UInt32, UInt32*, UInt32*, Win32cr::Media::DirectShow::DVD_TextCharSet*, Win32cr::Foundation::HRESULT),
-    get_dvd_text_string_as_native : Proc(IDvdInfo2*, UInt32, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Media::DirectShow::DVD_TextStringType*, Win32cr::Foundation::HRESULT),
-    get_dvd_text_string_as_unicode : Proc(IDvdInfo2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Media::DirectShow::DVD_TextStringType*, Win32cr::Foundation::HRESULT),
-    get_player_parental_level : Proc(IDvdInfo2*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_number_of_chapters : Proc(IDvdInfo2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_title_parental_levels : Proc(IDvdInfo2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_dvd_directory : Proc(IDvdInfo2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    is_audio_stream_enabled : Proc(IDvdInfo2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_disc_id : Proc(IDvdInfo2*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IDvdInfo2*, Void**, Win32cr::Foundation::HRESULT),
-    get_menu_languages : Proc(IDvdInfo2*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_button_at_position : Proc(IDvdInfo2*, Win32cr::Foundation::POINT, UInt32*, Win32cr::Foundation::HRESULT),
-    get_cmd_from_event : Proc(IDvdInfo2*, LibC::IntPtrT, Void**, Win32cr::Foundation::HRESULT),
-    get_default_menu_language : Proc(IDvdInfo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_default_audio_language : Proc(IDvdInfo2*, UInt32*, Win32cr::Media::DirectShow::DVD_AUDIO_LANG_EXT*, Win32cr::Foundation::HRESULT),
-    get_default_subpicture_language : Proc(IDvdInfo2*, UInt32*, Win32cr::Media::DirectShow::DVD_SUBPICTURE_LANG_EXT*, Win32cr::Foundation::HRESULT),
-    get_decoder_caps : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_DECODER_CAPS*, Win32cr::Foundation::HRESULT),
-    get_button_rect : Proc(IDvdInfo2*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    is_subpicture_stream_enabled : Proc(IDvdInfo2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IDvdInfo2Vtable
+    getter query_interface : Proc(IDvdInfo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDvdInfo2*, UInt32)
+    getter release : Proc(IDvdInfo2*, UInt32)
+    getter get_current_domain : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_DOMAIN*, Win32cr::Foundation::HRESULT)
+    getter get_current_location : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_PLAYBACK_LOCATION2*, Win32cr::Foundation::HRESULT)
+    getter get_total_title_time : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_HMSF_TIMECODE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_button : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_angle : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_audio : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_current_subpicture : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_uops : Proc(IDvdInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_all_spr_ms : Proc(IDvdInfo2*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_all_gpr_ms : Proc(IDvdInfo2*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_audio_language : Proc(IDvdInfo2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_subpicture_language : Proc(IDvdInfo2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_title_attributes : Proc(IDvdInfo2*, UInt32, Win32cr::Media::DirectShow::DVD_MenuAttributes*, Win32cr::Media::DirectShow::DVD_TitleAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_vmg_attributes : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_MenuAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_current_video_attributes : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_VideoAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_audio_attributes : Proc(IDvdInfo2*, UInt32, Win32cr::Media::DirectShow::DVD_AudioAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_karaoke_attributes : Proc(IDvdInfo2*, UInt32, Win32cr::Media::DirectShow::DVD_KaraokeAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_subpicture_attributes : Proc(IDvdInfo2*, UInt32, Win32cr::Media::DirectShow::DVD_SubpictureAttributes*, Win32cr::Foundation::HRESULT)
+    getter get_dvd_volume_info : Proc(IDvdInfo2*, UInt32*, UInt32*, Win32cr::Media::DirectShow::DVD_DISC_SIDE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_dvd_text_number_of_languages : Proc(IDvdInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_dvd_text_language_info : Proc(IDvdInfo2*, UInt32, UInt32*, UInt32*, Win32cr::Media::DirectShow::DVD_TextCharSet*, Win32cr::Foundation::HRESULT)
+    getter get_dvd_text_string_as_native : Proc(IDvdInfo2*, UInt32, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Media::DirectShow::DVD_TextStringType*, Win32cr::Foundation::HRESULT)
+    getter get_dvd_text_string_as_unicode : Proc(IDvdInfo2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Media::DirectShow::DVD_TextStringType*, Win32cr::Foundation::HRESULT)
+    getter get_player_parental_level : Proc(IDvdInfo2*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_number_of_chapters : Proc(IDvdInfo2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_title_parental_levels : Proc(IDvdInfo2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_dvd_directory : Proc(IDvdInfo2*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter is_audio_stream_enabled : Proc(IDvdInfo2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_disc_id : Proc(IDvdInfo2*, Win32cr::Foundation::PWSTR, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IDvdInfo2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_menu_languages : Proc(IDvdInfo2*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_button_at_position : Proc(IDvdInfo2*, Win32cr::Foundation::POINT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_cmd_from_event : Proc(IDvdInfo2*, LibC::IntPtrT, Void**, Win32cr::Foundation::HRESULT)
+    getter get_default_menu_language : Proc(IDvdInfo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_default_audio_language : Proc(IDvdInfo2*, UInt32*, Win32cr::Media::DirectShow::DVD_AUDIO_LANG_EXT*, Win32cr::Foundation::HRESULT)
+    getter get_default_subpicture_language : Proc(IDvdInfo2*, UInt32*, Win32cr::Media::DirectShow::DVD_SUBPICTURE_LANG_EXT*, Win32cr::Foundation::HRESULT)
+    getter get_decoder_caps : Proc(IDvdInfo2*, Win32cr::Media::DirectShow::DVD_DECODER_CAPS*, Win32cr::Foundation::HRESULT)
+    getter get_button_rect : Proc(IDvdInfo2*, UInt32, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter is_subpicture_stream_enabled : Proc(IDvdInfo2*, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_current_domain, @get_current_location, @get_total_title_time, @get_current_button, @get_current_angle, @get_current_audio, @get_current_subpicture, @get_current_uops, @get_all_spr_ms, @get_all_gpr_ms, @get_audio_language, @get_subpicture_language, @get_title_attributes, @get_vmg_attributes, @get_current_video_attributes, @get_audio_attributes, @get_karaoke_attributes, @get_subpicture_attributes, @get_dvd_volume_info, @get_dvd_text_number_of_languages, @get_dvd_text_language_info, @get_dvd_text_string_as_native, @get_dvd_text_string_as_unicode, @get_player_parental_level, @get_number_of_chapters, @get_title_parental_levels, @get_dvd_directory, @is_audio_stream_enabled, @get_disc_id, @get_state, @get_menu_languages, @get_button_at_position, @get_cmd_from_event, @get_default_menu_language, @get_default_audio_language, @get_default_subpicture_language, @get_decoder_caps, @get_button_rect, @is_subpicture_stream_enabled)
+    end
+  end
 
   @[Extern]
-  record IDvdInfo2, lpVtbl : IDvdInfo2Vtable* do
+  struct IDvdInfo2
     GUID = LibC::GUID.new(0x34151510_u32, 0xeec0_u16, 0x11d2_u16, StaticArray[0x82_u8, 0x1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xd7_u8, 0x48_u8, 0x42_u8])
+    getter lpVtbl : IDvdInfo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDvdInfo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11132,19 +11668,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDvdGraphBuilderVtable,
-    query_interface : Proc(IDvdGraphBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDvdGraphBuilder*, UInt32),
-    release : Proc(IDvdGraphBuilder*, UInt32),
-    get_filtergraph : Proc(IDvdGraphBuilder*, Void**, Win32cr::Foundation::HRESULT),
-    get_dvd_interface : Proc(IDvdGraphBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    render_dvd_video_volume : Proc(IDvdGraphBuilder*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::DirectShow::AM_DVD_RENDERSTATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IDvdGraphBuilderVtable
+    getter query_interface : Proc(IDvdGraphBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDvdGraphBuilder*, UInt32)
+    getter release : Proc(IDvdGraphBuilder*, UInt32)
+    getter get_filtergraph : Proc(IDvdGraphBuilder*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_dvd_interface : Proc(IDvdGraphBuilder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter render_dvd_video_volume : Proc(IDvdGraphBuilder*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Media::DirectShow::AM_DVD_RENDERSTATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_filtergraph, @get_dvd_interface, @render_dvd_video_volume)
+    end
+  end
 
   @[Extern]
-  record IDvdGraphBuilder, lpVtbl : IDvdGraphBuilderVtable* do
+  struct IDvdGraphBuilder
     GUID = LibC::GUID.new(0xfcc152b6_u32, 0xf372_u16, 0x11d0_u16, StaticArray[0x8e_u8, 0x0_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd7_u8, 0xc0_u8, 0x8b_u8])
+    getter lpVtbl : IDvdGraphBuilderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDvdGraphBuilder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11167,23 +11707,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDDrawExclModeVideoVtable,
-    query_interface : Proc(IDDrawExclModeVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDDrawExclModeVideo*, UInt32),
-    release : Proc(IDDrawExclModeVideo*, UInt32),
-    set_d_draw_object : Proc(IDDrawExclModeVideo*, Void*, Win32cr::Foundation::HRESULT),
-    get_d_draw_object : Proc(IDDrawExclModeVideo*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_d_draw_surface : Proc(IDDrawExclModeVideo*, Void*, Win32cr::Foundation::HRESULT),
-    get_d_draw_surface : Proc(IDDrawExclModeVideo*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_draw_parameters : Proc(IDDrawExclModeVideo*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_native_video_props : Proc(IDDrawExclModeVideo*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_callback_interface : Proc(IDDrawExclModeVideo*, Void*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDDrawExclModeVideoVtable
+    getter query_interface : Proc(IDDrawExclModeVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDDrawExclModeVideo*, UInt32)
+    getter release : Proc(IDDrawExclModeVideo*, UInt32)
+    getter set_d_draw_object : Proc(IDDrawExclModeVideo*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_d_draw_object : Proc(IDDrawExclModeVideo*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_d_draw_surface : Proc(IDDrawExclModeVideo*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_d_draw_surface : Proc(IDDrawExclModeVideo*, Void**, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_draw_parameters : Proc(IDDrawExclModeVideo*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_native_video_props : Proc(IDDrawExclModeVideo*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_callback_interface : Proc(IDDrawExclModeVideo*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_d_draw_object, @get_d_draw_object, @set_d_draw_surface, @get_d_draw_surface, @set_draw_parameters, @get_native_video_props, @set_callback_interface)
+    end
+  end
 
   @[Extern]
-  record IDDrawExclModeVideo, lpVtbl : IDDrawExclModeVideoVtable* do
+  struct IDDrawExclModeVideo
     GUID = LibC::GUID.new(0x153acc21_u32, 0xd83b_u16, 0x11d1_u16, StaticArray[0x82_u8, 0xbf_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x69_u8, 0x6c_u8, 0x8f_u8])
+    getter lpVtbl : IDDrawExclModeVideoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDDrawExclModeVideo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11218,19 +11762,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDDrawExclModeVideoCallbackVtable,
-    query_interface : Proc(IDDrawExclModeVideoCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDDrawExclModeVideoCallback*, UInt32),
-    release : Proc(IDDrawExclModeVideoCallback*, UInt32),
-    on_update_overlay : Proc(IDDrawExclModeVideoCallback*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_update_color_key : Proc(IDDrawExclModeVideoCallback*, Win32cr::Media::DirectShow::COLORKEY*, UInt32, Win32cr::Foundation::HRESULT),
-    on_update_size : Proc(IDDrawExclModeVideoCallback*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDDrawExclModeVideoCallbackVtable
+    getter query_interface : Proc(IDDrawExclModeVideoCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDDrawExclModeVideoCallback*, UInt32)
+    getter release : Proc(IDDrawExclModeVideoCallback*, UInt32)
+    getter on_update_overlay : Proc(IDDrawExclModeVideoCallback*, Win32cr::Foundation::BOOL, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::BOOL, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_update_color_key : Proc(IDDrawExclModeVideoCallback*, Win32cr::Media::DirectShow::COLORKEY*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_update_size : Proc(IDDrawExclModeVideoCallback*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_update_overlay, @on_update_color_key, @on_update_size)
+    end
+  end
 
   @[Extern]
-  record IDDrawExclModeVideoCallback, lpVtbl : IDDrawExclModeVideoCallbackVtable* do
+  struct IDDrawExclModeVideoCallback
     GUID = LibC::GUID.new(0x913c24a0_u32, 0x20ab_u16, 0x11d2_u16, StaticArray[0x90_u8, 0x38_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x69_u8, 0x72_u8, 0x98_u8])
+    getter lpVtbl : IDDrawExclModeVideoCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDDrawExclModeVideoCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11253,23 +11801,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_NetworkProviderVtable,
-    query_interface : Proc(IBDA_NetworkProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_NetworkProvider*, UInt32),
-    release : Proc(IBDA_NetworkProvider*, UInt32),
-    put_signal_source : Proc(IBDA_NetworkProvider*, UInt32, Win32cr::Foundation::HRESULT),
-    get_signal_source : Proc(IBDA_NetworkProvider*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_network_type : Proc(IBDA_NetworkProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    put_tuning_space : Proc(IBDA_NetworkProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_tuning_space : Proc(IBDA_NetworkProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    register_device_filter : Proc(IBDA_NetworkProvider*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    un_register_device_filter : Proc(IBDA_NetworkProvider*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_NetworkProviderVtable
+    getter query_interface : Proc(IBDA_NetworkProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_NetworkProvider*, UInt32)
+    getter release : Proc(IBDA_NetworkProvider*, UInt32)
+    getter put_signal_source : Proc(IBDA_NetworkProvider*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_signal_source : Proc(IBDA_NetworkProvider*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_network_type : Proc(IBDA_NetworkProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter put_tuning_space : Proc(IBDA_NetworkProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_tuning_space : Proc(IBDA_NetworkProvider*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter register_device_filter : Proc(IBDA_NetworkProvider*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter un_register_device_filter : Proc(IBDA_NetworkProvider*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_signal_source, @get_signal_source, @get_network_type, @put_tuning_space, @get_tuning_space, @register_device_filter, @un_register_device_filter)
+    end
+  end
 
   @[Extern]
-  record IBDA_NetworkProvider, lpVtbl : IBDA_NetworkProviderVtable* do
+  struct IBDA_NetworkProvider
     GUID = LibC::GUID.new(0xfd501041_u32, 0x8ebe_u16, 0x11ce_u16, StaticArray[0x81_u8, 0x83_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x57_u8, 0x7d_u8, 0xa2_u8])
+    getter lpVtbl : IBDA_NetworkProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_NetworkProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11304,21 +11856,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_EthernetFilterVtable,
-    query_interface : Proc(IBDA_EthernetFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_EthernetFilter*, UInt32),
-    release : Proc(IBDA_EthernetFilter*, UInt32),
-    get_multicast_list_size : Proc(IBDA_EthernetFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_multicast_list : Proc(IBDA_EthernetFilter*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_multicast_list : Proc(IBDA_EthernetFilter*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    put_multicast_mode : Proc(IBDA_EthernetFilter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_multicast_mode : Proc(IBDA_EthernetFilter*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_EthernetFilterVtable
+    getter query_interface : Proc(IBDA_EthernetFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_EthernetFilter*, UInt32)
+    getter release : Proc(IBDA_EthernetFilter*, UInt32)
+    getter get_multicast_list_size : Proc(IBDA_EthernetFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_multicast_list : Proc(IBDA_EthernetFilter*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_multicast_list : Proc(IBDA_EthernetFilter*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter put_multicast_mode : Proc(IBDA_EthernetFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_multicast_mode : Proc(IBDA_EthernetFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multicast_list_size, @put_multicast_list, @get_multicast_list, @put_multicast_mode, @get_multicast_mode)
+    end
+  end
 
   @[Extern]
-  record IBDA_EthernetFilter, lpVtbl : IBDA_EthernetFilterVtable* do
+  struct IBDA_EthernetFilter
     GUID = LibC::GUID.new(0x71985f43_u32, 0x1ca1_u16, 0x11d3_u16, StaticArray[0x9c_u8, 0xc8_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x71_u8, 0xe0_u8])
+    getter lpVtbl : IBDA_EthernetFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_EthernetFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11347,21 +11903,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_IPV4FilterVtable,
-    query_interface : Proc(IBDA_IPV4Filter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_IPV4Filter*, UInt32),
-    release : Proc(IBDA_IPV4Filter*, UInt32),
-    get_multicast_list_size : Proc(IBDA_IPV4Filter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_multicast_list : Proc(IBDA_IPV4Filter*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_multicast_list : Proc(IBDA_IPV4Filter*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    put_multicast_mode : Proc(IBDA_IPV4Filter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_multicast_mode : Proc(IBDA_IPV4Filter*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_IPV4FilterVtable
+    getter query_interface : Proc(IBDA_IPV4Filter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_IPV4Filter*, UInt32)
+    getter release : Proc(IBDA_IPV4Filter*, UInt32)
+    getter get_multicast_list_size : Proc(IBDA_IPV4Filter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_multicast_list : Proc(IBDA_IPV4Filter*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_multicast_list : Proc(IBDA_IPV4Filter*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter put_multicast_mode : Proc(IBDA_IPV4Filter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_multicast_mode : Proc(IBDA_IPV4Filter*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multicast_list_size, @put_multicast_list, @get_multicast_list, @put_multicast_mode, @get_multicast_mode)
+    end
+  end
 
   @[Extern]
-  record IBDA_IPV4Filter, lpVtbl : IBDA_IPV4FilterVtable* do
+  struct IBDA_IPV4Filter
     GUID = LibC::GUID.new(0x71985f44_u32, 0x1ca1_u16, 0x11d3_u16, StaticArray[0x9c_u8, 0xc8_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x71_u8, 0xe0_u8])
+    getter lpVtbl : IBDA_IPV4FilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_IPV4Filter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11390,21 +11950,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_IPV6FilterVtable,
-    query_interface : Proc(IBDA_IPV6Filter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_IPV6Filter*, UInt32),
-    release : Proc(IBDA_IPV6Filter*, UInt32),
-    get_multicast_list_size : Proc(IBDA_IPV6Filter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_multicast_list : Proc(IBDA_IPV6Filter*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_multicast_list : Proc(IBDA_IPV6Filter*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    put_multicast_mode : Proc(IBDA_IPV6Filter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_multicast_mode : Proc(IBDA_IPV6Filter*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_IPV6FilterVtable
+    getter query_interface : Proc(IBDA_IPV6Filter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_IPV6Filter*, UInt32)
+    getter release : Proc(IBDA_IPV6Filter*, UInt32)
+    getter get_multicast_list_size : Proc(IBDA_IPV6Filter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_multicast_list : Proc(IBDA_IPV6Filter*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_multicast_list : Proc(IBDA_IPV6Filter*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter put_multicast_mode : Proc(IBDA_IPV6Filter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_multicast_mode : Proc(IBDA_IPV6Filter*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multicast_list_size, @put_multicast_list, @get_multicast_list, @put_multicast_mode, @get_multicast_mode)
+    end
+  end
 
   @[Extern]
-  record IBDA_IPV6Filter, lpVtbl : IBDA_IPV6FilterVtable* do
+  struct IBDA_IPV6Filter
     GUID = LibC::GUID.new(0xe1785a74_u32, 0x2a23_u16, 0x4fb3_u16, StaticArray[0x92_u8, 0x45_u8, 0xa8_u8, 0xf8_u8, 0x80_u8, 0x17_u8, 0xef_u8, 0x33_u8])
+    getter lpVtbl : IBDA_IPV6FilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_IPV6Filter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11433,20 +11997,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DeviceControlVtable,
-    query_interface : Proc(IBDA_DeviceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DeviceControl*, UInt32),
-    release : Proc(IBDA_DeviceControl*, UInt32),
-    start_changes : Proc(IBDA_DeviceControl*, Win32cr::Foundation::HRESULT),
-    check_changes : Proc(IBDA_DeviceControl*, Win32cr::Foundation::HRESULT),
-    commit_changes : Proc(IBDA_DeviceControl*, Win32cr::Foundation::HRESULT),
-    get_change_state : Proc(IBDA_DeviceControl*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DeviceControlVtable
+    getter query_interface : Proc(IBDA_DeviceControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DeviceControl*, UInt32)
+    getter release : Proc(IBDA_DeviceControl*, UInt32)
+    getter start_changes : Proc(IBDA_DeviceControl*, Win32cr::Foundation::HRESULT)
+    getter check_changes : Proc(IBDA_DeviceControl*, Win32cr::Foundation::HRESULT)
+    getter commit_changes : Proc(IBDA_DeviceControl*, Win32cr::Foundation::HRESULT)
+    getter get_change_state : Proc(IBDA_DeviceControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_changes, @check_changes, @commit_changes, @get_change_state)
+    end
+  end
 
   @[Extern]
-  record IBDA_DeviceControl, lpVtbl : IBDA_DeviceControlVtable* do
+  struct IBDA_DeviceControl
     GUID = LibC::GUID.new(0xfd0a5af3_u32, 0xb41d_u16, 0x11d2_u16, StaticArray[0x9c_u8, 0x95_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x71_u8, 0xe0_u8])
+    getter lpVtbl : IBDA_DeviceControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DeviceControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11472,19 +12040,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_PinControlVtable,
-    query_interface : Proc(IBDA_PinControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_PinControl*, UInt32),
-    release : Proc(IBDA_PinControl*, UInt32),
-    get_pin_id : Proc(IBDA_PinControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_pin_type : Proc(IBDA_PinControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    registration_context : Proc(IBDA_PinControl*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_PinControlVtable
+    getter query_interface : Proc(IBDA_PinControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_PinControl*, UInt32)
+    getter release : Proc(IBDA_PinControl*, UInt32)
+    getter get_pin_id : Proc(IBDA_PinControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_pin_type : Proc(IBDA_PinControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter registration_context : Proc(IBDA_PinControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_pin_id, @get_pin_type, @registration_context)
+    end
+  end
 
   @[Extern]
-  record IBDA_PinControl, lpVtbl : IBDA_PinControlVtable* do
+  struct IBDA_PinControl
     GUID = LibC::GUID.new(0xded49d5_u32, 0xa8b7_u16, 0x4d5d_u16, StaticArray[0x97_u8, 0xa1_u8, 0x12_u8, 0xb0_u8, 0xc1_u8, 0x95_u8, 0x87_u8, 0x4d_u8])
+    getter lpVtbl : IBDA_PinControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_PinControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11507,22 +12079,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_SignalPropertiesVtable,
-    query_interface : Proc(IBDA_SignalProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_SignalProperties*, UInt32),
-    release : Proc(IBDA_SignalProperties*, UInt32),
-    put_network_type : Proc(IBDA_SignalProperties*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_network_type : Proc(IBDA_SignalProperties*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    put_signal_source : Proc(IBDA_SignalProperties*, UInt32, Win32cr::Foundation::HRESULT),
-    get_signal_source : Proc(IBDA_SignalProperties*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_tuning_space : Proc(IBDA_SignalProperties*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_tuning_space : Proc(IBDA_SignalProperties*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_SignalPropertiesVtable
+    getter query_interface : Proc(IBDA_SignalProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_SignalProperties*, UInt32)
+    getter release : Proc(IBDA_SignalProperties*, UInt32)
+    getter put_network_type : Proc(IBDA_SignalProperties*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_network_type : Proc(IBDA_SignalProperties*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter put_signal_source : Proc(IBDA_SignalProperties*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_signal_source : Proc(IBDA_SignalProperties*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_tuning_space : Proc(IBDA_SignalProperties*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_tuning_space : Proc(IBDA_SignalProperties*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_network_type, @get_network_type, @put_signal_source, @get_signal_source, @put_tuning_space, @get_tuning_space)
+    end
+  end
 
   @[Extern]
-  record IBDA_SignalProperties, lpVtbl : IBDA_SignalPropertiesVtable* do
+  struct IBDA_SignalProperties
     GUID = LibC::GUID.new(0xd2f1644b_u32, 0xb409_u16, 0x11d2_u16, StaticArray[0xbc_u8, 0x69_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xee_u8, 0x9e_u8, 0x16_u8])
+    getter lpVtbl : IBDA_SignalPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_SignalProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11554,26 +12130,30 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_SignalStatisticsVtable,
-    query_interface : Proc(IBDA_SignalStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_SignalStatistics*, UInt32),
-    release : Proc(IBDA_SignalStatistics*, UInt32),
-    put_SignalStrength : Proc(IBDA_SignalStatistics*, Int32, Win32cr::Foundation::HRESULT),
-    get_SignalStrength : Proc(IBDA_SignalStatistics*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SignalQuality : Proc(IBDA_SignalStatistics*, Int32, Win32cr::Foundation::HRESULT),
-    get_SignalQuality : Proc(IBDA_SignalStatistics*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SignalPresent : Proc(IBDA_SignalStatistics*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    get_SignalPresent : Proc(IBDA_SignalStatistics*, UInt8*, Win32cr::Foundation::HRESULT),
-    put_SignalLocked : Proc(IBDA_SignalStatistics*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    get_SignalLocked : Proc(IBDA_SignalStatistics*, UInt8*, Win32cr::Foundation::HRESULT),
-    put_SampleTime : Proc(IBDA_SignalStatistics*, Int32, Win32cr::Foundation::HRESULT),
-    get_SampleTime : Proc(IBDA_SignalStatistics*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_SignalStatisticsVtable
+    getter query_interface : Proc(IBDA_SignalStatistics*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_SignalStatistics*, UInt32)
+    getter release : Proc(IBDA_SignalStatistics*, UInt32)
+    getter put_SignalStrength : Proc(IBDA_SignalStatistics*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SignalStrength : Proc(IBDA_SignalStatistics*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SignalQuality : Proc(IBDA_SignalStatistics*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SignalQuality : Proc(IBDA_SignalStatistics*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SignalPresent : Proc(IBDA_SignalStatistics*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter get_SignalPresent : Proc(IBDA_SignalStatistics*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter put_SignalLocked : Proc(IBDA_SignalStatistics*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter get_SignalLocked : Proc(IBDA_SignalStatistics*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter put_SampleTime : Proc(IBDA_SignalStatistics*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SampleTime : Proc(IBDA_SignalStatistics*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_SignalStrength, @get_SignalStrength, @put_SignalQuality, @get_SignalQuality, @put_SignalPresent, @get_SignalPresent, @put_SignalLocked, @get_SignalLocked, @put_SampleTime, @get_SampleTime)
+    end
+  end
 
   @[Extern]
-  record IBDA_SignalStatistics, lpVtbl : IBDA_SignalStatisticsVtable* do
+  struct IBDA_SignalStatistics
     GUID = LibC::GUID.new(0x1347d106_u32, 0xcf3a_u16, 0x428a_u16, StaticArray[0xa5_u8, 0xcb_u8, 0xac_u8, 0xd_u8, 0x9a_u8, 0x2a_u8, 0x43_u8, 0x38_u8])
+    getter lpVtbl : IBDA_SignalStatisticsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_SignalStatistics*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11617,27 +12197,31 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_TopologyVtable,
-    query_interface : Proc(IBDA_Topology*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_Topology*, UInt32),
-    release : Proc(IBDA_Topology*, UInt32),
-    get_node_types : Proc(IBDA_Topology*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_node_descriptors : Proc(IBDA_Topology*, UInt32*, UInt32, Win32cr::Media::DirectShow::BDANODE_DESCRIPTOR*, Win32cr::Foundation::HRESULT),
-    get_node_interfaces : Proc(IBDA_Topology*, UInt32, UInt32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_pin_types : Proc(IBDA_Topology*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_template_connections : Proc(IBDA_Topology*, UInt32*, UInt32, Win32cr::Media::DirectShow::BDA_TEMPLATE_CONNECTION*, Win32cr::Foundation::HRESULT),
-    create_pin : Proc(IBDA_Topology*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    delete_pin : Proc(IBDA_Topology*, UInt32, Win32cr::Foundation::HRESULT),
-    set_media_type : Proc(IBDA_Topology*, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    set_medium : Proc(IBDA_Topology*, UInt32, Win32cr::Media::DirectShow::REGPINMEDIUM*, Win32cr::Foundation::HRESULT),
-    create_topology : Proc(IBDA_Topology*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_control_node : Proc(IBDA_Topology*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_TopologyVtable
+    getter query_interface : Proc(IBDA_Topology*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_Topology*, UInt32)
+    getter release : Proc(IBDA_Topology*, UInt32)
+    getter get_node_types : Proc(IBDA_Topology*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_node_descriptors : Proc(IBDA_Topology*, UInt32*, UInt32, Win32cr::Media::DirectShow::BDANODE_DESCRIPTOR*, Win32cr::Foundation::HRESULT)
+    getter get_node_interfaces : Proc(IBDA_Topology*, UInt32, UInt32*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_pin_types : Proc(IBDA_Topology*, UInt32*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_template_connections : Proc(IBDA_Topology*, UInt32*, UInt32, Win32cr::Media::DirectShow::BDA_TEMPLATE_CONNECTION*, Win32cr::Foundation::HRESULT)
+    getter create_pin : Proc(IBDA_Topology*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter delete_pin : Proc(IBDA_Topology*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_media_type : Proc(IBDA_Topology*, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_medium : Proc(IBDA_Topology*, UInt32, Win32cr::Media::DirectShow::REGPINMEDIUM*, Win32cr::Foundation::HRESULT)
+    getter create_topology : Proc(IBDA_Topology*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_control_node : Proc(IBDA_Topology*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_node_types, @get_node_descriptors, @get_node_interfaces, @get_pin_types, @get_template_connections, @create_pin, @delete_pin, @set_media_type, @set_medium, @create_topology, @get_control_node)
+    end
+  end
 
   @[Extern]
-  record IBDA_Topology, lpVtbl : IBDA_TopologyVtable* do
+  struct IBDA_Topology
     GUID = LibC::GUID.new(0x79b56888_u32, 0x7fea_u16, 0x4690_u16, StaticArray[0xb4_u8, 0x5d_u8, 0x38_u8, 0xfd_u8, 0x3c_u8, 0x78_u8, 0x49_u8, 0xbe_u8])
+    getter lpVtbl : IBDA_TopologyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_Topology*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11684,18 +12268,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_VoidTransformVtable,
-    query_interface : Proc(IBDA_VoidTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_VoidTransform*, UInt32),
-    release : Proc(IBDA_VoidTransform*, UInt32),
-    start : Proc(IBDA_VoidTransform*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IBDA_VoidTransform*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_VoidTransformVtable
+    getter query_interface : Proc(IBDA_VoidTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_VoidTransform*, UInt32)
+    getter release : Proc(IBDA_VoidTransform*, UInt32)
+    getter start : Proc(IBDA_VoidTransform*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IBDA_VoidTransform*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @stop)
+    end
+  end
 
   @[Extern]
-  record IBDA_VoidTransform, lpVtbl : IBDA_VoidTransformVtable* do
+  struct IBDA_VoidTransform
     GUID = LibC::GUID.new(0x71985f46_u32, 0x1ca1_u16, 0x11d3_u16, StaticArray[0x9c_u8, 0xc8_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x71_u8, 0xe0_u8])
+    getter lpVtbl : IBDA_VoidTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_VoidTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11715,18 +12303,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_NullTransformVtable,
-    query_interface : Proc(IBDA_NullTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_NullTransform*, UInt32),
-    release : Proc(IBDA_NullTransform*, UInt32),
-    start : Proc(IBDA_NullTransform*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IBDA_NullTransform*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_NullTransformVtable
+    getter query_interface : Proc(IBDA_NullTransform*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_NullTransform*, UInt32)
+    getter release : Proc(IBDA_NullTransform*, UInt32)
+    getter start : Proc(IBDA_NullTransform*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IBDA_NullTransform*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start, @stop)
+    end
+  end
 
   @[Extern]
-  record IBDA_NullTransform, lpVtbl : IBDA_NullTransformVtable* do
+  struct IBDA_NullTransform
     GUID = LibC::GUID.new(0xddf15b0d_u32, 0xbd25_u16, 0x11d2_u16, StaticArray[0x9c_u8, 0xa0_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x71_u8, 0xe0_u8])
+    getter lpVtbl : IBDA_NullTransformVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_NullTransform*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11746,28 +12338,32 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_FrequencyFilterVtable,
-    query_interface : Proc(IBDA_FrequencyFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_FrequencyFilter*, UInt32),
-    release : Proc(IBDA_FrequencyFilter*, UInt32),
-    put_Autotune : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Autotune : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Frequency : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Frequency : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Polarity : Proc(IBDA_FrequencyFilter*, Win32cr::Media::DirectShow::Polarisation, Win32cr::Foundation::HRESULT),
-    get_Polarity : Proc(IBDA_FrequencyFilter*, Win32cr::Media::DirectShow::Polarisation*, Win32cr::Foundation::HRESULT),
-    put_Range : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Range : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Bandwidth : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Bandwidth : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FrequencyMultiplier : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_FrequencyMultiplier : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_FrequencyFilterVtable
+    getter query_interface : Proc(IBDA_FrequencyFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_FrequencyFilter*, UInt32)
+    getter release : Proc(IBDA_FrequencyFilter*, UInt32)
+    getter put_Autotune : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Autotune : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Frequency : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Frequency : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Polarity : Proc(IBDA_FrequencyFilter*, Win32cr::Media::DirectShow::Polarisation, Win32cr::Foundation::HRESULT)
+    getter get_Polarity : Proc(IBDA_FrequencyFilter*, Win32cr::Media::DirectShow::Polarisation*, Win32cr::Foundation::HRESULT)
+    getter put_Range : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Range : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Bandwidth : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Bandwidth : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FrequencyMultiplier : Proc(IBDA_FrequencyFilter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_FrequencyMultiplier : Proc(IBDA_FrequencyFilter*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_Autotune, @get_Autotune, @put_Frequency, @get_Frequency, @put_Polarity, @get_Polarity, @put_Range, @get_Range, @put_Bandwidth, @get_Bandwidth, @put_FrequencyMultiplier, @get_FrequencyMultiplier)
+    end
+  end
 
   @[Extern]
-  record IBDA_FrequencyFilter, lpVtbl : IBDA_FrequencyFilterVtable* do
+  struct IBDA_FrequencyFilter
     GUID = LibC::GUID.new(0x71985f47_u32, 0x1ca1_u16, 0x11d3_u16, StaticArray[0x9c_u8, 0xc8_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x71_u8, 0xe0_u8])
+    getter lpVtbl : IBDA_FrequencyFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_FrequencyFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11817,22 +12413,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_LNBInfoVtable,
-    query_interface : Proc(IBDA_LNBInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_LNBInfo*, UInt32),
-    release : Proc(IBDA_LNBInfo*, UInt32),
-    put_LocalOscilatorFrequencyLowBand : Proc(IBDA_LNBInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_LocalOscilatorFrequencyLowBand : Proc(IBDA_LNBInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_LocalOscilatorFrequencyHighBand : Proc(IBDA_LNBInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_LocalOscilatorFrequencyHighBand : Proc(IBDA_LNBInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_HighLowSwitchFrequency : Proc(IBDA_LNBInfo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_HighLowSwitchFrequency : Proc(IBDA_LNBInfo*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_LNBInfoVtable
+    getter query_interface : Proc(IBDA_LNBInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_LNBInfo*, UInt32)
+    getter release : Proc(IBDA_LNBInfo*, UInt32)
+    getter put_LocalOscilatorFrequencyLowBand : Proc(IBDA_LNBInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_LocalOscilatorFrequencyLowBand : Proc(IBDA_LNBInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_LocalOscilatorFrequencyHighBand : Proc(IBDA_LNBInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_LocalOscilatorFrequencyHighBand : Proc(IBDA_LNBInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_HighLowSwitchFrequency : Proc(IBDA_LNBInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_HighLowSwitchFrequency : Proc(IBDA_LNBInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_LocalOscilatorFrequencyLowBand, @get_LocalOscilatorFrequencyLowBand, @put_LocalOscilatorFrequencyHighBand, @get_LocalOscilatorFrequencyHighBand, @put_HighLowSwitchFrequency, @get_HighLowSwitchFrequency)
+    end
+  end
 
   @[Extern]
-  record IBDA_LNBInfo, lpVtbl : IBDA_LNBInfoVtable* do
+  struct IBDA_LNBInfo
     GUID = LibC::GUID.new(0x992cf102_u32, 0x49f9_u16, 0x4719_u16, StaticArray[0xa6_u8, 0x64_u8, 0xc4_u8, 0xf2_u8, 0x3e_u8, 0x24_u8, 0x8_u8, 0xf4_u8])
+    getter lpVtbl : IBDA_LNBInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_LNBInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11864,22 +12464,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DiseqCommandVtable,
-    query_interface : Proc(IBDA_DiseqCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DiseqCommand*, UInt32),
-    release : Proc(IBDA_DiseqCommand*, UInt32),
-    put_EnableDiseqCommands : Proc(IBDA_DiseqCommand*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    put_DiseqLNBSource : Proc(IBDA_DiseqCommand*, UInt32, Win32cr::Foundation::HRESULT),
-    put_DiseqUseToneBurst : Proc(IBDA_DiseqCommand*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT),
-    put_DiseqRepeats : Proc(IBDA_DiseqCommand*, UInt32, Win32cr::Foundation::HRESULT),
-    put_DiseqSendCommand : Proc(IBDA_DiseqCommand*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    get_DiseqResponse : Proc(IBDA_DiseqCommand*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DiseqCommandVtable
+    getter query_interface : Proc(IBDA_DiseqCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DiseqCommand*, UInt32)
+    getter release : Proc(IBDA_DiseqCommand*, UInt32)
+    getter put_EnableDiseqCommands : Proc(IBDA_DiseqCommand*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter put_DiseqLNBSource : Proc(IBDA_DiseqCommand*, UInt32, Win32cr::Foundation::HRESULT)
+    getter put_DiseqUseToneBurst : Proc(IBDA_DiseqCommand*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::HRESULT)
+    getter put_DiseqRepeats : Proc(IBDA_DiseqCommand*, UInt32, Win32cr::Foundation::HRESULT)
+    getter put_DiseqSendCommand : Proc(IBDA_DiseqCommand*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_DiseqResponse : Proc(IBDA_DiseqCommand*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_EnableDiseqCommands, @put_DiseqLNBSource, @put_DiseqUseToneBurst, @put_DiseqRepeats, @put_DiseqSendCommand, @get_DiseqResponse)
+    end
+  end
 
   @[Extern]
-  record IBDA_DiseqCommand, lpVtbl : IBDA_DiseqCommandVtable* do
+  struct IBDA_DiseqCommand
     GUID = LibC::GUID.new(0xf84e2ab0_u32, 0x3c6b_u16, 0x45e3_u16, StaticArray[0xa0_u8, 0xfc_u8, 0x86_u8, 0x69_u8, 0xd4_u8, 0xb8_u8, 0x1f_u8, 0x11_u8])
+    getter lpVtbl : IBDA_DiseqCommandVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DiseqCommand*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11911,17 +12515,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_AutoDemodulateVtable,
-    query_interface : Proc(IBDA_AutoDemodulate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_AutoDemodulate*, UInt32),
-    release : Proc(IBDA_AutoDemodulate*, UInt32),
-    put_AutoDemodulate : Proc(IBDA_AutoDemodulate*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_AutoDemodulateVtable
+    getter query_interface : Proc(IBDA_AutoDemodulate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_AutoDemodulate*, UInt32)
+    getter release : Proc(IBDA_AutoDemodulate*, UInt32)
+    getter put_AutoDemodulate : Proc(IBDA_AutoDemodulate*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_AutoDemodulate)
+    end
+  end
 
   @[Extern]
-  record IBDA_AutoDemodulate, lpVtbl : IBDA_AutoDemodulateVtable* do
+  struct IBDA_AutoDemodulate
     GUID = LibC::GUID.new(0xddf15b12_u32, 0xbd25_u16, 0x11d2_u16, StaticArray[0x9c_u8, 0xa0_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x71_u8, 0xe0_u8])
+    getter lpVtbl : IBDA_AutoDemodulateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_AutoDemodulate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11938,20 +12546,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_AutoDemodulateExVtable,
-    query_interface : Proc(IBDA_AutoDemodulateEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_AutoDemodulateEx*, UInt32),
-    release : Proc(IBDA_AutoDemodulateEx*, UInt32),
-    put_AutoDemodulate : Proc(IBDA_AutoDemodulateEx*, Win32cr::Foundation::HRESULT),
-    get_SupportedDeviceNodeTypes : Proc(IBDA_AutoDemodulateEx*, UInt32, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_SupportedVideoFormats : Proc(IBDA_AutoDemodulateEx*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AuxInputCount : Proc(IBDA_AutoDemodulateEx*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_AutoDemodulateExVtable
+    getter query_interface : Proc(IBDA_AutoDemodulateEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_AutoDemodulateEx*, UInt32)
+    getter release : Proc(IBDA_AutoDemodulateEx*, UInt32)
+    getter put_AutoDemodulate : Proc(IBDA_AutoDemodulateEx*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedDeviceNodeTypes : Proc(IBDA_AutoDemodulateEx*, UInt32, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_SupportedVideoFormats : Proc(IBDA_AutoDemodulateEx*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AuxInputCount : Proc(IBDA_AutoDemodulateEx*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_AutoDemodulate, @get_SupportedDeviceNodeTypes, @get_SupportedVideoFormats, @get_AuxInputCount)
+    end
+  end
 
   @[Extern]
-  record IBDA_AutoDemodulateEx, lpVtbl : IBDA_AutoDemodulateExVtable* do
+  struct IBDA_AutoDemodulateEx
     GUID = LibC::GUID.new(0x34518d13_u32, 0x1182_u16, 0x48e6_u16, StaticArray[0xb2_u8, 0x8f_u8, 0xb2_u8, 0x49_u8, 0x87_u8, 0x78_u8, 0x73_u8, 0x26_u8])
+    getter lpVtbl : IBDA_AutoDemodulateExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_AutoDemodulateEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -11977,30 +12589,34 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DigitalDemodulatorVtable,
-    query_interface : Proc(IBDA_DigitalDemodulator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DigitalDemodulator*, UInt32),
-    release : Proc(IBDA_DigitalDemodulator*, UInt32),
-    put_ModulationType : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT),
-    get_ModulationType : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT),
-    put_InnerFECMethod : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    get_InnerFECMethod : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    put_InnerFECRate : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    get_InnerFECRate : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    put_OuterFECMethod : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    get_OuterFECMethod : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    put_OuterFECRate : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    get_OuterFECRate : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    put_SymbolRate : Proc(IBDA_DigitalDemodulator*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SymbolRate : Proc(IBDA_DigitalDemodulator*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SpectralInversion : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT),
-    get_SpectralInversion : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DigitalDemodulatorVtable
+    getter query_interface : Proc(IBDA_DigitalDemodulator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DigitalDemodulator*, UInt32)
+    getter release : Proc(IBDA_DigitalDemodulator*, UInt32)
+    getter put_ModulationType : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT)
+    getter get_ModulationType : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT)
+    getter put_InnerFECMethod : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter get_InnerFECMethod : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter put_InnerFECRate : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter get_InnerFECRate : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter put_OuterFECMethod : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter get_OuterFECMethod : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter put_OuterFECRate : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter get_OuterFECRate : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter put_SymbolRate : Proc(IBDA_DigitalDemodulator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SymbolRate : Proc(IBDA_DigitalDemodulator*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SpectralInversion : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT)
+    getter get_SpectralInversion : Proc(IBDA_DigitalDemodulator*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_ModulationType, @get_ModulationType, @put_InnerFECMethod, @get_InnerFECMethod, @put_InnerFECRate, @get_InnerFECRate, @put_OuterFECMethod, @get_OuterFECMethod, @put_OuterFECRate, @get_OuterFECRate, @put_SymbolRate, @get_SymbolRate, @put_SpectralInversion, @get_SpectralInversion)
+    end
+  end
 
   @[Extern]
-  record IBDA_DigitalDemodulator, lpVtbl : IBDA_DigitalDemodulatorVtable* do
+  struct IBDA_DigitalDemodulator
     GUID = LibC::GUID.new(0xef30f379_u32, 0x985b_u16, 0x4d10_u16, StaticArray[0xb6_u8, 0x40_u8, 0xa7_u8, 0x9d_u8, 0x5e_u8, 0x4_u8, 0xe1_u8, 0xe0_u8])
+    getter lpVtbl : IBDA_DigitalDemodulatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DigitalDemodulator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12056,38 +12672,42 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DigitalDemodulator2Vtable,
-    query_interface : Proc(IBDA_DigitalDemodulator2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DigitalDemodulator2*, UInt32),
-    release : Proc(IBDA_DigitalDemodulator2*, UInt32),
-    put_ModulationType : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT),
-    get_ModulationType : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT),
-    put_InnerFECMethod : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    get_InnerFECMethod : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    put_InnerFECRate : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    get_InnerFECRate : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    put_OuterFECMethod : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    get_OuterFECMethod : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    put_OuterFECRate : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    get_OuterFECRate : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    put_SymbolRate : Proc(IBDA_DigitalDemodulator2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SymbolRate : Proc(IBDA_DigitalDemodulator2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SpectralInversion : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT),
-    get_SpectralInversion : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT),
-    put_GuardInterval : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::GuardInterval*, Win32cr::Foundation::HRESULT),
-    get_GuardInterval : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::GuardInterval*, Win32cr::Foundation::HRESULT),
-    put_TransmissionMode : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::TransmissionMode*, Win32cr::Foundation::HRESULT),
-    get_TransmissionMode : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::TransmissionMode*, Win32cr::Foundation::HRESULT),
-    put_RollOff : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::RollOff*, Win32cr::Foundation::HRESULT),
-    get_RollOff : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::RollOff*, Win32cr::Foundation::HRESULT),
-    put_Pilot : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::Pilot*, Win32cr::Foundation::HRESULT),
-    get_Pilot : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::Pilot*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DigitalDemodulator2Vtable
+    getter query_interface : Proc(IBDA_DigitalDemodulator2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DigitalDemodulator2*, UInt32)
+    getter release : Proc(IBDA_DigitalDemodulator2*, UInt32)
+    getter put_ModulationType : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT)
+    getter get_ModulationType : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT)
+    getter put_InnerFECMethod : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter get_InnerFECMethod : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter put_InnerFECRate : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter get_InnerFECRate : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter put_OuterFECMethod : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter get_OuterFECMethod : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter put_OuterFECRate : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter get_OuterFECRate : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter put_SymbolRate : Proc(IBDA_DigitalDemodulator2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SymbolRate : Proc(IBDA_DigitalDemodulator2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SpectralInversion : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT)
+    getter get_SpectralInversion : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT)
+    getter put_GuardInterval : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::GuardInterval*, Win32cr::Foundation::HRESULT)
+    getter get_GuardInterval : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::GuardInterval*, Win32cr::Foundation::HRESULT)
+    getter put_TransmissionMode : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::TransmissionMode*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionMode : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::TransmissionMode*, Win32cr::Foundation::HRESULT)
+    getter put_RollOff : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::RollOff*, Win32cr::Foundation::HRESULT)
+    getter get_RollOff : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::RollOff*, Win32cr::Foundation::HRESULT)
+    getter put_Pilot : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::Pilot*, Win32cr::Foundation::HRESULT)
+    getter get_Pilot : Proc(IBDA_DigitalDemodulator2*, Win32cr::Media::DirectShow::Pilot*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_ModulationType, @get_ModulationType, @put_InnerFECMethod, @get_InnerFECMethod, @put_InnerFECRate, @get_InnerFECRate, @put_OuterFECMethod, @get_OuterFECMethod, @put_OuterFECRate, @get_OuterFECRate, @put_SymbolRate, @get_SymbolRate, @put_SpectralInversion, @get_SpectralInversion, @put_GuardInterval, @get_GuardInterval, @put_TransmissionMode, @get_TransmissionMode, @put_RollOff, @get_RollOff, @put_Pilot, @get_Pilot)
+    end
+  end
 
   @[Extern]
-  record IBDA_DigitalDemodulator2, lpVtbl : IBDA_DigitalDemodulator2Vtable* do
+  struct IBDA_DigitalDemodulator2
     GUID = LibC::GUID.new(0x525ed3ee_u32, 0x5cf3_u16, 0x4e1e_u16, StaticArray[0x9a_u8, 0x6_u8, 0x53_u8, 0x68_u8, 0xa8_u8, 0x4f_u8, 0x9a_u8, 0x6e_u8])
+    getter lpVtbl : IBDA_DigitalDemodulator2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DigitalDemodulator2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12167,42 +12787,46 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DigitalDemodulator3Vtable,
-    query_interface : Proc(IBDA_DigitalDemodulator3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DigitalDemodulator3*, UInt32),
-    release : Proc(IBDA_DigitalDemodulator3*, UInt32),
-    put_ModulationType : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT),
-    get_ModulationType : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT),
-    put_InnerFECMethod : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    get_InnerFECMethod : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    put_InnerFECRate : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    get_InnerFECRate : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    put_OuterFECMethod : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    get_OuterFECMethod : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT),
-    put_OuterFECRate : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    get_OuterFECRate : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT),
-    put_SymbolRate : Proc(IBDA_DigitalDemodulator3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SymbolRate : Proc(IBDA_DigitalDemodulator3*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SpectralInversion : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT),
-    get_SpectralInversion : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT),
-    put_GuardInterval : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::GuardInterval*, Win32cr::Foundation::HRESULT),
-    get_GuardInterval : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::GuardInterval*, Win32cr::Foundation::HRESULT),
-    put_TransmissionMode : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::TransmissionMode*, Win32cr::Foundation::HRESULT),
-    get_TransmissionMode : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::TransmissionMode*, Win32cr::Foundation::HRESULT),
-    put_RollOff : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::RollOff*, Win32cr::Foundation::HRESULT),
-    get_RollOff : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::RollOff*, Win32cr::Foundation::HRESULT),
-    put_Pilot : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::Pilot*, Win32cr::Foundation::HRESULT),
-    get_Pilot : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::Pilot*, Win32cr::Foundation::HRESULT),
-    put_SignalTimeouts : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BDA_SIGNAL_TIMEOUTS*, Win32cr::Foundation::HRESULT),
-    get_SignalTimeouts : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BDA_SIGNAL_TIMEOUTS*, Win32cr::Foundation::HRESULT),
-    put_PLPNumber : Proc(IBDA_DigitalDemodulator3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_PLPNumber : Proc(IBDA_DigitalDemodulator3*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DigitalDemodulator3Vtable
+    getter query_interface : Proc(IBDA_DigitalDemodulator3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DigitalDemodulator3*, UInt32)
+    getter release : Proc(IBDA_DigitalDemodulator3*, UInt32)
+    getter put_ModulationType : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT)
+    getter get_ModulationType : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::ModulationType*, Win32cr::Foundation::HRESULT)
+    getter put_InnerFECMethod : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter get_InnerFECMethod : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter put_InnerFECRate : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter get_InnerFECRate : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter put_OuterFECMethod : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter get_OuterFECMethod : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::FECMethod*, Win32cr::Foundation::HRESULT)
+    getter put_OuterFECRate : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter get_OuterFECRate : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BinaryConvolutionCodeRate*, Win32cr::Foundation::HRESULT)
+    getter put_SymbolRate : Proc(IBDA_DigitalDemodulator3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SymbolRate : Proc(IBDA_DigitalDemodulator3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SpectralInversion : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT)
+    getter get_SpectralInversion : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::SpectralInversion*, Win32cr::Foundation::HRESULT)
+    getter put_GuardInterval : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::GuardInterval*, Win32cr::Foundation::HRESULT)
+    getter get_GuardInterval : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::GuardInterval*, Win32cr::Foundation::HRESULT)
+    getter put_TransmissionMode : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::TransmissionMode*, Win32cr::Foundation::HRESULT)
+    getter get_TransmissionMode : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::TransmissionMode*, Win32cr::Foundation::HRESULT)
+    getter put_RollOff : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::RollOff*, Win32cr::Foundation::HRESULT)
+    getter get_RollOff : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::RollOff*, Win32cr::Foundation::HRESULT)
+    getter put_Pilot : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::Pilot*, Win32cr::Foundation::HRESULT)
+    getter get_Pilot : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::Pilot*, Win32cr::Foundation::HRESULT)
+    getter put_SignalTimeouts : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BDA_SIGNAL_TIMEOUTS*, Win32cr::Foundation::HRESULT)
+    getter get_SignalTimeouts : Proc(IBDA_DigitalDemodulator3*, Win32cr::Media::DirectShow::BDA_SIGNAL_TIMEOUTS*, Win32cr::Foundation::HRESULT)
+    getter put_PLPNumber : Proc(IBDA_DigitalDemodulator3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_PLPNumber : Proc(IBDA_DigitalDemodulator3*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @put_ModulationType, @get_ModulationType, @put_InnerFECMethod, @get_InnerFECMethod, @put_InnerFECRate, @get_InnerFECRate, @put_OuterFECMethod, @get_OuterFECMethod, @put_OuterFECRate, @get_OuterFECRate, @put_SymbolRate, @get_SymbolRate, @put_SpectralInversion, @get_SpectralInversion, @put_GuardInterval, @get_GuardInterval, @put_TransmissionMode, @get_TransmissionMode, @put_RollOff, @get_RollOff, @put_Pilot, @get_Pilot, @put_SignalTimeouts, @get_SignalTimeouts, @put_PLPNumber, @get_PLPNumber)
+    end
+  end
 
   @[Extern]
-  record IBDA_DigitalDemodulator3, lpVtbl : IBDA_DigitalDemodulator3Vtable* do
+  struct IBDA_DigitalDemodulator3
     GUID = LibC::GUID.new(0x13f19604_u32, 0x7d32_u16, 0x4359_u16, StaticArray[0x93_u8, 0xa2_u8, 0xa0_u8, 0x52_u8, 0x5_u8, 0xd9_u8, 0xa_u8, 0xc9_u8])
+    getter lpVtbl : IBDA_DigitalDemodulator3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DigitalDemodulator3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12294,18 +12918,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record ICCSubStreamFilteringVtable,
-    query_interface : Proc(ICCSubStreamFiltering*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICCSubStreamFiltering*, UInt32),
-    release : Proc(ICCSubStreamFiltering*, UInt32),
-    get_SubstreamTypes : Proc(ICCSubStreamFiltering*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SubstreamTypes : Proc(ICCSubStreamFiltering*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ICCSubStreamFilteringVtable
+    getter query_interface : Proc(ICCSubStreamFiltering*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICCSubStreamFiltering*, UInt32)
+    getter release : Proc(ICCSubStreamFiltering*, UInt32)
+    getter get_SubstreamTypes : Proc(ICCSubStreamFiltering*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SubstreamTypes : Proc(ICCSubStreamFiltering*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SubstreamTypes, @put_SubstreamTypes)
+    end
+  end
 
   @[Extern]
-  record ICCSubStreamFiltering, lpVtbl : ICCSubStreamFilteringVtable* do
+  struct ICCSubStreamFiltering
     GUID = LibC::GUID.new(0x4b2bd7ea_u32, 0x8347_u16, 0x467b_u16, StaticArray[0x8d_u8, 0xbf_u8, 0x62_u8, 0xf7_u8, 0x84_u8, 0x92_u8, 0x9c_u8, 0xc3_u8])
+    getter lpVtbl : ICCSubStreamFilteringVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICCSubStreamFiltering*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12325,18 +12953,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_IPSinkControlVtable,
-    query_interface : Proc(IBDA_IPSinkControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_IPSinkControl*, UInt32),
-    release : Proc(IBDA_IPSinkControl*, UInt32),
-    get_multicast_list : Proc(IBDA_IPSinkControl*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_adapter_ip_address : Proc(IBDA_IPSinkControl*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_IPSinkControlVtable
+    getter query_interface : Proc(IBDA_IPSinkControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_IPSinkControl*, UInt32)
+    getter release : Proc(IBDA_IPSinkControl*, UInt32)
+    getter get_multicast_list : Proc(IBDA_IPSinkControl*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_adapter_ip_address : Proc(IBDA_IPSinkControl*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multicast_list, @get_adapter_ip_address)
+    end
+  end
 
   @[Extern]
-  record IBDA_IPSinkControl, lpVtbl : IBDA_IPSinkControlVtable* do
+  struct IBDA_IPSinkControl
     GUID = LibC::GUID.new(0x3f4dc8e2_u32, 0x4050_u16, 0x11d3_u16, StaticArray[0x8f_u8, 0x4b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x79_u8, 0x71_u8, 0xe2_u8])
+    getter lpVtbl : IBDA_IPSinkControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_IPSinkControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12356,19 +12988,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_IPSinkInfoVtable,
-    query_interface : Proc(IBDA_IPSinkInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_IPSinkInfo*, UInt32),
-    release : Proc(IBDA_IPSinkInfo*, UInt32),
-    get_MulticastList : Proc(IBDA_IPSinkInfo*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_AdapterIPAddress : Proc(IBDA_IPSinkInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AdapterDescription : Proc(IBDA_IPSinkInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_IPSinkInfoVtable
+    getter query_interface : Proc(IBDA_IPSinkInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_IPSinkInfo*, UInt32)
+    getter release : Proc(IBDA_IPSinkInfo*, UInt32)
+    getter get_MulticastList : Proc(IBDA_IPSinkInfo*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_AdapterIPAddress : Proc(IBDA_IPSinkInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AdapterDescription : Proc(IBDA_IPSinkInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_MulticastList, @get_AdapterIPAddress, @get_AdapterDescription)
+    end
+  end
 
   @[Extern]
-  record IBDA_IPSinkInfo, lpVtbl : IBDA_IPSinkInfoVtable* do
+  struct IBDA_IPSinkInfo
     GUID = LibC::GUID.new(0xa750108f_u32, 0x492e_u16, 0x4d51_u16, StaticArray[0x95_u8, 0xf7_u8, 0x64_u8, 0x9b_u8, 0x23_u8, 0xff_u8, 0x7a_u8, 0xd7_u8])
+    getter lpVtbl : IBDA_IPSinkInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_IPSinkInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12391,20 +13027,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IEnumPIDMapVtable,
-    query_interface : Proc(IEnumPIDMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumPIDMap*, UInt32),
-    release : Proc(IEnumPIDMap*, UInt32),
-    next__ : Proc(IEnumPIDMap*, UInt32, Win32cr::Media::DirectShow::PID_MAP*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumPIDMap*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumPIDMap*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumPIDMap*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumPIDMapVtable
+    getter query_interface : Proc(IEnumPIDMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumPIDMap*, UInt32)
+    getter release : Proc(IEnumPIDMap*, UInt32)
+    getter next__ : Proc(IEnumPIDMap*, UInt32, Win32cr::Media::DirectShow::PID_MAP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumPIDMap*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumPIDMap*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumPIDMap*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumPIDMap, lpVtbl : IEnumPIDMapVtable* do
+  struct IEnumPIDMap
     GUID = LibC::GUID.new(0xafb6c2a2_u32, 0x2c41_u16, 0x11d3_u16, StaticArray[0x8a_u8, 0x60_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x1e_u8, 0xe_u8, 0x4a_u8])
+    getter lpVtbl : IEnumPIDMapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumPIDMap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12430,19 +13070,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMPEG2PIDMapVtable,
-    query_interface : Proc(IMPEG2PIDMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMPEG2PIDMap*, UInt32),
-    release : Proc(IMPEG2PIDMap*, UInt32),
-    map_pid : Proc(IMPEG2PIDMap*, UInt32, UInt32*, Win32cr::Media::DirectShow::MEDIA_SAMPLE_CONTENT, Win32cr::Foundation::HRESULT),
-    unmap_pid : Proc(IMPEG2PIDMap*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_pid_map : Proc(IMPEG2PIDMap*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMPEG2PIDMapVtable
+    getter query_interface : Proc(IMPEG2PIDMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMPEG2PIDMap*, UInt32)
+    getter release : Proc(IMPEG2PIDMap*, UInt32)
+    getter map_pid : Proc(IMPEG2PIDMap*, UInt32, UInt32*, Win32cr::Media::DirectShow::MEDIA_SAMPLE_CONTENT, Win32cr::Foundation::HRESULT)
+    getter unmap_pid : Proc(IMPEG2PIDMap*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_pid_map : Proc(IMPEG2PIDMap*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @map_pid, @unmap_pid, @enum_pid_map)
+    end
+  end
 
   @[Extern]
-  record IMPEG2PIDMap, lpVtbl : IMPEG2PIDMapVtable* do
+  struct IMPEG2PIDMap
     GUID = LibC::GUID.new(0xafb6c2a1_u32, 0x2c41_u16, 0x11d3_u16, StaticArray[0x8a_u8, 0x60_u8, 0x0_u8, 0x0_u8, 0xf8_u8, 0x1e_u8, 0xe_u8, 0x4a_u8])
+    getter lpVtbl : IMPEG2PIDMapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMPEG2PIDMap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12465,22 +13109,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFrequencyMapVtable,
-    query_interface : Proc(IFrequencyMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFrequencyMap*, UInt32),
-    release : Proc(IFrequencyMap*, UInt32),
-    get_FrequencyMapping : Proc(IFrequencyMap*, UInt32*, UInt32**, Win32cr::Foundation::HRESULT),
-    put_FrequencyMapping : Proc(IFrequencyMap*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CountryCode : Proc(IFrequencyMap*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_CountryCode : Proc(IFrequencyMap*, UInt32, Win32cr::Foundation::HRESULT),
-    get_DefaultFrequencyMapping : Proc(IFrequencyMap*, UInt32, UInt32*, UInt32**, Win32cr::Foundation::HRESULT),
-    get_CountryCodeList : Proc(IFrequencyMap*, UInt32*, UInt32**, Win32cr::Foundation::HRESULT)
-
+  struct IFrequencyMapVtable
+    getter query_interface : Proc(IFrequencyMap*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFrequencyMap*, UInt32)
+    getter release : Proc(IFrequencyMap*, UInt32)
+    getter get_FrequencyMapping : Proc(IFrequencyMap*, UInt32*, UInt32**, Win32cr::Foundation::HRESULT)
+    getter put_FrequencyMapping : Proc(IFrequencyMap*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CountryCode : Proc(IFrequencyMap*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_CountryCode : Proc(IFrequencyMap*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_DefaultFrequencyMapping : Proc(IFrequencyMap*, UInt32, UInt32*, UInt32**, Win32cr::Foundation::HRESULT)
+    getter get_CountryCodeList : Proc(IFrequencyMap*, UInt32*, UInt32**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_FrequencyMapping, @put_FrequencyMapping, @get_CountryCode, @put_CountryCode, @get_DefaultFrequencyMapping, @get_CountryCodeList)
+    end
+  end
 
   @[Extern]
-  record IFrequencyMap, lpVtbl : IFrequencyMapVtable* do
+  struct IFrequencyMap
     GUID = LibC::GUID.new(0x6fb45c1_u32, 0x693c_u16, 0x4ea7_u16, StaticArray[0xb7_u8, 0x9f_u8, 0x7a_u8, 0x6a_u8, 0x54_u8, 0xd8_u8, 0xde_u8, 0xf2_u8])
+    getter lpVtbl : IFrequencyMapVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFrequencyMap*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12512,17 +13160,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_EasMessageVtable,
-    query_interface : Proc(IBDA_EasMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_EasMessage*, UInt32),
-    release : Proc(IBDA_EasMessage*, UInt32),
-    get_EasMessage : Proc(IBDA_EasMessage*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_EasMessageVtable
+    getter query_interface : Proc(IBDA_EasMessage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_EasMessage*, UInt32)
+    getter release : Proc(IBDA_EasMessage*, UInt32)
+    getter get_EasMessage : Proc(IBDA_EasMessage*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_EasMessage)
+    end
+  end
 
   @[Extern]
-  record IBDA_EasMessage, lpVtbl : IBDA_EasMessageVtable* do
+  struct IBDA_EasMessage
     GUID = LibC::GUID.new(0xd806973d_u32, 0x3ebe_u16, 0x46de_u16, StaticArray[0x8f_u8, 0xbb_u8, 0x63_u8, 0x58_u8, 0xfe_u8, 0x78_u8, 0x42_u8, 0x8_u8])
+    getter lpVtbl : IBDA_EasMessageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_EasMessage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12539,17 +13191,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_TransportStreamInfoVtable,
-    query_interface : Proc(IBDA_TransportStreamInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_TransportStreamInfo*, UInt32),
-    release : Proc(IBDA_TransportStreamInfo*, UInt32),
-    get_PatTableTickCount : Proc(IBDA_TransportStreamInfo*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_TransportStreamInfoVtable
+    getter query_interface : Proc(IBDA_TransportStreamInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_TransportStreamInfo*, UInt32)
+    getter release : Proc(IBDA_TransportStreamInfo*, UInt32)
+    getter get_PatTableTickCount : Proc(IBDA_TransportStreamInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_PatTableTickCount)
+    end
+  end
 
   @[Extern]
-  record IBDA_TransportStreamInfo, lpVtbl : IBDA_TransportStreamInfoVtable* do
+  struct IBDA_TransportStreamInfo
     GUID = LibC::GUID.new(0x8e882535_u32, 0x5f86_u16, 0x47ab_u16, StaticArray[0x86_u8, 0xcf_u8, 0xc2_u8, 0x81_u8, 0xa7_u8, 0x2a_u8, 0x5_u8, 0x49_u8])
+    getter lpVtbl : IBDA_TransportStreamInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_TransportStreamInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12566,26 +13222,30 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_ConditionalAccessVtable,
-    query_interface : Proc(IBDA_ConditionalAccess*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_ConditionalAccess*, UInt32),
-    release : Proc(IBDA_ConditionalAccess*, UInt32),
-    get_SmartCardStatus : Proc(IBDA_ConditionalAccess*, Win32cr::Media::DirectShow::SmartCardStatusType*, Win32cr::Media::DirectShow::SmartCardAssociationType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_SmartCardInfo : Proc(IBDA_ConditionalAccess*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, UInt8*, Int32*, Win32cr::Foundation::BSTR*, Win32cr::Media::DirectShow::EALocationCodeType*, Win32cr::Foundation::HRESULT),
-    get_SmartCardApplications : Proc(IBDA_ConditionalAccess*, UInt32*, UInt32, Win32cr::Media::DirectShow::SmartCardApplication*, Win32cr::Foundation::HRESULT),
-    get_Entitlement : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Media::DirectShow::EntitlementType*, Win32cr::Foundation::HRESULT),
-    tune_by_channel : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Foundation::HRESULT),
-    set_program : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Foundation::HRESULT),
-    add_program : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Foundation::HRESULT),
-    remove_program : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Foundation::HRESULT),
-    get_module_ui : Proc(IBDA_ConditionalAccess*, UInt8, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    inform_ui_closed : Proc(IBDA_ConditionalAccess*, UInt8, Win32cr::Media::DirectShow::UICloseReasonType, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_ConditionalAccessVtable
+    getter query_interface : Proc(IBDA_ConditionalAccess*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_ConditionalAccess*, UInt32)
+    getter release : Proc(IBDA_ConditionalAccess*, UInt32)
+    getter get_SmartCardStatus : Proc(IBDA_ConditionalAccess*, Win32cr::Media::DirectShow::SmartCardStatusType*, Win32cr::Media::DirectShow::SmartCardAssociationType*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_SmartCardInfo : Proc(IBDA_ConditionalAccess*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::VARIANT_BOOL*, UInt8*, Int32*, Win32cr::Foundation::BSTR*, Win32cr::Media::DirectShow::EALocationCodeType*, Win32cr::Foundation::HRESULT)
+    getter get_SmartCardApplications : Proc(IBDA_ConditionalAccess*, UInt32*, UInt32, Win32cr::Media::DirectShow::SmartCardApplication*, Win32cr::Foundation::HRESULT)
+    getter get_Entitlement : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Media::DirectShow::EntitlementType*, Win32cr::Foundation::HRESULT)
+    getter tune_by_channel : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Foundation::HRESULT)
+    getter set_program : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Foundation::HRESULT)
+    getter add_program : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Foundation::HRESULT)
+    getter remove_program : Proc(IBDA_ConditionalAccess*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_module_ui : Proc(IBDA_ConditionalAccess*, UInt8, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter inform_ui_closed : Proc(IBDA_ConditionalAccess*, UInt8, Win32cr::Media::DirectShow::UICloseReasonType, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SmartCardStatus, @get_SmartCardInfo, @get_SmartCardApplications, @get_Entitlement, @tune_by_channel, @set_program, @add_program, @remove_program, @get_module_ui, @inform_ui_closed)
+    end
+  end
 
   @[Extern]
-  record IBDA_ConditionalAccess, lpVtbl : IBDA_ConditionalAccessVtable* do
+  struct IBDA_ConditionalAccess
     GUID = LibC::GUID.new(0xcd51f1e0_u32, 0x7be9_u16, 0x4123_u16, StaticArray[0x84_u8, 0x82_u8, 0xa2_u8, 0xa7_u8, 0x96_u8, 0xc0_u8, 0xa6_u8, 0xb0_u8])
+    getter lpVtbl : IBDA_ConditionalAccessVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_ConditionalAccess*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12629,18 +13289,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DiagnosticPropertiesVtable,
-    query_interface : Proc(IBDA_DiagnosticProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DiagnosticProperties*, UInt32),
-    release : Proc(IBDA_DiagnosticProperties*, UInt32),
-    read : Proc(IBDA_DiagnosticProperties*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT),
-    write : Proc(IBDA_DiagnosticProperties*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DiagnosticPropertiesVtable
+    getter query_interface : Proc(IBDA_DiagnosticProperties*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DiagnosticProperties*, UInt32)
+    getter release : Proc(IBDA_DiagnosticProperties*, UInt32)
+    getter read : Proc(IBDA_DiagnosticProperties*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Void*, Win32cr::Foundation::HRESULT)
+    getter write : Proc(IBDA_DiagnosticProperties*, Win32cr::Foundation::PWSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @read, @write)
+    end
+  end
 
   @[Extern]
-  record IBDA_DiagnosticProperties, lpVtbl : IBDA_DiagnosticPropertiesVtable* do
+  struct IBDA_DiagnosticProperties
     GUID = LibC::GUID.new(0x20e80cb5_u32, 0xc543_u16, 0x4c1b_u16, StaticArray[0x8e_u8, 0xb3_u8, 0x49_u8, 0xe7_u8, 0x19_u8, 0xee_u8, 0xe7_u8, 0xd4_u8])
+    getter lpVtbl : IBDA_DiagnosticPropertiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DiagnosticProperties*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12660,18 +13324,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DRMVtable,
-    query_interface : Proc(IBDA_DRM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DRM*, UInt32),
-    release : Proc(IBDA_DRM*, UInt32),
-    get_drm_pairing_status : Proc(IBDA_DRM*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    perform_drm_pairing : Proc(IBDA_DRM*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DRMVtable
+    getter query_interface : Proc(IBDA_DRM*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DRM*, UInt32)
+    getter release : Proc(IBDA_DRM*, UInt32)
+    getter get_drm_pairing_status : Proc(IBDA_DRM*, UInt32*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter perform_drm_pairing : Proc(IBDA_DRM*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_drm_pairing_status, @perform_drm_pairing)
+    end
+  end
 
   @[Extern]
-  record IBDA_DRM, lpVtbl : IBDA_DRMVtable* do
+  struct IBDA_DRM
     GUID = LibC::GUID.new(0xf98d88b0_u32, 0x1992_u16, 0x4cd6_u16, StaticArray[0xa6_u8, 0xd9_u8, 0xb9_u8, 0xaf_u8, 0xab_u8, 0x99_u8, 0x33_u8, 0xd_u8])
+    getter lpVtbl : IBDA_DRMVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DRM*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12691,19 +13359,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_NameValueServiceVtable,
-    query_interface : Proc(IBDA_NameValueService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_NameValueService*, UInt32),
-    release : Proc(IBDA_NameValueService*, UInt32),
-    get_value_name_by_index : Proc(IBDA_NameValueService*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_value : Proc(IBDA_NameValueService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_value : Proc(IBDA_NameValueService*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_NameValueServiceVtable
+    getter query_interface : Proc(IBDA_NameValueService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_NameValueService*, UInt32)
+    getter release : Proc(IBDA_NameValueService*, UInt32)
+    getter get_value_name_by_index : Proc(IBDA_NameValueService*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_value : Proc(IBDA_NameValueService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_value : Proc(IBDA_NameValueService*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_value_name_by_index, @get_value, @set_value)
+    end
+  end
 
   @[Extern]
-  record IBDA_NameValueService, lpVtbl : IBDA_NameValueServiceVtable* do
+  struct IBDA_NameValueService
     GUID = LibC::GUID.new(0x7f0b3150_u32, 0x7b81_u16, 0x4ad4_u16, StaticArray[0x98_u8, 0xe3_u8, 0x7e_u8, 0x90_u8, 0x97_u8, 0x9_u8, 0x43_u8, 0x1_u8])
+    getter lpVtbl : IBDA_NameValueServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_NameValueService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12726,21 +13398,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_ConditionalAccessExVtable,
-    query_interface : Proc(IBDA_ConditionalAccessEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_ConditionalAccessEx*, UInt32),
-    release : Proc(IBDA_ConditionalAccessEx*, UInt32),
-    check_entitlement_token : Proc(IBDA_ConditionalAccessEx*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Media::DirectShow::BDA_CONDITIONALACCESS_REQUESTTYPE, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_capture_token : Proc(IBDA_ConditionalAccessEx*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    open_broadcast_mmi : Proc(IBDA_ConditionalAccessEx*, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT),
-    close_mmi_dialog : Proc(IBDA_ConditionalAccessEx*, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Media::DirectShow::BDA_CONDITIONALACCESS_MMICLOSEREASON, UInt32*, Win32cr::Foundation::HRESULT),
-    create_dialog_request_number : Proc(IBDA_ConditionalAccessEx*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_ConditionalAccessExVtable
+    getter query_interface : Proc(IBDA_ConditionalAccessEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_ConditionalAccessEx*, UInt32)
+    getter release : Proc(IBDA_ConditionalAccessEx*, UInt32)
+    getter check_entitlement_token : Proc(IBDA_ConditionalAccessEx*, UInt32, Win32cr::Foundation::BSTR, Win32cr::Media::DirectShow::BDA_CONDITIONALACCESS_REQUESTTYPE, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_capture_token : Proc(IBDA_ConditionalAccessEx*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter open_broadcast_mmi : Proc(IBDA_ConditionalAccessEx*, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter close_mmi_dialog : Proc(IBDA_ConditionalAccessEx*, UInt32, Win32cr::Foundation::BSTR, UInt32, Win32cr::Media::DirectShow::BDA_CONDITIONALACCESS_MMICLOSEREASON, UInt32*, Win32cr::Foundation::HRESULT)
+    getter create_dialog_request_number : Proc(IBDA_ConditionalAccessEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @check_entitlement_token, @set_capture_token, @open_broadcast_mmi, @close_mmi_dialog, @create_dialog_request_number)
+    end
+  end
 
   @[Extern]
-  record IBDA_ConditionalAccessEx, lpVtbl : IBDA_ConditionalAccessExVtable* do
+  struct IBDA_ConditionalAccessEx
     GUID = LibC::GUID.new(0x497c3418_u32, 0x23cb_u16, 0x44ba_u16, StaticArray[0xbb_u8, 0x62_u8, 0x76_u8, 0x9f_u8, 0x50_u8, 0x6f_u8, 0xce_u8, 0xa7_u8])
+    getter lpVtbl : IBDA_ConditionalAccessExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_ConditionalAccessEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12769,17 +13445,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_ISDBConditionalAccessVtable,
-    query_interface : Proc(IBDA_ISDBConditionalAccess*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_ISDBConditionalAccess*, UInt32),
-    release : Proc(IBDA_ISDBConditionalAccess*, UInt32),
-    set_isdb_cas_request : Proc(IBDA_ISDBConditionalAccess*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_ISDBConditionalAccessVtable
+    getter query_interface : Proc(IBDA_ISDBConditionalAccess*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_ISDBConditionalAccess*, UInt32)
+    getter release : Proc(IBDA_ISDBConditionalAccess*, UInt32)
+    getter set_isdb_cas_request : Proc(IBDA_ISDBConditionalAccess*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_isdb_cas_request)
+    end
+  end
 
   @[Extern]
-  record IBDA_ISDBConditionalAccess, lpVtbl : IBDA_ISDBConditionalAccessVtable* do
+  struct IBDA_ISDBConditionalAccess
     GUID = LibC::GUID.new(0x5e68c627_u32, 0x16c2_u16, 0x4e6c_u16, StaticArray[0xb1_u8, 0xe2_u8, 0xd0_u8, 0x1_u8, 0x70_u8, 0xcd_u8, 0xaa_u8, 0xf_u8])
+    getter lpVtbl : IBDA_ISDBConditionalAccessVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_ISDBConditionalAccess*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12796,17 +13476,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_EventingServiceVtable,
-    query_interface : Proc(IBDA_EventingService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_EventingService*, UInt32),
-    release : Proc(IBDA_EventingService*, UInt32),
-    complete_event : Proc(IBDA_EventingService*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_EventingServiceVtable
+    getter query_interface : Proc(IBDA_EventingService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_EventingService*, UInt32)
+    getter release : Proc(IBDA_EventingService*, UInt32)
+    getter complete_event : Proc(IBDA_EventingService*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @complete_event)
+    end
+  end
 
   @[Extern]
-  record IBDA_EventingService, lpVtbl : IBDA_EventingServiceVtable* do
+  struct IBDA_EventingService
     GUID = LibC::GUID.new(0x207c413f_u32, 0xdc_u16, 0x4c61_u16, StaticArray[0xba_u8, 0xd6_u8, 0x6f_u8, 0xee_u8, 0x1f_u8, 0xf0_u8, 0x70_u8, 0x64_u8])
+    getter lpVtbl : IBDA_EventingServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_EventingService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12823,18 +13507,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_AUXVtable,
-    query_interface : Proc(IBDA_AUX*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_AUX*, UInt32),
-    release : Proc(IBDA_AUX*, UInt32),
-    query_capabilities : Proc(IBDA_AUX*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_capability : Proc(IBDA_AUX*, UInt32, UInt32*, LibC::GUID*, UInt32*, UInt32*, UInt64*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_AUXVtable
+    getter query_interface : Proc(IBDA_AUX*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_AUX*, UInt32)
+    getter release : Proc(IBDA_AUX*, UInt32)
+    getter query_capabilities : Proc(IBDA_AUX*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_capability : Proc(IBDA_AUX*, UInt32, UInt32*, LibC::GUID*, UInt32*, UInt32*, UInt64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_capabilities, @enum_capability)
+    end
+  end
 
   @[Extern]
-  record IBDA_AUX, lpVtbl : IBDA_AUXVtable* do
+  struct IBDA_AUX
     GUID = LibC::GUID.new(0x7def4c09_u32, 0x6e66_u16, 0x4567_u16, StaticArray[0xa8_u8, 0x19_u8, 0xf0_u8, 0xe1_u8, 0x7f_u8, 0x4a_u8, 0x81_u8, 0xab_u8])
+    getter lpVtbl : IBDA_AUXVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_AUX*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12854,21 +13542,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_EncoderVtable,
-    query_interface : Proc(IBDA_Encoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_Encoder*, UInt32),
-    release : Proc(IBDA_Encoder*, UInt32),
-    query_capabilities : Proc(IBDA_Encoder*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_audio_capability : Proc(IBDA_Encoder*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_video_capability : Proc(IBDA_Encoder*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_parameters : Proc(IBDA_Encoder*, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IBDA_Encoder*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt64*, Win32cr::Foundation::BOOL*, Int32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_EncoderVtable
+    getter query_interface : Proc(IBDA_Encoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_Encoder*, UInt32)
+    getter release : Proc(IBDA_Encoder*, UInt32)
+    getter query_capabilities : Proc(IBDA_Encoder*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_audio_capability : Proc(IBDA_Encoder*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_video_capability : Proc(IBDA_Encoder*, UInt32, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_parameters : Proc(IBDA_Encoder*, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IBDA_Encoder*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt64*, Win32cr::Foundation::BOOL*, Int32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @query_capabilities, @enum_audio_capability, @enum_video_capability, @set_parameters, @get_state)
+    end
+  end
 
   @[Extern]
-  record IBDA_Encoder, lpVtbl : IBDA_EncoderVtable* do
+  struct IBDA_Encoder
     GUID = LibC::GUID.new(0x3a8bad59_u32, 0x59fe_u16, 0x4559_u16, StaticArray[0xa0_u8, 0xba_u8, 0x39_u8, 0x6c_u8, 0xfa_u8, 0xa9_u8, 0x8a_u8, 0xe3_u8])
+    getter lpVtbl : IBDA_EncoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_Encoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12897,23 +13589,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_FDCVtable,
-    query_interface : Proc(IBDA_FDC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_FDC*, UInt32),
-    release : Proc(IBDA_FDC*, UInt32),
-    get_status : Proc(IBDA_FDC*, UInt32*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    request_tables : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_pid : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_pid : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_tid : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    remove_tid : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_table_section : Proc(IBDA_FDC*, UInt32*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_FDCVtable
+    getter query_interface : Proc(IBDA_FDC*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_FDC*, UInt32)
+    getter release : Proc(IBDA_FDC*, UInt32)
+    getter get_status : Proc(IBDA_FDC*, UInt32*, Win32cr::Foundation::BOOL*, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter request_tables : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_pid : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_pid : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_tid : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter remove_tid : Proc(IBDA_FDC*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_table_section : Proc(IBDA_FDC*, UInt32*, UInt32, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_status, @request_tables, @add_pid, @remove_pid, @add_tid, @remove_tid, @get_table_section)
+    end
+  end
 
   @[Extern]
-  record IBDA_FDC, lpVtbl : IBDA_FDCVtable* do
+  struct IBDA_FDC
     GUID = LibC::GUID.new(0x138adc7e_u32, 0x58ae_u16, 0x437f_u16, StaticArray[0xb0_u8, 0xb4_u8, 0xc9_u8, 0xfe_u8, 0x19_u8, 0xd5_u8, 0xb4_u8, 0xac_u8])
+    getter lpVtbl : IBDA_FDCVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_FDC*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12948,22 +13644,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_GuideDataDeliveryServiceVtable,
-    query_interface : Proc(IBDA_GuideDataDeliveryService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_GuideDataDeliveryService*, UInt32),
-    release : Proc(IBDA_GuideDataDeliveryService*, UInt32),
-    get_guide_data_type : Proc(IBDA_GuideDataDeliveryService*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_guide_data : Proc(IBDA_GuideDataDeliveryService*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    request_guide_data_update : Proc(IBDA_GuideDataDeliveryService*, Win32cr::Foundation::HRESULT),
-    get_tune_xml_from_service_idx : Proc(IBDA_GuideDataDeliveryService*, UInt64, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_services : Proc(IBDA_GuideDataDeliveryService*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_service_info_from_tune_xml : Proc(IBDA_GuideDataDeliveryService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_GuideDataDeliveryServiceVtable
+    getter query_interface : Proc(IBDA_GuideDataDeliveryService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_GuideDataDeliveryService*, UInt32)
+    getter release : Proc(IBDA_GuideDataDeliveryService*, UInt32)
+    getter get_guide_data_type : Proc(IBDA_GuideDataDeliveryService*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_guide_data : Proc(IBDA_GuideDataDeliveryService*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter request_guide_data_update : Proc(IBDA_GuideDataDeliveryService*, Win32cr::Foundation::HRESULT)
+    getter get_tune_xml_from_service_idx : Proc(IBDA_GuideDataDeliveryService*, UInt64, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_services : Proc(IBDA_GuideDataDeliveryService*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_service_info_from_tune_xml : Proc(IBDA_GuideDataDeliveryService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_guide_data_type, @get_guide_data, @request_guide_data_update, @get_tune_xml_from_service_idx, @get_services, @get_service_info_from_tune_xml)
+    end
+  end
 
   @[Extern]
-  record IBDA_GuideDataDeliveryService, lpVtbl : IBDA_GuideDataDeliveryServiceVtable* do
+  struct IBDA_GuideDataDeliveryService
     GUID = LibC::GUID.new(0xc0afcb73_u32, 0x23e7_u16, 0x4bc6_u16, StaticArray[0xba_u8, 0xfa_u8, 0xfd_u8, 0xc1_u8, 0x67_u8, 0xb4_u8, 0x71_u8, 0x9f_u8])
+    getter lpVtbl : IBDA_GuideDataDeliveryServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_GuideDataDeliveryService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -12995,18 +13695,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DRMServiceVtable,
-    query_interface : Proc(IBDA_DRMService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DRMService*, UInt32),
-    release : Proc(IBDA_DRMService*, UInt32),
-    set_drm : Proc(IBDA_DRMService*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_drm_status : Proc(IBDA_DRMService*, Win32cr::Foundation::BSTR*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DRMServiceVtable
+    getter query_interface : Proc(IBDA_DRMService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DRMService*, UInt32)
+    getter release : Proc(IBDA_DRMService*, UInt32)
+    getter set_drm : Proc(IBDA_DRMService*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_drm_status : Proc(IBDA_DRMService*, Win32cr::Foundation::BSTR*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_drm, @get_drm_status)
+    end
+  end
 
   @[Extern]
-  record IBDA_DRMService, lpVtbl : IBDA_DRMServiceVtable* do
+  struct IBDA_DRMService
     GUID = LibC::GUID.new(0xbff6b5bb_u32, 0xb0ae_u16, 0x484c_u16, StaticArray[0x9d_u8, 0xca_u8, 0x73_u8, 0x52_u8, 0x8f_u8, 0xb0_u8, 0xb4_u8, 0x6e_u8])
+    getter lpVtbl : IBDA_DRMServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DRMService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13026,24 +13730,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_WMDRMSessionVtable,
-    query_interface : Proc(IBDA_WMDRMSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_WMDRMSession*, UInt32),
-    release : Proc(IBDA_WMDRMSession*, UInt32),
-    get_status : Proc(IBDA_WMDRMSession*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt64*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_rev_info : Proc(IBDA_WMDRMSession*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    set_crl : Proc(IBDA_WMDRMSession*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    transact_message : Proc(IBDA_WMDRMSession*, UInt32, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_license : Proc(IBDA_WMDRMSession*, LibC::GUID*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    reissue_license : Proc(IBDA_WMDRMSession*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    renew_license : Proc(IBDA_WMDRMSession*, UInt32, UInt8*, UInt32, UInt8*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    get_key_info : Proc(IBDA_WMDRMSession*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_WMDRMSessionVtable
+    getter query_interface : Proc(IBDA_WMDRMSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_WMDRMSession*, UInt32)
+    getter release : Proc(IBDA_WMDRMSession*, UInt32)
+    getter get_status : Proc(IBDA_WMDRMSession*, UInt32*, UInt32*, UInt32*, UInt32*, UInt32*, UInt64*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_rev_info : Proc(IBDA_WMDRMSession*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_crl : Proc(IBDA_WMDRMSession*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter transact_message : Proc(IBDA_WMDRMSession*, UInt32, UInt8*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_license : Proc(IBDA_WMDRMSession*, LibC::GUID*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter reissue_license : Proc(IBDA_WMDRMSession*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter renew_license : Proc(IBDA_WMDRMSession*, UInt32, UInt8*, UInt32, UInt8*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_key_info : Proc(IBDA_WMDRMSession*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_status, @set_rev_info, @set_crl, @transact_message, @get_license, @reissue_license, @renew_license, @get_key_info)
+    end
+  end
 
   @[Extern]
-  record IBDA_WMDRMSession, lpVtbl : IBDA_WMDRMSessionVtable* do
+  struct IBDA_WMDRMSession
     GUID = LibC::GUID.new(0x4be6fa3d_u32, 0x7cd_u16, 0x4139_u16, StaticArray[0x8b_u8, 0x80_u8, 0x8c_u8, 0x18_u8, 0xba_u8, 0x3a_u8, 0xec_u8, 0x88_u8])
+    getter lpVtbl : IBDA_WMDRMSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_WMDRMSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13081,22 +13789,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_WMDRMTunerVtable,
-    query_interface : Proc(IBDA_WMDRMTuner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_WMDRMTuner*, UInt32),
-    release : Proc(IBDA_WMDRMTuner*, UInt32),
-    purchase_entitlement : Proc(IBDA_WMDRMTuner*, UInt32, Win32cr::Foundation::BSTR, UInt32, UInt8*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT),
-    cancel_capture_token : Proc(IBDA_WMDRMTuner*, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    set_pid_protection : Proc(IBDA_WMDRMTuner*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_pid_protection : Proc(IBDA_WMDRMTuner*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_sync_value : Proc(IBDA_WMDRMTuner*, UInt32, Win32cr::Foundation::HRESULT),
-    get_start_code_profile : Proc(IBDA_WMDRMTuner*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_WMDRMTunerVtable
+    getter query_interface : Proc(IBDA_WMDRMTuner*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_WMDRMTuner*, UInt32)
+    getter release : Proc(IBDA_WMDRMTuner*, UInt32)
+    getter purchase_entitlement : Proc(IBDA_WMDRMTuner*, UInt32, Win32cr::Foundation::BSTR, UInt32, UInt8*, UInt32*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    getter cancel_capture_token : Proc(IBDA_WMDRMTuner*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_pid_protection : Proc(IBDA_WMDRMTuner*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_pid_protection : Proc(IBDA_WMDRMTuner*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_sync_value : Proc(IBDA_WMDRMTuner*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_start_code_profile : Proc(IBDA_WMDRMTuner*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @purchase_entitlement, @cancel_capture_token, @set_pid_protection, @get_pid_protection, @set_sync_value, @get_start_code_profile)
+    end
+  end
 
   @[Extern]
-  record IBDA_WMDRMTuner, lpVtbl : IBDA_WMDRMTunerVtable* do
+  struct IBDA_WMDRMTuner
     GUID = LibC::GUID.new(0x86d979cf_u32, 0xa8a7_u16, 0x4f94_u16, StaticArray[0xb5_u8, 0xfb_u8, 0x14_u8, 0xc0_u8, 0xac_u8, 0xa6_u8, 0x8f_u8, 0xe6_u8])
+    getter lpVtbl : IBDA_WMDRMTunerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_WMDRMTuner*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13128,19 +13840,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DRIDRMServiceVtable,
-    query_interface : Proc(IBDA_DRIDRMService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DRIDRMService*, UInt32),
-    release : Proc(IBDA_DRIDRMService*, UInt32),
-    set_drm : Proc(IBDA_DRIDRMService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_drm_status : Proc(IBDA_DRIDRMService*, Win32cr::Foundation::BSTR*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_pairing_status : Proc(IBDA_DRIDRMService*, Win32cr::Media::DirectShow::BDA_DrmPairingError*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DRIDRMServiceVtable
+    getter query_interface : Proc(IBDA_DRIDRMService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DRIDRMService*, UInt32)
+    getter release : Proc(IBDA_DRIDRMService*, UInt32)
+    getter set_drm : Proc(IBDA_DRIDRMService*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_drm_status : Proc(IBDA_DRIDRMService*, Win32cr::Foundation::BSTR*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_pairing_status : Proc(IBDA_DRIDRMService*, Win32cr::Media::DirectShow::BDA_DrmPairingError*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_drm, @get_drm_status, @get_pairing_status)
+    end
+  end
 
   @[Extern]
-  record IBDA_DRIDRMService, lpVtbl : IBDA_DRIDRMServiceVtable* do
+  struct IBDA_DRIDRMService
     GUID = LibC::GUID.new(0x1f9bc2a5_u32, 0x44a3_u16, 0x4c52_u16, StaticArray[0xaa_u8, 0xb1_u8, 0xb_u8, 0xbc_u8, 0xe5_u8, 0xa1_u8, 0x38_u8, 0x1d_u8])
+    getter lpVtbl : IBDA_DRIDRMServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DRIDRMService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13163,23 +13879,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_DRIWMDRMSessionVtable,
-    query_interface : Proc(IBDA_DRIWMDRMSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_DRIWMDRMSession*, UInt32),
-    release : Proc(IBDA_DRIWMDRMSession*, UInt32),
-    acknowledge_license : Proc(IBDA_DRIWMDRMSession*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT),
-    process_license_challenge : Proc(IBDA_DRIWMDRMSession*, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    process_registration_challenge : Proc(IBDA_DRIWMDRMSession*, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_rev_info : Proc(IBDA_DRIWMDRMSession*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_crl : Proc(IBDA_DRIWMDRMSession*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_hms_association_data : Proc(IBDA_DRIWMDRMSession*, Win32cr::Foundation::HRESULT),
-    get_last_cardea_error : Proc(IBDA_DRIWMDRMSession*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_DRIWMDRMSessionVtable
+    getter query_interface : Proc(IBDA_DRIWMDRMSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_DRIWMDRMSession*, UInt32)
+    getter release : Proc(IBDA_DRIWMDRMSession*, UInt32)
+    getter acknowledge_license : Proc(IBDA_DRIWMDRMSession*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT)
+    getter process_license_challenge : Proc(IBDA_DRIWMDRMSession*, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter process_registration_challenge : Proc(IBDA_DRIWMDRMSession*, UInt32, UInt8*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_rev_info : Proc(IBDA_DRIWMDRMSession*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_crl : Proc(IBDA_DRIWMDRMSession*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_hms_association_data : Proc(IBDA_DRIWMDRMSession*, Win32cr::Foundation::HRESULT)
+    getter get_last_cardea_error : Proc(IBDA_DRIWMDRMSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @acknowledge_license, @process_license_challenge, @process_registration_challenge, @set_rev_info, @set_crl, @get_hms_association_data, @get_last_cardea_error)
+    end
+  end
 
   @[Extern]
-  record IBDA_DRIWMDRMSession, lpVtbl : IBDA_DRIWMDRMSessionVtable* do
+  struct IBDA_DRIWMDRMSession
     GUID = LibC::GUID.new(0x5c690f8_u32, 0x56db_u16, 0x4bb2_u16, StaticArray[0xb0_u8, 0x53_u8, 0x79_u8, 0xc1_u8, 0x20_u8, 0x98_u8, 0xbb_u8, 0x26_u8])
+    getter lpVtbl : IBDA_DRIWMDRMSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_DRIWMDRMSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13214,18 +13934,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_MUXVtable,
-    query_interface : Proc(IBDA_MUX*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_MUX*, UInt32),
-    release : Proc(IBDA_MUX*, UInt32),
-    set_pid_list : Proc(IBDA_MUX*, UInt32, Win32cr::Media::DirectShow::BDA_MUX_PIDLISTITEM*, Win32cr::Foundation::HRESULT),
-    get_pid_list : Proc(IBDA_MUX*, UInt32*, Win32cr::Media::DirectShow::BDA_MUX_PIDLISTITEM*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_MUXVtable
+    getter query_interface : Proc(IBDA_MUX*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_MUX*, UInt32)
+    getter release : Proc(IBDA_MUX*, UInt32)
+    getter set_pid_list : Proc(IBDA_MUX*, UInt32, Win32cr::Media::DirectShow::BDA_MUX_PIDLISTITEM*, Win32cr::Foundation::HRESULT)
+    getter get_pid_list : Proc(IBDA_MUX*, UInt32*, Win32cr::Media::DirectShow::BDA_MUX_PIDLISTITEM*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_pid_list, @get_pid_list)
+    end
+  end
 
   @[Extern]
-  record IBDA_MUX, lpVtbl : IBDA_MUXVtable* do
+  struct IBDA_MUX
     GUID = LibC::GUID.new(0x942aafec_u32, 0x4c05_u16, 0x4c74_u16, StaticArray[0xb8_u8, 0xeb_u8, 0x87_u8, 0x6_u8, 0xc2_u8, 0xa4_u8, 0x94_u8, 0x3f_u8])
+    getter lpVtbl : IBDA_MUXVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_MUX*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13245,18 +13969,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_TransportStreamSelectorVtable,
-    query_interface : Proc(IBDA_TransportStreamSelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_TransportStreamSelector*, UInt32),
-    release : Proc(IBDA_TransportStreamSelector*, UInt32),
-    set_tsid : Proc(IBDA_TransportStreamSelector*, UInt16, Win32cr::Foundation::HRESULT),
-    get_ts_information : Proc(IBDA_TransportStreamSelector*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_TransportStreamSelectorVtable
+    getter query_interface : Proc(IBDA_TransportStreamSelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_TransportStreamSelector*, UInt32)
+    getter release : Proc(IBDA_TransportStreamSelector*, UInt32)
+    getter set_tsid : Proc(IBDA_TransportStreamSelector*, UInt16, Win32cr::Foundation::HRESULT)
+    getter get_ts_information : Proc(IBDA_TransportStreamSelector*, UInt32*, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_tsid, @get_ts_information)
+    end
+  end
 
   @[Extern]
-  record IBDA_TransportStreamSelector, lpVtbl : IBDA_TransportStreamSelectorVtable* do
+  struct IBDA_TransportStreamSelector
     GUID = LibC::GUID.new(0x1dcfafe9_u32, 0xb45e_u16, 0x41b3_u16, StaticArray[0xbb_u8, 0x2a_u8, 0x56_u8, 0x1e_u8, 0xb1_u8, 0x29_u8, 0xae_u8, 0x98_u8])
+    getter lpVtbl : IBDA_TransportStreamSelectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_TransportStreamSelector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13276,19 +14004,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBDA_UserActivityServiceVtable,
-    query_interface : Proc(IBDA_UserActivityService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBDA_UserActivityService*, UInt32),
-    release : Proc(IBDA_UserActivityService*, UInt32),
-    set_current_tuner_use_reason : Proc(IBDA_UserActivityService*, UInt32, Win32cr::Foundation::HRESULT),
-    get_user_activity_interval : Proc(IBDA_UserActivityService*, UInt32*, Win32cr::Foundation::HRESULT),
-    user_activity_detected : Proc(IBDA_UserActivityService*, Win32cr::Foundation::HRESULT)
-
+  struct IBDA_UserActivityServiceVtable
+    getter query_interface : Proc(IBDA_UserActivityService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBDA_UserActivityService*, UInt32)
+    getter release : Proc(IBDA_UserActivityService*, UInt32)
+    getter set_current_tuner_use_reason : Proc(IBDA_UserActivityService*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_user_activity_interval : Proc(IBDA_UserActivityService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter user_activity_detected : Proc(IBDA_UserActivityService*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_current_tuner_use_reason, @get_user_activity_interval, @user_activity_detected)
+    end
+  end
 
   @[Extern]
-  record IBDA_UserActivityService, lpVtbl : IBDA_UserActivityServiceVtable* do
+  struct IBDA_UserActivityService
     GUID = LibC::GUID.new(0x53b14189_u32, 0xe478_u16, 0x4b7a_u16, StaticArray[0xa1_u8, 0xff_u8, 0x50_u8, 0x6d_u8, 0xb4_u8, 0xb9_u8, 0x9d_u8, 0xfe_u8])
+    getter lpVtbl : IBDA_UserActivityServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBDA_UserActivityService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13311,21 +14043,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IESEventVtable,
-    query_interface : Proc(IESEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IESEvent*, UInt32),
-    release : Proc(IESEvent*, UInt32),
-    get_event_id : Proc(IESEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_type : Proc(IESEvent*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_completion_status : Proc(IESEvent*, UInt32, Win32cr::Foundation::HRESULT),
-    get_data : Proc(IESEvent*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT),
-    get_string_data : Proc(IESEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IESEventVtable
+    getter query_interface : Proc(IESEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IESEvent*, UInt32)
+    getter release : Proc(IESEvent*, UInt32)
+    getter get_event_id : Proc(IESEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_type : Proc(IESEvent*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_completion_status : Proc(IESEvent*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(IESEvent*, Win32cr::System::Com::SAFEARRAY**, Win32cr::Foundation::HRESULT)
+    getter get_string_data : Proc(IESEvent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_event_id, @get_event_type, @set_completion_status, @get_data, @get_string_data)
+    end
+  end
 
   @[Extern]
-  record IESEvent, lpVtbl : IESEventVtable* do
+  struct IESEvent
     GUID = LibC::GUID.new(0x1f0e5357_u32, 0xaf43_u16, 0x44e6_u16, StaticArray[0x85_u8, 0x47_u8, 0x65_u8, 0x4c_u8, 0x64_u8, 0x51_u8, 0x45_u8, 0xd2_u8])
+    getter lpVtbl : IESEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IESEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13354,17 +14090,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IESEventsVtable,
-    query_interface : Proc(IESEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IESEvents*, UInt32),
-    release : Proc(IESEvents*, UInt32),
-    on_es_event_received : Proc(IESEvents*, LibC::GUID, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IESEventsVtable
+    getter query_interface : Proc(IESEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IESEvents*, UInt32)
+    getter release : Proc(IESEvents*, UInt32)
+    getter on_es_event_received : Proc(IESEvents*, LibC::GUID, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_es_event_received)
+    end
+  end
 
   @[Extern]
-  record IESEvents, lpVtbl : IESEventsVtable* do
+  struct IESEvents
     GUID = LibC::GUID.new(0xabd414bf_u32, 0xcfe5_u16, 0x4e5e_u16, StaticArray[0xaf_u8, 0x5b_u8, 0x4b_u8, 0x4e_u8, 0x49_u8, 0xc5_u8, 0xbf_u8, 0xeb_u8])
+    getter lpVtbl : IESEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IESEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13381,17 +14121,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBroadcastEventVtable,
-    query_interface : Proc(IBroadcastEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBroadcastEvent*, UInt32),
-    release : Proc(IBroadcastEvent*, UInt32),
-    fire : Proc(IBroadcastEvent*, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IBroadcastEventVtable
+    getter query_interface : Proc(IBroadcastEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBroadcastEvent*, UInt32)
+    getter release : Proc(IBroadcastEvent*, UInt32)
+    getter fire : Proc(IBroadcastEvent*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @fire)
+    end
+  end
 
   @[Extern]
-  record IBroadcastEvent, lpVtbl : IBroadcastEventVtable* do
+  struct IBroadcastEvent
     GUID = LibC::GUID.new(0x3b21263f_u32, 0x26e8_u16, 0x489d_u16, StaticArray[0xaa_u8, 0xc4_u8, 0x92_u8, 0x4f_u8, 0x7e_u8, 0xfd_u8, 0x95_u8, 0x11_u8])
+    getter lpVtbl : IBroadcastEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBroadcastEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13408,18 +14152,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBroadcastEventExVtable,
-    query_interface : Proc(IBroadcastEventEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBroadcastEventEx*, UInt32),
-    release : Proc(IBroadcastEventEx*, UInt32),
-    fire : Proc(IBroadcastEventEx*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    fire_ex : Proc(IBroadcastEventEx*, LibC::GUID, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IBroadcastEventExVtable
+    getter query_interface : Proc(IBroadcastEventEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBroadcastEventEx*, UInt32)
+    getter release : Proc(IBroadcastEventEx*, UInt32)
+    getter fire : Proc(IBroadcastEventEx*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter fire_ex : Proc(IBroadcastEventEx*, LibC::GUID, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @fire, @fire_ex)
+    end
+  end
 
   @[Extern]
-  record IBroadcastEventEx, lpVtbl : IBroadcastEventExVtable* do
+  struct IBroadcastEventEx
     GUID = LibC::GUID.new(0x3d9e3887_u32, 0x1929_u16, 0x423f_u16, StaticArray[0x80_u8, 0x21_u8, 0x43_u8, 0x68_u8, 0x2d_u8, 0xe9_u8, 0x54_u8, 0x48_u8])
+    getter lpVtbl : IBroadcastEventExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBroadcastEventEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13439,42 +14187,46 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMNetShowConfigVtable,
-    query_interface : Proc(IAMNetShowConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMNetShowConfig*, UInt32),
-    release : Proc(IAMNetShowConfig*, UInt32),
-    get_type_info_count : Proc(IAMNetShowConfig*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMNetShowConfig*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMNetShowConfig*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMNetShowConfig*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_BufferingTime : Proc(IAMNetShowConfig*, Float64*, Win32cr::Foundation::HRESULT),
-    put_BufferingTime : Proc(IAMNetShowConfig*, Float64, Win32cr::Foundation::HRESULT),
-    get_UseFixedUDPPort : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseFixedUDPPort : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_FixedUDPPort : Proc(IAMNetShowConfig*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FixedUDPPort : Proc(IAMNetShowConfig*, Int32, Win32cr::Foundation::HRESULT),
-    get_UseHTTPProxy : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_UseHTTPProxy : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableAutoProxy : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableAutoProxy : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_HTTPProxyHost : Proc(IAMNetShowConfig*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_HTTPProxyHost : Proc(IAMNetShowConfig*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_HTTPProxyPort : Proc(IAMNetShowConfig*, Int32*, Win32cr::Foundation::HRESULT),
-    put_HTTPProxyPort : Proc(IAMNetShowConfig*, Int32, Win32cr::Foundation::HRESULT),
-    get_EnableMulticast : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableMulticast : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableUDP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableUDP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableTCP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableTCP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_EnableHTTP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_EnableHTTP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IAMNetShowConfigVtable
+    getter query_interface : Proc(IAMNetShowConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMNetShowConfig*, UInt32)
+    getter release : Proc(IAMNetShowConfig*, UInt32)
+    getter get_type_info_count : Proc(IAMNetShowConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMNetShowConfig*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMNetShowConfig*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMNetShowConfig*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_BufferingTime : Proc(IAMNetShowConfig*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_BufferingTime : Proc(IAMNetShowConfig*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_UseFixedUDPPort : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseFixedUDPPort : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FixedUDPPort : Proc(IAMNetShowConfig*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FixedUDPPort : Proc(IAMNetShowConfig*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_UseHTTPProxy : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_UseHTTPProxy : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableAutoProxy : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableAutoProxy : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_HTTPProxyHost : Proc(IAMNetShowConfig*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_HTTPProxyHost : Proc(IAMNetShowConfig*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_HTTPProxyPort : Proc(IAMNetShowConfig*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_HTTPProxyPort : Proc(IAMNetShowConfig*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_EnableMulticast : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableMulticast : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableUDP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableUDP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableTCP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableTCP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_EnableHTTP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_EnableHTTP : Proc(IAMNetShowConfig*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_BufferingTime, @put_BufferingTime, @get_UseFixedUDPPort, @put_UseFixedUDPPort, @get_FixedUDPPort, @put_FixedUDPPort, @get_UseHTTPProxy, @put_UseHTTPProxy, @get_EnableAutoProxy, @put_EnableAutoProxy, @get_HTTPProxyHost, @put_HTTPProxyHost, @get_HTTPProxyPort, @put_HTTPProxyPort, @get_EnableMulticast, @put_EnableMulticast, @get_EnableUDP, @put_EnableUDP, @get_EnableTCP, @put_EnableTCP, @get_EnableHTTP, @put_EnableHTTP)
+    end
+  end
 
   @[Extern]
-  record IAMNetShowConfig, lpVtbl : IAMNetShowConfigVtable* do
+  struct IAMNetShowConfig
     GUID = LibC::GUID.new(0xfa2aa8f1_u32, 0x8b62_u16, 0x11d0_u16, StaticArray[0xa5_u8, 0x20_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAMNetShowConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMNetShowConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13566,26 +14318,30 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMChannelInfoVtable,
-    query_interface : Proc(IAMChannelInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMChannelInfo*, UInt32),
-    release : Proc(IAMChannelInfo*, UInt32),
-    get_type_info_count : Proc(IAMChannelInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMChannelInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMChannelInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMChannelInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ChannelName : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ChannelDescription : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ChannelURL : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ContactAddress : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ContactPhone : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ContactEmail : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAMChannelInfoVtable
+    getter query_interface : Proc(IAMChannelInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMChannelInfo*, UInt32)
+    getter release : Proc(IAMChannelInfo*, UInt32)
+    getter get_type_info_count : Proc(IAMChannelInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMChannelInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMChannelInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMChannelInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ChannelName : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ChannelDescription : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ChannelURL : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ContactAddress : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ContactPhone : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ContactEmail : Proc(IAMChannelInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ChannelName, @get_ChannelDescription, @get_ChannelURL, @get_ContactAddress, @get_ContactPhone, @get_ContactEmail)
+    end
+  end
 
   @[Extern]
-  record IAMChannelInfo, lpVtbl : IAMChannelInfoVtable* do
+  struct IAMChannelInfo
     GUID = LibC::GUID.new(0xfa2aa8f2_u32, 0x8b62_u16, 0x11d0_u16, StaticArray[0xa5_u8, 0x20_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAMChannelInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMChannelInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13629,27 +14385,31 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMNetworkStatusVtable,
-    query_interface : Proc(IAMNetworkStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMNetworkStatus*, UInt32),
-    release : Proc(IAMNetworkStatus*, UInt32),
-    get_type_info_count : Proc(IAMNetworkStatus*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMNetworkStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMNetworkStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMNetworkStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ReceivedPackets : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecoveredPackets : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_LostPackets : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReceptionQuality : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BufferingCount : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IsBroadcast : Proc(IAMNetworkStatus*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BufferingProgress : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMNetworkStatusVtable
+    getter query_interface : Proc(IAMNetworkStatus*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMNetworkStatus*, UInt32)
+    getter release : Proc(IAMNetworkStatus*, UInt32)
+    getter get_type_info_count : Proc(IAMNetworkStatus*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMNetworkStatus*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMNetworkStatus*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMNetworkStatus*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ReceivedPackets : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecoveredPackets : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_LostPackets : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReceptionQuality : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BufferingCount : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IsBroadcast : Proc(IAMNetworkStatus*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BufferingProgress : Proc(IAMNetworkStatus*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ReceivedPackets, @get_RecoveredPackets, @get_LostPackets, @get_ReceptionQuality, @get_BufferingCount, @get_IsBroadcast, @get_BufferingProgress)
+    end
+  end
 
   @[Extern]
-  record IAMNetworkStatus, lpVtbl : IAMNetworkStatusVtable* do
+  struct IAMNetworkStatus
     GUID = LibC::GUID.new(0xfa2aa8f3_u32, 0x8b62_u16, 0x11d0_u16, StaticArray[0xa5_u8, 0x20_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAMNetworkStatusVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMNetworkStatus*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13696,27 +14456,31 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMExtendedSeekingVtable,
-    query_interface : Proc(IAMExtendedSeeking*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMExtendedSeeking*, UInt32),
-    release : Proc(IAMExtendedSeeking*, UInt32),
-    get_type_info_count : Proc(IAMExtendedSeeking*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMExtendedSeeking*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMExtendedSeeking*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMExtendedSeeking*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ExSeekCapabilities : Proc(IAMExtendedSeeking*, Int32*, Win32cr::Foundation::HRESULT),
-    get_MarkerCount : Proc(IAMExtendedSeeking*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentMarker : Proc(IAMExtendedSeeking*, Int32*, Win32cr::Foundation::HRESULT),
-    get_marker_time : Proc(IAMExtendedSeeking*, Int32, Float64*, Win32cr::Foundation::HRESULT),
-    get_marker_name : Proc(IAMExtendedSeeking*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_PlaybackSpeed : Proc(IAMExtendedSeeking*, Float64, Win32cr::Foundation::HRESULT),
-    get_PlaybackSpeed : Proc(IAMExtendedSeeking*, Float64*, Win32cr::Foundation::HRESULT)
-
+  struct IAMExtendedSeekingVtable
+    getter query_interface : Proc(IAMExtendedSeeking*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMExtendedSeeking*, UInt32)
+    getter release : Proc(IAMExtendedSeeking*, UInt32)
+    getter get_type_info_count : Proc(IAMExtendedSeeking*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMExtendedSeeking*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMExtendedSeeking*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMExtendedSeeking*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ExSeekCapabilities : Proc(IAMExtendedSeeking*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_MarkerCount : Proc(IAMExtendedSeeking*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentMarker : Proc(IAMExtendedSeeking*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_marker_time : Proc(IAMExtendedSeeking*, Int32, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_marker_name : Proc(IAMExtendedSeeking*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_PlaybackSpeed : Proc(IAMExtendedSeeking*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_PlaybackSpeed : Proc(IAMExtendedSeeking*, Float64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ExSeekCapabilities, @get_MarkerCount, @get_CurrentMarker, @get_marker_time, @get_marker_name, @put_PlaybackSpeed, @get_PlaybackSpeed)
+    end
+  end
 
   @[Extern]
-  record IAMExtendedSeeking, lpVtbl : IAMExtendedSeekingVtable* do
+  struct IAMExtendedSeeking
     GUID = LibC::GUID.new(0xfa2aa8f9_u32, 0x8b62_u16, 0x11d0_u16, StaticArray[0xa5_u8, 0x20_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAMExtendedSeekingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMExtendedSeeking*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13763,29 +14527,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMNetShowExPropsVtable,
-    query_interface : Proc(IAMNetShowExProps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMNetShowExProps*, UInt32),
-    release : Proc(IAMNetShowExProps*, UInt32),
-    get_type_info_count : Proc(IAMNetShowExProps*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMNetShowExProps*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMNetShowExProps*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMNetShowExProps*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SourceProtocol : Proc(IAMNetShowExProps*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Bandwidth : Proc(IAMNetShowExProps*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ErrorCorrection : Proc(IAMNetShowExProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CodecCount : Proc(IAMNetShowExProps*, Int32*, Win32cr::Foundation::HRESULT),
-    get_codec_installed : Proc(IAMNetShowExProps*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_codec_description : Proc(IAMNetShowExProps*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_codec_url : Proc(IAMNetShowExProps*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CreationDate : Proc(IAMNetShowExProps*, Float64*, Win32cr::Foundation::HRESULT),
-    get_SourceLink : Proc(IAMNetShowExProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAMNetShowExPropsVtable
+    getter query_interface : Proc(IAMNetShowExProps*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMNetShowExProps*, UInt32)
+    getter release : Proc(IAMNetShowExProps*, UInt32)
+    getter get_type_info_count : Proc(IAMNetShowExProps*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMNetShowExProps*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMNetShowExProps*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMNetShowExProps*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SourceProtocol : Proc(IAMNetShowExProps*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Bandwidth : Proc(IAMNetShowExProps*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ErrorCorrection : Proc(IAMNetShowExProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CodecCount : Proc(IAMNetShowExProps*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_codec_installed : Proc(IAMNetShowExProps*, Int32, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_codec_description : Proc(IAMNetShowExProps*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_codec_url : Proc(IAMNetShowExProps*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CreationDate : Proc(IAMNetShowExProps*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_SourceLink : Proc(IAMNetShowExProps*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_SourceProtocol, @get_Bandwidth, @get_ErrorCorrection, @get_CodecCount, @get_codec_installed, @get_codec_description, @get_codec_url, @get_CreationDate, @get_SourceLink)
+    end
+  end
 
   @[Extern]
-  record IAMNetShowExProps, lpVtbl : IAMNetShowExPropsVtable* do
+  struct IAMNetShowExProps
     GUID = LibC::GUID.new(0xfa2aa8f5_u32, 0x8b62_u16, 0x11d0_u16, StaticArray[0xa5_u8, 0x20_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAMNetShowExPropsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMNetShowExProps*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13838,23 +14606,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMExtendedErrorInfoVtable,
-    query_interface : Proc(IAMExtendedErrorInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMExtendedErrorInfo*, UInt32),
-    release : Proc(IAMExtendedErrorInfo*, UInt32),
-    get_type_info_count : Proc(IAMExtendedErrorInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMExtendedErrorInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMExtendedErrorInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMExtendedErrorInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_HasError : Proc(IAMExtendedErrorInfo*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ErrorDescription : Proc(IAMExtendedErrorInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ErrorCode : Proc(IAMExtendedErrorInfo*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMExtendedErrorInfoVtable
+    getter query_interface : Proc(IAMExtendedErrorInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMExtendedErrorInfo*, UInt32)
+    getter release : Proc(IAMExtendedErrorInfo*, UInt32)
+    getter get_type_info_count : Proc(IAMExtendedErrorInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMExtendedErrorInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMExtendedErrorInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMExtendedErrorInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_HasError : Proc(IAMExtendedErrorInfo*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ErrorDescription : Proc(IAMExtendedErrorInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ErrorCode : Proc(IAMExtendedErrorInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_HasError, @get_ErrorDescription, @get_ErrorCode)
+    end
+  end
 
   @[Extern]
-  record IAMExtendedErrorInfo, lpVtbl : IAMExtendedErrorInfoVtable* do
+  struct IAMExtendedErrorInfo
     GUID = LibC::GUID.new(0xfa2aa8f6_u32, 0x8b62_u16, 0x11d0_u16, StaticArray[0xa5_u8, 0x20_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAMExtendedErrorInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMExtendedErrorInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13889,33 +14661,37 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMMediaContentVtable,
-    query_interface : Proc(IAMMediaContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMMediaContent*, UInt32),
-    release : Proc(IAMMediaContent*, UInt32),
-    get_type_info_count : Proc(IAMMediaContent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMMediaContent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMMediaContent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMMediaContent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AuthorName : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Rating : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Copyright : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_BaseURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LogoURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_LogoIconURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_WatermarkURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoBannerImage : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoBannerURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoText : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IAMMediaContentVtable
+    getter query_interface : Proc(IAMMediaContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMMediaContent*, UInt32)
+    getter release : Proc(IAMMediaContent*, UInt32)
+    getter get_type_info_count : Proc(IAMMediaContent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMMediaContent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMMediaContent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMMediaContent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AuthorName : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Rating : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Copyright : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_BaseURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LogoURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LogoIconURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_WatermarkURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoBannerImage : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoBannerURL : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoText : Proc(IAMMediaContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AuthorName, @get_Title, @get_Rating, @get_Description, @get_Copyright, @get_BaseURL, @get_LogoURL, @get_LogoIconURL, @get_WatermarkURL, @get_MoreInfoURL, @get_MoreInfoBannerImage, @get_MoreInfoBannerURL, @get_MoreInfoText)
+    end
+  end
 
   @[Extern]
-  record IAMMediaContent, lpVtbl : IAMMediaContentVtable* do
+  struct IAMMediaContent
     GUID = LibC::GUID.new(0xfa2aa8f4_u32, 0x8b62_u16, 0x11d0_u16, StaticArray[0xa5_u8, 0x20_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IAMMediaContentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMMediaContent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -13980,23 +14756,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMMediaContent2Vtable,
-    query_interface : Proc(IAMMediaContent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMMediaContent2*, UInt32),
-    release : Proc(IAMMediaContent2*, UInt32),
-    get_type_info_count : Proc(IAMMediaContent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMMediaContent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMMediaContent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMMediaContent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_MediaParameter : Proc(IAMMediaContent2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MediaParameterName : Proc(IAMMediaContent2*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_PlaylistCount : Proc(IAMMediaContent2*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMMediaContent2Vtable
+    getter query_interface : Proc(IAMMediaContent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMMediaContent2*, UInt32)
+    getter release : Proc(IAMMediaContent2*, UInt32)
+    getter get_type_info_count : Proc(IAMMediaContent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMMediaContent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMMediaContent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMMediaContent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_MediaParameter : Proc(IAMMediaContent2*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MediaParameterName : Proc(IAMMediaContent2*, Int32, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_PlaylistCount : Proc(IAMMediaContent2*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_MediaParameter, @get_MediaParameterName, @get_PlaylistCount)
+    end
+  end
 
   @[Extern]
-  record IAMMediaContent2, lpVtbl : IAMMediaContent2Vtable* do
+  struct IAMMediaContent2
     GUID = LibC::GUID.new(0xce8f78c1_u32, 0x74d9_u16, 0x11d2_u16, StaticArray[0xb0_u8, 0x9d_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0xa8_u8, 0x11_u8, 0x17_u8])
+    getter lpVtbl : IAMMediaContent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMMediaContent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14031,22 +14811,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMNetShowPrerollVtable,
-    query_interface : Proc(IAMNetShowPreroll*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMNetShowPreroll*, UInt32),
-    release : Proc(IAMNetShowPreroll*, UInt32),
-    get_type_info_count : Proc(IAMNetShowPreroll*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMNetShowPreroll*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMNetShowPreroll*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMNetShowPreroll*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Preroll : Proc(IAMNetShowPreroll*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Preroll : Proc(IAMNetShowPreroll*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAMNetShowPrerollVtable
+    getter query_interface : Proc(IAMNetShowPreroll*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMNetShowPreroll*, UInt32)
+    getter release : Proc(IAMNetShowPreroll*, UInt32)
+    getter get_type_info_count : Proc(IAMNetShowPreroll*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMNetShowPreroll*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMNetShowPreroll*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMNetShowPreroll*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Preroll : Proc(IAMNetShowPreroll*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Preroll : Proc(IAMNetShowPreroll*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_Preroll, @get_Preroll)
+    end
+  end
 
   @[Extern]
-  record IAMNetShowPreroll, lpVtbl : IAMNetShowPrerollVtable* do
+  struct IAMNetShowPreroll
     GUID = LibC::GUID.new(0xaae7e4e2_u32, 0x6388_u16, 0x11d1_u16, StaticArray[0x8d_u8, 0x93_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xc9_u8, 0xa2_u8, 0xb2_u8])
+    getter lpVtbl : IAMNetShowPrerollVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMNetShowPreroll*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14078,18 +14862,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDShowPluginVtable,
-    query_interface : Proc(IDShowPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDShowPlugin*, UInt32),
-    release : Proc(IDShowPlugin*, UInt32),
-    get_URL : Proc(IDShowPlugin*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UserAgent : Proc(IDShowPlugin*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IDShowPluginVtable
+    getter query_interface : Proc(IDShowPlugin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDShowPlugin*, UInt32)
+    getter release : Proc(IDShowPlugin*, UInt32)
+    getter get_URL : Proc(IDShowPlugin*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UserAgent : Proc(IDShowPlugin*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_URL, @get_UserAgent)
+    end
+  end
 
   @[Extern]
-  record IDShowPlugin, lpVtbl : IDShowPluginVtable* do
+  struct IDShowPlugin
     GUID = LibC::GUID.new(0x4746b7c8_u32, 0x700e_u16, 0x11d1_u16, StaticArray[0xbe_u8, 0xcc_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xe9_u8, 0x37_u8])
+    getter lpVtbl : IDShowPluginVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDShowPlugin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14109,24 +14897,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMDirectSoundVtable,
-    query_interface : Proc(IAMDirectSound*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMDirectSound*, UInt32),
-    release : Proc(IAMDirectSound*, UInt32),
-    get_direct_sound_interface : Proc(IAMDirectSound*, Void**, Win32cr::Foundation::HRESULT),
-    get_primary_buffer_interface : Proc(IAMDirectSound*, Void**, Win32cr::Foundation::HRESULT),
-    get_secondary_buffer_interface : Proc(IAMDirectSound*, Void**, Win32cr::Foundation::HRESULT),
-    release_direct_sound_interface : Proc(IAMDirectSound*, Void*, Win32cr::Foundation::HRESULT),
-    release_primary_buffer_interface : Proc(IAMDirectSound*, Void*, Win32cr::Foundation::HRESULT),
-    release_secondary_buffer_interface : Proc(IAMDirectSound*, Void*, Win32cr::Foundation::HRESULT),
-    set_focus_window : Proc(IAMDirectSound*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_focus_window : Proc(IAMDirectSound*, Win32cr::Foundation::HWND*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAMDirectSoundVtable
+    getter query_interface : Proc(IAMDirectSound*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMDirectSound*, UInt32)
+    getter release : Proc(IAMDirectSound*, UInt32)
+    getter get_direct_sound_interface : Proc(IAMDirectSound*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_primary_buffer_interface : Proc(IAMDirectSound*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_secondary_buffer_interface : Proc(IAMDirectSound*, Void**, Win32cr::Foundation::HRESULT)
+    getter release_direct_sound_interface : Proc(IAMDirectSound*, Void*, Win32cr::Foundation::HRESULT)
+    getter release_primary_buffer_interface : Proc(IAMDirectSound*, Void*, Win32cr::Foundation::HRESULT)
+    getter release_secondary_buffer_interface : Proc(IAMDirectSound*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_focus_window : Proc(IAMDirectSound*, Win32cr::Foundation::HWND, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_focus_window : Proc(IAMDirectSound*, Win32cr::Foundation::HWND*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_direct_sound_interface, @get_primary_buffer_interface, @get_secondary_buffer_interface, @release_direct_sound_interface, @release_primary_buffer_interface, @release_secondary_buffer_interface, @set_focus_window, @get_focus_window)
+    end
+  end
 
   @[Extern]
-  record IAMDirectSound, lpVtbl : IAMDirectSoundVtable* do
+  struct IAMDirectSound
     GUID = LibC::GUID.new(0x546f4260_u32, 0xd53e_u16, 0x11cf_u16, StaticArray[0xb3_u8, 0xf0_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x37_u8, 0x61_u8, 0xc5_u8])
+    getter lpVtbl : IAMDirectSoundVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMDirectSound*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14164,29 +14956,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMLine21DecoderVtable,
-    query_interface : Proc(IAMLine21Decoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMLine21Decoder*, UInt32),
-    release : Proc(IAMLine21Decoder*, UInt32),
-    get_decoder_level : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCLEVEL*, Win32cr::Foundation::HRESULT),
-    get_current_service : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCSERVICE*, Win32cr::Foundation::HRESULT),
-    set_current_service : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCSERVICE, Win32cr::Foundation::HRESULT),
-    get_service_state : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCSTATE*, Win32cr::Foundation::HRESULT),
-    set_service_state : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCSTATE, Win32cr::Foundation::HRESULT),
-    get_output_format : Proc(IAMLine21Decoder*, Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, Win32cr::Foundation::HRESULT),
-    set_output_format : Proc(IAMLine21Decoder*, Win32cr::Graphics::Gdi::BITMAPINFO*, Win32cr::Foundation::HRESULT),
-    get_background_color : Proc(IAMLine21Decoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_background_color : Proc(IAMLine21Decoder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_redraw_always : Proc(IAMLine21Decoder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_redraw_always : Proc(IAMLine21Decoder*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_draw_background_mode : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_DRAWBGMODE*, Win32cr::Foundation::HRESULT),
-    set_draw_background_mode : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_DRAWBGMODE, Win32cr::Foundation::HRESULT)
-
+  struct IAMLine21DecoderVtable
+    getter query_interface : Proc(IAMLine21Decoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMLine21Decoder*, UInt32)
+    getter release : Proc(IAMLine21Decoder*, UInt32)
+    getter get_decoder_level : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCLEVEL*, Win32cr::Foundation::HRESULT)
+    getter get_current_service : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCSERVICE*, Win32cr::Foundation::HRESULT)
+    getter set_current_service : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCSERVICE, Win32cr::Foundation::HRESULT)
+    getter get_service_state : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCSTATE*, Win32cr::Foundation::HRESULT)
+    getter set_service_state : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_CCSTATE, Win32cr::Foundation::HRESULT)
+    getter get_output_format : Proc(IAMLine21Decoder*, Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter set_output_format : Proc(IAMLine21Decoder*, Win32cr::Graphics::Gdi::BITMAPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_background_color : Proc(IAMLine21Decoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_background_color : Proc(IAMLine21Decoder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_redraw_always : Proc(IAMLine21Decoder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_redraw_always : Proc(IAMLine21Decoder*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_draw_background_mode : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_DRAWBGMODE*, Win32cr::Foundation::HRESULT)
+    getter set_draw_background_mode : Proc(IAMLine21Decoder*, Win32cr::Media::DirectShow::AM_LINE21_DRAWBGMODE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_decoder_level, @get_current_service, @set_current_service, @get_service_state, @set_service_state, @get_output_format, @set_output_format, @get_background_color, @set_background_color, @get_redraw_always, @set_redraw_always, @get_draw_background_mode, @set_draw_background_mode)
+    end
+  end
 
   @[Extern]
-  record IAMLine21Decoder, lpVtbl : IAMLine21DecoderVtable* do
+  struct IAMLine21Decoder
     GUID = LibC::GUID.new(0x6e8d4a21_u32, 0x310c_u16, 0x11d0_u16, StaticArray[0xb7_u8, 0x9a_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x37_u8, 0x67_u8, 0xa7_u8])
+    getter lpVtbl : IAMLine21DecoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMLine21Decoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14239,19 +15035,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMParseVtable,
-    query_interface : Proc(IAMParse*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMParse*, UInt32),
-    release : Proc(IAMParse*, UInt32),
-    get_parse_time : Proc(IAMParse*, Int64*, Win32cr::Foundation::HRESULT),
-    set_parse_time : Proc(IAMParse*, Int64, Win32cr::Foundation::HRESULT),
-    flush : Proc(IAMParse*, Win32cr::Foundation::HRESULT)
-
+  struct IAMParseVtable
+    getter query_interface : Proc(IAMParse*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMParse*, UInt32)
+    getter release : Proc(IAMParse*, UInt32)
+    getter get_parse_time : Proc(IAMParse*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_parse_time : Proc(IAMParse*, Int64, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(IAMParse*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_parse_time, @set_parse_time, @flush)
+    end
+  end
 
   @[Extern]
-  record IAMParse, lpVtbl : IAMParseVtable* do
+  struct IAMParse
     GUID = LibC::GUID.new(0xc47a3420_u32, 0x5c_u16, 0x11d2_u16, StaticArray[0x90_u8, 0x38_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x69_u8, 0x72_u8, 0x98_u8])
+    getter lpVtbl : IAMParseVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMParse*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14274,23 +15074,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMCollectionVtable,
-    query_interface : Proc(IAMCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMCollection*, UInt32),
-    release : Proc(IAMCollection*, UInt32),
-    get_type_info_count : Proc(IAMCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAMCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    item : Proc(IAMCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IAMCollection*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAMCollectionVtable
+    getter query_interface : Proc(IAMCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMCollection*, UInt32)
+    getter release : Proc(IAMCollection*, UInt32)
+    getter get_type_info_count : Proc(IAMCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAMCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter item : Proc(IAMCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IAMCollection*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Count, @item, @get__NewEnum)
+    end
+  end
 
   @[Extern]
-  record IAMCollection, lpVtbl : IAMCollectionVtable* do
+  struct IAMCollection
     GUID = LibC::GUID.new(0x56a868b9_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IAMCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14325,29 +15129,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaControlVtable,
-    query_interface : Proc(IMediaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaControl*, UInt32),
-    release : Proc(IMediaControl*, UInt32),
-    get_type_info_count : Proc(IMediaControl*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMediaControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMediaControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMediaControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    run : Proc(IMediaControl*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IMediaControl*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IMediaControl*, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IMediaControl*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    render_file : Proc(IMediaControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_source_filter : Proc(IMediaControl*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_FilterCollection : Proc(IMediaControl*, Void**, Win32cr::Foundation::HRESULT),
-    get_RegFilterCollection : Proc(IMediaControl*, Void**, Win32cr::Foundation::HRESULT),
-    stop_when_ready : Proc(IMediaControl*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaControlVtable
+    getter query_interface : Proc(IMediaControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaControl*, UInt32)
+    getter release : Proc(IMediaControl*, UInt32)
+    getter get_type_info_count : Proc(IMediaControl*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMediaControl*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMediaControl*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMediaControl*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IMediaControl*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IMediaControl*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IMediaControl*, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IMediaControl*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter render_file : Proc(IMediaControl*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_source_filter : Proc(IMediaControl*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_FilterCollection : Proc(IMediaControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RegFilterCollection : Proc(IMediaControl*, Void**, Win32cr::Foundation::HRESULT)
+    getter stop_when_ready : Proc(IMediaControl*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @run, @pause, @stop, @get_state, @render_file, @add_source_filter, @get_FilterCollection, @get_RegFilterCollection, @stop_when_ready)
+    end
+  end
 
   @[Extern]
-  record IMediaControl, lpVtbl : IMediaControlVtable* do
+  struct IMediaControl
     GUID = LibC::GUID.new(0x56a868b1_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMediaControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14400,26 +15208,30 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaEventVtable,
-    query_interface : Proc(IMediaEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaEvent*, UInt32),
-    release : Proc(IMediaEvent*, UInt32),
-    get_type_info_count : Proc(IMediaEvent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMediaEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMediaEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMediaEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_handle : Proc(IMediaEvent*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event : Proc(IMediaEvent*, Int32*, LibC::IntPtrT*, LibC::IntPtrT*, Int32, Win32cr::Foundation::HRESULT),
-    wait_for_completion : Proc(IMediaEvent*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    cancel_default_handling : Proc(IMediaEvent*, Int32, Win32cr::Foundation::HRESULT),
-    restore_default_handling : Proc(IMediaEvent*, Int32, Win32cr::Foundation::HRESULT),
-    free_event_params : Proc(IMediaEvent*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IMediaEventVtable
+    getter query_interface : Proc(IMediaEvent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaEvent*, UInt32)
+    getter release : Proc(IMediaEvent*, UInt32)
+    getter get_type_info_count : Proc(IMediaEvent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMediaEvent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMediaEvent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMediaEvent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_handle : Proc(IMediaEvent*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event : Proc(IMediaEvent*, Int32*, LibC::IntPtrT*, LibC::IntPtrT*, Int32, Win32cr::Foundation::HRESULT)
+    getter wait_for_completion : Proc(IMediaEvent*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter cancel_default_handling : Proc(IMediaEvent*, Int32, Win32cr::Foundation::HRESULT)
+    getter restore_default_handling : Proc(IMediaEvent*, Int32, Win32cr::Foundation::HRESULT)
+    getter free_event_params : Proc(IMediaEvent*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_event_handle, @get_event, @wait_for_completion, @cancel_default_handling, @restore_default_handling, @free_event_params)
+    end
+  end
 
   @[Extern]
-  record IMediaEvent, lpVtbl : IMediaEventVtable* do
+  struct IMediaEvent
     GUID = LibC::GUID.new(0x56a868b6_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMediaEventVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaEvent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14463,29 +15275,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaEventExVtable,
-    query_interface : Proc(IMediaEventEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaEventEx*, UInt32),
-    release : Proc(IMediaEventEx*, UInt32),
-    get_type_info_count : Proc(IMediaEventEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMediaEventEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMediaEventEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMediaEventEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_event_handle : Proc(IMediaEventEx*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_event : Proc(IMediaEventEx*, Int32*, LibC::IntPtrT*, LibC::IntPtrT*, Int32, Win32cr::Foundation::HRESULT),
-    wait_for_completion : Proc(IMediaEventEx*, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    cancel_default_handling : Proc(IMediaEventEx*, Int32, Win32cr::Foundation::HRESULT),
-    restore_default_handling : Proc(IMediaEventEx*, Int32, Win32cr::Foundation::HRESULT),
-    free_event_params : Proc(IMediaEventEx*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    set_notify_window : Proc(IMediaEventEx*, LibC::IntPtrT, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    set_notify_flags : Proc(IMediaEventEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_notify_flags : Proc(IMediaEventEx*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaEventExVtable
+    getter query_interface : Proc(IMediaEventEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaEventEx*, UInt32)
+    getter release : Proc(IMediaEventEx*, UInt32)
+    getter get_type_info_count : Proc(IMediaEventEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMediaEventEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMediaEventEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMediaEventEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_event_handle : Proc(IMediaEventEx*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_event : Proc(IMediaEventEx*, Int32*, LibC::IntPtrT*, LibC::IntPtrT*, Int32, Win32cr::Foundation::HRESULT)
+    getter wait_for_completion : Proc(IMediaEventEx*, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter cancel_default_handling : Proc(IMediaEventEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter restore_default_handling : Proc(IMediaEventEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter free_event_params : Proc(IMediaEventEx*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_notify_window : Proc(IMediaEventEx*, LibC::IntPtrT, Int32, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_notify_flags : Proc(IMediaEventEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_notify_flags : Proc(IMediaEventEx*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_event_handle, @get_event, @wait_for_completion, @cancel_default_handling, @restore_default_handling, @free_event_params, @set_notify_window, @set_notify_flags, @get_notify_flags)
+    end
+  end
 
   @[Extern]
-  record IMediaEventEx, lpVtbl : IMediaEventExVtable* do
+  struct IMediaEventEx
     GUID = LibC::GUID.new(0x56a868c0_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMediaEventExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaEventEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14538,31 +15354,35 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaPositionVtable,
-    query_interface : Proc(IMediaPosition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaPosition*, UInt32),
-    release : Proc(IMediaPosition*, UInt32),
-    get_type_info_count : Proc(IMediaPosition*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMediaPosition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMediaPosition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMediaPosition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Duration : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT),
-    put_CurrentPosition : Proc(IMediaPosition*, Float64, Win32cr::Foundation::HRESULT),
-    get_CurrentPosition : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT),
-    get_StopTime : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT),
-    put_StopTime : Proc(IMediaPosition*, Float64, Win32cr::Foundation::HRESULT),
-    get_PrerollTime : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT),
-    put_PrerollTime : Proc(IMediaPosition*, Float64, Win32cr::Foundation::HRESULT),
-    put_Rate : Proc(IMediaPosition*, Float64, Win32cr::Foundation::HRESULT),
-    get_Rate : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT),
-    can_seek_forward : Proc(IMediaPosition*, Int32*, Win32cr::Foundation::HRESULT),
-    can_seek_backward : Proc(IMediaPosition*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaPositionVtable
+    getter query_interface : Proc(IMediaPosition*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaPosition*, UInt32)
+    getter release : Proc(IMediaPosition*, UInt32)
+    getter get_type_info_count : Proc(IMediaPosition*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMediaPosition*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMediaPosition*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMediaPosition*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Duration : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_CurrentPosition : Proc(IMediaPosition*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_CurrentPosition : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_StopTime : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_StopTime : Proc(IMediaPosition*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_PrerollTime : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT)
+    getter put_PrerollTime : Proc(IMediaPosition*, Float64, Win32cr::Foundation::HRESULT)
+    getter put_Rate : Proc(IMediaPosition*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_Rate : Proc(IMediaPosition*, Float64*, Win32cr::Foundation::HRESULT)
+    getter can_seek_forward : Proc(IMediaPosition*, Int32*, Win32cr::Foundation::HRESULT)
+    getter can_seek_backward : Proc(IMediaPosition*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Duration, @put_CurrentPosition, @get_CurrentPosition, @get_StopTime, @put_StopTime, @get_PrerollTime, @put_PrerollTime, @put_Rate, @get_Rate, @can_seek_forward, @can_seek_backward)
+    end
+  end
 
   @[Extern]
-  record IMediaPosition, lpVtbl : IMediaPositionVtable* do
+  struct IMediaPosition
     GUID = LibC::GUID.new(0x56a868b2_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMediaPositionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaPosition*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14621,24 +15441,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBasicAudioVtable,
-    query_interface : Proc(IBasicAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBasicAudio*, UInt32),
-    release : Proc(IBasicAudio*, UInt32),
-    get_type_info_count : Proc(IBasicAudio*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBasicAudio*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBasicAudio*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBasicAudio*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Volume : Proc(IBasicAudio*, Int32, Win32cr::Foundation::HRESULT),
-    get_Volume : Proc(IBasicAudio*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Balance : Proc(IBasicAudio*, Int32, Win32cr::Foundation::HRESULT),
-    get_Balance : Proc(IBasicAudio*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IBasicAudioVtable
+    getter query_interface : Proc(IBasicAudio*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBasicAudio*, UInt32)
+    getter release : Proc(IBasicAudio*, UInt32)
+    getter get_type_info_count : Proc(IBasicAudio*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBasicAudio*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBasicAudio*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBasicAudio*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Volume : Proc(IBasicAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Volume : Proc(IBasicAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Balance : Proc(IBasicAudio*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Balance : Proc(IBasicAudio*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_Volume, @get_Volume, @put_Balance, @get_Balance)
+    end
+  end
 
   @[Extern]
-  record IBasicAudio, lpVtbl : IBasicAudioVtable* do
+  struct IBasicAudio
     GUID = LibC::GUID.new(0x56a868b3_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IBasicAudioVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBasicAudio*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14676,59 +15500,63 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVideoWindowVtable,
-    query_interface : Proc(IVideoWindow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVideoWindow*, UInt32),
-    release : Proc(IVideoWindow*, UInt32),
-    get_type_info_count : Proc(IVideoWindow*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IVideoWindow*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IVideoWindow*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IVideoWindow*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Caption : Proc(IVideoWindow*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_Caption : Proc(IVideoWindow*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_WindowStyle : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_WindowStyle : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_WindowStyleEx : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_WindowStyleEx : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_AutoShow : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_AutoShow : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_WindowState : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_WindowState : Proc(IVideoWindow*, Win32cr::UI::WindowsAndMessaging::SHOW_WINDOW_CMD*, Win32cr::Foundation::HRESULT),
-    put_BackgroundPalette : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_BackgroundPalette : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Visible : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_Visible : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Left : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_Left : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Width : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Top : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_Top : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Height : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_Height : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Owner : Proc(IVideoWindow*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_Owner : Proc(IVideoWindow*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    put_MessageDrain : Proc(IVideoWindow*, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    get_MessageDrain : Proc(IVideoWindow*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT),
-    get_BorderColor : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BorderColor : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    get_FullScreenMode : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FullScreenMode : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    set_window_foreground : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT),
-    notify_owner_message : Proc(IVideoWindow*, LibC::IntPtrT, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT),
-    set_window_position : Proc(IVideoWindow*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_window_position : Proc(IVideoWindow*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_min_ideal_image_size : Proc(IVideoWindow*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_max_ideal_image_size : Proc(IVideoWindow*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_restore_position : Proc(IVideoWindow*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    hide_cursor : Proc(IVideoWindow*, Win32cr::Media::DirectShow::OA_BOOL, Win32cr::Foundation::HRESULT),
-    is_cursor_hidden : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IVideoWindowVtable
+    getter query_interface : Proc(IVideoWindow*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVideoWindow*, UInt32)
+    getter release : Proc(IVideoWindow*, UInt32)
+    getter get_type_info_count : Proc(IVideoWindow*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IVideoWindow*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IVideoWindow*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IVideoWindow*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Caption : Proc(IVideoWindow*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_Caption : Proc(IVideoWindow*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_WindowStyle : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_WindowStyle : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_WindowStyleEx : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_WindowStyleEx : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_AutoShow : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_AutoShow : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_WindowState : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_WindowState : Proc(IVideoWindow*, Win32cr::UI::WindowsAndMessaging::SHOW_WINDOW_CMD*, Win32cr::Foundation::HRESULT)
+    getter put_BackgroundPalette : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_BackgroundPalette : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Visible : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Visible : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Left : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Left : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Width : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Top : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Top : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Height : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Height : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Owner : Proc(IVideoWindow*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_Owner : Proc(IVideoWindow*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter put_MessageDrain : Proc(IVideoWindow*, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_MessageDrain : Proc(IVideoWindow*, LibC::IntPtrT*, Win32cr::Foundation::HRESULT)
+    getter get_BorderColor : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BorderColor : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_FullScreenMode : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FullScreenMode : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_window_foreground : Proc(IVideoWindow*, Int32, Win32cr::Foundation::HRESULT)
+    getter notify_owner_message : Proc(IVideoWindow*, LibC::IntPtrT, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_window_position : Proc(IVideoWindow*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_window_position : Proc(IVideoWindow*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_min_ideal_image_size : Proc(IVideoWindow*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_max_ideal_image_size : Proc(IVideoWindow*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_restore_position : Proc(IVideoWindow*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter hide_cursor : Proc(IVideoWindow*, Win32cr::Media::DirectShow::OA_BOOL, Win32cr::Foundation::HRESULT)
+    getter is_cursor_hidden : Proc(IVideoWindow*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @put_Caption, @get_Caption, @put_WindowStyle, @get_WindowStyle, @put_WindowStyleEx, @get_WindowStyleEx, @put_AutoShow, @get_AutoShow, @put_WindowState, @get_WindowState, @put_BackgroundPalette, @get_BackgroundPalette, @put_Visible, @get_Visible, @put_Left, @get_Left, @put_Width, @get_Width, @put_Top, @get_Top, @put_Height, @get_Height, @put_Owner, @get_Owner, @put_MessageDrain, @get_MessageDrain, @get_BorderColor, @put_BorderColor, @get_FullScreenMode, @put_FullScreenMode, @set_window_foreground, @notify_owner_message, @set_window_position, @get_window_position, @get_min_ideal_image_size, @get_max_ideal_image_size, @get_restore_position, @hide_cursor, @is_cursor_hidden)
+    end
+  end
 
   @[Extern]
-  record IVideoWindow, lpVtbl : IVideoWindowVtable* do
+  struct IVideoWindow
     GUID = LibC::GUID.new(0x56a868b4_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IVideoWindowVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVideoWindow*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -14871,52 +15699,56 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBasicVideoVtable,
-    query_interface : Proc(IBasicVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBasicVideo*, UInt32),
-    release : Proc(IBasicVideo*, UInt32),
-    get_type_info_count : Proc(IBasicVideo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBasicVideo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBasicVideo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBasicVideo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AvgTimePerFrame : Proc(IBasicVideo*, Float64*, Win32cr::Foundation::HRESULT),
-    get_BitRate : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BitErrorRate : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VideoWidth : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VideoHeight : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SourceLeft : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceLeft : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SourceWidth : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceWidth : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SourceTop : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceTop : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SourceHeight : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceHeight : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DestinationLeft : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_DestinationLeft : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DestinationWidth : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_DestinationWidth : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DestinationTop : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_DestinationTop : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DestinationHeight : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_DestinationHeight : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    set_source_position : Proc(IBasicVideo*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_source_position : Proc(IBasicVideo*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_default_source_position : Proc(IBasicVideo*, Win32cr::Foundation::HRESULT),
-    set_destination_position : Proc(IBasicVideo*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_destination_position : Proc(IBasicVideo*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_default_destination_position : Proc(IBasicVideo*, Win32cr::Foundation::HRESULT),
-    get_video_size : Proc(IBasicVideo*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_video_palette_entries : Proc(IBasicVideo*, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_current_image : Proc(IBasicVideo*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    is_using_default_source : Proc(IBasicVideo*, Win32cr::Foundation::HRESULT),
-    is_using_default_destination : Proc(IBasicVideo*, Win32cr::Foundation::HRESULT)
-
+  struct IBasicVideoVtable
+    getter query_interface : Proc(IBasicVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBasicVideo*, UInt32)
+    getter release : Proc(IBasicVideo*, UInt32)
+    getter get_type_info_count : Proc(IBasicVideo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBasicVideo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBasicVideo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBasicVideo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AvgTimePerFrame : Proc(IBasicVideo*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_BitRate : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BitErrorRate : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VideoWidth : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VideoHeight : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceLeft : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceLeft : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceWidth : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceWidth : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceTop : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceTop : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceHeight : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceHeight : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationLeft : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DestinationLeft : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationWidth : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DestinationWidth : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationTop : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DestinationTop : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationHeight : Proc(IBasicVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DestinationHeight : Proc(IBasicVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_source_position : Proc(IBasicVideo*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_source_position : Proc(IBasicVideo*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_default_source_position : Proc(IBasicVideo*, Win32cr::Foundation::HRESULT)
+    getter set_destination_position : Proc(IBasicVideo*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_destination_position : Proc(IBasicVideo*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_default_destination_position : Proc(IBasicVideo*, Win32cr::Foundation::HRESULT)
+    getter get_video_size : Proc(IBasicVideo*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_video_palette_entries : Proc(IBasicVideo*, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_current_image : Proc(IBasicVideo*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_using_default_source : Proc(IBasicVideo*, Win32cr::Foundation::HRESULT)
+    getter is_using_default_destination : Proc(IBasicVideo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AvgTimePerFrame, @get_BitRate, @get_BitErrorRate, @get_VideoWidth, @get_VideoHeight, @put_SourceLeft, @get_SourceLeft, @put_SourceWidth, @get_SourceWidth, @put_SourceTop, @get_SourceTop, @put_SourceHeight, @get_SourceHeight, @put_DestinationLeft, @get_DestinationLeft, @put_DestinationWidth, @get_DestinationWidth, @put_DestinationTop, @get_DestinationTop, @put_DestinationHeight, @get_DestinationHeight, @set_source_position, @get_source_position, @set_default_source_position, @set_destination_position, @get_destination_position, @set_default_destination_position, @get_video_size, @get_video_palette_entries, @get_current_image, @is_using_default_source, @is_using_default_destination)
+    end
+  end
 
   @[Extern]
-  record IBasicVideo, lpVtbl : IBasicVideoVtable* do
+  struct IBasicVideo
     GUID = LibC::GUID.new(0x56a868b5_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IBasicVideoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBasicVideo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15038,53 +15870,57 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBasicVideo2Vtable,
-    query_interface : Proc(IBasicVideo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBasicVideo2*, UInt32),
-    release : Proc(IBasicVideo2*, UInt32),
-    get_type_info_count : Proc(IBasicVideo2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IBasicVideo2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IBasicVideo2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IBasicVideo2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AvgTimePerFrame : Proc(IBasicVideo2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_BitRate : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_BitErrorRate : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VideoWidth : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_VideoHeight : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SourceLeft : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceLeft : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SourceWidth : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceWidth : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SourceTop : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceTop : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_SourceHeight : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_SourceHeight : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DestinationLeft : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_DestinationLeft : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DestinationWidth : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_DestinationWidth : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DestinationTop : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_DestinationTop : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DestinationHeight : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT),
-    get_DestinationHeight : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT),
-    set_source_position : Proc(IBasicVideo2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_source_position : Proc(IBasicVideo2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_default_source_position : Proc(IBasicVideo2*, Win32cr::Foundation::HRESULT),
-    set_destination_position : Proc(IBasicVideo2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_destination_position : Proc(IBasicVideo2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_default_destination_position : Proc(IBasicVideo2*, Win32cr::Foundation::HRESULT),
-    get_video_size : Proc(IBasicVideo2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_video_palette_entries : Proc(IBasicVideo2*, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_current_image : Proc(IBasicVideo2*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    is_using_default_source : Proc(IBasicVideo2*, Win32cr::Foundation::HRESULT),
-    is_using_default_destination : Proc(IBasicVideo2*, Win32cr::Foundation::HRESULT),
-    get_preferred_aspect_ratio : Proc(IBasicVideo2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IBasicVideo2Vtable
+    getter query_interface : Proc(IBasicVideo2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBasicVideo2*, UInt32)
+    getter release : Proc(IBasicVideo2*, UInt32)
+    getter get_type_info_count : Proc(IBasicVideo2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IBasicVideo2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IBasicVideo2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IBasicVideo2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AvgTimePerFrame : Proc(IBasicVideo2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_BitRate : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_BitErrorRate : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VideoWidth : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_VideoHeight : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceLeft : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceLeft : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceWidth : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceWidth : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceTop : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceTop : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceHeight : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_SourceHeight : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationLeft : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DestinationLeft : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationWidth : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DestinationWidth : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationTop : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DestinationTop : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DestinationHeight : Proc(IBasicVideo2*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_DestinationHeight : Proc(IBasicVideo2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_source_position : Proc(IBasicVideo2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_source_position : Proc(IBasicVideo2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_default_source_position : Proc(IBasicVideo2*, Win32cr::Foundation::HRESULT)
+    getter set_destination_position : Proc(IBasicVideo2*, Int32, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_destination_position : Proc(IBasicVideo2*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_default_destination_position : Proc(IBasicVideo2*, Win32cr::Foundation::HRESULT)
+    getter get_video_size : Proc(IBasicVideo2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_video_palette_entries : Proc(IBasicVideo2*, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_current_image : Proc(IBasicVideo2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_using_default_source : Proc(IBasicVideo2*, Win32cr::Foundation::HRESULT)
+    getter is_using_default_destination : Proc(IBasicVideo2*, Win32cr::Foundation::HRESULT)
+    getter get_preferred_aspect_ratio : Proc(IBasicVideo2*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AvgTimePerFrame, @get_BitRate, @get_BitErrorRate, @get_VideoWidth, @get_VideoHeight, @put_SourceLeft, @get_SourceLeft, @put_SourceWidth, @get_SourceWidth, @put_SourceTop, @get_SourceTop, @put_SourceHeight, @get_SourceHeight, @put_DestinationLeft, @get_DestinationLeft, @put_DestinationWidth, @get_DestinationWidth, @put_DestinationTop, @get_DestinationTop, @put_DestinationHeight, @get_DestinationHeight, @set_source_position, @get_source_position, @set_default_source_position, @set_destination_position, @get_destination_position, @set_default_destination_position, @get_video_size, @get_video_palette_entries, @get_current_image, @is_using_default_source, @is_using_default_destination, @get_preferred_aspect_ratio)
+    end
+  end
 
   @[Extern]
-  record IBasicVideo2, lpVtbl : IBasicVideo2Vtable* do
+  struct IBasicVideo2
     GUID = LibC::GUID.new(0x329bb360_u32, 0xf6ea_u16, 0x11d1_u16, StaticArray[0x90_u8, 0x38_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x69_u8, 0x72_u8, 0x98_u8])
+    getter lpVtbl : IBasicVideo2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBasicVideo2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15209,20 +16045,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDeferredCommandVtable,
-    query_interface : Proc(IDeferredCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDeferredCommand*, UInt32),
-    release : Proc(IDeferredCommand*, UInt32),
-    cancel : Proc(IDeferredCommand*, Win32cr::Foundation::HRESULT),
-    confidence : Proc(IDeferredCommand*, Int32*, Win32cr::Foundation::HRESULT),
-    postpone : Proc(IDeferredCommand*, Float64, Win32cr::Foundation::HRESULT),
-    get_h_result : Proc(IDeferredCommand*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
-
+  struct IDeferredCommandVtable
+    getter query_interface : Proc(IDeferredCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDeferredCommand*, UInt32)
+    getter release : Proc(IDeferredCommand*, UInt32)
+    getter cancel : Proc(IDeferredCommand*, Win32cr::Foundation::HRESULT)
+    getter confidence : Proc(IDeferredCommand*, Int32*, Win32cr::Foundation::HRESULT)
+    getter postpone : Proc(IDeferredCommand*, Float64, Win32cr::Foundation::HRESULT)
+    getter get_h_result : Proc(IDeferredCommand*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cancel, @confidence, @postpone, @get_h_result)
+    end
+  end
 
   @[Extern]
-  record IDeferredCommand, lpVtbl : IDeferredCommandVtable* do
+  struct IDeferredCommand
     GUID = LibC::GUID.new(0x56a868b8_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IDeferredCommandVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDeferredCommand*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15248,18 +16088,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IQueueCommandVtable,
-    query_interface : Proc(IQueueCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IQueueCommand*, UInt32),
-    release : Proc(IQueueCommand*, UInt32),
-    invoke_at_stream_time : Proc(IQueueCommand*, Void**, Float64, LibC::GUID*, Int32, Int16, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Int16*, Win32cr::Foundation::HRESULT),
-    invoke_at_presentation_time : Proc(IQueueCommand*, Void**, Float64, LibC::GUID*, Int32, Int16, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Int16*, Win32cr::Foundation::HRESULT)
-
+  struct IQueueCommandVtable
+    getter query_interface : Proc(IQueueCommand*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IQueueCommand*, UInt32)
+    getter release : Proc(IQueueCommand*, UInt32)
+    getter invoke_at_stream_time : Proc(IQueueCommand*, Void**, Float64, LibC::GUID*, Int32, Int16, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Int16*, Win32cr::Foundation::HRESULT)
+    getter invoke_at_presentation_time : Proc(IQueueCommand*, Void**, Float64, LibC::GUID*, Int32, Int16, Int32, Win32cr::System::Variant::VARIANT*, Win32cr::System::Variant::VARIANT*, Int16*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke_at_stream_time, @invoke_at_presentation_time)
+    end
+  end
 
   @[Extern]
-  record IQueueCommand, lpVtbl : IQueueCommandVtable* do
+  struct IQueueCommand
     GUID = LibC::GUID.new(0x56a868b7_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IQueueCommandVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IQueueCommand*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15279,28 +16123,32 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFilterInfoVtable,
-    query_interface : Proc(IFilterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFilterInfo*, UInt32),
-    release : Proc(IFilterInfo*, UInt32),
-    get_type_info_count : Proc(IFilterInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IFilterInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IFilterInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IFilterInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    find_pin : Proc(IFilterInfo*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IFilterInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_VendorInfo : Proc(IFilterInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Filter : Proc(IFilterInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_Pins : Proc(IFilterInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsFileSource : Proc(IFilterInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Filename : Proc(IFilterInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Filename : Proc(IFilterInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IFilterInfoVtable
+    getter query_interface : Proc(IFilterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFilterInfo*, UInt32)
+    getter release : Proc(IFilterInfo*, UInt32)
+    getter get_type_info_count : Proc(IFilterInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IFilterInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IFilterInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IFilterInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter find_pin : Proc(IFilterInfo*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IFilterInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_VendorInfo : Proc(IFilterInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Filter : Proc(IFilterInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Pins : Proc(IFilterInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsFileSource : Proc(IFilterInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Filename : Proc(IFilterInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Filename : Proc(IFilterInfo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @find_pin, @get_Name, @get_VendorInfo, @get_Filter, @get_Pins, @get_IsFileSource, @get_Filename, @put_Filename)
+    end
+  end
 
   @[Extern]
-  record IFilterInfo, lpVtbl : IFilterInfoVtable* do
+  struct IFilterInfo
     GUID = LibC::GUID.new(0x56a868ba_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IFilterInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFilterInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15350,22 +16198,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IRegFilterInfoVtable,
-    query_interface : Proc(IRegFilterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IRegFilterInfo*, UInt32),
-    release : Proc(IRegFilterInfo*, UInt32),
-    get_type_info_count : Proc(IRegFilterInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IRegFilterInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IRegFilterInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IRegFilterInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IRegFilterInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    filter : Proc(IRegFilterInfo*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IRegFilterInfoVtable
+    getter query_interface : Proc(IRegFilterInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IRegFilterInfo*, UInt32)
+    getter release : Proc(IRegFilterInfo*, UInt32)
+    getter get_type_info_count : Proc(IRegFilterInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IRegFilterInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IRegFilterInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IRegFilterInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IRegFilterInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter filter : Proc(IRegFilterInfo*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @filter)
+    end
+  end
 
   @[Extern]
-  record IRegFilterInfo, lpVtbl : IRegFilterInfoVtable* do
+  struct IRegFilterInfo
     GUID = LibC::GUID.new(0x56a868bb_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IRegFilterInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IRegFilterInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15397,22 +16249,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaTypeInfoVtable,
-    query_interface : Proc(IMediaTypeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaTypeInfo*, UInt32),
-    release : Proc(IMediaTypeInfo*, UInt32),
-    get_type_info_count : Proc(IMediaTypeInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IMediaTypeInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IMediaTypeInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IMediaTypeInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IMediaTypeInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Subtype : Proc(IMediaTypeInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaTypeInfoVtable
+    getter query_interface : Proc(IMediaTypeInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaTypeInfo*, UInt32)
+    getter release : Proc(IMediaTypeInfo*, UInt32)
+    getter get_type_info_count : Proc(IMediaTypeInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IMediaTypeInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IMediaTypeInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IMediaTypeInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IMediaTypeInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Subtype : Proc(IMediaTypeInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Type, @get_Subtype)
+    end
+  end
 
   @[Extern]
-  record IMediaTypeInfo, lpVtbl : IMediaTypeInfoVtable* do
+  struct IMediaTypeInfo
     GUID = LibC::GUID.new(0x56a868bc_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IMediaTypeInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaTypeInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15444,33 +16300,37 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IPinInfoVtable,
-    query_interface : Proc(IPinInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IPinInfo*, UInt32),
-    release : Proc(IPinInfo*, UInt32),
-    get_type_info_count : Proc(IPinInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IPinInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IPinInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IPinInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Pin : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_ConnectedTo : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_ConnectionMediaType : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_FilterInfo : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IPinInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Direction : Proc(IPinInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PinID : Proc(IPinInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_MediaTypes : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT),
-    connect : Proc(IPinInfo*, Void*, Win32cr::Foundation::HRESULT),
-    connect_direct : Proc(IPinInfo*, Void*, Win32cr::Foundation::HRESULT),
-    connect_with_type : Proc(IPinInfo*, Void*, Void*, Win32cr::Foundation::HRESULT),
-    disconnect : Proc(IPinInfo*, Win32cr::Foundation::HRESULT),
-    render : Proc(IPinInfo*, Win32cr::Foundation::HRESULT)
-
+  struct IPinInfoVtable
+    getter query_interface : Proc(IPinInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IPinInfo*, UInt32)
+    getter release : Proc(IPinInfo*, UInt32)
+    getter get_type_info_count : Proc(IPinInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IPinInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IPinInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IPinInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Pin : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ConnectedTo : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ConnectionMediaType : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_FilterInfo : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IPinInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Direction : Proc(IPinInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PinID : Proc(IPinInfo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_MediaTypes : Proc(IPinInfo*, Void**, Win32cr::Foundation::HRESULT)
+    getter connect : Proc(IPinInfo*, Void*, Win32cr::Foundation::HRESULT)
+    getter connect_direct : Proc(IPinInfo*, Void*, Win32cr::Foundation::HRESULT)
+    getter connect_with_type : Proc(IPinInfo*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter disconnect : Proc(IPinInfo*, Win32cr::Foundation::HRESULT)
+    getter render : Proc(IPinInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Pin, @get_ConnectedTo, @get_ConnectionMediaType, @get_FilterInfo, @get_Name, @get_Direction, @get_PinID, @get_MediaTypes, @connect, @connect_direct, @connect_with_type, @disconnect, @render)
+    end
+  end
 
   @[Extern]
-  record IPinInfo, lpVtbl : IPinInfoVtable* do
+  struct IPinInfo
     GUID = LibC::GUID.new(0x56a868bd_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IPinInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IPinInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15535,26 +16395,30 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMStatsVtable,
-    query_interface : Proc(IAMStats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMStats*, UInt32),
-    release : Proc(IAMStats*, UInt32),
-    get_type_info_count : Proc(IAMStats*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAMStats*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAMStats*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAMStats*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IAMStats*, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IAMStats*, Int32*, Win32cr::Foundation::HRESULT),
-    get_value_by_index : Proc(IAMStats*, Int32, Win32cr::Foundation::BSTR*, Int32*, Float64*, Float64*, Float64*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    get_value_by_name : Proc(IAMStats*, Win32cr::Foundation::BSTR, Int32*, Int32*, Float64*, Float64*, Float64*, Float64*, Float64*, Win32cr::Foundation::HRESULT),
-    get_index : Proc(IAMStats*, Win32cr::Foundation::BSTR, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    add_value : Proc(IAMStats*, Int32, Float64, Win32cr::Foundation::HRESULT)
-
+  struct IAMStatsVtable
+    getter query_interface : Proc(IAMStats*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMStats*, UInt32)
+    getter release : Proc(IAMStats*, UInt32)
+    getter get_type_info_count : Proc(IAMStats*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAMStats*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAMStats*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAMStats*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IAMStats*, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IAMStats*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_value_by_index : Proc(IAMStats*, Int32, Win32cr::Foundation::BSTR*, Int32*, Float64*, Float64*, Float64*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_value_by_name : Proc(IAMStats*, Win32cr::Foundation::BSTR, Int32*, Int32*, Float64*, Float64*, Float64*, Float64*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_index : Proc(IAMStats*, Win32cr::Foundation::BSTR, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter add_value : Proc(IAMStats*, Int32, Float64, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @reset, @get_Count, @get_value_by_index, @get_value_by_name, @get_index, @add_value)
+    end
+  end
 
   @[Extern]
-  record IAMStats, lpVtbl : IAMStatsVtable* do
+  struct IAMStats
     GUID = LibC::GUID.new(0xbc9bcf80_u32, 0xdcd2_u16, 0x11d2_u16, StaticArray[0xab_u8, 0xf6_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IAMStatsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMStats*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15598,19 +16462,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMVideoAcceleratorNotifyVtable,
-    query_interface : Proc(IAMVideoAcceleratorNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMVideoAcceleratorNotify*, UInt32),
-    release : Proc(IAMVideoAcceleratorNotify*, UInt32),
-    get_uncomp_surfaces_info : Proc(IAMVideoAcceleratorNotify*, LibC::GUID*, Win32cr::Media::DirectShow::AMVAUncompBufferInfo*, Win32cr::Foundation::HRESULT),
-    set_uncomp_surfaces_info : Proc(IAMVideoAcceleratorNotify*, UInt32, Win32cr::Foundation::HRESULT),
-    get_create_video_accelerator_data : Proc(IAMVideoAcceleratorNotify*, LibC::GUID*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAMVideoAcceleratorNotifyVtable
+    getter query_interface : Proc(IAMVideoAcceleratorNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMVideoAcceleratorNotify*, UInt32)
+    getter release : Proc(IAMVideoAcceleratorNotify*, UInt32)
+    getter get_uncomp_surfaces_info : Proc(IAMVideoAcceleratorNotify*, LibC::GUID*, Win32cr::Media::DirectShow::AMVAUncompBufferInfo*, Win32cr::Foundation::HRESULT)
+    getter set_uncomp_surfaces_info : Proc(IAMVideoAcceleratorNotify*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_create_video_accelerator_data : Proc(IAMVideoAcceleratorNotify*, LibC::GUID*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_uncomp_surfaces_info, @set_uncomp_surfaces_info, @get_create_video_accelerator_data)
+    end
+  end
 
   @[Extern]
-  record IAMVideoAcceleratorNotify, lpVtbl : IAMVideoAcceleratorNotifyVtable* do
+  struct IAMVideoAcceleratorNotify
     GUID = LibC::GUID.new(0x256a6a21_u32, 0xfbad_u16, 0x11d1_u16, StaticArray[0x82_u8, 0xbf_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x69_u8, 0x6c_u8, 0x8f_u8])
+    getter lpVtbl : IAMVideoAcceleratorNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMVideoAcceleratorNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15633,28 +16501,32 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMVideoAcceleratorVtable,
-    query_interface : Proc(IAMVideoAccelerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMVideoAccelerator*, UInt32),
-    release : Proc(IAMVideoAccelerator*, UInt32),
-    get_video_accelerator_gui_ds : Proc(IAMVideoAccelerator*, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_uncomp_formats_supported : Proc(IAMVideoAccelerator*, LibC::GUID*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_internal_mem_info : Proc(IAMVideoAccelerator*, LibC::GUID*, Win32cr::Media::DirectShow::AMVAUncompDataInfo*, Win32cr::Media::DirectShow::AMVAInternalMemInfo*, Win32cr::Foundation::HRESULT),
-    get_comp_buffer_info : Proc(IAMVideoAccelerator*, LibC::GUID*, Win32cr::Media::DirectShow::AMVAUncompDataInfo*, UInt32*, Win32cr::Media::DirectShow::AMVACompBufferInfo*, Win32cr::Foundation::HRESULT),
-    get_internal_comp_buffer_info : Proc(IAMVideoAccelerator*, UInt32*, Win32cr::Media::DirectShow::AMVACompBufferInfo*, Win32cr::Foundation::HRESULT),
-    begin_frame : Proc(IAMVideoAccelerator*, Win32cr::Media::DirectShow::AMVABeginFrameInfo*, Win32cr::Foundation::HRESULT),
-    end_frame : Proc(IAMVideoAccelerator*, Win32cr::Media::DirectShow::AMVAEndFrameInfo*, Win32cr::Foundation::HRESULT),
-    get_buffer : Proc(IAMVideoAccelerator*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    release_buffer : Proc(IAMVideoAccelerator*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    execute : Proc(IAMVideoAccelerator*, UInt32, Void*, UInt32, Void*, UInt32, UInt32, Win32cr::Media::DirectShow::AMVABUFFERINFO*, Win32cr::Foundation::HRESULT),
-    query_render_status : Proc(IAMVideoAccelerator*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    display_frame : Proc(IAMVideoAccelerator*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMVideoAcceleratorVtable
+    getter query_interface : Proc(IAMVideoAccelerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMVideoAccelerator*, UInt32)
+    getter release : Proc(IAMVideoAccelerator*, UInt32)
+    getter get_video_accelerator_gui_ds : Proc(IAMVideoAccelerator*, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_uncomp_formats_supported : Proc(IAMVideoAccelerator*, LibC::GUID*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_internal_mem_info : Proc(IAMVideoAccelerator*, LibC::GUID*, Win32cr::Media::DirectShow::AMVAUncompDataInfo*, Win32cr::Media::DirectShow::AMVAInternalMemInfo*, Win32cr::Foundation::HRESULT)
+    getter get_comp_buffer_info : Proc(IAMVideoAccelerator*, LibC::GUID*, Win32cr::Media::DirectShow::AMVAUncompDataInfo*, UInt32*, Win32cr::Media::DirectShow::AMVACompBufferInfo*, Win32cr::Foundation::HRESULT)
+    getter get_internal_comp_buffer_info : Proc(IAMVideoAccelerator*, UInt32*, Win32cr::Media::DirectShow::AMVACompBufferInfo*, Win32cr::Foundation::HRESULT)
+    getter begin_frame : Proc(IAMVideoAccelerator*, Win32cr::Media::DirectShow::AMVABeginFrameInfo*, Win32cr::Foundation::HRESULT)
+    getter end_frame : Proc(IAMVideoAccelerator*, Win32cr::Media::DirectShow::AMVAEndFrameInfo*, Win32cr::Foundation::HRESULT)
+    getter get_buffer : Proc(IAMVideoAccelerator*, UInt32, UInt32, Win32cr::Foundation::BOOL, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter release_buffer : Proc(IAMVideoAccelerator*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter execute : Proc(IAMVideoAccelerator*, UInt32, Void*, UInt32, Void*, UInt32, UInt32, Win32cr::Media::DirectShow::AMVABUFFERINFO*, Win32cr::Foundation::HRESULT)
+    getter query_render_status : Proc(IAMVideoAccelerator*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter display_frame : Proc(IAMVideoAccelerator*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_video_accelerator_gui_ds, @get_uncomp_formats_supported, @get_internal_mem_info, @get_comp_buffer_info, @get_internal_comp_buffer_info, @begin_frame, @end_frame, @get_buffer, @release_buffer, @execute, @query_render_status, @display_frame)
+    end
+  end
 
   @[Extern]
-  record IAMVideoAccelerator, lpVtbl : IAMVideoAcceleratorVtable* do
+  struct IAMVideoAccelerator
     GUID = LibC::GUID.new(0x256a6a22_u32, 0xfbad_u16, 0x11d1_u16, StaticArray[0x82_u8, 0xbf_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x69_u8, 0x6c_u8, 0x8f_u8])
+    getter lpVtbl : IAMVideoAcceleratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMVideoAccelerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15704,34 +16576,38 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMWstDecoderVtable,
-    query_interface : Proc(IAMWstDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMWstDecoder*, UInt32),
-    release : Proc(IAMWstDecoder*, UInt32),
-    get_decoder_level : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_LEVEL*, Win32cr::Foundation::HRESULT),
-    get_current_service : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_SERVICE*, Win32cr::Foundation::HRESULT),
-    get_service_state : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_STATE*, Win32cr::Foundation::HRESULT),
-    set_service_state : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_STATE, Win32cr::Foundation::HRESULT),
-    get_output_format : Proc(IAMWstDecoder*, Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, Win32cr::Foundation::HRESULT),
-    set_output_format : Proc(IAMWstDecoder*, Win32cr::Graphics::Gdi::BITMAPINFO*, Win32cr::Foundation::HRESULT),
-    get_background_color : Proc(IAMWstDecoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_background_color : Proc(IAMWstDecoder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_redraw_always : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_redraw_always : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_draw_background_mode : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_DRAWBGMODE*, Win32cr::Foundation::HRESULT),
-    set_draw_background_mode : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_DRAWBGMODE, Win32cr::Foundation::HRESULT),
-    set_answer_mode : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_answer_mode : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_hold_page : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_hold_page : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_current_page : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_PAGE*, Win32cr::Foundation::HRESULT),
-    set_current_page : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_PAGE, Win32cr::Foundation::HRESULT)
-
+  struct IAMWstDecoderVtable
+    getter query_interface : Proc(IAMWstDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMWstDecoder*, UInt32)
+    getter release : Proc(IAMWstDecoder*, UInt32)
+    getter get_decoder_level : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_LEVEL*, Win32cr::Foundation::HRESULT)
+    getter get_current_service : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_SERVICE*, Win32cr::Foundation::HRESULT)
+    getter get_service_state : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_service_state : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_STATE, Win32cr::Foundation::HRESULT)
+    getter get_output_format : Proc(IAMWstDecoder*, Win32cr::Graphics::Gdi::BITMAPINFOHEADER*, Win32cr::Foundation::HRESULT)
+    getter set_output_format : Proc(IAMWstDecoder*, Win32cr::Graphics::Gdi::BITMAPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_background_color : Proc(IAMWstDecoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_background_color : Proc(IAMWstDecoder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_redraw_always : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_redraw_always : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_draw_background_mode : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_DRAWBGMODE*, Win32cr::Foundation::HRESULT)
+    getter set_draw_background_mode : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_DRAWBGMODE, Win32cr::Foundation::HRESULT)
+    getter set_answer_mode : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_answer_mode : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_hold_page : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_hold_page : Proc(IAMWstDecoder*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_current_page : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_PAGE*, Win32cr::Foundation::HRESULT)
+    getter set_current_page : Proc(IAMWstDecoder*, Win32cr::Media::DirectShow::AM_WST_PAGE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_decoder_level, @get_current_service, @get_service_state, @set_service_state, @get_output_format, @set_output_format, @get_background_color, @set_background_color, @get_redraw_always, @set_redraw_always, @get_draw_background_mode, @set_draw_background_mode, @set_answer_mode, @get_answer_mode, @set_hold_page, @get_hold_page, @get_current_page, @set_current_page)
+    end
+  end
 
   @[Extern]
-  record IAMWstDecoder, lpVtbl : IAMWstDecoderVtable* do
+  struct IAMWstDecoder
     GUID = LibC::GUID.new(0xc056de21_u32, 0x75c2_u16, 0x11d3_u16, StaticArray[0xa1_u8, 0x84_u8, 0x0_u8, 0x10_u8, 0x5a_u8, 0xef_u8, 0x9f_u8, 0x33_u8])
+    getter lpVtbl : IAMWstDecoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMWstDecoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15799,19 +16675,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record ISelectorVtable,
-    query_interface : Proc(ISelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISelector*, UInt32),
-    release : Proc(ISelector*, UInt32),
-    get_NumSources : Proc(ISelector*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_SourceNodeId : Proc(ISelector*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_SourceNodeId : Proc(ISelector*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISelectorVtable
+    getter query_interface : Proc(ISelector*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISelector*, UInt32)
+    getter release : Proc(ISelector*, UInt32)
+    getter get_NumSources : Proc(ISelector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_SourceNodeId : Proc(ISelector*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_SourceNodeId : Proc(ISelector*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_NumSources, @get_SourceNodeId, @put_SourceNodeId)
+    end
+  end
 
   @[Extern]
-  record ISelector, lpVtbl : ISelectorVtable* do
+  struct ISelector
     GUID = LibC::GUID.new(0x1abdaeca_u32, 0x68b6_u16, 0x4f83_u16, StaticArray[0x93_u8, 0x71_u8, 0xb4_u8, 0x13_u8, 0x90_u8, 0x7c_u8, 0x7b_u8, 0x9f_u8])
+    getter lpVtbl : ISelectorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISelector*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -15834,67 +16714,71 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record ICameraControlVtable,
-    query_interface : Proc(ICameraControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICameraControl*, UInt32),
-    release : Proc(ICameraControl*, UInt32),
-    get_Exposure : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Exposure : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Exposure : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Focus : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Focus : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Focus : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Iris : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Iris : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Iris : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Zoom : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Zoom : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Zoom : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FocalLengths : Proc(ICameraControl*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Pan : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Pan : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Pan : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Tilt : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Tilt : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Tilt : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PanTilt : Proc(ICameraControl*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PanTilt : Proc(ICameraControl*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_Roll : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Roll : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Roll : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ExposureRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ExposureRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_ExposureRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FocusRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_FocusRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_FocusRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_IrisRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_IrisRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_IrisRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ZoomRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ZoomRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_ZoomRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PanRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PanRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_TiltRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_TiltRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_TiltRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PanTiltRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PanTiltRelative : Proc(ICameraControl*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_PanRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RollRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_RollRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_RollRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ScanMode : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScanMode : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_PrivacyMode : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PrivacyMode : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct ICameraControlVtable
+    getter query_interface : Proc(ICameraControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICameraControl*, UInt32)
+    getter release : Proc(ICameraControl*, UInt32)
+    getter get_Exposure : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Exposure : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Exposure : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Focus : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Focus : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Focus : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Iris : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Iris : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Iris : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Zoom : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Zoom : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Zoom : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FocalLengths : Proc(ICameraControl*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Pan : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Pan : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Pan : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Tilt : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Tilt : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Tilt : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PanTilt : Proc(ICameraControl*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PanTilt : Proc(ICameraControl*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_Roll : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Roll : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Roll : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ExposureRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ExposureRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_ExposureRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FocusRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_FocusRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_FocusRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_IrisRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_IrisRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_IrisRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ZoomRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ZoomRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_ZoomRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PanRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PanRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_TiltRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_TiltRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_TiltRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PanTiltRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PanTiltRelative : Proc(ICameraControl*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_PanRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RollRelative : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_RollRelative : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_RollRelative : Proc(ICameraControl*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ScanMode : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScanMode : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_PrivacyMode : Proc(ICameraControl*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PrivacyMode : Proc(ICameraControl*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Exposure, @put_Exposure, @getRange_Exposure, @get_Focus, @put_Focus, @getRange_Focus, @get_Iris, @put_Iris, @getRange_Iris, @get_Zoom, @put_Zoom, @getRange_Zoom, @get_FocalLengths, @get_Pan, @put_Pan, @getRange_Pan, @get_Tilt, @put_Tilt, @getRange_Tilt, @get_PanTilt, @put_PanTilt, @get_Roll, @put_Roll, @getRange_Roll, @get_ExposureRelative, @put_ExposureRelative, @getRange_ExposureRelative, @get_FocusRelative, @put_FocusRelative, @getRange_FocusRelative, @get_IrisRelative, @put_IrisRelative, @getRange_IrisRelative, @get_ZoomRelative, @put_ZoomRelative, @getRange_ZoomRelative, @get_PanRelative, @put_PanRelative, @get_TiltRelative, @put_TiltRelative, @getRange_TiltRelative, @get_PanTiltRelative, @put_PanTiltRelative, @getRange_PanRelative, @get_RollRelative, @put_RollRelative, @getRange_RollRelative, @get_ScanMode, @put_ScanMode, @get_PrivacyMode, @put_PrivacyMode)
+    end
+  end
 
   @[Extern]
-  record ICameraControl, lpVtbl : ICameraControlVtable* do
+  struct ICameraControl
     GUID = LibC::GUID.new(0x2ba1785d_u32, 0x4d1b_u16, 0x44ef_u16, StaticArray[0x85_u8, 0xe8_u8, 0xc7_u8, 0xf1_u8, 0xd3_u8, 0xf2_u8, 0x1_u8, 0x84_u8])
+    getter lpVtbl : ICameraControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICameraControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16061,55 +16945,59 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVideoProcAmpVtable,
-    query_interface : Proc(IVideoProcAmp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVideoProcAmp*, UInt32),
-    release : Proc(IVideoProcAmp*, UInt32),
-    get_BacklightCompensation : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_BacklightCompensation : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_BacklightCompensation : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Brightness : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Brightness : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Brightness : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ColorEnable : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ColorEnable : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_ColorEnable : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Contrast : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Contrast : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Contrast : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Gamma : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Gamma : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Gamma : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Saturation : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Saturation : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Saturation : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Sharpness : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Sharpness : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Sharpness : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_WhiteBalance : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_WhiteBalance : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_WhiteBalance : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Gain : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Gain : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Gain : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Hue : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_Hue : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_Hue : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DigitalMultiplier : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_DigitalMultiplier : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_DigitalMultiplier : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PowerlineFrequency : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_PowerlineFrequency : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_PowerlineFrequency : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_WhiteBalanceComponent : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    put_WhiteBalanceComponent : Proc(IVideoProcAmp*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT),
-    getRange_WhiteBalanceComponent : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IVideoProcAmpVtable
+    getter query_interface : Proc(IVideoProcAmp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVideoProcAmp*, UInt32)
+    getter release : Proc(IVideoProcAmp*, UInt32)
+    getter get_BacklightCompensation : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_BacklightCompensation : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_BacklightCompensation : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Brightness : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Brightness : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Brightness : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ColorEnable : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ColorEnable : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_ColorEnable : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Contrast : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Contrast : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Contrast : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Gamma : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Gamma : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Gamma : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Saturation : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Saturation : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Saturation : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Sharpness : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Sharpness : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Sharpness : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_WhiteBalance : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_WhiteBalance : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_WhiteBalance : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Gain : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Gain : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Gain : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Hue : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_Hue : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_Hue : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DigitalMultiplier : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_DigitalMultiplier : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_DigitalMultiplier : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PowerlineFrequency : Proc(IVideoProcAmp*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_PowerlineFrequency : Proc(IVideoProcAmp*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_PowerlineFrequency : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_WhiteBalanceComponent : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_WhiteBalanceComponent : Proc(IVideoProcAmp*, Int32, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter getRange_WhiteBalanceComponent : Proc(IVideoProcAmp*, Int32*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_BacklightCompensation, @put_BacklightCompensation, @getRange_BacklightCompensation, @get_Brightness, @put_Brightness, @getRange_Brightness, @get_ColorEnable, @put_ColorEnable, @getRange_ColorEnable, @get_Contrast, @put_Contrast, @getRange_Contrast, @get_Gamma, @put_Gamma, @getRange_Gamma, @get_Saturation, @put_Saturation, @getRange_Saturation, @get_Sharpness, @put_Sharpness, @getRange_Sharpness, @get_WhiteBalance, @put_WhiteBalance, @getRange_WhiteBalance, @get_Gain, @put_Gain, @getRange_Gain, @get_Hue, @put_Hue, @getRange_Hue, @get_DigitalMultiplier, @put_DigitalMultiplier, @getRange_DigitalMultiplier, @get_PowerlineFrequency, @put_PowerlineFrequency, @getRange_PowerlineFrequency, @get_WhiteBalanceComponent, @put_WhiteBalanceComponent, @getRange_WhiteBalanceComponent)
+    end
+  end
 
   @[Extern]
-  record IVideoProcAmp, lpVtbl : IVideoProcAmpVtable* do
+  struct IVideoProcAmp
     GUID = LibC::GUID.new(0x4050560e_u32, 0x42a7_u16, 0x413a_u16, StaticArray[0x85_u8, 0xc2_u8, 0x9_u8, 0x26_u8, 0x9a_u8, 0x2d_u8, 0xf_u8, 0x44_u8])
+    getter lpVtbl : IVideoProcAmpVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVideoProcAmp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16240,17 +17128,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMWMBufferPassVtable,
-    query_interface : Proc(IAMWMBufferPass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMWMBufferPass*, UInt32),
-    release : Proc(IAMWMBufferPass*, UInt32),
-    set_notify : Proc(IAMWMBufferPass*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMWMBufferPassVtable
+    getter query_interface : Proc(IAMWMBufferPass*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMWMBufferPass*, UInt32)
+    getter release : Proc(IAMWMBufferPass*, UInt32)
+    getter set_notify : Proc(IAMWMBufferPass*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_notify)
+    end
+  end
 
   @[Extern]
-  record IAMWMBufferPass, lpVtbl : IAMWMBufferPassVtable* do
+  struct IAMWMBufferPass
     GUID = LibC::GUID.new(0x6dd816d7_u32, 0xe740_u16, 0x4123_u16, StaticArray[0x9e_u8, 0x24_u8, 0x24_u8, 0x44_u8, 0x41_u8, 0x26_u8, 0x44_u8, 0xd8_u8])
+    getter lpVtbl : IAMWMBufferPassVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMWMBufferPass*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16267,17 +17159,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMWMBufferPassCallbackVtable,
-    query_interface : Proc(IAMWMBufferPassCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMWMBufferPassCallback*, UInt32),
-    release : Proc(IAMWMBufferPassCallback*, UInt32),
-    notify : Proc(IAMWMBufferPassCallback*, Void*, Void*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IAMWMBufferPassCallbackVtable
+    getter query_interface : Proc(IAMWMBufferPassCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMWMBufferPassCallback*, UInt32)
+    getter release : Proc(IAMWMBufferPassCallback*, UInt32)
+    getter notify : Proc(IAMWMBufferPassCallback*, Void*, Void*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @notify)
+    end
+  end
 
   @[Extern]
-  record IAMWMBufferPassCallback, lpVtbl : IAMWMBufferPassCallbackVtable* do
+  struct IAMWMBufferPassCallback
     GUID = LibC::GUID.new(0xb25b8372_u32, 0xd2d2_u16, 0x44b2_u16, StaticArray[0x86_u8, 0x53_u8, 0x1b_u8, 0x8d_u8, 0xae_u8, 0x33_u8, 0x24_u8, 0x89_u8])
+    getter lpVtbl : IAMWMBufferPassCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMWMBufferPassCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16294,24 +17190,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IConfigAsfWriterVtable,
-    query_interface : Proc(IConfigAsfWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConfigAsfWriter*, UInt32),
-    release : Proc(IConfigAsfWriter*, UInt32),
-    configure_filter_using_profile_id : Proc(IConfigAsfWriter*, UInt32, Win32cr::Foundation::HRESULT),
-    get_current_profile_id : Proc(IConfigAsfWriter*, UInt32*, Win32cr::Foundation::HRESULT),
-    configure_filter_using_profile_guid : Proc(IConfigAsfWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_current_profile_guid : Proc(IConfigAsfWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    configure_filter_using_profile : Proc(IConfigAsfWriter*, Void*, Win32cr::Foundation::HRESULT),
-    get_current_profile : Proc(IConfigAsfWriter*, Void**, Win32cr::Foundation::HRESULT),
-    set_index_mode : Proc(IConfigAsfWriter*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_index_mode : Proc(IConfigAsfWriter*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IConfigAsfWriterVtable
+    getter query_interface : Proc(IConfigAsfWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConfigAsfWriter*, UInt32)
+    getter release : Proc(IConfigAsfWriter*, UInt32)
+    getter configure_filter_using_profile_id : Proc(IConfigAsfWriter*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_current_profile_id : Proc(IConfigAsfWriter*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter configure_filter_using_profile_guid : Proc(IConfigAsfWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_current_profile_guid : Proc(IConfigAsfWriter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter configure_filter_using_profile : Proc(IConfigAsfWriter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_current_profile : Proc(IConfigAsfWriter*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_index_mode : Proc(IConfigAsfWriter*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_index_mode : Proc(IConfigAsfWriter*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @configure_filter_using_profile_id, @get_current_profile_id, @configure_filter_using_profile_guid, @get_current_profile_guid, @configure_filter_using_profile, @get_current_profile, @set_index_mode, @get_index_mode)
+    end
+  end
 
   @[Extern]
-  record IConfigAsfWriter, lpVtbl : IConfigAsfWriterVtable* do
+  struct IConfigAsfWriter
     GUID = LibC::GUID.new(0x45086030_u32, 0xf7e4_u16, 0x486a_u16, StaticArray[0xb5_u8, 0x4_u8, 0x82_u8, 0x6b_u8, 0xb5_u8, 0x79_u8, 0x2a_u8, 0x3b_u8])
+    getter lpVtbl : IConfigAsfWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConfigAsfWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16349,28 +17249,32 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IConfigAsfWriter2Vtable,
-    query_interface : Proc(IConfigAsfWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IConfigAsfWriter2*, UInt32),
-    release : Proc(IConfigAsfWriter2*, UInt32),
-    configure_filter_using_profile_id : Proc(IConfigAsfWriter2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_current_profile_id : Proc(IConfigAsfWriter2*, UInt32*, Win32cr::Foundation::HRESULT),
-    configure_filter_using_profile_guid : Proc(IConfigAsfWriter2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_current_profile_guid : Proc(IConfigAsfWriter2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    configure_filter_using_profile : Proc(IConfigAsfWriter2*, Void*, Win32cr::Foundation::HRESULT),
-    get_current_profile : Proc(IConfigAsfWriter2*, Void**, Win32cr::Foundation::HRESULT),
-    set_index_mode : Proc(IConfigAsfWriter2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_index_mode : Proc(IConfigAsfWriter2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    stream_num_from_pin : Proc(IConfigAsfWriter2*, Void*, UInt16*, Win32cr::Foundation::HRESULT),
-    set_param : Proc(IConfigAsfWriter2*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_param : Proc(IConfigAsfWriter2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset_multi_pass_state : Proc(IConfigAsfWriter2*, Win32cr::Foundation::HRESULT)
-
+  struct IConfigAsfWriter2Vtable
+    getter query_interface : Proc(IConfigAsfWriter2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IConfigAsfWriter2*, UInt32)
+    getter release : Proc(IConfigAsfWriter2*, UInt32)
+    getter configure_filter_using_profile_id : Proc(IConfigAsfWriter2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_current_profile_id : Proc(IConfigAsfWriter2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter configure_filter_using_profile_guid : Proc(IConfigAsfWriter2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_current_profile_guid : Proc(IConfigAsfWriter2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter configure_filter_using_profile : Proc(IConfigAsfWriter2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_current_profile : Proc(IConfigAsfWriter2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_index_mode : Proc(IConfigAsfWriter2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_index_mode : Proc(IConfigAsfWriter2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter stream_num_from_pin : Proc(IConfigAsfWriter2*, Void*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter set_param : Proc(IConfigAsfWriter2*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_param : Proc(IConfigAsfWriter2*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset_multi_pass_state : Proc(IConfigAsfWriter2*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @configure_filter_using_profile_id, @get_current_profile_id, @configure_filter_using_profile_guid, @get_current_profile_guid, @configure_filter_using_profile, @get_current_profile, @set_index_mode, @get_index_mode, @stream_num_from_pin, @set_param, @get_param, @reset_multi_pass_state)
+    end
+  end
 
   @[Extern]
-  record IConfigAsfWriter2, lpVtbl : IConfigAsfWriter2Vtable* do
+  struct IConfigAsfWriter2
     GUID = LibC::GUID.new(0x7989ccaa_u32, 0x53f0_u16, 0x44f0_u16, StaticArray[0x88_u8, 0x4a_u8, 0xf3_u8, 0xb0_u8, 0x3f_u8, 0x6a_u8, 0xe0_u8, 0x66_u8])
+    getter lpVtbl : IConfigAsfWriter2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IConfigAsfWriter2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16420,25 +17324,29 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMultiMediaStreamVtable,
-    query_interface : Proc(IMultiMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultiMediaStream*, UInt32),
-    release : Proc(IMultiMediaStream*, UInt32),
-    get_information : Proc(IMultiMediaStream*, Win32cr::Media::DirectShow::MMSSF_GET_INFORMATION_FLAGS*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT),
-    get_media_stream : Proc(IMultiMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_media_streams : Proc(IMultiMediaStream*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_STATE*, Win32cr::Foundation::HRESULT),
-    set_state : Proc(IMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_STATE, Win32cr::Foundation::HRESULT),
-    get_time : Proc(IMultiMediaStream*, Int64*, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IMultiMediaStream*, Int64*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IMultiMediaStream*, Int64, Win32cr::Foundation::HRESULT),
-    get_end_of_stream_event_handle : Proc(IMultiMediaStream*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
-
+  struct IMultiMediaStreamVtable
+    getter query_interface : Proc(IMultiMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultiMediaStream*, UInt32)
+    getter release : Proc(IMultiMediaStream*, UInt32)
+    getter get_information : Proc(IMultiMediaStream*, Win32cr::Media::DirectShow::MMSSF_GET_INFORMATION_FLAGS*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_media_stream : Proc(IMultiMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_media_streams : Proc(IMultiMediaStream*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(IMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_STATE, Win32cr::Foundation::HRESULT)
+    getter get_time : Proc(IMultiMediaStream*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IMultiMediaStream*, Int64*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IMultiMediaStream*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_end_of_stream_event_handle : Proc(IMultiMediaStream*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_information, @get_media_stream, @enum_media_streams, @get_state, @set_state, @get_time, @get_duration, @seek, @get_end_of_stream_event_handle)
+    end
+  end
 
   @[Extern]
-  record IMultiMediaStream, lpVtbl : IMultiMediaStreamVtable* do
+  struct IMultiMediaStream
     GUID = LibC::GUID.new(0xb502d1bc_u32, 0x9a57_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xde_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IMultiMediaStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultiMediaStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16479,22 +17387,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaStreamVtable,
-    query_interface : Proc(IMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaStream*, UInt32),
-    release : Proc(IMediaStream*, UInt32),
-    get_multi_media_stream : Proc(IMediaStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_information : Proc(IMediaStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT),
-    set_same_format : Proc(IMediaStream*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    allocate_sample : Proc(IMediaStream*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_sample : Proc(IMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    send_end_of_stream : Proc(IMediaStream*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMediaStreamVtable
+    getter query_interface : Proc(IMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaStream*, UInt32)
+    getter release : Proc(IMediaStream*, UInt32)
+    getter get_multi_media_stream : Proc(IMediaStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_information : Proc(IMediaStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_same_format : Proc(IMediaStream*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter allocate_sample : Proc(IMediaStream*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_sample : Proc(IMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter send_end_of_stream : Proc(IMediaStream*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multi_media_stream, @get_information, @set_same_format, @allocate_sample, @create_shared_sample, @send_end_of_stream)
+    end
+  end
 
   @[Extern]
-  record IMediaStream, lpVtbl : IMediaStreamVtable* do
+  struct IMediaStream
     GUID = LibC::GUID.new(0xb502d1bd_u32, 0x9a57_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xde_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IMediaStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16526,21 +17438,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IStreamSampleVtable,
-    query_interface : Proc(IStreamSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStreamSample*, UInt32),
-    release : Proc(IStreamSample*, UInt32),
-    get_media_stream : Proc(IStreamSample*, Void**, Win32cr::Foundation::HRESULT),
-    get_sample_times : Proc(IStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_sample_times : Proc(IStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    update : Proc(IStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    completion_status : Proc(IStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IStreamSampleVtable
+    getter query_interface : Proc(IStreamSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStreamSample*, UInt32)
+    getter release : Proc(IStreamSample*, UInt32)
+    getter get_media_stream : Proc(IStreamSample*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_sample_times : Proc(IStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_sample_times : Proc(IStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter completion_status : Proc(IStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_media_stream, @get_sample_times, @set_sample_times, @update, @completion_status)
+    end
+  end
 
   @[Extern]
-  record IStreamSample, lpVtbl : IStreamSampleVtable* do
+  struct IStreamSample
     GUID = LibC::GUID.new(0xb502d1be_u32, 0x9a57_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xde_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IStreamSampleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStreamSample*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16569,28 +17485,32 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDirectDrawMediaStreamVtable,
-    query_interface : Proc(IDirectDrawMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawMediaStream*, UInt32),
-    release : Proc(IDirectDrawMediaStream*, UInt32),
-    get_multi_media_stream : Proc(IDirectDrawMediaStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_information : Proc(IDirectDrawMediaStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT),
-    set_same_format : Proc(IDirectDrawMediaStream*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    allocate_sample : Proc(IDirectDrawMediaStream*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_sample : Proc(IDirectDrawMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    send_end_of_stream : Proc(IDirectDrawMediaStream*, UInt32, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IDirectDrawMediaStream*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void**, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_format : Proc(IDirectDrawMediaStream*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Foundation::HRESULT),
-    get_direct_draw : Proc(IDirectDrawMediaStream*, Void**, Win32cr::Foundation::HRESULT),
-    set_direct_draw : Proc(IDirectDrawMediaStream*, Void*, Win32cr::Foundation::HRESULT),
-    create_sample : Proc(IDirectDrawMediaStream*, Void*, Win32cr::Foundation::RECT*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_time_per_frame : Proc(IDirectDrawMediaStream*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawMediaStreamVtable
+    getter query_interface : Proc(IDirectDrawMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawMediaStream*, UInt32)
+    getter release : Proc(IDirectDrawMediaStream*, UInt32)
+    getter get_multi_media_stream : Proc(IDirectDrawMediaStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_information : Proc(IDirectDrawMediaStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_same_format : Proc(IDirectDrawMediaStream*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter allocate_sample : Proc(IDirectDrawMediaStream*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_sample : Proc(IDirectDrawMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter send_end_of_stream : Proc(IDirectDrawMediaStream*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IDirectDrawMediaStream*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void**, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(IDirectDrawMediaStream*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_direct_draw : Proc(IDirectDrawMediaStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_direct_draw : Proc(IDirectDrawMediaStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_sample : Proc(IDirectDrawMediaStream*, Void*, Win32cr::Foundation::RECT*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_time_per_frame : Proc(IDirectDrawMediaStream*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multi_media_stream, @get_information, @set_same_format, @allocate_sample, @create_shared_sample, @send_end_of_stream, @get_format, @set_format, @get_direct_draw, @set_direct_draw, @create_sample, @get_time_per_frame)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawMediaStream, lpVtbl : IDirectDrawMediaStreamVtable* do
+  struct IDirectDrawMediaStream
     GUID = LibC::GUID.new(0xf4104fce_u32, 0x9a70_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xde_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IDirectDrawMediaStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawMediaStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16640,23 +17560,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDirectDrawStreamSampleVtable,
-    query_interface : Proc(IDirectDrawStreamSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawStreamSample*, UInt32),
-    release : Proc(IDirectDrawStreamSample*, UInt32),
-    get_media_stream : Proc(IDirectDrawStreamSample*, Void**, Win32cr::Foundation::HRESULT),
-    get_sample_times : Proc(IDirectDrawStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_sample_times : Proc(IDirectDrawStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    update : Proc(IDirectDrawStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    completion_status : Proc(IDirectDrawStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_surface : Proc(IDirectDrawStreamSample*, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_rect : Proc(IDirectDrawStreamSample*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawStreamSampleVtable
+    getter query_interface : Proc(IDirectDrawStreamSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawStreamSample*, UInt32)
+    getter release : Proc(IDirectDrawStreamSample*, UInt32)
+    getter get_media_stream : Proc(IDirectDrawStreamSample*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_sample_times : Proc(IDirectDrawStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_sample_times : Proc(IDirectDrawStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IDirectDrawStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter completion_status : Proc(IDirectDrawStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_surface : Proc(IDirectDrawStreamSample*, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_rect : Proc(IDirectDrawStreamSample*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_media_stream, @get_sample_times, @set_sample_times, @update, @completion_status, @get_surface, @set_rect)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawStreamSample, lpVtbl : IDirectDrawStreamSampleVtable* do
+  struct IDirectDrawStreamSample
     GUID = LibC::GUID.new(0xf4104fcf_u32, 0x9a70_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xde_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IDirectDrawStreamSampleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawStreamSample*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16691,25 +17615,29 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAudioMediaStreamVtable,
-    query_interface : Proc(IAudioMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioMediaStream*, UInt32),
-    release : Proc(IAudioMediaStream*, UInt32),
-    get_multi_media_stream : Proc(IAudioMediaStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_information : Proc(IAudioMediaStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT),
-    set_same_format : Proc(IAudioMediaStream*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    allocate_sample : Proc(IAudioMediaStream*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_sample : Proc(IAudioMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    send_end_of_stream : Proc(IAudioMediaStream*, UInt32, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IAudioMediaStream*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    set_format : Proc(IAudioMediaStream*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    create_sample : Proc(IAudioMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioMediaStreamVtable
+    getter query_interface : Proc(IAudioMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioMediaStream*, UInt32)
+    getter release : Proc(IAudioMediaStream*, UInt32)
+    getter get_multi_media_stream : Proc(IAudioMediaStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_information : Proc(IAudioMediaStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_same_format : Proc(IAudioMediaStream*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter allocate_sample : Proc(IAudioMediaStream*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_sample : Proc(IAudioMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter send_end_of_stream : Proc(IAudioMediaStream*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IAudioMediaStream*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(IAudioMediaStream*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter create_sample : Proc(IAudioMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multi_media_stream, @get_information, @set_same_format, @allocate_sample, @create_shared_sample, @send_end_of_stream, @get_format, @set_format, @create_sample)
+    end
+  end
 
   @[Extern]
-  record IAudioMediaStream, lpVtbl : IAudioMediaStreamVtable* do
+  struct IAudioMediaStream
     GUID = LibC::GUID.new(0xf7537560_u32, 0xa3be_u16, 0x11d0_u16, StaticArray[0x82_u8, 0x12_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x2c_u8, 0x45_u8])
+    getter lpVtbl : IAudioMediaStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioMediaStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16750,22 +17678,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAudioStreamSampleVtable,
-    query_interface : Proc(IAudioStreamSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioStreamSample*, UInt32),
-    release : Proc(IAudioStreamSample*, UInt32),
-    get_media_stream : Proc(IAudioStreamSample*, Void**, Win32cr::Foundation::HRESULT),
-    get_sample_times : Proc(IAudioStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_sample_times : Proc(IAudioStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    update : Proc(IAudioStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    completion_status : Proc(IAudioStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_audio_data : Proc(IAudioStreamSample*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAudioStreamSampleVtable
+    getter query_interface : Proc(IAudioStreamSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioStreamSample*, UInt32)
+    getter release : Proc(IAudioStreamSample*, UInt32)
+    getter get_media_stream : Proc(IAudioStreamSample*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_sample_times : Proc(IAudioStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_sample_times : Proc(IAudioStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IAudioStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter completion_status : Proc(IAudioStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_audio_data : Proc(IAudioStreamSample*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_media_stream, @get_sample_times, @set_sample_times, @update, @completion_status, @get_audio_data)
+    end
+  end
 
   @[Extern]
-  record IAudioStreamSample, lpVtbl : IAudioStreamSampleVtable* do
+  struct IAudioStreamSample
     GUID = LibC::GUID.new(0x345fee00_u32, 0xaba5_u16, 0x11d0_u16, StaticArray[0x82_u8, 0x12_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x2c_u8, 0x45_u8])
+    getter lpVtbl : IAudioStreamSampleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioStreamSample*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16797,19 +17729,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMemoryDataVtable,
-    query_interface : Proc(IMemoryData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMemoryData*, UInt32),
-    release : Proc(IMemoryData*, UInt32),
-    set_buffer : Proc(IMemoryData*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IMemoryData*, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_actual : Proc(IMemoryData*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMemoryDataVtable
+    getter query_interface : Proc(IMemoryData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMemoryData*, UInt32)
+    getter release : Proc(IMemoryData*, UInt32)
+    getter set_buffer : Proc(IMemoryData*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IMemoryData*, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_actual : Proc(IMemoryData*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_buffer, @get_info, @set_actual)
+    end
+  end
 
   @[Extern]
-  record IMemoryData, lpVtbl : IMemoryDataVtable* do
+  struct IMemoryData
     GUID = LibC::GUID.new(0x327fc560_u32, 0xaf60_u16, 0x11d0_u16, StaticArray[0x82_u8, 0x12_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x2c_u8, 0x45_u8])
+    getter lpVtbl : IMemoryDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMemoryData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16832,21 +17768,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAudioDataVtable,
-    query_interface : Proc(IAudioData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAudioData*, UInt32),
-    release : Proc(IAudioData*, UInt32),
-    set_buffer : Proc(IAudioData*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IAudioData*, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT),
-    set_actual : Proc(IAudioData*, UInt32, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IAudioData*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT),
-    set_format : Proc(IAudioData*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
-
+  struct IAudioDataVtable
+    getter query_interface : Proc(IAudioData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAudioData*, UInt32)
+    getter release : Proc(IAudioData*, UInt32)
+    getter set_buffer : Proc(IAudioData*, UInt32, UInt8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IAudioData*, UInt32*, UInt8**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_actual : Proc(IAudioData*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IAudioData*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(IAudioData*, Win32cr::Media::Audio::WAVEFORMATEX*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_buffer, @get_info, @set_actual, @get_format, @set_format)
+    end
+  end
 
   @[Extern]
-  record IAudioData, lpVtbl : IAudioDataVtable* do
+  struct IAudioData
     GUID = LibC::GUID.new(0x54c719c0_u32, 0xaf60_u16, 0x11d0_u16, StaticArray[0x82_u8, 0x12_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc3_u8, 0x2c_u8, 0x45_u8])
+    getter lpVtbl : IAudioDataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAudioData*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16875,32 +17815,36 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMMultiMediaStreamVtable,
-    query_interface : Proc(IAMMultiMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMMultiMediaStream*, UInt32),
-    release : Proc(IAMMultiMediaStream*, UInt32),
-    get_information : Proc(IAMMultiMediaStream*, Win32cr::Media::DirectShow::MMSSF_GET_INFORMATION_FLAGS*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT),
-    get_media_stream : Proc(IAMMultiMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_media_streams : Proc(IAMMultiMediaStream*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IAMMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_STATE*, Win32cr::Foundation::HRESULT),
-    set_state : Proc(IAMMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_STATE, Win32cr::Foundation::HRESULT),
-    get_time : Proc(IAMMultiMediaStream*, Int64*, Win32cr::Foundation::HRESULT),
-    get_duration : Proc(IAMMultiMediaStream*, Int64*, Win32cr::Foundation::HRESULT),
-    seek : Proc(IAMMultiMediaStream*, Int64, Win32cr::Foundation::HRESULT),
-    get_end_of_stream_event_handle : Proc(IAMMultiMediaStream*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IAMMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_TYPE, Win32cr::Media::DirectShow::AMMSF_MMS_INIT_FLAGS, Void*, Win32cr::Foundation::HRESULT),
-    get_filter_graph : Proc(IAMMultiMediaStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_filter : Proc(IAMMultiMediaStream*, Void**, Win32cr::Foundation::HRESULT),
-    add_media_stream : Proc(IAMMultiMediaStream*, Void*, LibC::GUID*, Win32cr::Media::DirectShow::AMMSF_MS_FLAGS, Void**, Win32cr::Foundation::HRESULT),
-    open_file : Proc(IAMMultiMediaStream*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    open_moniker : Proc(IAMMultiMediaStream*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    render : Proc(IAMMultiMediaStream*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IAMMultiMediaStreamVtable
+    getter query_interface : Proc(IAMMultiMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMMultiMediaStream*, UInt32)
+    getter release : Proc(IAMMultiMediaStream*, UInt32)
+    getter get_information : Proc(IAMMultiMediaStream*, Win32cr::Media::DirectShow::MMSSF_GET_INFORMATION_FLAGS*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_media_stream : Proc(IAMMultiMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_media_streams : Proc(IAMMultiMediaStream*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IAMMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(IAMMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_STATE, Win32cr::Foundation::HRESULT)
+    getter get_time : Proc(IAMMultiMediaStream*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_duration : Proc(IAMMultiMediaStream*, Int64*, Win32cr::Foundation::HRESULT)
+    getter seek : Proc(IAMMultiMediaStream*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_end_of_stream_event_handle : Proc(IAMMultiMediaStream*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IAMMultiMediaStream*, Win32cr::Media::DirectShow::STREAM_TYPE, Win32cr::Media::DirectShow::AMMSF_MMS_INIT_FLAGS, Void*, Win32cr::Foundation::HRESULT)
+    getter get_filter_graph : Proc(IAMMultiMediaStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_filter : Proc(IAMMultiMediaStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_media_stream : Proc(IAMMultiMediaStream*, Void*, LibC::GUID*, Win32cr::Media::DirectShow::AMMSF_MS_FLAGS, Void**, Win32cr::Foundation::HRESULT)
+    getter open_file : Proc(IAMMultiMediaStream*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter open_moniker : Proc(IAMMultiMediaStream*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter render : Proc(IAMMultiMediaStream*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_information, @get_media_stream, @enum_media_streams, @get_state, @set_state, @get_time, @get_duration, @seek, @get_end_of_stream_event_handle, @initialize__, @get_filter_graph, @get_filter, @add_media_stream, @open_file, @open_moniker, @render)
+    end
+  end
 
   @[Extern]
-  record IAMMultiMediaStream, lpVtbl : IAMMultiMediaStreamVtable* do
+  struct IAMMultiMediaStream
     GUID = LibC::GUID.new(0xbebe595c_u32, 0x9a6f_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xde_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IAMMultiMediaStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMMultiMediaStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -16962,27 +17906,31 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMMediaStreamVtable,
-    query_interface : Proc(IAMMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMMediaStream*, UInt32),
-    release : Proc(IAMMediaStream*, UInt32),
-    get_multi_media_stream : Proc(IAMMediaStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_information : Proc(IAMMediaStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT),
-    set_same_format : Proc(IAMMediaStream*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    allocate_sample : Proc(IAMMediaStream*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_sample : Proc(IAMMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    send_end_of_stream : Proc(IAMMediaStream*, UInt32, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IAMMediaStream*, Void*, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE, Win32cr::Foundation::HRESULT),
-    set_state : Proc(IAMMediaStream*, Win32cr::Media::DirectShow::FILTER_STATE, Win32cr::Foundation::HRESULT),
-    join_am_multi_media_stream : Proc(IAMMediaStream*, Void*, Win32cr::Foundation::HRESULT),
-    join_filter : Proc(IAMMediaStream*, Void*, Win32cr::Foundation::HRESULT),
-    join_filter_graph : Proc(IAMMediaStream*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IAMMediaStreamVtable
+    getter query_interface : Proc(IAMMediaStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMMediaStream*, UInt32)
+    getter release : Proc(IAMMediaStream*, UInt32)
+    getter get_multi_media_stream : Proc(IAMMediaStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_information : Proc(IAMMediaStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_same_format : Proc(IAMMediaStream*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter allocate_sample : Proc(IAMMediaStream*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_sample : Proc(IAMMediaStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter send_end_of_stream : Proc(IAMMediaStream*, UInt32, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IAMMediaStream*, Void*, UInt32, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE, Win32cr::Foundation::HRESULT)
+    getter set_state : Proc(IAMMediaStream*, Win32cr::Media::DirectShow::FILTER_STATE, Win32cr::Foundation::HRESULT)
+    getter join_am_multi_media_stream : Proc(IAMMediaStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter join_filter : Proc(IAMMediaStream*, Void*, Win32cr::Foundation::HRESULT)
+    getter join_filter_graph : Proc(IAMMediaStream*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multi_media_stream, @get_information, @set_same_format, @allocate_sample, @create_shared_sample, @send_end_of_stream, @initialize__, @set_state, @join_am_multi_media_stream, @join_filter, @join_filter_graph)
+    end
+  end
 
   @[Extern]
-  record IAMMediaStream, lpVtbl : IAMMediaStreamVtable* do
+  struct IAMMediaStream
     GUID = LibC::GUID.new(0xbebe595d_u32, 0x9a6f_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xde_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IAMMediaStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMMediaStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17029,37 +17977,41 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaStreamFilterVtable,
-    query_interface : Proc(IMediaStreamFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaStreamFilter*, UInt32),
-    release : Proc(IMediaStreamFilter*, UInt32),
-    get_class_id : Proc(IMediaStreamFilter*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    stop : Proc(IMediaStreamFilter*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IMediaStreamFilter*, Win32cr::Foundation::HRESULT),
-    run : Proc(IMediaStreamFilter*, Int64, Win32cr::Foundation::HRESULT),
-    get_state : Proc(IMediaStreamFilter*, UInt32, Win32cr::Media::DirectShow::FILTER_STATE*, Win32cr::Foundation::HRESULT),
-    set_sync_source : Proc(IMediaStreamFilter*, Void*, Win32cr::Foundation::HRESULT),
-    get_sync_source : Proc(IMediaStreamFilter*, Void**, Win32cr::Foundation::HRESULT),
-    enum_pins : Proc(IMediaStreamFilter*, Void**, Win32cr::Foundation::HRESULT),
-    find_pin : Proc(IMediaStreamFilter*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    query_filter_info : Proc(IMediaStreamFilter*, Win32cr::Media::DirectShow::FILTER_INFO*, Win32cr::Foundation::HRESULT),
-    join_filter_graph : Proc(IMediaStreamFilter*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    query_vendor_info : Proc(IMediaStreamFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    add_media_stream : Proc(IMediaStreamFilter*, Void*, Win32cr::Foundation::HRESULT),
-    get_media_stream : Proc(IMediaStreamFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    enum_media_streams : Proc(IMediaStreamFilter*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    support_seeking : Proc(IMediaStreamFilter*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    reference_time_to_stream_time : Proc(IMediaStreamFilter*, Int64*, Win32cr::Foundation::HRESULT),
-    get_current_stream_time : Proc(IMediaStreamFilter*, Int64*, Win32cr::Foundation::HRESULT),
-    wait_until : Proc(IMediaStreamFilter*, Int64, Win32cr::Foundation::HRESULT),
-    flush : Proc(IMediaStreamFilter*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    end_of_stream : Proc(IMediaStreamFilter*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaStreamFilterVtable
+    getter query_interface : Proc(IMediaStreamFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaStreamFilter*, UInt32)
+    getter release : Proc(IMediaStreamFilter*, UInt32)
+    getter get_class_id : Proc(IMediaStreamFilter*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter stop : Proc(IMediaStreamFilter*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IMediaStreamFilter*, Win32cr::Foundation::HRESULT)
+    getter run : Proc(IMediaStreamFilter*, Int64, Win32cr::Foundation::HRESULT)
+    getter get_state : Proc(IMediaStreamFilter*, UInt32, Win32cr::Media::DirectShow::FILTER_STATE*, Win32cr::Foundation::HRESULT)
+    getter set_sync_source : Proc(IMediaStreamFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_sync_source : Proc(IMediaStreamFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_pins : Proc(IMediaStreamFilter*, Void**, Win32cr::Foundation::HRESULT)
+    getter find_pin : Proc(IMediaStreamFilter*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter query_filter_info : Proc(IMediaStreamFilter*, Win32cr::Media::DirectShow::FILTER_INFO*, Win32cr::Foundation::HRESULT)
+    getter join_filter_graph : Proc(IMediaStreamFilter*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter query_vendor_info : Proc(IMediaStreamFilter*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter add_media_stream : Proc(IMediaStreamFilter*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_media_stream : Proc(IMediaStreamFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter enum_media_streams : Proc(IMediaStreamFilter*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter support_seeking : Proc(IMediaStreamFilter*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter reference_time_to_stream_time : Proc(IMediaStreamFilter*, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_current_stream_time : Proc(IMediaStreamFilter*, Int64*, Win32cr::Foundation::HRESULT)
+    getter wait_until : Proc(IMediaStreamFilter*, Int64, Win32cr::Foundation::HRESULT)
+    getter flush : Proc(IMediaStreamFilter*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter end_of_stream : Proc(IMediaStreamFilter*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_class_id, @stop, @pause, @run, @get_state, @set_sync_source, @get_sync_source, @enum_pins, @find_pin, @query_filter_info, @join_filter_graph, @query_vendor_info, @add_media_stream, @get_media_stream, @enum_media_streams, @support_seeking, @reference_time_to_stream_time, @get_current_stream_time, @wait_until, @flush, @end_of_stream)
+    end
+  end
 
   @[Extern]
-  record IMediaStreamFilter, lpVtbl : IMediaStreamFilterVtable* do
+  struct IMediaStreamFilter
     GUID = LibC::GUID.new(0xbebe595e_u32, 0x9a6f_u16, 0x11d0_u16, StaticArray[0x8f_u8, 0xde_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IMediaStreamFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaStreamFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17136,17 +18088,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDirectDrawMediaSampleAllocatorVtable,
-    query_interface : Proc(IDirectDrawMediaSampleAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawMediaSampleAllocator*, UInt32),
-    release : Proc(IDirectDrawMediaSampleAllocator*, UInt32),
-    get_direct_draw : Proc(IDirectDrawMediaSampleAllocator*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawMediaSampleAllocatorVtable
+    getter query_interface : Proc(IDirectDrawMediaSampleAllocator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawMediaSampleAllocator*, UInt32)
+    getter release : Proc(IDirectDrawMediaSampleAllocator*, UInt32)
+    getter get_direct_draw : Proc(IDirectDrawMediaSampleAllocator*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_direct_draw)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawMediaSampleAllocator, lpVtbl : IDirectDrawMediaSampleAllocatorVtable* do
+  struct IDirectDrawMediaSampleAllocator
     GUID = LibC::GUID.new(0xab6b4afc_u32, 0xf6e4_u16, 0x11d0_u16, StaticArray[0x90_u8, 0xd_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IDirectDrawMediaSampleAllocatorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawMediaSampleAllocator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17163,18 +18119,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDirectDrawMediaSampleVtable,
-    query_interface : Proc(IDirectDrawMediaSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawMediaSample*, UInt32),
-    release : Proc(IDirectDrawMediaSample*, UInt32),
-    get_surface_and_release_lock : Proc(IDirectDrawMediaSample*, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    lock_media_sample_pointer : Proc(IDirectDrawMediaSample*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawMediaSampleVtable
+    getter query_interface : Proc(IDirectDrawMediaSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawMediaSample*, UInt32)
+    getter release : Proc(IDirectDrawMediaSample*, UInt32)
+    getter get_surface_and_release_lock : Proc(IDirectDrawMediaSample*, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter lock_media_sample_pointer : Proc(IDirectDrawMediaSample*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_surface_and_release_lock, @lock_media_sample_pointer)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawMediaSample, lpVtbl : IDirectDrawMediaSampleVtable* do
+  struct IDirectDrawMediaSample
     GUID = LibC::GUID.new(0xab6b4afe_u32, 0xf6e4_u16, 0x11d0_u16, StaticArray[0x90_u8, 0xd_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IDirectDrawMediaSampleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawMediaSample*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17194,27 +18154,31 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMMediaTypeStreamVtable,
-    query_interface : Proc(IAMMediaTypeStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMMediaTypeStream*, UInt32),
-    release : Proc(IAMMediaTypeStream*, UInt32),
-    get_multi_media_stream : Proc(IAMMediaTypeStream*, Void**, Win32cr::Foundation::HRESULT),
-    get_information : Proc(IAMMediaTypeStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT),
-    set_same_format : Proc(IAMMediaTypeStream*, Void*, UInt32, Win32cr::Foundation::HRESULT),
-    allocate_sample : Proc(IAMMediaTypeStream*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    create_shared_sample : Proc(IAMMediaTypeStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    send_end_of_stream : Proc(IAMMediaTypeStream*, UInt32, Win32cr::Foundation::HRESULT),
-    get_format : Proc(IAMMediaTypeStream*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, UInt32, Win32cr::Foundation::HRESULT),
-    set_format : Proc(IAMMediaTypeStream*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, UInt32, Win32cr::Foundation::HRESULT),
-    create_sample : Proc(IAMMediaTypeStream*, Int32, UInt8*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT),
-    get_stream_allocator_requirements : Proc(IAMMediaTypeStream*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT),
-    set_stream_allocator_requirements : Proc(IAMMediaTypeStream*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
-
+  struct IAMMediaTypeStreamVtable
+    getter query_interface : Proc(IAMMediaTypeStream*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMMediaTypeStream*, UInt32)
+    getter release : Proc(IAMMediaTypeStream*, UInt32)
+    getter get_multi_media_stream : Proc(IAMMediaTypeStream*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_information : Proc(IAMMediaTypeStream*, LibC::GUID*, Win32cr::Media::DirectShow::STREAM_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_same_format : Proc(IAMMediaTypeStream*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter allocate_sample : Proc(IAMMediaTypeStream*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter create_shared_sample : Proc(IAMMediaTypeStream*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter send_end_of_stream : Proc(IAMMediaTypeStream*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_format : Proc(IAMMediaTypeStream*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_format : Proc(IAMMediaTypeStream*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_sample : Proc(IAMMediaTypeStream*, Int32, UInt8*, UInt32, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_stream_allocator_requirements : Proc(IAMMediaTypeStream*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    getter set_stream_allocator_requirements : Proc(IAMMediaTypeStream*, Win32cr::Media::DirectShow::ALLOCATOR_PROPERTIES*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_multi_media_stream, @get_information, @set_same_format, @allocate_sample, @create_shared_sample, @send_end_of_stream, @get_format, @set_format, @create_sample, @get_stream_allocator_requirements, @set_stream_allocator_requirements)
+    end
+  end
 
   @[Extern]
-  record IAMMediaTypeStream, lpVtbl : IAMMediaTypeStreamVtable* do
+  struct IAMMediaTypeStream
     GUID = LibC::GUID.new(0xab6b4afa_u32, 0xf6e4_u16, 0x11d0_u16, StaticArray[0x90_u8, 0xd_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IAMMediaTypeStreamVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMMediaTypeStream*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17261,38 +18225,42 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMMediaTypeSampleVtable,
-    query_interface : Proc(IAMMediaTypeSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMMediaTypeSample*, UInt32),
-    release : Proc(IAMMediaTypeSample*, UInt32),
-    get_media_stream : Proc(IAMMediaTypeSample*, Void**, Win32cr::Foundation::HRESULT),
-    get_sample_times : Proc(IAMMediaTypeSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_sample_times : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    update : Proc(IAMMediaTypeSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    completion_status : Proc(IAMMediaTypeSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    set_pointer : Proc(IAMMediaTypeSample*, UInt8*, Int32, Win32cr::Foundation::HRESULT),
-    get_pointer : Proc(IAMMediaTypeSample*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_size : Proc(IAMMediaTypeSample*, Int32),
-    get_time : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_time : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    is_sync_point : Proc(IAMMediaTypeSample*, Win32cr::Foundation::HRESULT),
-    set_sync_point : Proc(IAMMediaTypeSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    is_preroll : Proc(IAMMediaTypeSample*, Win32cr::Foundation::HRESULT),
-    set_preroll : Proc(IAMMediaTypeSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_actual_data_length : Proc(IAMMediaTypeSample*, Int32),
-    set_actual_data_length : Proc(IAMMediaTypeSample*, Int32, Win32cr::Foundation::HRESULT),
-    get_media_type : Proc(IAMMediaTypeSample*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT),
-    set_media_type : Proc(IAMMediaTypeSample*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    is_discontinuity : Proc(IAMMediaTypeSample*, Win32cr::Foundation::HRESULT),
-    set_discontinuity : Proc(IAMMediaTypeSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_media_time : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT),
-    set_media_time : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IAMMediaTypeSampleVtable
+    getter query_interface : Proc(IAMMediaTypeSample*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMMediaTypeSample*, UInt32)
+    getter release : Proc(IAMMediaTypeSample*, UInt32)
+    getter get_media_stream : Proc(IAMMediaTypeSample*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_sample_times : Proc(IAMMediaTypeSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_sample_times : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IAMMediaTypeSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter completion_status : Proc(IAMMediaTypeSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_pointer : Proc(IAMMediaTypeSample*, UInt8*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_pointer : Proc(IAMMediaTypeSample*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_size : Proc(IAMMediaTypeSample*, Int32)
+    getter get_time : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_time : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter is_sync_point : Proc(IAMMediaTypeSample*, Win32cr::Foundation::HRESULT)
+    getter set_sync_point : Proc(IAMMediaTypeSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter is_preroll : Proc(IAMMediaTypeSample*, Win32cr::Foundation::HRESULT)
+    getter set_preroll : Proc(IAMMediaTypeSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_actual_data_length : Proc(IAMMediaTypeSample*, Int32)
+    getter set_actual_data_length : Proc(IAMMediaTypeSample*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_media_type : Proc(IAMMediaTypeSample*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE**, Win32cr::Foundation::HRESULT)
+    getter set_media_type : Proc(IAMMediaTypeSample*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter is_discontinuity : Proc(IAMMediaTypeSample*, Win32cr::Foundation::HRESULT)
+    getter set_discontinuity : Proc(IAMMediaTypeSample*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_media_time : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    getter set_media_time : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_media_stream, @get_sample_times, @set_sample_times, @update, @completion_status, @set_pointer, @get_pointer, @get_size, @get_time, @set_time, @is_sync_point, @set_sync_point, @is_preroll, @set_preroll, @get_actual_data_length, @set_actual_data_length, @get_media_type, @set_media_type, @is_discontinuity, @set_discontinuity, @get_media_time, @set_media_time)
+    end
+  end
 
   @[Extern]
-  record IAMMediaTypeSample, lpVtbl : IAMMediaTypeSampleVtable* do
+  struct IAMMediaTypeSample
     GUID = LibC::GUID.new(0xab6b4afb_u32, 0xf6e4_u16, 0x11d0_u16, StaticArray[0x90_u8, 0xd_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd9_u8, 0x18_u8, 0x9d_u8])
+    getter lpVtbl : IAMMediaTypeSampleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMMediaTypeSample*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17372,32 +18340,36 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDirectDrawVideoVtable,
-    query_interface : Proc(IDirectDrawVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDirectDrawVideo*, UInt32),
-    release : Proc(IDirectDrawVideo*, UInt32),
-    get_switches : Proc(IDirectDrawVideo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_switches : Proc(IDirectDrawVideo*, UInt32, Win32cr::Foundation::HRESULT),
-    get_caps : Proc(IDirectDrawVideo*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT),
-    get_emulated_caps : Proc(IDirectDrawVideo*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT),
-    get_surface_desc : Proc(IDirectDrawVideo*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT),
-    get_four_cc_codes : Proc(IDirectDrawVideo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_direct_draw : Proc(IDirectDrawVideo*, Void*, Win32cr::Foundation::HRESULT),
-    get_direct_draw : Proc(IDirectDrawVideo*, Void**, Win32cr::Foundation::HRESULT),
-    get_surface_type : Proc(IDirectDrawVideo*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_default : Proc(IDirectDrawVideo*, Win32cr::Foundation::HRESULT),
-    use_scan_line : Proc(IDirectDrawVideo*, Int32, Win32cr::Foundation::HRESULT),
-    can_use_scan_line : Proc(IDirectDrawVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    use_overlay_stretch : Proc(IDirectDrawVideo*, Int32, Win32cr::Foundation::HRESULT),
-    can_use_overlay_stretch : Proc(IDirectDrawVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    use_when_full_screen : Proc(IDirectDrawVideo*, Int32, Win32cr::Foundation::HRESULT),
-    will_use_full_screen : Proc(IDirectDrawVideo*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IDirectDrawVideoVtable
+    getter query_interface : Proc(IDirectDrawVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDirectDrawVideo*, UInt32)
+    getter release : Proc(IDirectDrawVideo*, UInt32)
+    getter get_switches : Proc(IDirectDrawVideo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_switches : Proc(IDirectDrawVideo*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_caps : Proc(IDirectDrawVideo*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
+    getter get_emulated_caps : Proc(IDirectDrawVideo*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
+    getter get_surface_desc : Proc(IDirectDrawVideo*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
+    getter get_four_cc_codes : Proc(IDirectDrawVideo*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_direct_draw : Proc(IDirectDrawVideo*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_direct_draw : Proc(IDirectDrawVideo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_surface_type : Proc(IDirectDrawVideo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_default : Proc(IDirectDrawVideo*, Win32cr::Foundation::HRESULT)
+    getter use_scan_line : Proc(IDirectDrawVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter can_use_scan_line : Proc(IDirectDrawVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter use_overlay_stretch : Proc(IDirectDrawVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter can_use_overlay_stretch : Proc(IDirectDrawVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter use_when_full_screen : Proc(IDirectDrawVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter will_use_full_screen : Proc(IDirectDrawVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_switches, @set_switches, @get_caps, @get_emulated_caps, @get_surface_desc, @get_four_cc_codes, @set_direct_draw, @get_direct_draw, @get_surface_type, @set_default, @use_scan_line, @can_use_scan_line, @use_overlay_stretch, @can_use_overlay_stretch, @use_when_full_screen, @will_use_full_screen)
+    end
+  end
 
   @[Extern]
-  record IDirectDrawVideo, lpVtbl : IDirectDrawVideoVtable* do
+  struct IDirectDrawVideo
     GUID = LibC::GUID.new(0x36d39eb0_u32, 0xdd75_u16, 0x11ce_u16, StaticArray[0xbf_u8, 0xe_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x55_u8, 0x59_u8, 0x5a_u8])
+    getter lpVtbl : IDirectDrawVideoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDirectDrawVideo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17459,22 +18431,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IQualPropVtable,
-    query_interface : Proc(IQualProp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IQualProp*, UInt32),
-    release : Proc(IQualProp*, UInt32),
-    get_FramesDroppedInRenderer : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT),
-    get_FramesDrawn : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AvgFrameRate : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Jitter : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT),
-    get_AvgSyncOffset : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DevSyncOffset : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IQualPropVtable
+    getter query_interface : Proc(IQualProp*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IQualProp*, UInt32)
+    getter release : Proc(IQualProp*, UInt32)
+    getter get_FramesDroppedInRenderer : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_FramesDrawn : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AvgFrameRate : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Jitter : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_AvgSyncOffset : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DevSyncOffset : Proc(IQualProp*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_FramesDroppedInRenderer, @get_FramesDrawn, @get_AvgFrameRate, @get_Jitter, @get_AvgSyncOffset, @get_DevSyncOffset)
+    end
+  end
 
   @[Extern]
-  record IQualProp, lpVtbl : IQualPropVtable* do
+  struct IQualProp
     GUID = LibC::GUID.new(0x1bd0ecb0_u32, 0xf8e2_u16, 0x11ce_u16, StaticArray[0xaa_u8, 0xc6_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0x99_u8, 0xa3_u8])
+    getter lpVtbl : IQualPropVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IQualProp*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17506,33 +18482,37 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFullScreenVideoVtable,
-    query_interface : Proc(IFullScreenVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFullScreenVideo*, UInt32),
-    release : Proc(IFullScreenVideo*, UInt32),
-    count_modes : Proc(IFullScreenVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    get_mode_info : Proc(IFullScreenVideo*, Int32, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_current_mode : Proc(IFullScreenVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    is_mode_available : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT),
-    is_mode_enabled : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT),
-    set_enabled : Proc(IFullScreenVideo*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_clip_factor : Proc(IFullScreenVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    set_clip_factor : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT),
-    set_message_drain : Proc(IFullScreenVideo*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_message_drain : Proc(IFullScreenVideo*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    set_monitor : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT),
-    get_monitor : Proc(IFullScreenVideo*, Int32*, Win32cr::Foundation::HRESULT),
-    hide_on_deactivate : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT),
-    is_hide_on_deactivate : Proc(IFullScreenVideo*, Win32cr::Foundation::HRESULT),
-    set_caption : Proc(IFullScreenVideo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_caption : Proc(IFullScreenVideo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_default : Proc(IFullScreenVideo*, Win32cr::Foundation::HRESULT)
-
+  struct IFullScreenVideoVtable
+    getter query_interface : Proc(IFullScreenVideo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFullScreenVideo*, UInt32)
+    getter release : Proc(IFullScreenVideo*, UInt32)
+    getter count_modes : Proc(IFullScreenVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_mode_info : Proc(IFullScreenVideo*, Int32, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_current_mode : Proc(IFullScreenVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_mode_available : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_mode_enabled : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_enabled : Proc(IFullScreenVideo*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_clip_factor : Proc(IFullScreenVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_clip_factor : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_message_drain : Proc(IFullScreenVideo*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_message_drain : Proc(IFullScreenVideo*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter set_monitor : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_monitor : Proc(IFullScreenVideo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter hide_on_deactivate : Proc(IFullScreenVideo*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_hide_on_deactivate : Proc(IFullScreenVideo*, Win32cr::Foundation::HRESULT)
+    getter set_caption : Proc(IFullScreenVideo*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_caption : Proc(IFullScreenVideo*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_default : Proc(IFullScreenVideo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @count_modes, @get_mode_info, @get_current_mode, @is_mode_available, @is_mode_enabled, @set_enabled, @get_clip_factor, @set_clip_factor, @set_message_drain, @get_message_drain, @set_monitor, @get_monitor, @hide_on_deactivate, @is_hide_on_deactivate, @set_caption, @get_caption, @set_default)
+    end
+  end
 
   @[Extern]
-  record IFullScreenVideo, lpVtbl : IFullScreenVideoVtable* do
+  struct IFullScreenVideo
     GUID = LibC::GUID.new(0xdd1d7110_u32, 0x7836_u16, 0x11cf_u16, StaticArray[0xbf_u8, 0x47_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x55_u8, 0x59_u8, 0x5a_u8])
+    getter lpVtbl : IFullScreenVideoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFullScreenVideo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17597,37 +18577,41 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IFullScreenVideoExVtable,
-    query_interface : Proc(IFullScreenVideoEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IFullScreenVideoEx*, UInt32),
-    release : Proc(IFullScreenVideoEx*, UInt32),
-    count_modes : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_mode_info : Proc(IFullScreenVideoEx*, Int32, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_current_mode : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT),
-    is_mode_available : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT),
-    is_mode_enabled : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT),
-    set_enabled : Proc(IFullScreenVideoEx*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_clip_factor : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT),
-    set_clip_factor : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT),
-    set_message_drain : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_message_drain : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    set_monitor : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT),
-    get_monitor : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT),
-    hide_on_deactivate : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT),
-    is_hide_on_deactivate : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HRESULT),
-    set_caption : Proc(IFullScreenVideoEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_caption : Proc(IFullScreenVideoEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_default : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HRESULT),
-    set_accelerator_table : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HWND, Win32cr::UI::WindowsAndMessaging::HACCEL, Win32cr::Foundation::HRESULT),
-    get_accelerator_table : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HWND*, Win32cr::UI::WindowsAndMessaging::HACCEL*, Win32cr::Foundation::HRESULT),
-    keep_pixel_aspect_ratio : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT),
-    is_keep_pixel_aspect_ratio : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IFullScreenVideoExVtable
+    getter query_interface : Proc(IFullScreenVideoEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IFullScreenVideoEx*, UInt32)
+    getter release : Proc(IFullScreenVideoEx*, UInt32)
+    getter count_modes : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_mode_info : Proc(IFullScreenVideoEx*, Int32, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_current_mode : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_mode_available : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_mode_enabled : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_enabled : Proc(IFullScreenVideoEx*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_clip_factor : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_clip_factor : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter set_message_drain : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_message_drain : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter set_monitor : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_monitor : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter hide_on_deactivate : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_hide_on_deactivate : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HRESULT)
+    getter set_caption : Proc(IFullScreenVideoEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_caption : Proc(IFullScreenVideoEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_default : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HRESULT)
+    getter set_accelerator_table : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HWND, Win32cr::UI::WindowsAndMessaging::HACCEL, Win32cr::Foundation::HRESULT)
+    getter get_accelerator_table : Proc(IFullScreenVideoEx*, Win32cr::Foundation::HWND*, Win32cr::UI::WindowsAndMessaging::HACCEL*, Win32cr::Foundation::HRESULT)
+    getter keep_pixel_aspect_ratio : Proc(IFullScreenVideoEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_keep_pixel_aspect_ratio : Proc(IFullScreenVideoEx*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @count_modes, @get_mode_info, @get_current_mode, @is_mode_available, @is_mode_enabled, @set_enabled, @get_clip_factor, @set_clip_factor, @set_message_drain, @get_message_drain, @set_monitor, @get_monitor, @hide_on_deactivate, @is_hide_on_deactivate, @set_caption, @get_caption, @set_default, @set_accelerator_table, @get_accelerator_table, @keep_pixel_aspect_ratio, @is_keep_pixel_aspect_ratio)
+    end
+  end
 
   @[Extern]
-  record IFullScreenVideoEx, lpVtbl : IFullScreenVideoExVtable* do
+  struct IFullScreenVideoEx
     GUID = LibC::GUID.new(0x53479470_u32, 0xf1dd_u16, 0x11cf_u16, StaticArray[0xbc_u8, 0x42_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0xac_u8, 0x74_u8, 0xf6_u8])
+    getter lpVtbl : IFullScreenVideoExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IFullScreenVideoEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17704,23 +18688,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBaseVideoMixerVtable,
-    query_interface : Proc(IBaseVideoMixer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBaseVideoMixer*, UInt32),
-    release : Proc(IBaseVideoMixer*, UInt32),
-    set_lead_pin : Proc(IBaseVideoMixer*, Int32, Win32cr::Foundation::HRESULT),
-    get_lead_pin : Proc(IBaseVideoMixer*, Int32*, Win32cr::Foundation::HRESULT),
-    get_input_pin_count : Proc(IBaseVideoMixer*, Int32*, Win32cr::Foundation::HRESULT),
-    is_using_clock : Proc(IBaseVideoMixer*, Int32*, Win32cr::Foundation::HRESULT),
-    set_using_clock : Proc(IBaseVideoMixer*, Int32, Win32cr::Foundation::HRESULT),
-    get_clock_period : Proc(IBaseVideoMixer*, Int32*, Win32cr::Foundation::HRESULT),
-    set_clock_period : Proc(IBaseVideoMixer*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IBaseVideoMixerVtable
+    getter query_interface : Proc(IBaseVideoMixer*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBaseVideoMixer*, UInt32)
+    getter release : Proc(IBaseVideoMixer*, UInt32)
+    getter set_lead_pin : Proc(IBaseVideoMixer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_lead_pin : Proc(IBaseVideoMixer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_input_pin_count : Proc(IBaseVideoMixer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter is_using_clock : Proc(IBaseVideoMixer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_using_clock : Proc(IBaseVideoMixer*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_clock_period : Proc(IBaseVideoMixer*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_clock_period : Proc(IBaseVideoMixer*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_lead_pin, @get_lead_pin, @get_input_pin_count, @is_using_clock, @set_using_clock, @get_clock_period, @set_clock_period)
+    end
+  end
 
   @[Extern]
-  record IBaseVideoMixer, lpVtbl : IBaseVideoMixerVtable* do
+  struct IBaseVideoMixer
     GUID = LibC::GUID.new(0x61ded640_u32, 0xe912_u16, 0x11ce_u16, StaticArray[0xa0_u8, 0x99_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x47_u8, 0x9a_u8, 0x58_u8])
+    getter lpVtbl : IBaseVideoMixerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBaseVideoMixer*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17755,17 +18743,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IDMOWrapperFilterVtable,
-    query_interface : Proc(IDMOWrapperFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDMOWrapperFilter*, UInt32),
-    release : Proc(IDMOWrapperFilter*, UInt32),
-    init : Proc(IDMOWrapperFilter*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IDMOWrapperFilterVtable
+    getter query_interface : Proc(IDMOWrapperFilter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDMOWrapperFilter*, UInt32)
+    getter release : Proc(IDMOWrapperFilter*, UInt32)
+    getter init : Proc(IDMOWrapperFilter*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init)
+    end
+  end
 
   @[Extern]
-  record IDMOWrapperFilter, lpVtbl : IDMOWrapperFilterVtable* do
+  struct IDMOWrapperFilter
     GUID = LibC::GUID.new(0x52d6f586_u32, 0x9f0f_u16, 0x4824_u16, StaticArray[0x8f_u8, 0xc8_u8, 0xe3_u8, 0x2c_u8, 0xa0_u8, 0x49_u8, 0x30_u8, 0xc2_u8])
+    getter lpVtbl : IDMOWrapperFilterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDMOWrapperFilter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17782,19 +18774,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMixerOCXNotifyVtable,
-    query_interface : Proc(IMixerOCXNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMixerOCXNotify*, UInt32),
-    release : Proc(IMixerOCXNotify*, UInt32),
-    on_invalidate_rect : Proc(IMixerOCXNotify*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    on_status_change : Proc(IMixerOCXNotify*, UInt32, Win32cr::Foundation::HRESULT),
-    on_data_change : Proc(IMixerOCXNotify*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMixerOCXNotifyVtable
+    getter query_interface : Proc(IMixerOCXNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMixerOCXNotify*, UInt32)
+    getter release : Proc(IMixerOCXNotify*, UInt32)
+    getter on_invalidate_rect : Proc(IMixerOCXNotify*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter on_status_change : Proc(IMixerOCXNotify*, UInt32, Win32cr::Foundation::HRESULT)
+    getter on_data_change : Proc(IMixerOCXNotify*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_invalidate_rect, @on_status_change, @on_data_change)
+    end
+  end
 
   @[Extern]
-  record IMixerOCXNotify, lpVtbl : IMixerOCXNotifyVtable* do
+  struct IMixerOCXNotify
     GUID = LibC::GUID.new(0x81a3bd31_u32, 0xdee1_u16, 0x11d1_u16, StaticArray[0x85_u8, 0x8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x1f_u8, 0x9c_u8, 0xa0_u8])
+    getter lpVtbl : IMixerOCXNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMixerOCXNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17817,24 +18813,28 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMixerOCXVtable,
-    query_interface : Proc(IMixerOCX*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMixerOCX*, UInt32),
-    release : Proc(IMixerOCX*, UInt32),
-    on_display_change : Proc(IMixerOCX*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_aspect_ratio : Proc(IMixerOCX*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_video_size : Proc(IMixerOCX*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_status : Proc(IMixerOCX*, UInt32**, Win32cr::Foundation::HRESULT),
-    on_draw : Proc(IMixerOCX*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    set_draw_region : Proc(IMixerOCX*, Win32cr::Foundation::POINT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    advise : Proc(IMixerOCX*, Void*, Win32cr::Foundation::HRESULT),
-    un_advise : Proc(IMixerOCX*, Win32cr::Foundation::HRESULT)
-
+  struct IMixerOCXVtable
+    getter query_interface : Proc(IMixerOCX*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMixerOCX*, UInt32)
+    getter release : Proc(IMixerOCX*, UInt32)
+    getter on_display_change : Proc(IMixerOCX*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_aspect_ratio : Proc(IMixerOCX*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_video_size : Proc(IMixerOCX*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_status : Proc(IMixerOCX*, UInt32**, Win32cr::Foundation::HRESULT)
+    getter on_draw : Proc(IMixerOCX*, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter set_draw_region : Proc(IMixerOCX*, Win32cr::Foundation::POINT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter advise : Proc(IMixerOCX*, Void*, Win32cr::Foundation::HRESULT)
+    getter un_advise : Proc(IMixerOCX*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_display_change, @get_aspect_ratio, @get_video_size, @get_status, @on_draw, @set_draw_region, @advise, @un_advise)
+    end
+  end
 
   @[Extern]
-  record IMixerOCX, lpVtbl : IMixerOCXVtable* do
+  struct IMixerOCX
     GUID = LibC::GUID.new(0x81a3bd32_u32, 0xdee1_u16, 0x11d1_u16, StaticArray[0x85_u8, 0x8_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x1f_u8, 0x9c_u8, 0xa0_u8])
+    getter lpVtbl : IMixerOCXVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMixerOCX*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17872,28 +18872,32 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMixerPinConfigVtable,
-    query_interface : Proc(IMixerPinConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMixerPinConfig*, UInt32),
-    release : Proc(IMixerPinConfig*, UInt32),
-    set_relative_position : Proc(IMixerPinConfig*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_relative_position : Proc(IMixerPinConfig*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_z_order : Proc(IMixerPinConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_z_order : Proc(IMixerPinConfig*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IMixerPinConfig*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IMixerPinConfig*, Win32cr::Media::DirectShow::COLORKEY*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_blending_parameter : Proc(IMixerPinConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_blending_parameter : Proc(IMixerPinConfig*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_aspect_ratio_mode : Proc(IMixerPinConfig*, Win32cr::Media::DirectShow::AM_ASPECT_RATIO_MODE, Win32cr::Foundation::HRESULT),
-    get_aspect_ratio_mode : Proc(IMixerPinConfig*, Win32cr::Media::DirectShow::AM_ASPECT_RATIO_MODE*, Win32cr::Foundation::HRESULT),
-    set_stream_transparent : Proc(IMixerPinConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_stream_transparent : Proc(IMixerPinConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IMixerPinConfigVtable
+    getter query_interface : Proc(IMixerPinConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMixerPinConfig*, UInt32)
+    getter release : Proc(IMixerPinConfig*, UInt32)
+    getter set_relative_position : Proc(IMixerPinConfig*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_relative_position : Proc(IMixerPinConfig*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_z_order : Proc(IMixerPinConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_z_order : Proc(IMixerPinConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IMixerPinConfig*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IMixerPinConfig*, Win32cr::Media::DirectShow::COLORKEY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_blending_parameter : Proc(IMixerPinConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_blending_parameter : Proc(IMixerPinConfig*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_aspect_ratio_mode : Proc(IMixerPinConfig*, Win32cr::Media::DirectShow::AM_ASPECT_RATIO_MODE, Win32cr::Foundation::HRESULT)
+    getter get_aspect_ratio_mode : Proc(IMixerPinConfig*, Win32cr::Media::DirectShow::AM_ASPECT_RATIO_MODE*, Win32cr::Foundation::HRESULT)
+    getter set_stream_transparent : Proc(IMixerPinConfig*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_stream_transparent : Proc(IMixerPinConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_relative_position, @get_relative_position, @set_z_order, @get_z_order, @set_color_key, @get_color_key, @set_blending_parameter, @get_blending_parameter, @set_aspect_ratio_mode, @get_aspect_ratio_mode, @set_stream_transparent, @get_stream_transparent)
+    end
+  end
 
   @[Extern]
-  record IMixerPinConfig, lpVtbl : IMixerPinConfigVtable* do
+  struct IMixerPinConfig
     GUID = LibC::GUID.new(0x593cdde1_u32, 0x759_u16, 0x11d1_u16, StaticArray[0x9e_u8, 0x69_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd7_u8, 0xc1_u8, 0x5b_u8])
+    getter lpVtbl : IMixerPinConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMixerPinConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -17943,30 +18947,34 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMixerPinConfig2Vtable,
-    query_interface : Proc(IMixerPinConfig2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMixerPinConfig2*, UInt32),
-    release : Proc(IMixerPinConfig2*, UInt32),
-    set_relative_position : Proc(IMixerPinConfig2*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_relative_position : Proc(IMixerPinConfig2*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_z_order : Proc(IMixerPinConfig2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_z_order : Proc(IMixerPinConfig2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_color_key : Proc(IMixerPinConfig2*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT),
-    get_color_key : Proc(IMixerPinConfig2*, Win32cr::Media::DirectShow::COLORKEY*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_blending_parameter : Proc(IMixerPinConfig2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_blending_parameter : Proc(IMixerPinConfig2*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_aspect_ratio_mode : Proc(IMixerPinConfig2*, Win32cr::Media::DirectShow::AM_ASPECT_RATIO_MODE, Win32cr::Foundation::HRESULT),
-    get_aspect_ratio_mode : Proc(IMixerPinConfig2*, Win32cr::Media::DirectShow::AM_ASPECT_RATIO_MODE*, Win32cr::Foundation::HRESULT),
-    set_stream_transparent : Proc(IMixerPinConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_stream_transparent : Proc(IMixerPinConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_overlay_surface_color_controls : Proc(IMixerPinConfig2*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT),
-    get_overlay_surface_color_controls : Proc(IMixerPinConfig2*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT)
-
+  struct IMixerPinConfig2Vtable
+    getter query_interface : Proc(IMixerPinConfig2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMixerPinConfig2*, UInt32)
+    getter release : Proc(IMixerPinConfig2*, UInt32)
+    getter set_relative_position : Proc(IMixerPinConfig2*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_relative_position : Proc(IMixerPinConfig2*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_z_order : Proc(IMixerPinConfig2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_z_order : Proc(IMixerPinConfig2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_color_key : Proc(IMixerPinConfig2*, Win32cr::Media::DirectShow::COLORKEY*, Win32cr::Foundation::HRESULT)
+    getter get_color_key : Proc(IMixerPinConfig2*, Win32cr::Media::DirectShow::COLORKEY*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_blending_parameter : Proc(IMixerPinConfig2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_blending_parameter : Proc(IMixerPinConfig2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_aspect_ratio_mode : Proc(IMixerPinConfig2*, Win32cr::Media::DirectShow::AM_ASPECT_RATIO_MODE, Win32cr::Foundation::HRESULT)
+    getter get_aspect_ratio_mode : Proc(IMixerPinConfig2*, Win32cr::Media::DirectShow::AM_ASPECT_RATIO_MODE*, Win32cr::Foundation::HRESULT)
+    getter set_stream_transparent : Proc(IMixerPinConfig2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_stream_transparent : Proc(IMixerPinConfig2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_overlay_surface_color_controls : Proc(IMixerPinConfig2*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT)
+    getter get_overlay_surface_color_controls : Proc(IMixerPinConfig2*, Win32cr::Graphics::DirectDraw::DDCOLORCONTROL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_relative_position, @get_relative_position, @set_z_order, @get_z_order, @set_color_key, @get_color_key, @set_blending_parameter, @get_blending_parameter, @set_aspect_ratio_mode, @get_aspect_ratio_mode, @set_stream_transparent, @get_stream_transparent, @set_overlay_surface_color_controls, @get_overlay_surface_color_controls)
+    end
+  end
 
   @[Extern]
-  record IMixerPinConfig2, lpVtbl : IMixerPinConfig2Vtable* do
+  struct IMixerPinConfig2
     GUID = LibC::GUID.new(0xebf47182_u32, 0x8764_u16, 0x11d1_u16, StaticArray[0x9e_u8, 0x69_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd7_u8, 0xc1_u8, 0x5b_u8])
+    getter lpVtbl : IMixerPinConfig2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMixerPinConfig2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18022,29 +19030,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMpegAudioDecoderVtable,
-    query_interface : Proc(IMpegAudioDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMpegAudioDecoder*, UInt32),
-    release : Proc(IMpegAudioDecoder*, UInt32),
-    get_FrequencyDivider : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_FrequencyDivider : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_DecoderAccuracy : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_DecoderAccuracy : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Stereo : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_Stereo : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_DecoderWordSize : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_DecoderWordSize : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_IntegerDecode : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_IntegerDecode : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_DualMode : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_DualMode : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT),
-    get_AudioFormat : Proc(IMpegAudioDecoder*, Win32cr::Media::DirectShow::MPEG1WAVEFORMAT*, Win32cr::Foundation::HRESULT)
-
+  struct IMpegAudioDecoderVtable
+    getter query_interface : Proc(IMpegAudioDecoder*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMpegAudioDecoder*, UInt32)
+    getter release : Proc(IMpegAudioDecoder*, UInt32)
+    getter get_FrequencyDivider : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_FrequencyDivider : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_DecoderAccuracy : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_DecoderAccuracy : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Stereo : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_Stereo : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_DecoderWordSize : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_DecoderWordSize : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_IntegerDecode : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_IntegerDecode : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_DualMode : Proc(IMpegAudioDecoder*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_DualMode : Proc(IMpegAudioDecoder*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_AudioFormat : Proc(IMpegAudioDecoder*, Win32cr::Media::DirectShow::MPEG1WAVEFORMAT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_FrequencyDivider, @put_FrequencyDivider, @get_DecoderAccuracy, @put_DecoderAccuracy, @get_Stereo, @put_Stereo, @get_DecoderWordSize, @put_DecoderWordSize, @get_IntegerDecode, @put_IntegerDecode, @get_DualMode, @put_DualMode, @get_AudioFormat)
+    end
+  end
 
   @[Extern]
-  record IMpegAudioDecoder, lpVtbl : IMpegAudioDecoderVtable* do
+  struct IMpegAudioDecoder
     GUID = LibC::GUID.new(0xb45dd570_u32, 0x3c77_u16, 0x11d1_u16, StaticArray[0xab_u8, 0xe1_u8, 0x0_u8, 0xa0_u8, 0xc9_u8, 0x5_u8, 0xf3_u8, 0x75_u8])
+    getter lpVtbl : IMpegAudioDecoderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMpegAudioDecoder*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18097,19 +19109,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRImagePresenter9Vtable,
-    query_interface : Proc(IVMRImagePresenter9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRImagePresenter9*, UInt32),
-    release : Proc(IVMRImagePresenter9*, UInt32),
-    start_presenting : Proc(IVMRImagePresenter9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    stop_presenting : Proc(IVMRImagePresenter9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    present_image : Proc(IVMRImagePresenter9*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMR9PresentationInfo*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRImagePresenter9Vtable
+    getter query_interface : Proc(IVMRImagePresenter9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRImagePresenter9*, UInt32)
+    getter release : Proc(IVMRImagePresenter9*, UInt32)
+    getter start_presenting : Proc(IVMRImagePresenter9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter stop_presenting : Proc(IVMRImagePresenter9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter present_image : Proc(IVMRImagePresenter9*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMR9PresentationInfo*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @start_presenting, @stop_presenting, @present_image)
+    end
+  end
 
   @[Extern]
-  record IVMRImagePresenter9, lpVtbl : IVMRImagePresenter9Vtable* do
+  struct IVMRImagePresenter9
     GUID = LibC::GUID.new(0x69188c61_u32, 0x12a3_u16, 0x40f0_u16, StaticArray[0x8f_u8, 0xfc_u8, 0x34_u8, 0x2e_u8, 0x7b_u8, 0x43_u8, 0x3f_u8, 0xd7_u8])
+    getter lpVtbl : IVMRImagePresenter9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRImagePresenter9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18132,20 +19148,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRSurfaceAllocator9Vtable,
-    query_interface : Proc(IVMRSurfaceAllocator9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRSurfaceAllocator9*, UInt32),
-    release : Proc(IVMRSurfaceAllocator9*, UInt32),
-    initialize_device : Proc(IVMRSurfaceAllocator9*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMR9AllocationInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    terminate_device : Proc(IVMRSurfaceAllocator9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_surface : Proc(IVMRSurfaceAllocator9*, LibC::UIntPtrT, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    advise_notify : Proc(IVMRSurfaceAllocator9*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRSurfaceAllocator9Vtable
+    getter query_interface : Proc(IVMRSurfaceAllocator9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRSurfaceAllocator9*, UInt32)
+    getter release : Proc(IVMRSurfaceAllocator9*, UInt32)
+    getter initialize_device : Proc(IVMRSurfaceAllocator9*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMR9AllocationInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter terminate_device : Proc(IVMRSurfaceAllocator9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_surface : Proc(IVMRSurfaceAllocator9*, LibC::UIntPtrT, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter advise_notify : Proc(IVMRSurfaceAllocator9*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_device, @terminate_device, @get_surface, @advise_notify)
+    end
+  end
 
   @[Extern]
-  record IVMRSurfaceAllocator9, lpVtbl : IVMRSurfaceAllocator9Vtable* do
+  struct IVMRSurfaceAllocator9
     GUID = LibC::GUID.new(0x8d5148ea_u32, 0x3f5d_u16, 0x46cf_u16, StaticArray[0x9d_u8, 0xf1_u8, 0xd1_u8, 0xb8_u8, 0x96_u8, 0xee_u8, 0xdb_u8, 0x1f_u8])
+    getter lpVtbl : IVMRSurfaceAllocator9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRSurfaceAllocator9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18171,21 +19191,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRSurfaceAllocatorEx9Vtable,
-    query_interface : Proc(IVMRSurfaceAllocatorEx9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRSurfaceAllocatorEx9*, UInt32),
-    release : Proc(IVMRSurfaceAllocatorEx9*, UInt32),
-    initialize_device : Proc(IVMRSurfaceAllocatorEx9*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMR9AllocationInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    terminate_device : Proc(IVMRSurfaceAllocatorEx9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    get_surface : Proc(IVMRSurfaceAllocatorEx9*, LibC::UIntPtrT, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    advise_notify : Proc(IVMRSurfaceAllocatorEx9*, Void*, Win32cr::Foundation::HRESULT),
-    get_surface_ex : Proc(IVMRSurfaceAllocatorEx9*, LibC::UIntPtrT, UInt32, UInt32, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRSurfaceAllocatorEx9Vtable
+    getter query_interface : Proc(IVMRSurfaceAllocatorEx9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRSurfaceAllocatorEx9*, UInt32)
+    getter release : Proc(IVMRSurfaceAllocatorEx9*, UInt32)
+    getter initialize_device : Proc(IVMRSurfaceAllocatorEx9*, LibC::UIntPtrT, Win32cr::Media::DirectShow::VMR9AllocationInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter terminate_device : Proc(IVMRSurfaceAllocatorEx9*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter get_surface : Proc(IVMRSurfaceAllocatorEx9*, LibC::UIntPtrT, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter advise_notify : Proc(IVMRSurfaceAllocatorEx9*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_surface_ex : Proc(IVMRSurfaceAllocatorEx9*, LibC::UIntPtrT, UInt32, UInt32, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize_device, @terminate_device, @get_surface, @advise_notify, @get_surface_ex)
+    end
+  end
 
   @[Extern]
-  record IVMRSurfaceAllocatorEx9, lpVtbl : IVMRSurfaceAllocatorEx9Vtable* do
+  struct IVMRSurfaceAllocatorEx9
     GUID = LibC::GUID.new(0x6de9a68a_u32, 0xa928_u16, 0x4522_u16, StaticArray[0xbf_u8, 0x57_u8, 0x65_u8, 0x5a_u8, 0xe3_u8, 0x86_u8, 0x64_u8, 0x56_u8])
+    getter lpVtbl : IVMRSurfaceAllocatorEx9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRSurfaceAllocatorEx9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18214,21 +19238,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRSurfaceAllocatorNotify9Vtable,
-    query_interface : Proc(IVMRSurfaceAllocatorNotify9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRSurfaceAllocatorNotify9*, UInt32),
-    release : Proc(IVMRSurfaceAllocatorNotify9*, UInt32),
-    advise_surface_allocator : Proc(IVMRSurfaceAllocatorNotify9*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT),
-    set_d3_d_device : Proc(IVMRSurfaceAllocatorNotify9*, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT),
-    change_d3_d_device : Proc(IVMRSurfaceAllocatorNotify9*, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT),
-    allocate_surface_helper : Proc(IVMRSurfaceAllocatorNotify9*, Win32cr::Media::DirectShow::VMR9AllocationInfo*, UInt32*, Void**, Win32cr::Foundation::HRESULT),
-    notify_event : Proc(IVMRSurfaceAllocatorNotify9*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IVMRSurfaceAllocatorNotify9Vtable
+    getter query_interface : Proc(IVMRSurfaceAllocatorNotify9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRSurfaceAllocatorNotify9*, UInt32)
+    getter release : Proc(IVMRSurfaceAllocatorNotify9*, UInt32)
+    getter advise_surface_allocator : Proc(IVMRSurfaceAllocatorNotify9*, LibC::UIntPtrT, Void*, Win32cr::Foundation::HRESULT)
+    getter set_d3_d_device : Proc(IVMRSurfaceAllocatorNotify9*, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT)
+    getter change_d3_d_device : Proc(IVMRSurfaceAllocatorNotify9*, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::HRESULT)
+    getter allocate_surface_helper : Proc(IVMRSurfaceAllocatorNotify9*, Win32cr::Media::DirectShow::VMR9AllocationInfo*, UInt32*, Void**, Win32cr::Foundation::HRESULT)
+    getter notify_event : Proc(IVMRSurfaceAllocatorNotify9*, Int32, LibC::IntPtrT, LibC::IntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @advise_surface_allocator, @set_d3_d_device, @change_d3_d_device, @allocate_surface_helper, @notify_event)
+    end
+  end
 
   @[Extern]
-  record IVMRSurfaceAllocatorNotify9, lpVtbl : IVMRSurfaceAllocatorNotify9Vtable* do
+  struct IVMRSurfaceAllocatorNotify9
     GUID = LibC::GUID.new(0xdca3f5df_u32, 0xbb3a_u16, 0x4d03_u16, StaticArray[0xbd_u8, 0x81_u8, 0x84_u8, 0x61_u8, 0x4b_u8, 0xfb_u8, 0xfa_u8, 0xc_u8])
+    getter lpVtbl : IVMRSurfaceAllocatorNotify9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRSurfaceAllocatorNotify9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18257,29 +19285,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRWindowlessControl9Vtable,
-    query_interface : Proc(IVMRWindowlessControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRWindowlessControl9*, UInt32),
-    release : Proc(IVMRWindowlessControl9*, UInt32),
-    get_native_video_size : Proc(IVMRWindowlessControl9*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_min_ideal_video_size : Proc(IVMRWindowlessControl9*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_max_ideal_video_size : Proc(IVMRWindowlessControl9*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_video_position : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_video_position : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT),
-    get_aspect_ratio_mode : Proc(IVMRWindowlessControl9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_aspect_ratio_mode : Proc(IVMRWindowlessControl9*, UInt32, Win32cr::Foundation::HRESULT),
-    set_video_clipping_window : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    repaint_video : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT),
-    display_mode_changed : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::HRESULT),
-    get_current_image : Proc(IVMRWindowlessControl9*, UInt8**, Win32cr::Foundation::HRESULT),
-    set_border_color : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT),
-    get_border_color : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRWindowlessControl9Vtable
+    getter query_interface : Proc(IVMRWindowlessControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRWindowlessControl9*, UInt32)
+    getter release : Proc(IVMRWindowlessControl9*, UInt32)
+    getter get_native_video_size : Proc(IVMRWindowlessControl9*, Int32*, Int32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_min_ideal_video_size : Proc(IVMRWindowlessControl9*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_max_ideal_video_size : Proc(IVMRWindowlessControl9*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_video_position : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_video_position : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::RECT*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
+    getter get_aspect_ratio_mode : Proc(IVMRWindowlessControl9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_aspect_ratio_mode : Proc(IVMRWindowlessControl9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_video_clipping_window : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter repaint_video : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::HWND, Win32cr::Graphics::Gdi::HDC, Win32cr::Foundation::HRESULT)
+    getter display_mode_changed : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::HRESULT)
+    getter get_current_image : Proc(IVMRWindowlessControl9*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter set_border_color : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    getter get_border_color : Proc(IVMRWindowlessControl9*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_native_video_size, @get_min_ideal_video_size, @get_max_ideal_video_size, @set_video_position, @get_video_position, @get_aspect_ratio_mode, @set_aspect_ratio_mode, @set_video_clipping_window, @repaint_video, @display_mode_changed, @get_current_image, @set_border_color, @get_border_color)
+    end
+  end
 
   @[Extern]
-  record IVMRWindowlessControl9, lpVtbl : IVMRWindowlessControl9Vtable* do
+  struct IVMRWindowlessControl9
     GUID = LibC::GUID.new(0x8f537d09_u32, 0xf85e_u16, 0x4414_u16, StaticArray[0xb2_u8, 0x3b_u8, 0x50_u8, 0x2e_u8, 0x54_u8, 0xc7_u8, 0x99_u8, 0x27_u8])
+    getter lpVtbl : IVMRWindowlessControl9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRWindowlessControl9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18332,29 +19364,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRMixerControl9Vtable,
-    query_interface : Proc(IVMRMixerControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRMixerControl9*, UInt32),
-    release : Proc(IVMRMixerControl9*, UInt32),
-    set_alpha : Proc(IVMRMixerControl9*, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    get_alpha : Proc(IVMRMixerControl9*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_z_order : Proc(IVMRMixerControl9*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_z_order : Proc(IVMRMixerControl9*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    set_output_rect : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9NormalizedRect*, Win32cr::Foundation::HRESULT),
-    get_output_rect : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9NormalizedRect*, Win32cr::Foundation::HRESULT),
-    set_background_clr : Proc(IVMRMixerControl9*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT),
-    get_background_clr : Proc(IVMRMixerControl9*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT),
-    set_mixing_prefs : Proc(IVMRMixerControl9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_mixing_prefs : Proc(IVMRMixerControl9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_proc_amp_control : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9ProcAmpControl*, Win32cr::Foundation::HRESULT),
-    get_proc_amp_control : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9ProcAmpControl*, Win32cr::Foundation::HRESULT),
-    get_proc_amp_control_range : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9ProcAmpControlRange*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRMixerControl9Vtable
+    getter query_interface : Proc(IVMRMixerControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRMixerControl9*, UInt32)
+    getter release : Proc(IVMRMixerControl9*, UInt32)
+    getter set_alpha : Proc(IVMRMixerControl9*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter get_alpha : Proc(IVMRMixerControl9*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_z_order : Proc(IVMRMixerControl9*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_z_order : Proc(IVMRMixerControl9*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_output_rect : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9NormalizedRect*, Win32cr::Foundation::HRESULT)
+    getter get_output_rect : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9NormalizedRect*, Win32cr::Foundation::HRESULT)
+    getter set_background_clr : Proc(IVMRMixerControl9*, Win32cr::Foundation::COLORREF, Win32cr::Foundation::HRESULT)
+    getter get_background_clr : Proc(IVMRMixerControl9*, Win32cr::Foundation::COLORREF*, Win32cr::Foundation::HRESULT)
+    getter set_mixing_prefs : Proc(IVMRMixerControl9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_mixing_prefs : Proc(IVMRMixerControl9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_proc_amp_control : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9ProcAmpControl*, Win32cr::Foundation::HRESULT)
+    getter get_proc_amp_control : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9ProcAmpControl*, Win32cr::Foundation::HRESULT)
+    getter get_proc_amp_control_range : Proc(IVMRMixerControl9*, UInt32, Win32cr::Media::DirectShow::VMR9ProcAmpControlRange*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_alpha, @get_alpha, @set_z_order, @get_z_order, @set_output_rect, @get_output_rect, @set_background_clr, @get_background_clr, @set_mixing_prefs, @get_mixing_prefs, @set_proc_amp_control, @get_proc_amp_control, @get_proc_amp_control_range)
+    end
+  end
 
   @[Extern]
-  record IVMRMixerControl9, lpVtbl : IVMRMixerControl9Vtable* do
+  struct IVMRMixerControl9
     GUID = LibC::GUID.new(0x1a777eaa_u32, 0x47c8_u16, 0x4930_u16, StaticArray[0xb2_u8, 0xc9_u8, 0x8f_u8, 0xee_u8, 0x1c_u8, 0x1b_u8, 0xf_u8, 0x3b_u8])
+    getter lpVtbl : IVMRMixerControl9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRMixerControl9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18407,19 +19443,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRMixerBitmap9Vtable,
-    query_interface : Proc(IVMRMixerBitmap9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRMixerBitmap9*, UInt32),
-    release : Proc(IVMRMixerBitmap9*, UInt32),
-    set_alpha_bitmap : Proc(IVMRMixerBitmap9*, Win32cr::Media::DirectShow::VMR9AlphaBitmap*, Win32cr::Foundation::HRESULT),
-    update_alpha_bitmap_parameters : Proc(IVMRMixerBitmap9*, Win32cr::Media::DirectShow::VMR9AlphaBitmap*, Win32cr::Foundation::HRESULT),
-    get_alpha_bitmap_parameters : Proc(IVMRMixerBitmap9*, Win32cr::Media::DirectShow::VMR9AlphaBitmap*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRMixerBitmap9Vtable
+    getter query_interface : Proc(IVMRMixerBitmap9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRMixerBitmap9*, UInt32)
+    getter release : Proc(IVMRMixerBitmap9*, UInt32)
+    getter set_alpha_bitmap : Proc(IVMRMixerBitmap9*, Win32cr::Media::DirectShow::VMR9AlphaBitmap*, Win32cr::Foundation::HRESULT)
+    getter update_alpha_bitmap_parameters : Proc(IVMRMixerBitmap9*, Win32cr::Media::DirectShow::VMR9AlphaBitmap*, Win32cr::Foundation::HRESULT)
+    getter get_alpha_bitmap_parameters : Proc(IVMRMixerBitmap9*, Win32cr::Media::DirectShow::VMR9AlphaBitmap*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_alpha_bitmap, @update_alpha_bitmap_parameters, @get_alpha_bitmap_parameters)
+    end
+  end
 
   @[Extern]
-  record IVMRMixerBitmap9, lpVtbl : IVMRMixerBitmap9Vtable* do
+  struct IVMRMixerBitmap9
     GUID = LibC::GUID.new(0xced175e5_u32, 0x1935_u16, 0x4820_u16, StaticArray[0x81_u8, 0xbd_u8, 0xff_u8, 0x6a_u8, 0xd0_u8, 0xc_u8, 0x91_u8, 0x8_u8])
+    getter lpVtbl : IVMRMixerBitmap9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRMixerBitmap9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18442,20 +19482,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRSurface9Vtable,
-    query_interface : Proc(IVMRSurface9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRSurface9*, UInt32),
-    release : Proc(IVMRSurface9*, UInt32),
-    is_surface_locked : Proc(IVMRSurface9*, Win32cr::Foundation::HRESULT),
-    lock_surface : Proc(IVMRSurface9*, UInt8**, Win32cr::Foundation::HRESULT),
-    unlock_surface : Proc(IVMRSurface9*, Win32cr::Foundation::HRESULT),
-    get_surface : Proc(IVMRSurface9*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVMRSurface9Vtable
+    getter query_interface : Proc(IVMRSurface9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRSurface9*, UInt32)
+    getter release : Proc(IVMRSurface9*, UInt32)
+    getter is_surface_locked : Proc(IVMRSurface9*, Win32cr::Foundation::HRESULT)
+    getter lock_surface : Proc(IVMRSurface9*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter unlock_surface : Proc(IVMRSurface9*, Win32cr::Foundation::HRESULT)
+    getter get_surface : Proc(IVMRSurface9*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @is_surface_locked, @lock_surface, @unlock_surface, @get_surface)
+    end
+  end
 
   @[Extern]
-  record IVMRSurface9, lpVtbl : IVMRSurface9Vtable* do
+  struct IVMRSurface9
     GUID = LibC::GUID.new(0xdfc581a1_u32, 0x6e1f_u16, 0x4c3a_u16, StaticArray[0x8d_u8, 0xa_u8, 0x5e_u8, 0x97_u8, 0x92_u8, 0xea_u8, 0x2a_u8, 0xfc_u8])
+    getter lpVtbl : IVMRSurface9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRSurface9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18481,18 +19525,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRImagePresenterConfig9Vtable,
-    query_interface : Proc(IVMRImagePresenterConfig9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRImagePresenterConfig9*, UInt32),
-    release : Proc(IVMRImagePresenterConfig9*, UInt32),
-    set_rendering_prefs : Proc(IVMRImagePresenterConfig9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_rendering_prefs : Proc(IVMRImagePresenterConfig9*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRImagePresenterConfig9Vtable
+    getter query_interface : Proc(IVMRImagePresenterConfig9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRImagePresenterConfig9*, UInt32)
+    getter release : Proc(IVMRImagePresenterConfig9*, UInt32)
+    getter set_rendering_prefs : Proc(IVMRImagePresenterConfig9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rendering_prefs : Proc(IVMRImagePresenterConfig9*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_rendering_prefs, @get_rendering_prefs)
+    end
+  end
 
   @[Extern]
-  record IVMRImagePresenterConfig9, lpVtbl : IVMRImagePresenterConfig9Vtable* do
+  struct IVMRImagePresenterConfig9
     GUID = LibC::GUID.new(0x45c15cab_u32, 0x6e22_u16, 0x420a_u16, StaticArray[0x80_u8, 0x43_u8, 0xae_u8, 0x1f_u8, 0xa_u8, 0xc0_u8, 0x2c_u8, 0x7d_u8])
+    getter lpVtbl : IVMRImagePresenterConfig9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRImagePresenterConfig9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18512,18 +19560,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRVideoStreamControl9Vtable,
-    query_interface : Proc(IVMRVideoStreamControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRVideoStreamControl9*, UInt32),
-    release : Proc(IVMRVideoStreamControl9*, UInt32),
-    set_stream_active_state : Proc(IVMRVideoStreamControl9*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_stream_active_state : Proc(IVMRVideoStreamControl9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRVideoStreamControl9Vtable
+    getter query_interface : Proc(IVMRVideoStreamControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRVideoStreamControl9*, UInt32)
+    getter release : Proc(IVMRVideoStreamControl9*, UInt32)
+    getter set_stream_active_state : Proc(IVMRVideoStreamControl9*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_stream_active_state : Proc(IVMRVideoStreamControl9*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_stream_active_state, @get_stream_active_state)
+    end
+  end
 
   @[Extern]
-  record IVMRVideoStreamControl9, lpVtbl : IVMRVideoStreamControl9Vtable* do
+  struct IVMRVideoStreamControl9
     GUID = LibC::GUID.new(0xd0cfe38b_u32, 0x93e7_u16, 0x4772_u16, StaticArray[0x89_u8, 0x57_u8, 0x4_u8, 0x0_u8, 0xc4_u8, 0x9a_u8, 0x44_u8, 0x85_u8])
+    getter lpVtbl : IVMRVideoStreamControl9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRVideoStreamControl9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18543,23 +19595,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRFilterConfig9Vtable,
-    query_interface : Proc(IVMRFilterConfig9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRFilterConfig9*, UInt32),
-    release : Proc(IVMRFilterConfig9*, UInt32),
-    set_image_compositor : Proc(IVMRFilterConfig9*, Void*, Win32cr::Foundation::HRESULT),
-    set_number_of_streams : Proc(IVMRFilterConfig9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_number_of_streams : Proc(IVMRFilterConfig9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_rendering_prefs : Proc(IVMRFilterConfig9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_rendering_prefs : Proc(IVMRFilterConfig9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_rendering_mode : Proc(IVMRFilterConfig9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_rendering_mode : Proc(IVMRFilterConfig9*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRFilterConfig9Vtable
+    getter query_interface : Proc(IVMRFilterConfig9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRFilterConfig9*, UInt32)
+    getter release : Proc(IVMRFilterConfig9*, UInt32)
+    getter set_image_compositor : Proc(IVMRFilterConfig9*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_number_of_streams : Proc(IVMRFilterConfig9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_number_of_streams : Proc(IVMRFilterConfig9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_rendering_prefs : Proc(IVMRFilterConfig9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rendering_prefs : Proc(IVMRFilterConfig9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_rendering_mode : Proc(IVMRFilterConfig9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_rendering_mode : Proc(IVMRFilterConfig9*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_image_compositor, @set_number_of_streams, @get_number_of_streams, @set_rendering_prefs, @get_rendering_prefs, @set_rendering_mode, @get_rendering_mode)
+    end
+  end
 
   @[Extern]
-  record IVMRFilterConfig9, lpVtbl : IVMRFilterConfig9Vtable* do
+  struct IVMRFilterConfig9
     GUID = LibC::GUID.new(0x5a804648_u32, 0x4f66_u16, 0x4867_u16, StaticArray[0x9c_u8, 0x43_u8, 0x4f_u8, 0x5c_u8, 0x82_u8, 0x2c_u8, 0xf1_u8, 0xb8_u8])
+    getter lpVtbl : IVMRFilterConfig9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRFilterConfig9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18594,18 +19650,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRAspectRatioControl9Vtable,
-    query_interface : Proc(IVMRAspectRatioControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRAspectRatioControl9*, UInt32),
-    release : Proc(IVMRAspectRatioControl9*, UInt32),
-    get_aspect_ratio_mode : Proc(IVMRAspectRatioControl9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_aspect_ratio_mode : Proc(IVMRAspectRatioControl9*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVMRAspectRatioControl9Vtable
+    getter query_interface : Proc(IVMRAspectRatioControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRAspectRatioControl9*, UInt32)
+    getter release : Proc(IVMRAspectRatioControl9*, UInt32)
+    getter get_aspect_ratio_mode : Proc(IVMRAspectRatioControl9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_aspect_ratio_mode : Proc(IVMRAspectRatioControl9*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_aspect_ratio_mode, @set_aspect_ratio_mode)
+    end
+  end
 
   @[Extern]
-  record IVMRAspectRatioControl9, lpVtbl : IVMRAspectRatioControl9Vtable* do
+  struct IVMRAspectRatioControl9
     GUID = LibC::GUID.new(0xd96c29_u32, 0xbbde_u16, 0x4efc_u16, StaticArray[0x99_u8, 0x1_u8, 0xbb_u8, 0x50_u8, 0x36_u8, 0x39_u8, 0x21_u8, 0x46_u8])
+    getter lpVtbl : IVMRAspectRatioControl9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRAspectRatioControl9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18625,21 +19685,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRMonitorConfig9Vtable,
-    query_interface : Proc(IVMRMonitorConfig9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRMonitorConfig9*, UInt32),
-    release : Proc(IVMRMonitorConfig9*, UInt32),
-    set_monitor : Proc(IVMRMonitorConfig9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_monitor : Proc(IVMRMonitorConfig9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_default_monitor : Proc(IVMRMonitorConfig9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_default_monitor : Proc(IVMRMonitorConfig9*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_available_monitors : Proc(IVMRMonitorConfig9*, Win32cr::Media::DirectShow::VMR9MonitorInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRMonitorConfig9Vtable
+    getter query_interface : Proc(IVMRMonitorConfig9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRMonitorConfig9*, UInt32)
+    getter release : Proc(IVMRMonitorConfig9*, UInt32)
+    getter set_monitor : Proc(IVMRMonitorConfig9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_monitor : Proc(IVMRMonitorConfig9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_default_monitor : Proc(IVMRMonitorConfig9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_default_monitor : Proc(IVMRMonitorConfig9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_available_monitors : Proc(IVMRMonitorConfig9*, Win32cr::Media::DirectShow::VMR9MonitorInfo*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_monitor, @get_monitor, @set_default_monitor, @get_default_monitor, @get_available_monitors)
+    end
+  end
 
   @[Extern]
-  record IVMRMonitorConfig9, lpVtbl : IVMRMonitorConfig9Vtable* do
+  struct IVMRMonitorConfig9
     GUID = LibC::GUID.new(0x46c2e457_u32, 0x8ba0_u16, 0x4eef_u16, StaticArray[0xb8_u8, 0xb_u8, 0x6_u8, 0x80_u8, 0xf0_u8, 0x97_u8, 0x87_u8, 0x49_u8])
+    getter lpVtbl : IVMRMonitorConfig9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRMonitorConfig9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18668,23 +19732,27 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRDeinterlaceControl9Vtable,
-    query_interface : Proc(IVMRDeinterlaceControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRDeinterlaceControl9*, UInt32),
-    release : Proc(IVMRDeinterlaceControl9*, UInt32),
-    get_number_of_deinterlace_modes : Proc(IVMRDeinterlaceControl9*, Win32cr::Media::DirectShow::VMR9VideoDesc*, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_deinterlace_mode_caps : Proc(IVMRDeinterlaceControl9*, LibC::GUID*, Win32cr::Media::DirectShow::VMR9VideoDesc*, Win32cr::Media::DirectShow::VMR9DeinterlaceCaps*, Win32cr::Foundation::HRESULT),
-    get_deinterlace_mode : Proc(IVMRDeinterlaceControl9*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    set_deinterlace_mode : Proc(IVMRDeinterlaceControl9*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_deinterlace_prefs : Proc(IVMRDeinterlaceControl9*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_deinterlace_prefs : Proc(IVMRDeinterlaceControl9*, UInt32, Win32cr::Foundation::HRESULT),
-    get_actual_deinterlace_mode : Proc(IVMRDeinterlaceControl9*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IVMRDeinterlaceControl9Vtable
+    getter query_interface : Proc(IVMRDeinterlaceControl9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRDeinterlaceControl9*, UInt32)
+    getter release : Proc(IVMRDeinterlaceControl9*, UInt32)
+    getter get_number_of_deinterlace_modes : Proc(IVMRDeinterlaceControl9*, Win32cr::Media::DirectShow::VMR9VideoDesc*, UInt32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_deinterlace_mode_caps : Proc(IVMRDeinterlaceControl9*, LibC::GUID*, Win32cr::Media::DirectShow::VMR9VideoDesc*, Win32cr::Media::DirectShow::VMR9DeinterlaceCaps*, Win32cr::Foundation::HRESULT)
+    getter get_deinterlace_mode : Proc(IVMRDeinterlaceControl9*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter set_deinterlace_mode : Proc(IVMRDeinterlaceControl9*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_deinterlace_prefs : Proc(IVMRDeinterlaceControl9*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_deinterlace_prefs : Proc(IVMRDeinterlaceControl9*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_actual_deinterlace_mode : Proc(IVMRDeinterlaceControl9*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_number_of_deinterlace_modes, @get_deinterlace_mode_caps, @get_deinterlace_mode, @set_deinterlace_mode, @get_deinterlace_prefs, @set_deinterlace_prefs, @get_actual_deinterlace_mode)
+    end
+  end
 
   @[Extern]
-  record IVMRDeinterlaceControl9, lpVtbl : IVMRDeinterlaceControl9Vtable* do
+  struct IVMRDeinterlaceControl9
     GUID = LibC::GUID.new(0xa215fb8d_u32, 0x13c2_u16, 0x4f7f_u16, StaticArray[0x99_u8, 0x3c_u8, 0x0_u8, 0x3d_u8, 0x62_u8, 0x71_u8, 0xa4_u8, 0x59_u8])
+    getter lpVtbl : IVMRDeinterlaceControl9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRDeinterlaceControl9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18719,20 +19787,24 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVMRImageCompositor9Vtable,
-    query_interface : Proc(IVMRImageCompositor9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVMRImageCompositor9*, UInt32),
-    release : Proc(IVMRImageCompositor9*, UInt32),
-    init_composition_device : Proc(IVMRImageCompositor9*, Void*, Win32cr::Foundation::HRESULT),
-    term_composition_device : Proc(IVMRImageCompositor9*, Void*, Win32cr::Foundation::HRESULT),
-    set_stream_media_type : Proc(IVMRImageCompositor9*, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    composite_image : Proc(IVMRImageCompositor9*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Int64, Int64, UInt32, Win32cr::Media::DirectShow::VMR9VideoStreamInfo*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVMRImageCompositor9Vtable
+    getter query_interface : Proc(IVMRImageCompositor9*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVMRImageCompositor9*, UInt32)
+    getter release : Proc(IVMRImageCompositor9*, UInt32)
+    getter init_composition_device : Proc(IVMRImageCompositor9*, Void*, Win32cr::Foundation::HRESULT)
+    getter term_composition_device : Proc(IVMRImageCompositor9*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_stream_media_type : Proc(IVMRImageCompositor9*, UInt32, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter composite_image : Proc(IVMRImageCompositor9*, Void*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Int64, Int64, UInt32, Win32cr::Media::DirectShow::VMR9VideoStreamInfo*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @init_composition_device, @term_composition_device, @set_stream_media_type, @composite_image)
+    end
+  end
 
   @[Extern]
-  record IVMRImageCompositor9, lpVtbl : IVMRImageCompositor9Vtable* do
+  struct IVMRImageCompositor9
     GUID = LibC::GUID.new(0x4a5c89eb_u32, 0xdf51_u16, 0x4654_u16, StaticArray[0xac_u8, 0x2a_u8, 0xe4_u8, 0x8e_u8, 0x2_u8, 0xbb_u8, 0xab_u8, 0xf6_u8])
+    getter lpVtbl : IVMRImageCompositor9Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVMRImageCompositor9*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18758,29 +19830,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVPBaseConfigVtable,
-    query_interface : Proc(IVPBaseConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVPBaseConfig*, UInt32),
-    release : Proc(IVPBaseConfig*, UInt32),
-    get_connect_info : Proc(IVPBaseConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT),
-    set_connect_info : Proc(IVPBaseConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vp_data_info : Proc(IVPBaseConfig*, Win32cr::Media::DirectShow::AMVPDATAINFO*, Win32cr::Foundation::HRESULT),
-    get_max_pixel_rate : Proc(IVPBaseConfig*, Win32cr::Media::DirectShow::AMVPSIZE*, UInt32*, Win32cr::Foundation::HRESULT),
-    inform_vp_input_formats : Proc(IVPBaseConfig*, UInt32, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_video_formats : Proc(IVPBaseConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    set_video_format : Proc(IVPBaseConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    set_invert_polarity : Proc(IVPBaseConfig*, Win32cr::Foundation::HRESULT),
-    get_overlay_surface : Proc(IVPBaseConfig*, Void**, Win32cr::Foundation::HRESULT),
-    set_direct_draw_kernel_handle : Proc(IVPBaseConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    set_video_port_id : Proc(IVPBaseConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    set_dd_surface_kernel_handles : Proc(IVPBaseConfig*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_surface_parameters : Proc(IVPBaseConfig*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVPBaseConfigVtable
+    getter query_interface : Proc(IVPBaseConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVPBaseConfig*, UInt32)
+    getter release : Proc(IVPBaseConfig*, UInt32)
+    getter get_connect_info : Proc(IVPBaseConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT)
+    getter set_connect_info : Proc(IVPBaseConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vp_data_info : Proc(IVPBaseConfig*, Win32cr::Media::DirectShow::AMVPDATAINFO*, Win32cr::Foundation::HRESULT)
+    getter get_max_pixel_rate : Proc(IVPBaseConfig*, Win32cr::Media::DirectShow::AMVPSIZE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter inform_vp_input_formats : Proc(IVPBaseConfig*, UInt32, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_video_formats : Proc(IVPBaseConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter set_video_format : Proc(IVPBaseConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_invert_polarity : Proc(IVPBaseConfig*, Win32cr::Foundation::HRESULT)
+    getter get_overlay_surface : Proc(IVPBaseConfig*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_direct_draw_kernel_handle : Proc(IVPBaseConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_video_port_id : Proc(IVPBaseConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_dd_surface_kernel_handles : Proc(IVPBaseConfig*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_surface_parameters : Proc(IVPBaseConfig*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connect_info, @set_connect_info, @get_vp_data_info, @get_max_pixel_rate, @inform_vp_input_formats, @get_video_formats, @set_video_format, @set_invert_polarity, @get_overlay_surface, @set_direct_draw_kernel_handle, @set_video_port_id, @set_dd_surface_kernel_handles, @set_surface_parameters)
+    end
+  end
 
   @[Extern]
-  record IVPBaseConfig, lpVtbl : IVPBaseConfigVtable* do
+  struct IVPBaseConfig
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IVPBaseConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVPBaseConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18833,31 +19909,35 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVPConfigVtable,
-    query_interface : Proc(IVPConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVPConfig*, UInt32),
-    release : Proc(IVPConfig*, UInt32),
-    get_connect_info : Proc(IVPConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT),
-    set_connect_info : Proc(IVPConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vp_data_info : Proc(IVPConfig*, Win32cr::Media::DirectShow::AMVPDATAINFO*, Win32cr::Foundation::HRESULT),
-    get_max_pixel_rate : Proc(IVPConfig*, Win32cr::Media::DirectShow::AMVPSIZE*, UInt32*, Win32cr::Foundation::HRESULT),
-    inform_vp_input_formats : Proc(IVPConfig*, UInt32, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_video_formats : Proc(IVPConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    set_video_format : Proc(IVPConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    set_invert_polarity : Proc(IVPConfig*, Win32cr::Foundation::HRESULT),
-    get_overlay_surface : Proc(IVPConfig*, Void**, Win32cr::Foundation::HRESULT),
-    set_direct_draw_kernel_handle : Proc(IVPConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    set_video_port_id : Proc(IVPConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    set_dd_surface_kernel_handles : Proc(IVPConfig*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_surface_parameters : Proc(IVPConfig*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    is_vp_decimation_allowed : Proc(IVPConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    set_scaling_factors : Proc(IVPConfig*, Win32cr::Media::DirectShow::AMVPSIZE*, Win32cr::Foundation::HRESULT)
-
+  struct IVPConfigVtable
+    getter query_interface : Proc(IVPConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVPConfig*, UInt32)
+    getter release : Proc(IVPConfig*, UInt32)
+    getter get_connect_info : Proc(IVPConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT)
+    getter set_connect_info : Proc(IVPConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vp_data_info : Proc(IVPConfig*, Win32cr::Media::DirectShow::AMVPDATAINFO*, Win32cr::Foundation::HRESULT)
+    getter get_max_pixel_rate : Proc(IVPConfig*, Win32cr::Media::DirectShow::AMVPSIZE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter inform_vp_input_formats : Proc(IVPConfig*, UInt32, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_video_formats : Proc(IVPConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter set_video_format : Proc(IVPConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_invert_polarity : Proc(IVPConfig*, Win32cr::Foundation::HRESULT)
+    getter get_overlay_surface : Proc(IVPConfig*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_direct_draw_kernel_handle : Proc(IVPConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_video_port_id : Proc(IVPConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_dd_surface_kernel_handles : Proc(IVPConfig*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_surface_parameters : Proc(IVPConfig*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_vp_decimation_allowed : Proc(IVPConfig*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter set_scaling_factors : Proc(IVPConfig*, Win32cr::Media::DirectShow::AMVPSIZE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connect_info, @set_connect_info, @get_vp_data_info, @get_max_pixel_rate, @inform_vp_input_formats, @get_video_formats, @set_video_format, @set_invert_polarity, @get_overlay_surface, @set_direct_draw_kernel_handle, @set_video_port_id, @set_dd_surface_kernel_handles, @set_surface_parameters, @is_vp_decimation_allowed, @set_scaling_factors)
+    end
+  end
 
   @[Extern]
-  record IVPConfig, lpVtbl : IVPConfigVtable* do
+  struct IVPConfig
     GUID = LibC::GUID.new(0xbc29a660_u32, 0x30e3_u16, 0x11d0_u16, StaticArray[0x9e_u8, 0x69_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd7_u8, 0xc1_u8, 0x5b_u8])
+    getter lpVtbl : IVPConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVPConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18916,29 +19996,33 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVPVBIConfigVtable,
-    query_interface : Proc(IVPVBIConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVPVBIConfig*, UInt32),
-    release : Proc(IVPVBIConfig*, UInt32),
-    get_connect_info : Proc(IVPVBIConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT),
-    set_connect_info : Proc(IVPVBIConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    get_vp_data_info : Proc(IVPVBIConfig*, Win32cr::Media::DirectShow::AMVPDATAINFO*, Win32cr::Foundation::HRESULT),
-    get_max_pixel_rate : Proc(IVPVBIConfig*, Win32cr::Media::DirectShow::AMVPSIZE*, UInt32*, Win32cr::Foundation::HRESULT),
-    inform_vp_input_formats : Proc(IVPVBIConfig*, UInt32, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    get_video_formats : Proc(IVPVBIConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT),
-    set_video_format : Proc(IVPVBIConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    set_invert_polarity : Proc(IVPVBIConfig*, Win32cr::Foundation::HRESULT),
-    get_overlay_surface : Proc(IVPVBIConfig*, Void**, Win32cr::Foundation::HRESULT),
-    set_direct_draw_kernel_handle : Proc(IVPVBIConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT),
-    set_video_port_id : Proc(IVPVBIConfig*, UInt32, Win32cr::Foundation::HRESULT),
-    set_dd_surface_kernel_handles : Proc(IVPVBIConfig*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    set_surface_parameters : Proc(IVPVBIConfig*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVPVBIConfigVtable
+    getter query_interface : Proc(IVPVBIConfig*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVPVBIConfig*, UInt32)
+    getter release : Proc(IVPVBIConfig*, UInt32)
+    getter get_connect_info : Proc(IVPVBIConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT)
+    getter set_connect_info : Proc(IVPVBIConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_vp_data_info : Proc(IVPVBIConfig*, Win32cr::Media::DirectShow::AMVPDATAINFO*, Win32cr::Foundation::HRESULT)
+    getter get_max_pixel_rate : Proc(IVPVBIConfig*, Win32cr::Media::DirectShow::AMVPSIZE*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter inform_vp_input_formats : Proc(IVPVBIConfig*, UInt32, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter get_video_formats : Proc(IVPVBIConfig*, UInt32*, Win32cr::Graphics::DirectDraw::DDPIXELFORMAT*, Win32cr::Foundation::HRESULT)
+    getter set_video_format : Proc(IVPVBIConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_invert_polarity : Proc(IVPVBIConfig*, Win32cr::Foundation::HRESULT)
+    getter get_overlay_surface : Proc(IVPVBIConfig*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_direct_draw_kernel_handle : Proc(IVPVBIConfig*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter set_video_port_id : Proc(IVPVBIConfig*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_dd_surface_kernel_handles : Proc(IVPVBIConfig*, UInt32, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter set_surface_parameters : Proc(IVPVBIConfig*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_connect_info, @set_connect_info, @get_vp_data_info, @get_max_pixel_rate, @inform_vp_input_formats, @get_video_formats, @set_video_format, @set_invert_polarity, @get_overlay_surface, @set_direct_draw_kernel_handle, @set_video_port_id, @set_dd_surface_kernel_handles, @set_surface_parameters)
+    end
+  end
 
   @[Extern]
-  record IVPVBIConfig, lpVtbl : IVPVBIConfigVtable* do
+  struct IVPVBIConfig
     GUID = LibC::GUID.new(0xec529b00_u32, 0x1a1f_u16, 0x11d1_u16, StaticArray[0xba_u8, 0xd9_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0x44_u8, 0x11_u8, 0x1a_u8])
+    getter lpVtbl : IVPVBIConfigVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVPVBIConfig*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -18991,17 +20075,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVPBaseNotifyVtable,
-    query_interface : Proc(IVPBaseNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVPBaseNotify*, UInt32),
-    release : Proc(IVPBaseNotify*, UInt32),
-    renegotiate_vp_parameters : Proc(IVPBaseNotify*, Win32cr::Foundation::HRESULT)
-
+  struct IVPBaseNotifyVtable
+    getter query_interface : Proc(IVPBaseNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVPBaseNotify*, UInt32)
+    getter release : Proc(IVPBaseNotify*, UInt32)
+    getter renegotiate_vp_parameters : Proc(IVPBaseNotify*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @renegotiate_vp_parameters)
+    end
+  end
 
   @[Extern]
-  record IVPBaseNotify, lpVtbl : IVPBaseNotifyVtable* do
+  struct IVPBaseNotify
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IVPBaseNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVPBaseNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19018,19 +20106,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVPNotifyVtable,
-    query_interface : Proc(IVPNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVPNotify*, UInt32),
-    release : Proc(IVPNotify*, UInt32),
-    renegotiate_vp_parameters : Proc(IVPNotify*, Win32cr::Foundation::HRESULT),
-    set_deinterlace_mode : Proc(IVPNotify*, Win32cr::Media::DirectShow::AMVP_MODE, Win32cr::Foundation::HRESULT),
-    get_deinterlace_mode : Proc(IVPNotify*, Win32cr::Media::DirectShow::AMVP_MODE*, Win32cr::Foundation::HRESULT)
-
+  struct IVPNotifyVtable
+    getter query_interface : Proc(IVPNotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVPNotify*, UInt32)
+    getter release : Proc(IVPNotify*, UInt32)
+    getter renegotiate_vp_parameters : Proc(IVPNotify*, Win32cr::Foundation::HRESULT)
+    getter set_deinterlace_mode : Proc(IVPNotify*, Win32cr::Media::DirectShow::AMVP_MODE, Win32cr::Foundation::HRESULT)
+    getter get_deinterlace_mode : Proc(IVPNotify*, Win32cr::Media::DirectShow::AMVP_MODE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @renegotiate_vp_parameters, @set_deinterlace_mode, @get_deinterlace_mode)
+    end
+  end
 
   @[Extern]
-  record IVPNotify, lpVtbl : IVPNotifyVtable* do
+  struct IVPNotify
     GUID = LibC::GUID.new(0xc76794a1_u32, 0xd6c5_u16, 0x11d0_u16, StaticArray[0x9e_u8, 0x69_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd7_u8, 0xc1_u8, 0x5b_u8])
+    getter lpVtbl : IVPNotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVPNotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19053,21 +20145,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVPNotify2Vtable,
-    query_interface : Proc(IVPNotify2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVPNotify2*, UInt32),
-    release : Proc(IVPNotify2*, UInt32),
-    renegotiate_vp_parameters : Proc(IVPNotify2*, Win32cr::Foundation::HRESULT),
-    set_deinterlace_mode : Proc(IVPNotify2*, Win32cr::Media::DirectShow::AMVP_MODE, Win32cr::Foundation::HRESULT),
-    get_deinterlace_mode : Proc(IVPNotify2*, Win32cr::Media::DirectShow::AMVP_MODE*, Win32cr::Foundation::HRESULT),
-    set_vp_sync_master : Proc(IVPNotify2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_vp_sync_master : Proc(IVPNotify2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IVPNotify2Vtable
+    getter query_interface : Proc(IVPNotify2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVPNotify2*, UInt32)
+    getter release : Proc(IVPNotify2*, UInt32)
+    getter renegotiate_vp_parameters : Proc(IVPNotify2*, Win32cr::Foundation::HRESULT)
+    getter set_deinterlace_mode : Proc(IVPNotify2*, Win32cr::Media::DirectShow::AMVP_MODE, Win32cr::Foundation::HRESULT)
+    getter get_deinterlace_mode : Proc(IVPNotify2*, Win32cr::Media::DirectShow::AMVP_MODE*, Win32cr::Foundation::HRESULT)
+    getter set_vp_sync_master : Proc(IVPNotify2*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_vp_sync_master : Proc(IVPNotify2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @renegotiate_vp_parameters, @set_deinterlace_mode, @get_deinterlace_mode, @set_vp_sync_master, @get_vp_sync_master)
+    end
+  end
 
   @[Extern]
-  record IVPNotify2, lpVtbl : IVPNotify2Vtable* do
+  struct IVPNotify2
     GUID = LibC::GUID.new(0xebf47183_u32, 0x8764_u16, 0x11d1_u16, StaticArray[0x9e_u8, 0x69_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xd7_u8, 0xc1_u8, 0x5b_u8])
+    getter lpVtbl : IVPNotify2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVPNotify2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19096,17 +20192,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IVPVBINotifyVtable,
-    query_interface : Proc(IVPVBINotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVPVBINotify*, UInt32),
-    release : Proc(IVPVBINotify*, UInt32),
-    renegotiate_vp_parameters : Proc(IVPVBINotify*, Win32cr::Foundation::HRESULT)
-
+  struct IVPVBINotifyVtable
+    getter query_interface : Proc(IVPVBINotify*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVPVBINotify*, UInt32)
+    getter release : Proc(IVPVBINotify*, UInt32)
+    getter renegotiate_vp_parameters : Proc(IVPVBINotify*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @renegotiate_vp_parameters)
+    end
+  end
 
   @[Extern]
-  record IVPVBINotify, lpVtbl : IVPVBINotifyVtable* do
+  struct IVPVBINotify
     GUID = LibC::GUID.new(0xec529b01_u32, 0x1a1f_u16, 0x11d1_u16, StaticArray[0xba_u8, 0xd9_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0x44_u8, 0x11_u8, 0x1a_u8])
+    getter lpVtbl : IVPVBINotifyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVPVBINotify*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19123,22 +20223,26 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaParamInfoVtable,
-    query_interface : Proc(IMediaParamInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaParamInfo*, UInt32),
-    release : Proc(IMediaParamInfo*, UInt32),
-    get_param_count : Proc(IMediaParamInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_param_info : Proc(IMediaParamInfo*, UInt32, Win32cr::Media::DirectShow::MP_PARAMINFO*, Win32cr::Foundation::HRESULT),
-    get_param_text : Proc(IMediaParamInfo*, UInt32, UInt16**, Win32cr::Foundation::HRESULT),
-    get_num_time_formats : Proc(IMediaParamInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_supported_time_format : Proc(IMediaParamInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_current_time_format : Proc(IMediaParamInfo*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMediaParamInfoVtable
+    getter query_interface : Proc(IMediaParamInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaParamInfo*, UInt32)
+    getter release : Proc(IMediaParamInfo*, UInt32)
+    getter get_param_count : Proc(IMediaParamInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_param_info : Proc(IMediaParamInfo*, UInt32, Win32cr::Media::DirectShow::MP_PARAMINFO*, Win32cr::Foundation::HRESULT)
+    getter get_param_text : Proc(IMediaParamInfo*, UInt32, UInt16**, Win32cr::Foundation::HRESULT)
+    getter get_num_time_formats : Proc(IMediaParamInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_supported_time_format : Proc(IMediaParamInfo*, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_current_time_format : Proc(IMediaParamInfo*, LibC::GUID*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_param_count, @get_param_info, @get_param_text, @get_num_time_formats, @get_supported_time_format, @get_current_time_format)
+    end
+  end
 
   @[Extern]
-  record IMediaParamInfo, lpVtbl : IMediaParamInfoVtable* do
+  struct IMediaParamInfo
     GUID = LibC::GUID.new(0x6d6cbb60_u32, 0xa223_u16, 0x44aa_u16, StaticArray[0x84_u8, 0x2f_u8, 0xa2_u8, 0xf0_u8, 0x67_u8, 0x50_u8, 0xbe_u8, 0x6d_u8])
+    getter lpVtbl : IMediaParamInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaParamInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19170,21 +20274,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IMediaParamsVtable,
-    query_interface : Proc(IMediaParams*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMediaParams*, UInt32),
-    release : Proc(IMediaParams*, UInt32),
-    get_param : Proc(IMediaParams*, UInt32, Float32*, Win32cr::Foundation::HRESULT),
-    set_param : Proc(IMediaParams*, UInt32, Float32, Win32cr::Foundation::HRESULT),
-    add_envelope : Proc(IMediaParams*, UInt32, UInt32, Win32cr::Media::DirectShow::MP_ENVELOPE_SEGMENT*, Win32cr::Foundation::HRESULT),
-    flush_envelope : Proc(IMediaParams*, UInt32, Int64, Int64, Win32cr::Foundation::HRESULT),
-    set_time_format : Proc(IMediaParams*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMediaParamsVtable
+    getter query_interface : Proc(IMediaParams*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMediaParams*, UInt32)
+    getter release : Proc(IMediaParams*, UInt32)
+    getter get_param : Proc(IMediaParams*, UInt32, Float32*, Win32cr::Foundation::HRESULT)
+    getter set_param : Proc(IMediaParams*, UInt32, Float32, Win32cr::Foundation::HRESULT)
+    getter add_envelope : Proc(IMediaParams*, UInt32, UInt32, Win32cr::Media::DirectShow::MP_ENVELOPE_SEGMENT*, Win32cr::Foundation::HRESULT)
+    getter flush_envelope : Proc(IMediaParams*, UInt32, Int64, Int64, Win32cr::Foundation::HRESULT)
+    getter set_time_format : Proc(IMediaParams*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_param, @set_param, @add_envelope, @flush_envelope, @set_time_format)
+    end
+  end
 
   @[Extern]
-  record IMediaParams, lpVtbl : IMediaParamsVtable* do
+  struct IMediaParams
     GUID = LibC::GUID.new(0x6d6cbb61_u32, 0xa223_u16, 0x44aa_u16, StaticArray[0x84_u8, 0x2f_u8, 0xa2_u8, 0xf0_u8, 0x67_u8, 0x50_u8, 0xbe_u8, 0x6e_u8])
+    getter lpVtbl : IMediaParamsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMediaParams*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19213,27 +20321,31 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMPlayListItemVtable,
-    query_interface : Proc(IAMPlayListItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMPlayListItem*, UInt32),
-    release : Proc(IAMPlayListItem*, UInt32),
-    get_flags : Proc(IAMPlayListItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_source_count : Proc(IAMPlayListItem*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_source_url : Proc(IAMPlayListItem*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_source_start : Proc(IAMPlayListItem*, UInt32, Int64*, Win32cr::Foundation::HRESULT),
-    get_source_duration : Proc(IAMPlayListItem*, UInt32, Int64*, Win32cr::Foundation::HRESULT),
-    get_source_start_marker : Proc(IAMPlayListItem*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_source_end_marker : Proc(IAMPlayListItem*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_source_start_marker_name : Proc(IAMPlayListItem*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_source_end_marker_name : Proc(IAMPlayListItem*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_link_url : Proc(IAMPlayListItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_scan_duration : Proc(IAMPlayListItem*, UInt32, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IAMPlayListItemVtable
+    getter query_interface : Proc(IAMPlayListItem*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMPlayListItem*, UInt32)
+    getter release : Proc(IAMPlayListItem*, UInt32)
+    getter get_flags : Proc(IAMPlayListItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_source_count : Proc(IAMPlayListItem*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_source_url : Proc(IAMPlayListItem*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_source_start : Proc(IAMPlayListItem*, UInt32, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_source_duration : Proc(IAMPlayListItem*, UInt32, Int64*, Win32cr::Foundation::HRESULT)
+    getter get_source_start_marker : Proc(IAMPlayListItem*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_source_end_marker : Proc(IAMPlayListItem*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_source_start_marker_name : Proc(IAMPlayListItem*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_source_end_marker_name : Proc(IAMPlayListItem*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_link_url : Proc(IAMPlayListItem*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_scan_duration : Proc(IAMPlayListItem*, UInt32, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_flags, @get_source_count, @get_source_url, @get_source_start, @get_source_duration, @get_source_start_marker, @get_source_end_marker, @get_source_start_marker_name, @get_source_end_marker_name, @get_link_url, @get_scan_duration)
+    end
+  end
 
   @[Extern]
-  record IAMPlayListItem, lpVtbl : IAMPlayListItemVtable* do
+  struct IAMPlayListItem
     GUID = LibC::GUID.new(0x56a868ff_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IAMPlayListItemVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMPlayListItem*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19280,21 +20392,25 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMPlayListVtable,
-    query_interface : Proc(IAMPlayList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMPlayList*, UInt32),
-    release : Proc(IAMPlayList*, UInt32),
-    get_flags : Proc(IAMPlayList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item_count : Proc(IAMPlayList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_item : Proc(IAMPlayList*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_named_event : Proc(IAMPlayList*, Win32cr::Foundation::PWSTR, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    get_repeat_info : Proc(IAMPlayList*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IAMPlayListVtable
+    getter query_interface : Proc(IAMPlayList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMPlayList*, UInt32)
+    getter release : Proc(IAMPlayList*, UInt32)
+    getter get_flags : Proc(IAMPlayList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item_count : Proc(IAMPlayList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_item : Proc(IAMPlayList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_named_event : Proc(IAMPlayList*, Win32cr::Foundation::PWSTR, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_repeat_info : Proc(IAMPlayList*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_flags, @get_item_count, @get_item, @get_named_event, @get_repeat_info)
+    end
+  end
 
   @[Extern]
-  record IAMPlayList, lpVtbl : IAMPlayListVtable* do
+  struct IAMPlayList
     GUID = LibC::GUID.new(0x56a868fe_u32, 0xad4_u16, 0x11ce_u16, StaticArray[0xb0_u8, 0x3a_u8, 0x0_u8, 0x20_u8, 0xaf_u8, 0xb_u8, 0xa7_u8, 0x70_u8])
+    getter lpVtbl : IAMPlayListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMPlayList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19323,17 +20439,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record ISpecifyParticularPagesVtable,
-    query_interface : Proc(ISpecifyParticularPages*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpecifyParticularPages*, UInt32),
-    release : Proc(ISpecifyParticularPages*, UInt32),
-    get_pages : Proc(ISpecifyParticularPages*, LibC::GUID*, Win32cr::System::Ole::CAUUID*, Win32cr::Foundation::HRESULT)
-
+  struct ISpecifyParticularPagesVtable
+    getter query_interface : Proc(ISpecifyParticularPages*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpecifyParticularPages*, UInt32)
+    getter release : Proc(ISpecifyParticularPages*, UInt32)
+    getter get_pages : Proc(ISpecifyParticularPages*, LibC::GUID*, Win32cr::System::Ole::CAUUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_pages)
+    end
+  end
 
   @[Extern]
-  record ISpecifyParticularPages, lpVtbl : ISpecifyParticularPagesVtable* do
+  struct ISpecifyParticularPages
     GUID = LibC::GUID.new(0x4c437b91_u32, 0x6e9e_u16, 0x11d1_u16, StaticArray[0xa7_u8, 0x4_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xc4_u8, 0xe4_u8, 0x76_u8])
+    getter lpVtbl : ISpecifyParticularPagesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpecifyParticularPages*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19350,17 +20470,21 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IAMRebuildVtable,
-    query_interface : Proc(IAMRebuild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAMRebuild*, UInt32),
-    release : Proc(IAMRebuild*, UInt32),
-    rebuild_now : Proc(IAMRebuild*, Win32cr::Foundation::HRESULT)
-
+  struct IAMRebuildVtable
+    getter query_interface : Proc(IAMRebuild*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAMRebuild*, UInt32)
+    getter release : Proc(IAMRebuild*, UInt32)
+    getter rebuild_now : Proc(IAMRebuild*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @rebuild_now)
+    end
+  end
 
   @[Extern]
-  record IAMRebuild, lpVtbl : IAMRebuildVtable* do
+  struct IAMRebuild
     GUID = LibC::GUID.new(0x2ef04dd_u32, 0x7580_u16, 0x11d1_u16, StaticArray[0xbe_u8, 0xce_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xb6_u8, 0xe9_u8, 0x37_u8])
+    getter lpVtbl : IAMRebuildVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAMRebuild*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19377,18 +20501,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IBufferingTimeVtable,
-    query_interface : Proc(IBufferingTime*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IBufferingTime*, UInt32),
-    release : Proc(IBufferingTime*, UInt32),
-    get_buffering_time : Proc(IBufferingTime*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_buffering_time : Proc(IBufferingTime*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IBufferingTimeVtable
+    getter query_interface : Proc(IBufferingTime*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IBufferingTime*, UInt32)
+    getter release : Proc(IBufferingTime*, UInt32)
+    getter get_buffering_time : Proc(IBufferingTime*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_buffering_time : Proc(IBufferingTime*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_buffering_time, @set_buffering_time)
+    end
+  end
 
   @[Extern]
-  record IBufferingTime, lpVtbl : IBufferingTimeVtable* do
+  struct IBufferingTime
     GUID = LibC::GUID.new(0x1e00486a_u32, 0x78dd_u16, 0x11d2_u16, StaticArray[0x8d_u8, 0xd3_u8, 0x0_u8, 0x60_u8, 0x97_u8, 0xc9_u8, 0xa2_u8, 0xb2_u8])
+    getter lpVtbl : IBufferingTimeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IBufferingTime*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19408,19 +20536,23 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IWMCodecAMVideoAcceleratorVtable,
-    query_interface : Proc(IWMCodecAMVideoAccelerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMCodecAMVideoAccelerator*, UInt32),
-    release : Proc(IWMCodecAMVideoAccelerator*, UInt32),
-    set_accelerator_interface : Proc(IWMCodecAMVideoAccelerator*, Void*, Win32cr::Foundation::HRESULT),
-    negotiate_connection : Proc(IWMCodecAMVideoAccelerator*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    set_player_notify : Proc(IWMCodecAMVideoAccelerator*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWMCodecAMVideoAcceleratorVtable
+    getter query_interface : Proc(IWMCodecAMVideoAccelerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMCodecAMVideoAccelerator*, UInt32)
+    getter release : Proc(IWMCodecAMVideoAccelerator*, UInt32)
+    getter set_accelerator_interface : Proc(IWMCodecAMVideoAccelerator*, Void*, Win32cr::Foundation::HRESULT)
+    getter negotiate_connection : Proc(IWMCodecAMVideoAccelerator*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_player_notify : Proc(IWMCodecAMVideoAccelerator*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_accelerator_interface, @negotiate_connection, @set_player_notify)
+    end
+  end
 
   @[Extern]
-  record IWMCodecAMVideoAccelerator, lpVtbl : IWMCodecAMVideoAcceleratorVtable* do
+  struct IWMCodecAMVideoAccelerator
     GUID = LibC::GUID.new(0xd98ee251_u32, 0x34e0_u16, 0x4a2d_u16, StaticArray[0x93_u8, 0x12_u8, 0x9b_u8, 0x4c_u8, 0x78_u8, 0x8d_u8, 0x9f_u8, 0xa1_u8])
+    getter lpVtbl : IWMCodecAMVideoAcceleratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMCodecAMVideoAccelerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -19443,18 +20575,22 @@ module Win32cr::Media::DirectShow
   end
 
   @[Extern]
-
-  record IWMCodecVideoAcceleratorVtable,
-    query_interface : Proc(IWMCodecVideoAccelerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWMCodecVideoAccelerator*, UInt32),
-    release : Proc(IWMCodecVideoAccelerator*, UInt32),
-    negotiate_connection : Proc(IWMCodecVideoAccelerator*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT),
-    set_player_notify : Proc(IWMCodecVideoAccelerator*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWMCodecVideoAcceleratorVtable
+    getter query_interface : Proc(IWMCodecVideoAccelerator*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWMCodecVideoAccelerator*, UInt32)
+    getter release : Proc(IWMCodecVideoAccelerator*, UInt32)
+    getter negotiate_connection : Proc(IWMCodecVideoAccelerator*, Void*, Win32cr::Media::MediaFoundation::AM_MEDIA_TYPE*, Win32cr::Foundation::HRESULT)
+    getter set_player_notify : Proc(IWMCodecVideoAccelerator*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @negotiate_connection, @set_player_notify)
+    end
+  end
 
   @[Extern]
-  record IWMCodecVideoAccelerator, lpVtbl : IWMCodecVideoAcceleratorVtable* do
+  struct IWMCodecVideoAccelerator
     GUID = LibC::GUID.new(0x990641b0_u32, 0x739f_u16, 0x4e94_u16, StaticArray[0xa8_u8, 0x8_u8, 0x98_u8, 0x88_u8, 0xda_u8, 0x8f_u8, 0x75_u8, 0xaf_u8])
+    getter lpVtbl : IWMCodecVideoAcceleratorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWMCodecVideoAccelerator*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

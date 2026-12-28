@@ -49,27 +49,31 @@ module Win32cr::System::SecurityCenter
   end
 
   @[Extern]
-
-  record IWscProductVtable,
-    query_interface : Proc(IWscProduct*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWscProduct*, UInt32),
-    release : Proc(IWscProduct*, UInt32),
-    get_type_info_count : Proc(IWscProduct*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWscProduct*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWscProduct*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWscProduct*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ProductName : Proc(IWscProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductState : Proc(IWscProduct*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_STATE*, Win32cr::Foundation::HRESULT),
-    get_SignatureStatus : Proc(IWscProduct*, Win32cr::System::SecurityCenter::WSC_SECURITY_SIGNATURE_STATUS*, Win32cr::Foundation::HRESULT),
-    get_RemediationPath : Proc(IWscProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductStateTimestamp : Proc(IWscProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductGuid : Proc(IWscProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductIsDefault : Proc(IWscProduct*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWscProductVtable
+    getter query_interface : Proc(IWscProduct*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWscProduct*, UInt32)
+    getter release : Proc(IWscProduct*, UInt32)
+    getter get_type_info_count : Proc(IWscProduct*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWscProduct*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWscProduct*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWscProduct*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ProductName : Proc(IWscProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductState : Proc(IWscProduct*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_SignatureStatus : Proc(IWscProduct*, Win32cr::System::SecurityCenter::WSC_SECURITY_SIGNATURE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_RemediationPath : Proc(IWscProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductStateTimestamp : Proc(IWscProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductGuid : Proc(IWscProduct*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductIsDefault : Proc(IWscProduct*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ProductName, @get_ProductState, @get_SignatureStatus, @get_RemediationPath, @get_ProductStateTimestamp, @get_ProductGuid, @get_ProductIsDefault)
+    end
+  end
 
   @[Extern]
-  record IWscProduct, lpVtbl : IWscProductVtable* do
+  struct IWscProduct
     GUID = LibC::GUID.new(0x8c38232e_u32, 0x3a45_u16, 0x4a27_u16, StaticArray[0x92_u8, 0xb0_u8, 0x1a_u8, 0x16_u8, 0xa9_u8, 0x75_u8, 0xf6_u8, 0x69_u8])
+    getter lpVtbl : IWscProductVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWscProduct*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -116,33 +120,37 @@ module Win32cr::System::SecurityCenter
   end
 
   @[Extern]
-
-  record IWscProduct2Vtable,
-    query_interface : Proc(IWscProduct2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWscProduct2*, UInt32),
-    release : Proc(IWscProduct2*, UInt32),
-    get_type_info_count : Proc(IWscProduct2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWscProduct2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWscProduct2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWscProduct2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ProductName : Proc(IWscProduct2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductState : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_STATE*, Win32cr::Foundation::HRESULT),
-    get_SignatureStatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_SIGNATURE_STATUS*, Win32cr::Foundation::HRESULT),
-    get_RemediationPath : Proc(IWscProduct2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductStateTimestamp : Proc(IWscProduct2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductGuid : Proc(IWscProduct2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductIsDefault : Proc(IWscProduct2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_AntivirusScanSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_AntivirusSettingsSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_AntivirusProtectionUpdateSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_FirewallDomainProfileSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_FirewallPrivateProfileSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_FirewallPublicProfileSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
-
+  struct IWscProduct2Vtable
+    getter query_interface : Proc(IWscProduct2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWscProduct2*, UInt32)
+    getter release : Proc(IWscProduct2*, UInt32)
+    getter get_type_info_count : Proc(IWscProduct2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWscProduct2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWscProduct2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWscProduct2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ProductName : Proc(IWscProduct2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductState : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_SignatureStatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_SIGNATURE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_RemediationPath : Proc(IWscProduct2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductStateTimestamp : Proc(IWscProduct2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductGuid : Proc(IWscProduct2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductIsDefault : Proc(IWscProduct2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_AntivirusScanSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_AntivirusSettingsSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_AntivirusProtectionUpdateSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_FirewallDomainProfileSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_FirewallPrivateProfileSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_FirewallPublicProfileSubstatus : Proc(IWscProduct2*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ProductName, @get_ProductState, @get_SignatureStatus, @get_RemediationPath, @get_ProductStateTimestamp, @get_ProductGuid, @get_ProductIsDefault, @get_AntivirusScanSubstatus, @get_AntivirusSettingsSubstatus, @get_AntivirusProtectionUpdateSubstatus, @get_FirewallDomainProfileSubstatus, @get_FirewallPrivateProfileSubstatus, @get_FirewallPublicProfileSubstatus)
+    end
+  end
 
   @[Extern]
-  record IWscProduct2, lpVtbl : IWscProduct2Vtable* do
+  struct IWscProduct2
     GUID = LibC::GUID.new(0xf896ca54_u32, 0xfe09_u16, 0x4403_u16, StaticArray[0x86_u8, 0xd4_u8, 0x23_u8, 0xcb_u8, 0x48_u8, 0x8d_u8, 0x81_u8, 0xd8_u8])
+    getter lpVtbl : IWscProduct2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWscProduct2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -207,34 +215,38 @@ module Win32cr::System::SecurityCenter
   end
 
   @[Extern]
-
-  record IWscProduct3Vtable,
-    query_interface : Proc(IWscProduct3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWscProduct3*, UInt32),
-    release : Proc(IWscProduct3*, UInt32),
-    get_type_info_count : Proc(IWscProduct3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWscProduct3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWscProduct3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWscProduct3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ProductName : Proc(IWscProduct3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductState : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_STATE*, Win32cr::Foundation::HRESULT),
-    get_SignatureStatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_SIGNATURE_STATUS*, Win32cr::Foundation::HRESULT),
-    get_RemediationPath : Proc(IWscProduct3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductStateTimestamp : Proc(IWscProduct3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductGuid : Proc(IWscProduct3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ProductIsDefault : Proc(IWscProduct3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_AntivirusScanSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_AntivirusSettingsSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_AntivirusProtectionUpdateSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_FirewallDomainProfileSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_FirewallPrivateProfileSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_FirewallPublicProfileSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT),
-    get_AntivirusDaysUntilExpired : Proc(IWscProduct3*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IWscProduct3Vtable
+    getter query_interface : Proc(IWscProduct3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWscProduct3*, UInt32)
+    getter release : Proc(IWscProduct3*, UInt32)
+    getter get_type_info_count : Proc(IWscProduct3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWscProduct3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWscProduct3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWscProduct3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ProductName : Proc(IWscProduct3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductState : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_SignatureStatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_SIGNATURE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter get_RemediationPath : Proc(IWscProduct3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductStateTimestamp : Proc(IWscProduct3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductGuid : Proc(IWscProduct3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ProductIsDefault : Proc(IWscProduct3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_AntivirusScanSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_AntivirusSettingsSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_AntivirusProtectionUpdateSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_FirewallDomainProfileSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_FirewallPrivateProfileSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_FirewallPublicProfileSubstatus : Proc(IWscProduct3*, Win32cr::System::SecurityCenter::WSC_SECURITY_PRODUCT_SUBSTATUS*, Win32cr::Foundation::HRESULT)
+    getter get_AntivirusDaysUntilExpired : Proc(IWscProduct3*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ProductName, @get_ProductState, @get_SignatureStatus, @get_RemediationPath, @get_ProductStateTimestamp, @get_ProductGuid, @get_ProductIsDefault, @get_AntivirusScanSubstatus, @get_AntivirusSettingsSubstatus, @get_AntivirusProtectionUpdateSubstatus, @get_FirewallDomainProfileSubstatus, @get_FirewallPrivateProfileSubstatus, @get_FirewallPublicProfileSubstatus, @get_AntivirusDaysUntilExpired)
+    end
+  end
 
   @[Extern]
-  record IWscProduct3, lpVtbl : IWscProduct3Vtable* do
+  struct IWscProduct3
     GUID = LibC::GUID.new(0x55536524_u32, 0xd1d1_u16, 0x4726_u16, StaticArray[0x8c_u8, 0x7c_u8, 0x4_u8, 0x99_u8, 0x6a_u8, 0x19_u8, 0x4_u8, 0xe7_u8])
+    getter lpVtbl : IWscProduct3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWscProduct3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -302,23 +314,27 @@ module Win32cr::System::SecurityCenter
   end
 
   @[Extern]
-
-  record IWSCProductListVtable,
-    query_interface : Proc(IWSCProductList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSCProductList*, UInt32),
-    release : Proc(IWSCProductList*, UInt32),
-    get_type_info_count : Proc(IWSCProductList*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSCProductList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSCProductList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSCProductList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    initialize__ : Proc(IWSCProductList*, Win32cr::System::SecurityCenter::WSC_SECURITY_PROVIDER, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IWSCProductList*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IWSCProductList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IWSCProductListVtable
+    getter query_interface : Proc(IWSCProductList*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSCProductList*, UInt32)
+    getter release : Proc(IWSCProductList*, UInt32)
+    getter get_type_info_count : Proc(IWSCProductList*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSCProductList*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSCProductList*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSCProductList*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter initialize__ : Proc(IWSCProductList*, Win32cr::System::SecurityCenter::WSC_SECURITY_PROVIDER, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IWSCProductList*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IWSCProductList*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @initialize__, @get_Count, @get_Item)
+    end
+  end
 
   @[Extern]
-  record IWSCProductList, lpVtbl : IWSCProductListVtable* do
+  struct IWSCProductList
     GUID = LibC::GUID.new(0x722a338c_u32, 0x6e8e_u16, 0x4e72_u16, StaticArray[0xac_u8, 0x27_u8, 0x14_u8, 0x17_u8, 0xfb_u8, 0xc_u8, 0x81_u8, 0xc2_u8])
+    getter lpVtbl : IWSCProductListVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSCProductList*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -353,21 +369,25 @@ module Win32cr::System::SecurityCenter
   end
 
   @[Extern]
-
-  record IWSCDefaultProductVtable,
-    query_interface : Proc(IWSCDefaultProduct*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWSCDefaultProduct*, UInt32),
-    release : Proc(IWSCDefaultProduct*, UInt32),
-    get_type_info_count : Proc(IWSCDefaultProduct*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWSCDefaultProduct*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWSCDefaultProduct*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWSCDefaultProduct*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    set_default_product : Proc(IWSCDefaultProduct*, Win32cr::System::SecurityCenter::SECURITY_PRODUCT_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IWSCDefaultProductVtable
+    getter query_interface : Proc(IWSCDefaultProduct*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWSCDefaultProduct*, UInt32)
+    getter release : Proc(IWSCDefaultProduct*, UInt32)
+    getter get_type_info_count : Proc(IWSCDefaultProduct*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWSCDefaultProduct*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWSCDefaultProduct*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWSCDefaultProduct*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter set_default_product : Proc(IWSCDefaultProduct*, Win32cr::System::SecurityCenter::SECURITY_PRODUCT_TYPE, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @set_default_product)
+    end
+  end
 
   @[Extern]
-  record IWSCDefaultProduct, lpVtbl : IWSCDefaultProductVtable* do
+  struct IWSCDefaultProduct
     GUID = LibC::GUID.new(0x476d69c_u32, 0xf21a_u16, 0x11e5_u16, StaticArray[0x9c_u8, 0xe9_u8, 0x5e_u8, 0x55_u8, 0x17_u8, 0x50_u8, 0x7c_u8, 0x66_u8])
+    getter lpVtbl : IWSCDefaultProductVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWSCDefaultProduct*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

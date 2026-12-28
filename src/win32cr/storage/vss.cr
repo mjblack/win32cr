@@ -507,20 +507,24 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssEnumObjectVtable,
-    query_interface : Proc(IVssEnumObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssEnumObject*, UInt32),
-    release : Proc(IVssEnumObject*, UInt32),
-    next__ : Proc(IVssEnumObject*, UInt32, Win32cr::Storage::Vss::VSS_OBJECT_PROP*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IVssEnumObject*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IVssEnumObject*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IVssEnumObject*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssEnumObjectVtable
+    getter query_interface : Proc(IVssEnumObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssEnumObject*, UInt32)
+    getter release : Proc(IVssEnumObject*, UInt32)
+    getter next__ : Proc(IVssEnumObject*, UInt32, Win32cr::Storage::Vss::VSS_OBJECT_PROP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IVssEnumObject*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IVssEnumObject*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IVssEnumObject*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IVssEnumObject, lpVtbl : IVssEnumObjectVtable* do
+  struct IVssEnumObject
     GUID = LibC::GUID.new(0xae1c7110_u32, 0x2f60_u16, 0x11d3_u16, StaticArray[0x8a_u8, 0x39_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x72_u8, 0xd8_u8, 0xe3_u8])
+    getter lpVtbl : IVssEnumObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssEnumObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -546,19 +550,23 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssAsyncVtable,
-    query_interface : Proc(IVssAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssAsync*, UInt32),
-    release : Proc(IVssAsync*, UInt32),
-    cancel : Proc(IVssAsync*, Win32cr::Foundation::HRESULT),
-    wait : Proc(IVssAsync*, UInt32, Win32cr::Foundation::HRESULT),
-    query_status : Proc(IVssAsync*, Win32cr::Foundation::HRESULT*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IVssAsyncVtable
+    getter query_interface : Proc(IVssAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssAsync*, UInt32)
+    getter release : Proc(IVssAsync*, UInt32)
+    getter cancel : Proc(IVssAsync*, Win32cr::Foundation::HRESULT)
+    getter wait : Proc(IVssAsync*, UInt32, Win32cr::Foundation::HRESULT)
+    getter query_status : Proc(IVssAsync*, Win32cr::Foundation::HRESULT*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cancel, @wait, @query_status)
+    end
+  end
 
   @[Extern]
-  record IVssAsync, lpVtbl : IVssAsyncVtable* do
+  struct IVssAsync
     GUID = LibC::GUID.new(0x507c37b4_u32, 0xcf5b_u16, 0x4e95_u16, StaticArray[0xb0_u8, 0xaf_u8, 0x14_u8, 0xeb_u8, 0x97_u8, 0x67_u8, 0x46_u8, 0x7e_u8])
+    getter lpVtbl : IVssAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -581,21 +589,25 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssWMFiledescVtable,
-    query_interface : Proc(IVssWMFiledesc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssWMFiledesc*, UInt32),
-    release : Proc(IVssWMFiledesc*, UInt32),
-    get_path : Proc(IVssWMFiledesc*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_filespec : Proc(IVssWMFiledesc*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_recursive : Proc(IVssWMFiledesc*, Bool*, Win32cr::Foundation::HRESULT),
-    get_alternate_location : Proc(IVssWMFiledesc*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_backup_type_mask : Proc(IVssWMFiledesc*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVssWMFiledescVtable
+    getter query_interface : Proc(IVssWMFiledesc*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssWMFiledesc*, UInt32)
+    getter release : Proc(IVssWMFiledesc*, UInt32)
+    getter get_path : Proc(IVssWMFiledesc*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_filespec : Proc(IVssWMFiledesc*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_recursive : Proc(IVssWMFiledesc*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location : Proc(IVssWMFiledesc*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_backup_type_mask : Proc(IVssWMFiledesc*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_path, @get_filespec, @get_recursive, @get_alternate_location, @get_backup_type_mask)
+    end
+  end
 
   @[Extern]
-  record IVssWMFiledesc, lpVtbl : IVssWMFiledescVtable* do
+  struct IVssWMFiledesc
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IVssWMFiledescVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssWMFiledesc*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -624,19 +636,23 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssWMDependencyVtable,
-    query_interface : Proc(IVssWMDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssWMDependency*, UInt32),
-    release : Proc(IVssWMDependency*, UInt32),
-    get_writer_id : Proc(IVssWMDependency*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_logical_path : Proc(IVssWMDependency*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_component_name : Proc(IVssWMDependency*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVssWMDependencyVtable
+    getter query_interface : Proc(IVssWMDependency*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssWMDependency*, UInt32)
+    getter release : Proc(IVssWMDependency*, UInt32)
+    getter get_writer_id : Proc(IVssWMDependency*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_logical_path : Proc(IVssWMDependency*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_component_name : Proc(IVssWMDependency*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_writer_id, @get_logical_path, @get_component_name)
+    end
+  end
 
   @[Extern]
-  record IVssWMDependency, lpVtbl : IVssWMDependencyVtable* do
+  struct IVssWMDependency
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IVssWMDependencyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssWMDependency*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -659,54 +675,58 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssComponentVtable,
-    query_interface : Proc(IVssComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssComponent*, UInt32),
-    release : Proc(IVssComponent*, UInt32),
-    get_logical_path : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_component_type : Proc(IVssComponent*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_component_name : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_backup_succeeded : Proc(IVssComponent*, Bool*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping : Proc(IVssComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_backup_metadata : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_backup_metadata : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_partial_file : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_partial_file_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_partial_file : Proc(IVssComponent*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    is_selected_for_restore : Proc(IVssComponent*, Bool*, Win32cr::Foundation::HRESULT),
-    get_additional_restores : Proc(IVssComponent*, Bool*, Win32cr::Foundation::HRESULT),
-    get_new_target_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_new_target : Proc(IVssComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add_directed_target : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_directed_target_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_directed_target : Proc(IVssComponent*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_restore_metadata : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_restore_metadata : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_restore_target : Proc(IVssComponent*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET, Win32cr::Foundation::HRESULT),
-    get_restore_target : Proc(IVssComponent*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET*, Win32cr::Foundation::HRESULT),
-    set_pre_restore_failure_msg : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_pre_restore_failure_msg : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_post_restore_failure_msg : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_post_restore_failure_msg : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_backup_stamp : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_backup_stamp : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_previous_backup_stamp : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_backup_options : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restore_options : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restore_subcomponent_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_restore_subcomponent : Proc(IVssComponent*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Bool*, Win32cr::Foundation::HRESULT),
-    get_file_restore_status : Proc(IVssComponent*, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS*, Win32cr::Foundation::HRESULT),
-    add_differenced_files_by_last_modify_time : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT),
-    add_differenced_files_by_last_modify_lsn : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_differenced_files_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_differenced_file : Proc(IVssComponent*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
-
+  struct IVssComponentVtable
+    getter query_interface : Proc(IVssComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssComponent*, UInt32)
+    getter release : Proc(IVssComponent*, UInt32)
+    getter get_logical_path : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_component_type : Proc(IVssComponent*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_component_name : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_backup_succeeded : Proc(IVssComponent*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping : Proc(IVssComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_backup_metadata : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_backup_metadata : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_partial_file : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_partial_file_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_partial_file : Proc(IVssComponent*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter is_selected_for_restore : Proc(IVssComponent*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_additional_restores : Proc(IVssComponent*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_new_target_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_new_target : Proc(IVssComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_directed_target : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_directed_target_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_directed_target : Proc(IVssComponent*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_restore_metadata : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_restore_metadata : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_restore_target : Proc(IVssComponent*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET, Win32cr::Foundation::HRESULT)
+    getter get_restore_target : Proc(IVssComponent*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET*, Win32cr::Foundation::HRESULT)
+    getter set_pre_restore_failure_msg : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_pre_restore_failure_msg : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_post_restore_failure_msg : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_post_restore_failure_msg : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_backup_stamp : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_backup_stamp : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_previous_backup_stamp : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_backup_options : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restore_options : Proc(IVssComponent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restore_subcomponent_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_restore_subcomponent : Proc(IVssComponent*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_file_restore_status : Proc(IVssComponent*, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter add_differenced_files_by_last_modify_time : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT)
+    getter add_differenced_files_by_last_modify_lsn : Proc(IVssComponent*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_differenced_files_count : Proc(IVssComponent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_differenced_file : Proc(IVssComponent*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_logical_path, @get_component_type, @get_component_name, @get_backup_succeeded, @get_alternate_location_mapping_count, @get_alternate_location_mapping, @set_backup_metadata, @get_backup_metadata, @add_partial_file, @get_partial_file_count, @get_partial_file, @is_selected_for_restore, @get_additional_restores, @get_new_target_count, @get_new_target, @add_directed_target, @get_directed_target_count, @get_directed_target, @set_restore_metadata, @get_restore_metadata, @set_restore_target, @get_restore_target, @set_pre_restore_failure_msg, @get_pre_restore_failure_msg, @set_post_restore_failure_msg, @get_post_restore_failure_msg, @set_backup_stamp, @get_backup_stamp, @get_previous_backup_stamp, @get_backup_options, @get_restore_options, @get_restore_subcomponent_count, @get_restore_subcomponent, @get_file_restore_status, @add_differenced_files_by_last_modify_time, @add_differenced_files_by_last_modify_lsn, @get_differenced_files_count, @get_differenced_file)
+    end
+  end
 
   @[Extern]
-  record IVssComponent, lpVtbl : IVssComponentVtable* do
+  struct IVssComponent
     GUID = LibC::GUID.new(0xd2c72c96_u32, 0xc121_u16, 0x4518_u16, StaticArray[0xb6_u8, 0x27_u8, 0xe5_u8, 0xa9_u8, 0x3d_u8, 0x1_u8, 0xe_u8, 0xad_u8])
+    getter lpVtbl : IVssComponentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssComponent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -834,16 +854,20 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssWriterComponentsVtable,
-    get_component_count : Proc(IVssWriterComponents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_info : Proc(IVssWriterComponents*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_component : Proc(IVssWriterComponents*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssWriterComponentsVtable
+    getter get_component_count : Proc(IVssWriterComponents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_info : Proc(IVssWriterComponents*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_component : Proc(IVssWriterComponents*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@get_component_count, @get_writer_info, @get_component)
+    end
+  end
 
   @[Extern]
-  record IVssWriterComponents, lpVtbl : IVssWriterComponentsVtable* do
+  struct IVssWriterComponents
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IVssWriterComponentsVtable*
+    def initialize(@lpVtbl)
+    end
     def get_component_count(this : IVssWriterComponents*, pcComponents : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_component_count.call(this, pcComponents)
     end
@@ -857,61 +881,65 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssComponentExVtable,
-    query_interface : Proc(IVssComponentEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssComponentEx*, UInt32),
-    release : Proc(IVssComponentEx*, UInt32),
-    get_logical_path : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_component_type : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_component_name : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_backup_succeeded : Proc(IVssComponentEx*, Bool*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping : Proc(IVssComponentEx*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_backup_metadata : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_backup_metadata : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_partial_file : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_partial_file_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_partial_file : Proc(IVssComponentEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    is_selected_for_restore : Proc(IVssComponentEx*, Bool*, Win32cr::Foundation::HRESULT),
-    get_additional_restores : Proc(IVssComponentEx*, Bool*, Win32cr::Foundation::HRESULT),
-    get_new_target_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_new_target : Proc(IVssComponentEx*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add_directed_target : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_directed_target_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_directed_target : Proc(IVssComponentEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_restore_metadata : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_restore_metadata : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_restore_target : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET, Win32cr::Foundation::HRESULT),
-    get_restore_target : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET*, Win32cr::Foundation::HRESULT),
-    set_pre_restore_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_pre_restore_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_post_restore_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_post_restore_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_backup_stamp : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_backup_stamp : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_previous_backup_stamp : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_backup_options : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restore_options : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restore_subcomponent_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_restore_subcomponent : Proc(IVssComponentEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Bool*, Win32cr::Foundation::HRESULT),
-    get_file_restore_status : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS*, Win32cr::Foundation::HRESULT),
-    add_differenced_files_by_last_modify_time : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT),
-    add_differenced_files_by_last_modify_lsn : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_differenced_files_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_differenced_file : Proc(IVssComponentEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    set_prepare_for_backup_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_post_snapshot_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_prepare_for_backup_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_post_snapshot_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_authoritative_restore : Proc(IVssComponentEx*, Bool*, Win32cr::Foundation::HRESULT),
-    get_roll_forward : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restore_name : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVssComponentExVtable
+    getter query_interface : Proc(IVssComponentEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssComponentEx*, UInt32)
+    getter release : Proc(IVssComponentEx*, UInt32)
+    getter get_logical_path : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_component_type : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_component_name : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_backup_succeeded : Proc(IVssComponentEx*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping : Proc(IVssComponentEx*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_backup_metadata : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_backup_metadata : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_partial_file : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_partial_file_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_partial_file : Proc(IVssComponentEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter is_selected_for_restore : Proc(IVssComponentEx*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_additional_restores : Proc(IVssComponentEx*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_new_target_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_new_target : Proc(IVssComponentEx*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_directed_target : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_directed_target_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_directed_target : Proc(IVssComponentEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_restore_metadata : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_restore_metadata : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_restore_target : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET, Win32cr::Foundation::HRESULT)
+    getter get_restore_target : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET*, Win32cr::Foundation::HRESULT)
+    getter set_pre_restore_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_pre_restore_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_post_restore_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_post_restore_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_backup_stamp : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_backup_stamp : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_previous_backup_stamp : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_backup_options : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restore_options : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restore_subcomponent_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_restore_subcomponent : Proc(IVssComponentEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_file_restore_status : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter add_differenced_files_by_last_modify_time : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT)
+    getter add_differenced_files_by_last_modify_lsn : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_differenced_files_count : Proc(IVssComponentEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_differenced_file : Proc(IVssComponentEx*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter set_prepare_for_backup_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_post_snapshot_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_prepare_for_backup_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_post_snapshot_failure_msg : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_authoritative_restore : Proc(IVssComponentEx*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_roll_forward : Proc(IVssComponentEx*, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restore_name : Proc(IVssComponentEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_logical_path, @get_component_type, @get_component_name, @get_backup_succeeded, @get_alternate_location_mapping_count, @get_alternate_location_mapping, @set_backup_metadata, @get_backup_metadata, @add_partial_file, @get_partial_file_count, @get_partial_file, @is_selected_for_restore, @get_additional_restores, @get_new_target_count, @get_new_target, @add_directed_target, @get_directed_target_count, @get_directed_target, @set_restore_metadata, @get_restore_metadata, @set_restore_target, @get_restore_target, @set_pre_restore_failure_msg, @get_pre_restore_failure_msg, @set_post_restore_failure_msg, @get_post_restore_failure_msg, @set_backup_stamp, @get_backup_stamp, @get_previous_backup_stamp, @get_backup_options, @get_restore_options, @get_restore_subcomponent_count, @get_restore_subcomponent, @get_file_restore_status, @add_differenced_files_by_last_modify_time, @add_differenced_files_by_last_modify_lsn, @get_differenced_files_count, @get_differenced_file, @set_prepare_for_backup_failure_msg, @set_post_snapshot_failure_msg, @get_prepare_for_backup_failure_msg, @get_post_snapshot_failure_msg, @get_authoritative_restore, @get_roll_forward, @get_restore_name)
+    end
+  end
 
   @[Extern]
-  record IVssComponentEx, lpVtbl : IVssComponentExVtable* do
+  struct IVssComponentEx
     GUID = LibC::GUID.new(0x156c8b5e_u32, 0xf131_u16, 0x4bd7_u16, StaticArray[0x9c_u8, 0x97_u8, 0xd1_u8, 0x92_u8, 0x3b_u8, 0xe7_u8, 0xe1_u8, 0xfa_u8])
+    getter lpVtbl : IVssComponentExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssComponentEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1060,63 +1088,67 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssComponentEx2Vtable,
-    query_interface : Proc(IVssComponentEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssComponentEx2*, UInt32),
-    release : Proc(IVssComponentEx2*, UInt32),
-    get_logical_path : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_component_type : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE*, Win32cr::Foundation::HRESULT),
-    get_component_name : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_backup_succeeded : Proc(IVssComponentEx2*, Bool*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping : Proc(IVssComponentEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    set_backup_metadata : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_backup_metadata : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_partial_file : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_partial_file_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_partial_file : Proc(IVssComponentEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    is_selected_for_restore : Proc(IVssComponentEx2*, Bool*, Win32cr::Foundation::HRESULT),
-    get_additional_restores : Proc(IVssComponentEx2*, Bool*, Win32cr::Foundation::HRESULT),
-    get_new_target_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_new_target : Proc(IVssComponentEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    add_directed_target : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_directed_target_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_directed_target : Proc(IVssComponentEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_restore_metadata : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_restore_metadata : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_restore_target : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET, Win32cr::Foundation::HRESULT),
-    get_restore_target : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET*, Win32cr::Foundation::HRESULT),
-    set_pre_restore_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_pre_restore_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_post_restore_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_post_restore_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_backup_stamp : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_backup_stamp : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_previous_backup_stamp : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_backup_options : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restore_options : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restore_subcomponent_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_restore_subcomponent : Proc(IVssComponentEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Bool*, Win32cr::Foundation::HRESULT),
-    get_file_restore_status : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS*, Win32cr::Foundation::HRESULT),
-    add_differenced_files_by_last_modify_time : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT),
-    add_differenced_files_by_last_modify_lsn : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_differenced_files_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_differenced_file : Proc(IVssComponentEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT),
-    set_prepare_for_backup_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_post_snapshot_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_prepare_for_backup_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_post_snapshot_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_authoritative_restore : Proc(IVssComponentEx2*, Bool*, Win32cr::Foundation::HRESULT),
-    get_roll_forward : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_restore_name : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_failure : Proc(IVssComponentEx2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    get_failure : Proc(IVssComponentEx2*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IVssComponentEx2Vtable
+    getter query_interface : Proc(IVssComponentEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssComponentEx2*, UInt32)
+    getter release : Proc(IVssComponentEx2*, UInt32)
+    getter get_logical_path : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_component_type : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_component_name : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_backup_succeeded : Proc(IVssComponentEx2*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping : Proc(IVssComponentEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_backup_metadata : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_backup_metadata : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_partial_file : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_partial_file_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_partial_file : Proc(IVssComponentEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter is_selected_for_restore : Proc(IVssComponentEx2*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_additional_restores : Proc(IVssComponentEx2*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_new_target_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_new_target : Proc(IVssComponentEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter add_directed_target : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_directed_target_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_directed_target : Proc(IVssComponentEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_restore_metadata : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_restore_metadata : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_restore_target : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET, Win32cr::Foundation::HRESULT)
+    getter get_restore_target : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_RESTORE_TARGET*, Win32cr::Foundation::HRESULT)
+    getter set_pre_restore_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_pre_restore_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_post_restore_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_post_restore_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_backup_stamp : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_backup_stamp : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_previous_backup_stamp : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_backup_options : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restore_options : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restore_subcomponent_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_restore_subcomponent : Proc(IVssComponentEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_file_restore_status : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS*, Win32cr::Foundation::HRESULT)
+    getter add_differenced_files_by_last_modify_time : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::FILETIME, Win32cr::Foundation::HRESULT)
+    getter add_differenced_files_by_last_modify_lsn : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_differenced_files_count : Proc(IVssComponentEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_differenced_file : Proc(IVssComponentEx2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::HRESULT)
+    getter set_prepare_for_backup_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_post_snapshot_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_prepare_for_backup_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_post_snapshot_failure_msg : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_authoritative_restore : Proc(IVssComponentEx2*, Bool*, Win32cr::Foundation::HRESULT)
+    getter get_roll_forward : Proc(IVssComponentEx2*, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_restore_name : Proc(IVssComponentEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_failure : Proc(IVssComponentEx2*, Win32cr::Foundation::HRESULT, Win32cr::Foundation::HRESULT, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_failure : Proc(IVssComponentEx2*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BSTR*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_logical_path, @get_component_type, @get_component_name, @get_backup_succeeded, @get_alternate_location_mapping_count, @get_alternate_location_mapping, @set_backup_metadata, @get_backup_metadata, @add_partial_file, @get_partial_file_count, @get_partial_file, @is_selected_for_restore, @get_additional_restores, @get_new_target_count, @get_new_target, @add_directed_target, @get_directed_target_count, @get_directed_target, @set_restore_metadata, @get_restore_metadata, @set_restore_target, @get_restore_target, @set_pre_restore_failure_msg, @get_pre_restore_failure_msg, @set_post_restore_failure_msg, @get_post_restore_failure_msg, @set_backup_stamp, @get_backup_stamp, @get_previous_backup_stamp, @get_backup_options, @get_restore_options, @get_restore_subcomponent_count, @get_restore_subcomponent, @get_file_restore_status, @add_differenced_files_by_last_modify_time, @add_differenced_files_by_last_modify_lsn, @get_differenced_files_count, @get_differenced_file, @set_prepare_for_backup_failure_msg, @set_post_snapshot_failure_msg, @get_prepare_for_backup_failure_msg, @get_post_snapshot_failure_msg, @get_authoritative_restore, @get_roll_forward, @get_restore_name, @set_failure, @get_failure)
+    end
+  end
 
   @[Extern]
-  record IVssComponentEx2, lpVtbl : IVssComponentEx2Vtable* do
+  struct IVssComponentEx2
     GUID = LibC::GUID.new(0x3b5be0f2_u32, 0x7a9_u16, 0x4e4b_u16, StaticArray[0xbd_u8, 0xd3_u8, 0xcf_u8, 0xdc_u8, 0x8e_u8, 0x2c_u8, 0xd_u8, 0x2d_u8])
+    getter lpVtbl : IVssComponentEx2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssComponentEx2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1271,25 +1303,29 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssCreateWriterMetadataVtable,
-    add_include_files : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_exclude_files : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    add_component : Proc(IVssCreateWriterMetadata*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8, UInt8, UInt8, UInt8, UInt32, Win32cr::Foundation::HRESULT),
-    add_database_files : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    add_database_log_files : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    add_files_to_file_group : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_restore_method : Proc(IVssCreateWriterMetadata*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM, UInt8, Win32cr::Foundation::HRESULT),
-    add_alternate_location_mapping : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_component_dependency : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_backup_schema : Proc(IVssCreateWriterMetadata*, UInt32, Win32cr::Foundation::HRESULT),
-    get_document : Proc(IVssCreateWriterMetadata*, Void**, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVssCreateWriterMetadataVtable
+    getter add_include_files : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_exclude_files : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter add_component : Proc(IVssCreateWriterMetadata*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8, UInt8, UInt8, UInt8, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_database_files : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_database_log_files : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_files_to_file_group : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_restore_method : Proc(IVssCreateWriterMetadata*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM, UInt8, Win32cr::Foundation::HRESULT)
+    getter add_alternate_location_mapping : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_component_dependency : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_backup_schema : Proc(IVssCreateWriterMetadata*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_document : Proc(IVssCreateWriterMetadata*, Void**, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssCreateWriterMetadata*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@add_include_files, @add_exclude_files, @add_component, @add_database_files, @add_database_log_files, @add_files_to_file_group, @set_restore_method, @add_alternate_location_mapping, @add_component_dependency, @set_backup_schema, @get_document, @save_as_xml)
+    end
+  end
 
   @[Extern]
-  record IVssCreateWriterMetadata, lpVtbl : IVssCreateWriterMetadataVtable* do
+  struct IVssCreateWriterMetadata
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IVssCreateWriterMetadataVtable*
+    def initialize(@lpVtbl)
+    end
     def add_include_files(this : IVssCreateWriterMetadata*, wszPath : Win32cr::Foundation::PWSTR, wszFilespec : Win32cr::Foundation::PWSTR, bRecursive : UInt8, wszAlternateLocation : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.add_include_files.call(this, wszPath, wszFilespec, bRecursive, wszAlternateLocation)
     end
@@ -1330,23 +1366,27 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssCreateExpressWriterMetadataVtable,
-    query_interface : Proc(IVssCreateExpressWriterMetadata*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssCreateExpressWriterMetadata*, UInt32),
-    release : Proc(IVssCreateExpressWriterMetadata*, UInt32),
-    add_exclude_files : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    add_component : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8, UInt8, UInt8, UInt8, UInt32, Win32cr::Foundation::HRESULT),
-    add_files_to_file_group : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_restore_method : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM, UInt8, Win32cr::Foundation::HRESULT),
-    add_component_dependency : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_backup_schema : Proc(IVssCreateExpressWriterMetadata*, UInt32, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IVssCreateExpressWriterMetadataVtable
+    getter query_interface : Proc(IVssCreateExpressWriterMetadata*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssCreateExpressWriterMetadata*, UInt32)
+    getter release : Proc(IVssCreateExpressWriterMetadata*, UInt32)
+    getter add_exclude_files : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter add_component : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8*, UInt32, UInt8, UInt8, UInt8, UInt8, UInt32, Win32cr::Foundation::HRESULT)
+    getter add_files_to_file_group : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_restore_method : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM, UInt8, Win32cr::Foundation::HRESULT)
+    getter add_component_dependency : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_backup_schema : Proc(IVssCreateExpressWriterMetadata*, UInt32, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssCreateExpressWriterMetadata*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_exclude_files, @add_component, @add_files_to_file_group, @set_restore_method, @add_component_dependency, @set_backup_schema, @save_as_xml)
+    end
+  end
 
   @[Extern]
-  record IVssCreateExpressWriterMetadata, lpVtbl : IVssCreateExpressWriterMetadataVtable* do
+  struct IVssCreateExpressWriterMetadata
     GUID = LibC::GUID.new(0x9c772e77_u32, 0xb26e_u16, 0x427f_u16, StaticArray[0x92_u8, 0xdd_u8, 0xc9_u8, 0x96_u8, 0xf4_u8, 0x1e_u8, 0xa5_u8, 0xe3_u8])
+    getter lpVtbl : IVssCreateExpressWriterMetadataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssCreateExpressWriterMetadata*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1381,20 +1421,24 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssExpressWriterVtable,
-    query_interface : Proc(IVssExpressWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssExpressWriter*, UInt32),
-    release : Proc(IVssExpressWriter*, UInt32),
-    create_metadata : Proc(IVssExpressWriter*, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_USAGE_TYPE, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    load_metadata : Proc(IVssExpressWriter*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    register : Proc(IVssExpressWriter*, Win32cr::Foundation::HRESULT),
-    unregister : Proc(IVssExpressWriter*, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IVssExpressWriterVtable
+    getter query_interface : Proc(IVssExpressWriter*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssExpressWriter*, UInt32)
+    getter release : Proc(IVssExpressWriter*, UInt32)
+    getter create_metadata : Proc(IVssExpressWriter*, LibC::GUID, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_USAGE_TYPE, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter load_metadata : Proc(IVssExpressWriter*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter register : Proc(IVssExpressWriter*, Win32cr::Foundation::HRESULT)
+    getter unregister : Proc(IVssExpressWriter*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @create_metadata, @load_metadata, @register, @unregister)
+    end
+  end
 
   @[Extern]
-  record IVssExpressWriter, lpVtbl : IVssExpressWriterVtable* do
+  struct IVssExpressWriter
     GUID = LibC::GUID.new(0xe33affdc_u32, 0x59c7_u16, 0x47b1_u16, StaticArray[0x97_u8, 0xd5_u8, 0x42_u8, 0x66_u8, 0x59_u8, 0x8f_u8, 0x62_u8, 0x35_u8])
+    getter lpVtbl : IVssExpressWriterVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssExpressWriter*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1420,19 +1464,23 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssSnapshotMgmtVtable,
-    query_interface : Proc(IVssSnapshotMgmt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssSnapshotMgmt*, UInt32),
-    release : Proc(IVssSnapshotMgmt*, UInt32),
-    get_provider_mgmt_interface : Proc(IVssSnapshotMgmt*, LibC::GUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    query_volumes_supported_for_snapshots : Proc(IVssSnapshotMgmt*, LibC::GUID, Int32, Void**, Win32cr::Foundation::HRESULT),
-    query_snapshots_by_volume : Proc(IVssSnapshotMgmt*, UInt16*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssSnapshotMgmtVtable
+    getter query_interface : Proc(IVssSnapshotMgmt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssSnapshotMgmt*, UInt32)
+    getter release : Proc(IVssSnapshotMgmt*, UInt32)
+    getter get_provider_mgmt_interface : Proc(IVssSnapshotMgmt*, LibC::GUID, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_volumes_supported_for_snapshots : Proc(IVssSnapshotMgmt*, LibC::GUID, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter query_snapshots_by_volume : Proc(IVssSnapshotMgmt*, UInt16*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_provider_mgmt_interface, @query_volumes_supported_for_snapshots, @query_snapshots_by_volume)
+    end
+  end
 
   @[Extern]
-  record IVssSnapshotMgmt, lpVtbl : IVssSnapshotMgmtVtable* do
+  struct IVssSnapshotMgmt
     GUID = LibC::GUID.new(0xfa7df749_u32, 0x66e7_u16, 0x4986_u16, StaticArray[0xa2_u8, 0x7f_u8, 0xe2_u8, 0xf0_u8, 0x4a_u8, 0xe5_u8, 0x37_u8, 0x72_u8])
+    getter lpVtbl : IVssSnapshotMgmtVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssSnapshotMgmt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1455,17 +1503,21 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssSnapshotMgmt2Vtable,
-    query_interface : Proc(IVssSnapshotMgmt2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssSnapshotMgmt2*, UInt32),
-    release : Proc(IVssSnapshotMgmt2*, UInt32),
-    get_min_diff_area_size : Proc(IVssSnapshotMgmt2*, Int64*, Win32cr::Foundation::HRESULT)
-
+  struct IVssSnapshotMgmt2Vtable
+    getter query_interface : Proc(IVssSnapshotMgmt2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssSnapshotMgmt2*, UInt32)
+    getter release : Proc(IVssSnapshotMgmt2*, UInt32)
+    getter get_min_diff_area_size : Proc(IVssSnapshotMgmt2*, Int64*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_min_diff_area_size)
+    end
+  end
 
   @[Extern]
-  record IVssSnapshotMgmt2, lpVtbl : IVssSnapshotMgmt2Vtable* do
+  struct IVssSnapshotMgmt2
     GUID = LibC::GUID.new(0xf61ec39_u32, 0xfe82_u16, 0x45f2_u16, StaticArray[0xa3_u8, 0xf0_u8, 0x76_u8, 0x8b_u8, 0x5d_u8, 0x42_u8, 0x71_u8, 0x2_u8])
+    getter lpVtbl : IVssSnapshotMgmt2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssSnapshotMgmt2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1482,22 +1534,26 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssDifferentialSoftwareSnapshotMgmtVtable,
-    query_interface : Proc(IVssDifferentialSoftwareSnapshotMgmt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt32),
-    release : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt32),
-    add_diff_area : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT),
-    change_diff_area_maximum_size : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT),
-    query_volumes_supported_for_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_for_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_on_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_for_snapshot : Proc(IVssDifferentialSoftwareSnapshotMgmt*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssDifferentialSoftwareSnapshotMgmtVtable
+    getter query_interface : Proc(IVssDifferentialSoftwareSnapshotMgmt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt32)
+    getter release : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt32)
+    getter add_diff_area : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT)
+    getter change_diff_area_maximum_size : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT)
+    getter query_volumes_supported_for_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_for_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_on_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_for_snapshot : Proc(IVssDifferentialSoftwareSnapshotMgmt*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_diff_area, @change_diff_area_maximum_size, @query_volumes_supported_for_diff_areas, @query_diff_areas_for_volume, @query_diff_areas_on_volume, @query_diff_areas_for_snapshot)
+    end
+  end
 
   @[Extern]
-  record IVssDifferentialSoftwareSnapshotMgmt, lpVtbl : IVssDifferentialSoftwareSnapshotMgmtVtable* do
+  struct IVssDifferentialSoftwareSnapshotMgmt
     GUID = LibC::GUID.new(0x214a0f28_u32, 0xb737_u16, 0x4026_u16, StaticArray[0xb8_u8, 0x47_u8, 0x4f_u8, 0x9e_u8, 0x37_u8, 0xd7_u8, 0x95_u8, 0x29_u8])
+    getter lpVtbl : IVssDifferentialSoftwareSnapshotMgmtVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssDifferentialSoftwareSnapshotMgmt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1529,26 +1585,30 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssDifferentialSoftwareSnapshotMgmt2Vtable,
-    query_interface : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt32),
-    release : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt32),
-    add_diff_area : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT),
-    change_diff_area_maximum_size : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT),
-    query_volumes_supported_for_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_for_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_on_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_for_snapshot : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    change_diff_area_maximum_size_ex : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, Int64, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    migrate_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    query_migration_status : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    set_snapshot_priority : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, LibC::GUID, UInt8, Win32cr::Foundation::HRESULT)
-
+  struct IVssDifferentialSoftwareSnapshotMgmt2Vtable
+    getter query_interface : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt32)
+    getter release : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt32)
+    getter add_diff_area : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT)
+    getter change_diff_area_maximum_size : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT)
+    getter query_volumes_supported_for_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_for_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_on_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_for_snapshot : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter change_diff_area_maximum_size_ex : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, Int64, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter migrate_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter query_migration_status : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, UInt16*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_snapshot_priority : Proc(IVssDifferentialSoftwareSnapshotMgmt2*, LibC::GUID, UInt8, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_diff_area, @change_diff_area_maximum_size, @query_volumes_supported_for_diff_areas, @query_diff_areas_for_volume, @query_diff_areas_on_volume, @query_diff_areas_for_snapshot, @change_diff_area_maximum_size_ex, @migrate_diff_areas, @query_migration_status, @set_snapshot_priority)
+    end
+  end
 
   @[Extern]
-  record IVssDifferentialSoftwareSnapshotMgmt2, lpVtbl : IVssDifferentialSoftwareSnapshotMgmt2Vtable* do
+  struct IVssDifferentialSoftwareSnapshotMgmt2
     GUID = LibC::GUID.new(0x949d7353_u32, 0x675f_u16, 0x4275_u16, StaticArray[0x89_u8, 0x69_u8, 0xf0_u8, 0x44_u8, 0xc6_u8, 0x27_u8, 0x78_u8, 0x15_u8])
+    getter lpVtbl : IVssDifferentialSoftwareSnapshotMgmt2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssDifferentialSoftwareSnapshotMgmt2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1592,31 +1652,35 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssDifferentialSoftwareSnapshotMgmt3Vtable,
-    query_interface : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt32),
-    release : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt32),
-    add_diff_area : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT),
-    change_diff_area_maximum_size : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT),
-    query_volumes_supported_for_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_for_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_on_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    query_diff_areas_for_snapshot : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    change_diff_area_maximum_size_ex : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, Int64, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    migrate_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, UInt16*, Win32cr::Foundation::HRESULT),
-    query_migration_status : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    set_snapshot_priority : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, LibC::GUID, UInt8, Win32cr::Foundation::HRESULT),
-    set_volume_protect_level : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Win32cr::Storage::Vss::VSS_PROTECTION_LEVEL, Win32cr::Foundation::HRESULT),
-    get_volume_protect_level : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Win32cr::Storage::Vss::VSS_VOLUME_PROTECTION_INFO*, Win32cr::Foundation::HRESULT),
-    clear_volume_protect_fault : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Win32cr::Foundation::HRESULT),
-    delete_unused_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Win32cr::Foundation::HRESULT),
-    query_snapshot_delta_bitmap : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, LibC::GUID, LibC::GUID, UInt32*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
-
+  struct IVssDifferentialSoftwareSnapshotMgmt3Vtable
+    getter query_interface : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt32)
+    getter release : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt32)
+    getter add_diff_area : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT)
+    getter change_diff_area_maximum_size : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, Int64, Win32cr::Foundation::HRESULT)
+    getter query_volumes_supported_for_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_for_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_on_volume : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_diff_areas_for_snapshot : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter change_diff_area_maximum_size_ex : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, Int64, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter migrate_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter query_migration_status : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_snapshot_priority : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, LibC::GUID, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_volume_protect_level : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Win32cr::Storage::Vss::VSS_PROTECTION_LEVEL, Win32cr::Foundation::HRESULT)
+    getter get_volume_protect_level : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Win32cr::Storage::Vss::VSS_VOLUME_PROTECTION_INFO*, Win32cr::Foundation::HRESULT)
+    getter clear_volume_protect_fault : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter delete_unused_diff_areas : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, UInt16*, Win32cr::Foundation::HRESULT)
+    getter query_snapshot_delta_bitmap : Proc(IVssDifferentialSoftwareSnapshotMgmt3*, LibC::GUID, LibC::GUID, UInt32*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add_diff_area, @change_diff_area_maximum_size, @query_volumes_supported_for_diff_areas, @query_diff_areas_for_volume, @query_diff_areas_on_volume, @query_diff_areas_for_snapshot, @change_diff_area_maximum_size_ex, @migrate_diff_areas, @query_migration_status, @set_snapshot_priority, @set_volume_protect_level, @get_volume_protect_level, @clear_volume_protect_fault, @delete_unused_diff_areas, @query_snapshot_delta_bitmap)
+    end
+  end
 
   @[Extern]
-  record IVssDifferentialSoftwareSnapshotMgmt3, lpVtbl : IVssDifferentialSoftwareSnapshotMgmt3Vtable* do
+  struct IVssDifferentialSoftwareSnapshotMgmt3
     GUID = LibC::GUID.new(0x383f7e71_u32, 0xa4c5_u16, 0x401f_u16, StaticArray[0xb2_u8, 0x7f_u8, 0xf8_u8, 0x26_u8, 0x28_u8, 0x9f_u8, 0x84_u8, 0x58_u8])
+    getter lpVtbl : IVssDifferentialSoftwareSnapshotMgmt3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssDifferentialSoftwareSnapshotMgmt3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1675,20 +1739,24 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssEnumMgmtObjectVtable,
-    query_interface : Proc(IVssEnumMgmtObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssEnumMgmtObject*, UInt32),
-    release : Proc(IVssEnumMgmtObject*, UInt32),
-    next__ : Proc(IVssEnumMgmtObject*, UInt32, Win32cr::Storage::Vss::VSS_MGMT_OBJECT_PROP*, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IVssEnumMgmtObject*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IVssEnumMgmtObject*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IVssEnumMgmtObject*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssEnumMgmtObjectVtable
+    getter query_interface : Proc(IVssEnumMgmtObject*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssEnumMgmtObject*, UInt32)
+    getter release : Proc(IVssEnumMgmtObject*, UInt32)
+    getter next__ : Proc(IVssEnumMgmtObject*, UInt32, Win32cr::Storage::Vss::VSS_MGMT_OBJECT_PROP*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IVssEnumMgmtObject*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IVssEnumMgmtObject*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IVssEnumMgmtObject*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IVssEnumMgmtObject, lpVtbl : IVssEnumMgmtObjectVtable* do
+  struct IVssEnumMgmtObject
     GUID = LibC::GUID.new(0x1954e6b_u32, 0x9254_u16, 0x4e6e_u16, StaticArray[0x80_u8, 0x8c_u8, 0xc9_u8, 0xe0_u8, 0x5d_u8, 0x0_u8, 0x76_u8, 0x96_u8])
+    getter lpVtbl : IVssEnumMgmtObjectVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssEnumMgmtObject*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1714,22 +1782,26 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssWMComponentVtable,
-    query_interface : Proc(IVssWMComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssWMComponent*, UInt32),
-    release : Proc(IVssWMComponent*, UInt32),
-    get_component_info : Proc(IVssWMComponent*, Win32cr::Storage::Vss::VSS_COMPONENTINFO**, Win32cr::Foundation::HRESULT),
-    free_component_info : Proc(IVssWMComponent*, Win32cr::Storage::Vss::VSS_COMPONENTINFO*, Win32cr::Foundation::HRESULT),
-    get_file : Proc(IVssWMComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_database_file : Proc(IVssWMComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_database_log_file : Proc(IVssWMComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_dependency : Proc(IVssWMComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssWMComponentVtable
+    getter query_interface : Proc(IVssWMComponent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssWMComponent*, UInt32)
+    getter release : Proc(IVssWMComponent*, UInt32)
+    getter get_component_info : Proc(IVssWMComponent*, Win32cr::Storage::Vss::VSS_COMPONENTINFO**, Win32cr::Foundation::HRESULT)
+    getter free_component_info : Proc(IVssWMComponent*, Win32cr::Storage::Vss::VSS_COMPONENTINFO*, Win32cr::Foundation::HRESULT)
+    getter get_file : Proc(IVssWMComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_database_file : Proc(IVssWMComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_database_log_file : Proc(IVssWMComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_dependency : Proc(IVssWMComponent*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_component_info, @free_component_info, @get_file, @get_database_file, @get_database_log_file, @get_dependency)
+    end
+  end
 
   @[Extern]
-  record IVssWMComponent, lpVtbl : IVssWMComponentVtable* do
+  struct IVssWMComponent
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IVssWMComponentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssWMComponent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1761,27 +1833,31 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssExamineWriterMetadataVtable,
-    query_interface : Proc(IVssExamineWriterMetadata*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssExamineWriterMetadata*, UInt32),
-    release : Proc(IVssExamineWriterMetadata*, UInt32),
-    get_identity : Proc(IVssExamineWriterMetadata*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_file_counts : Proc(IVssExamineWriterMetadata*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_include_file : Proc(IVssExamineWriterMetadata*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_exclude_file : Proc(IVssExamineWriterMetadata*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_component : Proc(IVssExamineWriterMetadata*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_restore_method : Proc(IVssExamineWriterMetadata*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM*, Bool*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping : Proc(IVssExamineWriterMetadata*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_backup_schema : Proc(IVssExamineWriterMetadata*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_document : Proc(IVssExamineWriterMetadata*, Void**, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssExamineWriterMetadata*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    load_from_xml : Proc(IVssExamineWriterMetadata*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IVssExamineWriterMetadataVtable
+    getter query_interface : Proc(IVssExamineWriterMetadata*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssExamineWriterMetadata*, UInt32)
+    getter release : Proc(IVssExamineWriterMetadata*, UInt32)
+    getter get_identity : Proc(IVssExamineWriterMetadata*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_file_counts : Proc(IVssExamineWriterMetadata*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_include_file : Proc(IVssExamineWriterMetadata*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_exclude_file : Proc(IVssExamineWriterMetadata*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_component : Proc(IVssExamineWriterMetadata*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_restore_method : Proc(IVssExamineWriterMetadata*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM*, Bool*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping : Proc(IVssExamineWriterMetadata*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backup_schema : Proc(IVssExamineWriterMetadata*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_document : Proc(IVssExamineWriterMetadata*, Void**, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssExamineWriterMetadata*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter load_from_xml : Proc(IVssExamineWriterMetadata*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_identity, @get_file_counts, @get_include_file, @get_exclude_file, @get_component, @get_restore_method, @get_alternate_location_mapping, @get_backup_schema, @get_document, @save_as_xml, @load_from_xml)
+    end
+  end
 
   @[Extern]
-  record IVssExamineWriterMetadata, lpVtbl : IVssExamineWriterMetadataVtable* do
+  struct IVssExamineWriterMetadata
     GUID = LibC::GUID.new(0x902fcf7f_u32, 0xb7fd_u16, 0x42f8_u16, StaticArray[0x81_u8, 0xf1_u8, 0xb2_u8, 0xe4_u8, 0x0_u8, 0xb1_u8, 0xe5_u8, 0xbd_u8])
+    getter lpVtbl : IVssExamineWriterMetadataVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssExamineWriterMetadata*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1828,28 +1904,32 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssExamineWriterMetadataExVtable,
-    query_interface : Proc(IVssExamineWriterMetadataEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssExamineWriterMetadataEx*, UInt32),
-    release : Proc(IVssExamineWriterMetadataEx*, UInt32),
-    get_identity : Proc(IVssExamineWriterMetadataEx*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_file_counts : Proc(IVssExamineWriterMetadataEx*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_include_file : Proc(IVssExamineWriterMetadataEx*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_exclude_file : Proc(IVssExamineWriterMetadataEx*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_component : Proc(IVssExamineWriterMetadataEx*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_restore_method : Proc(IVssExamineWriterMetadataEx*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM*, Bool*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping : Proc(IVssExamineWriterMetadataEx*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_backup_schema : Proc(IVssExamineWriterMetadataEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_document : Proc(IVssExamineWriterMetadataEx*, Void**, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssExamineWriterMetadataEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    load_from_xml : Proc(IVssExamineWriterMetadataEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_identity_ex : Proc(IVssExamineWriterMetadataEx*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct IVssExamineWriterMetadataExVtable
+    getter query_interface : Proc(IVssExamineWriterMetadataEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssExamineWriterMetadataEx*, UInt32)
+    getter release : Proc(IVssExamineWriterMetadataEx*, UInt32)
+    getter get_identity : Proc(IVssExamineWriterMetadataEx*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_file_counts : Proc(IVssExamineWriterMetadataEx*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_include_file : Proc(IVssExamineWriterMetadataEx*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_exclude_file : Proc(IVssExamineWriterMetadataEx*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_component : Proc(IVssExamineWriterMetadataEx*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_restore_method : Proc(IVssExamineWriterMetadataEx*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM*, Bool*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping : Proc(IVssExamineWriterMetadataEx*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backup_schema : Proc(IVssExamineWriterMetadataEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_document : Proc(IVssExamineWriterMetadataEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssExamineWriterMetadataEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter load_from_xml : Proc(IVssExamineWriterMetadataEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_identity_ex : Proc(IVssExamineWriterMetadataEx*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_identity, @get_file_counts, @get_include_file, @get_exclude_file, @get_component, @get_restore_method, @get_alternate_location_mapping, @get_backup_schema, @get_document, @save_as_xml, @load_from_xml, @get_identity_ex)
+    end
+  end
 
   @[Extern]
-  record IVssExamineWriterMetadataEx, lpVtbl : IVssExamineWriterMetadataExVtable* do
+  struct IVssExamineWriterMetadataEx
     GUID = LibC::GUID.new(0xc0e5ec0_u32, 0xca44_u16, 0x472b_u16, StaticArray[0xb7_u8, 0x2_u8, 0xe6_u8, 0x52_u8, 0xdb_u8, 0x1c_u8, 0x4_u8, 0x51_u8])
+    getter lpVtbl : IVssExamineWriterMetadataExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssExamineWriterMetadataEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1899,31 +1979,35 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssExamineWriterMetadataEx2Vtable,
-    query_interface : Proc(IVssExamineWriterMetadataEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssExamineWriterMetadataEx2*, UInt32),
-    release : Proc(IVssExamineWriterMetadataEx2*, UInt32),
-    get_identity : Proc(IVssExamineWriterMetadataEx2*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_file_counts : Proc(IVssExamineWriterMetadataEx2*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_include_file : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_exclude_file : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_component : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_restore_method : Proc(IVssExamineWriterMetadataEx2*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM*, Bool*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_alternate_location_mapping : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_backup_schema : Proc(IVssExamineWriterMetadataEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_document : Proc(IVssExamineWriterMetadataEx2*, Void**, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssExamineWriterMetadataEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    load_from_xml : Proc(IVssExamineWriterMetadataEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_identity_ex : Proc(IVssExamineWriterMetadataEx2*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT),
-    get_version : Proc(IVssExamineWriterMetadataEx2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_exclude_from_snapshot_count : Proc(IVssExamineWriterMetadataEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_exclude_from_snapshot_file : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssExamineWriterMetadataEx2Vtable
+    getter query_interface : Proc(IVssExamineWriterMetadataEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssExamineWriterMetadataEx2*, UInt32)
+    getter release : Proc(IVssExamineWriterMetadataEx2*, UInt32)
+    getter get_identity : Proc(IVssExamineWriterMetadataEx2*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_file_counts : Proc(IVssExamineWriterMetadataEx2*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_include_file : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_exclude_file : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_component : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_restore_method : Proc(IVssExamineWriterMetadataEx2*, Win32cr::Storage::Vss::VSS_RESTOREMETHOD_ENUM*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITERRESTORE_ENUM*, Bool*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_alternate_location_mapping : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_backup_schema : Proc(IVssExamineWriterMetadataEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_document : Proc(IVssExamineWriterMetadataEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssExamineWriterMetadataEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter load_from_xml : Proc(IVssExamineWriterMetadataEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_identity_ex : Proc(IVssExamineWriterMetadataEx2*, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_USAGE_TYPE*, Win32cr::Storage::Vss::VSS_SOURCE_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_version : Proc(IVssExamineWriterMetadataEx2*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_exclude_from_snapshot_count : Proc(IVssExamineWriterMetadataEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_exclude_from_snapshot_file : Proc(IVssExamineWriterMetadataEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_identity, @get_file_counts, @get_include_file, @get_exclude_file, @get_component, @get_restore_method, @get_alternate_location_mapping, @get_backup_schema, @get_document, @save_as_xml, @load_from_xml, @get_identity_ex, @get_version, @get_exclude_from_snapshot_count, @get_exclude_from_snapshot_file)
+    end
+  end
 
   @[Extern]
-  record IVssExamineWriterMetadataEx2, lpVtbl : IVssExamineWriterMetadataEx2Vtable* do
+  struct IVssExamineWriterMetadataEx2
     GUID = LibC::GUID.new(0xce115780_u32, 0xa611_u16, 0x431b_u16, StaticArray[0xb5_u8, 0x7f_u8, 0xc3_u8, 0x83_u8, 0x3_u8, 0xab_u8, 0x6a_u8, 0xee_u8])
+    getter lpVtbl : IVssExamineWriterMetadataEx2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssExamineWriterMetadataEx2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1982,16 +2066,20 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssWriterComponentsExtVtable,
-    query_interface : Proc(IVssWriterComponentsExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssWriterComponentsExt*, UInt32),
-    release : Proc(IVssWriterComponentsExt*, UInt32)
-
+  struct IVssWriterComponentsExtVtable
+    getter query_interface : Proc(IVssWriterComponentsExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssWriterComponentsExt*, UInt32)
+    getter release : Proc(IVssWriterComponentsExt*, UInt32)
+    def initialize(@query_interface, @add_ref, @release)
+    end
+  end
 
   @[Extern]
-  record IVssWriterComponentsExt, lpVtbl : IVssWriterComponentsExtVtable* do
+  struct IVssWriterComponentsExt
     GUID = LibC::GUID.new(0x0_u32, 0x0_u16, 0x0_u16, StaticArray[0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8, 0x0_u8])
+    getter lpVtbl : IVssWriterComponentsExtVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssWriterComponentsExt*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2005,64 +2093,68 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssBackupComponentsVtable,
-    query_interface : Proc(IVssBackupComponents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssBackupComponents*, UInt32),
-    release : Proc(IVssBackupComponents*, UInt32),
-    get_writer_components_count : Proc(IVssBackupComponents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_components : Proc(IVssBackupComponents*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    initialize_for_backup : Proc(IVssBackupComponents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_backup_state : Proc(IVssBackupComponents*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT),
-    initialize_for_restore : Proc(IVssBackupComponents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_restore_state : Proc(IVssBackupComponents*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT),
-    gather_writer_metadata : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_count : Proc(IVssBackupComponents*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_metadata : Proc(IVssBackupComponents*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    free_writer_metadata : Proc(IVssBackupComponents*, Win32cr::Foundation::HRESULT),
-    add_component : Proc(IVssBackupComponents*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prepare_for_backup : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT),
-    abort_backup : Proc(IVssBackupComponents*, Win32cr::Foundation::HRESULT),
-    gather_writer_status : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_status_count : Proc(IVssBackupComponents*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_writer_status : Proc(IVssBackupComponents*, Win32cr::Foundation::HRESULT),
-    get_writer_status : Proc(IVssBackupComponents*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    set_backup_succeeded : Proc(IVssBackupComponents*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_backup_options : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_restore_options : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_additional_restores : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_previous_backup_stamp : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssBackupComponents*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    backup_complete : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT),
-    add_alternative_location_mapping : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_restore_subcomponent : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_file_restore_status : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT),
-    add_new_target : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_ranges_file_path : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    pre_restore : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT),
-    post_restore : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT),
-    set_context : Proc(IVssBackupComponents*, Int32, Win32cr::Foundation::HRESULT),
-    start_snapshot_set : Proc(IVssBackupComponents*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    add_to_snapshot_set : Proc(IVssBackupComponents*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    do_snapshot_set : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT),
-    delete_snapshots : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    import_snapshots : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT),
-    break_snapshot_set : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_snapshot_properties : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT),
-    query : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    is_volume_supported : Proc(IVssBackupComponents*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    disable_writer_classes : Proc(IVssBackupComponents*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    enable_writer_classes : Proc(IVssBackupComponents*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    disable_writer_instances : Proc(IVssBackupComponents*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    expose_snapshot : Proc(IVssBackupComponents*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT),
-    revert_to_snapshot : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    query_revert_status : Proc(IVssBackupComponents*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssBackupComponentsVtable
+    getter query_interface : Proc(IVssBackupComponents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssBackupComponents*, UInt32)
+    getter release : Proc(IVssBackupComponents*, UInt32)
+    getter get_writer_components_count : Proc(IVssBackupComponents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_components : Proc(IVssBackupComponents*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_for_backup : Proc(IVssBackupComponents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_backup_state : Proc(IVssBackupComponents*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT)
+    getter initialize_for_restore : Proc(IVssBackupComponents*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_restore_state : Proc(IVssBackupComponents*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT)
+    getter gather_writer_metadata : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_count : Proc(IVssBackupComponents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata : Proc(IVssBackupComponents*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter free_writer_metadata : Proc(IVssBackupComponents*, Win32cr::Foundation::HRESULT)
+    getter add_component : Proc(IVssBackupComponents*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prepare_for_backup : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort_backup : Proc(IVssBackupComponents*, Win32cr::Foundation::HRESULT)
+    getter gather_writer_status : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_status_count : Proc(IVssBackupComponents*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_writer_status : Proc(IVssBackupComponents*, Win32cr::Foundation::HRESULT)
+    getter get_writer_status : Proc(IVssBackupComponents*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_backup_succeeded : Proc(IVssBackupComponents*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_backup_options : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_restore_options : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_additional_restores : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_previous_backup_stamp : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssBackupComponents*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter backup_complete : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_alternative_location_mapping : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_restore_subcomponent : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_file_restore_status : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT)
+    getter add_new_target : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_ranges_file_path : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter pre_restore : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT)
+    getter post_restore : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_context : Proc(IVssBackupComponents*, Int32, Win32cr::Foundation::HRESULT)
+    getter start_snapshot_set : Proc(IVssBackupComponents*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter add_to_snapshot_set : Proc(IVssBackupComponents*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter do_snapshot_set : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_snapshots : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter import_snapshots : Proc(IVssBackupComponents*, Void**, Win32cr::Foundation::HRESULT)
+    getter break_snapshot_set : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_snapshot_properties : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter is_volume_supported : Proc(IVssBackupComponents*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter disable_writer_classes : Proc(IVssBackupComponents*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enable_writer_classes : Proc(IVssBackupComponents*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_writer_instances : Proc(IVssBackupComponents*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter expose_snapshot : Proc(IVssBackupComponents*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter revert_to_snapshot : Proc(IVssBackupComponents*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter query_revert_status : Proc(IVssBackupComponents*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_writer_components_count, @get_writer_components, @initialize_for_backup, @set_backup_state, @initialize_for_restore, @set_restore_state, @gather_writer_metadata, @get_writer_metadata_count, @get_writer_metadata, @free_writer_metadata, @add_component, @prepare_for_backup, @abort_backup, @gather_writer_status, @get_writer_status_count, @free_writer_status, @get_writer_status, @set_backup_succeeded, @set_backup_options, @set_selected_for_restore, @set_restore_options, @set_additional_restores, @set_previous_backup_stamp, @save_as_xml, @backup_complete, @add_alternative_location_mapping, @add_restore_subcomponent, @set_file_restore_status, @add_new_target, @set_ranges_file_path, @pre_restore, @post_restore, @set_context, @start_snapshot_set, @add_to_snapshot_set, @do_snapshot_set, @delete_snapshots, @import_snapshots, @break_snapshot_set, @get_snapshot_properties, @query, @is_volume_supported, @disable_writer_classes, @enable_writer_classes, @disable_writer_instances, @expose_snapshot, @revert_to_snapshot, @query_revert_status)
+    end
+  end
 
   @[Extern]
-  record IVssBackupComponents, lpVtbl : IVssBackupComponentsVtable* do
+  struct IVssBackupComponents
     GUID = LibC::GUID.new(0x665c1d5f_u32, 0xc218_u16, 0x414d_u16, StaticArray[0xa0_u8, 0x5d_u8, 0x7f_u8, 0xef_u8, 0x5f_u8, 0x9d_u8, 0x5c_u8, 0x86_u8])
+    getter lpVtbl : IVssBackupComponentsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssBackupComponents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2220,66 +2312,70 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssBackupComponentsExVtable,
-    query_interface : Proc(IVssBackupComponentsEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssBackupComponentsEx*, UInt32),
-    release : Proc(IVssBackupComponentsEx*, UInt32),
-    get_writer_components_count : Proc(IVssBackupComponentsEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_components : Proc(IVssBackupComponentsEx*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    initialize_for_backup : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_backup_state : Proc(IVssBackupComponentsEx*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT),
-    initialize_for_restore : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_restore_state : Proc(IVssBackupComponentsEx*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT),
-    gather_writer_metadata : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_count : Proc(IVssBackupComponentsEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_metadata : Proc(IVssBackupComponentsEx*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    free_writer_metadata : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::HRESULT),
-    add_component : Proc(IVssBackupComponentsEx*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prepare_for_backup : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT),
-    abort_backup : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::HRESULT),
-    gather_writer_status : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_status_count : Proc(IVssBackupComponentsEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_writer_status : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::HRESULT),
-    get_writer_status : Proc(IVssBackupComponentsEx*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    set_backup_succeeded : Proc(IVssBackupComponentsEx*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_backup_options : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_restore_options : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_additional_restores : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_previous_backup_stamp : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    backup_complete : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT),
-    add_alternative_location_mapping : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_restore_subcomponent : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_file_restore_status : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT),
-    add_new_target : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_ranges_file_path : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    pre_restore : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT),
-    post_restore : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT),
-    set_context : Proc(IVssBackupComponentsEx*, Int32, Win32cr::Foundation::HRESULT),
-    start_snapshot_set : Proc(IVssBackupComponentsEx*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    add_to_snapshot_set : Proc(IVssBackupComponentsEx*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    do_snapshot_set : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT),
-    delete_snapshots : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    import_snapshots : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT),
-    break_snapshot_set : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_snapshot_properties : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT),
-    query : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    is_volume_supported : Proc(IVssBackupComponentsEx*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    disable_writer_classes : Proc(IVssBackupComponentsEx*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    enable_writer_classes : Proc(IVssBackupComponentsEx*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    disable_writer_instances : Proc(IVssBackupComponentsEx*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    expose_snapshot : Proc(IVssBackupComponentsEx*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT),
-    revert_to_snapshot : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    query_revert_status : Proc(IVssBackupComponentsEx*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_ex : Proc(IVssBackupComponentsEx*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore_ex : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IVssBackupComponentsExVtable
+    getter query_interface : Proc(IVssBackupComponentsEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssBackupComponentsEx*, UInt32)
+    getter release : Proc(IVssBackupComponentsEx*, UInt32)
+    getter get_writer_components_count : Proc(IVssBackupComponentsEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_components : Proc(IVssBackupComponentsEx*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_for_backup : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_backup_state : Proc(IVssBackupComponentsEx*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT)
+    getter initialize_for_restore : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_restore_state : Proc(IVssBackupComponentsEx*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT)
+    getter gather_writer_metadata : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_count : Proc(IVssBackupComponentsEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata : Proc(IVssBackupComponentsEx*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter free_writer_metadata : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::HRESULT)
+    getter add_component : Proc(IVssBackupComponentsEx*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prepare_for_backup : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort_backup : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::HRESULT)
+    getter gather_writer_status : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_status_count : Proc(IVssBackupComponentsEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_writer_status : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::HRESULT)
+    getter get_writer_status : Proc(IVssBackupComponentsEx*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_backup_succeeded : Proc(IVssBackupComponentsEx*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_backup_options : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_restore_options : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_additional_restores : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_previous_backup_stamp : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssBackupComponentsEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter backup_complete : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_alternative_location_mapping : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_restore_subcomponent : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_file_restore_status : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT)
+    getter add_new_target : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_ranges_file_path : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter pre_restore : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter post_restore : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_context : Proc(IVssBackupComponentsEx*, Int32, Win32cr::Foundation::HRESULT)
+    getter start_snapshot_set : Proc(IVssBackupComponentsEx*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter add_to_snapshot_set : Proc(IVssBackupComponentsEx*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter do_snapshot_set : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_snapshots : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter import_snapshots : Proc(IVssBackupComponentsEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter break_snapshot_set : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_snapshot_properties : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter is_volume_supported : Proc(IVssBackupComponentsEx*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter disable_writer_classes : Proc(IVssBackupComponentsEx*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enable_writer_classes : Proc(IVssBackupComponentsEx*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_writer_instances : Proc(IVssBackupComponentsEx*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter expose_snapshot : Proc(IVssBackupComponentsEx*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter revert_to_snapshot : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter query_revert_status : Proc(IVssBackupComponentsEx*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_ex : Proc(IVssBackupComponentsEx*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore_ex : Proc(IVssBackupComponentsEx*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_writer_components_count, @get_writer_components, @initialize_for_backup, @set_backup_state, @initialize_for_restore, @set_restore_state, @gather_writer_metadata, @get_writer_metadata_count, @get_writer_metadata, @free_writer_metadata, @add_component, @prepare_for_backup, @abort_backup, @gather_writer_status, @get_writer_status_count, @free_writer_status, @get_writer_status, @set_backup_succeeded, @set_backup_options, @set_selected_for_restore, @set_restore_options, @set_additional_restores, @set_previous_backup_stamp, @save_as_xml, @backup_complete, @add_alternative_location_mapping, @add_restore_subcomponent, @set_file_restore_status, @add_new_target, @set_ranges_file_path, @pre_restore, @post_restore, @set_context, @start_snapshot_set, @add_to_snapshot_set, @do_snapshot_set, @delete_snapshots, @import_snapshots, @break_snapshot_set, @get_snapshot_properties, @query, @is_volume_supported, @disable_writer_classes, @enable_writer_classes, @disable_writer_instances, @expose_snapshot, @revert_to_snapshot, @query_revert_status, @get_writer_metadata_ex, @set_selected_for_restore_ex)
+    end
+  end
 
   @[Extern]
-  record IVssBackupComponentsEx, lpVtbl : IVssBackupComponentsExVtable* do
+  struct IVssBackupComponentsEx
     GUID = LibC::GUID.new(0x963f03ad_u32, 0x9e4c_u16, 0x4a34_u16, StaticArray[0xac_u8, 0x15_u8, 0xe4_u8, 0xb6_u8, 0x17_u8, 0x4e_u8, 0x50_u8, 0x36_u8])
+    getter lpVtbl : IVssBackupComponentsExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssBackupComponentsEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2443,73 +2539,77 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssBackupComponentsEx2Vtable,
-    query_interface : Proc(IVssBackupComponentsEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssBackupComponentsEx2*, UInt32),
-    release : Proc(IVssBackupComponentsEx2*, UInt32),
-    get_writer_components_count : Proc(IVssBackupComponentsEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_components : Proc(IVssBackupComponentsEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    initialize_for_backup : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_backup_state : Proc(IVssBackupComponentsEx2*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT),
-    initialize_for_restore : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_restore_state : Proc(IVssBackupComponentsEx2*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT),
-    gather_writer_metadata : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_count : Proc(IVssBackupComponentsEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_metadata : Proc(IVssBackupComponentsEx2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    free_writer_metadata : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::HRESULT),
-    add_component : Proc(IVssBackupComponentsEx2*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prepare_for_backup : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT),
-    abort_backup : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::HRESULT),
-    gather_writer_status : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_status_count : Proc(IVssBackupComponentsEx2*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_writer_status : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::HRESULT),
-    get_writer_status : Proc(IVssBackupComponentsEx2*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    set_backup_succeeded : Proc(IVssBackupComponentsEx2*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_backup_options : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_restore_options : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_additional_restores : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_previous_backup_stamp : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    backup_complete : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT),
-    add_alternative_location_mapping : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_restore_subcomponent : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_file_restore_status : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT),
-    add_new_target : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_ranges_file_path : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    pre_restore : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT),
-    post_restore : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT),
-    set_context : Proc(IVssBackupComponentsEx2*, Int32, Win32cr::Foundation::HRESULT),
-    start_snapshot_set : Proc(IVssBackupComponentsEx2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    add_to_snapshot_set : Proc(IVssBackupComponentsEx2*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    do_snapshot_set : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT),
-    delete_snapshots : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    import_snapshots : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT),
-    break_snapshot_set : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_snapshot_properties : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT),
-    query : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    is_volume_supported : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    disable_writer_classes : Proc(IVssBackupComponentsEx2*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    enable_writer_classes : Proc(IVssBackupComponentsEx2*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    disable_writer_instances : Proc(IVssBackupComponentsEx2*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    expose_snapshot : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT),
-    revert_to_snapshot : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    query_revert_status : Proc(IVssBackupComponentsEx2*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_ex : Proc(IVssBackupComponentsEx2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore_ex : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unexpose_snapshot : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    set_authoritative_restore : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_roll_forward : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_restore_name : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    break_snapshot_set_ex : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    pre_fast_recovery : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    fast_recovery : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssBackupComponentsEx2Vtable
+    getter query_interface : Proc(IVssBackupComponentsEx2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssBackupComponentsEx2*, UInt32)
+    getter release : Proc(IVssBackupComponentsEx2*, UInt32)
+    getter get_writer_components_count : Proc(IVssBackupComponentsEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_components : Proc(IVssBackupComponentsEx2*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_for_backup : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_backup_state : Proc(IVssBackupComponentsEx2*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT)
+    getter initialize_for_restore : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_restore_state : Proc(IVssBackupComponentsEx2*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT)
+    getter gather_writer_metadata : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_count : Proc(IVssBackupComponentsEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata : Proc(IVssBackupComponentsEx2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter free_writer_metadata : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::HRESULT)
+    getter add_component : Proc(IVssBackupComponentsEx2*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prepare_for_backup : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort_backup : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::HRESULT)
+    getter gather_writer_status : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_status_count : Proc(IVssBackupComponentsEx2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_writer_status : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::HRESULT)
+    getter get_writer_status : Proc(IVssBackupComponentsEx2*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_backup_succeeded : Proc(IVssBackupComponentsEx2*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_backup_options : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_restore_options : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_additional_restores : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_previous_backup_stamp : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssBackupComponentsEx2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter backup_complete : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_alternative_location_mapping : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_restore_subcomponent : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_file_restore_status : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT)
+    getter add_new_target : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_ranges_file_path : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter pre_restore : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter post_restore : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_context : Proc(IVssBackupComponentsEx2*, Int32, Win32cr::Foundation::HRESULT)
+    getter start_snapshot_set : Proc(IVssBackupComponentsEx2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter add_to_snapshot_set : Proc(IVssBackupComponentsEx2*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter do_snapshot_set : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_snapshots : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter import_snapshots : Proc(IVssBackupComponentsEx2*, Void**, Win32cr::Foundation::HRESULT)
+    getter break_snapshot_set : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_snapshot_properties : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter is_volume_supported : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter disable_writer_classes : Proc(IVssBackupComponentsEx2*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enable_writer_classes : Proc(IVssBackupComponentsEx2*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_writer_instances : Proc(IVssBackupComponentsEx2*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter expose_snapshot : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter revert_to_snapshot : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter query_revert_status : Proc(IVssBackupComponentsEx2*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_ex : Proc(IVssBackupComponentsEx2*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore_ex : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unexpose_snapshot : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter set_authoritative_restore : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_roll_forward : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_restore_name : Proc(IVssBackupComponentsEx2*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter break_snapshot_set_ex : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter pre_fast_recovery : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter fast_recovery : Proc(IVssBackupComponentsEx2*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_writer_components_count, @get_writer_components, @initialize_for_backup, @set_backup_state, @initialize_for_restore, @set_restore_state, @gather_writer_metadata, @get_writer_metadata_count, @get_writer_metadata, @free_writer_metadata, @add_component, @prepare_for_backup, @abort_backup, @gather_writer_status, @get_writer_status_count, @free_writer_status, @get_writer_status, @set_backup_succeeded, @set_backup_options, @set_selected_for_restore, @set_restore_options, @set_additional_restores, @set_previous_backup_stamp, @save_as_xml, @backup_complete, @add_alternative_location_mapping, @add_restore_subcomponent, @set_file_restore_status, @add_new_target, @set_ranges_file_path, @pre_restore, @post_restore, @set_context, @start_snapshot_set, @add_to_snapshot_set, @do_snapshot_set, @delete_snapshots, @import_snapshots, @break_snapshot_set, @get_snapshot_properties, @query, @is_volume_supported, @disable_writer_classes, @enable_writer_classes, @disable_writer_instances, @expose_snapshot, @revert_to_snapshot, @query_revert_status, @get_writer_metadata_ex, @set_selected_for_restore_ex, @unexpose_snapshot, @set_authoritative_restore, @set_roll_forward, @set_restore_name, @break_snapshot_set_ex, @pre_fast_recovery, @fast_recovery)
+    end
+  end
 
   @[Extern]
-  record IVssBackupComponentsEx2, lpVtbl : IVssBackupComponentsEx2Vtable* do
+  struct IVssBackupComponentsEx2
     GUID = LibC::GUID.new(0xacfe2b3a_u32, 0x22c9_u16, 0x4ef8_u16, StaticArray[0xbd_u8, 0x3_u8, 0x2f_u8, 0x9c_u8, 0xa2_u8, 0x30_u8, 0x8_u8, 0x4e_u8])
+    getter lpVtbl : IVssBackupComponentsEx2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssBackupComponentsEx2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2694,77 +2794,81 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssBackupComponentsEx3Vtable,
-    query_interface : Proc(IVssBackupComponentsEx3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssBackupComponentsEx3*, UInt32),
-    release : Proc(IVssBackupComponentsEx3*, UInt32),
-    get_writer_components_count : Proc(IVssBackupComponentsEx3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_components : Proc(IVssBackupComponentsEx3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    initialize_for_backup : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_backup_state : Proc(IVssBackupComponentsEx3*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT),
-    initialize_for_restore : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_restore_state : Proc(IVssBackupComponentsEx3*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT),
-    gather_writer_metadata : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_count : Proc(IVssBackupComponentsEx3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_metadata : Proc(IVssBackupComponentsEx3*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    free_writer_metadata : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::HRESULT),
-    add_component : Proc(IVssBackupComponentsEx3*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prepare_for_backup : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT),
-    abort_backup : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::HRESULT),
-    gather_writer_status : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_status_count : Proc(IVssBackupComponentsEx3*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_writer_status : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::HRESULT),
-    get_writer_status : Proc(IVssBackupComponentsEx3*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    set_backup_succeeded : Proc(IVssBackupComponentsEx3*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_backup_options : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_restore_options : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_additional_restores : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_previous_backup_stamp : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    backup_complete : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT),
-    add_alternative_location_mapping : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_restore_subcomponent : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_file_restore_status : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT),
-    add_new_target : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_ranges_file_path : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    pre_restore : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT),
-    post_restore : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT),
-    set_context : Proc(IVssBackupComponentsEx3*, Int32, Win32cr::Foundation::HRESULT),
-    start_snapshot_set : Proc(IVssBackupComponentsEx3*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    add_to_snapshot_set : Proc(IVssBackupComponentsEx3*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    do_snapshot_set : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT),
-    delete_snapshots : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    import_snapshots : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT),
-    break_snapshot_set : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_snapshot_properties : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT),
-    query : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    is_volume_supported : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    disable_writer_classes : Proc(IVssBackupComponentsEx3*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    enable_writer_classes : Proc(IVssBackupComponentsEx3*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    disable_writer_instances : Proc(IVssBackupComponentsEx3*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    expose_snapshot : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT),
-    revert_to_snapshot : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    query_revert_status : Proc(IVssBackupComponentsEx3*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_ex : Proc(IVssBackupComponentsEx3*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore_ex : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unexpose_snapshot : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    set_authoritative_restore : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_roll_forward : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_restore_name : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    break_snapshot_set_ex : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    pre_fast_recovery : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    fast_recovery : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_status_ex : Proc(IVssBackupComponentsEx3*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_snapshot_to_recovery_set : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    recover_set : Proc(IVssBackupComponentsEx3*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_session_id : Proc(IVssBackupComponentsEx3*, LibC::GUID*, Win32cr::Foundation::HRESULT)
-
+  struct IVssBackupComponentsEx3Vtable
+    getter query_interface : Proc(IVssBackupComponentsEx3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssBackupComponentsEx3*, UInt32)
+    getter release : Proc(IVssBackupComponentsEx3*, UInt32)
+    getter get_writer_components_count : Proc(IVssBackupComponentsEx3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_components : Proc(IVssBackupComponentsEx3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_for_backup : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_backup_state : Proc(IVssBackupComponentsEx3*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT)
+    getter initialize_for_restore : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_restore_state : Proc(IVssBackupComponentsEx3*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT)
+    getter gather_writer_metadata : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_count : Proc(IVssBackupComponentsEx3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata : Proc(IVssBackupComponentsEx3*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter free_writer_metadata : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::HRESULT)
+    getter add_component : Proc(IVssBackupComponentsEx3*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prepare_for_backup : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort_backup : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::HRESULT)
+    getter gather_writer_status : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_status_count : Proc(IVssBackupComponentsEx3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_writer_status : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::HRESULT)
+    getter get_writer_status : Proc(IVssBackupComponentsEx3*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_backup_succeeded : Proc(IVssBackupComponentsEx3*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_backup_options : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_restore_options : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_additional_restores : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_previous_backup_stamp : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssBackupComponentsEx3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter backup_complete : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_alternative_location_mapping : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_restore_subcomponent : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_file_restore_status : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT)
+    getter add_new_target : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_ranges_file_path : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter pre_restore : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter post_restore : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_context : Proc(IVssBackupComponentsEx3*, Int32, Win32cr::Foundation::HRESULT)
+    getter start_snapshot_set : Proc(IVssBackupComponentsEx3*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter add_to_snapshot_set : Proc(IVssBackupComponentsEx3*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter do_snapshot_set : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_snapshots : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter import_snapshots : Proc(IVssBackupComponentsEx3*, Void**, Win32cr::Foundation::HRESULT)
+    getter break_snapshot_set : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_snapshot_properties : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter is_volume_supported : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter disable_writer_classes : Proc(IVssBackupComponentsEx3*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enable_writer_classes : Proc(IVssBackupComponentsEx3*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_writer_instances : Proc(IVssBackupComponentsEx3*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter expose_snapshot : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter revert_to_snapshot : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter query_revert_status : Proc(IVssBackupComponentsEx3*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_ex : Proc(IVssBackupComponentsEx3*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore_ex : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unexpose_snapshot : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter set_authoritative_restore : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_roll_forward : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_restore_name : Proc(IVssBackupComponentsEx3*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter break_snapshot_set_ex : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter pre_fast_recovery : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter fast_recovery : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_status_ex : Proc(IVssBackupComponentsEx3*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_snapshot_to_recovery_set : Proc(IVssBackupComponentsEx3*, LibC::GUID, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter recover_set : Proc(IVssBackupComponentsEx3*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_session_id : Proc(IVssBackupComponentsEx3*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_writer_components_count, @get_writer_components, @initialize_for_backup, @set_backup_state, @initialize_for_restore, @set_restore_state, @gather_writer_metadata, @get_writer_metadata_count, @get_writer_metadata, @free_writer_metadata, @add_component, @prepare_for_backup, @abort_backup, @gather_writer_status, @get_writer_status_count, @free_writer_status, @get_writer_status, @set_backup_succeeded, @set_backup_options, @set_selected_for_restore, @set_restore_options, @set_additional_restores, @set_previous_backup_stamp, @save_as_xml, @backup_complete, @add_alternative_location_mapping, @add_restore_subcomponent, @set_file_restore_status, @add_new_target, @set_ranges_file_path, @pre_restore, @post_restore, @set_context, @start_snapshot_set, @add_to_snapshot_set, @do_snapshot_set, @delete_snapshots, @import_snapshots, @break_snapshot_set, @get_snapshot_properties, @query, @is_volume_supported, @disable_writer_classes, @enable_writer_classes, @disable_writer_instances, @expose_snapshot, @revert_to_snapshot, @query_revert_status, @get_writer_metadata_ex, @set_selected_for_restore_ex, @unexpose_snapshot, @set_authoritative_restore, @set_roll_forward, @set_restore_name, @break_snapshot_set_ex, @pre_fast_recovery, @fast_recovery, @get_writer_status_ex, @add_snapshot_to_recovery_set, @recover_set, @get_session_id)
+    end
+  end
 
   @[Extern]
-  record IVssBackupComponentsEx3, lpVtbl : IVssBackupComponentsEx3Vtable* do
+  struct IVssBackupComponentsEx3
     GUID = LibC::GUID.new(0xc191bfbc_u32, 0xb602_u16, 0x4675_u16, StaticArray[0x8b_u8, 0xd1_u8, 0x67_u8, 0xd6_u8, 0x42_u8, 0xf5_u8, 0x29_u8, 0xd5_u8])
+    getter lpVtbl : IVssBackupComponentsEx3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssBackupComponentsEx3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2961,78 +3065,82 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssBackupComponentsEx4Vtable,
-    query_interface : Proc(IVssBackupComponentsEx4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssBackupComponentsEx4*, UInt32),
-    release : Proc(IVssBackupComponentsEx4*, UInt32),
-    get_writer_components_count : Proc(IVssBackupComponentsEx4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_components : Proc(IVssBackupComponentsEx4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    initialize_for_backup : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_backup_state : Proc(IVssBackupComponentsEx4*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT),
-    initialize_for_restore : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_restore_state : Proc(IVssBackupComponentsEx4*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT),
-    gather_writer_metadata : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_count : Proc(IVssBackupComponentsEx4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_writer_metadata : Proc(IVssBackupComponentsEx4*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    free_writer_metadata : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::HRESULT),
-    add_component : Proc(IVssBackupComponentsEx4*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    prepare_for_backup : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT),
-    abort_backup : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::HRESULT),
-    gather_writer_status : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_status_count : Proc(IVssBackupComponentsEx4*, UInt32*, Win32cr::Foundation::HRESULT),
-    free_writer_status : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::HRESULT),
-    get_writer_status : Proc(IVssBackupComponentsEx4*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT),
-    set_backup_succeeded : Proc(IVssBackupComponentsEx4*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_backup_options : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_restore_options : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_additional_restores : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_previous_backup_stamp : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    save_as_xml : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    backup_complete : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT),
-    add_alternative_location_mapping : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    add_restore_subcomponent : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_file_restore_status : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT),
-    add_new_target : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_ranges_file_path : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    pre_restore : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT),
-    post_restore : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT),
-    set_context : Proc(IVssBackupComponentsEx4*, Int32, Win32cr::Foundation::HRESULT),
-    start_snapshot_set : Proc(IVssBackupComponentsEx4*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    add_to_snapshot_set : Proc(IVssBackupComponentsEx4*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    do_snapshot_set : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT),
-    delete_snapshots : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    import_snapshots : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT),
-    break_snapshot_set : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    get_snapshot_properties : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT),
-    query : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    is_volume_supported : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    disable_writer_classes : Proc(IVssBackupComponentsEx4*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    enable_writer_classes : Proc(IVssBackupComponentsEx4*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    disable_writer_instances : Proc(IVssBackupComponentsEx4*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT),
-    expose_snapshot : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT),
-    revert_to_snapshot : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    query_revert_status : Proc(IVssBackupComponentsEx4*, UInt16*, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_metadata_ex : Proc(IVssBackupComponentsEx4*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    set_selected_for_restore_ex : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unexpose_snapshot : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    set_authoritative_restore : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    set_roll_forward : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    set_restore_name : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    break_snapshot_set_ex : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    pre_fast_recovery : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    fast_recovery : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_writer_status_ex : Proc(IVssBackupComponentsEx4*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    add_snapshot_to_recovery_set : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt32, UInt16*, Win32cr::Foundation::HRESULT),
-    recover_set : Proc(IVssBackupComponentsEx4*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_session_id : Proc(IVssBackupComponentsEx4*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_root_and_logical_prefix_paths : Proc(IVssBackupComponentsEx4*, UInt16*, UInt16**, UInt16**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IVssBackupComponentsEx4Vtable
+    getter query_interface : Proc(IVssBackupComponentsEx4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssBackupComponentsEx4*, UInt32)
+    getter release : Proc(IVssBackupComponentsEx4*, UInt32)
+    getter get_writer_components_count : Proc(IVssBackupComponentsEx4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_components : Proc(IVssBackupComponentsEx4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_for_backup : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_backup_state : Proc(IVssBackupComponentsEx4*, UInt8, UInt8, Win32cr::Storage::Vss::VSS_BACKUP_TYPE, UInt8, Win32cr::Foundation::HRESULT)
+    getter initialize_for_restore : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_restore_state : Proc(IVssBackupComponentsEx4*, Win32cr::Storage::Vss::VSS_RESTORE_TYPE, Win32cr::Foundation::HRESULT)
+    getter gather_writer_metadata : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_count : Proc(IVssBackupComponentsEx4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata : Proc(IVssBackupComponentsEx4*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter free_writer_metadata : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::HRESULT)
+    getter add_component : Proc(IVssBackupComponentsEx4*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter prepare_for_backup : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort_backup : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::HRESULT)
+    getter gather_writer_status : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_status_count : Proc(IVssBackupComponentsEx4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter free_writer_status : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::HRESULT)
+    getter get_writer_status : Proc(IVssBackupComponentsEx4*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT)
+    getter set_backup_succeeded : Proc(IVssBackupComponentsEx4*, LibC::GUID, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_backup_options : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_restore_options : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_additional_restores : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_previous_backup_stamp : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter save_as_xml : Proc(IVssBackupComponentsEx4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter backup_complete : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_alternative_location_mapping : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter add_restore_subcomponent : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_file_restore_status : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_FILE_RESTORE_STATUS, Win32cr::Foundation::HRESULT)
+    getter add_new_target : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_ranges_file_path : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter pre_restore : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT)
+    getter post_restore : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_context : Proc(IVssBackupComponentsEx4*, Int32, Win32cr::Foundation::HRESULT)
+    getter start_snapshot_set : Proc(IVssBackupComponentsEx4*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter add_to_snapshot_set : Proc(IVssBackupComponentsEx4*, UInt16*, LibC::GUID, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter do_snapshot_set : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_snapshots : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter import_snapshots : Proc(IVssBackupComponentsEx4*, Void**, Win32cr::Foundation::HRESULT)
+    getter break_snapshot_set : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter get_snapshot_properties : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter is_volume_supported : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter disable_writer_classes : Proc(IVssBackupComponentsEx4*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enable_writer_classes : Proc(IVssBackupComponentsEx4*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter disable_writer_instances : Proc(IVssBackupComponentsEx4*, LibC::GUID*, UInt32, Win32cr::Foundation::HRESULT)
+    getter expose_snapshot : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt16*, Int32, UInt16*, UInt16**, Win32cr::Foundation::HRESULT)
+    getter revert_to_snapshot : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter query_revert_status : Proc(IVssBackupComponentsEx4*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_metadata_ex : Proc(IVssBackupComponentsEx4*, UInt32, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter set_selected_for_restore_ex : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unexpose_snapshot : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter set_authoritative_restore : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter set_roll_forward : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Storage::Vss::VSS_ROLLFORWARD_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter set_restore_name : Proc(IVssBackupComponentsEx4*, LibC::GUID, Win32cr::Storage::Vss::VSS_COMPONENT_TYPE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter break_snapshot_set_ex : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter pre_fast_recovery : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter fast_recovery : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_writer_status_ex : Proc(IVssBackupComponentsEx4*, UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::BSTR*, Win32cr::Storage::Vss::VSS_WRITER_STATE*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::HRESULT*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter add_snapshot_to_recovery_set : Proc(IVssBackupComponentsEx4*, LibC::GUID, UInt32, UInt16*, Win32cr::Foundation::HRESULT)
+    getter recover_set : Proc(IVssBackupComponentsEx4*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_session_id : Proc(IVssBackupComponentsEx4*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_root_and_logical_prefix_paths : Proc(IVssBackupComponentsEx4*, UInt16*, UInt16**, UInt16**, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_writer_components_count, @get_writer_components, @initialize_for_backup, @set_backup_state, @initialize_for_restore, @set_restore_state, @gather_writer_metadata, @get_writer_metadata_count, @get_writer_metadata, @free_writer_metadata, @add_component, @prepare_for_backup, @abort_backup, @gather_writer_status, @get_writer_status_count, @free_writer_status, @get_writer_status, @set_backup_succeeded, @set_backup_options, @set_selected_for_restore, @set_restore_options, @set_additional_restores, @set_previous_backup_stamp, @save_as_xml, @backup_complete, @add_alternative_location_mapping, @add_restore_subcomponent, @set_file_restore_status, @add_new_target, @set_ranges_file_path, @pre_restore, @post_restore, @set_context, @start_snapshot_set, @add_to_snapshot_set, @do_snapshot_set, @delete_snapshots, @import_snapshots, @break_snapshot_set, @get_snapshot_properties, @query, @is_volume_supported, @disable_writer_classes, @enable_writer_classes, @disable_writer_instances, @expose_snapshot, @revert_to_snapshot, @query_revert_status, @get_writer_metadata_ex, @set_selected_for_restore_ex, @unexpose_snapshot, @set_authoritative_restore, @set_roll_forward, @set_restore_name, @break_snapshot_set_ex, @pre_fast_recovery, @fast_recovery, @get_writer_status_ex, @add_snapshot_to_recovery_set, @recover_set, @get_session_id, @get_root_and_logical_prefix_paths)
+    end
+  end
 
   @[Extern]
-  record IVssBackupComponentsEx4, lpVtbl : IVssBackupComponentsEx4Vtable* do
+  struct IVssBackupComponentsEx4
     GUID = LibC::GUID.new(0xf434c2fd_u32, 0xb553_u16, 0x4961_u16, StaticArray[0xa9_u8, 0xf9_u8, 0xa8_u8, 0xe9_u8, 0xb_u8, 0x67_u8, 0x3e_u8, 0x53_u8])
+    getter lpVtbl : IVssBackupComponentsEx4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssBackupComponentsEx4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3232,20 +3340,24 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssAdminVtable,
-    query_interface : Proc(IVssAdmin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssAdmin*, UInt32),
-    release : Proc(IVssAdmin*, UInt32),
-    register_provider : Proc(IVssAdmin*, LibC::GUID, LibC::GUID, UInt16*, Win32cr::Storage::Vss::VSS_PROVIDER_TYPE, UInt16*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unregister_provider : Proc(IVssAdmin*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    query_providers : Proc(IVssAdmin*, Void**, Win32cr::Foundation::HRESULT),
-    abort_all_snapshots_in_progress : Proc(IVssAdmin*, Win32cr::Foundation::HRESULT)
-
+  struct IVssAdminVtable
+    getter query_interface : Proc(IVssAdmin*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssAdmin*, UInt32)
+    getter release : Proc(IVssAdmin*, UInt32)
+    getter register_provider : Proc(IVssAdmin*, LibC::GUID, LibC::GUID, UInt16*, Win32cr::Storage::Vss::VSS_PROVIDER_TYPE, UInt16*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unregister_provider : Proc(IVssAdmin*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter query_providers : Proc(IVssAdmin*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort_all_snapshots_in_progress : Proc(IVssAdmin*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_provider, @unregister_provider, @query_providers, @abort_all_snapshots_in_progress)
+    end
+  end
 
   @[Extern]
-  record IVssAdmin, lpVtbl : IVssAdminVtable* do
+  struct IVssAdmin
     GUID = LibC::GUID.new(0x77ed5996_u32, 0x2f63_u16, 0x11d3_u16, StaticArray[0x8a_u8, 0x39_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x72_u8, 0xd8_u8, 0xe3_u8])
+    getter lpVtbl : IVssAdminVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssAdmin*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3271,23 +3383,27 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssAdminExVtable,
-    query_interface : Proc(IVssAdminEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssAdminEx*, UInt32),
-    release : Proc(IVssAdminEx*, UInt32),
-    register_provider : Proc(IVssAdminEx*, LibC::GUID, LibC::GUID, UInt16*, Win32cr::Storage::Vss::VSS_PROVIDER_TYPE, UInt16*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    unregister_provider : Proc(IVssAdminEx*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    query_providers : Proc(IVssAdminEx*, Void**, Win32cr::Foundation::HRESULT),
-    abort_all_snapshots_in_progress : Proc(IVssAdminEx*, Win32cr::Foundation::HRESULT),
-    get_provider_capability : Proc(IVssAdminEx*, LibC::GUID, UInt64*, Win32cr::Foundation::HRESULT),
-    get_provider_context : Proc(IVssAdminEx*, LibC::GUID, Int32*, Win32cr::Foundation::HRESULT),
-    set_provider_context : Proc(IVssAdminEx*, LibC::GUID, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IVssAdminExVtable
+    getter query_interface : Proc(IVssAdminEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssAdminEx*, UInt32)
+    getter release : Proc(IVssAdminEx*, UInt32)
+    getter register_provider : Proc(IVssAdminEx*, LibC::GUID, LibC::GUID, UInt16*, Win32cr::Storage::Vss::VSS_PROVIDER_TYPE, UInt16*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter unregister_provider : Proc(IVssAdminEx*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter query_providers : Proc(IVssAdminEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter abort_all_snapshots_in_progress : Proc(IVssAdminEx*, Win32cr::Foundation::HRESULT)
+    getter get_provider_capability : Proc(IVssAdminEx*, LibC::GUID, UInt64*, Win32cr::Foundation::HRESULT)
+    getter get_provider_context : Proc(IVssAdminEx*, LibC::GUID, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_provider_context : Proc(IVssAdminEx*, LibC::GUID, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_provider, @unregister_provider, @query_providers, @abort_all_snapshots_in_progress, @get_provider_capability, @get_provider_context, @set_provider_context)
+    end
+  end
 
   @[Extern]
-  record IVssAdminEx, lpVtbl : IVssAdminExVtable* do
+  struct IVssAdminEx
     GUID = LibC::GUID.new(0x7858a9f8_u32, 0xb1fa_u16, 0x41a6_u16, StaticArray[0x96_u8, 0x4f_u8, 0xb9_u8, 0xb3_u8, 0x6b_u8, 0x8c_u8, 0xd8_u8, 0xd8_u8])
+    getter lpVtbl : IVssAdminExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssAdminEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3322,26 +3438,30 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssSoftwareSnapshotProviderVtable,
-    query_interface : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssSoftwareSnapshotProvider*, UInt32),
-    release : Proc(IVssSoftwareSnapshotProvider*, UInt32),
-    set_context : Proc(IVssSoftwareSnapshotProvider*, Int32, Win32cr::Foundation::HRESULT),
-    get_snapshot_properties : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT),
-    query : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    delete_snapshots : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    begin_prepare_snapshot : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, LibC::GUID, UInt16*, Int32, Win32cr::Foundation::HRESULT),
-    is_volume_supported : Proc(IVssSoftwareSnapshotProvider*, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_volume_snapshotted : Proc(IVssSoftwareSnapshotProvider*, UInt16*, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT),
-    set_snapshot_property : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    revert_to_snapshot : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    query_revert_status : Proc(IVssSoftwareSnapshotProvider*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IVssSoftwareSnapshotProviderVtable
+    getter query_interface : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssSoftwareSnapshotProvider*, UInt32)
+    getter release : Proc(IVssSoftwareSnapshotProvider*, UInt32)
+    getter set_context : Proc(IVssSoftwareSnapshotProvider*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_snapshot_properties : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_snapshots : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter begin_prepare_snapshot : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, LibC::GUID, UInt16*, Int32, Win32cr::Foundation::HRESULT)
+    getter is_volume_supported : Proc(IVssSoftwareSnapshotProvider*, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_volume_snapshotted : Proc(IVssSoftwareSnapshotProvider*, UInt16*, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_snapshot_property : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter revert_to_snapshot : Proc(IVssSoftwareSnapshotProvider*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter query_revert_status : Proc(IVssSoftwareSnapshotProvider*, UInt16*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_context, @get_snapshot_properties, @query, @delete_snapshots, @begin_prepare_snapshot, @is_volume_supported, @is_volume_snapshotted, @set_snapshot_property, @revert_to_snapshot, @query_revert_status)
+    end
+  end
 
   @[Extern]
-  record IVssSoftwareSnapshotProvider, lpVtbl : IVssSoftwareSnapshotProviderVtable* do
+  struct IVssSoftwareSnapshotProvider
     GUID = LibC::GUID.new(0x609e123e_u32, 0x2c5a_u16, 0x44d3_u16, StaticArray[0x8f_u8, 0x1_u8, 0xb_u8, 0x1d_u8, 0x9a_u8, 0x47_u8, 0xd1_u8, 0xff_u8])
+    getter lpVtbl : IVssSoftwareSnapshotProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssSoftwareSnapshotProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3385,23 +3505,27 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssProviderCreateSnapshotSetVtable,
-    query_interface : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssProviderCreateSnapshotSet*, UInt32),
-    release : Proc(IVssProviderCreateSnapshotSet*, UInt32),
-    end_prepare_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    pre_commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    post_commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Int32, Win32cr::Foundation::HRESULT),
-    pre_final_commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    post_final_commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    abort_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct IVssProviderCreateSnapshotSetVtable
+    getter query_interface : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssProviderCreateSnapshotSet*, UInt32)
+    getter release : Proc(IVssProviderCreateSnapshotSet*, UInt32)
+    getter end_prepare_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter pre_commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter post_commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Int32, Win32cr::Foundation::HRESULT)
+    getter pre_final_commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter post_final_commit_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter abort_snapshots : Proc(IVssProviderCreateSnapshotSet*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @end_prepare_snapshots, @pre_commit_snapshots, @commit_snapshots, @post_commit_snapshots, @pre_final_commit_snapshots, @post_final_commit_snapshots, @abort_snapshots)
+    end
+  end
 
   @[Extern]
-  record IVssProviderCreateSnapshotSet, lpVtbl : IVssProviderCreateSnapshotSetVtable* do
+  struct IVssProviderCreateSnapshotSet
     GUID = LibC::GUID.new(0x5f894e5b_u32, 0x1e39_u16, 0x4778_u16, StaticArray[0x8e_u8, 0x23_u8, 0x9a_u8, 0xba_u8, 0xd9_u8, 0xf0_u8, 0xe0_u8, 0x8c_u8])
+    getter lpVtbl : IVssProviderCreateSnapshotSetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssProviderCreateSnapshotSet*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3436,18 +3560,22 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssProviderNotificationsVtable,
-    query_interface : Proc(IVssProviderNotifications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssProviderNotifications*, UInt32),
-    release : Proc(IVssProviderNotifications*, UInt32),
-    on_load : Proc(IVssProviderNotifications*, Void*, Win32cr::Foundation::HRESULT),
-    on_unload : Proc(IVssProviderNotifications*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IVssProviderNotificationsVtable
+    getter query_interface : Proc(IVssProviderNotifications*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssProviderNotifications*, UInt32)
+    getter release : Proc(IVssProviderNotifications*, UInt32)
+    getter on_load : Proc(IVssProviderNotifications*, Void*, Win32cr::Foundation::HRESULT)
+    getter on_unload : Proc(IVssProviderNotifications*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_load, @on_unload)
+    end
+  end
 
   @[Extern]
-  record IVssProviderNotifications, lpVtbl : IVssProviderNotificationsVtable* do
+  struct IVssProviderNotifications
     GUID = LibC::GUID.new(0xe561901f_u32, 0x3a5_u16, 0x4afe_u16, StaticArray[0x86_u8, 0xd0_u8, 0x72_u8, 0xba_u8, 0xee_u8, 0xce_u8, 0x70_u8, 0x4_u8])
+    getter lpVtbl : IVssProviderNotificationsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssProviderNotifications*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3467,22 +3595,26 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssHardwareSnapshotProviderVtable,
-    query_interface : Proc(IVssHardwareSnapshotProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssHardwareSnapshotProvider*, UInt32),
-    release : Proc(IVssHardwareSnapshotProvider*, UInt32),
-    are_luns_supported : Proc(IVssHardwareSnapshotProvider*, Int32, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_in_lun_info : Proc(IVssHardwareSnapshotProvider*, UInt16*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    begin_prepare_snapshot : Proc(IVssHardwareSnapshotProvider*, LibC::GUID, LibC::GUID, Int32, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    get_target_luns : Proc(IVssHardwareSnapshotProvider*, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    locate_luns : Proc(IVssHardwareSnapshotProvider*, Int32, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    on_lun_empty : Proc(IVssHardwareSnapshotProvider*, UInt16*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
-
+  struct IVssHardwareSnapshotProviderVtable
+    getter query_interface : Proc(IVssHardwareSnapshotProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssHardwareSnapshotProvider*, UInt32)
+    getter release : Proc(IVssHardwareSnapshotProvider*, UInt32)
+    getter are_luns_supported : Proc(IVssHardwareSnapshotProvider*, Int32, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_in_lun_info : Proc(IVssHardwareSnapshotProvider*, UInt16*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter begin_prepare_snapshot : Proc(IVssHardwareSnapshotProvider*, LibC::GUID, LibC::GUID, Int32, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter get_target_luns : Proc(IVssHardwareSnapshotProvider*, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter locate_luns : Proc(IVssHardwareSnapshotProvider*, Int32, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter on_lun_empty : Proc(IVssHardwareSnapshotProvider*, UInt16*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @are_luns_supported, @fill_in_lun_info, @begin_prepare_snapshot, @get_target_luns, @locate_luns, @on_lun_empty)
+    end
+  end
 
   @[Extern]
-  record IVssHardwareSnapshotProvider, lpVtbl : IVssHardwareSnapshotProviderVtable* do
+  struct IVssHardwareSnapshotProvider
     GUID = LibC::GUID.new(0x9593a157_u32, 0x44e9_u16, 0x4344_u16, StaticArray[0xbb_u8, 0xeb_u8, 0x44_u8, 0xfb_u8, 0xf9_u8, 0xb0_u8, 0x6b_u8, 0x10_u8])
+    getter lpVtbl : IVssHardwareSnapshotProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssHardwareSnapshotProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3514,26 +3646,30 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssHardwareSnapshotProviderExVtable,
-    query_interface : Proc(IVssHardwareSnapshotProviderEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssHardwareSnapshotProviderEx*, UInt32),
-    release : Proc(IVssHardwareSnapshotProviderEx*, UInt32),
-    are_luns_supported : Proc(IVssHardwareSnapshotProviderEx*, Int32, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    fill_in_lun_info : Proc(IVssHardwareSnapshotProviderEx*, UInt16*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    begin_prepare_snapshot : Proc(IVssHardwareSnapshotProviderEx*, LibC::GUID, LibC::GUID, Int32, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    get_target_luns : Proc(IVssHardwareSnapshotProviderEx*, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    locate_luns : Proc(IVssHardwareSnapshotProviderEx*, Int32, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    on_lun_empty : Proc(IVssHardwareSnapshotProviderEx*, UInt16*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT),
-    get_provider_capabilities : Proc(IVssHardwareSnapshotProviderEx*, UInt64*, Win32cr::Foundation::HRESULT),
-    on_lun_state_change : Proc(IVssHardwareSnapshotProviderEx*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    resync_luns : Proc(IVssHardwareSnapshotProviderEx*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    on_reuse_luns : Proc(IVssHardwareSnapshotProviderEx*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IVssHardwareSnapshotProviderExVtable
+    getter query_interface : Proc(IVssHardwareSnapshotProviderEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssHardwareSnapshotProviderEx*, UInt32)
+    getter release : Proc(IVssHardwareSnapshotProviderEx*, UInt32)
+    getter are_luns_supported : Proc(IVssHardwareSnapshotProviderEx*, Int32, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter fill_in_lun_info : Proc(IVssHardwareSnapshotProviderEx*, UInt16*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter begin_prepare_snapshot : Proc(IVssHardwareSnapshotProviderEx*, LibC::GUID, LibC::GUID, Int32, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter get_target_luns : Proc(IVssHardwareSnapshotProviderEx*, Int32, UInt16**, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter locate_luns : Proc(IVssHardwareSnapshotProviderEx*, Int32, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter on_lun_empty : Proc(IVssHardwareSnapshotProviderEx*, UInt16*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Foundation::HRESULT)
+    getter get_provider_capabilities : Proc(IVssHardwareSnapshotProviderEx*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter on_lun_state_change : Proc(IVssHardwareSnapshotProviderEx*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter resync_luns : Proc(IVssHardwareSnapshotProviderEx*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter on_reuse_luns : Proc(IVssHardwareSnapshotProviderEx*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, Win32cr::Storage::VirtualDiskService::VDS_LUN_INFORMATION*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @are_luns_supported, @fill_in_lun_info, @begin_prepare_snapshot, @get_target_luns, @locate_luns, @on_lun_empty, @get_provider_capabilities, @on_lun_state_change, @resync_luns, @on_reuse_luns)
+    end
+  end
 
   @[Extern]
-  record IVssHardwareSnapshotProviderEx, lpVtbl : IVssHardwareSnapshotProviderExVtable* do
+  struct IVssHardwareSnapshotProviderEx
     GUID = LibC::GUID.new(0x7f5ba925_u32, 0xcdb1_u16, 0x4d11_u16, StaticArray[0xa7_u8, 0x1f_u8, 0x33_u8, 0x9e_u8, 0xb7_u8, 0xe7_u8, 0x9_u8, 0xfd_u8])
+    getter lpVtbl : IVssHardwareSnapshotProviderExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssHardwareSnapshotProviderEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3577,24 +3713,28 @@ module Win32cr::Storage::Vss
   end
 
   @[Extern]
-
-  record IVssFileShareSnapshotProviderVtable,
-    query_interface : Proc(IVssFileShareSnapshotProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IVssFileShareSnapshotProvider*, UInt32),
-    release : Proc(IVssFileShareSnapshotProvider*, UInt32),
-    set_context : Proc(IVssFileShareSnapshotProvider*, Int32, Win32cr::Foundation::HRESULT),
-    get_snapshot_properties : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT),
-    query : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT),
-    delete_snapshots : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    begin_prepare_snapshot : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, LibC::GUID, UInt16*, Int32, LibC::GUID, Win32cr::Foundation::HRESULT),
-    is_path_supported : Proc(IVssFileShareSnapshotProvider*, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    is_path_snapshotted : Proc(IVssFileShareSnapshotProvider*, UInt16*, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT),
-    set_snapshot_property : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IVssFileShareSnapshotProviderVtable
+    getter query_interface : Proc(IVssFileShareSnapshotProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IVssFileShareSnapshotProvider*, UInt32)
+    getter release : Proc(IVssFileShareSnapshotProvider*, UInt32)
+    getter set_context : Proc(IVssFileShareSnapshotProvider*, Int32, Win32cr::Foundation::HRESULT)
+    getter get_snapshot_properties : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROP*, Win32cr::Foundation::HRESULT)
+    getter query : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Void**, Win32cr::Foundation::HRESULT)
+    getter delete_snapshots : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_OBJECT_TYPE, Win32cr::Foundation::BOOL, Int32*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter begin_prepare_snapshot : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, LibC::GUID, UInt16*, Int32, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter is_path_supported : Proc(IVssFileShareSnapshotProvider*, UInt16*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter is_path_snapshotted : Proc(IVssFileShareSnapshotProvider*, UInt16*, Win32cr::Foundation::BOOL*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_snapshot_property : Proc(IVssFileShareSnapshotProvider*, LibC::GUID, Win32cr::Storage::Vss::VSS_SNAPSHOT_PROPERTY_ID, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @set_context, @get_snapshot_properties, @query, @delete_snapshots, @begin_prepare_snapshot, @is_path_supported, @is_path_snapshotted, @set_snapshot_property)
+    end
+  end
 
   @[Extern]
-  record IVssFileShareSnapshotProvider, lpVtbl : IVssFileShareSnapshotProviderVtable* do
+  struct IVssFileShareSnapshotProvider
     GUID = LibC::GUID.new(0xc8636060_u32, 0x7c2e_u16, 0x11df_u16, StaticArray[0x8c_u8, 0x4a_u8, 0x8_u8, 0x0_u8, 0x20_u8, 0xc_u8, 0x9a_u8, 0x66_u8])
+    getter lpVtbl : IVssFileShareSnapshotProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IVssFileShareSnapshotProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

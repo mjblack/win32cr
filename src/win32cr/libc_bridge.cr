@@ -10,6 +10,22 @@
 module Win32cr::LibCBridge
   extend self
 
+  @@procs = {} of {String, String} => Void*
+
+  # Resolves `name` exported by `dll` (loading the DLL on first use) as a
+  # `Proc` of type `T`. Used for functions whose C name another DLL also
+  # exports, which therefore cannot be declared as a `fun`.
+  def proc(dll : String, name : String, type : T.class) : T forall T
+    address = @@procs[{dll, name}] ||= begin
+      handle = LibC.LoadLibraryExW(dll.to_utf16, nil, 0)
+      raise RuntimeError.from_winerror("LoadLibraryExW(#{dll})") if handle.null?
+      symbol = LibC.GetProcAddress(handle, name)
+      raise RuntimeError.from_winerror("GetProcAddress(#{dll}, #{name})") if symbol.null?
+      symbol.as(Void*)
+    end
+    T.new(address, Pointer(Void).null)
+  end
+
   # Converts a wrapper argument to the type LibC's declaration expects.
   # Integers and enums are left to the implicit conversions Crystal applies
   # to lib calls; everything else is cast.

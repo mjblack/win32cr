@@ -4,7 +4,7 @@ require "./../foundation.cr"
 module Win32cr::Devices::DeviceQuery
   extend self
   alias HDEVQUERY = Void*
-  alias PDEV_QUERY_RESULT_CALLBACK = Proc(Win32cr::Devices::DeviceQuery::HDEVQUERY, Void*, Win32cr::Devices::DeviceQuery::DEV_QUERY_RESULT_ACTION_DATA*, Void)
+  alias PDEV_QUERY_RESULT_CALLBACK = Proc(Win32cr::Devices::DeviceQuery::HDEVQUERY, Void*, Win32cr::Devices::DeviceQuery::DEV_QUERY_RESULT_ACTION_DATA*, Nil)
 
 
   @[Flags]

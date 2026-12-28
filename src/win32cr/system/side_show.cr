@@ -156,18 +156,22 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowSessionVtable,
-    query_interface : Proc(ISideShowSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowSession*, UInt32),
-    release : Proc(ISideShowSession*, UInt32),
-    register_content : Proc(ISideShowSession*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    register_notifications : Proc(ISideShowSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowSessionVtable
+    getter query_interface : Proc(ISideShowSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowSession*, UInt32)
+    getter release : Proc(ISideShowSession*, UInt32)
+    getter register_content : Proc(ISideShowSession*, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter register_notifications : Proc(ISideShowSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_content, @register_notifications)
+    end
+  end
 
   @[Extern]
-  record ISideShowSession, lpVtbl : ISideShowSessionVtable* do
+  struct ISideShowSession
     GUID = LibC::GUID.new(0xe22331ee_u32, 0x9e7d_u16, 0x4922_u16, StaticArray[0x9f_u8, 0xc2_u8, 0xab_u8, 0x7a_u8, 0xa4_u8, 0x1c_u8, 0xe4_u8, 0x91_u8])
+    getter lpVtbl : ISideShowSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -187,19 +191,23 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowNotificationManagerVtable,
-    query_interface : Proc(ISideShowNotificationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowNotificationManager*, UInt32),
-    release : Proc(ISideShowNotificationManager*, UInt32),
-    show : Proc(ISideShowNotificationManager*, Void*, Win32cr::Foundation::HRESULT),
-    revoke : Proc(ISideShowNotificationManager*, UInt32, Win32cr::Foundation::HRESULT),
-    revoke_all : Proc(ISideShowNotificationManager*, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowNotificationManagerVtable
+    getter query_interface : Proc(ISideShowNotificationManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowNotificationManager*, UInt32)
+    getter release : Proc(ISideShowNotificationManager*, UInt32)
+    getter show : Proc(ISideShowNotificationManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter revoke : Proc(ISideShowNotificationManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter revoke_all : Proc(ISideShowNotificationManager*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @show, @revoke, @revoke_all)
+    end
+  end
 
   @[Extern]
-  record ISideShowNotificationManager, lpVtbl : ISideShowNotificationManagerVtable* do
+  struct ISideShowNotificationManager
     GUID = LibC::GUID.new(0x63cea909_u32, 0xf2b9_u16, 0x4302_u16, StaticArray[0xb5_u8, 0xe1_u8, 0xc6_u8, 0x8e_u8, 0x6d_u8, 0x9a_u8, 0xb8_u8, 0x33_u8])
+    getter lpVtbl : ISideShowNotificationManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowNotificationManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -222,26 +230,30 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowNotificationVtable,
-    query_interface : Proc(ISideShowNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowNotification*, UInt32),
-    release : Proc(ISideShowNotification*, UInt32),
-    get_NotificationId : Proc(ISideShowNotification*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_NotificationId : Proc(ISideShowNotification*, UInt32, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(ISideShowNotification*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_Title : Proc(ISideShowNotification*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(ISideShowNotification*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    put_Message : Proc(ISideShowNotification*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(ISideShowNotification*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT),
-    put_Image : Proc(ISideShowNotification*, Win32cr::UI::WindowsAndMessaging::HICON, Win32cr::Foundation::HRESULT),
-    get_ExpirationTime : Proc(ISideShowNotification*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT),
-    put_ExpirationTime : Proc(ISideShowNotification*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowNotificationVtable
+    getter query_interface : Proc(ISideShowNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowNotification*, UInt32)
+    getter release : Proc(ISideShowNotification*, UInt32)
+    getter get_NotificationId : Proc(ISideShowNotification*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_NotificationId : Proc(ISideShowNotification*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(ISideShowNotification*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Title : Proc(ISideShowNotification*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(ISideShowNotification*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Message : Proc(ISideShowNotification*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(ISideShowNotification*, Win32cr::UI::WindowsAndMessaging::HICON*, Win32cr::Foundation::HRESULT)
+    getter put_Image : Proc(ISideShowNotification*, Win32cr::UI::WindowsAndMessaging::HICON, Win32cr::Foundation::HRESULT)
+    getter get_ExpirationTime : Proc(ISideShowNotification*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    getter put_ExpirationTime : Proc(ISideShowNotification*, Win32cr::Foundation::SYSTEMTIME*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_NotificationId, @put_NotificationId, @get_Title, @put_Title, @get_Message, @put_Message, @get_Image, @put_Image, @get_ExpirationTime, @put_ExpirationTime)
+    end
+  end
 
   @[Extern]
-  record ISideShowNotification, lpVtbl : ISideShowNotificationVtable* do
+  struct ISideShowNotification
     GUID = LibC::GUID.new(0x3c93300_u32, 0x8ab2_u16, 0x41c5_u16, StaticArray[0x9b_u8, 0x79_u8, 0x46_u8, 0x12_u8, 0x7a_u8, 0x30_u8, 0xe1_u8, 0x48_u8])
+    getter lpVtbl : ISideShowNotificationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowNotification*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -285,21 +297,25 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowContentManagerVtable,
-    query_interface : Proc(ISideShowContentManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowContentManager*, UInt32),
-    release : Proc(ISideShowContentManager*, UInt32),
-    add : Proc(ISideShowContentManager*, Void*, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISideShowContentManager*, UInt32, Win32cr::Foundation::HRESULT),
-    remove_all : Proc(ISideShowContentManager*, Win32cr::Foundation::HRESULT),
-    set_event_sink : Proc(ISideShowContentManager*, Void*, Win32cr::Foundation::HRESULT),
-    get_device_capabilities : Proc(ISideShowContentManager*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowContentManagerVtable
+    getter query_interface : Proc(ISideShowContentManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowContentManager*, UInt32)
+    getter release : Proc(ISideShowContentManager*, UInt32)
+    getter add : Proc(ISideShowContentManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISideShowContentManager*, UInt32, Win32cr::Foundation::HRESULT)
+    getter remove_all : Proc(ISideShowContentManager*, Win32cr::Foundation::HRESULT)
+    getter set_event_sink : Proc(ISideShowContentManager*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_device_capabilities : Proc(ISideShowContentManager*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @remove, @remove_all, @set_event_sink, @get_device_capabilities)
+    end
+  end
 
   @[Extern]
-  record ISideShowContentManager, lpVtbl : ISideShowContentManagerVtable* do
+  struct ISideShowContentManager
     GUID = LibC::GUID.new(0xa5d5b66b_u32, 0xeef9_u16, 0x41db_u16, StaticArray[0x8d_u8, 0x7e_u8, 0xe1_u8, 0x7c_u8, 0x33_u8, 0xab_u8, 0x10_u8, 0xb0_u8])
+    getter lpVtbl : ISideShowContentManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowContentManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -328,19 +344,23 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowContentVtable,
-    query_interface : Proc(ISideShowContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowContent*, UInt32),
-    release : Proc(ISideShowContent*, UInt32),
-    get_content : Proc(ISideShowContent*, Void*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT),
-    get_ContentId : Proc(ISideShowContent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DifferentiateContent : Proc(ISideShowContent*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowContentVtable
+    getter query_interface : Proc(ISideShowContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowContent*, UInt32)
+    getter release : Proc(ISideShowContent*, UInt32)
+    getter get_content : Proc(ISideShowContent*, Void*, UInt32*, UInt8**, Win32cr::Foundation::HRESULT)
+    getter get_ContentId : Proc(ISideShowContent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DifferentiateContent : Proc(ISideShowContent*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_content, @get_ContentId, @get_DifferentiateContent)
+    end
+  end
 
   @[Extern]
-  record ISideShowContent, lpVtbl : ISideShowContentVtable* do
+  struct ISideShowContent
     GUID = LibC::GUID.new(0xc18552ed_u32, 0x74ff_u16, 0x4fec_u16, StaticArray[0xbe_u8, 0x7_u8, 0x4c_u8, 0xfe_u8, 0xd2_u8, 0x9d_u8, 0x48_u8, 0x87_u8])
+    getter lpVtbl : ISideShowContentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowContent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -363,20 +383,24 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowEventsVtable,
-    query_interface : Proc(ISideShowEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowEvents*, UInt32),
-    release : Proc(ISideShowEvents*, UInt32),
-    content_missing : Proc(ISideShowEvents*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    application_event : Proc(ISideShowEvents*, Void*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT),
-    device_added : Proc(ISideShowEvents*, Void*, Win32cr::Foundation::HRESULT),
-    device_removed : Proc(ISideShowEvents*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowEventsVtable
+    getter query_interface : Proc(ISideShowEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowEvents*, UInt32)
+    getter release : Proc(ISideShowEvents*, UInt32)
+    getter content_missing : Proc(ISideShowEvents*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter application_event : Proc(ISideShowEvents*, Void*, UInt32, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    getter device_added : Proc(ISideShowEvents*, Void*, Win32cr::Foundation::HRESULT)
+    getter device_removed : Proc(ISideShowEvents*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @content_missing, @application_event, @device_added, @device_removed)
+    end
+  end
 
   @[Extern]
-  record ISideShowEvents, lpVtbl : ISideShowEventsVtable* do
+  struct ISideShowEvents
     GUID = LibC::GUID.new(0x61feca4c_u32, 0xdeb4_u16, 0x4a7e_u16, StaticArray[0x8d_u8, 0x75_u8, 0x51_u8, 0xf1_u8, 0x13_u8, 0x2d_u8, 0x61_u8, 0x5b_u8])
+    getter lpVtbl : ISideShowEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -402,17 +426,21 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowCapabilitiesVtable,
-    query_interface : Proc(ISideShowCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowCapabilities*, UInt32),
-    release : Proc(ISideShowCapabilities*, UInt32),
-    get_capability : Proc(ISideShowCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowCapabilitiesVtable
+    getter query_interface : Proc(ISideShowCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowCapabilities*, UInt32)
+    getter release : Proc(ISideShowCapabilities*, UInt32)
+    getter get_capability : Proc(ISideShowCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_capability)
+    end
+  end
 
   @[Extern]
-  record ISideShowCapabilities, lpVtbl : ISideShowCapabilitiesVtable* do
+  struct ISideShowCapabilities
     GUID = LibC::GUID.new(0x535e1379_u32, 0xc09e_u16, 0x4a54_u16, StaticArray[0xa5_u8, 0x11_u8, 0x59_u8, 0x7b_u8, 0xab_u8, 0x3a_u8, 0x72_u8, 0xb8_u8])
+    getter lpVtbl : ISideShowCapabilitiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowCapabilities*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -429,18 +457,22 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowCapabilitiesCollectionVtable,
-    query_interface : Proc(ISideShowCapabilitiesCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowCapabilitiesCollection*, UInt32),
-    release : Proc(ISideShowCapabilitiesCollection*, UInt32),
-    get_count : Proc(ISideShowCapabilitiesCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(ISideShowCapabilitiesCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowCapabilitiesCollectionVtable
+    getter query_interface : Proc(ISideShowCapabilitiesCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowCapabilitiesCollection*, UInt32)
+    getter release : Proc(ISideShowCapabilitiesCollection*, UInt32)
+    getter get_count : Proc(ISideShowCapabilitiesCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(ISideShowCapabilitiesCollection*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_count, @get_at)
+    end
+  end
 
   @[Extern]
-  record ISideShowCapabilitiesCollection, lpVtbl : ISideShowCapabilitiesCollectionVtable* do
+  struct ISideShowCapabilitiesCollection
     GUID = LibC::GUID.new(0x50305597_u32, 0x5e0d_u16, 0x4ff7_u16, StaticArray[0xb3_u8, 0xaf_u8, 0x33_u8, 0xd0_u8, 0xd9_u8, 0xbd_u8, 0x52_u8, 0xdd_u8])
+    getter lpVtbl : ISideShowCapabilitiesCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowCapabilitiesCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -460,18 +492,22 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowBulkCapabilitiesVtable,
-    query_interface : Proc(ISideShowBulkCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowBulkCapabilities*, UInt32),
-    release : Proc(ISideShowBulkCapabilities*, UInt32),
-    get_capability : Proc(ISideShowBulkCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_capabilities : Proc(ISideShowBulkCapabilities*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowBulkCapabilitiesVtable
+    getter query_interface : Proc(ISideShowBulkCapabilities*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowBulkCapabilities*, UInt32)
+    getter release : Proc(ISideShowBulkCapabilities*, UInt32)
+    getter get_capability : Proc(ISideShowBulkCapabilities*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_capabilities : Proc(ISideShowBulkCapabilities*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_capability, @get_capabilities)
+    end
+  end
 
   @[Extern]
-  record ISideShowBulkCapabilities, lpVtbl : ISideShowBulkCapabilitiesVtable* do
+  struct ISideShowBulkCapabilities
     GUID = LibC::GUID.new(0x3a2b7fbc_u32, 0x3ad5_u16, 0x48bd_u16, StaticArray[0xbb_u8, 0xf1_u8, 0xe_u8, 0x6c_u8, 0xfb_u8, 0xd1_u8, 0x8_u8, 0x7_u8])
+    getter lpVtbl : ISideShowBulkCapabilitiesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowBulkCapabilities*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -491,21 +527,25 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowKeyCollectionVtable,
-    query_interface : Proc(ISideShowKeyCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowKeyCollection*, UInt32),
-    release : Proc(ISideShowKeyCollection*, UInt32),
-    add : Proc(ISideShowKeyCollection*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    clear : Proc(ISideShowKeyCollection*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(ISideShowKeyCollection*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ISideShowKeyCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(ISideShowKeyCollection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowKeyCollectionVtable
+    getter query_interface : Proc(ISideShowKeyCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowKeyCollection*, UInt32)
+    getter release : Proc(ISideShowKeyCollection*, UInt32)
+    getter add : Proc(ISideShowKeyCollection*, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ISideShowKeyCollection*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(ISideShowKeyCollection*, UInt32, Win32cr::Foundation::PROPERTYKEY*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ISideShowKeyCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(ISideShowKeyCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @clear, @get_at, @get_count, @remove_at)
+    end
+  end
 
   @[Extern]
-  record ISideShowKeyCollection, lpVtbl : ISideShowKeyCollectionVtable* do
+  struct ISideShowKeyCollection
     GUID = LibC::GUID.new(0x45473bc_u32, 0xa37b_u16, 0x4957_u16, StaticArray[0xb1_u8, 0x44_u8, 0x68_u8, 0x10_u8, 0x54_u8, 0x11_u8, 0xed_u8, 0x8e_u8])
+    getter lpVtbl : ISideShowKeyCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowKeyCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -534,21 +574,25 @@ module Win32cr::System::SideShow
   end
 
   @[Extern]
-
-  record ISideShowPropVariantCollectionVtable,
-    query_interface : Proc(ISideShowPropVariantCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISideShowPropVariantCollection*, UInt32),
-    release : Proc(ISideShowPropVariantCollection*, UInt32),
-    add : Proc(ISideShowPropVariantCollection*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    clear : Proc(ISideShowPropVariantCollection*, Win32cr::Foundation::HRESULT),
-    get_at : Proc(ISideShowPropVariantCollection*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT),
-    get_count : Proc(ISideShowPropVariantCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(ISideShowPropVariantCollection*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct ISideShowPropVariantCollectionVtable
+    getter query_interface : Proc(ISideShowPropVariantCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISideShowPropVariantCollection*, UInt32)
+    getter release : Proc(ISideShowPropVariantCollection*, UInt32)
+    getter add : Proc(ISideShowPropVariantCollection*, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(ISideShowPropVariantCollection*, Win32cr::Foundation::HRESULT)
+    getter get_at : Proc(ISideShowPropVariantCollection*, UInt32, Win32cr::System::Com::StructuredStorage::PROPVARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_count : Proc(ISideShowPropVariantCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(ISideShowPropVariantCollection*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @add, @clear, @get_at, @get_count, @remove_at)
+    end
+  end
 
   @[Extern]
-  record ISideShowPropVariantCollection, lpVtbl : ISideShowPropVariantCollectionVtable* do
+  struct ISideShowPropVariantCollection
     GUID = LibC::GUID.new(0x2ea7a549_u32, 0x7bff_u16, 0x4aae_u16, StaticArray[0xba_u8, 0xb0_u8, 0x22_u8, 0xd4_u8, 0x31_u8, 0x11_u8, 0xde_u8, 0x49_u8])
+    getter lpVtbl : ISideShowPropVariantCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISideShowPropVariantCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

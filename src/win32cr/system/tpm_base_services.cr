@@ -1,4 +1,5 @@
 require "./../foundation.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::TpmBaseServices
   extend self
@@ -157,9 +158,10 @@ module Win32cr::System::TpmBaseServices
     {% end %}
   end
 
+  # Loaded from `tbs.dll` at runtime: `dsound.dll` exports a different `GetDeviceID`.
   def getDeviceID(pbWindowsAIK : UInt8*, cbWindowsAIK : UInt32, pcbResult : UInt32*, pfProtectedByTPM : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    C.GetDeviceID(pbWindowsAIK, cbWindowsAIK, pcbResult, pfProtectedByTPM)
+    Win32cr::LibCBridge.proc("tbs.dll", "GetDeviceID", Proc(UInt8*, UInt32, UInt32*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)).call(pbWindowsAIK, cbWindowsAIK, pcbResult, pfProtectedByTPM)
     {% end %}
   end
 
@@ -220,8 +222,8 @@ module Win32cr::System::TpmBaseServices
     # :nodoc:
     fun Tbsi_Revoke_Attestation : UInt32
 
-    # :nodoc:
-    fun GetDeviceID(pbWindowsAIK : UInt8*, cbWindowsAIK : UInt32, pcbResult : UInt32*, pfProtectedByTPM : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
+    # GetDeviceID is also exported by dsound.dll with a different
+    # signature; it is loaded from tbs.dll at runtime instead of declared here.
 
     # :nodoc:
     fun GetDeviceIDString(pszWindowsAIK : Win32cr::Foundation::PWSTR, cchWindowsAIK : UInt32, pcchResult : UInt32*, pfProtectedByTPM : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT

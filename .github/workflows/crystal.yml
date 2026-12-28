@@ -58,3 +58,33 @@ jobs:
           limit-access-to-actor: true
         timeout-minutes: 15
         if: ${{ failure() }}
+
+  # The bindings are the same files for every architecture, and the job above
+  # checks that they are up to date, so this one only compiles and runs them.
+  arm64:
+    runs-on: windows-11-arm
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+          arch: aarch64
+
+      # An x64 compiler would also run here, emulated, and test x64 again.
+      - name: Check that Crystal targets ARM64
+        shell: pwsh
+        run: |
+          crystal version
+          if (-not (crystal version | Select-String '^Default target: aarch64-')) {
+            throw "This Crystal does not build for ARM64"
+          }
+
+      - name: Type-check all bindings
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1
+
+      - name: Run tests
+        run: crystal spec --error-trace

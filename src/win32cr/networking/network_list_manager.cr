@@ -124,29 +124,33 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkListManagerVtable,
-    query_interface : Proc(INetworkListManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkListManager*, UInt32),
-    release : Proc(INetworkListManager*, UInt32),
-    get_type_info_count : Proc(INetworkListManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetworkListManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetworkListManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetworkListManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_networks : Proc(INetworkListManager*, Win32cr::Networking::NetworkListManager::NLM_ENUM_NETWORK, Void**, Win32cr::Foundation::HRESULT),
-    get_network : Proc(INetworkListManager*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    get_network_connections : Proc(INetworkListManager*, Void**, Win32cr::Foundation::HRESULT),
-    get_network_connection : Proc(INetworkListManager*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT),
-    get_IsConnectedToInternet : Proc(INetworkListManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsConnected : Proc(INetworkListManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_connectivity : Proc(INetworkListManager*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT),
-    set_simulated_profile_info : Proc(INetworkListManager*, Win32cr::Networking::NetworkListManager::NLM_SIMULATED_PROFILE_INFO*, Win32cr::Foundation::HRESULT),
-    clear_simulated_profile_info : Proc(INetworkListManager*, Win32cr::Foundation::HRESULT)
-
+  struct INetworkListManagerVtable
+    getter query_interface : Proc(INetworkListManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkListManager*, UInt32)
+    getter release : Proc(INetworkListManager*, UInt32)
+    getter get_type_info_count : Proc(INetworkListManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetworkListManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetworkListManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetworkListManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_networks : Proc(INetworkListManager*, Win32cr::Networking::NetworkListManager::NLM_ENUM_NETWORK, Void**, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(INetworkListManager*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_network_connections : Proc(INetworkListManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_network_connection : Proc(INetworkListManager*, LibC::GUID, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsConnectedToInternet : Proc(INetworkListManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsConnected : Proc(INetworkListManager*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_connectivity : Proc(INetworkListManager*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT)
+    getter set_simulated_profile_info : Proc(INetworkListManager*, Win32cr::Networking::NetworkListManager::NLM_SIMULATED_PROFILE_INFO*, Win32cr::Foundation::HRESULT)
+    getter clear_simulated_profile_info : Proc(INetworkListManager*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_networks, @get_network, @get_network_connections, @get_network_connection, @get_IsConnectedToInternet, @get_IsConnected, @get_connectivity, @set_simulated_profile_info, @clear_simulated_profile_info)
+    end
+  end
 
   @[Extern]
-  record INetworkListManager, lpVtbl : INetworkListManagerVtable* do
+  struct INetworkListManager
     GUID = LibC::GUID.new(0xdcb00000_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkListManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkListManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -199,17 +203,21 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkListManagerEventsVtable,
-    query_interface : Proc(INetworkListManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkListManagerEvents*, UInt32),
-    release : Proc(INetworkListManagerEvents*, UInt32),
-    connectivity_changed : Proc(INetworkListManagerEvents*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY, Win32cr::Foundation::HRESULT)
-
+  struct INetworkListManagerEventsVtable
+    getter query_interface : Proc(INetworkListManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkListManagerEvents*, UInt32)
+    getter release : Proc(INetworkListManagerEvents*, UInt32)
+    getter connectivity_changed : Proc(INetworkListManagerEvents*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connectivity_changed)
+    end
+  end
 
   @[Extern]
-  record INetworkListManagerEvents, lpVtbl : INetworkListManagerEventsVtable* do
+  struct INetworkListManagerEvents
     GUID = LibC::GUID.new(0xdcb00001_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkListManagerEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkListManagerEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -226,33 +234,37 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkVtable,
-    query_interface : Proc(INetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetwork*, UInt32),
-    release : Proc(INetwork*, UInt32),
-    get_type_info_count : Proc(INetwork*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetwork*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetwork*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetwork*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(INetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(INetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_description : Proc(INetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(INetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network_id : Proc(INetwork*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_domain_type : Proc(INetwork*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_TYPE*, Win32cr::Foundation::HRESULT),
-    get_network_connections : Proc(INetwork*, Void**, Win32cr::Foundation::HRESULT),
-    get_time_created_and_connected : Proc(INetwork*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsConnectedToInternet : Proc(INetwork*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsConnected : Proc(INetwork*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_connectivity : Proc(INetwork*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT),
-    get_category : Proc(INetwork*, Win32cr::Networking::NetworkListManager::NLM_NETWORK_CATEGORY*, Win32cr::Foundation::HRESULT),
-    set_category : Proc(INetwork*, Win32cr::Networking::NetworkListManager::NLM_NETWORK_CATEGORY, Win32cr::Foundation::HRESULT)
-
+  struct INetworkVtable
+    getter query_interface : Proc(INetwork*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetwork*, UInt32)
+    getter release : Proc(INetwork*, UInt32)
+    getter get_type_info_count : Proc(INetwork*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetwork*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetwork*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetwork*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(INetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(INetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(INetwork*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(INetwork*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network_id : Proc(INetwork*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_domain_type : Proc(INetwork*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_network_connections : Proc(INetwork*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_time_created_and_connected : Proc(INetwork*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsConnectedToInternet : Proc(INetwork*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsConnected : Proc(INetwork*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_connectivity : Proc(INetwork*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT)
+    getter get_category : Proc(INetwork*, Win32cr::Networking::NetworkListManager::NLM_NETWORK_CATEGORY*, Win32cr::Foundation::HRESULT)
+    getter set_category : Proc(INetwork*, Win32cr::Networking::NetworkListManager::NLM_NETWORK_CATEGORY, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @set_name, @get_description, @set_description, @get_network_id, @get_domain_type, @get_network_connections, @get_time_created_and_connected, @get_IsConnectedToInternet, @get_IsConnected, @get_connectivity, @get_category, @set_category)
+    end
+  end
 
   @[Extern]
-  record INetwork, lpVtbl : INetworkVtable* do
+  struct INetwork
     GUID = LibC::GUID.new(0xdcb00002_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetwork*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -317,34 +329,38 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetwork2Vtable,
-    query_interface : Proc(INetwork2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetwork2*, UInt32),
-    release : Proc(INetwork2*, UInt32),
-    get_type_info_count : Proc(INetwork2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetwork2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetwork2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetwork2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_name : Proc(INetwork2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_name : Proc(INetwork2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_description : Proc(INetwork2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    set_description : Proc(INetwork2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_network_id : Proc(INetwork2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_domain_type : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_TYPE*, Win32cr::Foundation::HRESULT),
-    get_network_connections : Proc(INetwork2*, Void**, Win32cr::Foundation::HRESULT),
-    get_time_created_and_connected : Proc(INetwork2*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_IsConnectedToInternet : Proc(INetwork2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsConnected : Proc(INetwork2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_connectivity : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT),
-    get_category : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_NETWORK_CATEGORY*, Win32cr::Foundation::HRESULT),
-    set_category : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_NETWORK_CATEGORY, Win32cr::Foundation::HRESULT),
-    is_domain_authenticated_by : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_AUTHENTICATION_KIND, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct INetwork2Vtable
+    getter query_interface : Proc(INetwork2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetwork2*, UInt32)
+    getter release : Proc(INetwork2*, UInt32)
+    getter get_type_info_count : Proc(INetwork2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetwork2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetwork2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetwork2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_name : Proc(INetwork2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_name : Proc(INetwork2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(INetwork2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter set_description : Proc(INetwork2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_network_id : Proc(INetwork2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_domain_type : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_TYPE*, Win32cr::Foundation::HRESULT)
+    getter get_network_connections : Proc(INetwork2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_time_created_and_connected : Proc(INetwork2*, UInt32*, UInt32*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_IsConnectedToInternet : Proc(INetwork2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsConnected : Proc(INetwork2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_connectivity : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT)
+    getter get_category : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_NETWORK_CATEGORY*, Win32cr::Foundation::HRESULT)
+    getter set_category : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_NETWORK_CATEGORY, Win32cr::Foundation::HRESULT)
+    getter is_domain_authenticated_by : Proc(INetwork2*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_AUTHENTICATION_KIND, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_name, @set_name, @get_description, @set_description, @get_network_id, @get_domain_type, @get_network_connections, @get_time_created_and_connected, @get_IsConnectedToInternet, @get_IsConnected, @get_connectivity, @get_category, @set_category, @is_domain_authenticated_by)
+    end
+  end
 
   @[Extern]
-  record INetwork2, lpVtbl : INetwork2Vtable* do
+  struct INetwork2
     GUID = LibC::GUID.new(0xb5550abb_u32, 0x3391_u16, 0x4310_u16, StaticArray[0x80_u8, 0x4f_u8, 0x25_u8, 0xdc_u8, 0xc3_u8, 0x25_u8, 0xed_u8, 0x81_u8])
+    getter lpVtbl : INetwork2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetwork2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -412,25 +428,29 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record IEnumNetworksVtable,
-    query_interface : Proc(IEnumNetworks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetworks*, UInt32),
-    release : Proc(IEnumNetworks*, UInt32),
-    get_type_info_count : Proc(IEnumNetworks*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEnumNetworks*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEnumNetworks*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEnumNetworks*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IEnumNetworks*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumNetworks*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetworks*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetworks*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetworks*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetworksVtable
+    getter query_interface : Proc(IEnumNetworks*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetworks*, UInt32)
+    getter release : Proc(IEnumNetworks*, UInt32)
+    getter get_type_info_count : Proc(IEnumNetworks*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEnumNetworks*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEnumNetworks*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEnumNetworks*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IEnumNetworks*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumNetworks*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetworks*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetworks*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetworks*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetworks, lpVtbl : IEnumNetworksVtable* do
+  struct IEnumNetworks
     GUID = LibC::GUID.new(0xdcb00003_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : IEnumNetworksVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetworks*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -471,20 +491,24 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkEventsVtable,
-    query_interface : Proc(INetworkEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkEvents*, UInt32),
-    release : Proc(INetworkEvents*, UInt32),
-    network_added : Proc(INetworkEvents*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    network_deleted : Proc(INetworkEvents*, LibC::GUID, Win32cr::Foundation::HRESULT),
-    network_connectivity_changed : Proc(INetworkEvents*, LibC::GUID, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY, Win32cr::Foundation::HRESULT),
-    network_property_changed : Proc(INetworkEvents*, LibC::GUID, Win32cr::Networking::NetworkListManager::NLM_NETWORK_PROPERTY_CHANGE, Win32cr::Foundation::HRESULT)
-
+  struct INetworkEventsVtable
+    getter query_interface : Proc(INetworkEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkEvents*, UInt32)
+    getter release : Proc(INetworkEvents*, UInt32)
+    getter network_added : Proc(INetworkEvents*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter network_deleted : Proc(INetworkEvents*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    getter network_connectivity_changed : Proc(INetworkEvents*, LibC::GUID, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY, Win32cr::Foundation::HRESULT)
+    getter network_property_changed : Proc(INetworkEvents*, LibC::GUID, Win32cr::Networking::NetworkListManager::NLM_NETWORK_PROPERTY_CHANGE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @network_added, @network_deleted, @network_connectivity_changed, @network_property_changed)
+    end
+  end
 
   @[Extern]
-  record INetworkEvents, lpVtbl : INetworkEventsVtable* do
+  struct INetworkEvents
     GUID = LibC::GUID.new(0xdcb00004_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -510,27 +534,31 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkConnectionVtable,
-    query_interface : Proc(INetworkConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkConnection*, UInt32),
-    release : Proc(INetworkConnection*, UInt32),
-    get_type_info_count : Proc(INetworkConnection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetworkConnection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetworkConnection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetworkConnection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_network : Proc(INetworkConnection*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsConnectedToInternet : Proc(INetworkConnection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsConnected : Proc(INetworkConnection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_connectivity : Proc(INetworkConnection*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT),
-    get_connection_id : Proc(INetworkConnection*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_adapter_id : Proc(INetworkConnection*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_domain_type : Proc(INetworkConnection*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_TYPE*, Win32cr::Foundation::HRESULT)
-
+  struct INetworkConnectionVtable
+    getter query_interface : Proc(INetworkConnection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkConnection*, UInt32)
+    getter release : Proc(INetworkConnection*, UInt32)
+    getter get_type_info_count : Proc(INetworkConnection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetworkConnection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetworkConnection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetworkConnection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(INetworkConnection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsConnectedToInternet : Proc(INetworkConnection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsConnected : Proc(INetworkConnection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_connectivity : Proc(INetworkConnection*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT)
+    getter get_connection_id : Proc(INetworkConnection*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_id : Proc(INetworkConnection*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_domain_type : Proc(INetworkConnection*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_TYPE*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_network, @get_IsConnectedToInternet, @get_IsConnected, @get_connectivity, @get_connection_id, @get_adapter_id, @get_domain_type)
+    end
+  end
 
   @[Extern]
-  record INetworkConnection, lpVtbl : INetworkConnectionVtable* do
+  struct INetworkConnection
     GUID = LibC::GUID.new(0xdcb00005_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkConnectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkConnection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -577,28 +605,32 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkConnection2Vtable,
-    query_interface : Proc(INetworkConnection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkConnection2*, UInt32),
-    release : Proc(INetworkConnection2*, UInt32),
-    get_type_info_count : Proc(INetworkConnection2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(INetworkConnection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(INetworkConnection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(INetworkConnection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_network : Proc(INetworkConnection2*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsConnectedToInternet : Proc(INetworkConnection2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsConnected : Proc(INetworkConnection2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_connectivity : Proc(INetworkConnection2*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT),
-    get_connection_id : Proc(INetworkConnection2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_adapter_id : Proc(INetworkConnection2*, LibC::GUID*, Win32cr::Foundation::HRESULT),
-    get_domain_type : Proc(INetworkConnection2*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_TYPE*, Win32cr::Foundation::HRESULT),
-    is_domain_authenticated_by : Proc(INetworkConnection2*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_AUTHENTICATION_KIND, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct INetworkConnection2Vtable
+    getter query_interface : Proc(INetworkConnection2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkConnection2*, UInt32)
+    getter release : Proc(INetworkConnection2*, UInt32)
+    getter get_type_info_count : Proc(INetworkConnection2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(INetworkConnection2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(INetworkConnection2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(INetworkConnection2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_network : Proc(INetworkConnection2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsConnectedToInternet : Proc(INetworkConnection2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsConnected : Proc(INetworkConnection2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_connectivity : Proc(INetworkConnection2*, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY*, Win32cr::Foundation::HRESULT)
+    getter get_connection_id : Proc(INetworkConnection2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_adapter_id : Proc(INetworkConnection2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
+    getter get_domain_type : Proc(INetworkConnection2*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_TYPE*, Win32cr::Foundation::HRESULT)
+    getter is_domain_authenticated_by : Proc(INetworkConnection2*, Win32cr::Networking::NetworkListManager::NLM_DOMAIN_AUTHENTICATION_KIND, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_network, @get_IsConnectedToInternet, @get_IsConnected, @get_connectivity, @get_connection_id, @get_adapter_id, @get_domain_type, @is_domain_authenticated_by)
+    end
+  end
 
   @[Extern]
-  record INetworkConnection2, lpVtbl : INetworkConnection2Vtable* do
+  struct INetworkConnection2
     GUID = LibC::GUID.new(0xe676ed_u32, 0x5a35_u16, 0x4738_u16, StaticArray[0x92_u8, 0xeb_u8, 0x85_u8, 0x81_u8, 0x73_u8, 0x8d_u8, 0xf_u8, 0xa_u8])
+    getter lpVtbl : INetworkConnection2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkConnection2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -648,25 +680,29 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record IEnumNetworkConnectionsVtable,
-    query_interface : Proc(IEnumNetworkConnections*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumNetworkConnections*, UInt32),
-    release : Proc(IEnumNetworkConnections*, UInt32),
-    get_type_info_count : Proc(IEnumNetworkConnections*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IEnumNetworkConnections*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IEnumNetworkConnections*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEnumNetworkConnections*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IEnumNetworkConnections*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumNetworkConnections*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumNetworkConnections*, UInt32, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumNetworkConnections*, Win32cr::Foundation::HRESULT),
-    clone : Proc(IEnumNetworkConnections*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumNetworkConnectionsVtable
+    getter query_interface : Proc(IEnumNetworkConnections*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumNetworkConnections*, UInt32)
+    getter release : Proc(IEnumNetworkConnections*, UInt32)
+    getter get_type_info_count : Proc(IEnumNetworkConnections*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IEnumNetworkConnections*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IEnumNetworkConnections*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEnumNetworkConnections*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IEnumNetworkConnections*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumNetworkConnections*, UInt32, Void**, UInt32*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumNetworkConnections*, UInt32, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumNetworkConnections*, Win32cr::Foundation::HRESULT)
+    getter clone : Proc(IEnumNetworkConnections*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get__NewEnum, @next__, @skip, @reset, @clone)
+    end
+  end
 
   @[Extern]
-  record IEnumNetworkConnections, lpVtbl : IEnumNetworkConnectionsVtable* do
+  struct IEnumNetworkConnections
     GUID = LibC::GUID.new(0xdcb00006_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : IEnumNetworkConnectionsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumNetworkConnections*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -707,18 +743,22 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkConnectionEventsVtable,
-    query_interface : Proc(INetworkConnectionEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkConnectionEvents*, UInt32),
-    release : Proc(INetworkConnectionEvents*, UInt32),
-    network_connection_connectivity_changed : Proc(INetworkConnectionEvents*, LibC::GUID, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY, Win32cr::Foundation::HRESULT),
-    network_connection_property_changed : Proc(INetworkConnectionEvents*, LibC::GUID, Win32cr::Networking::NetworkListManager::NLM_CONNECTION_PROPERTY_CHANGE, Win32cr::Foundation::HRESULT)
-
+  struct INetworkConnectionEventsVtable
+    getter query_interface : Proc(INetworkConnectionEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkConnectionEvents*, UInt32)
+    getter release : Proc(INetworkConnectionEvents*, UInt32)
+    getter network_connection_connectivity_changed : Proc(INetworkConnectionEvents*, LibC::GUID, Win32cr::Networking::NetworkListManager::NLM_CONNECTIVITY, Win32cr::Foundation::HRESULT)
+    getter network_connection_property_changed : Proc(INetworkConnectionEvents*, LibC::GUID, Win32cr::Networking::NetworkListManager::NLM_CONNECTION_PROPERTY_CHANGE, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @network_connection_connectivity_changed, @network_connection_property_changed)
+    end
+  end
 
   @[Extern]
-  record INetworkConnectionEvents, lpVtbl : INetworkConnectionEventsVtable* do
+  struct INetworkConnectionEvents
     GUID = LibC::GUID.new(0xdcb00007_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkConnectionEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkConnectionEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -738,19 +778,23 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkCostManagerVtable,
-    query_interface : Proc(INetworkCostManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkCostManager*, UInt32),
-    release : Proc(INetworkCostManager*, UInt32),
-    get_cost : Proc(INetworkCostManager*, UInt32*, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::HRESULT),
-    get_data_plan_status : Proc(INetworkCostManager*, Win32cr::Networking::NetworkListManager::NLM_DATAPLAN_STATUS*, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::HRESULT),
-    set_destination_addresses : Proc(INetworkCostManager*, UInt32, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct INetworkCostManagerVtable
+    getter query_interface : Proc(INetworkCostManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkCostManager*, UInt32)
+    getter release : Proc(INetworkCostManager*, UInt32)
+    getter get_cost : Proc(INetworkCostManager*, UInt32*, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::HRESULT)
+    getter get_data_plan_status : Proc(INetworkCostManager*, Win32cr::Networking::NetworkListManager::NLM_DATAPLAN_STATUS*, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::HRESULT)
+    getter set_destination_addresses : Proc(INetworkCostManager*, UInt32, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_cost, @get_data_plan_status, @set_destination_addresses)
+    end
+  end
 
   @[Extern]
-  record INetworkCostManager, lpVtbl : INetworkCostManagerVtable* do
+  struct INetworkCostManager
     GUID = LibC::GUID.new(0xdcb00008_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkCostManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkCostManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -773,18 +817,22 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkCostManagerEventsVtable,
-    query_interface : Proc(INetworkCostManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkCostManagerEvents*, UInt32),
-    release : Proc(INetworkCostManagerEvents*, UInt32),
-    cost_changed : Proc(INetworkCostManagerEvents*, UInt32, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::HRESULT),
-    data_plan_status_changed : Proc(INetworkCostManagerEvents*, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::HRESULT)
-
+  struct INetworkCostManagerEventsVtable
+    getter query_interface : Proc(INetworkCostManagerEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkCostManagerEvents*, UInt32)
+    getter release : Proc(INetworkCostManagerEvents*, UInt32)
+    getter cost_changed : Proc(INetworkCostManagerEvents*, UInt32, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::HRESULT)
+    getter data_plan_status_changed : Proc(INetworkCostManagerEvents*, Win32cr::Networking::NetworkListManager::NLM_SOCKADDR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cost_changed, @data_plan_status_changed)
+    end
+  end
 
   @[Extern]
-  record INetworkCostManagerEvents, lpVtbl : INetworkCostManagerEventsVtable* do
+  struct INetworkCostManagerEvents
     GUID = LibC::GUID.new(0xdcb00009_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkCostManagerEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkCostManagerEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -804,18 +852,22 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkConnectionCostVtable,
-    query_interface : Proc(INetworkConnectionCost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkConnectionCost*, UInt32),
-    release : Proc(INetworkConnectionCost*, UInt32),
-    get_cost : Proc(INetworkConnectionCost*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_data_plan_status : Proc(INetworkConnectionCost*, Win32cr::Networking::NetworkListManager::NLM_DATAPLAN_STATUS*, Win32cr::Foundation::HRESULT)
-
+  struct INetworkConnectionCostVtable
+    getter query_interface : Proc(INetworkConnectionCost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkConnectionCost*, UInt32)
+    getter release : Proc(INetworkConnectionCost*, UInt32)
+    getter get_cost : Proc(INetworkConnectionCost*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_data_plan_status : Proc(INetworkConnectionCost*, Win32cr::Networking::NetworkListManager::NLM_DATAPLAN_STATUS*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_cost, @get_data_plan_status)
+    end
+  end
 
   @[Extern]
-  record INetworkConnectionCost, lpVtbl : INetworkConnectionCostVtable* do
+  struct INetworkConnectionCost
     GUID = LibC::GUID.new(0xdcb0000a_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkConnectionCostVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkConnectionCost*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -835,18 +887,22 @@ module Win32cr::Networking::NetworkListManager
   end
 
   @[Extern]
-
-  record INetworkConnectionCostEventsVtable,
-    query_interface : Proc(INetworkConnectionCostEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(INetworkConnectionCostEvents*, UInt32),
-    release : Proc(INetworkConnectionCostEvents*, UInt32),
-    connection_cost_changed : Proc(INetworkConnectionCostEvents*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT),
-    connection_data_plan_status_changed : Proc(INetworkConnectionCostEvents*, LibC::GUID, Win32cr::Foundation::HRESULT)
-
+  struct INetworkConnectionCostEventsVtable
+    getter query_interface : Proc(INetworkConnectionCostEvents*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(INetworkConnectionCostEvents*, UInt32)
+    getter release : Proc(INetworkConnectionCostEvents*, UInt32)
+    getter connection_cost_changed : Proc(INetworkConnectionCostEvents*, LibC::GUID, UInt32, Win32cr::Foundation::HRESULT)
+    getter connection_data_plan_status_changed : Proc(INetworkConnectionCostEvents*, LibC::GUID, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @connection_cost_changed, @connection_data_plan_status_changed)
+    end
+  end
 
   @[Extern]
-  record INetworkConnectionCostEvents, lpVtbl : INetworkConnectionCostEventsVtable* do
+  struct INetworkConnectionCostEvents
     GUID = LibC::GUID.new(0xdcb0000b_u32, 0x570f_u16, 0x4a9b_u16, StaticArray[0x8d_u8, 0x69_u8, 0x19_u8, 0x9f_u8, 0xdb_u8, 0xa5_u8, 0x72_u8, 0x3b_u8])
+    getter lpVtbl : INetworkConnectionCostEventsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : INetworkConnectionCostEvents*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

@@ -51,17 +51,21 @@ module Win32cr::Devices::DeviceAccess
 
 
   @[Extern]
-
-  record IDeviceRequestCompletionCallbackVtable,
-    query_interface : Proc(IDeviceRequestCompletionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDeviceRequestCompletionCallback*, UInt32),
-    release : Proc(IDeviceRequestCompletionCallback*, UInt32),
-    invoke : Proc(IDeviceRequestCompletionCallback*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDeviceRequestCompletionCallbackVtable
+    getter query_interface : Proc(IDeviceRequestCompletionCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDeviceRequestCompletionCallback*, UInt32)
+    getter release : Proc(IDeviceRequestCompletionCallback*, UInt32)
+    getter invoke : Proc(IDeviceRequestCompletionCallback*, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record IDeviceRequestCompletionCallback, lpVtbl : IDeviceRequestCompletionCallbackVtable* do
+  struct IDeviceRequestCompletionCallback
     GUID = LibC::GUID.new(0x999bad24_u32, 0x9acd_u16, 0x45bb_u16, StaticArray[0x86_u8, 0x69_u8, 0x2a_u8, 0x2f_u8, 0xc0_u8, 0x28_u8, 0x8b_u8, 0x4_u8])
+    getter lpVtbl : IDeviceRequestCompletionCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDeviceRequestCompletionCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -78,19 +82,23 @@ module Win32cr::Devices::DeviceAccess
   end
 
   @[Extern]
-
-  record IDeviceIoControlVtable,
-    query_interface : Proc(IDeviceIoControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDeviceIoControl*, UInt32),
-    release : Proc(IDeviceIoControl*, UInt32),
-    device_io_control_sync : Proc(IDeviceIoControl*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    device_io_control_async : Proc(IDeviceIoControl*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Void*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT),
-    cancel_operation : Proc(IDeviceIoControl*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
-
+  struct IDeviceIoControlVtable
+    getter query_interface : Proc(IDeviceIoControl*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDeviceIoControl*, UInt32)
+    getter release : Proc(IDeviceIoControl*, UInt32)
+    getter device_io_control_sync : Proc(IDeviceIoControl*, UInt32, UInt8*, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter device_io_control_async : Proc(IDeviceIoControl*, UInt32, UInt8*, UInt32, UInt8*, UInt32, Void*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    getter cancel_operation : Proc(IDeviceIoControl*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @device_io_control_sync, @device_io_control_async, @cancel_operation)
+    end
+  end
 
   @[Extern]
-  record IDeviceIoControl, lpVtbl : IDeviceIoControlVtable* do
+  struct IDeviceIoControl
     GUID = LibC::GUID.new(0x9eefe161_u32, 0x23ab_u16, 0x4f18_u16, StaticArray[0x9b_u8, 0x49_u8, 0x99_u8, 0x1b_u8, 0x58_u8, 0x6a_u8, 0xe9_u8, 0x70_u8])
+    getter lpVtbl : IDeviceIoControlVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDeviceIoControl*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -113,20 +121,24 @@ module Win32cr::Devices::DeviceAccess
   end
 
   @[Extern]
-
-  record ICreateDeviceAccessAsyncVtable,
-    query_interface : Proc(ICreateDeviceAccessAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICreateDeviceAccessAsync*, UInt32),
-    release : Proc(ICreateDeviceAccessAsync*, UInt32),
-    cancel : Proc(ICreateDeviceAccessAsync*, Win32cr::Foundation::HRESULT),
-    wait : Proc(ICreateDeviceAccessAsync*, UInt32, Win32cr::Foundation::HRESULT),
-    close : Proc(ICreateDeviceAccessAsync*, Win32cr::Foundation::HRESULT),
-    get_result : Proc(ICreateDeviceAccessAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICreateDeviceAccessAsyncVtable
+    getter query_interface : Proc(ICreateDeviceAccessAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICreateDeviceAccessAsync*, UInt32)
+    getter release : Proc(ICreateDeviceAccessAsync*, UInt32)
+    getter cancel : Proc(ICreateDeviceAccessAsync*, Win32cr::Foundation::HRESULT)
+    getter wait : Proc(ICreateDeviceAccessAsync*, UInt32, Win32cr::Foundation::HRESULT)
+    getter close : Proc(ICreateDeviceAccessAsync*, Win32cr::Foundation::HRESULT)
+    getter get_result : Proc(ICreateDeviceAccessAsync*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @cancel, @wait, @close, @get_result)
+    end
+  end
 
   @[Extern]
-  record ICreateDeviceAccessAsync, lpVtbl : ICreateDeviceAccessAsyncVtable* do
+  struct ICreateDeviceAccessAsync
     GUID = LibC::GUID.new(0x3474628f_u32, 0x683d_u16, 0x42d2_u16, StaticArray[0xab_u8, 0xcb_u8, 0xdb_u8, 0x1_u8, 0x8c_u8, 0x65_u8, 0x3_u8, 0xbc_u8])
+    getter lpVtbl : ICreateDeviceAccessAsyncVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICreateDeviceAccessAsync*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

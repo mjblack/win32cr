@@ -104,13 +104,13 @@ module Win32cr::Globalization
 
   alias LOCALE_ENUMPROCEX = Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL)
 
-  alias PFN_MAPPINGCALLBACKPROC = Proc(Win32cr::Globalization::MAPPING_PROPERTY_BAG*, Void*, UInt32, Win32cr::Foundation::HRESULT, Void)
+  alias PFN_MAPPINGCALLBACKPROC = Proc(Win32cr::Globalization::MAPPING_PROPERTY_BAG*, Void*, UInt32, Win32cr::Foundation::HRESULT, Nil)
 
-  alias UTraceEntry = Proc(Void*, Int32, Void)
+  alias UTraceEntry = Proc(Void*, Int32, Nil)
 
-  alias UTraceExit = Proc(Void*, Int32, Win32cr::Foundation::PSTR, Int8*, Void)
+  alias UTraceExit = Proc(Void*, Int32, Win32cr::Foundation::PSTR, Int8*, Nil)
 
-  alias UTraceData = Proc(Void*, Int32, Int32, Win32cr::Foundation::PSTR, Int8*, Void)
+  alias UTraceData = Proc(Void*, Int32, Int32, Win32cr::Foundation::PSTR, Int8*, Nil)
 
   alias UCharIteratorGetIndex = Proc(Win32cr::Globalization::UCharIterator*, Win32cr::Globalization::UCharIteratorOrigin, Int32)
 
@@ -130,19 +130,19 @@ module Win32cr::Globalization
 
   alias UCharIteratorGetState = Proc(Win32cr::Globalization::UCharIterator*, UInt32)
 
-  alias UCharIteratorSetState = Proc(Win32cr::Globalization::UCharIterator*, UInt32, Win32cr::Globalization::UErrorCode*, Void)
+  alias UCharIteratorSetState = Proc(Win32cr::Globalization::UCharIterator*, UInt32, Win32cr::Globalization::UErrorCode*, Nil)
 
   alias UCPMapValueFilter = Proc(Void*, UInt32, UInt32)
 
-  alias UConverterToUCallback = Proc(Void*, Win32cr::Globalization::UConverterToUnicodeArgs*, Win32cr::Foundation::PSTR, Int32, Win32cr::Globalization::UConverterCallbackReason, Win32cr::Globalization::UErrorCode*, Void)
+  alias UConverterToUCallback = Proc(Void*, Win32cr::Globalization::UConverterToUnicodeArgs*, Win32cr::Foundation::PSTR, Int32, Win32cr::Globalization::UConverterCallbackReason, Win32cr::Globalization::UErrorCode*, Nil)
 
-  alias UConverterFromUCallback = Proc(Void*, Win32cr::Globalization::UConverterFromUnicodeArgs*, UInt16*, Int32, Int32, Win32cr::Globalization::UConverterCallbackReason, Win32cr::Globalization::UErrorCode*, Void)
+  alias UConverterFromUCallback = Proc(Void*, Win32cr::Globalization::UConverterFromUnicodeArgs*, UInt16*, Int32, Int32, Win32cr::Globalization::UConverterCallbackReason, Win32cr::Globalization::UErrorCode*, Nil)
 
   alias UMemAllocFn = Proc(Void*, LibC::UIntPtrT, Void*)
 
   alias UMemReallocFn = Proc(Void*, Void*, LibC::UIntPtrT, Void*)
 
-  alias UMemFreeFn = Proc(Void*, Void*, Void)
+  alias UMemFreeFn = Proc(Void*, Void*, Nil)
 
   alias UCharEnumTypeRange = Proc(Void*, Int32, Int32, Win32cr::Globalization::UCharCategory, Int8)
 
@@ -160,13 +160,13 @@ module Win32cr::Globalization
 
   alias UTextReplace = Proc(Win32cr::Globalization::UText*, Int64, Int64, UInt16*, Int32, Win32cr::Globalization::UErrorCode*, Int32)
 
-  alias UTextCopy = Proc(Win32cr::Globalization::UText*, Int64, Int64, Int64, Int8, Win32cr::Globalization::UErrorCode*, Void)
+  alias UTextCopy = Proc(Win32cr::Globalization::UText*, Int64, Int64, Int64, Int8, Win32cr::Globalization::UErrorCode*, Nil)
 
   alias UTextMapOffsetToNative = Proc(Win32cr::Globalization::UText*, Int64)
 
   alias UTextMapNativeIndexToUTF16 = Proc(Win32cr::Globalization::UText*, Int64, Int32)
 
-  alias UTextClose = Proc(Win32cr::Globalization::UText*, Void)
+  alias UTextClose = Proc(Win32cr::Globalization::UText*, Nil)
 
   alias UNESCAPE_CHAR_AT = Proc(Int32, Void*, UInt16)
 
@@ -4293,20 +4293,24 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record ISpellingErrorVtable,
-    query_interface : Proc(ISpellingError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpellingError*, UInt32),
-    release : Proc(ISpellingError*, UInt32),
-    get_StartIndex : Proc(ISpellingError*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Length : Proc(ISpellingError*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CorrectiveAction : Proc(ISpellingError*, Win32cr::Globalization::CORRECTIVE_ACTION*, Win32cr::Foundation::HRESULT),
-    get_Replacement : Proc(ISpellingError*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct ISpellingErrorVtable
+    getter query_interface : Proc(ISpellingError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpellingError*, UInt32)
+    getter release : Proc(ISpellingError*, UInt32)
+    getter get_StartIndex : Proc(ISpellingError*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Length : Proc(ISpellingError*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CorrectiveAction : Proc(ISpellingError*, Win32cr::Globalization::CORRECTIVE_ACTION*, Win32cr::Foundation::HRESULT)
+    getter get_Replacement : Proc(ISpellingError*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_StartIndex, @get_Length, @get_CorrectiveAction, @get_Replacement)
+    end
+  end
 
   @[Extern]
-  record ISpellingError, lpVtbl : ISpellingErrorVtable* do
+  struct ISpellingError
     GUID = LibC::GUID.new(0xb7c82d61_u32, 0xfbe8_u16, 0x4b47_u16, StaticArray[0x9b_u8, 0x27_u8, 0x6c_u8, 0xd_u8, 0x2e_u8, 0xd_u8, 0xe0_u8, 0xa3_u8])
+    getter lpVtbl : ISpellingErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpellingError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4332,17 +4336,21 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IEnumSpellingErrorVtable,
-    query_interface : Proc(IEnumSpellingError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumSpellingError*, UInt32),
-    release : Proc(IEnumSpellingError*, UInt32),
-    next__ : Proc(IEnumSpellingError*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumSpellingErrorVtable
+    getter query_interface : Proc(IEnumSpellingError*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumSpellingError*, UInt32)
+    getter release : Proc(IEnumSpellingError*, UInt32)
+    getter next__ : Proc(IEnumSpellingError*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @next__)
+    end
+  end
 
   @[Extern]
-  record IEnumSpellingError, lpVtbl : IEnumSpellingErrorVtable* do
+  struct IEnumSpellingError
     GUID = LibC::GUID.new(0x803e3bd4_u32, 0x2828_u16, 0x4410_u16, StaticArray[0x82_u8, 0x90_u8, 0x41_u8, 0x8d_u8, 0x1d_u8, 0x73_u8, 0xc7_u8, 0x62_u8])
+    getter lpVtbl : IEnumSpellingErrorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumSpellingError*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4359,20 +4367,24 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IOptionDescriptionVtable,
-    query_interface : Proc(IOptionDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IOptionDescription*, UInt32),
-    release : Proc(IOptionDescription*, UInt32),
-    get_Id : Proc(IOptionDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_Heading : Proc(IOptionDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IOptionDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_Labels : Proc(IOptionDescription*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IOptionDescriptionVtable
+    getter query_interface : Proc(IOptionDescription*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IOptionDescription*, UInt32)
+    getter release : Proc(IOptionDescription*, UInt32)
+    getter get_Id : Proc(IOptionDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Heading : Proc(IOptionDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IOptionDescription*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Labels : Proc(IOptionDescription*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_Id, @get_Heading, @get_Description, @get_Labels)
+    end
+  end
 
   @[Extern]
-  record IOptionDescription, lpVtbl : IOptionDescriptionVtable* do
+  struct IOptionDescription
     GUID = LibC::GUID.new(0x432e5f85_u32, 0x35cf_u16, 0x4606_u16, StaticArray[0xa8_u8, 0x1_u8, 0x6f_u8, 0x70_u8, 0x27_u8, 0x7e_u8, 0x1d_u8, 0x7a_u8])
+    getter lpVtbl : IOptionDescriptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IOptionDescription*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4398,17 +4410,21 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record ISpellCheckerChangedEventHandlerVtable,
-    query_interface : Proc(ISpellCheckerChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpellCheckerChangedEventHandler*, UInt32),
-    release : Proc(ISpellCheckerChangedEventHandler*, UInt32),
-    invoke : Proc(ISpellCheckerChangedEventHandler*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpellCheckerChangedEventHandlerVtable
+    getter query_interface : Proc(ISpellCheckerChangedEventHandler*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpellCheckerChangedEventHandler*, UInt32)
+    getter release : Proc(ISpellCheckerChangedEventHandler*, UInt32)
+    getter invoke : Proc(ISpellCheckerChangedEventHandler*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record ISpellCheckerChangedEventHandler, lpVtbl : ISpellCheckerChangedEventHandlerVtable* do
+  struct ISpellCheckerChangedEventHandler
     GUID = LibC::GUID.new(0xb83a5b0_u32, 0x792f_u16, 0x4eab_u16, StaticArray[0x97_u8, 0x99_u8, 0xac_u8, 0xf5_u8, 0x2c_u8, 0x5e_u8, 0xd0_u8, 0x8a_u8])
+    getter lpVtbl : ISpellCheckerChangedEventHandlerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpellCheckerChangedEventHandler*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4425,30 +4441,34 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record ISpellCheckerVtable,
-    query_interface : Proc(ISpellChecker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpellChecker*, UInt32),
-    release : Proc(ISpellChecker*, UInt32),
-    get_LanguageTag : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    check : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    suggest : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    ignore : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    auto_correct : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_option_value : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT),
-    get_OptionIds : Proc(ISpellChecker*, Void**, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_LocalizedName : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    add_SpellCheckerChanged : Proc(ISpellChecker*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_SpellCheckerChanged : Proc(ISpellChecker*, UInt32, Win32cr::Foundation::HRESULT),
-    get_option_description : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    comprehensive_check : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpellCheckerVtable
+    getter query_interface : Proc(ISpellChecker*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpellChecker*, UInt32)
+    getter release : Proc(ISpellChecker*, UInt32)
+    getter get_LanguageTag : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter check : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter suggest : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter ignore : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter auto_correct : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_option_value : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_OptionIds : Proc(ISpellChecker*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LocalizedName : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter add_SpellCheckerChanged : Proc(ISpellChecker*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_SpellCheckerChanged : Proc(ISpellChecker*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_option_description : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter comprehensive_check : Proc(ISpellChecker*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_LanguageTag, @check, @suggest, @add, @ignore, @auto_correct, @get_option_value, @get_OptionIds, @get_Id, @get_LocalizedName, @add_SpellCheckerChanged, @remove_SpellCheckerChanged, @get_option_description, @comprehensive_check)
+    end
+  end
 
   @[Extern]
-  record ISpellChecker, lpVtbl : ISpellCheckerVtable* do
+  struct ISpellChecker
     GUID = LibC::GUID.new(0xb6fd0b71_u32, 0xe2bc_u16, 0x4653_u16, StaticArray[0x8d_u8, 0x5_u8, 0xf1_u8, 0x97_u8, 0xe4_u8, 0x12_u8, 0x77_u8, 0xb_u8])
+    getter lpVtbl : ISpellCheckerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpellChecker*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4504,31 +4524,35 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record ISpellChecker2Vtable,
-    query_interface : Proc(ISpellChecker2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpellChecker2*, UInt32),
-    release : Proc(ISpellChecker2*, UInt32),
-    get_LanguageTag : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    check : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    suggest : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    add : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    ignore : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    auto_correct : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_option_value : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT),
-    get_OptionIds : Proc(ISpellChecker2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_LocalizedName : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    add_SpellCheckerChanged : Proc(ISpellChecker2*, Void*, UInt32*, Win32cr::Foundation::HRESULT),
-    remove_SpellCheckerChanged : Proc(ISpellChecker2*, UInt32, Win32cr::Foundation::HRESULT),
-    get_option_description : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    comprehensive_check : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    remove : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct ISpellChecker2Vtable
+    getter query_interface : Proc(ISpellChecker2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpellChecker2*, UInt32)
+    getter release : Proc(ISpellChecker2*, UInt32)
+    getter get_LanguageTag : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter check : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter suggest : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter ignore : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter auto_correct : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_option_value : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    getter get_OptionIds : Proc(ISpellChecker2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LocalizedName : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter add_SpellCheckerChanged : Proc(ISpellChecker2*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter remove_SpellCheckerChanged : Proc(ISpellChecker2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_option_description : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter comprehensive_check : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter remove : Proc(ISpellChecker2*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_LanguageTag, @check, @suggest, @add, @ignore, @auto_correct, @get_option_value, @get_OptionIds, @get_Id, @get_LocalizedName, @add_SpellCheckerChanged, @remove_SpellCheckerChanged, @get_option_description, @comprehensive_check, @remove)
+    end
+  end
 
   @[Extern]
-  record ISpellChecker2, lpVtbl : ISpellChecker2Vtable* do
+  struct ISpellChecker2
     GUID = LibC::GUID.new(0xe7ed1c71_u32, 0x87f7_u16, 0x4378_u16, StaticArray[0xa8_u8, 0x40_u8, 0xc9_u8, 0x20_u8, 0xd_u8, 0xac_u8, 0xee_u8, 0x47_u8])
+    getter lpVtbl : ISpellChecker2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpellChecker2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4587,19 +4611,23 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record ISpellCheckerFactoryVtable,
-    query_interface : Proc(ISpellCheckerFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpellCheckerFactory*, UInt32),
-    release : Proc(ISpellCheckerFactory*, UInt32),
-    get_SupportedLanguages : Proc(ISpellCheckerFactory*, Void**, Win32cr::Foundation::HRESULT),
-    is_supported : Proc(ISpellCheckerFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_spell_checker : Proc(ISpellCheckerFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpellCheckerFactoryVtable
+    getter query_interface : Proc(ISpellCheckerFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpellCheckerFactory*, UInt32)
+    getter release : Proc(ISpellCheckerFactory*, UInt32)
+    getter get_SupportedLanguages : Proc(ISpellCheckerFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_supported : Proc(ISpellCheckerFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_spell_checker : Proc(ISpellCheckerFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SupportedLanguages, @is_supported, @create_spell_checker)
+    end
+  end
 
   @[Extern]
-  record ISpellCheckerFactory, lpVtbl : ISpellCheckerFactoryVtable* do
+  struct ISpellCheckerFactory
     GUID = LibC::GUID.new(0x8e018a9d_u32, 0x2415_u16, 0x4677_u16, StaticArray[0xbf_u8, 0x8_u8, 0x79_u8, 0x4e_u8, 0xa6_u8, 0x1f_u8, 0x94_u8, 0xbb_u8])
+    getter lpVtbl : ISpellCheckerFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpellCheckerFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4622,18 +4650,22 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IUserDictionariesRegistrarVtable,
-    query_interface : Proc(IUserDictionariesRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUserDictionariesRegistrar*, UInt32),
-    release : Proc(IUserDictionariesRegistrar*, UInt32),
-    register_user_dictionary : Proc(IUserDictionariesRegistrar*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    unregister_user_dictionary : Proc(IUserDictionariesRegistrar*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IUserDictionariesRegistrarVtable
+    getter query_interface : Proc(IUserDictionariesRegistrar*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUserDictionariesRegistrar*, UInt32)
+    getter release : Proc(IUserDictionariesRegistrar*, UInt32)
+    getter register_user_dictionary : Proc(IUserDictionariesRegistrar*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_user_dictionary : Proc(IUserDictionariesRegistrar*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @register_user_dictionary, @unregister_user_dictionary)
+    end
+  end
 
   @[Extern]
-  record IUserDictionariesRegistrar, lpVtbl : IUserDictionariesRegistrarVtable* do
+  struct IUserDictionariesRegistrar
     GUID = LibC::GUID.new(0xaa176b85_u32, 0xe12_u16, 0x4844_u16, StaticArray[0x8e_u8, 0x1a_u8, 0xee_u8, 0xf1_u8, 0xda_u8, 0x77_u8, 0xf5_u8, 0x86_u8])
+    getter lpVtbl : IUserDictionariesRegistrarVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUserDictionariesRegistrar*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4653,26 +4685,30 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record ISpellCheckProviderVtable,
-    query_interface : Proc(ISpellCheckProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpellCheckProvider*, UInt32),
-    release : Proc(ISpellCheckProvider*, UInt32),
-    get_LanguageTag : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    check : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    suggest : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_option_value : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT),
-    set_option_value : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT),
-    get_OptionIds : Proc(ISpellCheckProvider*, Void**, Win32cr::Foundation::HRESULT),
-    get_Id : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_LocalizedName : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_option_description : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT),
-    initialize_wordlist : Proc(ISpellCheckProvider*, Win32cr::Globalization::WORDLIST_TYPE, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISpellCheckProviderVtable
+    getter query_interface : Proc(ISpellCheckProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpellCheckProvider*, UInt32)
+    getter release : Proc(ISpellCheckProvider*, UInt32)
+    getter get_LanguageTag : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter check : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter suggest : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_option_value : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, UInt8*, Win32cr::Foundation::HRESULT)
+    getter set_option_value : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, UInt8, Win32cr::Foundation::HRESULT)
+    getter get_OptionIds : Proc(ISpellCheckProvider*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Id : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_LocalizedName : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_option_description : Proc(ISpellCheckProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter initialize_wordlist : Proc(ISpellCheckProvider*, Win32cr::Globalization::WORDLIST_TYPE, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_LanguageTag, @check, @suggest, @get_option_value, @set_option_value, @get_OptionIds, @get_Id, @get_LocalizedName, @get_option_description, @initialize_wordlist)
+    end
+  end
 
   @[Extern]
-  record ISpellCheckProvider, lpVtbl : ISpellCheckProviderVtable* do
+  struct ISpellCheckProvider
     GUID = LibC::GUID.new(0x73e976e0_u32, 0x8ed4_u16, 0x4eb1_u16, StaticArray[0x80_u8, 0xd7_u8, 0x1b_u8, 0xe0_u8, 0xa1_u8, 0x6b_u8, 0xc_u8, 0x38_u8])
+    getter lpVtbl : ISpellCheckProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpellCheckProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4716,17 +4752,21 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IComprehensiveSpellCheckProviderVtable,
-    query_interface : Proc(IComprehensiveSpellCheckProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IComprehensiveSpellCheckProvider*, UInt32),
-    release : Proc(IComprehensiveSpellCheckProvider*, UInt32),
-    comprehensive_check : Proc(IComprehensiveSpellCheckProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IComprehensiveSpellCheckProviderVtable
+    getter query_interface : Proc(IComprehensiveSpellCheckProvider*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IComprehensiveSpellCheckProvider*, UInt32)
+    getter release : Proc(IComprehensiveSpellCheckProvider*, UInt32)
+    getter comprehensive_check : Proc(IComprehensiveSpellCheckProvider*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @comprehensive_check)
+    end
+  end
 
   @[Extern]
-  record IComprehensiveSpellCheckProvider, lpVtbl : IComprehensiveSpellCheckProviderVtable* do
+  struct IComprehensiveSpellCheckProvider
     GUID = LibC::GUID.new(0xc58f8de_u32, 0x8e94_u16, 0x479e_u16, StaticArray[0x97_u8, 0x17_u8, 0x70_u8, 0xc4_u8, 0x2c_u8, 0x4a_u8, 0xd2_u8, 0xc3_u8])
+    getter lpVtbl : IComprehensiveSpellCheckProviderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IComprehensiveSpellCheckProvider*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4743,19 +4783,23 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record ISpellCheckProviderFactoryVtable,
-    query_interface : Proc(ISpellCheckProviderFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISpellCheckProviderFactory*, UInt32),
-    release : Proc(ISpellCheckProviderFactory*, UInt32),
-    get_SupportedLanguages : Proc(ISpellCheckProviderFactory*, Void**, Win32cr::Foundation::HRESULT),
-    is_supported : Proc(ISpellCheckProviderFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    create_spell_check_provider : Proc(ISpellCheckProviderFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISpellCheckProviderFactoryVtable
+    getter query_interface : Proc(ISpellCheckProviderFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISpellCheckProviderFactory*, UInt32)
+    getter release : Proc(ISpellCheckProviderFactory*, UInt32)
+    getter get_SupportedLanguages : Proc(ISpellCheckProviderFactory*, Void**, Win32cr::Foundation::HRESULT)
+    getter is_supported : Proc(ISpellCheckProviderFactory*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter create_spell_check_provider : Proc(ISpellCheckProviderFactory*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_SupportedLanguages, @is_supported, @create_spell_check_provider)
+    end
+  end
 
   @[Extern]
-  record ISpellCheckProviderFactory, lpVtbl : ISpellCheckProviderFactoryVtable* do
+  struct ISpellCheckProviderFactory
     GUID = LibC::GUID.new(0x9f671e11_u32, 0x77d6_u16, 0x4c92_u16, StaticArray[0xae_u8, 0xfb_u8, 0x61_u8, 0x52_u8, 0x15_u8, 0xe3_u8, 0xa4_u8, 0xbe_u8])
+    getter lpVtbl : ISpellCheckProviderFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISpellCheckProviderFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4778,21 +4822,25 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangStringBufWVtable,
-    query_interface : Proc(IMLangStringBufW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangStringBufW*, UInt32),
-    release : Proc(IMLangStringBufW*, UInt32),
-    get_status : Proc(IMLangStringBufW*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    lock_buf : Proc(IMLangStringBufW*, Int32, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT),
-    unlock_buf : Proc(IMLangStringBufW*, Win32cr::Foundation::PWSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    insert : Proc(IMLangStringBufW*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMLangStringBufW*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IMLangStringBufWVtable
+    getter query_interface : Proc(IMLangStringBufW*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangStringBufW*, UInt32)
+    getter release : Proc(IMLangStringBufW*, UInt32)
+    getter get_status : Proc(IMLangStringBufW*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter lock_buf : Proc(IMLangStringBufW*, Int32, Int32, UInt16**, Int32*, Win32cr::Foundation::HRESULT)
+    getter unlock_buf : Proc(IMLangStringBufW*, Win32cr::Foundation::PWSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter insert : Proc(IMLangStringBufW*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMLangStringBufW*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_status, @lock_buf, @unlock_buf, @insert, @delete)
+    end
+  end
 
   @[Extern]
-  record IMLangStringBufW, lpVtbl : IMLangStringBufWVtable* do
+  struct IMLangStringBufW
     GUID = LibC::GUID.new(0xd24acd21_u32, 0xba72_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0xc9_u8, 0x69_u8])
+    getter lpVtbl : IMLangStringBufWVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangStringBufW*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4821,21 +4869,25 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangStringBufAVtable,
-    query_interface : Proc(IMLangStringBufA*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangStringBufA*, UInt32),
-    release : Proc(IMLangStringBufA*, UInt32),
-    get_status : Proc(IMLangStringBufA*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    lock_buf : Proc(IMLangStringBufA*, Int32, Int32, Win32cr::Foundation::CHAR**, Int32*, Win32cr::Foundation::HRESULT),
-    unlock_buf : Proc(IMLangStringBufA*, Win32cr::Foundation::PSTR, Int32, Int32, Win32cr::Foundation::HRESULT),
-    insert : Proc(IMLangStringBufA*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT),
-    delete : Proc(IMLangStringBufA*, Int32, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IMLangStringBufAVtable
+    getter query_interface : Proc(IMLangStringBufA*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangStringBufA*, UInt32)
+    getter release : Proc(IMLangStringBufA*, UInt32)
+    getter get_status : Proc(IMLangStringBufA*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter lock_buf : Proc(IMLangStringBufA*, Int32, Int32, Win32cr::Foundation::CHAR**, Int32*, Win32cr::Foundation::HRESULT)
+    getter unlock_buf : Proc(IMLangStringBufA*, Win32cr::Foundation::PSTR, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter insert : Proc(IMLangStringBufA*, Int32, Int32, Int32*, Win32cr::Foundation::HRESULT)
+    getter delete : Proc(IMLangStringBufA*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_status, @lock_buf, @unlock_buf, @insert, @delete)
+    end
+  end
 
   @[Extern]
-  record IMLangStringBufA, lpVtbl : IMLangStringBufAVtable* do
+  struct IMLangStringBufA
     GUID = LibC::GUID.new(0xd24acd23_u32, 0xba72_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0xc9_u8, 0x69_u8])
+    getter lpVtbl : IMLangStringBufAVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangStringBufA*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4864,20 +4916,24 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangStringVtable,
-    query_interface : Proc(IMLangString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangString*, UInt32),
-    release : Proc(IMLangString*, UInt32),
-    sync : Proc(IMLangString*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IMLangString*, Int32*, Win32cr::Foundation::HRESULT),
-    set_ml_str : Proc(IMLangString*, Int32, Int32, Void*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_ml_str : Proc(IMLangString*, Int32, Int32, Void*, UInt32, LibC::GUID*, Void**, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMLangStringVtable
+    getter query_interface : Proc(IMLangString*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangString*, UInt32)
+    getter release : Proc(IMLangString*, UInt32)
+    getter sync : Proc(IMLangString*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IMLangString*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_ml_str : Proc(IMLangString*, Int32, Int32, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ml_str : Proc(IMLangString*, Int32, Int32, Void*, UInt32, LibC::GUID*, Void**, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @sync, @get_length, @set_ml_str, @get_ml_str)
+    end
+  end
 
   @[Extern]
-  record IMLangString, lpVtbl : IMLangStringVtable* do
+  struct IMLangString
     GUID = LibC::GUID.new(0xc04d65ce_u32, 0xb70d_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0xc9_u8, 0x69_u8])
+    getter lpVtbl : IMLangStringVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangString*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4903,28 +4959,32 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangStringWStrVtable,
-    query_interface : Proc(IMLangStringWStr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangStringWStr*, UInt32),
-    release : Proc(IMLangStringWStr*, UInt32),
-    sync : Proc(IMLangStringWStr*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IMLangStringWStr*, Int32*, Win32cr::Foundation::HRESULT),
-    set_ml_str : Proc(IMLangStringWStr*, Int32, Int32, Void*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_ml_str : Proc(IMLangStringWStr*, Int32, Int32, Void*, UInt32, LibC::GUID*, Void**, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_w_str : Proc(IMLangStringWStr*, Int32, Int32, Win32cr::Foundation::PWSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_str_buf_w : Proc(IMLangStringWStr*, Int32, Int32, Void*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_w_str : Proc(IMLangStringWStr*, Int32, Int32, Win32cr::Foundation::PWSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_str_buf_w : Proc(IMLangStringWStr*, Int32, Int32, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    lock_w_str : Proc(IMLangStringWStr*, Int32, Int32, Int32, Int32, Win32cr::Foundation::PWSTR*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    unlock_w_str : Proc(IMLangStringWStr*, Win32cr::Foundation::PWSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_locale : Proc(IMLangStringWStr*, Int32, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    get_locale : Proc(IMLangStringWStr*, Int32, Int32, UInt32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMLangStringWStrVtable
+    getter query_interface : Proc(IMLangStringWStr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangStringWStr*, UInt32)
+    getter release : Proc(IMLangStringWStr*, UInt32)
+    getter sync : Proc(IMLangStringWStr*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IMLangStringWStr*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_ml_str : Proc(IMLangStringWStr*, Int32, Int32, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ml_str : Proc(IMLangStringWStr*, Int32, Int32, Void*, UInt32, LibC::GUID*, Void**, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_w_str : Proc(IMLangStringWStr*, Int32, Int32, Win32cr::Foundation::PWSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_str_buf_w : Proc(IMLangStringWStr*, Int32, Int32, Void*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_w_str : Proc(IMLangStringWStr*, Int32, Int32, Win32cr::Foundation::PWSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_str_buf_w : Proc(IMLangStringWStr*, Int32, Int32, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter lock_w_str : Proc(IMLangStringWStr*, Int32, Int32, Int32, Int32, Win32cr::Foundation::PWSTR*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter unlock_w_str : Proc(IMLangStringWStr*, Win32cr::Foundation::PWSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_locale : Proc(IMLangStringWStr*, Int32, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_locale : Proc(IMLangStringWStr*, Int32, Int32, UInt32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @sync, @get_length, @set_ml_str, @get_ml_str, @set_w_str, @set_str_buf_w, @get_w_str, @get_str_buf_w, @lock_w_str, @unlock_w_str, @set_locale, @get_locale)
+    end
+  end
 
   @[Extern]
-  record IMLangStringWStr, lpVtbl : IMLangStringWStrVtable* do
+  struct IMLangStringWStr
     GUID = LibC::GUID.new(0xc04d65d0_u32, 0xb70d_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0xc9_u8, 0x69_u8])
+    getter lpVtbl : IMLangStringWStrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangStringWStr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4974,28 +5034,32 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangStringAStrVtable,
-    query_interface : Proc(IMLangStringAStr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangStringAStr*, UInt32),
-    release : Proc(IMLangStringAStr*, UInt32),
-    sync : Proc(IMLangStringAStr*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT),
-    get_length : Proc(IMLangStringAStr*, Int32*, Win32cr::Foundation::HRESULT),
-    set_ml_str : Proc(IMLangStringAStr*, Int32, Int32, Void*, Int32, Int32, Win32cr::Foundation::HRESULT),
-    get_ml_str : Proc(IMLangStringAStr*, Int32, Int32, Void*, UInt32, LibC::GUID*, Void**, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_a_str : Proc(IMLangStringAStr*, Int32, Int32, UInt32, Win32cr::Foundation::PSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_str_buf_a : Proc(IMLangStringAStr*, Int32, Int32, UInt32, Void*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_a_str : Proc(IMLangStringAStr*, Int32, Int32, UInt32, UInt32*, Win32cr::Foundation::PSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    get_str_buf_a : Proc(IMLangStringAStr*, Int32, Int32, UInt32*, Void**, Int32*, Win32cr::Foundation::HRESULT),
-    lock_a_str : Proc(IMLangStringAStr*, Int32, Int32, Int32, UInt32, Int32, UInt32*, Win32cr::Foundation::PSTR*, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    unlock_a_str : Proc(IMLangStringAStr*, Win32cr::Foundation::PSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    set_locale : Proc(IMLangStringAStr*, Int32, Int32, UInt32, Win32cr::Foundation::HRESULT),
-    get_locale : Proc(IMLangStringAStr*, Int32, Int32, UInt32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMLangStringAStrVtable
+    getter query_interface : Proc(IMLangStringAStr*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangStringAStr*, UInt32)
+    getter release : Proc(IMLangStringAStr*, UInt32)
+    getter sync : Proc(IMLangStringAStr*, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
+    getter get_length : Proc(IMLangStringAStr*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_ml_str : Proc(IMLangStringAStr*, Int32, Int32, Void*, Int32, Int32, Win32cr::Foundation::HRESULT)
+    getter get_ml_str : Proc(IMLangStringAStr*, Int32, Int32, Void*, UInt32, LibC::GUID*, Void**, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_a_str : Proc(IMLangStringAStr*, Int32, Int32, UInt32, Win32cr::Foundation::PSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_str_buf_a : Proc(IMLangStringAStr*, Int32, Int32, UInt32, Void*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_a_str : Proc(IMLangStringAStr*, Int32, Int32, UInt32, UInt32*, Win32cr::Foundation::PSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_str_buf_a : Proc(IMLangStringAStr*, Int32, Int32, UInt32*, Void**, Int32*, Win32cr::Foundation::HRESULT)
+    getter lock_a_str : Proc(IMLangStringAStr*, Int32, Int32, Int32, UInt32, Int32, UInt32*, Win32cr::Foundation::PSTR*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter unlock_a_str : Proc(IMLangStringAStr*, Win32cr::Foundation::PSTR, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter set_locale : Proc(IMLangStringAStr*, Int32, Int32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_locale : Proc(IMLangStringAStr*, Int32, Int32, UInt32*, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @sync, @get_length, @set_ml_str, @get_ml_str, @set_a_str, @set_str_buf_a, @get_a_str, @get_str_buf_a, @lock_a_str, @unlock_a_str, @set_locale, @get_locale)
+    end
+  end
 
   @[Extern]
-  record IMLangStringAStr, lpVtbl : IMLangStringAStrVtable* do
+  struct IMLangStringAStr
     GUID = LibC::GUID.new(0xc04d65d2_u32, 0xb70d_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0xc9_u8, 0x69_u8])
+    getter lpVtbl : IMLangStringAStrVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangStringAStr*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5045,19 +5109,23 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangLineBreakConsoleVtable,
-    query_interface : Proc(IMLangLineBreakConsole*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangLineBreakConsole*, UInt32),
-    release : Proc(IMLangLineBreakConsole*, UInt32),
-    break_line_ml : Proc(IMLangLineBreakConsole*, Void*, Int32, Int32, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    break_line_w : Proc(IMLangLineBreakConsole*, UInt32, Win32cr::Foundation::PWSTR, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT),
-    break_line_a : Proc(IMLangLineBreakConsole*, UInt32, UInt32, Win32cr::Foundation::PSTR, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IMLangLineBreakConsoleVtable
+    getter query_interface : Proc(IMLangLineBreakConsole*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangLineBreakConsole*, UInt32)
+    getter release : Proc(IMLangLineBreakConsole*, UInt32)
+    getter break_line_ml : Proc(IMLangLineBreakConsole*, Void*, Int32, Int32, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter break_line_w : Proc(IMLangLineBreakConsole*, UInt32, Win32cr::Foundation::PWSTR, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter break_line_a : Proc(IMLangLineBreakConsole*, UInt32, UInt32, Win32cr::Foundation::PSTR, Int32, Int32, Int32*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @break_line_ml, @break_line_w, @break_line_a)
+    end
+  end
 
   @[Extern]
-  record IMLangLineBreakConsole, lpVtbl : IMLangLineBreakConsoleVtable* do
+  struct IMLangLineBreakConsole
     GUID = LibC::GUID.new(0xf5be2ee1_u32, 0xbfd7_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0xc9_u8, 0x69_u8])
+    getter lpVtbl : IMLangLineBreakConsoleVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangLineBreakConsole*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5080,20 +5148,24 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IEnumCodePageVtable,
-    query_interface : Proc(IEnumCodePage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumCodePage*, UInt32),
-    release : Proc(IEnumCodePage*, UInt32),
-    clone : Proc(IEnumCodePage*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumCodePage*, UInt32, Win32cr::Globalization::MIMECPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumCodePage*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumCodePage*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumCodePageVtable
+    getter query_interface : Proc(IEnumCodePage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumCodePage*, UInt32)
+    getter release : Proc(IEnumCodePage*, UInt32)
+    getter clone : Proc(IEnumCodePage*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumCodePage*, UInt32, Win32cr::Globalization::MIMECPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumCodePage*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumCodePage*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumCodePage, lpVtbl : IEnumCodePageVtable* do
+  struct IEnumCodePage
     GUID = LibC::GUID.new(0x275c23e3_u32, 0x3747_u16, 0x11d0_u16, StaticArray[0x9f_u8, 0xea_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3f_u8, 0x86_u8, 0x46_u8])
+    getter lpVtbl : IEnumCodePageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumCodePage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5119,20 +5191,24 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IEnumRfc1766Vtable,
-    query_interface : Proc(IEnumRfc1766*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumRfc1766*, UInt32),
-    release : Proc(IEnumRfc1766*, UInt32),
-    clone : Proc(IEnumRfc1766*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumRfc1766*, UInt32, Win32cr::Globalization::RFC1766INFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumRfc1766*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumRfc1766*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumRfc1766Vtable
+    getter query_interface : Proc(IEnumRfc1766*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumRfc1766*, UInt32)
+    getter release : Proc(IEnumRfc1766*, UInt32)
+    getter clone : Proc(IEnumRfc1766*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumRfc1766*, UInt32, Win32cr::Globalization::RFC1766INFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumRfc1766*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumRfc1766*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumRfc1766, lpVtbl : IEnumRfc1766Vtable* do
+  struct IEnumRfc1766
     GUID = LibC::GUID.new(0x3dc39d1d_u32, 0xc030_u16, 0x11d0_u16, StaticArray[0xb8_u8, 0x1b_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0xb3_u8, 0x1f_u8])
+    getter lpVtbl : IEnumRfc1766Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumRfc1766*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5158,20 +5234,24 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IEnumScriptVtable,
-    query_interface : Proc(IEnumScript*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumScript*, UInt32),
-    release : Proc(IEnumScript*, UInt32),
-    clone : Proc(IEnumScript*, Void**, Win32cr::Foundation::HRESULT),
-    next__ : Proc(IEnumScript*, UInt32, Win32cr::Globalization::SCRIPTINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    reset : Proc(IEnumScript*, Win32cr::Foundation::HRESULT),
-    skip : Proc(IEnumScript*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IEnumScriptVtable
+    getter query_interface : Proc(IEnumScript*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumScript*, UInt32)
+    getter release : Proc(IEnumScript*, UInt32)
+    getter clone : Proc(IEnumScript*, Void**, Win32cr::Foundation::HRESULT)
+    getter next__ : Proc(IEnumScript*, UInt32, Win32cr::Globalization::SCRIPTINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter reset : Proc(IEnumScript*, Win32cr::Foundation::HRESULT)
+    getter skip : Proc(IEnumScript*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @clone, @next__, @reset, @skip)
+    end
+  end
 
   @[Extern]
-  record IEnumScript, lpVtbl : IEnumScriptVtable* do
+  struct IEnumScript
     GUID = LibC::GUID.new(0xae5f1430_u32, 0x388b_u16, 0x11d2_u16, StaticArray[0x83_u8, 0x80_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8f_u8, 0x5d_u8, 0xa1_u8])
+    getter lpVtbl : IEnumScriptVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumScript*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5197,23 +5277,27 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangConvertCharsetVtable,
-    query_interface : Proc(IMLangConvertCharset*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangConvertCharset*, UInt32),
-    release : Proc(IMLangConvertCharset*, UInt32),
-    initialize__ : Proc(IMLangConvertCharset*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    get_source_code_page : Proc(IMLangConvertCharset*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_destination_code_page : Proc(IMLangConvertCharset*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IMLangConvertCharset*, UInt32*, Win32cr::Foundation::HRESULT),
-    do_conversion : Proc(IMLangConvertCharset*, UInt8*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    do_conversion_to_unicode : Proc(IMLangConvertCharset*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    do_conversion_from_unicode : Proc(IMLangConvertCharset*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMLangConvertCharsetVtable
+    getter query_interface : Proc(IMLangConvertCharset*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangConvertCharset*, UInt32)
+    getter release : Proc(IMLangConvertCharset*, UInt32)
+    getter initialize__ : Proc(IMLangConvertCharset*, UInt32, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter get_source_code_page : Proc(IMLangConvertCharset*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_destination_code_page : Proc(IMLangConvertCharset*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IMLangConvertCharset*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter do_conversion : Proc(IMLangConvertCharset*, UInt8*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter do_conversion_to_unicode : Proc(IMLangConvertCharset*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter do_conversion_from_unicode : Proc(IMLangConvertCharset*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_source_code_page, @get_destination_code_page, @get_property, @do_conversion, @do_conversion_to_unicode, @do_conversion_from_unicode)
+    end
+  end
 
   @[Extern]
-  record IMLangConvertCharset, lpVtbl : IMLangConvertCharsetVtable* do
+  struct IMLangConvertCharset
     GUID = LibC::GUID.new(0xd66d6f98_u32, 0xcdaa_u16, 0x11d0_u16, StaticArray[0xb8_u8, 0x22_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0xc9_u8, 0xb3_u8, 0x1f_u8])
+    getter lpVtbl : IMLangConvertCharsetVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangConvertCharset*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5248,31 +5332,35 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMultiLanguageVtable,
-    query_interface : Proc(IMultiLanguage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultiLanguage*, UInt32),
-    release : Proc(IMultiLanguage*, UInt32),
-    get_number_of_code_page_info : Proc(IMultiLanguage*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_code_page_info : Proc(IMultiLanguage*, UInt32, Win32cr::Globalization::MIMECPINFO*, Win32cr::Foundation::HRESULT),
-    get_family_code_page : Proc(IMultiLanguage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_code_pages : Proc(IMultiLanguage*, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_charset_info : Proc(IMultiLanguage*, Win32cr::Foundation::BSTR, Win32cr::Globalization::MIMECSETINFO*, Win32cr::Foundation::HRESULT),
-    is_convertible : Proc(IMultiLanguage*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    convert_string : Proc(IMultiLanguage*, UInt32*, UInt32, UInt32, UInt8*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_to_unicode : Proc(IMultiLanguage*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_from_unicode : Proc(IMultiLanguage*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_reset : Proc(IMultiLanguage*, Win32cr::Foundation::HRESULT),
-    get_rfc1766_from_lcid : Proc(IMultiLanguage*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_lcid_from_rfc1766 : Proc(IMultiLanguage*, UInt32*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    enum_rfc1766 : Proc(IMultiLanguage*, Void**, Win32cr::Foundation::HRESULT),
-    get_rfc1766_info : Proc(IMultiLanguage*, UInt32, Win32cr::Globalization::RFC1766INFO*, Win32cr::Foundation::HRESULT),
-    create_convert_charset : Proc(IMultiLanguage*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IMultiLanguageVtable
+    getter query_interface : Proc(IMultiLanguage*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultiLanguage*, UInt32)
+    getter release : Proc(IMultiLanguage*, UInt32)
+    getter get_number_of_code_page_info : Proc(IMultiLanguage*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_code_page_info : Proc(IMultiLanguage*, UInt32, Win32cr::Globalization::MIMECPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_family_code_page : Proc(IMultiLanguage*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_code_pages : Proc(IMultiLanguage*, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_charset_info : Proc(IMultiLanguage*, Win32cr::Foundation::BSTR, Win32cr::Globalization::MIMECSETINFO*, Win32cr::Foundation::HRESULT)
+    getter is_convertible : Proc(IMultiLanguage*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter convert_string : Proc(IMultiLanguage*, UInt32*, UInt32, UInt32, UInt8*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_to_unicode : Proc(IMultiLanguage*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_from_unicode : Proc(IMultiLanguage*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_reset : Proc(IMultiLanguage*, Win32cr::Foundation::HRESULT)
+    getter get_rfc1766_from_lcid : Proc(IMultiLanguage*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_lcid_from_rfc1766 : Proc(IMultiLanguage*, UInt32*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter enum_rfc1766 : Proc(IMultiLanguage*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rfc1766_info : Proc(IMultiLanguage*, UInt32, Win32cr::Globalization::RFC1766INFO*, Win32cr::Foundation::HRESULT)
+    getter create_convert_charset : Proc(IMultiLanguage*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_number_of_code_page_info, @get_code_page_info, @get_family_code_page, @enum_code_pages, @get_charset_info, @is_convertible, @convert_string, @convert_string_to_unicode, @convert_string_from_unicode, @convert_string_reset, @get_rfc1766_from_lcid, @get_lcid_from_rfc1766, @enum_rfc1766, @get_rfc1766_info, @create_convert_charset)
+    end
+  end
 
   @[Extern]
-  record IMultiLanguage, lpVtbl : IMultiLanguageVtable* do
+  struct IMultiLanguage
     GUID = LibC::GUID.new(0x275c23e1_u32, 0x3747_u16, 0x11d0_u16, StaticArray[0x9f_u8, 0xea_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x3f_u8, 0x86_u8, 0x46_u8])
+    getter lpVtbl : IMultiLanguageVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultiLanguage*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5331,43 +5419,47 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMultiLanguage2Vtable,
-    query_interface : Proc(IMultiLanguage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultiLanguage2*, UInt32),
-    release : Proc(IMultiLanguage2*, UInt32),
-    get_number_of_code_page_info : Proc(IMultiLanguage2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_code_page_info : Proc(IMultiLanguage2*, UInt32, UInt16, Win32cr::Globalization::MIMECPINFO*, Win32cr::Foundation::HRESULT),
-    get_family_code_page : Proc(IMultiLanguage2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_code_pages : Proc(IMultiLanguage2*, UInt32, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    get_charset_info : Proc(IMultiLanguage2*, Win32cr::Foundation::BSTR, Win32cr::Globalization::MIMECSETINFO*, Win32cr::Foundation::HRESULT),
-    is_convertible : Proc(IMultiLanguage2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    convert_string : Proc(IMultiLanguage2*, UInt32*, UInt32, UInt32, UInt8*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_to_unicode : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_from_unicode : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_reset : Proc(IMultiLanguage2*, Win32cr::Foundation::HRESULT),
-    get_rfc1766_from_lcid : Proc(IMultiLanguage2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_lcid_from_rfc1766 : Proc(IMultiLanguage2*, UInt32*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    enum_rfc1766 : Proc(IMultiLanguage2*, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    get_rfc1766_info : Proc(IMultiLanguage2*, UInt32, UInt16, Win32cr::Globalization::RFC1766INFO*, Win32cr::Foundation::HRESULT),
-    create_convert_charset : Proc(IMultiLanguage2*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    convert_string_in_i_stream : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    convert_string_to_unicode_ex : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    convert_string_from_unicode_ex : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    detect_codepage_in_i_stream : Proc(IMultiLanguage2*, UInt32, UInt32, Void*, Win32cr::Globalization::DetectEncodingInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    detect_input_codepage : Proc(IMultiLanguage2*, UInt32, UInt32, Win32cr::Foundation::PSTR, Int32*, Win32cr::Globalization::DetectEncodingInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    validate_code_page : Proc(IMultiLanguage2*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_code_page_description : Proc(IMultiLanguage2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    is_code_page_installable : Proc(IMultiLanguage2*, UInt32, Win32cr::Foundation::HRESULT),
-    set_mime_db_source : Proc(IMultiLanguage2*, Win32cr::Globalization::MIMECONTF, Win32cr::Foundation::HRESULT),
-    get_number_of_scripts : Proc(IMultiLanguage2*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_scripts : Proc(IMultiLanguage2*, UInt32, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    validate_code_page_ex : Proc(IMultiLanguage2*, UInt32, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IMultiLanguage2Vtable
+    getter query_interface : Proc(IMultiLanguage2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultiLanguage2*, UInt32)
+    getter release : Proc(IMultiLanguage2*, UInt32)
+    getter get_number_of_code_page_info : Proc(IMultiLanguage2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_code_page_info : Proc(IMultiLanguage2*, UInt32, UInt16, Win32cr::Globalization::MIMECPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_family_code_page : Proc(IMultiLanguage2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_code_pages : Proc(IMultiLanguage2*, UInt32, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter get_charset_info : Proc(IMultiLanguage2*, Win32cr::Foundation::BSTR, Win32cr::Globalization::MIMECSETINFO*, Win32cr::Foundation::HRESULT)
+    getter is_convertible : Proc(IMultiLanguage2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter convert_string : Proc(IMultiLanguage2*, UInt32*, UInt32, UInt32, UInt8*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_to_unicode : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_from_unicode : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_reset : Proc(IMultiLanguage2*, Win32cr::Foundation::HRESULT)
+    getter get_rfc1766_from_lcid : Proc(IMultiLanguage2*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_lcid_from_rfc1766 : Proc(IMultiLanguage2*, UInt32*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter enum_rfc1766 : Proc(IMultiLanguage2*, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rfc1766_info : Proc(IMultiLanguage2*, UInt32, UInt16, Win32cr::Globalization::RFC1766INFO*, Win32cr::Foundation::HRESULT)
+    getter create_convert_charset : Proc(IMultiLanguage2*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter convert_string_in_i_stream : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter convert_string_to_unicode_ex : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter convert_string_from_unicode_ex : Proc(IMultiLanguage2*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter detect_codepage_in_i_stream : Proc(IMultiLanguage2*, UInt32, UInt32, Void*, Win32cr::Globalization::DetectEncodingInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter detect_input_codepage : Proc(IMultiLanguage2*, UInt32, UInt32, Win32cr::Foundation::PSTR, Int32*, Win32cr::Globalization::DetectEncodingInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter validate_code_page : Proc(IMultiLanguage2*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_code_page_description : Proc(IMultiLanguage2*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter is_code_page_installable : Proc(IMultiLanguage2*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_mime_db_source : Proc(IMultiLanguage2*, Win32cr::Globalization::MIMECONTF, Win32cr::Foundation::HRESULT)
+    getter get_number_of_scripts : Proc(IMultiLanguage2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_scripts : Proc(IMultiLanguage2*, UInt32, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter validate_code_page_ex : Proc(IMultiLanguage2*, UInt32, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_number_of_code_page_info, @get_code_page_info, @get_family_code_page, @enum_code_pages, @get_charset_info, @is_convertible, @convert_string, @convert_string_to_unicode, @convert_string_from_unicode, @convert_string_reset, @get_rfc1766_from_lcid, @get_lcid_from_rfc1766, @enum_rfc1766, @get_rfc1766_info, @create_convert_charset, @convert_string_in_i_stream, @convert_string_to_unicode_ex, @convert_string_from_unicode_ex, @detect_codepage_in_i_stream, @detect_input_codepage, @validate_code_page, @get_code_page_description, @is_code_page_installable, @set_mime_db_source, @get_number_of_scripts, @enum_scripts, @validate_code_page_ex)
+    end
+  end
 
   @[Extern]
-  record IMultiLanguage2, lpVtbl : IMultiLanguage2Vtable* do
+  struct IMultiLanguage2
     GUID = LibC::GUID.new(0xdccfc164_u32, 0x2b38_u16, 0x11d2_u16, StaticArray[0xb7_u8, 0xec_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8f_u8, 0x5d_u8, 0x9a_u8])
+    getter lpVtbl : IMultiLanguage2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultiLanguage2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5462,20 +5554,24 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangCodePagesVtable,
-    query_interface : Proc(IMLangCodePages*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangCodePages*, UInt32),
-    release : Proc(IMLangCodePages*, UInt32),
-    get_char_code_pages : Proc(IMLangCodePages*, UInt16, UInt32*, Win32cr::Foundation::HRESULT),
-    get_str_code_pages : Proc(IMLangCodePages*, Win32cr::Foundation::PWSTR, Int32, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    code_page_to_code_pages : Proc(IMLangCodePages*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    code_pages_to_code_page : Proc(IMLangCodePages*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IMLangCodePagesVtable
+    getter query_interface : Proc(IMLangCodePages*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangCodePages*, UInt32)
+    getter release : Proc(IMLangCodePages*, UInt32)
+    getter get_char_code_pages : Proc(IMLangCodePages*, UInt16, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_str_code_pages : Proc(IMLangCodePages*, Win32cr::Foundation::PWSTR, Int32, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter code_page_to_code_pages : Proc(IMLangCodePages*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter code_pages_to_code_page : Proc(IMLangCodePages*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_char_code_pages, @get_str_code_pages, @code_page_to_code_pages, @code_pages_to_code_page)
+    end
+  end
 
   @[Extern]
-  record IMLangCodePages, lpVtbl : IMLangCodePagesVtable* do
+  struct IMLangCodePages
     GUID = LibC::GUID.new(0x359f3443_u32, 0xbd4a_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0xc9_u8, 0x69_u8])
+    getter lpVtbl : IMLangCodePagesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangCodePages*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5501,24 +5597,28 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangFontLinkVtable,
-    query_interface : Proc(IMLangFontLink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangFontLink*, UInt32),
-    release : Proc(IMLangFontLink*, UInt32),
-    get_char_code_pages : Proc(IMLangFontLink*, UInt16, UInt32*, Win32cr::Foundation::HRESULT),
-    get_str_code_pages : Proc(IMLangFontLink*, Win32cr::Foundation::PWSTR, Int32, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    code_page_to_code_pages : Proc(IMLangFontLink*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    code_pages_to_code_page : Proc(IMLangFontLink*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_code_pages : Proc(IMLangFontLink*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HFONT, UInt32*, Win32cr::Foundation::HRESULT),
-    map_font : Proc(IMLangFontLink*, Win32cr::Graphics::Gdi::HDC, UInt32, Win32cr::Graphics::Gdi::HFONT, Win32cr::Graphics::Gdi::HFONT*, Win32cr::Foundation::HRESULT),
-    release_font : Proc(IMLangFontLink*, Win32cr::Graphics::Gdi::HFONT, Win32cr::Foundation::HRESULT),
-    reset_font_mapping : Proc(IMLangFontLink*, Win32cr::Foundation::HRESULT)
-
+  struct IMLangFontLinkVtable
+    getter query_interface : Proc(IMLangFontLink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangFontLink*, UInt32)
+    getter release : Proc(IMLangFontLink*, UInt32)
+    getter get_char_code_pages : Proc(IMLangFontLink*, UInt16, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_str_code_pages : Proc(IMLangFontLink*, Win32cr::Foundation::PWSTR, Int32, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter code_page_to_code_pages : Proc(IMLangFontLink*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter code_pages_to_code_page : Proc(IMLangFontLink*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_code_pages : Proc(IMLangFontLink*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HFONT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter map_font : Proc(IMLangFontLink*, Win32cr::Graphics::Gdi::HDC, UInt32, Win32cr::Graphics::Gdi::HFONT, Win32cr::Graphics::Gdi::HFONT*, Win32cr::Foundation::HRESULT)
+    getter release_font : Proc(IMLangFontLink*, Win32cr::Graphics::Gdi::HFONT, Win32cr::Foundation::HRESULT)
+    getter reset_font_mapping : Proc(IMLangFontLink*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_char_code_pages, @get_str_code_pages, @code_page_to_code_pages, @code_pages_to_code_page, @get_font_code_pages, @map_font, @release_font, @reset_font_mapping)
+    end
+  end
 
   @[Extern]
-  record IMLangFontLink, lpVtbl : IMLangFontLinkVtable* do
+  struct IMLangFontLink
     GUID = LibC::GUID.new(0x359f3441_u32, 0xbd4a_u16, 0x11d0_u16, StaticArray[0xb1_u8, 0x88_u8, 0x0_u8, 0xaa_u8, 0x0_u8, 0x38_u8, 0xc9_u8, 0x69_u8])
+    getter lpVtbl : IMLangFontLinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangFontLink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5556,27 +5656,31 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMLangFontLink2Vtable,
-    query_interface : Proc(IMLangFontLink2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMLangFontLink2*, UInt32),
-    release : Proc(IMLangFontLink2*, UInt32),
-    get_char_code_pages : Proc(IMLangFontLink2*, UInt16, UInt32*, Win32cr::Foundation::HRESULT),
-    get_str_code_pages : Proc(IMLangFontLink2*, Win32cr::Foundation::PWSTR, Int32, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT),
-    code_page_to_code_pages : Proc(IMLangFontLink2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    code_pages_to_code_page : Proc(IMLangFontLink2*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    get_font_code_pages : Proc(IMLangFontLink2*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HFONT, UInt32*, Win32cr::Foundation::HRESULT),
-    release_font : Proc(IMLangFontLink2*, Win32cr::Graphics::Gdi::HFONT, Win32cr::Foundation::HRESULT),
-    reset_font_mapping : Proc(IMLangFontLink2*, Win32cr::Foundation::HRESULT),
-    map_font : Proc(IMLangFontLink2*, Win32cr::Graphics::Gdi::HDC, UInt32, UInt16, Win32cr::Graphics::Gdi::HFONT*, Win32cr::Foundation::HRESULT),
-    get_font_unicode_ranges : Proc(IMLangFontLink2*, Win32cr::Graphics::Gdi::HDC, UInt32*, Win32cr::Globalization::UNICODERANGE*, Win32cr::Foundation::HRESULT),
-    get_script_font_info : Proc(IMLangFontLink2*, UInt8, UInt32, UInt32*, Win32cr::Globalization::SCRIPTFONTINFO*, Win32cr::Foundation::HRESULT),
-    code_page_to_script_id : Proc(IMLangFontLink2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
-
+  struct IMLangFontLink2Vtable
+    getter query_interface : Proc(IMLangFontLink2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMLangFontLink2*, UInt32)
+    getter release : Proc(IMLangFontLink2*, UInt32)
+    getter get_char_code_pages : Proc(IMLangFontLink2*, UInt16, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_str_code_pages : Proc(IMLangFontLink2*, Win32cr::Foundation::PWSTR, Int32, UInt32, UInt32*, Int32*, Win32cr::Foundation::HRESULT)
+    getter code_page_to_code_pages : Proc(IMLangFontLink2*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter code_pages_to_code_page : Proc(IMLangFontLink2*, UInt32, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_font_code_pages : Proc(IMLangFontLink2*, Win32cr::Graphics::Gdi::HDC, Win32cr::Graphics::Gdi::HFONT, UInt32*, Win32cr::Foundation::HRESULT)
+    getter release_font : Proc(IMLangFontLink2*, Win32cr::Graphics::Gdi::HFONT, Win32cr::Foundation::HRESULT)
+    getter reset_font_mapping : Proc(IMLangFontLink2*, Win32cr::Foundation::HRESULT)
+    getter map_font : Proc(IMLangFontLink2*, Win32cr::Graphics::Gdi::HDC, UInt32, UInt16, Win32cr::Graphics::Gdi::HFONT*, Win32cr::Foundation::HRESULT)
+    getter get_font_unicode_ranges : Proc(IMLangFontLink2*, Win32cr::Graphics::Gdi::HDC, UInt32*, Win32cr::Globalization::UNICODERANGE*, Win32cr::Foundation::HRESULT)
+    getter get_script_font_info : Proc(IMLangFontLink2*, UInt8, UInt32, UInt32*, Win32cr::Globalization::SCRIPTFONTINFO*, Win32cr::Foundation::HRESULT)
+    getter code_page_to_script_id : Proc(IMLangFontLink2*, UInt32, UInt8*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_char_code_pages, @get_str_code_pages, @code_page_to_code_pages, @code_pages_to_code_page, @get_font_code_pages, @release_font, @reset_font_mapping, @map_font, @get_font_unicode_ranges, @get_script_font_info, @code_page_to_script_id)
+    end
+  end
 
   @[Extern]
-  record IMLangFontLink2, lpVtbl : IMLangFontLink2Vtable* do
+  struct IMLangFontLink2
     GUID = LibC::GUID.new(0xdccfc162_u32, 0x2b38_u16, 0x11d2_u16, StaticArray[0xb7_u8, 0xec_u8, 0x0_u8, 0xc0_u8, 0x4f_u8, 0x8f_u8, 0x5d_u8, 0x9a_u8])
+    getter lpVtbl : IMLangFontLink2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMLangFontLink2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5623,45 +5727,49 @@ module Win32cr::Globalization
   end
 
   @[Extern]
-
-  record IMultiLanguage3Vtable,
-    query_interface : Proc(IMultiLanguage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IMultiLanguage3*, UInt32),
-    release : Proc(IMultiLanguage3*, UInt32),
-    get_number_of_code_page_info : Proc(IMultiLanguage3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_code_page_info : Proc(IMultiLanguage3*, UInt32, UInt16, Win32cr::Globalization::MIMECPINFO*, Win32cr::Foundation::HRESULT),
-    get_family_code_page : Proc(IMultiLanguage3*, UInt32, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_code_pages : Proc(IMultiLanguage3*, UInt32, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    get_charset_info : Proc(IMultiLanguage3*, Win32cr::Foundation::BSTR, Win32cr::Globalization::MIMECSETINFO*, Win32cr::Foundation::HRESULT),
-    is_convertible : Proc(IMultiLanguage3*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    convert_string : Proc(IMultiLanguage3*, UInt32*, UInt32, UInt32, UInt8*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_to_unicode : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_from_unicode : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT),
-    convert_string_reset : Proc(IMultiLanguage3*, Win32cr::Foundation::HRESULT),
-    get_rfc1766_from_lcid : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_lcid_from_rfc1766 : Proc(IMultiLanguage3*, UInt32*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    enum_rfc1766 : Proc(IMultiLanguage3*, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    get_rfc1766_info : Proc(IMultiLanguage3*, UInt32, UInt16, Win32cr::Globalization::RFC1766INFO*, Win32cr::Foundation::HRESULT),
-    create_convert_charset : Proc(IMultiLanguage3*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    convert_string_in_i_stream : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT),
-    convert_string_to_unicode_ex : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    convert_string_from_unicode_ex : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    detect_codepage_in_i_stream : Proc(IMultiLanguage3*, UInt32, UInt32, Void*, Win32cr::Globalization::DetectEncodingInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    detect_input_codepage : Proc(IMultiLanguage3*, UInt32, UInt32, Win32cr::Foundation::PSTR, Int32*, Win32cr::Globalization::DetectEncodingInfo*, Int32*, Win32cr::Foundation::HRESULT),
-    validate_code_page : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    get_code_page_description : Proc(IMultiLanguage3*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT),
-    is_code_page_installable : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::HRESULT),
-    set_mime_db_source : Proc(IMultiLanguage3*, Win32cr::Globalization::MIMECONTF, Win32cr::Foundation::HRESULT),
-    get_number_of_scripts : Proc(IMultiLanguage3*, UInt32*, Win32cr::Foundation::HRESULT),
-    enum_scripts : Proc(IMultiLanguage3*, UInt32, UInt16, Void**, Win32cr::Foundation::HRESULT),
-    validate_code_page_ex : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT),
-    detect_outbound_code_page : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    detect_outbound_code_page_in_i_stream : Proc(IMultiLanguage3*, UInt32, Void*, UInt32*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
-
+  struct IMultiLanguage3Vtable
+    getter query_interface : Proc(IMultiLanguage3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IMultiLanguage3*, UInt32)
+    getter release : Proc(IMultiLanguage3*, UInt32)
+    getter get_number_of_code_page_info : Proc(IMultiLanguage3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_code_page_info : Proc(IMultiLanguage3*, UInt32, UInt16, Win32cr::Globalization::MIMECPINFO*, Win32cr::Foundation::HRESULT)
+    getter get_family_code_page : Proc(IMultiLanguage3*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_code_pages : Proc(IMultiLanguage3*, UInt32, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter get_charset_info : Proc(IMultiLanguage3*, Win32cr::Foundation::BSTR, Win32cr::Globalization::MIMECSETINFO*, Win32cr::Foundation::HRESULT)
+    getter is_convertible : Proc(IMultiLanguage3*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter convert_string : Proc(IMultiLanguage3*, UInt32*, UInt32, UInt32, UInt8*, UInt32*, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_to_unicode : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_from_unicode : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::HRESULT)
+    getter convert_string_reset : Proc(IMultiLanguage3*, Win32cr::Foundation::HRESULT)
+    getter get_rfc1766_from_lcid : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_lcid_from_rfc1766 : Proc(IMultiLanguage3*, UInt32*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter enum_rfc1766 : Proc(IMultiLanguage3*, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter get_rfc1766_info : Proc(IMultiLanguage3*, UInt32, UInt16, Win32cr::Globalization::RFC1766INFO*, Win32cr::Foundation::HRESULT)
+    getter create_convert_charset : Proc(IMultiLanguage3*, UInt32, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter convert_string_in_i_stream : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter convert_string_to_unicode_ex : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Foundation::PWSTR, UInt32*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter convert_string_from_unicode_ex : Proc(IMultiLanguage3*, UInt32*, UInt32, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::PSTR, UInt32*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter detect_codepage_in_i_stream : Proc(IMultiLanguage3*, UInt32, UInt32, Void*, Win32cr::Globalization::DetectEncodingInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter detect_input_codepage : Proc(IMultiLanguage3*, UInt32, UInt32, Win32cr::Foundation::PSTR, Int32*, Win32cr::Globalization::DetectEncodingInfo*, Int32*, Win32cr::Foundation::HRESULT)
+    getter validate_code_page : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter get_code_page_description : Proc(IMultiLanguage3*, UInt32, UInt32, Win32cr::Foundation::PWSTR, Int32, Win32cr::Foundation::HRESULT)
+    getter is_code_page_installable : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_mime_db_source : Proc(IMultiLanguage3*, Win32cr::Globalization::MIMECONTF, Win32cr::Foundation::HRESULT)
+    getter get_number_of_scripts : Proc(IMultiLanguage3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter enum_scripts : Proc(IMultiLanguage3*, UInt32, UInt16, Void**, Win32cr::Foundation::HRESULT)
+    getter validate_code_page_ex : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
+    getter detect_outbound_code_page : Proc(IMultiLanguage3*, UInt32, Win32cr::Foundation::PWSTR, UInt32, UInt32*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter detect_outbound_code_page_in_i_stream : Proc(IMultiLanguage3*, UInt32, Void*, UInt32*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_number_of_code_page_info, @get_code_page_info, @get_family_code_page, @enum_code_pages, @get_charset_info, @is_convertible, @convert_string, @convert_string_to_unicode, @convert_string_from_unicode, @convert_string_reset, @get_rfc1766_from_lcid, @get_lcid_from_rfc1766, @enum_rfc1766, @get_rfc1766_info, @create_convert_charset, @convert_string_in_i_stream, @convert_string_to_unicode_ex, @convert_string_from_unicode_ex, @detect_codepage_in_i_stream, @detect_input_codepage, @validate_code_page, @get_code_page_description, @is_code_page_installable, @set_mime_db_source, @get_number_of_scripts, @enum_scripts, @validate_code_page_ex, @detect_outbound_code_page, @detect_outbound_code_page_in_i_stream)
+    end
+  end
 
   @[Extern]
-  record IMultiLanguage3, lpVtbl : IMultiLanguage3Vtable* do
+  struct IMultiLanguage3
     GUID = LibC::GUID.new(0x4e5868ab_u32, 0xb157_u16, 0x4623_u16, StaticArray[0x9a_u8, 0xcc_u8, 0x6a_u8, 0x1d_u8, 0x9c_u8, 0xae_u8, 0xbe_u8, 0x4_u8])
+    getter lpVtbl : IMultiLanguage3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IMultiLanguage3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

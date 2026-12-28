@@ -1524,18 +1524,22 @@ module Win32cr::Storage::EnhancedStorage
   end
 
   @[Extern]
-
-  record IEnumEnhancedStorageACTVtable,
-    query_interface : Proc(IEnumEnhancedStorageACT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnumEnhancedStorageACT*, UInt32),
-    release : Proc(IEnumEnhancedStorageACT*, UInt32),
-    get_ac_ts : Proc(IEnumEnhancedStorageACT*, Void***, UInt32*, Win32cr::Foundation::HRESULT),
-    get_matching_act : Proc(IEnumEnhancedStorageACT*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IEnumEnhancedStorageACTVtable
+    getter query_interface : Proc(IEnumEnhancedStorageACT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnumEnhancedStorageACT*, UInt32)
+    getter release : Proc(IEnumEnhancedStorageACT*, UInt32)
+    getter get_ac_ts : Proc(IEnumEnhancedStorageACT*, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_matching_act : Proc(IEnumEnhancedStorageACT*, Win32cr::Foundation::PWSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_ac_ts, @get_matching_act)
+    end
+  end
 
   @[Extern]
-  record IEnumEnhancedStorageACT, lpVtbl : IEnumEnhancedStorageACTVtable* do
+  struct IEnumEnhancedStorageACT
     GUID = LibC::GUID.new(0x9b224bd_u32, 0x1335_u16, 0x4631_u16, StaticArray[0xa7_u8, 0xff_u8, 0xcf_u8, 0xd3_u8, 0xa9_u8, 0x26_u8, 0x46_u8, 0xd7_u8])
+    getter lpVtbl : IEnumEnhancedStorageACTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnumEnhancedStorageACT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1555,22 +1559,26 @@ module Win32cr::Storage::EnhancedStorage
   end
 
   @[Extern]
-
-  record IEnhancedStorageACTVtable,
-    query_interface : Proc(IEnhancedStorageACT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnhancedStorageACT*, UInt32),
-    release : Proc(IEnhancedStorageACT*, UInt32),
-    authorize : Proc(IEnhancedStorageACT*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    unauthorize : Proc(IEnhancedStorageACT*, Win32cr::Foundation::HRESULT),
-    get_authorization_state : Proc(IEnhancedStorageACT*, Win32cr::Storage::EnhancedStorage::ACT_AUTHORIZATION_STATE*, Win32cr::Foundation::HRESULT),
-    get_matching_volume : Proc(IEnhancedStorageACT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_unique_identity : Proc(IEnhancedStorageACT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_silos : Proc(IEnhancedStorageACT*, Void***, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IEnhancedStorageACTVtable
+    getter query_interface : Proc(IEnhancedStorageACT*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnhancedStorageACT*, UInt32)
+    getter release : Proc(IEnhancedStorageACT*, UInt32)
+    getter authorize : Proc(IEnhancedStorageACT*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter unauthorize : Proc(IEnhancedStorageACT*, Win32cr::Foundation::HRESULT)
+    getter get_authorization_state : Proc(IEnhancedStorageACT*, Win32cr::Storage::EnhancedStorage::ACT_AUTHORIZATION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_matching_volume : Proc(IEnhancedStorageACT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_unique_identity : Proc(IEnhancedStorageACT*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_silos : Proc(IEnhancedStorageACT*, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @authorize, @unauthorize, @get_authorization_state, @get_matching_volume, @get_unique_identity, @get_silos)
+    end
+  end
 
   @[Extern]
-  record IEnhancedStorageACT, lpVtbl : IEnhancedStorageACTVtable* do
+  struct IEnhancedStorageACT
     GUID = LibC::GUID.new(0x6e7781f4_u32, 0xe0f2_u16, 0x4239_u16, StaticArray[0xb9_u8, 0x76_u8, 0xa0_u8, 0x1a_u8, 0xba_u8, 0xb5_u8, 0x29_u8, 0x30_u8])
+    getter lpVtbl : IEnhancedStorageACTVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnhancedStorageACT*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1602,24 +1610,28 @@ module Win32cr::Storage::EnhancedStorage
   end
 
   @[Extern]
-
-  record IEnhancedStorageACT2Vtable,
-    query_interface : Proc(IEnhancedStorageACT2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnhancedStorageACT2*, UInt32),
-    release : Proc(IEnhancedStorageACT2*, UInt32),
-    authorize : Proc(IEnhancedStorageACT2*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    unauthorize : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::HRESULT),
-    get_authorization_state : Proc(IEnhancedStorageACT2*, Win32cr::Storage::EnhancedStorage::ACT_AUTHORIZATION_STATE*, Win32cr::Foundation::HRESULT),
-    get_matching_volume : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_unique_identity : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_silos : Proc(IEnhancedStorageACT2*, Void***, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_name : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_device_removable : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IEnhancedStorageACT2Vtable
+    getter query_interface : Proc(IEnhancedStorageACT2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnhancedStorageACT2*, UInt32)
+    getter release : Proc(IEnhancedStorageACT2*, UInt32)
+    getter authorize : Proc(IEnhancedStorageACT2*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter unauthorize : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::HRESULT)
+    getter get_authorization_state : Proc(IEnhancedStorageACT2*, Win32cr::Storage::EnhancedStorage::ACT_AUTHORIZATION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_matching_volume : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_unique_identity : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_silos : Proc(IEnhancedStorageACT2*, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_name : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_device_removable : Proc(IEnhancedStorageACT2*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @authorize, @unauthorize, @get_authorization_state, @get_matching_volume, @get_unique_identity, @get_silos, @get_device_name, @is_device_removable)
+    end
+  end
 
   @[Extern]
-  record IEnhancedStorageACT2, lpVtbl : IEnhancedStorageACT2Vtable* do
+  struct IEnhancedStorageACT2
     GUID = LibC::GUID.new(0x4da57d2e_u32, 0x8eb3_u16, 0x41f6_u16, StaticArray[0xa0_u8, 0x7e_u8, 0x98_u8, 0xb5_u8, 0x2b_u8, 0x88_u8, 0x24_u8, 0x2b_u8])
+    getter lpVtbl : IEnhancedStorageACT2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnhancedStorageACT2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1657,27 +1669,31 @@ module Win32cr::Storage::EnhancedStorage
   end
 
   @[Extern]
-
-  record IEnhancedStorageACT3Vtable,
-    query_interface : Proc(IEnhancedStorageACT3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnhancedStorageACT3*, UInt32),
-    release : Proc(IEnhancedStorageACT3*, UInt32),
-    authorize : Proc(IEnhancedStorageACT3*, UInt32, UInt32, Win32cr::Foundation::HRESULT),
-    unauthorize : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::HRESULT),
-    get_authorization_state : Proc(IEnhancedStorageACT3*, Win32cr::Storage::EnhancedStorage::ACT_AUTHORIZATION_STATE*, Win32cr::Foundation::HRESULT),
-    get_matching_volume : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_unique_identity : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_silos : Proc(IEnhancedStorageACT3*, Void***, UInt32*, Win32cr::Foundation::HRESULT),
-    get_device_name : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    is_device_removable : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    unauthorize_ex : Proc(IEnhancedStorageACT3*, UInt32, Win32cr::Foundation::HRESULT),
-    is_queue_frozen : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT),
-    get_shell_ext_support : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IEnhancedStorageACT3Vtable
+    getter query_interface : Proc(IEnhancedStorageACT3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnhancedStorageACT3*, UInt32)
+    getter release : Proc(IEnhancedStorageACT3*, UInt32)
+    getter authorize : Proc(IEnhancedStorageACT3*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    getter unauthorize : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::HRESULT)
+    getter get_authorization_state : Proc(IEnhancedStorageACT3*, Win32cr::Storage::EnhancedStorage::ACT_AUTHORIZATION_STATE*, Win32cr::Foundation::HRESULT)
+    getter get_matching_volume : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_unique_identity : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_silos : Proc(IEnhancedStorageACT3*, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_device_name : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter is_device_removable : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter unauthorize_ex : Proc(IEnhancedStorageACT3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter is_queue_frozen : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_shell_ext_support : Proc(IEnhancedStorageACT3*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @authorize, @unauthorize, @get_authorization_state, @get_matching_volume, @get_unique_identity, @get_silos, @get_device_name, @is_device_removable, @unauthorize_ex, @is_queue_frozen, @get_shell_ext_support)
+    end
+  end
 
   @[Extern]
-  record IEnhancedStorageACT3, lpVtbl : IEnhancedStorageACT3Vtable* do
+  struct IEnhancedStorageACT3
     GUID = LibC::GUID.new(0x22150a1_u32, 0x113d_u16, 0x11df_u16, StaticArray[0xbb_u8, 0x61_u8, 0x0_u8, 0x1a_u8, 0xa0_u8, 0x1b_u8, 0xbc_u8, 0x58_u8])
+    getter lpVtbl : IEnhancedStorageACT3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnhancedStorageACT3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1724,21 +1740,25 @@ module Win32cr::Storage::EnhancedStorage
   end
 
   @[Extern]
-
-  record IEnhancedStorageSiloVtable,
-    query_interface : Proc(IEnhancedStorageSilo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnhancedStorageSilo*, UInt32),
-    release : Proc(IEnhancedStorageSilo*, UInt32),
-    get_info : Proc(IEnhancedStorageSilo*, Win32cr::Storage::EnhancedStorage::SILO_INFO*, Win32cr::Foundation::HRESULT),
-    get_actions : Proc(IEnhancedStorageSilo*, Void***, UInt32*, Win32cr::Foundation::HRESULT),
-    send_command : Proc(IEnhancedStorageSilo*, UInt8, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_portable_device : Proc(IEnhancedStorageSilo*, Void**, Win32cr::Foundation::HRESULT),
-    get_device_path : Proc(IEnhancedStorageSilo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IEnhancedStorageSiloVtable
+    getter query_interface : Proc(IEnhancedStorageSilo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnhancedStorageSilo*, UInt32)
+    getter release : Proc(IEnhancedStorageSilo*, UInt32)
+    getter get_info : Proc(IEnhancedStorageSilo*, Win32cr::Storage::EnhancedStorage::SILO_INFO*, Win32cr::Foundation::HRESULT)
+    getter get_actions : Proc(IEnhancedStorageSilo*, Void***, UInt32*, Win32cr::Foundation::HRESULT)
+    getter send_command : Proc(IEnhancedStorageSilo*, UInt8, UInt8*, UInt32, UInt8*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_portable_device : Proc(IEnhancedStorageSilo*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_device_path : Proc(IEnhancedStorageSilo*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_info, @get_actions, @send_command, @get_portable_device, @get_device_path)
+    end
+  end
 
   @[Extern]
-  record IEnhancedStorageSilo, lpVtbl : IEnhancedStorageSiloVtable* do
+  struct IEnhancedStorageSilo
     GUID = LibC::GUID.new(0x5aef78c6_u32, 0x2242_u16, 0x4703_u16, StaticArray[0xbf_u8, 0x49_u8, 0x44_u8, 0xb2_u8, 0x93_u8, 0x57_u8, 0xa3_u8, 0x59_u8])
+    getter lpVtbl : IEnhancedStorageSiloVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnhancedStorageSilo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1767,19 +1787,23 @@ module Win32cr::Storage::EnhancedStorage
   end
 
   @[Extern]
-
-  record IEnhancedStorageSiloActionVtable,
-    query_interface : Proc(IEnhancedStorageSiloAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IEnhancedStorageSiloAction*, UInt32),
-    release : Proc(IEnhancedStorageSiloAction*, UInt32),
-    get_name : Proc(IEnhancedStorageSiloAction*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    get_description : Proc(IEnhancedStorageSiloAction*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IEnhancedStorageSiloAction*, Win32cr::Foundation::HRESULT)
-
+  struct IEnhancedStorageSiloActionVtable
+    getter query_interface : Proc(IEnhancedStorageSiloAction*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IEnhancedStorageSiloAction*, UInt32)
+    getter release : Proc(IEnhancedStorageSiloAction*, UInt32)
+    getter get_name : Proc(IEnhancedStorageSiloAction*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter get_description : Proc(IEnhancedStorageSiloAction*, Win32cr::Foundation::PWSTR*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IEnhancedStorageSiloAction*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_name, @get_description, @invoke)
+    end
+  end
 
   @[Extern]
-  record IEnhancedStorageSiloAction, lpVtbl : IEnhancedStorageSiloActionVtable* do
+  struct IEnhancedStorageSiloAction
     GUID = LibC::GUID.new(0xb6f7f311_u32, 0x206f_u16, 0x4ff8_u16, StaticArray[0x9c_u8, 0x4b_u8, 0x27_u8, 0xef_u8, 0xee_u8, 0x77_u8, 0xa8_u8, 0x6f_u8])
+    getter lpVtbl : IEnhancedStorageSiloActionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IEnhancedStorageSiloAction*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

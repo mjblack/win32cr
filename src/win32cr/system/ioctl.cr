@@ -5,7 +5,7 @@ require "./../storage/vhd.cr"
 
 module Win32cr::System::Ioctl
   extend self
-  alias PIO_IRP_EXT_PROCESS_TRACKED_OFFSET_CALLBACK = Proc(Win32cr::System::Ioctl::IO_IRP_EXT_TRACK_OFFSET_HEADER*, Win32cr::System::Ioctl::IO_IRP_EXT_TRACK_OFFSET_HEADER*, Int64, Void)
+  alias PIO_IRP_EXT_PROCESS_TRACKED_OFFSET_CALLBACK = Proc(Win32cr::System::Ioctl::IO_IRP_EXT_TRACK_OFFSET_HEADER*, Win32cr::System::Ioctl::IO_IRP_EXT_TRACK_OFFSET_HEADER*, Int64, Nil)
 
   IOCTL_STORAGE_BASE = 45_u32
   IOCTL_SCMBUS_BASE = 89_u32
@@ -2310,7 +2310,7 @@ module Win32cr::System::Ioctl
     CxlMailboxEventRecords_DynamicCapacityEventLog = 4_i32
   end
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MOVE_FILE_DATA32
     property file_handle : UInt32
@@ -2322,7 +2322,7 @@ module Win32cr::System::Ioctl
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct MARK_HANDLE_INFO32
     property anonymous : Anonymous_e__Union_
@@ -2343,7 +2343,7 @@ module Win32cr::System::Ioctl
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DUPLICATE_EXTENTS_DATA32
     property file_handle : UInt32
@@ -2355,7 +2355,7 @@ module Win32cr::System::Ioctl
   end
   {% end %}
 
-  {% if flag?(:x86_64) || flag?(:arm) %}
+  {% if flag?(:x86_64) || flag?(:aarch64) %}
   @[Extern]
   struct DUPLICATE_EXTENTS_DATA_EX32
     property size : UInt32

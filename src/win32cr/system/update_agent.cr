@@ -642,17 +642,21 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateLockdownVtable,
-    query_interface : Proc(IUpdateLockdown*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateLockdown*, UInt32),
-    release : Proc(IUpdateLockdown*, UInt32),
-    lock_down : Proc(IUpdateLockdown*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateLockdownVtable
+    getter query_interface : Proc(IUpdateLockdown*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateLockdown*, UInt32)
+    getter release : Proc(IUpdateLockdown*, UInt32)
+    getter lock_down : Proc(IUpdateLockdown*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @lock_down)
+    end
+  end
 
   @[Extern]
-  record IUpdateLockdown, lpVtbl : IUpdateLockdownVtable* do
+  struct IUpdateLockdown
     GUID = LibC::GUID.new(0xa976c28d_u32, 0x75a1_u16, 0x42aa_u16, StaticArray[0x94_u8, 0xae_u8, 0x8a_u8, 0xf8_u8, 0xb8_u8, 0x72_u8, 0x8_u8, 0x9a_u8])
+    getter lpVtbl : IUpdateLockdownVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateLockdown*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -669,30 +673,34 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IStringCollectionVtable,
-    query_interface : Proc(IStringCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IStringCollection*, UInt32),
-    release : Proc(IStringCollection*, UInt32),
-    get_type_info_count : Proc(IStringCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IStringCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IStringCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IStringCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IStringCollection*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Item : Proc(IStringCollection*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IStringCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IStringCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IStringCollection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    add : Proc(IStringCollection*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IStringCollection*, Win32cr::Foundation::HRESULT),
-    copy : Proc(IStringCollection*, Void**, Win32cr::Foundation::HRESULT),
-    insert : Proc(IStringCollection*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IStringCollection*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IStringCollectionVtable
+    getter query_interface : Proc(IStringCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IStringCollection*, UInt32)
+    getter release : Proc(IStringCollection*, UInt32)
+    getter get_type_info_count : Proc(IStringCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IStringCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IStringCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IStringCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IStringCollection*, Int32, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Item : Proc(IStringCollection*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IStringCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IStringCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IStringCollection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IStringCollection*, Win32cr::Foundation::BSTR, Int32*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IStringCollection*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(IStringCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter insert : Proc(IStringCollection*, Int32, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IStringCollection*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @put_Item, @get__NewEnum, @get_Count, @get_ReadOnly, @add, @clear, @copy, @insert, @remove_at)
+    end
+  end
 
   @[Extern]
-  record IStringCollection, lpVtbl : IStringCollectionVtable* do
+  struct IStringCollection
     GUID = LibC::GUID.new(0xeff90582_u32, 0x2ddc_u16, 0x480f_u16, StaticArray[0xa0_u8, 0x6d_u8, 0x60_u8, 0xf3_u8, 0xfb_u8, 0xc3_u8, 0x62_u8, 0xc3_u8])
+    getter lpVtbl : IStringCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IStringCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -748,34 +756,38 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWebProxyVtable,
-    query_interface : Proc(IWebProxy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWebProxy*, UInt32),
-    release : Proc(IWebProxy*, UInt32),
-    get_type_info_count : Proc(IWebProxy*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWebProxy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWebProxy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWebProxy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Address : Proc(IWebProxy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_Address : Proc(IWebProxy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_BypassList : Proc(IWebProxy*, Void**, Win32cr::Foundation::HRESULT),
-    put_BypassList : Proc(IWebProxy*, Void*, Win32cr::Foundation::HRESULT),
-    get_BypassProxyOnLocal : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_BypassProxyOnLocal : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_UserName : Proc(IWebProxy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_UserName : Proc(IWebProxy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    set_password : Proc(IWebProxy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    prompt_for_credentials : Proc(IWebProxy*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    prompt_for_credentials_from_hwnd : Proc(IWebProxy*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_AutoDetect : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AutoDetect : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IWebProxyVtable
+    getter query_interface : Proc(IWebProxy*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWebProxy*, UInt32)
+    getter release : Proc(IWebProxy*, UInt32)
+    getter get_type_info_count : Proc(IWebProxy*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWebProxy*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWebProxy*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWebProxy*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Address : Proc(IWebProxy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_Address : Proc(IWebProxy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_BypassList : Proc(IWebProxy*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_BypassList : Proc(IWebProxy*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BypassProxyOnLocal : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_BypassProxyOnLocal : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_UserName : Proc(IWebProxy*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_UserName : Proc(IWebProxy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter set_password : Proc(IWebProxy*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter prompt_for_credentials : Proc(IWebProxy*, Void*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter prompt_for_credentials_from_hwnd : Proc(IWebProxy*, Win32cr::Foundation::HWND, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_AutoDetect : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AutoDetect : Proc(IWebProxy*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Address, @put_Address, @get_BypassList, @put_BypassList, @get_BypassProxyOnLocal, @put_BypassProxyOnLocal, @get_ReadOnly, @get_UserName, @put_UserName, @set_password, @prompt_for_credentials, @prompt_for_credentials_from_hwnd, @get_AutoDetect, @put_AutoDetect)
+    end
+  end
 
   @[Extern]
-  record IWebProxy, lpVtbl : IWebProxyVtable* do
+  struct IWebProxy
     GUID = LibC::GUID.new(0x174c81fe_u32, 0xaecd_u16, 0x4dae_u16, StaticArray[0xb8_u8, 0xa0_u8, 0x2c_u8, 0x63_u8, 0x18_u8, 0xdd_u8, 0x86_u8, 0xa8_u8])
+    getter lpVtbl : IWebProxyVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWebProxy*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -843,22 +855,26 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record ISystemInformationVtable,
-    query_interface : Proc(ISystemInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISystemInformation*, UInt32),
-    release : Proc(ISystemInformation*, UInt32),
-    get_type_info_count : Proc(ISystemInformation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISystemInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISystemInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISystemInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_OemHardwareSupportLink : Proc(ISystemInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(ISystemInformation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct ISystemInformationVtable
+    getter query_interface : Proc(ISystemInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISystemInformation*, UInt32)
+    getter release : Proc(ISystemInformation*, UInt32)
+    getter get_type_info_count : Proc(ISystemInformation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISystemInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISystemInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISystemInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_OemHardwareSupportLink : Proc(ISystemInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(ISystemInformation*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_OemHardwareSupportLink, @get_RebootRequired)
+    end
+  end
 
   @[Extern]
-  record ISystemInformation, lpVtbl : ISystemInformationVtable* do
+  struct ISystemInformation
     GUID = LibC::GUID.new(0xade87bf7_u32, 0x7b56_u16, 0x4275_u16, StaticArray[0x8f_u8, 0xab_u8, 0xb9_u8, 0xb0_u8, 0xe5_u8, 0x91_u8, 0x84_u8, 0x4b_u8])
+    getter lpVtbl : ISystemInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISystemInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -890,21 +906,25 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWindowsUpdateAgentInfoVtable,
-    query_interface : Proc(IWindowsUpdateAgentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsUpdateAgentInfo*, UInt32),
-    release : Proc(IWindowsUpdateAgentInfo*, UInt32),
-    get_type_info_count : Proc(IWindowsUpdateAgentInfo*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWindowsUpdateAgentInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWindowsUpdateAgentInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWindowsUpdateAgentInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_info : Proc(IWindowsUpdateAgentInfo*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsUpdateAgentInfoVtable
+    getter query_interface : Proc(IWindowsUpdateAgentInfo*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsUpdateAgentInfo*, UInt32)
+    getter release : Proc(IWindowsUpdateAgentInfo*, UInt32)
+    getter get_type_info_count : Proc(IWindowsUpdateAgentInfo*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWindowsUpdateAgentInfo*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWindowsUpdateAgentInfo*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWindowsUpdateAgentInfo*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_info : Proc(IWindowsUpdateAgentInfo*, Win32cr::System::Variant::VARIANT, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_info)
+    end
+  end
 
   @[Extern]
-  record IWindowsUpdateAgentInfo, lpVtbl : IWindowsUpdateAgentInfoVtable* do
+  struct IWindowsUpdateAgentInfo
     GUID = LibC::GUID.new(0x85713fa1_u32, 0x7796_u16, 0x4fa2_u16, StaticArray[0xbe_u8, 0x3b_u8, 0xe2_u8, 0xd6_u8, 0x12_u8, 0x4d_u8, 0xd3_u8, 0x73_u8])
+    getter lpVtbl : IWindowsUpdateAgentInfoVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsUpdateAgentInfo*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -933,22 +953,26 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IAutomaticUpdatesResultsVtable,
-    query_interface : Proc(IAutomaticUpdatesResults*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAutomaticUpdatesResults*, UInt32),
-    release : Proc(IAutomaticUpdatesResults*, UInt32),
-    get_type_info_count : Proc(IAutomaticUpdatesResults*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAutomaticUpdatesResults*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAutomaticUpdatesResults*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAutomaticUpdatesResults*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_LastSearchSuccessDate : Proc(IAutomaticUpdatesResults*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_LastInstallationSuccessDate : Proc(IAutomaticUpdatesResults*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IAutomaticUpdatesResultsVtable
+    getter query_interface : Proc(IAutomaticUpdatesResults*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAutomaticUpdatesResults*, UInt32)
+    getter release : Proc(IAutomaticUpdatesResults*, UInt32)
+    getter get_type_info_count : Proc(IAutomaticUpdatesResults*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAutomaticUpdatesResults*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAutomaticUpdatesResults*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAutomaticUpdatesResults*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_LastSearchSuccessDate : Proc(IAutomaticUpdatesResults*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_LastInstallationSuccessDate : Proc(IAutomaticUpdatesResults*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_LastSearchSuccessDate, @get_LastInstallationSuccessDate)
+    end
+  end
 
   @[Extern]
-  record IAutomaticUpdatesResults, lpVtbl : IAutomaticUpdatesResultsVtable* do
+  struct IAutomaticUpdatesResults
     GUID = LibC::GUID.new(0xe7a4d634_u32, 0x7942_u16, 0x4dd9_u16, StaticArray[0xa1_u8, 0x11_u8, 0x82_u8, 0x22_u8, 0x8b_u8, 0xa3_u8, 0x39_u8, 0x1_u8])
+    getter lpVtbl : IAutomaticUpdatesResultsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAutomaticUpdatesResults*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -980,30 +1004,34 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IAutomaticUpdatesSettingsVtable,
-    query_interface : Proc(IAutomaticUpdatesSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAutomaticUpdatesSettings*, UInt32),
-    release : Proc(IAutomaticUpdatesSettings*, UInt32),
-    get_type_info_count : Proc(IAutomaticUpdatesSettings*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAutomaticUpdatesSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAutomaticUpdatesSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAutomaticUpdatesSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NotificationLevel : Proc(IAutomaticUpdatesSettings*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel*, Win32cr::Foundation::HRESULT),
-    put_NotificationLevel : Proc(IAutomaticUpdatesSettings*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IAutomaticUpdatesSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Required : Proc(IAutomaticUpdatesSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay*, Win32cr::Foundation::HRESULT),
-    put_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay, Win32cr::Foundation::HRESULT),
-    get_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings*, Int32, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IAutomaticUpdatesSettings*, Win32cr::Foundation::HRESULT),
-    save : Proc(IAutomaticUpdatesSettings*, Win32cr::Foundation::HRESULT)
-
+  struct IAutomaticUpdatesSettingsVtable
+    getter query_interface : Proc(IAutomaticUpdatesSettings*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAutomaticUpdatesSettings*, UInt32)
+    getter release : Proc(IAutomaticUpdatesSettings*, UInt32)
+    getter get_type_info_count : Proc(IAutomaticUpdatesSettings*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAutomaticUpdatesSettings*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAutomaticUpdatesSettings*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAutomaticUpdatesSettings*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NotificationLevel : Proc(IAutomaticUpdatesSettings*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel*, Win32cr::Foundation::HRESULT)
+    getter put_NotificationLevel : Proc(IAutomaticUpdatesSettings*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IAutomaticUpdatesSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Required : Proc(IAutomaticUpdatesSettings*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings*, Int32, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IAutomaticUpdatesSettings*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IAutomaticUpdatesSettings*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_NotificationLevel, @put_NotificationLevel, @get_ReadOnly, @get_Required, @get_ScheduledInstallationDay, @put_ScheduledInstallationDay, @get_ScheduledInstallationTime, @put_ScheduledInstallationTime, @refresh, @save)
+    end
+  end
 
   @[Extern]
-  record IAutomaticUpdatesSettings, lpVtbl : IAutomaticUpdatesSettingsVtable* do
+  struct IAutomaticUpdatesSettings
     GUID = LibC::GUID.new(0x2ee48f22_u32, 0xaf3c_u16, 0x405f_u16, StaticArray[0x89_u8, 0x70_u8, 0xf7_u8, 0x1b_u8, 0xe1_u8, 0x2e_u8, 0xe9_u8, 0xa2_u8])
+    getter lpVtbl : IAutomaticUpdatesSettingsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAutomaticUpdatesSettings*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1059,33 +1087,37 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IAutomaticUpdatesSettings2Vtable,
-    query_interface : Proc(IAutomaticUpdatesSettings2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAutomaticUpdatesSettings2*, UInt32),
-    release : Proc(IAutomaticUpdatesSettings2*, UInt32),
-    get_type_info_count : Proc(IAutomaticUpdatesSettings2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAutomaticUpdatesSettings2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAutomaticUpdatesSettings2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAutomaticUpdatesSettings2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NotificationLevel : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel*, Win32cr::Foundation::HRESULT),
-    put_NotificationLevel : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Required : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay*, Win32cr::Foundation::HRESULT),
-    put_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay, Win32cr::Foundation::HRESULT),
-    get_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings2*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings2*, Int32, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::HRESULT),
-    save : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::HRESULT),
-    get_IncludeRecommendedUpdates : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IncludeRecommendedUpdates : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    check_permission : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesUserType, Win32cr::System::UpdateAgent::AutomaticUpdatesPermissionType, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IAutomaticUpdatesSettings2Vtable
+    getter query_interface : Proc(IAutomaticUpdatesSettings2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAutomaticUpdatesSettings2*, UInt32)
+    getter release : Proc(IAutomaticUpdatesSettings2*, UInt32)
+    getter get_type_info_count : Proc(IAutomaticUpdatesSettings2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAutomaticUpdatesSettings2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAutomaticUpdatesSettings2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAutomaticUpdatesSettings2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NotificationLevel : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel*, Win32cr::Foundation::HRESULT)
+    getter put_NotificationLevel : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Required : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings2*, Int32, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::HRESULT)
+    getter get_IncludeRecommendedUpdates : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IncludeRecommendedUpdates : Proc(IAutomaticUpdatesSettings2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter check_permission : Proc(IAutomaticUpdatesSettings2*, Win32cr::System::UpdateAgent::AutomaticUpdatesUserType, Win32cr::System::UpdateAgent::AutomaticUpdatesPermissionType, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_NotificationLevel, @put_NotificationLevel, @get_ReadOnly, @get_Required, @get_ScheduledInstallationDay, @put_ScheduledInstallationDay, @get_ScheduledInstallationTime, @put_ScheduledInstallationTime, @refresh, @save, @get_IncludeRecommendedUpdates, @put_IncludeRecommendedUpdates, @check_permission)
+    end
+  end
 
   @[Extern]
-  record IAutomaticUpdatesSettings2, lpVtbl : IAutomaticUpdatesSettings2Vtable* do
+  struct IAutomaticUpdatesSettings2
     GUID = LibC::GUID.new(0x6abc136a_u32, 0xc3ca_u16, 0x4384_u16, StaticArray[0x81_u8, 0x71_u8, 0xcb_u8, 0x2b_u8, 0x1e_u8, 0x59_u8, 0xb8_u8, 0xdc_u8])
+    getter lpVtbl : IAutomaticUpdatesSettings2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAutomaticUpdatesSettings2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1150,37 +1182,41 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IAutomaticUpdatesSettings3Vtable,
-    query_interface : Proc(IAutomaticUpdatesSettings3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAutomaticUpdatesSettings3*, UInt32),
-    release : Proc(IAutomaticUpdatesSettings3*, UInt32),
-    get_type_info_count : Proc(IAutomaticUpdatesSettings3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAutomaticUpdatesSettings3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAutomaticUpdatesSettings3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAutomaticUpdatesSettings3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_NotificationLevel : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel*, Win32cr::Foundation::HRESULT),
-    put_NotificationLevel : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Required : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay*, Win32cr::Foundation::HRESULT),
-    put_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay, Win32cr::Foundation::HRESULT),
-    get_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings3*, Int32*, Win32cr::Foundation::HRESULT),
-    put_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings3*, Int32, Win32cr::Foundation::HRESULT),
-    refresh : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::HRESULT),
-    save : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::HRESULT),
-    get_IncludeRecommendedUpdates : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IncludeRecommendedUpdates : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    check_permission : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesUserType, Win32cr::System::UpdateAgent::AutomaticUpdatesPermissionType, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_NonAdministratorsElevated : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_NonAdministratorsElevated : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_FeaturedUpdatesEnabled : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_FeaturedUpdatesEnabled : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IAutomaticUpdatesSettings3Vtable
+    getter query_interface : Proc(IAutomaticUpdatesSettings3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAutomaticUpdatesSettings3*, UInt32)
+    getter release : Proc(IAutomaticUpdatesSettings3*, UInt32)
+    getter get_type_info_count : Proc(IAutomaticUpdatesSettings3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAutomaticUpdatesSettings3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAutomaticUpdatesSettings3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAutomaticUpdatesSettings3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_NotificationLevel : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel*, Win32cr::Foundation::HRESULT)
+    getter put_NotificationLevel : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesNotificationLevel, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Required : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduledInstallationDay : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesScheduledInstallationDay, Win32cr::Foundation::HRESULT)
+    getter get_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter put_ScheduledInstallationTime : Proc(IAutomaticUpdatesSettings3*, Int32, Win32cr::Foundation::HRESULT)
+    getter refresh : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::HRESULT)
+    getter save : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::HRESULT)
+    getter get_IncludeRecommendedUpdates : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IncludeRecommendedUpdates : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter check_permission : Proc(IAutomaticUpdatesSettings3*, Win32cr::System::UpdateAgent::AutomaticUpdatesUserType, Win32cr::System::UpdateAgent::AutomaticUpdatesPermissionType, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_NonAdministratorsElevated : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_NonAdministratorsElevated : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_FeaturedUpdatesEnabled : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_FeaturedUpdatesEnabled : Proc(IAutomaticUpdatesSettings3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_NotificationLevel, @put_NotificationLevel, @get_ReadOnly, @get_Required, @get_ScheduledInstallationDay, @put_ScheduledInstallationDay, @get_ScheduledInstallationTime, @put_ScheduledInstallationTime, @refresh, @save, @get_IncludeRecommendedUpdates, @put_IncludeRecommendedUpdates, @check_permission, @get_NonAdministratorsElevated, @put_NonAdministratorsElevated, @get_FeaturedUpdatesEnabled, @put_FeaturedUpdatesEnabled)
+    end
+  end
 
   @[Extern]
-  record IAutomaticUpdatesSettings3, lpVtbl : IAutomaticUpdatesSettings3Vtable* do
+  struct IAutomaticUpdatesSettings3
     GUID = LibC::GUID.new(0xb587f5c3_u32, 0xf57e_u16, 0x485f_u16, StaticArray[0xbb_u8, 0xf5_u8, 0xd_u8, 0x18_u8, 0x1c_u8, 0x5c_u8, 0xd0_u8, 0xdc_u8])
+    getter lpVtbl : IAutomaticUpdatesSettings3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAutomaticUpdatesSettings3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1257,27 +1293,31 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IAutomaticUpdatesVtable,
-    query_interface : Proc(IAutomaticUpdates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAutomaticUpdates*, UInt32),
-    release : Proc(IAutomaticUpdates*, UInt32),
-    get_type_info_count : Proc(IAutomaticUpdates*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAutomaticUpdates*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAutomaticUpdates*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAutomaticUpdates*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    detect_now : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT),
-    show_settings_dialog : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT),
-    get_Settings : Proc(IAutomaticUpdates*, Void**, Win32cr::Foundation::HRESULT),
-    get_ServiceEnabled : Proc(IAutomaticUpdates*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    enable_service : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT)
-
+  struct IAutomaticUpdatesVtable
+    getter query_interface : Proc(IAutomaticUpdates*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAutomaticUpdates*, UInt32)
+    getter release : Proc(IAutomaticUpdates*, UInt32)
+    getter get_type_info_count : Proc(IAutomaticUpdates*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAutomaticUpdates*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAutomaticUpdates*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAutomaticUpdates*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter detect_now : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT)
+    getter show_settings_dialog : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT)
+    getter get_Settings : Proc(IAutomaticUpdates*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ServiceEnabled : Proc(IAutomaticUpdates*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter enable_service : Proc(IAutomaticUpdates*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @detect_now, @pause, @resume, @show_settings_dialog, @get_Settings, @get_ServiceEnabled, @enable_service)
+    end
+  end
 
   @[Extern]
-  record IAutomaticUpdates, lpVtbl : IAutomaticUpdatesVtable* do
+  struct IAutomaticUpdates
     GUID = LibC::GUID.new(0x673425bf_u32, 0xc082_u16, 0x4c7c_u16, StaticArray[0xbd_u8, 0xfd_u8, 0x56_u8, 0x94_u8, 0x64_u8, 0xb8_u8, 0xe0_u8, 0xce_u8])
+    getter lpVtbl : IAutomaticUpdatesVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAutomaticUpdates*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1324,28 +1364,32 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IAutomaticUpdates2Vtable,
-    query_interface : Proc(IAutomaticUpdates2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IAutomaticUpdates2*, UInt32),
-    release : Proc(IAutomaticUpdates2*, UInt32),
-    get_type_info_count : Proc(IAutomaticUpdates2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IAutomaticUpdates2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IAutomaticUpdates2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IAutomaticUpdates2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    detect_now : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT),
-    pause : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT),
-    resume : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT),
-    show_settings_dialog : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT),
-    get_Settings : Proc(IAutomaticUpdates2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ServiceEnabled : Proc(IAutomaticUpdates2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    enable_service : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT),
-    get_Results : Proc(IAutomaticUpdates2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IAutomaticUpdates2Vtable
+    getter query_interface : Proc(IAutomaticUpdates2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IAutomaticUpdates2*, UInt32)
+    getter release : Proc(IAutomaticUpdates2*, UInt32)
+    getter get_type_info_count : Proc(IAutomaticUpdates2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IAutomaticUpdates2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IAutomaticUpdates2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IAutomaticUpdates2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter detect_now : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT)
+    getter pause : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT)
+    getter resume : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT)
+    getter show_settings_dialog : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT)
+    getter get_Settings : Proc(IAutomaticUpdates2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ServiceEnabled : Proc(IAutomaticUpdates2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter enable_service : Proc(IAutomaticUpdates2*, Win32cr::Foundation::HRESULT)
+    getter get_Results : Proc(IAutomaticUpdates2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @detect_now, @pause, @resume, @show_settings_dialog, @get_Settings, @get_ServiceEnabled, @enable_service, @get_Results)
+    end
+  end
 
   @[Extern]
-  record IAutomaticUpdates2, lpVtbl : IAutomaticUpdates2Vtable* do
+  struct IAutomaticUpdates2
     GUID = LibC::GUID.new(0x4a2f5c31_u32, 0xcfd9_u16, 0x410e_u16, StaticArray[0xb7_u8, 0xfb_u8, 0x29_u8, 0xa6_u8, 0x53_u8, 0x97_u8, 0x3a_u8, 0xf_u8])
+    getter lpVtbl : IAutomaticUpdates2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IAutomaticUpdates2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1395,22 +1439,26 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateIdentityVtable,
-    query_interface : Proc(IUpdateIdentity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateIdentity*, UInt32),
-    release : Proc(IUpdateIdentity*, UInt32),
-    get_type_info_count : Proc(IUpdateIdentity*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateIdentity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateIdentity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateIdentity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RevisionNumber : Proc(IUpdateIdentity*, Int32*, Win32cr::Foundation::HRESULT),
-    get_UpdateID : Proc(IUpdateIdentity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateIdentityVtable
+    getter query_interface : Proc(IUpdateIdentity*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateIdentity*, UInt32)
+    getter release : Proc(IUpdateIdentity*, UInt32)
+    getter get_type_info_count : Proc(IUpdateIdentity*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateIdentity*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateIdentity*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateIdentity*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RevisionNumber : Proc(IUpdateIdentity*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_UpdateID : Proc(IUpdateIdentity*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RevisionNumber, @get_UpdateID)
+    end
+  end
 
   @[Extern]
-  record IUpdateIdentity, lpVtbl : IUpdateIdentityVtable* do
+  struct IUpdateIdentity
     GUID = LibC::GUID.new(0x46297823_u32, 0x9940_u16, 0x4c09_u16, StaticArray[0xae_u8, 0xd9_u8, 0xcd_u8, 0x3e_u8, 0xa6_u8, 0xd0_u8, 0x59_u8, 0x68_u8])
+    getter lpVtbl : IUpdateIdentityVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateIdentity*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1442,24 +1490,28 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IImageInformationVtable,
-    query_interface : Proc(IImageInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IImageInformation*, UInt32),
-    release : Proc(IImageInformation*, UInt32),
-    get_type_info_count : Proc(IImageInformation*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IImageInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IImageInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IImageInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AltText : Proc(IImageInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Height : Proc(IImageInformation*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Source : Proc(IImageInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Width : Proc(IImageInformation*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IImageInformationVtable
+    getter query_interface : Proc(IImageInformation*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IImageInformation*, UInt32)
+    getter release : Proc(IImageInformation*, UInt32)
+    getter get_type_info_count : Proc(IImageInformation*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IImageInformation*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IImageInformation*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IImageInformation*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AltText : Proc(IImageInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Height : Proc(IImageInformation*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Source : Proc(IImageInformation*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Width : Proc(IImageInformation*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AltText, @get_Height, @get_Source, @get_Width)
+    end
+  end
 
   @[Extern]
-  record IImageInformation, lpVtbl : IImageInformationVtable* do
+  struct IImageInformation
     GUID = LibC::GUID.new(0x7c907864_u32, 0x346c_u16, 0x4aeb_u16, StaticArray[0x8f_u8, 0x3f_u8, 0x57_u8, 0xda_u8, 0x28_u8, 0x9f_u8, 0x96_u8, 0x9f_u8])
+    getter lpVtbl : IImageInformationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IImageInformation*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1497,29 +1549,33 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record ICategoryVtable,
-    query_interface : Proc(ICategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICategory*, UInt32),
-    release : Proc(ICategory*, UInt32),
-    get_type_info_count : Proc(ICategory*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICategory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICategory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICategory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(ICategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_CategoryID : Proc(ICategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Children : Proc(ICategory*, Void**, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(ICategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(ICategory*, Void**, Win32cr::Foundation::HRESULT),
-    get_Order : Proc(ICategory*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Parent : Proc(ICategory*, Void**, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(ICategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(ICategory*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ICategoryVtable
+    getter query_interface : Proc(ICategory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICategory*, UInt32)
+    getter release : Proc(ICategory*, UInt32)
+    getter get_type_info_count : Proc(ICategory*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICategory*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICategory*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICategory*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(ICategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_CategoryID : Proc(ICategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Children : Proc(ICategory*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(ICategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(ICategory*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Order : Proc(ICategory*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Parent : Proc(ICategory*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(ICategory*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(ICategory*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_CategoryID, @get_Children, @get_Description, @get_Image, @get_Order, @get_Parent, @get_Type, @get_Updates)
+    end
+  end
 
   @[Extern]
-  record ICategory, lpVtbl : ICategoryVtable* do
+  struct ICategory
     GUID = LibC::GUID.new(0x81ddc1b8_u32, 0x9d35_u16, 0x47a6_u16, StaticArray[0xb4_u8, 0x71_u8, 0x5b_u8, 0x80_u8, 0xf5_u8, 0x19_u8, 0x22_u8, 0x3b_u8])
+    getter lpVtbl : ICategoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICategory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1572,23 +1628,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record ICategoryCollectionVtable,
-    query_interface : Proc(ICategoryCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ICategoryCollection*, UInt32),
-    release : Proc(ICategoryCollection*, UInt32),
-    get_type_info_count : Proc(ICategoryCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ICategoryCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ICategoryCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ICategoryCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(ICategoryCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(ICategoryCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(ICategoryCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct ICategoryCollectionVtable
+    getter query_interface : Proc(ICategoryCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ICategoryCollection*, UInt32)
+    getter release : Proc(ICategoryCollection*, UInt32)
+    getter get_type_info_count : Proc(ICategoryCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ICategoryCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ICategoryCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ICategoryCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(ICategoryCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(ICategoryCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(ICategoryCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record ICategoryCollection, lpVtbl : ICategoryCollectionVtable* do
+  struct ICategoryCollection
     GUID = LibC::GUID.new(0x3a56bfb8_u32, 0x576c_u16, 0x43f7_u16, StaticArray[0x93_u8, 0x35_u8, 0xfe_u8, 0x48_u8, 0x38_u8, 0xfd_u8, 0x7e_u8, 0x37_u8])
+    getter lpVtbl : ICategoryCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ICategoryCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1623,24 +1683,28 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationBehaviorVtable,
-    query_interface : Proc(IInstallationBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationBehavior*, UInt32),
-    release : Proc(IInstallationBehavior*, UInt32),
-    get_type_info_count : Proc(IInstallationBehavior*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInstallationBehavior*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInstallationBehavior*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInstallationBehavior*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CanRequestUserInput : Proc(IInstallationBehavior*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Impact : Proc(IInstallationBehavior*, Win32cr::System::UpdateAgent::InstallationImpact*, Win32cr::Foundation::HRESULT),
-    get_RebootBehavior : Proc(IInstallationBehavior*, Win32cr::System::UpdateAgent::InstallationRebootBehavior*, Win32cr::Foundation::HRESULT),
-    get_RequiresNetworkConnectivity : Proc(IInstallationBehavior*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationBehaviorVtable
+    getter query_interface : Proc(IInstallationBehavior*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationBehavior*, UInt32)
+    getter release : Proc(IInstallationBehavior*, UInt32)
+    getter get_type_info_count : Proc(IInstallationBehavior*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInstallationBehavior*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInstallationBehavior*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInstallationBehavior*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CanRequestUserInput : Proc(IInstallationBehavior*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Impact : Proc(IInstallationBehavior*, Win32cr::System::UpdateAgent::InstallationImpact*, Win32cr::Foundation::HRESULT)
+    getter get_RebootBehavior : Proc(IInstallationBehavior*, Win32cr::System::UpdateAgent::InstallationRebootBehavior*, Win32cr::Foundation::HRESULT)
+    getter get_RequiresNetworkConnectivity : Proc(IInstallationBehavior*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CanRequestUserInput, @get_Impact, @get_RebootBehavior, @get_RequiresNetworkConnectivity)
+    end
+  end
 
   @[Extern]
-  record IInstallationBehavior, lpVtbl : IInstallationBehaviorVtable* do
+  struct IInstallationBehavior
     GUID = LibC::GUID.new(0xd9a59339_u32, 0xe245_u16, 0x4dbd_u16, StaticArray[0x96_u8, 0x86_u8, 0x4d_u8, 0x57_u8, 0x63_u8, 0xe3_u8, 0x96_u8, 0x24_u8])
+    getter lpVtbl : IInstallationBehaviorVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationBehavior*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1678,21 +1742,25 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateDownloadContentVtable,
-    query_interface : Proc(IUpdateDownloadContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateDownloadContent*, UInt32),
-    release : Proc(IUpdateDownloadContent*, UInt32),
-    get_type_info_count : Proc(IUpdateDownloadContent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateDownloadContent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateDownloadContent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateDownloadContent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DownloadUrl : Proc(IUpdateDownloadContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateDownloadContentVtable
+    getter query_interface : Proc(IUpdateDownloadContent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateDownloadContent*, UInt32)
+    getter release : Proc(IUpdateDownloadContent*, UInt32)
+    getter get_type_info_count : Proc(IUpdateDownloadContent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateDownloadContent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateDownloadContent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateDownloadContent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadUrl : Proc(IUpdateDownloadContent*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DownloadUrl)
+    end
+  end
 
   @[Extern]
-  record IUpdateDownloadContent, lpVtbl : IUpdateDownloadContentVtable* do
+  struct IUpdateDownloadContent
     GUID = LibC::GUID.new(0x54a2cb2d_u32, 0x9a0c_u16, 0x48b6_u16, StaticArray[0x8a_u8, 0x50_u8, 0x9a_u8, 0xbb_u8, 0x69_u8, 0xee_u8, 0x2d_u8, 0x2_u8])
+    getter lpVtbl : IUpdateDownloadContentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateDownloadContent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1721,22 +1789,26 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateDownloadContent2Vtable,
-    query_interface : Proc(IUpdateDownloadContent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateDownloadContent2*, UInt32),
-    release : Proc(IUpdateDownloadContent2*, UInt32),
-    get_type_info_count : Proc(IUpdateDownloadContent2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateDownloadContent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateDownloadContent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateDownloadContent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DownloadUrl : Proc(IUpdateDownloadContent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsDeltaCompressedContent : Proc(IUpdateDownloadContent2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateDownloadContent2Vtable
+    getter query_interface : Proc(IUpdateDownloadContent2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateDownloadContent2*, UInt32)
+    getter release : Proc(IUpdateDownloadContent2*, UInt32)
+    getter get_type_info_count : Proc(IUpdateDownloadContent2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateDownloadContent2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateDownloadContent2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateDownloadContent2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadUrl : Proc(IUpdateDownloadContent2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsDeltaCompressedContent : Proc(IUpdateDownloadContent2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DownloadUrl, @get_IsDeltaCompressedContent)
+    end
+  end
 
   @[Extern]
-  record IUpdateDownloadContent2, lpVtbl : IUpdateDownloadContent2Vtable* do
+  struct IUpdateDownloadContent2
     GUID = LibC::GUID.new(0xc97ad11b_u32, 0xf257_u16, 0x420b_u16, StaticArray[0x9d_u8, 0x9f_u8, 0x37_u8, 0x7f_u8, 0x73_u8, 0x3f_u8, 0x6f_u8, 0x68_u8])
+    getter lpVtbl : IUpdateDownloadContent2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateDownloadContent2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1768,23 +1840,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateDownloadContentCollectionVtable,
-    query_interface : Proc(IUpdateDownloadContentCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateDownloadContentCollection*, UInt32),
-    release : Proc(IUpdateDownloadContentCollection*, UInt32),
-    get_type_info_count : Proc(IUpdateDownloadContentCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateDownloadContentCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateDownloadContentCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateDownloadContentCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IUpdateDownloadContentCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IUpdateDownloadContentCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IUpdateDownloadContentCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateDownloadContentCollectionVtable
+    getter query_interface : Proc(IUpdateDownloadContentCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateDownloadContentCollection*, UInt32)
+    getter release : Proc(IUpdateDownloadContentCollection*, UInt32)
+    getter get_type_info_count : Proc(IUpdateDownloadContentCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateDownloadContentCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateDownloadContentCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateDownloadContentCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IUpdateDownloadContentCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IUpdateDownloadContentCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IUpdateDownloadContentCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IUpdateDownloadContentCollection, lpVtbl : IUpdateDownloadContentCollectionVtable* do
+  struct IUpdateDownloadContentCollection
     GUID = LibC::GUID.new(0xbc5513c8_u32, 0xb3b8_u16, 0x4bf7_u16, StaticArray[0xa4_u8, 0xd4_u8, 0x36_u8, 0x1c_u8, 0xd_u8, 0x8c_u8, 0x88_u8, 0xba_u8])
+    getter lpVtbl : IUpdateDownloadContentCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateDownloadContentCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -1819,65 +1895,69 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateVtable,
-    query_interface : Proc(IUpdate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdate*, UInt32),
-    release : Proc(IUpdate*, UInt32),
-    get_type_info_count : Proc(IUpdate*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IUpdate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IUpdate*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IUpdate*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IUpdate*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IUpdate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IUpdate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IUpdate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IUpdate*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IUpdate*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IUpdate*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IUpdate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IUpdate*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateVtable
+    getter query_interface : Proc(IUpdate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdate*, UInt32)
+    getter release : Proc(IUpdate*, UInt32)
+    getter get_type_info_count : Proc(IUpdate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IUpdate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IUpdate*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IUpdate*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IUpdate*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IUpdate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IUpdate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IUpdate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IUpdate*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IUpdate*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IUpdate*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IUpdate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IUpdate*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents)
+    end
+  end
 
   @[Extern]
-  record IUpdate, lpVtbl : IUpdateVtable* do
+  struct IUpdate
     GUID = LibC::GUID.new(0x6a92b07a_u32, 0xd821_u16, 0x4682_u16, StaticArray[0xb4_u8, 0x23_u8, 0x5c_u8, 0x80_u8, 0x50_u8, 0x22_u8, 0xcc_u8, 0x4d_u8])
+    getter lpVtbl : IUpdateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2038,73 +2118,77 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWindowsDriverUpdateVtable,
-    query_interface : Proc(IWindowsDriverUpdate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDriverUpdate*, UInt32),
-    release : Proc(IWindowsDriverUpdate*, UInt32),
-    get_type_info_count : Proc(IWindowsDriverUpdate*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWindowsDriverUpdate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWindowsDriverUpdate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWindowsDriverUpdate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IWindowsDriverUpdate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWindowsDriverUpdate*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IWindowsDriverUpdate*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IWindowsDriverUpdate*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT),
-    get_DriverClass : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverHardwareID : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverManufacturer : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverModel : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverProvider : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverVerDate : Proc(IWindowsDriverUpdate*, Float64*, Win32cr::Foundation::HRESULT),
-    get_DeviceProblemNumber : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceStatus : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDriverUpdateVtable
+    getter query_interface : Proc(IWindowsDriverUpdate*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDriverUpdate*, UInt32)
+    getter release : Proc(IWindowsDriverUpdate*, UInt32)
+    getter get_type_info_count : Proc(IWindowsDriverUpdate*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWindowsDriverUpdate*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWindowsDriverUpdate*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWindowsDriverUpdate*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IWindowsDriverUpdate*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWindowsDriverUpdate*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IWindowsDriverUpdate*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IWindowsDriverUpdate*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IWindowsDriverUpdate*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DriverClass : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverHardwareID : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverManufacturer : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverModel : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverProvider : Proc(IWindowsDriverUpdate*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverVerDate : Proc(IWindowsDriverUpdate*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceProblemNumber : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceStatus : Proc(IWindowsDriverUpdate*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_DriverClass, @get_DriverHardwareID, @get_DriverManufacturer, @get_DriverModel, @get_DriverProvider, @get_DriverVerDate, @get_DeviceProblemNumber, @get_DeviceStatus)
+    end
+  end
 
   @[Extern]
-  record IWindowsDriverUpdate, lpVtbl : IWindowsDriverUpdateVtable* do
+  struct IWindowsDriverUpdate
     GUID = LibC::GUID.new(0xb383cd1a_u32, 0x5ce9_u16, 0x4504_u16, StaticArray[0x9f_u8, 0x63_u8, 0x76_u8, 0x4b_u8, 0x12_u8, 0x36_u8, 0xf1_u8, 0x91_u8])
+    getter lpVtbl : IWindowsDriverUpdateVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDriverUpdate*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2289,69 +2373,73 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdate2Vtable,
-    query_interface : Proc(IUpdate2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdate2*, UInt32),
-    release : Proc(IUpdate2*, UInt32),
-    get_type_info_count : Proc(IUpdate2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdate2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdate2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdate2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IUpdate2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IUpdate2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IUpdate2*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IUpdate2*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IUpdate2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IUpdate2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IUpdate2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IUpdate2*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IUpdate2*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IUpdate2*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IUpdate2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IUpdate2*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IUpdate2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdate2Vtable
+    getter query_interface : Proc(IUpdate2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdate2*, UInt32)
+    getter release : Proc(IUpdate2*, UInt32)
+    getter get_type_info_count : Proc(IUpdate2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdate2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdate2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdate2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IUpdate2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IUpdate2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IUpdate2*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IUpdate2*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IUpdate2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IUpdate2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IUpdate2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IUpdate2*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IUpdate2*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IUpdate2*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IUpdate2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IUpdate2*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IUpdate2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache)
+    end
+  end
 
   @[Extern]
-  record IUpdate2, lpVtbl : IUpdate2Vtable* do
+  struct IUpdate2
     GUID = LibC::GUID.new(0x144fe9b0_u32, 0xd23d_u16, 0x4a8b_u16, StaticArray[0x86_u8, 0x34_u8, 0xfb_u8, 0x44_u8, 0x57_u8, 0x53_u8, 0x3b_u8, 0x7a_u8])
+    getter lpVtbl : IUpdate2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdate2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2524,70 +2612,74 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdate3Vtable,
-    query_interface : Proc(IUpdate3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdate3*, UInt32),
-    release : Proc(IUpdate3*, UInt32),
-    get_type_info_count : Proc(IUpdate3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdate3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdate3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdate3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IUpdate3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IUpdate3*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IUpdate3*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IUpdate3*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IUpdate3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IUpdate3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IUpdate3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IUpdate3*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IUpdate3*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IUpdate3*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IUpdate3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IUpdate3*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IUpdate3*, Void*, Win32cr::Foundation::HRESULT),
-    get_BrowseOnly : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdate3Vtable
+    getter query_interface : Proc(IUpdate3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdate3*, UInt32)
+    getter release : Proc(IUpdate3*, UInt32)
+    getter get_type_info_count : Proc(IUpdate3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdate3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdate3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdate3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IUpdate3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IUpdate3*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IUpdate3*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IUpdate3*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IUpdate3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IUpdate3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IUpdate3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IUpdate3*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IUpdate3*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IUpdate3*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IUpdate3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IUpdate3*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IUpdate3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BrowseOnly : Proc(IUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache, @get_BrowseOnly)
+    end
+  end
 
   @[Extern]
-  record IUpdate3, lpVtbl : IUpdate3Vtable* do
+  struct IUpdate3
     GUID = LibC::GUID.new(0x112eda6b_u32, 0x95b3_u16, 0x476f_u16, StaticArray[0x9d_u8, 0x90_u8, 0xae_u8, 0xe8_u8, 0x2c_u8, 0x6b_u8, 0x81_u8, 0x81_u8])
+    getter lpVtbl : IUpdate3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdate3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2763,71 +2855,75 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdate4Vtable,
-    query_interface : Proc(IUpdate4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdate4*, UInt32),
-    release : Proc(IUpdate4*, UInt32),
-    get_type_info_count : Proc(IUpdate4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdate4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdate4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdate4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IUpdate4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IUpdate4*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IUpdate4*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IUpdate4*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IUpdate4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IUpdate4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IUpdate4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IUpdate4*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IUpdate4*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IUpdate4*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IUpdate4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IUpdate4*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IUpdate4*, Void*, Win32cr::Foundation::HRESULT),
-    get_BrowseOnly : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_PerUser : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdate4Vtable
+    getter query_interface : Proc(IUpdate4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdate4*, UInt32)
+    getter release : Proc(IUpdate4*, UInt32)
+    getter get_type_info_count : Proc(IUpdate4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdate4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdate4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdate4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IUpdate4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IUpdate4*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IUpdate4*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IUpdate4*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IUpdate4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IUpdate4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IUpdate4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IUpdate4*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IUpdate4*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IUpdate4*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IUpdate4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IUpdate4*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IUpdate4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BrowseOnly : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_PerUser : Proc(IUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache, @get_BrowseOnly, @get_PerUser)
+    end
+  end
 
   @[Extern]
-  record IUpdate4, lpVtbl : IUpdate4Vtable* do
+  struct IUpdate4
     GUID = LibC::GUID.new(0x27e94b0d_u32, 0x5139_u16, 0x49a2_u16, StaticArray[0x9a_u8, 0x61_u8, 0x93_u8, 0x52_u8, 0x2d_u8, 0xc5_u8, 0x46_u8, 0x52_u8])
+    getter lpVtbl : IUpdate4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdate4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3006,73 +3102,77 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdate5Vtable,
-    query_interface : Proc(IUpdate5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdate5*, UInt32),
-    release : Proc(IUpdate5*, UInt32),
-    get_type_info_count : Proc(IUpdate5*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdate5*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdate5*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdate5*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IUpdate5*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IUpdate5*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IUpdate5*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IUpdate5*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IUpdate5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IUpdate5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IUpdate5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IUpdate5*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IUpdate5*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IUpdate5*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IUpdate5*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IUpdate5*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IUpdate5*, Void*, Win32cr::Foundation::HRESULT),
-    get_BrowseOnly : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_PerUser : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_AutoSelection : Proc(IUpdate5*, Win32cr::System::UpdateAgent::AutoSelectionMode*, Win32cr::Foundation::HRESULT),
-    get_AutoDownload : Proc(IUpdate5*, Win32cr::System::UpdateAgent::AutoDownloadMode*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdate5Vtable
+    getter query_interface : Proc(IUpdate5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdate5*, UInt32)
+    getter release : Proc(IUpdate5*, UInt32)
+    getter get_type_info_count : Proc(IUpdate5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdate5*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdate5*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdate5*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IUpdate5*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IUpdate5*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IUpdate5*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IUpdate5*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IUpdate5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IUpdate5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IUpdate5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IUpdate5*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IUpdate5*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IUpdate5*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IUpdate5*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IUpdate5*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IUpdate5*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BrowseOnly : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_PerUser : Proc(IUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelection : Proc(IUpdate5*, Win32cr::System::UpdateAgent::AutoSelectionMode*, Win32cr::Foundation::HRESULT)
+    getter get_AutoDownload : Proc(IUpdate5*, Win32cr::System::UpdateAgent::AutoDownloadMode*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache, @get_BrowseOnly, @get_PerUser, @get_AutoSelection, @get_AutoDownload)
+    end
+  end
 
   @[Extern]
-  record IUpdate5, lpVtbl : IUpdate5Vtable* do
+  struct IUpdate5
     GUID = LibC::GUID.new(0xc1c2f21a_u32, 0xd2f4_u16, 0x4902_u16, StaticArray[0xb5_u8, 0xc6_u8, 0x8a_u8, 0x8_u8, 0x1c_u8, 0x19_u8, 0xa8_u8, 0x90_u8])
+    getter lpVtbl : IUpdate5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdate5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3257,75 +3357,79 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateExVtable,
-    query_interface : Proc(IUpdateEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateEx*, UInt32),
-    release : Proc(IUpdateEx*, UInt32),
-    get_type_info_count : Proc(IUpdateEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IUpdateEx*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IUpdateEx*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IUpdateEx*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IUpdateEx*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IUpdateEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IUpdateEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IUpdateEx*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IUpdateEx*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IUpdateEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IUpdateEx*, Void*, Win32cr::Foundation::HRESULT),
-    get_BrowseOnly : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_PerUser : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_AutoSelection : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::AutoSelectionMode*, Win32cr::Foundation::HRESULT),
-    get_AutoDownload : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::AutoDownloadMode*, Win32cr::Foundation::HRESULT),
-    get_ExtendedStaticProperty : Proc(IUpdateEx*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    evaluate_extended_dynamic_property : Proc(IUpdateEx*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateExVtable
+    getter query_interface : Proc(IUpdateEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateEx*, UInt32)
+    getter release : Proc(IUpdateEx*, UInt32)
+    getter get_type_info_count : Proc(IUpdateEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IUpdateEx*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IUpdateEx*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IUpdateEx*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IUpdateEx*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IUpdateEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IUpdateEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IUpdateEx*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IUpdateEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IUpdateEx*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IUpdateEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IUpdateEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IUpdateEx*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BrowseOnly : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_PerUser : Proc(IUpdateEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelection : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::AutoSelectionMode*, Win32cr::Foundation::HRESULT)
+    getter get_AutoDownload : Proc(IUpdateEx*, Win32cr::System::UpdateAgent::AutoDownloadMode*, Win32cr::Foundation::HRESULT)
+    getter get_ExtendedStaticProperty : Proc(IUpdateEx*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter evaluate_extended_dynamic_property : Proc(IUpdateEx*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache, @get_BrowseOnly, @get_PerUser, @get_AutoSelection, @get_AutoDownload, @get_ExtendedStaticProperty, @evaluate_extended_dynamic_property)
+    end
+  end
 
   @[Extern]
-  record IUpdateEx, lpVtbl : IUpdateExVtable* do
+  struct IUpdateEx
     GUID = LibC::GUID.new(0x769355a3_u32, 0xc5a0_u16, 0x497c_u16, StaticArray[0xa6_u8, 0x6_u8, 0x56_u8, 0xa_u8, 0x36_u8, 0xd2_u8, 0x12_u8, 0x1c_u8])
+    getter lpVtbl : IUpdateExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3516,77 +3620,81 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWindowsDriverUpdate2Vtable,
-    query_interface : Proc(IWindowsDriverUpdate2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDriverUpdate2*, UInt32),
-    release : Proc(IWindowsDriverUpdate2*, UInt32),
-    get_type_info_count : Proc(IWindowsDriverUpdate2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWindowsDriverUpdate2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWindowsDriverUpdate2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWindowsDriverUpdate2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IWindowsDriverUpdate2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWindowsDriverUpdate2*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IWindowsDriverUpdate2*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IWindowsDriverUpdate2*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    get_DriverClass : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverHardwareID : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverManufacturer : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverModel : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverProvider : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverVerDate : Proc(IWindowsDriverUpdate2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_DeviceProblemNumber : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceStatus : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IWindowsDriverUpdate2*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDriverUpdate2Vtable
+    getter query_interface : Proc(IWindowsDriverUpdate2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDriverUpdate2*, UInt32)
+    getter release : Proc(IWindowsDriverUpdate2*, UInt32)
+    getter get_type_info_count : Proc(IWindowsDriverUpdate2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWindowsDriverUpdate2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWindowsDriverUpdate2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWindowsDriverUpdate2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IWindowsDriverUpdate2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWindowsDriverUpdate2*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IWindowsDriverUpdate2*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IWindowsDriverUpdate2*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DriverClass : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverHardwareID : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverManufacturer : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverModel : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverProvider : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverVerDate : Proc(IWindowsDriverUpdate2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceProblemNumber : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceStatus : Proc(IWindowsDriverUpdate2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IWindowsDriverUpdate2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IWindowsDriverUpdate2*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IWindowsDriverUpdate2*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_DriverClass, @get_DriverHardwareID, @get_DriverManufacturer, @get_DriverModel, @get_DriverProvider, @get_DriverVerDate, @get_DeviceProblemNumber, @get_DeviceStatus, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache)
+    end
+  end
 
   @[Extern]
-  record IWindowsDriverUpdate2, lpVtbl : IWindowsDriverUpdate2Vtable* do
+  struct IWindowsDriverUpdate2
     GUID = LibC::GUID.new(0x615c4269_u32, 0x7a48_u16, 0x43bd_u16, StaticArray[0x96_u8, 0xb7_u8, 0xbf_u8, 0x6c_u8, 0xa2_u8, 0x7d_u8, 0x6c_u8, 0x3e_u8])
+    getter lpVtbl : IWindowsDriverUpdate2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDriverUpdate2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -3783,78 +3891,82 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWindowsDriverUpdate3Vtable,
-    query_interface : Proc(IWindowsDriverUpdate3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDriverUpdate3*, UInt32),
-    release : Proc(IWindowsDriverUpdate3*, UInt32),
-    get_type_info_count : Proc(IWindowsDriverUpdate3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWindowsDriverUpdate3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWindowsDriverUpdate3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWindowsDriverUpdate3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IWindowsDriverUpdate3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate3*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWindowsDriverUpdate3*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IWindowsDriverUpdate3*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IWindowsDriverUpdate3*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    get_DriverClass : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverHardwareID : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverManufacturer : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverModel : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverProvider : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverVerDate : Proc(IWindowsDriverUpdate3*, Float64*, Win32cr::Foundation::HRESULT),
-    get_DeviceProblemNumber : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceStatus : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IWindowsDriverUpdate3*, Void*, Win32cr::Foundation::HRESULT),
-    get_BrowseOnly : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDriverUpdate3Vtable
+    getter query_interface : Proc(IWindowsDriverUpdate3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDriverUpdate3*, UInt32)
+    getter release : Proc(IWindowsDriverUpdate3*, UInt32)
+    getter get_type_info_count : Proc(IWindowsDriverUpdate3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWindowsDriverUpdate3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWindowsDriverUpdate3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWindowsDriverUpdate3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IWindowsDriverUpdate3*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate3*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWindowsDriverUpdate3*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IWindowsDriverUpdate3*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IWindowsDriverUpdate3*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DriverClass : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverHardwareID : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverManufacturer : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverModel : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverProvider : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverVerDate : Proc(IWindowsDriverUpdate3*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceProblemNumber : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceStatus : Proc(IWindowsDriverUpdate3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IWindowsDriverUpdate3*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IWindowsDriverUpdate3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BrowseOnly : Proc(IWindowsDriverUpdate3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_DriverClass, @get_DriverHardwareID, @get_DriverManufacturer, @get_DriverModel, @get_DriverProvider, @get_DriverVerDate, @get_DeviceProblemNumber, @get_DeviceStatus, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache, @get_BrowseOnly)
+    end
+  end
 
   @[Extern]
-  record IWindowsDriverUpdate3, lpVtbl : IWindowsDriverUpdate3Vtable* do
+  struct IWindowsDriverUpdate3
     GUID = LibC::GUID.new(0x49ebd502_u32, 0x4a96_u16, 0x41bd_u16, StaticArray[0x9e_u8, 0x3e_u8, 0x4c_u8, 0x50_u8, 0x57_u8, 0xf4_u8, 0x25_u8, 0xc_u8])
+    getter lpVtbl : IWindowsDriverUpdate3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDriverUpdate3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4054,28 +4166,32 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWindowsDriverUpdateEntryVtable,
-    query_interface : Proc(IWindowsDriverUpdateEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDriverUpdateEntry*, UInt32),
-    release : Proc(IWindowsDriverUpdateEntry*, UInt32),
-    get_type_info_count : Proc(IWindowsDriverUpdateEntry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWindowsDriverUpdateEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWindowsDriverUpdateEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWindowsDriverUpdateEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_DriverClass : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverHardwareID : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverManufacturer : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverModel : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverProvider : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverVerDate : Proc(IWindowsDriverUpdateEntry*, Float64*, Win32cr::Foundation::HRESULT),
-    get_DeviceProblemNumber : Proc(IWindowsDriverUpdateEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceStatus : Proc(IWindowsDriverUpdateEntry*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDriverUpdateEntryVtable
+    getter query_interface : Proc(IWindowsDriverUpdateEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDriverUpdateEntry*, UInt32)
+    getter release : Proc(IWindowsDriverUpdateEntry*, UInt32)
+    getter get_type_info_count : Proc(IWindowsDriverUpdateEntry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWindowsDriverUpdateEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWindowsDriverUpdateEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWindowsDriverUpdateEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_DriverClass : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverHardwareID : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverManufacturer : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverModel : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverProvider : Proc(IWindowsDriverUpdateEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverVerDate : Proc(IWindowsDriverUpdateEntry*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceProblemNumber : Proc(IWindowsDriverUpdateEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceStatus : Proc(IWindowsDriverUpdateEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_DriverClass, @get_DriverHardwareID, @get_DriverManufacturer, @get_DriverModel, @get_DriverProvider, @get_DriverVerDate, @get_DeviceProblemNumber, @get_DeviceStatus)
+    end
+  end
 
   @[Extern]
-  record IWindowsDriverUpdateEntry, lpVtbl : IWindowsDriverUpdateEntryVtable* do
+  struct IWindowsDriverUpdateEntry
     GUID = LibC::GUID.new(0xed8bfe40_u32, 0xa60b_u16, 0x42ea_u16, StaticArray[0x96_u8, 0x52_u8, 0x81_u8, 0x7d_u8, 0xfc_u8, 0xfa_u8, 0x23_u8, 0xec_u8])
+    getter lpVtbl : IWindowsDriverUpdateEntryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDriverUpdateEntry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4125,23 +4241,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWindowsDriverUpdateEntryCollectionVtable,
-    query_interface : Proc(IWindowsDriverUpdateEntryCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDriverUpdateEntryCollection*, UInt32),
-    release : Proc(IWindowsDriverUpdateEntryCollection*, UInt32),
-    get_type_info_count : Proc(IWindowsDriverUpdateEntryCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWindowsDriverUpdateEntryCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWindowsDriverUpdateEntryCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWindowsDriverUpdateEntryCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IWindowsDriverUpdateEntryCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IWindowsDriverUpdateEntryCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IWindowsDriverUpdateEntryCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDriverUpdateEntryCollectionVtable
+    getter query_interface : Proc(IWindowsDriverUpdateEntryCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDriverUpdateEntryCollection*, UInt32)
+    getter release : Proc(IWindowsDriverUpdateEntryCollection*, UInt32)
+    getter get_type_info_count : Proc(IWindowsDriverUpdateEntryCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWindowsDriverUpdateEntryCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWindowsDriverUpdateEntryCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWindowsDriverUpdateEntryCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IWindowsDriverUpdateEntryCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IWindowsDriverUpdateEntryCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IWindowsDriverUpdateEntryCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IWindowsDriverUpdateEntryCollection, lpVtbl : IWindowsDriverUpdateEntryCollectionVtable* do
+  struct IWindowsDriverUpdateEntryCollection
     GUID = LibC::GUID.new(0xd521700_u32, 0xa372_u16, 0x4bef_u16, StaticArray[0x82_u8, 0x8b_u8, 0x3d_u8, 0x0_u8, 0xc1_u8, 0xa_u8, 0xde_u8, 0xbd_u8])
+    getter lpVtbl : IWindowsDriverUpdateEntryCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDriverUpdateEntryCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4176,80 +4296,84 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWindowsDriverUpdate4Vtable,
-    query_interface : Proc(IWindowsDriverUpdate4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDriverUpdate4*, UInt32),
-    release : Proc(IWindowsDriverUpdate4*, UInt32),
-    get_type_info_count : Proc(IWindowsDriverUpdate4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWindowsDriverUpdate4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWindowsDriverUpdate4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWindowsDriverUpdate4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IWindowsDriverUpdate4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate4*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWindowsDriverUpdate4*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IWindowsDriverUpdate4*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IWindowsDriverUpdate4*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_DriverClass : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverHardwareID : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverManufacturer : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverModel : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverProvider : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverVerDate : Proc(IWindowsDriverUpdate4*, Float64*, Win32cr::Foundation::HRESULT),
-    get_DeviceProblemNumber : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceStatus : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IWindowsDriverUpdate4*, Void*, Win32cr::Foundation::HRESULT),
-    get_BrowseOnly : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_WindowsDriverUpdateEntries : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT),
-    get_PerUser : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDriverUpdate4Vtable
+    getter query_interface : Proc(IWindowsDriverUpdate4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDriverUpdate4*, UInt32)
+    getter release : Proc(IWindowsDriverUpdate4*, UInt32)
+    getter get_type_info_count : Proc(IWindowsDriverUpdate4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWindowsDriverUpdate4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWindowsDriverUpdate4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWindowsDriverUpdate4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IWindowsDriverUpdate4*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate4*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWindowsDriverUpdate4*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IWindowsDriverUpdate4*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IWindowsDriverUpdate4*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DriverClass : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverHardwareID : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverManufacturer : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverModel : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverProvider : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverVerDate : Proc(IWindowsDriverUpdate4*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceProblemNumber : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceStatus : Proc(IWindowsDriverUpdate4*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IWindowsDriverUpdate4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BrowseOnly : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_WindowsDriverUpdateEntries : Proc(IWindowsDriverUpdate4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PerUser : Proc(IWindowsDriverUpdate4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_DriverClass, @get_DriverHardwareID, @get_DriverManufacturer, @get_DriverModel, @get_DriverProvider, @get_DriverVerDate, @get_DeviceProblemNumber, @get_DeviceStatus, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache, @get_BrowseOnly, @get_WindowsDriverUpdateEntries, @get_PerUser)
+    end
+  end
 
   @[Extern]
-  record IWindowsDriverUpdate4, lpVtbl : IWindowsDriverUpdate4Vtable* do
+  struct IWindowsDriverUpdate4
     GUID = LibC::GUID.new(0x4c6a2b_u32, 0xc19_u16, 0x4c69_u16, StaticArray[0x9f_u8, 0x5c_u8, 0xa2_u8, 0x69_u8, 0xb2_u8, 0x56_u8, 0xd_u8, 0xb9_u8])
+    getter lpVtbl : IWindowsDriverUpdate4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDriverUpdate4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4455,82 +4579,86 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IWindowsDriverUpdate5Vtable,
-    query_interface : Proc(IWindowsDriverUpdate5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IWindowsDriverUpdate5*, UInt32),
-    release : Proc(IWindowsDriverUpdate5*, UInt32),
-    get_type_info_count : Proc(IWindowsDriverUpdate5*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IWindowsDriverUpdate5*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IWindowsDriverUpdate5*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IWindowsDriverUpdate5*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_BundledUpdates : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_CanRequireSource : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_Deadline : Proc(IWindowsDriverUpdate5*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_EulaAccepted : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_EulaText : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HandlerID : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Identity : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_Image : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_InstallationBehavior : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBeta : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsDownloaded : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsHidden : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsHidden : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_IsInstalled : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsMandatory : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsUninstallable : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Languages : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate5*, Float64*, Win32cr::Foundation::HRESULT),
-    get_MaxDownloadSize : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MinDownloadSize : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_MoreInfoUrls : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_MsrcSeverity : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RecommendedMemory : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReleaseNotes : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Type : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationBehavior : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_KBArticleIDs : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    accept_eula : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::HRESULT),
-    get_DeploymentAction : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT),
-    copy_from_cache : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_DownloadPriority : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    get_DownloadContents : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_DriverClass : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverHardwareID : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverManufacturer : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverModel : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverProvider : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_DriverVerDate : Proc(IWindowsDriverUpdate5*, Float64*, Win32cr::Foundation::HRESULT),
-    get_DeviceProblemNumber : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_DeviceStatus : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsPresent : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CveIDs : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    copy_to_cache : Proc(IWindowsDriverUpdate5*, Void*, Win32cr::Foundation::HRESULT),
-    get_BrowseOnly : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_WindowsDriverUpdateEntries : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT),
-    get_PerUser : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_AutoSelection : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::AutoSelectionMode*, Win32cr::Foundation::HRESULT),
-    get_AutoDownload : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::AutoDownloadMode*, Win32cr::Foundation::HRESULT)
-
+  struct IWindowsDriverUpdate5Vtable
+    getter query_interface : Proc(IWindowsDriverUpdate5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IWindowsDriverUpdate5*, UInt32)
+    getter release : Proc(IWindowsDriverUpdate5*, UInt32)
+    getter get_type_info_count : Proc(IWindowsDriverUpdate5*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IWindowsDriverUpdate5*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IWindowsDriverUpdate5*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IWindowsDriverUpdate5*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelectOnWebSites : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_BundledUpdates : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CanRequireSource : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Deadline : Proc(IWindowsDriverUpdate5*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentAvailable : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_DeltaCompressedContentPreferred : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_EulaAccepted : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_EulaText : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HandlerID : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Identity : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Image : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_InstallationBehavior : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBeta : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsDownloaded : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsHidden : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsHidden : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_IsInstalled : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsMandatory : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsUninstallable : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Languages : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_LastDeploymentChangeTime : Proc(IWindowsDriverUpdate5*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_MaxDownloadSize : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MinDownloadSize : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_MoreInfoUrls : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_MsrcSeverity : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedCpuSpeed : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedHardDiskSpace : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RecommendedMemory : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReleaseNotes : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SecurityBulletinIDs : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupersededUpdateIDs : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Type : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::UpdateType*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationBehavior : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_KBArticleIDs : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter accept_eula : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::HRESULT)
+    getter get_DeploymentAction : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::DeploymentAction*, Win32cr::Foundation::HRESULT)
+    getter copy_from_cache : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_DownloadPriority : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter get_DownloadContents : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_DriverClass : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverHardwareID : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverManufacturer : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverModel : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverProvider : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_DriverVerDate : Proc(IWindowsDriverUpdate5*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceProblemNumber : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_DeviceStatus : Proc(IWindowsDriverUpdate5*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsPresent : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CveIDs : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter copy_to_cache : Proc(IWindowsDriverUpdate5*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_BrowseOnly : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_WindowsDriverUpdateEntries : Proc(IWindowsDriverUpdate5*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_PerUser : Proc(IWindowsDriverUpdate5*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_AutoSelection : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::AutoSelectionMode*, Win32cr::Foundation::HRESULT)
+    getter get_AutoDownload : Proc(IWindowsDriverUpdate5*, Win32cr::System::UpdateAgent::AutoDownloadMode*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Title, @get_AutoSelectOnWebSites, @get_BundledUpdates, @get_CanRequireSource, @get_Categories, @get_Deadline, @get_DeltaCompressedContentAvailable, @get_DeltaCompressedContentPreferred, @get_Description, @get_EulaAccepted, @get_EulaText, @get_HandlerID, @get_Identity, @get_Image, @get_InstallationBehavior, @get_IsBeta, @get_IsDownloaded, @get_IsHidden, @put_IsHidden, @get_IsInstalled, @get_IsMandatory, @get_IsUninstallable, @get_Languages, @get_LastDeploymentChangeTime, @get_MaxDownloadSize, @get_MinDownloadSize, @get_MoreInfoUrls, @get_MsrcSeverity, @get_RecommendedCpuSpeed, @get_RecommendedHardDiskSpace, @get_RecommendedMemory, @get_ReleaseNotes, @get_SecurityBulletinIDs, @get_SupersededUpdateIDs, @get_SupportUrl, @get_Type, @get_UninstallationNotes, @get_UninstallationBehavior, @get_UninstallationSteps, @get_KBArticleIDs, @accept_eula, @get_DeploymentAction, @copy_from_cache, @get_DownloadPriority, @get_DownloadContents, @get_DriverClass, @get_DriverHardwareID, @get_DriverManufacturer, @get_DriverModel, @get_DriverProvider, @get_DriverVerDate, @get_DeviceProblemNumber, @get_DeviceStatus, @get_RebootRequired, @get_IsPresent, @get_CveIDs, @copy_to_cache, @get_BrowseOnly, @get_WindowsDriverUpdateEntries, @get_PerUser, @get_AutoSelection, @get_AutoDownload)
+    end
+  end
 
   @[Extern]
-  record IWindowsDriverUpdate5, lpVtbl : IWindowsDriverUpdate5Vtable* do
+  struct IWindowsDriverUpdate5
     GUID = LibC::GUID.new(0x70cf5c82_u32, 0x8642_u16, 0x42bb_u16, StaticArray[0x9d_u8, 0xbc_u8, 0xc_u8, 0xfd_u8, 0x26_u8, 0x3c_u8, 0x6c_u8, 0x4f_u8])
+    getter lpVtbl : IWindowsDriverUpdate5Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IWindowsDriverUpdate5*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4742,30 +4870,34 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateCollectionVtable,
-    query_interface : Proc(IUpdateCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateCollection*, UInt32),
-    release : Proc(IUpdateCollection*, UInt32),
-    get_type_info_count : Proc(IUpdateCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IUpdateCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    put_Item : Proc(IUpdateCollection*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IUpdateCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IUpdateCollection*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IUpdateCollection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    add : Proc(IUpdateCollection*, Void*, Int32*, Win32cr::Foundation::HRESULT),
-    clear : Proc(IUpdateCollection*, Win32cr::Foundation::HRESULT),
-    copy : Proc(IUpdateCollection*, Void**, Win32cr::Foundation::HRESULT),
-    insert : Proc(IUpdateCollection*, Int32, Void*, Win32cr::Foundation::HRESULT),
-    remove_at : Proc(IUpdateCollection*, Int32, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateCollectionVtable
+    getter query_interface : Proc(IUpdateCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateCollection*, UInt32)
+    getter release : Proc(IUpdateCollection*, UInt32)
+    getter get_type_info_count : Proc(IUpdateCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IUpdateCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Item : Proc(IUpdateCollection*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IUpdateCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IUpdateCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IUpdateCollection*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter add : Proc(IUpdateCollection*, Void*, Int32*, Win32cr::Foundation::HRESULT)
+    getter clear : Proc(IUpdateCollection*, Win32cr::Foundation::HRESULT)
+    getter copy : Proc(IUpdateCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter insert : Proc(IUpdateCollection*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter remove_at : Proc(IUpdateCollection*, Int32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @put_Item, @get__NewEnum, @get_Count, @get_ReadOnly, @add, @clear, @copy, @insert, @remove_at)
+    end
+  end
 
   @[Extern]
-  record IUpdateCollection, lpVtbl : IUpdateCollectionVtable* do
+  struct IUpdateCollection
     GUID = LibC::GUID.new(0x7f7438c_u32, 0x7709_u16, 0x4ca5_u16, StaticArray[0xb5_u8, 0x18_u8, 0x91_u8, 0x27_u8, 0x92_u8, 0x88_u8, 0x13_u8, 0x4e_u8])
+    getter lpVtbl : IUpdateCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4821,23 +4953,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateExceptionVtable,
-    query_interface : Proc(IUpdateException*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateException*, UInt32),
-    release : Proc(IUpdateException*, UInt32),
-    get_type_info_count : Proc(IUpdateException*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateException*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateException*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateException*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(IUpdateException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HResult : Proc(IUpdateException*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Context : Proc(IUpdateException*, Win32cr::System::UpdateAgent::UpdateExceptionContext*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateExceptionVtable
+    getter query_interface : Proc(IUpdateException*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateException*, UInt32)
+    getter release : Proc(IUpdateException*, UInt32)
+    getter get_type_info_count : Proc(IUpdateException*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateException*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateException*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateException*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(IUpdateException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HResult : Proc(IUpdateException*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Context : Proc(IUpdateException*, Win32cr::System::UpdateAgent::UpdateExceptionContext*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Message, @get_HResult, @get_Context)
+    end
+  end
 
   @[Extern]
-  record IUpdateException, lpVtbl : IUpdateExceptionVtable* do
+  struct IUpdateException
     GUID = LibC::GUID.new(0xa376dd5e_u32, 0x9d4_u16, 0x427f_u16, StaticArray[0xaf_u8, 0x7c_u8, 0xfe_u8, 0xd5_u8, 0xb6_u8, 0xe1_u8, 0xc1_u8, 0xd6_u8])
+    getter lpVtbl : IUpdateExceptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateException*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4872,24 +5008,28 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInvalidProductLicenseExceptionVtable,
-    query_interface : Proc(IInvalidProductLicenseException*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInvalidProductLicenseException*, UInt32),
-    release : Proc(IInvalidProductLicenseException*, UInt32),
-    get_type_info_count : Proc(IInvalidProductLicenseException*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInvalidProductLicenseException*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInvalidProductLicenseException*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInvalidProductLicenseException*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Message : Proc(IInvalidProductLicenseException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_HResult : Proc(IInvalidProductLicenseException*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Context : Proc(IInvalidProductLicenseException*, Win32cr::System::UpdateAgent::UpdateExceptionContext*, Win32cr::Foundation::HRESULT),
-    get_Product : Proc(IInvalidProductLicenseException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IInvalidProductLicenseExceptionVtable
+    getter query_interface : Proc(IInvalidProductLicenseException*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInvalidProductLicenseException*, UInt32)
+    getter release : Proc(IInvalidProductLicenseException*, UInt32)
+    getter get_type_info_count : Proc(IInvalidProductLicenseException*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInvalidProductLicenseException*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInvalidProductLicenseException*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInvalidProductLicenseException*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Message : Proc(IInvalidProductLicenseException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_HResult : Proc(IInvalidProductLicenseException*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Context : Proc(IInvalidProductLicenseException*, Win32cr::System::UpdateAgent::UpdateExceptionContext*, Win32cr::Foundation::HRESULT)
+    getter get_Product : Proc(IInvalidProductLicenseException*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Message, @get_HResult, @get_Context, @get_Product)
+    end
+  end
 
   @[Extern]
-  record IInvalidProductLicenseException, lpVtbl : IInvalidProductLicenseExceptionVtable* do
+  struct IInvalidProductLicenseException
     GUID = LibC::GUID.new(0xa37d00f5_u32, 0x7bb0_u16, 0x4953_u16, StaticArray[0xb4_u8, 0x14_u8, 0xf9_u8, 0xe9_u8, 0x83_u8, 0x26_u8, 0xf2_u8, 0xe8_u8])
+    getter lpVtbl : IInvalidProductLicenseExceptionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInvalidProductLicenseException*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4927,23 +5067,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateExceptionCollectionVtable,
-    query_interface : Proc(IUpdateExceptionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateExceptionCollection*, UInt32),
-    release : Proc(IUpdateExceptionCollection*, UInt32),
-    get_type_info_count : Proc(IUpdateExceptionCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateExceptionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateExceptionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateExceptionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IUpdateExceptionCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IUpdateExceptionCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IUpdateExceptionCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateExceptionCollectionVtable
+    getter query_interface : Proc(IUpdateExceptionCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateExceptionCollection*, UInt32)
+    getter release : Proc(IUpdateExceptionCollection*, UInt32)
+    getter get_type_info_count : Proc(IUpdateExceptionCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateExceptionCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateExceptionCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateExceptionCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IUpdateExceptionCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IUpdateExceptionCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IUpdateExceptionCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IUpdateExceptionCollection, lpVtbl : IUpdateExceptionCollectionVtable* do
+  struct IUpdateExceptionCollection
     GUID = LibC::GUID.new(0x503626a3_u32, 0x8e14_u16, 0x4729_u16, StaticArray[0x93_u8, 0x55_u8, 0xf_u8, 0xe6_u8, 0x64_u8, 0xbd_u8, 0x23_u8, 0x21_u8])
+    getter lpVtbl : IUpdateExceptionCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateExceptionCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -4978,24 +5122,28 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record ISearchResultVtable,
-    query_interface : Proc(ISearchResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISearchResult*, UInt32),
-    release : Proc(ISearchResult*, UInt32),
-    get_type_info_count : Proc(ISearchResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISearchResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISearchResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISearchResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ResultCode : Proc(ISearchResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT),
-    get_RootCategories : Proc(ISearchResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(ISearchResult*, Void**, Win32cr::Foundation::HRESULT),
-    get_Warnings : Proc(ISearchResult*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISearchResultVtable
+    getter query_interface : Proc(ISearchResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISearchResult*, UInt32)
+    getter release : Proc(ISearchResult*, UInt32)
+    getter get_type_info_count : Proc(ISearchResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISearchResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISearchResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISearchResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ResultCode : Proc(ISearchResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
+    getter get_RootCategories : Proc(ISearchResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(ISearchResult*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Warnings : Proc(ISearchResult*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ResultCode, @get_RootCategories, @get_Updates, @get_Warnings)
+    end
+  end
 
   @[Extern]
-  record ISearchResult, lpVtbl : ISearchResultVtable* do
+  struct ISearchResult
     GUID = LibC::GUID.new(0xd40cff62_u32, 0xe08c_u16, 0x4498_u16, StaticArray[0x94_u8, 0x1a_u8, 0x1_u8, 0xe2_u8, 0x5f_u8, 0xf_u8, 0xd3_u8, 0x3c_u8])
+    getter lpVtbl : ISearchResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISearchResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5033,24 +5181,28 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record ISearchJobVtable,
-    query_interface : Proc(ISearchJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISearchJob*, UInt32),
-    release : Proc(ISearchJob*, UInt32),
-    get_type_info_count : Proc(ISearchJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISearchJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISearchJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISearchJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AsyncState : Proc(ISearchJob*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_IsCompleted : Proc(ISearchJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    clean_up : Proc(ISearchJob*, Win32cr::Foundation::HRESULT),
-    request_abort : Proc(ISearchJob*, Win32cr::Foundation::HRESULT)
-
+  struct ISearchJobVtable
+    getter query_interface : Proc(ISearchJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISearchJob*, UInt32)
+    getter release : Proc(ISearchJob*, UInt32)
+    getter get_type_info_count : Proc(ISearchJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISearchJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISearchJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISearchJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AsyncState : Proc(ISearchJob*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_IsCompleted : Proc(ISearchJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter clean_up : Proc(ISearchJob*, Win32cr::Foundation::HRESULT)
+    getter request_abort : Proc(ISearchJob*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AsyncState, @get_IsCompleted, @clean_up, @request_abort)
+    end
+  end
 
   @[Extern]
-  record ISearchJob, lpVtbl : ISearchJobVtable* do
+  struct ISearchJob
     GUID = LibC::GUID.new(0x7366ea16_u32, 0x7a1a_u16, 0x4ea2_u16, StaticArray[0xb0_u8, 0x42_u8, 0x97_u8, 0x3d_u8, 0x3e_u8, 0x9c_u8, 0xd9_u8, 0x9b_u8])
+    getter lpVtbl : ISearchJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISearchJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5088,20 +5240,24 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record ISearchCompletedCallbackArgsVtable,
-    query_interface : Proc(ISearchCompletedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISearchCompletedCallbackArgs*, UInt32),
-    release : Proc(ISearchCompletedCallbackArgs*, UInt32),
-    get_type_info_count : Proc(ISearchCompletedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(ISearchCompletedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(ISearchCompletedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(ISearchCompletedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct ISearchCompletedCallbackArgsVtable
+    getter query_interface : Proc(ISearchCompletedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISearchCompletedCallbackArgs*, UInt32)
+    getter release : Proc(ISearchCompletedCallbackArgs*, UInt32)
+    getter get_type_info_count : Proc(ISearchCompletedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(ISearchCompletedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(ISearchCompletedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(ISearchCompletedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record ISearchCompletedCallbackArgs, lpVtbl : ISearchCompletedCallbackArgsVtable* do
+  struct ISearchCompletedCallbackArgs
     GUID = LibC::GUID.new(0xa700a634_u32, 0x2850_u16, 0x4c47_u16, StaticArray[0x93_u8, 0x8a_u8, 0x9e_u8, 0x4b_u8, 0x6e_u8, 0x5a_u8, 0xf9_u8, 0xa6_u8])
+    getter lpVtbl : ISearchCompletedCallbackArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISearchCompletedCallbackArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5127,17 +5283,21 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record ISearchCompletedCallbackVtable,
-    query_interface : Proc(ISearchCompletedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISearchCompletedCallback*, UInt32),
-    release : Proc(ISearchCompletedCallback*, UInt32),
-    invoke : Proc(ISearchCompletedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct ISearchCompletedCallbackVtable
+    getter query_interface : Proc(ISearchCompletedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISearchCompletedCallback*, UInt32)
+    getter release : Proc(ISearchCompletedCallback*, UInt32)
+    getter invoke : Proc(ISearchCompletedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record ISearchCompletedCallback, lpVtbl : ISearchCompletedCallbackVtable* do
+  struct ISearchCompletedCallback
     GUID = LibC::GUID.new(0x88aee058_u32, 0xd4b0_u16, 0x4725_u16, StaticArray[0xa2_u8, 0xf1_u8, 0x81_u8, 0x4a_u8, 0x67_u8, 0xae_u8, 0x96_u8, 0x4c_u8])
+    getter lpVtbl : ISearchCompletedCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISearchCompletedCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5154,34 +5314,38 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateHistoryEntryVtable,
-    query_interface : Proc(IUpdateHistoryEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateHistoryEntry*, UInt32),
-    release : Proc(IUpdateHistoryEntry*, UInt32),
-    get_type_info_count : Proc(IUpdateHistoryEntry*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateHistoryEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateHistoryEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateHistoryEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Operation : Proc(IUpdateHistoryEntry*, Win32cr::System::UpdateAgent::UpdateOperation*, Win32cr::Foundation::HRESULT),
-    get_ResultCode : Proc(IUpdateHistoryEntry*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT),
-    get_HResult : Proc(IUpdateHistoryEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Date : Proc(IUpdateHistoryEntry*, Float64*, Win32cr::Foundation::HRESULT),
-    get_UpdateIdentity : Proc(IUpdateHistoryEntry*, Void**, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UnmappedResultCode : Proc(IUpdateHistoryEntry*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServerSelection : Proc(IUpdateHistoryEntry*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT),
-    get_ServiceID : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IUpdateHistoryEntry*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateHistoryEntryVtable
+    getter query_interface : Proc(IUpdateHistoryEntry*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateHistoryEntry*, UInt32)
+    getter release : Proc(IUpdateHistoryEntry*, UInt32)
+    getter get_type_info_count : Proc(IUpdateHistoryEntry*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateHistoryEntry*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateHistoryEntry*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateHistoryEntry*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Operation : Proc(IUpdateHistoryEntry*, Win32cr::System::UpdateAgent::UpdateOperation*, Win32cr::Foundation::HRESULT)
+    getter get_ResultCode : Proc(IUpdateHistoryEntry*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
+    getter get_HResult : Proc(IUpdateHistoryEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Date : Proc(IUpdateHistoryEntry*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_UpdateIdentity : Proc(IUpdateHistoryEntry*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UnmappedResultCode : Proc(IUpdateHistoryEntry*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServerSelection : Proc(IUpdateHistoryEntry*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceID : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IUpdateHistoryEntry*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IUpdateHistoryEntry*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Operation, @get_ResultCode, @get_HResult, @get_Date, @get_UpdateIdentity, @get_Title, @get_Description, @get_UnmappedResultCode, @get_ClientApplicationID, @get_ServerSelection, @get_ServiceID, @get_UninstallationSteps, @get_UninstallationNotes, @get_SupportUrl)
+    end
+  end
 
   @[Extern]
-  record IUpdateHistoryEntry, lpVtbl : IUpdateHistoryEntryVtable* do
+  struct IUpdateHistoryEntry
     GUID = LibC::GUID.new(0xbe56a644_u32, 0xaf0e_u16, 0x4e0e_u16, StaticArray[0xa3_u8, 0x11_u8, 0xc1_u8, 0xd8_u8, 0xe6_u8, 0x95_u8, 0xcb_u8, 0xff_u8])
+    getter lpVtbl : IUpdateHistoryEntryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateHistoryEntry*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5249,35 +5413,39 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateHistoryEntry2Vtable,
-    query_interface : Proc(IUpdateHistoryEntry2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateHistoryEntry2*, UInt32),
-    release : Proc(IUpdateHistoryEntry2*, UInt32),
-    get_type_info_count : Proc(IUpdateHistoryEntry2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateHistoryEntry2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateHistoryEntry2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateHistoryEntry2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Operation : Proc(IUpdateHistoryEntry2*, Win32cr::System::UpdateAgent::UpdateOperation*, Win32cr::Foundation::HRESULT),
-    get_ResultCode : Proc(IUpdateHistoryEntry2*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT),
-    get_HResult : Proc(IUpdateHistoryEntry2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_Date : Proc(IUpdateHistoryEntry2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_UpdateIdentity : Proc(IUpdateHistoryEntry2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Title : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Description : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UnmappedResultCode : Proc(IUpdateHistoryEntry2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ServerSelection : Proc(IUpdateHistoryEntry2*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT),
-    get_ServiceID : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_UninstallationSteps : Proc(IUpdateHistoryEntry2*, Void**, Win32cr::Foundation::HRESULT),
-    get_UninstallationNotes : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SupportUrl : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_Categories : Proc(IUpdateHistoryEntry2*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateHistoryEntry2Vtable
+    getter query_interface : Proc(IUpdateHistoryEntry2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateHistoryEntry2*, UInt32)
+    getter release : Proc(IUpdateHistoryEntry2*, UInt32)
+    getter get_type_info_count : Proc(IUpdateHistoryEntry2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateHistoryEntry2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateHistoryEntry2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateHistoryEntry2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Operation : Proc(IUpdateHistoryEntry2*, Win32cr::System::UpdateAgent::UpdateOperation*, Win32cr::Foundation::HRESULT)
+    getter get_ResultCode : Proc(IUpdateHistoryEntry2*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
+    getter get_HResult : Proc(IUpdateHistoryEntry2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_Date : Proc(IUpdateHistoryEntry2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_UpdateIdentity : Proc(IUpdateHistoryEntry2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Title : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Description : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UnmappedResultCode : Proc(IUpdateHistoryEntry2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ServerSelection : Proc(IUpdateHistoryEntry2*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceID : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationSteps : Proc(IUpdateHistoryEntry2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UninstallationNotes : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SupportUrl : Proc(IUpdateHistoryEntry2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_Categories : Proc(IUpdateHistoryEntry2*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Operation, @get_ResultCode, @get_HResult, @get_Date, @get_UpdateIdentity, @get_Title, @get_Description, @get_UnmappedResultCode, @get_ClientApplicationID, @get_ServerSelection, @get_ServiceID, @get_UninstallationSteps, @get_UninstallationNotes, @get_SupportUrl, @get_Categories)
+    end
+  end
 
   @[Extern]
-  record IUpdateHistoryEntry2, lpVtbl : IUpdateHistoryEntry2Vtable* do
+  struct IUpdateHistoryEntry2
     GUID = LibC::GUID.new(0xc2bfb780_u32, 0x4539_u16, 0x4132_u16, StaticArray[0xab_u8, 0x8c_u8, 0xa_u8, 0x87_u8, 0x72_u8, 0x1_u8, 0x3a_u8, 0xb6_u8])
+    getter lpVtbl : IUpdateHistoryEntry2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateHistoryEntry2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5348,23 +5516,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateHistoryEntryCollectionVtable,
-    query_interface : Proc(IUpdateHistoryEntryCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateHistoryEntryCollection*, UInt32),
-    release : Proc(IUpdateHistoryEntryCollection*, UInt32),
-    get_type_info_count : Proc(IUpdateHistoryEntryCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateHistoryEntryCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateHistoryEntryCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateHistoryEntryCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IUpdateHistoryEntryCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IUpdateHistoryEntryCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IUpdateHistoryEntryCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateHistoryEntryCollectionVtable
+    getter query_interface : Proc(IUpdateHistoryEntryCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateHistoryEntryCollection*, UInt32)
+    getter release : Proc(IUpdateHistoryEntryCollection*, UInt32)
+    getter get_type_info_count : Proc(IUpdateHistoryEntryCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateHistoryEntryCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateHistoryEntryCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateHistoryEntryCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IUpdateHistoryEntryCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IUpdateHistoryEntryCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IUpdateHistoryEntryCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IUpdateHistoryEntryCollection, lpVtbl : IUpdateHistoryEntryCollectionVtable* do
+  struct IUpdateHistoryEntryCollection
     GUID = LibC::GUID.new(0xa7f04f3c_u32, 0xa290_u16, 0x435b_u16, StaticArray[0xaa_u8, 0xdf_u8, 0xa1_u8, 0x16_u8, 0xc3_u8, 0x35_u8, 0x7a_u8, 0x5c_u8])
+    getter lpVtbl : IUpdateHistoryEntryCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateHistoryEntryCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5399,38 +5571,42 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateSearcherVtable,
-    query_interface : Proc(IUpdateSearcher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateSearcher*, UInt32),
-    release : Proc(IUpdateSearcher*, UInt32),
-    get_type_info_count : Proc(IUpdateSearcher*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateSearcher*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateSearcher*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateSearcher*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ServerSelection : Proc(IUpdateSearcher*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT),
-    put_ServerSelection : Proc(IUpdateSearcher*, Win32cr::System::UpdateAgent::ServerSelection, Win32cr::Foundation::HRESULT),
-    begin_search : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    end_search : Proc(IUpdateSearcher*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    escape_string : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    query_history : Proc(IUpdateSearcher*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    search : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Online : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Online : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_total_history_count : Proc(IUpdateSearcher*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ServiceID : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceID : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateSearcherVtable
+    getter query_interface : Proc(IUpdateSearcher*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateSearcher*, UInt32)
+    getter release : Proc(IUpdateSearcher*, UInt32)
+    getter get_type_info_count : Proc(IUpdateSearcher*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateSearcher*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateSearcher*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateSearcher*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ServerSelection : Proc(IUpdateSearcher*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT)
+    getter put_ServerSelection : Proc(IUpdateSearcher*, Win32cr::System::UpdateAgent::ServerSelection, Win32cr::Foundation::HRESULT)
+    getter begin_search : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter end_search : Proc(IUpdateSearcher*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter escape_string : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter query_history : Proc(IUpdateSearcher*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter search : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Online : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Online : Proc(IUpdateSearcher*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_total_history_count : Proc(IUpdateSearcher*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceID : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceID : Proc(IUpdateSearcher*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CanAutomaticallyUpgradeService, @put_CanAutomaticallyUpgradeService, @get_ClientApplicationID, @put_ClientApplicationID, @get_IncludePotentiallySupersededUpdates, @put_IncludePotentiallySupersededUpdates, @get_ServerSelection, @put_ServerSelection, @begin_search, @end_search, @escape_string, @query_history, @search, @get_Online, @put_Online, @get_total_history_count, @get_ServiceID, @put_ServiceID)
+    end
+  end
 
   @[Extern]
-  record IUpdateSearcher, lpVtbl : IUpdateSearcherVtable* do
+  struct IUpdateSearcher
     GUID = LibC::GUID.new(0x8f45abf1_u32, 0xf9ae_u16, 0x4b95_u16, StaticArray[0xa9_u8, 0x33_u8, 0xf0_u8, 0xf6_u8, 0x6e_u8, 0x50_u8, 0x56_u8, 0xea_u8])
+    getter lpVtbl : IUpdateSearcherVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateSearcher*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5510,40 +5686,44 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateSearcher2Vtable,
-    query_interface : Proc(IUpdateSearcher2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateSearcher2*, UInt32),
-    release : Proc(IUpdateSearcher2*, UInt32),
-    get_type_info_count : Proc(IUpdateSearcher2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateSearcher2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateSearcher2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateSearcher2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ServerSelection : Proc(IUpdateSearcher2*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT),
-    put_ServerSelection : Proc(IUpdateSearcher2*, Win32cr::System::UpdateAgent::ServerSelection, Win32cr::Foundation::HRESULT),
-    begin_search : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    end_search : Proc(IUpdateSearcher2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    escape_string : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    query_history : Proc(IUpdateSearcher2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    search : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Online : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Online : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_total_history_count : Proc(IUpdateSearcher2*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ServiceID : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceID : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IgnoreDownloadPriority : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IgnoreDownloadPriority : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateSearcher2Vtable
+    getter query_interface : Proc(IUpdateSearcher2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateSearcher2*, UInt32)
+    getter release : Proc(IUpdateSearcher2*, UInt32)
+    getter get_type_info_count : Proc(IUpdateSearcher2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateSearcher2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateSearcher2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateSearcher2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ServerSelection : Proc(IUpdateSearcher2*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT)
+    getter put_ServerSelection : Proc(IUpdateSearcher2*, Win32cr::System::UpdateAgent::ServerSelection, Win32cr::Foundation::HRESULT)
+    getter begin_search : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter end_search : Proc(IUpdateSearcher2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter escape_string : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter query_history : Proc(IUpdateSearcher2*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter search : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Online : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Online : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_total_history_count : Proc(IUpdateSearcher2*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceID : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceID : Proc(IUpdateSearcher2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IgnoreDownloadPriority : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IgnoreDownloadPriority : Proc(IUpdateSearcher2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CanAutomaticallyUpgradeService, @put_CanAutomaticallyUpgradeService, @get_ClientApplicationID, @put_ClientApplicationID, @get_IncludePotentiallySupersededUpdates, @put_IncludePotentiallySupersededUpdates, @get_ServerSelection, @put_ServerSelection, @begin_search, @end_search, @escape_string, @query_history, @search, @get_Online, @put_Online, @get_total_history_count, @get_ServiceID, @put_ServiceID, @get_IgnoreDownloadPriority, @put_IgnoreDownloadPriority)
+    end
+  end
 
   @[Extern]
-  record IUpdateSearcher2, lpVtbl : IUpdateSearcher2Vtable* do
+  struct IUpdateSearcher2
     GUID = LibC::GUID.new(0x4cbdcb2d_u32, 0x1589_u16, 0x4beb_u16, StaticArray[0xbd_u8, 0x1c_u8, 0x3e_u8, 0x58_u8, 0x2f_u8, 0xf0_u8, 0xad_u8, 0xd0_u8])
+    getter lpVtbl : IUpdateSearcher2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateSearcher2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5629,42 +5809,46 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateSearcher3Vtable,
-    query_interface : Proc(IUpdateSearcher3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateSearcher3*, UInt32),
-    release : Proc(IUpdateSearcher3*, UInt32),
-    get_type_info_count : Proc(IUpdateSearcher3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateSearcher3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateSearcher3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateSearcher3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ServerSelection : Proc(IUpdateSearcher3*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT),
-    put_ServerSelection : Proc(IUpdateSearcher3*, Win32cr::System::UpdateAgent::ServerSelection, Win32cr::Foundation::HRESULT),
-    begin_search : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    end_search : Proc(IUpdateSearcher3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    escape_string : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    query_history : Proc(IUpdateSearcher3*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT),
-    search : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_Online : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_Online : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_total_history_count : Proc(IUpdateSearcher3*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ServiceID : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ServiceID : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IgnoreDownloadPriority : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IgnoreDownloadPriority : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_SearchScope : Proc(IUpdateSearcher3*, Win32cr::System::UpdateAgent::SearchScope*, Win32cr::Foundation::HRESULT),
-    put_SearchScope : Proc(IUpdateSearcher3*, Win32cr::System::UpdateAgent::SearchScope, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateSearcher3Vtable
+    getter query_interface : Proc(IUpdateSearcher3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateSearcher3*, UInt32)
+    getter release : Proc(IUpdateSearcher3*, UInt32)
+    getter get_type_info_count : Proc(IUpdateSearcher3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateSearcher3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateSearcher3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateSearcher3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_CanAutomaticallyUpgradeService : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IncludePotentiallySupersededUpdates : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ServerSelection : Proc(IUpdateSearcher3*, Win32cr::System::UpdateAgent::ServerSelection*, Win32cr::Foundation::HRESULT)
+    getter put_ServerSelection : Proc(IUpdateSearcher3*, Win32cr::System::UpdateAgent::ServerSelection, Win32cr::Foundation::HRESULT)
+    getter begin_search : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter end_search : Proc(IUpdateSearcher3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter escape_string : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter query_history : Proc(IUpdateSearcher3*, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter search : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Online : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_Online : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_total_history_count : Proc(IUpdateSearcher3*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceID : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ServiceID : Proc(IUpdateSearcher3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IgnoreDownloadPriority : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IgnoreDownloadPriority : Proc(IUpdateSearcher3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_SearchScope : Proc(IUpdateSearcher3*, Win32cr::System::UpdateAgent::SearchScope*, Win32cr::Foundation::HRESULT)
+    getter put_SearchScope : Proc(IUpdateSearcher3*, Win32cr::System::UpdateAgent::SearchScope, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CanAutomaticallyUpgradeService, @put_CanAutomaticallyUpgradeService, @get_ClientApplicationID, @put_ClientApplicationID, @get_IncludePotentiallySupersededUpdates, @put_IncludePotentiallySupersededUpdates, @get_ServerSelection, @put_ServerSelection, @begin_search, @end_search, @escape_string, @query_history, @search, @get_Online, @put_Online, @get_total_history_count, @get_ServiceID, @put_ServiceID, @get_IgnoreDownloadPriority, @put_IgnoreDownloadPriority, @get_SearchScope, @put_SearchScope)
+    end
+  end
 
   @[Extern]
-  record IUpdateSearcher3, lpVtbl : IUpdateSearcher3Vtable* do
+  struct IUpdateSearcher3
     GUID = LibC::GUID.new(0x4c6895d_u32, 0xeaf2_u16, 0x4034_u16, StaticArray[0x97_u8, 0xf3_u8, 0x31_u8, 0x1d_u8, 0xe9_u8, 0xbe_u8, 0x41_u8, 0x3a_u8])
+    getter lpVtbl : IUpdateSearcher3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateSearcher3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5756,22 +5940,26 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateDownloadResultVtable,
-    query_interface : Proc(IUpdateDownloadResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateDownloadResult*, UInt32),
-    release : Proc(IUpdateDownloadResult*, UInt32),
-    get_type_info_count : Proc(IUpdateDownloadResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateDownloadResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateDownloadResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateDownloadResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_HResult : Proc(IUpdateDownloadResult*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ResultCode : Proc(IUpdateDownloadResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateDownloadResultVtable
+    getter query_interface : Proc(IUpdateDownloadResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateDownloadResult*, UInt32)
+    getter release : Proc(IUpdateDownloadResult*, UInt32)
+    getter get_type_info_count : Proc(IUpdateDownloadResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateDownloadResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateDownloadResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateDownloadResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_HResult : Proc(IUpdateDownloadResult*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ResultCode : Proc(IUpdateDownloadResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_HResult, @get_ResultCode)
+    end
+  end
 
   @[Extern]
-  record IUpdateDownloadResult, lpVtbl : IUpdateDownloadResultVtable* do
+  struct IUpdateDownloadResult
     GUID = LibC::GUID.new(0xbf99af76_u32, 0xb575_u16, 0x42ad_u16, StaticArray[0x8a_u8, 0xa4_u8, 0x33_u8, 0xcb_u8, 0xb5_u8, 0x47_u8, 0x7a_u8, 0xf1_u8])
+    getter lpVtbl : IUpdateDownloadResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateDownloadResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5803,23 +5991,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IDownloadResultVtable,
-    query_interface : Proc(IDownloadResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadResult*, UInt32),
-    release : Proc(IDownloadResult*, UInt32),
-    get_type_info_count : Proc(IDownloadResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDownloadResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDownloadResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDownloadResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_HResult : Proc(IDownloadResult*, Int32*, Win32cr::Foundation::HRESULT),
-    get_ResultCode : Proc(IDownloadResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT),
-    get_update_result : Proc(IDownloadResult*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadResultVtable
+    getter query_interface : Proc(IDownloadResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadResult*, UInt32)
+    getter release : Proc(IDownloadResult*, UInt32)
+    getter get_type_info_count : Proc(IDownloadResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDownloadResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDownloadResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDownloadResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_HResult : Proc(IDownloadResult*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_ResultCode : Proc(IDownloadResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
+    getter get_update_result : Proc(IDownloadResult*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_HResult, @get_ResultCode, @get_update_result)
+    end
+  end
 
   @[Extern]
-  record IDownloadResult, lpVtbl : IDownloadResultVtable* do
+  struct IDownloadResult
     GUID = LibC::GUID.new(0xdaa4fdd0_u32, 0x4727_u16, 0x4dbe_u16, StaticArray[0xa1_u8, 0xe7_u8, 0x74_u8, 0x5d_u8, 0xca_u8, 0x31_u8, 0x71_u8, 0x44_u8])
+    getter lpVtbl : IDownloadResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5854,29 +6046,33 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IDownloadProgressVtable,
-    query_interface : Proc(IDownloadProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadProgress*, UInt32),
-    release : Proc(IDownloadProgress*, UInt32),
-    get_type_info_count : Proc(IDownloadProgress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDownloadProgress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDownloadProgress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDownloadProgress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CurrentUpdateBytesDownloaded : Proc(IDownloadProgress*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_CurrentUpdateBytesToDownload : Proc(IDownloadProgress*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_CurrentUpdateIndex : Proc(IDownloadProgress*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PercentComplete : Proc(IDownloadProgress*, Int32*, Win32cr::Foundation::HRESULT),
-    get_TotalBytesDownloaded : Proc(IDownloadProgress*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_TotalBytesToDownload : Proc(IDownloadProgress*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT),
-    get_update_result : Proc(IDownloadProgress*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get_CurrentUpdateDownloadPhase : Proc(IDownloadProgress*, Win32cr::System::UpdateAgent::DownloadPhase*, Win32cr::Foundation::HRESULT),
-    get_CurrentUpdatePercentComplete : Proc(IDownloadProgress*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadProgressVtable
+    getter query_interface : Proc(IDownloadProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadProgress*, UInt32)
+    getter release : Proc(IDownloadProgress*, UInt32)
+    getter get_type_info_count : Proc(IDownloadProgress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDownloadProgress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDownloadProgress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDownloadProgress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentUpdateBytesDownloaded : Proc(IDownloadProgress*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentUpdateBytesToDownload : Proc(IDownloadProgress*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentUpdateIndex : Proc(IDownloadProgress*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PercentComplete : Proc(IDownloadProgress*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_TotalBytesDownloaded : Proc(IDownloadProgress*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_TotalBytesToDownload : Proc(IDownloadProgress*, Win32cr::Foundation::DECIMAL*, Win32cr::Foundation::HRESULT)
+    getter get_update_result : Proc(IDownloadProgress*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_CurrentUpdateDownloadPhase : Proc(IDownloadProgress*, Win32cr::System::UpdateAgent::DownloadPhase*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentUpdatePercentComplete : Proc(IDownloadProgress*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CurrentUpdateBytesDownloaded, @get_CurrentUpdateBytesToDownload, @get_CurrentUpdateIndex, @get_PercentComplete, @get_TotalBytesDownloaded, @get_TotalBytesToDownload, @get_update_result, @get_CurrentUpdateDownloadPhase, @get_CurrentUpdatePercentComplete)
+    end
+  end
 
   @[Extern]
-  record IDownloadProgress, lpVtbl : IDownloadProgressVtable* do
+  struct IDownloadProgress
     GUID = LibC::GUID.new(0xd31a5bac_u32, 0xf719_u16, 0x4178_u16, StaticArray[0x9d_u8, 0xbb_u8, 0x5e_u8, 0x2c_u8, 0xb4_u8, 0x7f_u8, 0xd1_u8, 0x8a_u8])
+    getter lpVtbl : IDownloadProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5929,26 +6125,30 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IDownloadJobVtable,
-    query_interface : Proc(IDownloadJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadJob*, UInt32),
-    release : Proc(IDownloadJob*, UInt32),
-    get_type_info_count : Proc(IDownloadJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDownloadJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDownloadJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDownloadJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AsyncState : Proc(IDownloadJob*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_IsCompleted : Proc(IDownloadJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(IDownloadJob*, Void**, Win32cr::Foundation::HRESULT),
-    clean_up : Proc(IDownloadJob*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IDownloadJob*, Void**, Win32cr::Foundation::HRESULT),
-    request_abort : Proc(IDownloadJob*, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadJobVtable
+    getter query_interface : Proc(IDownloadJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadJob*, UInt32)
+    getter release : Proc(IDownloadJob*, UInt32)
+    getter get_type_info_count : Proc(IDownloadJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDownloadJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDownloadJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDownloadJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AsyncState : Proc(IDownloadJob*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_IsCompleted : Proc(IDownloadJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(IDownloadJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter clean_up : Proc(IDownloadJob*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IDownloadJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_abort : Proc(IDownloadJob*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AsyncState, @get_IsCompleted, @get_Updates, @clean_up, @get_progress, @request_abort)
+    end
+  end
 
   @[Extern]
-  record IDownloadJob, lpVtbl : IDownloadJobVtable* do
+  struct IDownloadJob
     GUID = LibC::GUID.new(0xc574de85_u32, 0x7358_u16, 0x43f6_u16, StaticArray[0xaa_u8, 0xe8_u8, 0x86_u8, 0x97_u8, 0xe6_u8, 0x2d_u8, 0x8b_u8, 0xa7_u8])
+    getter lpVtbl : IDownloadJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -5992,20 +6192,24 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IDownloadCompletedCallbackArgsVtable,
-    query_interface : Proc(IDownloadCompletedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadCompletedCallbackArgs*, UInt32),
-    release : Proc(IDownloadCompletedCallbackArgs*, UInt32),
-    get_type_info_count : Proc(IDownloadCompletedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDownloadCompletedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDownloadCompletedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDownloadCompletedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadCompletedCallbackArgsVtable
+    getter query_interface : Proc(IDownloadCompletedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadCompletedCallbackArgs*, UInt32)
+    getter release : Proc(IDownloadCompletedCallbackArgs*, UInt32)
+    getter get_type_info_count : Proc(IDownloadCompletedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDownloadCompletedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDownloadCompletedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDownloadCompletedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IDownloadCompletedCallbackArgs, lpVtbl : IDownloadCompletedCallbackArgsVtable* do
+  struct IDownloadCompletedCallbackArgs
     GUID = LibC::GUID.new(0xfa565b23_u32, 0x498c_u16, 0x47a0_u16, StaticArray[0x97_u8, 0x9d_u8, 0xe7_u8, 0xd5_u8, 0xb1_u8, 0x81_u8, 0x33_u8, 0x60_u8])
+    getter lpVtbl : IDownloadCompletedCallbackArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadCompletedCallbackArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6031,17 +6235,21 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IDownloadCompletedCallbackVtable,
-    query_interface : Proc(IDownloadCompletedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadCompletedCallback*, UInt32),
-    release : Proc(IDownloadCompletedCallback*, UInt32),
-    invoke : Proc(IDownloadCompletedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadCompletedCallbackVtable
+    getter query_interface : Proc(IDownloadCompletedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadCompletedCallback*, UInt32)
+    getter release : Proc(IDownloadCompletedCallback*, UInt32)
+    getter invoke : Proc(IDownloadCompletedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record IDownloadCompletedCallback, lpVtbl : IDownloadCompletedCallbackVtable* do
+  struct IDownloadCompletedCallback
     GUID = LibC::GUID.new(0x77254866_u32, 0x9f5b_u16, 0x4c8e_u16, StaticArray[0xb9_u8, 0xe2_u8, 0xc7_u8, 0x7a_u8, 0x85_u8, 0x30_u8, 0xd6_u8, 0x4b_u8])
+    getter lpVtbl : IDownloadCompletedCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadCompletedCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6058,21 +6266,25 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IDownloadProgressChangedCallbackArgsVtable,
-    query_interface : Proc(IDownloadProgressChangedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadProgressChangedCallbackArgs*, UInt32),
-    release : Proc(IDownloadProgressChangedCallbackArgs*, UInt32),
-    get_type_info_count : Proc(IDownloadProgressChangedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IDownloadProgressChangedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IDownloadProgressChangedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IDownloadProgressChangedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Progress : Proc(IDownloadProgressChangedCallbackArgs*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadProgressChangedCallbackArgsVtable
+    getter query_interface : Proc(IDownloadProgressChangedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadProgressChangedCallbackArgs*, UInt32)
+    getter release : Proc(IDownloadProgressChangedCallbackArgs*, UInt32)
+    getter get_type_info_count : Proc(IDownloadProgressChangedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IDownloadProgressChangedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IDownloadProgressChangedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IDownloadProgressChangedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Progress : Proc(IDownloadProgressChangedCallbackArgs*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Progress)
+    end
+  end
 
   @[Extern]
-  record IDownloadProgressChangedCallbackArgs, lpVtbl : IDownloadProgressChangedCallbackArgsVtable* do
+  struct IDownloadProgressChangedCallbackArgs
     GUID = LibC::GUID.new(0x324ff2c6_u32, 0x4981_u16, 0x4b04_u16, StaticArray[0x94_u8, 0x12_u8, 0x57_u8, 0x48_u8, 0x17_u8, 0x45_u8, 0xab_u8, 0x24_u8])
+    getter lpVtbl : IDownloadProgressChangedCallbackArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadProgressChangedCallbackArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6101,17 +6313,21 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IDownloadProgressChangedCallbackVtable,
-    query_interface : Proc(IDownloadProgressChangedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDownloadProgressChangedCallback*, UInt32),
-    release : Proc(IDownloadProgressChangedCallback*, UInt32),
-    invoke : Proc(IDownloadProgressChangedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IDownloadProgressChangedCallbackVtable
+    getter query_interface : Proc(IDownloadProgressChangedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDownloadProgressChangedCallback*, UInt32)
+    getter release : Proc(IDownloadProgressChangedCallback*, UInt32)
+    getter invoke : Proc(IDownloadProgressChangedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record IDownloadProgressChangedCallback, lpVtbl : IDownloadProgressChangedCallbackVtable* do
+  struct IDownloadProgressChangedCallback
     GUID = LibC::GUID.new(0x8c3f1cdd_u32, 0x6173_u16, 0x4591_u16, StaticArray[0xae_u8, 0xbd_u8, 0xa5_u8, 0x6a_u8, 0x53_u8, 0xca_u8, 0x77_u8, 0xc1_u8])
+    getter lpVtbl : IDownloadProgressChangedCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDownloadProgressChangedCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6128,31 +6344,35 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateDownloaderVtable,
-    query_interface : Proc(IUpdateDownloader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateDownloader*, UInt32),
-    release : Proc(IUpdateDownloader*, UInt32),
-    get_type_info_count : Proc(IUpdateDownloader*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateDownloader*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateDownloader*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateDownloader*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateDownloader*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateDownloader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsForced : Proc(IUpdateDownloader*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsForced : Proc(IUpdateDownloader*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IUpdateDownloader*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IUpdateDownloader*, Win32cr::System::UpdateAgent::DownloadPriority, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(IUpdateDownloader*, Void**, Win32cr::Foundation::HRESULT),
-    put_Updates : Proc(IUpdateDownloader*, Void*, Win32cr::Foundation::HRESULT),
-    begin_download : Proc(IUpdateDownloader*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    download : Proc(IUpdateDownloader*, Void**, Win32cr::Foundation::HRESULT),
-    end_download : Proc(IUpdateDownloader*, Void*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateDownloaderVtable
+    getter query_interface : Proc(IUpdateDownloader*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateDownloader*, UInt32)
+    getter release : Proc(IUpdateDownloader*, UInt32)
+    getter get_type_info_count : Proc(IUpdateDownloader*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateDownloader*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateDownloader*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateDownloader*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateDownloader*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateDownloader*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsForced : Proc(IUpdateDownloader*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsForced : Proc(IUpdateDownloader*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IUpdateDownloader*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IUpdateDownloader*, Win32cr::System::UpdateAgent::DownloadPriority, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(IUpdateDownloader*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Updates : Proc(IUpdateDownloader*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin_download : Proc(IUpdateDownloader*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IUpdateDownloader*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_download : Proc(IUpdateDownloader*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_IsForced, @put_IsForced, @get_Priority, @put_Priority, @get_Updates, @put_Updates, @begin_download, @download, @end_download)
+    end
+  end
 
   @[Extern]
-  record IUpdateDownloader, lpVtbl : IUpdateDownloaderVtable* do
+  struct IUpdateDownloader
     GUID = LibC::GUID.new(0x68f1c6f9_u32, 0x7ecc_u16, 0x4666_u16, StaticArray[0xa4_u8, 0x64_u8, 0x24_u8, 0x7f_u8, 0xe1_u8, 0x24_u8, 0x96_u8, 0xc3_u8])
+    getter lpVtbl : IUpdateDownloaderVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateDownloader*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6211,33 +6431,37 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateDownloaderExVtable,
-    query_interface : Proc(IUpdateDownloaderEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateDownloaderEx*, UInt32),
-    release : Proc(IUpdateDownloaderEx*, UInt32),
-    get_type_info_count : Proc(IUpdateDownloaderEx*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateDownloaderEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateDownloaderEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateDownloaderEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateDownloaderEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateDownloaderEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsForced : Proc(IUpdateDownloaderEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsForced : Proc(IUpdateDownloaderEx*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_Priority : Proc(IUpdateDownloaderEx*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT),
-    put_Priority : Proc(IUpdateDownloaderEx*, Win32cr::System::UpdateAgent::DownloadPriority, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(IUpdateDownloaderEx*, Void**, Win32cr::Foundation::HRESULT),
-    put_Updates : Proc(IUpdateDownloaderEx*, Void*, Win32cr::Foundation::HRESULT),
-    begin_download : Proc(IUpdateDownloaderEx*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    download : Proc(IUpdateDownloaderEx*, Void**, Win32cr::Foundation::HRESULT),
-    end_download : Proc(IUpdateDownloaderEx*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    begin_download2 : Proc(IUpdateDownloaderEx*, Win32cr::System::UpdateAgent::DownloadType, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    download2 : Proc(IUpdateDownloaderEx*, Win32cr::System::UpdateAgent::DownloadType, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateDownloaderExVtable
+    getter query_interface : Proc(IUpdateDownloaderEx*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateDownloaderEx*, UInt32)
+    getter release : Proc(IUpdateDownloaderEx*, UInt32)
+    getter get_type_info_count : Proc(IUpdateDownloaderEx*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateDownloaderEx*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateDownloaderEx*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateDownloaderEx*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateDownloaderEx*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateDownloaderEx*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsForced : Proc(IUpdateDownloaderEx*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsForced : Proc(IUpdateDownloaderEx*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_Priority : Proc(IUpdateDownloaderEx*, Win32cr::System::UpdateAgent::DownloadPriority*, Win32cr::Foundation::HRESULT)
+    getter put_Priority : Proc(IUpdateDownloaderEx*, Win32cr::System::UpdateAgent::DownloadPriority, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(IUpdateDownloaderEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Updates : Proc(IUpdateDownloaderEx*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin_download : Proc(IUpdateDownloaderEx*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter download : Proc(IUpdateDownloaderEx*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_download : Proc(IUpdateDownloaderEx*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_download2 : Proc(IUpdateDownloaderEx*, Win32cr::System::UpdateAgent::DownloadType, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter download2 : Proc(IUpdateDownloaderEx*, Win32cr::System::UpdateAgent::DownloadType, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_IsForced, @put_IsForced, @get_Priority, @put_Priority, @get_Updates, @put_Updates, @begin_download, @download, @end_download, @begin_download2, @download2)
+    end
+  end
 
   @[Extern]
-  record IUpdateDownloaderEx, lpVtbl : IUpdateDownloaderExVtable* do
+  struct IUpdateDownloaderEx
     GUID = LibC::GUID.new(0x94726306_u32, 0xf12a_u16, 0x482a_u16, StaticArray[0xa7_u8, 0x74_u8, 0xfb_u8, 0x4f_u8, 0x87_u8, 0xd_u8, 0x98_u8, 0xc0_u8])
+    getter lpVtbl : IUpdateDownloaderExVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateDownloaderEx*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6302,23 +6526,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateInstallationResultVtable,
-    query_interface : Proc(IUpdateInstallationResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateInstallationResult*, UInt32),
-    release : Proc(IUpdateInstallationResult*, UInt32),
-    get_type_info_count : Proc(IUpdateInstallationResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateInstallationResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateInstallationResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateInstallationResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_HResult : Proc(IUpdateInstallationResult*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IUpdateInstallationResult*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ResultCode : Proc(IUpdateInstallationResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateInstallationResultVtable
+    getter query_interface : Proc(IUpdateInstallationResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateInstallationResult*, UInt32)
+    getter release : Proc(IUpdateInstallationResult*, UInt32)
+    getter get_type_info_count : Proc(IUpdateInstallationResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateInstallationResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateInstallationResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateInstallationResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_HResult : Proc(IUpdateInstallationResult*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IUpdateInstallationResult*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ResultCode : Proc(IUpdateInstallationResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_HResult, @get_RebootRequired, @get_ResultCode)
+    end
+  end
 
   @[Extern]
-  record IUpdateInstallationResult, lpVtbl : IUpdateInstallationResultVtable* do
+  struct IUpdateInstallationResult
     GUID = LibC::GUID.new(0xd940f0f8_u32, 0x3cbb_u16, 0x4fd0_u16, StaticArray[0x99_u8, 0x3f_u8, 0x47_u8, 0x1e_u8, 0x7f_u8, 0x23_u8, 0x28_u8, 0xad_u8])
+    getter lpVtbl : IUpdateInstallationResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateInstallationResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6353,24 +6581,28 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationResultVtable,
-    query_interface : Proc(IInstallationResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationResult*, UInt32),
-    release : Proc(IInstallationResult*, UInt32),
-    get_type_info_count : Proc(IInstallationResult*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInstallationResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInstallationResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInstallationResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_HResult : Proc(IInstallationResult*, Int32*, Win32cr::Foundation::HRESULT),
-    get_RebootRequired : Proc(IInstallationResult*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ResultCode : Proc(IInstallationResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT),
-    get_update_result : Proc(IInstallationResult*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationResultVtable
+    getter query_interface : Proc(IInstallationResult*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationResult*, UInt32)
+    getter release : Proc(IInstallationResult*, UInt32)
+    getter get_type_info_count : Proc(IInstallationResult*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInstallationResult*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInstallationResult*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInstallationResult*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_HResult : Proc(IInstallationResult*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequired : Proc(IInstallationResult*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ResultCode : Proc(IInstallationResult*, Win32cr::System::UpdateAgent::OperationResultCode*, Win32cr::Foundation::HRESULT)
+    getter get_update_result : Proc(IInstallationResult*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_HResult, @get_RebootRequired, @get_ResultCode, @get_update_result)
+    end
+  end
 
   @[Extern]
-  record IInstallationResult, lpVtbl : IInstallationResultVtable* do
+  struct IInstallationResult
     GUID = LibC::GUID.new(0xa43c56d6_u32, 0x7451_u16, 0x48d4_u16, StaticArray[0xaf_u8, 0x96_u8, 0xb6_u8, 0xcd_u8, 0x2d_u8, 0xd_u8, 0x9b_u8, 0x7a_u8])
+    getter lpVtbl : IInstallationResultVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationResult*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6408,24 +6640,28 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationProgressVtable,
-    query_interface : Proc(IInstallationProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationProgress*, UInt32),
-    release : Proc(IInstallationProgress*, UInt32),
-    get_type_info_count : Proc(IInstallationProgress*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInstallationProgress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInstallationProgress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInstallationProgress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_CurrentUpdateIndex : Proc(IInstallationProgress*, Int32*, Win32cr::Foundation::HRESULT),
-    get_CurrentUpdatePercentComplete : Proc(IInstallationProgress*, Int32*, Win32cr::Foundation::HRESULT),
-    get_PercentComplete : Proc(IInstallationProgress*, Int32*, Win32cr::Foundation::HRESULT),
-    get_update_result : Proc(IInstallationProgress*, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationProgressVtable
+    getter query_interface : Proc(IInstallationProgress*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationProgress*, UInt32)
+    getter release : Proc(IInstallationProgress*, UInt32)
+    getter get_type_info_count : Proc(IInstallationProgress*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInstallationProgress*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInstallationProgress*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInstallationProgress*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentUpdateIndex : Proc(IInstallationProgress*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_CurrentUpdatePercentComplete : Proc(IInstallationProgress*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_PercentComplete : Proc(IInstallationProgress*, Int32*, Win32cr::Foundation::HRESULT)
+    getter get_update_result : Proc(IInstallationProgress*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_CurrentUpdateIndex, @get_CurrentUpdatePercentComplete, @get_PercentComplete, @get_update_result)
+    end
+  end
 
   @[Extern]
-  record IInstallationProgress, lpVtbl : IInstallationProgressVtable* do
+  struct IInstallationProgress
     GUID = LibC::GUID.new(0x345c8244_u32, 0x43a3_u16, 0x4e32_u16, StaticArray[0xa3_u8, 0x68_u8, 0x65_u8, 0xf0_u8, 0x73_u8, 0xb7_u8, 0x6f_u8, 0x36_u8])
+    getter lpVtbl : IInstallationProgressVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationProgress*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6463,26 +6699,30 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationJobVtable,
-    query_interface : Proc(IInstallationJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationJob*, UInt32),
-    release : Proc(IInstallationJob*, UInt32),
-    get_type_info_count : Proc(IInstallationJob*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInstallationJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInstallationJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInstallationJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_AsyncState : Proc(IInstallationJob*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_IsCompleted : Proc(IInstallationJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(IInstallationJob*, Void**, Win32cr::Foundation::HRESULT),
-    clean_up : Proc(IInstallationJob*, Win32cr::Foundation::HRESULT),
-    get_progress : Proc(IInstallationJob*, Void**, Win32cr::Foundation::HRESULT),
-    request_abort : Proc(IInstallationJob*, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationJobVtable
+    getter query_interface : Proc(IInstallationJob*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationJob*, UInt32)
+    getter release : Proc(IInstallationJob*, UInt32)
+    getter get_type_info_count : Proc(IInstallationJob*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInstallationJob*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInstallationJob*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInstallationJob*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_AsyncState : Proc(IInstallationJob*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_IsCompleted : Proc(IInstallationJob*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(IInstallationJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter clean_up : Proc(IInstallationJob*, Win32cr::Foundation::HRESULT)
+    getter get_progress : Proc(IInstallationJob*, Void**, Win32cr::Foundation::HRESULT)
+    getter request_abort : Proc(IInstallationJob*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_AsyncState, @get_IsCompleted, @get_Updates, @clean_up, @get_progress, @request_abort)
+    end
+  end
 
   @[Extern]
-  record IInstallationJob, lpVtbl : IInstallationJobVtable* do
+  struct IInstallationJob
     GUID = LibC::GUID.new(0x5c209f0b_u32, 0xbad5_u16, 0x432a_u16, StaticArray[0x95_u8, 0x56_u8, 0x46_u8, 0x99_u8, 0xbe_u8, 0xd2_u8, 0x63_u8, 0x8a_u8])
+    getter lpVtbl : IInstallationJobVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationJob*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6526,20 +6766,24 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationCompletedCallbackArgsVtable,
-    query_interface : Proc(IInstallationCompletedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationCompletedCallbackArgs*, UInt32),
-    release : Proc(IInstallationCompletedCallbackArgs*, UInt32),
-    get_type_info_count : Proc(IInstallationCompletedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInstallationCompletedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInstallationCompletedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInstallationCompletedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationCompletedCallbackArgsVtable
+    getter query_interface : Proc(IInstallationCompletedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationCompletedCallbackArgs*, UInt32)
+    getter release : Proc(IInstallationCompletedCallbackArgs*, UInt32)
+    getter get_type_info_count : Proc(IInstallationCompletedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInstallationCompletedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInstallationCompletedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInstallationCompletedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInstallationCompletedCallbackArgs, lpVtbl : IInstallationCompletedCallbackArgsVtable* do
+  struct IInstallationCompletedCallbackArgs
     GUID = LibC::GUID.new(0x250e2106_u32, 0x8efb_u16, 0x4705_u16, StaticArray[0x96_u8, 0x53_u8, 0xef_u8, 0x13_u8, 0xc5_u8, 0x81_u8, 0xb6_u8, 0xa1_u8])
+    getter lpVtbl : IInstallationCompletedCallbackArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationCompletedCallbackArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6565,17 +6809,21 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationCompletedCallbackVtable,
-    query_interface : Proc(IInstallationCompletedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationCompletedCallback*, UInt32),
-    release : Proc(IInstallationCompletedCallback*, UInt32),
-    invoke : Proc(IInstallationCompletedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationCompletedCallbackVtable
+    getter query_interface : Proc(IInstallationCompletedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationCompletedCallback*, UInt32)
+    getter release : Proc(IInstallationCompletedCallback*, UInt32)
+    getter invoke : Proc(IInstallationCompletedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInstallationCompletedCallback, lpVtbl : IInstallationCompletedCallbackVtable* do
+  struct IInstallationCompletedCallback
     GUID = LibC::GUID.new(0x45f4f6f3_u32, 0xd602_u16, 0x4f98_u16, StaticArray[0x9a_u8, 0x8a_u8, 0x3e_u8, 0xfa_u8, 0x15_u8, 0x2a_u8, 0xd2_u8, 0xd3_u8])
+    getter lpVtbl : IInstallationCompletedCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationCompletedCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6592,21 +6840,25 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationProgressChangedCallbackArgsVtable,
-    query_interface : Proc(IInstallationProgressChangedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationProgressChangedCallbackArgs*, UInt32),
-    release : Proc(IInstallationProgressChangedCallbackArgs*, UInt32),
-    get_type_info_count : Proc(IInstallationProgressChangedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInstallationProgressChangedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInstallationProgressChangedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInstallationProgressChangedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Progress : Proc(IInstallationProgressChangedCallbackArgs*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationProgressChangedCallbackArgsVtable
+    getter query_interface : Proc(IInstallationProgressChangedCallbackArgs*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationProgressChangedCallbackArgs*, UInt32)
+    getter release : Proc(IInstallationProgressChangedCallbackArgs*, UInt32)
+    getter get_type_info_count : Proc(IInstallationProgressChangedCallbackArgs*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInstallationProgressChangedCallbackArgs*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInstallationProgressChangedCallbackArgs*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInstallationProgressChangedCallbackArgs*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Progress : Proc(IInstallationProgressChangedCallbackArgs*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Progress)
+    end
+  end
 
   @[Extern]
-  record IInstallationProgressChangedCallbackArgs, lpVtbl : IInstallationProgressChangedCallbackArgsVtable* do
+  struct IInstallationProgressChangedCallbackArgs
     GUID = LibC::GUID.new(0xe4f14e1e_u32, 0x689d_u16, 0x4218_u16, StaticArray[0xa0_u8, 0xb9_u8, 0xbc_u8, 0x18_u8, 0x9c_u8, 0x48_u8, 0x4a_u8, 0x1_u8])
+    getter lpVtbl : IInstallationProgressChangedCallbackArgsVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationProgressChangedCallbackArgs*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6635,17 +6887,21 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationProgressChangedCallbackVtable,
-    query_interface : Proc(IInstallationProgressChangedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationProgressChangedCallback*, UInt32),
-    release : Proc(IInstallationProgressChangedCallback*, UInt32),
-    invoke : Proc(IInstallationProgressChangedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationProgressChangedCallbackVtable
+    getter query_interface : Proc(IInstallationProgressChangedCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationProgressChangedCallback*, UInt32)
+    getter release : Proc(IInstallationProgressChangedCallback*, UInt32)
+    getter invoke : Proc(IInstallationProgressChangedCallback*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @invoke)
+    end
+  end
 
   @[Extern]
-  record IInstallationProgressChangedCallback, lpVtbl : IInstallationProgressChangedCallbackVtable* do
+  struct IInstallationProgressChangedCallback
     GUID = LibC::GUID.new(0xe01402d5_u32, 0xf8da_u16, 0x43ba_u16, StaticArray[0xa0_u8, 0x12_u8, 0x38_u8, 0x89_u8, 0x4b_u8, 0xd0_u8, 0x48_u8, 0xf1_u8])
+    getter lpVtbl : IInstallationProgressChangedCallbackVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationProgressChangedCallback*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6662,41 +6918,45 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateInstallerVtable,
-    query_interface : Proc(IUpdateInstaller*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateInstaller*, UInt32),
-    release : Proc(IUpdateInstaller*, UInt32),
-    get_type_info_count : Proc(IUpdateInstaller*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateInstaller*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateInstaller*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateInstaller*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateInstaller*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateInstaller*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsForced : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsForced : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ParentHwnd : Proc(IUpdateInstaller*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    put_ParentHwnd : Proc(IUpdateInstaller*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    put_ParentWindow : Proc(IUpdateInstaller*, Void*, Win32cr::Foundation::HRESULT),
-    get_ParentWindow : Proc(IUpdateInstaller*, Void**, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(IUpdateInstaller*, Void**, Win32cr::Foundation::HRESULT),
-    put_Updates : Proc(IUpdateInstaller*, Void*, Win32cr::Foundation::HRESULT),
-    begin_install : Proc(IUpdateInstaller*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    begin_uninstall : Proc(IUpdateInstaller*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    end_install : Proc(IUpdateInstaller*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_uninstall : Proc(IUpdateInstaller*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    install : Proc(IUpdateInstaller*, Void**, Win32cr::Foundation::HRESULT),
-    run_wizard : Proc(IUpdateInstaller*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBusy : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    uninstall : Proc(IUpdateInstaller*, Void**, Win32cr::Foundation::HRESULT),
-    get_AllowSourcePrompts : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowSourcePrompts : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RebootRequiredBeforeInstallation : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateInstallerVtable
+    getter query_interface : Proc(IUpdateInstaller*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateInstaller*, UInt32)
+    getter release : Proc(IUpdateInstaller*, UInt32)
+    getter get_type_info_count : Proc(IUpdateInstaller*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateInstaller*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateInstaller*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateInstaller*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateInstaller*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateInstaller*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsForced : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsForced : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ParentHwnd : Proc(IUpdateInstaller*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter put_ParentHwnd : Proc(IUpdateInstaller*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter put_ParentWindow : Proc(IUpdateInstaller*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ParentWindow : Proc(IUpdateInstaller*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(IUpdateInstaller*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Updates : Proc(IUpdateInstaller*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin_install : Proc(IUpdateInstaller*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_uninstall : Proc(IUpdateInstaller*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter end_install : Proc(IUpdateInstaller*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_uninstall : Proc(IUpdateInstaller*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter install : Proc(IUpdateInstaller*, Void**, Win32cr::Foundation::HRESULT)
+    getter run_wizard : Proc(IUpdateInstaller*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBusy : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter uninstall : Proc(IUpdateInstaller*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AllowSourcePrompts : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowSourcePrompts : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequiredBeforeInstallation : Proc(IUpdateInstaller*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_IsForced, @put_IsForced, @get_ParentHwnd, @put_ParentHwnd, @put_ParentWindow, @get_ParentWindow, @get_Updates, @put_Updates, @begin_install, @begin_uninstall, @end_install, @end_uninstall, @install, @run_wizard, @get_IsBusy, @uninstall, @get_AllowSourcePrompts, @put_AllowSourcePrompts, @get_RebootRequiredBeforeInstallation)
+    end
+  end
 
   @[Extern]
-  record IUpdateInstaller, lpVtbl : IUpdateInstallerVtable* do
+  struct IUpdateInstaller
     GUID = LibC::GUID.new(0x7b929c68_u32, 0xccdc_u16, 0x4226_u16, StaticArray[0x96_u8, 0xb1_u8, 0x87_u8, 0x24_u8, 0x60_u8, 0xb_u8, 0x54_u8, 0xc2_u8])
+    getter lpVtbl : IUpdateInstallerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateInstaller*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6785,43 +7045,47 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateInstaller2Vtable,
-    query_interface : Proc(IUpdateInstaller2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateInstaller2*, UInt32),
-    release : Proc(IUpdateInstaller2*, UInt32),
-    get_type_info_count : Proc(IUpdateInstaller2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateInstaller2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateInstaller2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateInstaller2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateInstaller2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateInstaller2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsForced : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsForced : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ParentHwnd : Proc(IUpdateInstaller2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    put_ParentHwnd : Proc(IUpdateInstaller2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    put_ParentWindow : Proc(IUpdateInstaller2*, Void*, Win32cr::Foundation::HRESULT),
-    get_ParentWindow : Proc(IUpdateInstaller2*, Void**, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(IUpdateInstaller2*, Void**, Win32cr::Foundation::HRESULT),
-    put_Updates : Proc(IUpdateInstaller2*, Void*, Win32cr::Foundation::HRESULT),
-    begin_install : Proc(IUpdateInstaller2*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    begin_uninstall : Proc(IUpdateInstaller2*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    end_install : Proc(IUpdateInstaller2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_uninstall : Proc(IUpdateInstaller2*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    install : Proc(IUpdateInstaller2*, Void**, Win32cr::Foundation::HRESULT),
-    run_wizard : Proc(IUpdateInstaller2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBusy : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    uninstall : Proc(IUpdateInstaller2*, Void**, Win32cr::Foundation::HRESULT),
-    get_AllowSourcePrompts : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowSourcePrompts : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RebootRequiredBeforeInstallation : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ForceQuiet : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ForceQuiet : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateInstaller2Vtable
+    getter query_interface : Proc(IUpdateInstaller2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateInstaller2*, UInt32)
+    getter release : Proc(IUpdateInstaller2*, UInt32)
+    getter get_type_info_count : Proc(IUpdateInstaller2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateInstaller2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateInstaller2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateInstaller2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateInstaller2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateInstaller2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsForced : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsForced : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ParentHwnd : Proc(IUpdateInstaller2*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter put_ParentHwnd : Proc(IUpdateInstaller2*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter put_ParentWindow : Proc(IUpdateInstaller2*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ParentWindow : Proc(IUpdateInstaller2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(IUpdateInstaller2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Updates : Proc(IUpdateInstaller2*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin_install : Proc(IUpdateInstaller2*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_uninstall : Proc(IUpdateInstaller2*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter end_install : Proc(IUpdateInstaller2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_uninstall : Proc(IUpdateInstaller2*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter install : Proc(IUpdateInstaller2*, Void**, Win32cr::Foundation::HRESULT)
+    getter run_wizard : Proc(IUpdateInstaller2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBusy : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter uninstall : Proc(IUpdateInstaller2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AllowSourcePrompts : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowSourcePrompts : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequiredBeforeInstallation : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ForceQuiet : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ForceQuiet : Proc(IUpdateInstaller2*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_IsForced, @put_IsForced, @get_ParentHwnd, @put_ParentHwnd, @put_ParentWindow, @get_ParentWindow, @get_Updates, @put_Updates, @begin_install, @begin_uninstall, @end_install, @end_uninstall, @install, @run_wizard, @get_IsBusy, @uninstall, @get_AllowSourcePrompts, @put_AllowSourcePrompts, @get_RebootRequiredBeforeInstallation, @get_ForceQuiet, @put_ForceQuiet)
+    end
+  end
 
   @[Extern]
-  record IUpdateInstaller2, lpVtbl : IUpdateInstaller2Vtable* do
+  struct IUpdateInstaller2
     GUID = LibC::GUID.new(0x3442d4fe_u32, 0x224d_u16, 0x4cee_u16, StaticArray[0x98_u8, 0xcf_u8, 0x30_u8, 0xe0_u8, 0xc4_u8, 0xd2_u8, 0x29_u8, 0xe6_u8])
+    getter lpVtbl : IUpdateInstaller2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateInstaller2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -6916,45 +7180,49 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateInstaller3Vtable,
-    query_interface : Proc(IUpdateInstaller3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateInstaller3*, UInt32),
-    release : Proc(IUpdateInstaller3*, UInt32),
-    get_type_info_count : Proc(IUpdateInstaller3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateInstaller3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateInstaller3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateInstaller3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateInstaller3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateInstaller3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsForced : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsForced : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ParentHwnd : Proc(IUpdateInstaller3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    put_ParentHwnd : Proc(IUpdateInstaller3*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    put_ParentWindow : Proc(IUpdateInstaller3*, Void*, Win32cr::Foundation::HRESULT),
-    get_ParentWindow : Proc(IUpdateInstaller3*, Void**, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(IUpdateInstaller3*, Void**, Win32cr::Foundation::HRESULT),
-    put_Updates : Proc(IUpdateInstaller3*, Void*, Win32cr::Foundation::HRESULT),
-    begin_install : Proc(IUpdateInstaller3*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    begin_uninstall : Proc(IUpdateInstaller3*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    end_install : Proc(IUpdateInstaller3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_uninstall : Proc(IUpdateInstaller3*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    install : Proc(IUpdateInstaller3*, Void**, Win32cr::Foundation::HRESULT),
-    run_wizard : Proc(IUpdateInstaller3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBusy : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    uninstall : Proc(IUpdateInstaller3*, Void**, Win32cr::Foundation::HRESULT),
-    get_AllowSourcePrompts : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowSourcePrompts : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RebootRequiredBeforeInstallation : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ForceQuiet : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ForceQuiet : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AttemptCloseAppsIfNecessary : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AttemptCloseAppsIfNecessary : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateInstaller3Vtable
+    getter query_interface : Proc(IUpdateInstaller3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateInstaller3*, UInt32)
+    getter release : Proc(IUpdateInstaller3*, UInt32)
+    getter get_type_info_count : Proc(IUpdateInstaller3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateInstaller3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateInstaller3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateInstaller3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateInstaller3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateInstaller3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsForced : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsForced : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ParentHwnd : Proc(IUpdateInstaller3*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter put_ParentHwnd : Proc(IUpdateInstaller3*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter put_ParentWindow : Proc(IUpdateInstaller3*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ParentWindow : Proc(IUpdateInstaller3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(IUpdateInstaller3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Updates : Proc(IUpdateInstaller3*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin_install : Proc(IUpdateInstaller3*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_uninstall : Proc(IUpdateInstaller3*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter end_install : Proc(IUpdateInstaller3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_uninstall : Proc(IUpdateInstaller3*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter install : Proc(IUpdateInstaller3*, Void**, Win32cr::Foundation::HRESULT)
+    getter run_wizard : Proc(IUpdateInstaller3*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBusy : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter uninstall : Proc(IUpdateInstaller3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AllowSourcePrompts : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowSourcePrompts : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequiredBeforeInstallation : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ForceQuiet : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ForceQuiet : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AttemptCloseAppsIfNecessary : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AttemptCloseAppsIfNecessary : Proc(IUpdateInstaller3*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_IsForced, @put_IsForced, @get_ParentHwnd, @put_ParentHwnd, @put_ParentWindow, @get_ParentWindow, @get_Updates, @put_Updates, @begin_install, @begin_uninstall, @end_install, @end_uninstall, @install, @run_wizard, @get_IsBusy, @uninstall, @get_AllowSourcePrompts, @put_AllowSourcePrompts, @get_RebootRequiredBeforeInstallation, @get_ForceQuiet, @put_ForceQuiet, @get_AttemptCloseAppsIfNecessary, @put_AttemptCloseAppsIfNecessary)
+    end
+  end
 
   @[Extern]
-  record IUpdateInstaller3, lpVtbl : IUpdateInstaller3Vtable* do
+  struct IUpdateInstaller3
     GUID = LibC::GUID.new(0x16d11c35_u32, 0x99a_u16, 0x48d0_u16, StaticArray[0x83_u8, 0x38_u8, 0x5f_u8, 0xae_u8, 0x64_u8, 0x4_u8, 0x7f_u8, 0x8e_u8])
+    getter lpVtbl : IUpdateInstaller3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateInstaller3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7055,46 +7323,50 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateInstaller4Vtable,
-    query_interface : Proc(IUpdateInstaller4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateInstaller4*, UInt32),
-    release : Proc(IUpdateInstaller4*, UInt32),
-    get_type_info_count : Proc(IUpdateInstaller4*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateInstaller4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateInstaller4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateInstaller4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateInstaller4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateInstaller4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_IsForced : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_IsForced : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_ParentHwnd : Proc(IUpdateInstaller4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT),
-    put_ParentHwnd : Proc(IUpdateInstaller4*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT),
-    put_ParentWindow : Proc(IUpdateInstaller4*, Void*, Win32cr::Foundation::HRESULT),
-    get_ParentWindow : Proc(IUpdateInstaller4*, Void**, Win32cr::Foundation::HRESULT),
-    get_Updates : Proc(IUpdateInstaller4*, Void**, Win32cr::Foundation::HRESULT),
-    put_Updates : Proc(IUpdateInstaller4*, Void*, Win32cr::Foundation::HRESULT),
-    begin_install : Proc(IUpdateInstaller4*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    begin_uninstall : Proc(IUpdateInstaller4*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT),
-    end_install : Proc(IUpdateInstaller4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    end_uninstall : Proc(IUpdateInstaller4*, Void*, Void**, Win32cr::Foundation::HRESULT),
-    install : Proc(IUpdateInstaller4*, Void**, Win32cr::Foundation::HRESULT),
-    run_wizard : Proc(IUpdateInstaller4*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    get_IsBusy : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    uninstall : Proc(IUpdateInstaller4*, Void**, Win32cr::Foundation::HRESULT),
-    get_AllowSourcePrompts : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AllowSourcePrompts : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_RebootRequiredBeforeInstallation : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ForceQuiet : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_ForceQuiet : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    get_AttemptCloseAppsIfNecessary : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    put_AttemptCloseAppsIfNecessary : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT),
-    commit : Proc(IUpdateInstaller4*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateInstaller4Vtable
+    getter query_interface : Proc(IUpdateInstaller4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateInstaller4*, UInt32)
+    getter release : Proc(IUpdateInstaller4*, UInt32)
+    getter get_type_info_count : Proc(IUpdateInstaller4*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateInstaller4*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateInstaller4*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateInstaller4*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateInstaller4*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateInstaller4*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_IsForced : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_IsForced : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_ParentHwnd : Proc(IUpdateInstaller4*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
+    getter put_ParentHwnd : Proc(IUpdateInstaller4*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT)
+    getter put_ParentWindow : Proc(IUpdateInstaller4*, Void*, Win32cr::Foundation::HRESULT)
+    getter get_ParentWindow : Proc(IUpdateInstaller4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Updates : Proc(IUpdateInstaller4*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_Updates : Proc(IUpdateInstaller4*, Void*, Win32cr::Foundation::HRESULT)
+    getter begin_install : Proc(IUpdateInstaller4*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter begin_uninstall : Proc(IUpdateInstaller4*, Void*, Void*, Win32cr::System::Variant::VARIANT, Void**, Win32cr::Foundation::HRESULT)
+    getter end_install : Proc(IUpdateInstaller4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter end_uninstall : Proc(IUpdateInstaller4*, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter install : Proc(IUpdateInstaller4*, Void**, Win32cr::Foundation::HRESULT)
+    getter run_wizard : Proc(IUpdateInstaller4*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter get_IsBusy : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter uninstall : Proc(IUpdateInstaller4*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_AllowSourcePrompts : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AllowSourcePrompts : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_RebootRequiredBeforeInstallation : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ForceQuiet : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_ForceQuiet : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter get_AttemptCloseAppsIfNecessary : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter put_AttemptCloseAppsIfNecessary : Proc(IUpdateInstaller4*, Win32cr::Foundation::VARIANT_BOOL, Win32cr::Foundation::HRESULT)
+    getter commit : Proc(IUpdateInstaller4*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_IsForced, @put_IsForced, @get_ParentHwnd, @put_ParentHwnd, @put_ParentWindow, @get_ParentWindow, @get_Updates, @put_Updates, @begin_install, @begin_uninstall, @end_install, @end_uninstall, @install, @run_wizard, @get_IsBusy, @uninstall, @get_AllowSourcePrompts, @put_AllowSourcePrompts, @get_RebootRequiredBeforeInstallation, @get_ForceQuiet, @put_ForceQuiet, @get_AttemptCloseAppsIfNecessary, @put_AttemptCloseAppsIfNecessary, @commit)
+    end
+  end
 
   @[Extern]
-  record IUpdateInstaller4, lpVtbl : IUpdateInstaller4Vtable* do
+  struct IUpdateInstaller4
     GUID = LibC::GUID.new(0xef8208ea_u32, 0x2304_u16, 0x492d_u16, StaticArray[0x91_u8, 0x9_u8, 0x23_u8, 0x81_u8, 0x3b_u8, 0x9_u8, 0x58_u8, 0xe1_u8])
+    getter lpVtbl : IUpdateInstaller4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateInstaller4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7198,28 +7470,32 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateSessionVtable,
-    query_interface : Proc(IUpdateSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateSession*, UInt32),
-    release : Proc(IUpdateSession*, UInt32),
-    get_type_info_count : Proc(IUpdateSession*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IUpdateSession*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_WebProxy : Proc(IUpdateSession*, Void**, Win32cr::Foundation::HRESULT),
-    put_WebProxy : Proc(IUpdateSession*, Void*, Win32cr::Foundation::HRESULT),
-    create_update_searcher : Proc(IUpdateSession*, Void**, Win32cr::Foundation::HRESULT),
-    create_update_downloader : Proc(IUpdateSession*, Void**, Win32cr::Foundation::HRESULT),
-    create_update_installer : Proc(IUpdateSession*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateSessionVtable
+    getter query_interface : Proc(IUpdateSession*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateSession*, UInt32)
+    getter release : Proc(IUpdateSession*, UInt32)
+    getter get_type_info_count : Proc(IUpdateSession*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateSession*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateSession*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateSession*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateSession*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateSession*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IUpdateSession*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_WebProxy : Proc(IUpdateSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_WebProxy : Proc(IUpdateSession*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_update_searcher : Proc(IUpdateSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_update_downloader : Proc(IUpdateSession*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_update_installer : Proc(IUpdateSession*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_ReadOnly, @get_WebProxy, @put_WebProxy, @create_update_searcher, @create_update_downloader, @create_update_installer)
+    end
+  end
 
   @[Extern]
-  record IUpdateSession, lpVtbl : IUpdateSessionVtable* do
+  struct IUpdateSession
     GUID = LibC::GUID.new(0x816858a4_u32, 0x260d_u16, 0x4260_u16, StaticArray[0x93_u8, 0x3a_u8, 0x25_u8, 0x85_u8, 0xf1_u8, 0xab_u8, 0xc7_u8, 0x6b_u8])
+    getter lpVtbl : IUpdateSessionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateSession*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7269,30 +7545,34 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateSession2Vtable,
-    query_interface : Proc(IUpdateSession2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateSession2*, UInt32),
-    release : Proc(IUpdateSession2*, UInt32),
-    get_type_info_count : Proc(IUpdateSession2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateSession2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateSession2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateSession2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateSession2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IUpdateSession2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_WebProxy : Proc(IUpdateSession2*, Void**, Win32cr::Foundation::HRESULT),
-    put_WebProxy : Proc(IUpdateSession2*, Void*, Win32cr::Foundation::HRESULT),
-    create_update_searcher : Proc(IUpdateSession2*, Void**, Win32cr::Foundation::HRESULT),
-    create_update_downloader : Proc(IUpdateSession2*, Void**, Win32cr::Foundation::HRESULT),
-    create_update_installer : Proc(IUpdateSession2*, Void**, Win32cr::Foundation::HRESULT),
-    get_UserLocale : Proc(IUpdateSession2*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_UserLocale : Proc(IUpdateSession2*, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateSession2Vtable
+    getter query_interface : Proc(IUpdateSession2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateSession2*, UInt32)
+    getter release : Proc(IUpdateSession2*, UInt32)
+    getter get_type_info_count : Proc(IUpdateSession2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateSession2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateSession2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateSession2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateSession2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateSession2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IUpdateSession2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_WebProxy : Proc(IUpdateSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_WebProxy : Proc(IUpdateSession2*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_update_searcher : Proc(IUpdateSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_update_downloader : Proc(IUpdateSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_update_installer : Proc(IUpdateSession2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UserLocale : Proc(IUpdateSession2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_UserLocale : Proc(IUpdateSession2*, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_ReadOnly, @get_WebProxy, @put_WebProxy, @create_update_searcher, @create_update_downloader, @create_update_installer, @get_UserLocale, @put_UserLocale)
+    end
+  end
 
   @[Extern]
-  record IUpdateSession2, lpVtbl : IUpdateSession2Vtable* do
+  struct IUpdateSession2
     GUID = LibC::GUID.new(0x91caf7b0_u32, 0xeb23_u16, 0x49ed_u16, StaticArray[0x99_u8, 0x37_u8, 0xc5_u8, 0x2d_u8, 0x81_u8, 0x7f_u8, 0x46_u8, 0xf7_u8])
+    getter lpVtbl : IUpdateSession2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateSession2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7348,32 +7628,36 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateSession3Vtable,
-    query_interface : Proc(IUpdateSession3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateSession3*, UInt32),
-    release : Proc(IUpdateSession3*, UInt32),
-    get_type_info_count : Proc(IUpdateSession3*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateSession3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateSession3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateSession3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateSession3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateSession3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    get_ReadOnly : Proc(IUpdateSession3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_WebProxy : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT),
-    put_WebProxy : Proc(IUpdateSession3*, Void*, Win32cr::Foundation::HRESULT),
-    create_update_searcher : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT),
-    create_update_downloader : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT),
-    create_update_installer : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT),
-    get_UserLocale : Proc(IUpdateSession3*, UInt32*, Win32cr::Foundation::HRESULT),
-    put_UserLocale : Proc(IUpdateSession3*, UInt32, Win32cr::Foundation::HRESULT),
-    create_update_service_manager : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT),
-    query_history : Proc(IUpdateSession3*, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateSession3Vtable
+    getter query_interface : Proc(IUpdateSession3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateSession3*, UInt32)
+    getter release : Proc(IUpdateSession3*, UInt32)
+    getter get_type_info_count : Proc(IUpdateSession3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateSession3*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateSession3*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateSession3*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateSession3*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateSession3*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter get_ReadOnly : Proc(IUpdateSession3*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_WebProxy : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT)
+    getter put_WebProxy : Proc(IUpdateSession3*, Void*, Win32cr::Foundation::HRESULT)
+    getter create_update_searcher : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_update_downloader : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_update_installer : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_UserLocale : Proc(IUpdateSession3*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter put_UserLocale : Proc(IUpdateSession3*, UInt32, Win32cr::Foundation::HRESULT)
+    getter create_update_service_manager : Proc(IUpdateSession3*, Void**, Win32cr::Foundation::HRESULT)
+    getter query_history : Proc(IUpdateSession3*, Win32cr::Foundation::BSTR, Int32, Int32, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_ClientApplicationID, @put_ClientApplicationID, @get_ReadOnly, @get_WebProxy, @put_WebProxy, @create_update_searcher, @create_update_downloader, @create_update_installer, @get_UserLocale, @put_UserLocale, @create_update_service_manager, @query_history)
+    end
+  end
 
   @[Extern]
-  record IUpdateSession3, lpVtbl : IUpdateSession3Vtable* do
+  struct IUpdateSession3
     GUID = LibC::GUID.new(0x918efd1e_u32, 0xb5d8_u16, 0x4c90_u16, StaticArray[0x85_u8, 0x40_u8, 0xae_u8, 0xb9_u8, 0xbd_u8, 0xc5_u8, 0x6f_u8, 0x9d_u8])
+    getter lpVtbl : IUpdateSession3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateSession3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7435,33 +7719,37 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateServiceVtable,
-    query_interface : Proc(IUpdateService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateService*, UInt32),
-    release : Proc(IUpdateService*, UInt32),
-    get_type_info_count : Proc(IUpdateService*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IUpdateService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ContentValidationCert : Proc(IUpdateService*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ExpirationDate : Proc(IUpdateService*, Float64*, Win32cr::Foundation::HRESULT),
-    get_IsManaged : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsRegisteredWithAU : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IssueDate : Proc(IUpdateService*, Float64*, Win32cr::Foundation::HRESULT),
-    get_OffersWindowsUpdates : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_RedirectUrls : Proc(IUpdateService*, Void**, Win32cr::Foundation::HRESULT),
-    get_ServiceID : Proc(IUpdateService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsScanPackageService : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanRegisterWithAU : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ServiceUrl : Proc(IUpdateService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SetupPrefix : Proc(IUpdateService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateServiceVtable
+    getter query_interface : Proc(IUpdateService*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateService*, UInt32)
+    getter release : Proc(IUpdateService*, UInt32)
+    getter get_type_info_count : Proc(IUpdateService*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateService*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateService*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateService*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IUpdateService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ContentValidationCert : Proc(IUpdateService*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ExpirationDate : Proc(IUpdateService*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_IsManaged : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsRegisteredWithAU : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IssueDate : Proc(IUpdateService*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_OffersWindowsUpdates : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_RedirectUrls : Proc(IUpdateService*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ServiceID : Proc(IUpdateService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsScanPackageService : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanRegisterWithAU : Proc(IUpdateService*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceUrl : Proc(IUpdateService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SetupPrefix : Proc(IUpdateService*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_ContentValidationCert, @get_ExpirationDate, @get_IsManaged, @get_IsRegisteredWithAU, @get_IssueDate, @get_OffersWindowsUpdates, @get_RedirectUrls, @get_ServiceID, @get_IsScanPackageService, @get_CanRegisterWithAU, @get_ServiceUrl, @get_SetupPrefix)
+    end
+  end
 
   @[Extern]
-  record IUpdateService, lpVtbl : IUpdateServiceVtable* do
+  struct IUpdateService
     GUID = LibC::GUID.new(0x76b3b17e_u32, 0xaed6_u16, 0x4da5_u16, StaticArray[0x85_u8, 0xf0_u8, 0x83_u8, 0x58_u8, 0x7f_u8, 0x81_u8, 0xab_u8, 0xe3_u8])
+    getter lpVtbl : IUpdateServiceVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateService*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7526,34 +7814,38 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateService2Vtable,
-    query_interface : Proc(IUpdateService2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateService2*, UInt32),
-    release : Proc(IUpdateService2*, UInt32),
-    get_type_info_count : Proc(IUpdateService2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateService2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateService2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateService2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Name : Proc(IUpdateService2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_ContentValidationCert : Proc(IUpdateService2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT),
-    get_ExpirationDate : Proc(IUpdateService2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_IsManaged : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IsRegisteredWithAU : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_IssueDate : Proc(IUpdateService2*, Float64*, Win32cr::Foundation::HRESULT),
-    get_OffersWindowsUpdates : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_RedirectUrls : Proc(IUpdateService2*, Void**, Win32cr::Foundation::HRESULT),
-    get_ServiceID : Proc(IUpdateService2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsScanPackageService : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_CanRegisterWithAU : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_ServiceUrl : Proc(IUpdateService2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_SetupPrefix : Proc(IUpdateService2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsDefaultAUService : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateService2Vtable
+    getter query_interface : Proc(IUpdateService2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateService2*, UInt32)
+    getter release : Proc(IUpdateService2*, UInt32)
+    getter get_type_info_count : Proc(IUpdateService2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateService2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateService2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateService2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Name : Proc(IUpdateService2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_ContentValidationCert : Proc(IUpdateService2*, Win32cr::System::Variant::VARIANT*, Win32cr::Foundation::HRESULT)
+    getter get_ExpirationDate : Proc(IUpdateService2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_IsManaged : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IsRegisteredWithAU : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_IssueDate : Proc(IUpdateService2*, Float64*, Win32cr::Foundation::HRESULT)
+    getter get_OffersWindowsUpdates : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_RedirectUrls : Proc(IUpdateService2*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_ServiceID : Proc(IUpdateService2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsScanPackageService : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_CanRegisterWithAU : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceUrl : Proc(IUpdateService2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_SetupPrefix : Proc(IUpdateService2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsDefaultAUService : Proc(IUpdateService2*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Name, @get_ContentValidationCert, @get_ExpirationDate, @get_IsManaged, @get_IsRegisteredWithAU, @get_IssueDate, @get_OffersWindowsUpdates, @get_RedirectUrls, @get_ServiceID, @get_IsScanPackageService, @get_CanRegisterWithAU, @get_ServiceUrl, @get_SetupPrefix, @get_IsDefaultAUService)
+    end
+  end
 
   @[Extern]
-  record IUpdateService2, lpVtbl : IUpdateService2Vtable* do
+  struct IUpdateService2
     GUID = LibC::GUID.new(0x1518b460_u32, 0x6518_u16, 0x4172_u16, StaticArray[0x94_u8, 0xf_u8, 0xc7_u8, 0x58_u8, 0x83_u8, 0xb2_u8, 0x4c_u8, 0xeb_u8])
+    getter lpVtbl : IUpdateService2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateService2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7621,23 +7913,27 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateServiceCollectionVtable,
-    query_interface : Proc(IUpdateServiceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateServiceCollection*, UInt32),
-    release : Proc(IUpdateServiceCollection*, UInt32),
-    get_type_info_count : Proc(IUpdateServiceCollection*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateServiceCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateServiceCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateServiceCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Item : Proc(IUpdateServiceCollection*, Int32, Void**, Win32cr::Foundation::HRESULT),
-    get__NewEnum : Proc(IUpdateServiceCollection*, Void**, Win32cr::Foundation::HRESULT),
-    get_Count : Proc(IUpdateServiceCollection*, Int32*, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateServiceCollectionVtable
+    getter query_interface : Proc(IUpdateServiceCollection*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateServiceCollection*, UInt32)
+    getter release : Proc(IUpdateServiceCollection*, UInt32)
+    getter get_type_info_count : Proc(IUpdateServiceCollection*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateServiceCollection*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateServiceCollection*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateServiceCollection*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Item : Proc(IUpdateServiceCollection*, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter get__NewEnum : Proc(IUpdateServiceCollection*, Void**, Win32cr::Foundation::HRESULT)
+    getter get_Count : Proc(IUpdateServiceCollection*, Int32*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Item, @get__NewEnum, @get_Count)
+    end
+  end
 
   @[Extern]
-  record IUpdateServiceCollection, lpVtbl : IUpdateServiceCollectionVtable* do
+  struct IUpdateServiceCollection
     GUID = LibC::GUID.new(0x9b0353aa_u32, 0xe52_u16, 0x44ff_u16, StaticArray[0xb8_u8, 0xb0_u8, 0x1f_u8, 0x7f_u8, 0xa0_u8, 0x43_u8, 0x7f_u8, 0x88_u8])
+    getter lpVtbl : IUpdateServiceCollectionVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateServiceCollection*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7672,24 +7968,28 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateServiceRegistrationVtable,
-    query_interface : Proc(IUpdateServiceRegistration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateServiceRegistration*, UInt32),
-    release : Proc(IUpdateServiceRegistration*, UInt32),
-    get_type_info_count : Proc(IUpdateServiceRegistration*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateServiceRegistration*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateServiceRegistration*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateServiceRegistration*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_RegistrationState : Proc(IUpdateServiceRegistration*, Win32cr::System::UpdateAgent::UpdateServiceRegistrationState*, Win32cr::Foundation::HRESULT),
-    get_ServiceID : Proc(IUpdateServiceRegistration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    get_IsPendingRegistrationWithAU : Proc(IUpdateServiceRegistration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT),
-    get_Service : Proc(IUpdateServiceRegistration*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateServiceRegistrationVtable
+    getter query_interface : Proc(IUpdateServiceRegistration*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateServiceRegistration*, UInt32)
+    getter release : Proc(IUpdateServiceRegistration*, UInt32)
+    getter get_type_info_count : Proc(IUpdateServiceRegistration*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateServiceRegistration*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateServiceRegistration*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateServiceRegistration*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_RegistrationState : Proc(IUpdateServiceRegistration*, Win32cr::System::UpdateAgent::UpdateServiceRegistrationState*, Win32cr::Foundation::HRESULT)
+    getter get_ServiceID : Proc(IUpdateServiceRegistration*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter get_IsPendingRegistrationWithAU : Proc(IUpdateServiceRegistration*, Win32cr::Foundation::VARIANT_BOOL*, Win32cr::Foundation::HRESULT)
+    getter get_Service : Proc(IUpdateServiceRegistration*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_RegistrationState, @get_ServiceID, @get_IsPendingRegistrationWithAU, @get_Service)
+    end
+  end
 
   @[Extern]
-  record IUpdateServiceRegistration, lpVtbl : IUpdateServiceRegistrationVtable* do
+  struct IUpdateServiceRegistration
     GUID = LibC::GUID.new(0xdde02280_u32, 0x12b3_u16, 0x4e0b_u16, StaticArray[0x93_u8, 0x7b_u8, 0x67_u8, 0x47_u8, 0xf6_u8, 0xac_u8, 0xb2_u8, 0x86_u8])
+    getter lpVtbl : IUpdateServiceRegistrationVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateServiceRegistration*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7727,27 +8027,31 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateServiceManagerVtable,
-    query_interface : Proc(IUpdateServiceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateServiceManager*, UInt32),
-    release : Proc(IUpdateServiceManager*, UInt32),
-    get_type_info_count : Proc(IUpdateServiceManager*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateServiceManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateServiceManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateServiceManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Services : Proc(IUpdateServiceManager*, Void**, Win32cr::Foundation::HRESULT),
-    add_service : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    register_service_with_au : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_service : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    unregister_service_with_au : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_scan_package_service : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    set_option : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateServiceManagerVtable
+    getter query_interface : Proc(IUpdateServiceManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateServiceManager*, UInt32)
+    getter release : Proc(IUpdateServiceManager*, UInt32)
+    getter get_type_info_count : Proc(IUpdateServiceManager*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateServiceManager*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateServiceManager*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateServiceManager*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Services : Proc(IUpdateServiceManager*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_service : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter register_service_with_au : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_service : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_service_with_au : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_scan_package_service : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_option : Proc(IUpdateServiceManager*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Services, @add_service, @register_service_with_au, @remove_service, @unregister_service_with_au, @add_scan_package_service, @set_option)
+    end
+  end
 
   @[Extern]
-  record IUpdateServiceManager, lpVtbl : IUpdateServiceManagerVtable* do
+  struct IUpdateServiceManager
     GUID = LibC::GUID.new(0x23857e3c_u32, 0x2ba_u16, 0x44a3_u16, StaticArray[0x94_u8, 0x23_u8, 0xb1_u8, 0xc9_u8, 0x0_u8, 0x80_u8, 0x5f_u8, 0x37_u8])
+    getter lpVtbl : IUpdateServiceManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateServiceManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7794,31 +8098,35 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IUpdateServiceManager2Vtable,
-    query_interface : Proc(IUpdateServiceManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IUpdateServiceManager2*, UInt32),
-    release : Proc(IUpdateServiceManager2*, UInt32),
-    get_type_info_count : Proc(IUpdateServiceManager2*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IUpdateServiceManager2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IUpdateServiceManager2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IUpdateServiceManager2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_Services : Proc(IUpdateServiceManager2*, Void**, Win32cr::Foundation::HRESULT),
-    add_service : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    register_service_with_au : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    remove_service : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    unregister_service_with_au : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    add_scan_package_service : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT),
-    set_option : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT),
-    get_ClientApplicationID : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT),
-    put_ClientApplicationID : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT),
-    query_service_registration : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT),
-    add_service2 : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
-
+  struct IUpdateServiceManager2Vtable
+    getter query_interface : Proc(IUpdateServiceManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IUpdateServiceManager2*, UInt32)
+    getter release : Proc(IUpdateServiceManager2*, UInt32)
+    getter get_type_info_count : Proc(IUpdateServiceManager2*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IUpdateServiceManager2*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IUpdateServiceManager2*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IUpdateServiceManager2*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_Services : Proc(IUpdateServiceManager2*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_service : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter register_service_with_au : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter remove_service : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter unregister_service_with_au : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter add_scan_package_service : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::BSTR, Int32, Void**, Win32cr::Foundation::HRESULT)
+    getter set_option : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::System::Variant::VARIANT, Win32cr::Foundation::HRESULT)
+    getter get_ClientApplicationID : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR*, Win32cr::Foundation::HRESULT)
+    getter put_ClientApplicationID : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Win32cr::Foundation::HRESULT)
+    getter query_service_registration : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    getter add_service2 : Proc(IUpdateServiceManager2*, Win32cr::Foundation::BSTR, Int32, Win32cr::Foundation::BSTR, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @get_Services, @add_service, @register_service_with_au, @remove_service, @unregister_service_with_au, @add_scan_package_service, @set_option, @get_ClientApplicationID, @put_ClientApplicationID, @query_service_registration, @add_service2)
+    end
+  end
 
   @[Extern]
-  record IUpdateServiceManager2, lpVtbl : IUpdateServiceManager2Vtable* do
+  struct IUpdateServiceManager2
     GUID = LibC::GUID.new(0xbb8531d_u32, 0x7e8d_u16, 0x424f_u16, StaticArray[0x98_u8, 0x6c_u8, 0xa0_u8, 0xb8_u8, 0xf6_u8, 0xa_u8, 0x3e_u8, 0x7b_u8])
+    getter lpVtbl : IUpdateServiceManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IUpdateServiceManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -7877,21 +8185,25 @@ module Win32cr::System::UpdateAgent
   end
 
   @[Extern]
-
-  record IInstallationAgentVtable,
-    query_interface : Proc(IInstallationAgent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IInstallationAgent*, UInt32),
-    release : Proc(IInstallationAgent*, UInt32),
-    get_type_info_count : Proc(IInstallationAgent*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_type_info : Proc(IInstallationAgent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT),
-    get_i_ds_of_names : Proc(IInstallationAgent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT),
-    invoke : Proc(IInstallationAgent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT),
-    record_installation_result : Proc(IInstallationAgent*, Win32cr::Foundation::BSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
-
+  struct IInstallationAgentVtable
+    getter query_interface : Proc(IInstallationAgent*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IInstallationAgent*, UInt32)
+    getter release : Proc(IInstallationAgent*, UInt32)
+    getter get_type_info_count : Proc(IInstallationAgent*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_type_info : Proc(IInstallationAgent*, UInt32, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter get_i_ds_of_names : Proc(IInstallationAgent*, LibC::GUID*, Win32cr::Foundation::PWSTR*, UInt32, UInt32, Int32*, Win32cr::Foundation::HRESULT)
+    getter invoke : Proc(IInstallationAgent*, Int32, LibC::GUID*, UInt32, Win32cr::System::Com::DISPATCH_FLAGS, Win32cr::System::Com::DISPPARAMS*, Win32cr::System::Variant::VARIANT*, Win32cr::System::Com::EXCEPINFO*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter record_installation_result : Proc(IInstallationAgent*, Win32cr::Foundation::BSTR, Int32, Void*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_type_info_count, @get_type_info, @get_i_ds_of_names, @invoke, @record_installation_result)
+    end
+  end
 
   @[Extern]
-  record IInstallationAgent, lpVtbl : IInstallationAgentVtable* do
+  struct IInstallationAgent
     GUID = LibC::GUID.new(0x925cbc18_u32, 0xa2ea_u16, 0x4648_u16, StaticArray[0xbf_u8, 0x1c_u8, 0xec_u8, 0x8b_u8, 0xad_u8, 0xcf_u8, 0xe2_u8, 0xa_u8])
+    getter lpVtbl : IInstallationAgentVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IInstallationAgent*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

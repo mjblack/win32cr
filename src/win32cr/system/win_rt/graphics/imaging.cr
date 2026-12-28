@@ -9,20 +9,24 @@ module Win32cr::System::WinRT::Graphics::Imaging
 
 
   @[Extern]
-
-  record ISoftwareBitmapNativeVtable,
-    query_interface : Proc(ISoftwareBitmapNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISoftwareBitmapNative*, UInt32),
-    release : Proc(ISoftwareBitmapNative*, UInt32),
-    get_iids : Proc(ISoftwareBitmapNative*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(ISoftwareBitmapNative*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(ISoftwareBitmapNative*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    get_data : Proc(ISoftwareBitmapNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISoftwareBitmapNativeVtable
+    getter query_interface : Proc(ISoftwareBitmapNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISoftwareBitmapNative*, UInt32)
+    getter release : Proc(ISoftwareBitmapNative*, UInt32)
+    getter get_iids : Proc(ISoftwareBitmapNative*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(ISoftwareBitmapNative*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(ISoftwareBitmapNative*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter get_data : Proc(ISoftwareBitmapNative*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @get_data)
+    end
+  end
 
   @[Extern]
-  record ISoftwareBitmapNative, lpVtbl : ISoftwareBitmapNativeVtable* do
+  struct ISoftwareBitmapNative
     GUID = LibC::GUID.new(0x94bc8415_u32, 0x4ea_u16, 0x4b2e_u16, StaticArray[0xaf_u8, 0x13_u8, 0x4d_u8, 0xe9_u8, 0x5a_u8, 0xa8_u8, 0x98_u8, 0xeb_u8])
+    getter lpVtbl : ISoftwareBitmapNativeVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISoftwareBitmapNative*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -48,21 +52,25 @@ module Win32cr::System::WinRT::Graphics::Imaging
   end
 
   @[Extern]
-
-  record ISoftwareBitmapNativeFactoryVtable,
-    query_interface : Proc(ISoftwareBitmapNativeFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(ISoftwareBitmapNativeFactory*, UInt32),
-    release : Proc(ISoftwareBitmapNativeFactory*, UInt32),
-    get_iids : Proc(ISoftwareBitmapNativeFactory*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT),
-    get_runtime_class_name : Proc(ISoftwareBitmapNativeFactory*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT),
-    get_trust_level : Proc(ISoftwareBitmapNativeFactory*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT),
-    create_from_wic_bitmap : Proc(ISoftwareBitmapNativeFactory*, Void*, Win32cr::Foundation::BOOL, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    create_from_mf2_d_buffer2 : Proc(ISoftwareBitmapNativeFactory*, Void*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::MediaFoundation::MFVideoArea*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
-
+  struct ISoftwareBitmapNativeFactoryVtable
+    getter query_interface : Proc(ISoftwareBitmapNativeFactory*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(ISoftwareBitmapNativeFactory*, UInt32)
+    getter release : Proc(ISoftwareBitmapNativeFactory*, UInt32)
+    getter get_iids : Proc(ISoftwareBitmapNativeFactory*, UInt32*, LibC::GUID**, Win32cr::Foundation::HRESULT)
+    getter get_runtime_class_name : Proc(ISoftwareBitmapNativeFactory*, Win32cr::System::WinRT::HSTRING*, Win32cr::Foundation::HRESULT)
+    getter get_trust_level : Proc(ISoftwareBitmapNativeFactory*, Win32cr::System::WinRT::TrustLevel*, Win32cr::Foundation::HRESULT)
+    getter create_from_wic_bitmap : Proc(ISoftwareBitmapNativeFactory*, Void*, Win32cr::Foundation::BOOL, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_from_mf2_d_buffer2 : Proc(ISoftwareBitmapNativeFactory*, Void*, LibC::GUID*, UInt32, UInt32, Win32cr::Foundation::BOOL, Win32cr::Media::MediaFoundation::MFVideoArea*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_iids, @get_runtime_class_name, @get_trust_level, @create_from_wic_bitmap, @create_from_mf2_d_buffer2)
+    end
+  end
 
   @[Extern]
-  record ISoftwareBitmapNativeFactory, lpVtbl : ISoftwareBitmapNativeFactoryVtable* do
+  struct ISoftwareBitmapNativeFactory
     GUID = LibC::GUID.new(0xc3c181ec_u32, 0x2914_u16, 0x4791_u16, StaticArray[0xaf_u8, 0x2_u8, 0x2_u8, 0xd2_u8, 0x24_u8, 0xa1_u8, 0xb_u8, 0x43_u8])
+    getter lpVtbl : ISoftwareBitmapNativeFactoryVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : ISoftwareBitmapNativeFactory*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end

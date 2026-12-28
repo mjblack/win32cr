@@ -5,9 +5,9 @@ require "./input/pointer.cr"
 module Win32cr::UI::InteractionContext
   extend self
   alias HINTERACTIONCONTEXT = Void*
-  alias INTERACTION_CONTEXT_OUTPUT_CALLBACK = Proc(Void*, Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_OUTPUT*, Void)
+  alias INTERACTION_CONTEXT_OUTPUT_CALLBACK = Proc(Void*, Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_OUTPUT*, Nil)
 
-  alias INTERACTION_CONTEXT_OUTPUT_CALLBACK2 = Proc(Void*, Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_OUTPUT2*, Void)
+  alias INTERACTION_CONTEXT_OUTPUT_CALLBACK2 = Proc(Void*, Win32cr::UI::InteractionContext::INTERACTION_CONTEXT_OUTPUT2*, Nil)
 
 
   enum INTERACTION_ID

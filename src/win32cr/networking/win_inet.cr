@@ -10,7 +10,7 @@ require "./../storage/file_system.cr"
 module Win32cr::Networking::WinInet
   extend self
   alias HTTP_PUSH_WAIT_HANDLE = Void*
-  alias LPINTERNET_STATUS_CALLBACK = Proc(Void*, LibC::UIntPtrT, UInt32, Void*, UInt32, Void)
+  alias LPINTERNET_STATUS_CALLBACK = Proc(Void*, LibC::UIntPtrT, UInt32, Void*, UInt32, Nil)
 
   alias GOPHER_ATTRIBUTE_ENUMERATOR = Proc(Win32cr::Networking::WinInet::GOPHER_ATTRIBUTE_TYPE*, UInt32, Win32cr::Foundation::BOOL)
 
@@ -2113,17 +2113,21 @@ module Win32cr::Networking::WinInet
   end
 
   @[Extern]
-
-  record IDialEventSinkVtable,
-    query_interface : Proc(IDialEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDialEventSink*, UInt32),
-    release : Proc(IDialEventSink*, UInt32),
-    on_event : Proc(IDialEventSink*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
-
+  struct IDialEventSinkVtable
+    getter query_interface : Proc(IDialEventSink*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDialEventSink*, UInt32)
+    getter release : Proc(IDialEventSink*, UInt32)
+    getter on_event : Proc(IDialEventSink*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @on_event)
+    end
+  end
 
   @[Extern]
-  record IDialEventSink, lpVtbl : IDialEventSinkVtable* do
+  struct IDialEventSink
     GUID = LibC::GUID.new(0x2d86f4ff_u32, 0x6e2d_u16, 0x4488_u16, StaticArray[0xb2_u8, 0xe9_u8, 0x69_u8, 0x34_u8, 0xaf_u8, 0xd4_u8, 0x1b_u8, 0xea_u8])
+    getter lpVtbl : IDialEventSinkVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDialEventSink*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2140,23 +2144,27 @@ module Win32cr::Networking::WinInet
   end
 
   @[Extern]
-
-  record IDialEngineVtable,
-    query_interface : Proc(IDialEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDialEngine*, UInt32),
-    release : Proc(IDialEngine*, UInt32),
-    initialize__ : Proc(IDialEngine*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT),
-    get_property : Proc(IDialEngine*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT),
-    set_property : Proc(IDialEngine*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    dial : Proc(IDialEngine*, Win32cr::Foundation::HRESULT),
-    hang_up : Proc(IDialEngine*, Win32cr::Foundation::HRESULT),
-    get_connected_state : Proc(IDialEngine*, UInt32*, Win32cr::Foundation::HRESULT),
-    get_connect_handle : Proc(IDialEngine*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
-
+  struct IDialEngineVtable
+    getter query_interface : Proc(IDialEngine*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDialEngine*, UInt32)
+    getter release : Proc(IDialEngine*, UInt32)
+    getter initialize__ : Proc(IDialEngine*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::HRESULT)
+    getter get_property : Proc(IDialEngine*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
+    getter set_property : Proc(IDialEngine*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter dial : Proc(IDialEngine*, Win32cr::Foundation::HRESULT)
+    getter hang_up : Proc(IDialEngine*, Win32cr::Foundation::HRESULT)
+    getter get_connected_state : Proc(IDialEngine*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter get_connect_handle : Proc(IDialEngine*, LibC::UIntPtrT*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_property, @set_property, @dial, @hang_up, @get_connected_state, @get_connect_handle)
+    end
+  end
 
   @[Extern]
-  record IDialEngine, lpVtbl : IDialEngineVtable* do
+  struct IDialEngine
     GUID = LibC::GUID.new(0x39fd782b_u32, 0x7905_u16, 0x40d5_u16, StaticArray[0x91_u8, 0x48_u8, 0x3c_u8, 0x9b_u8, 0x19_u8, 0x4_u8, 0x23_u8, 0xd5_u8])
+    getter lpVtbl : IDialEngineVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDialEngine*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2191,18 +2199,22 @@ module Win32cr::Networking::WinInet
   end
 
   @[Extern]
-
-  record IDialBrandingVtable,
-    query_interface : Proc(IDialBranding*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IDialBranding*, UInt32),
-    release : Proc(IDialBranding*, UInt32),
-    initialize__ : Proc(IDialBranding*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT),
-    get_bitmap : Proc(IDialBranding*, UInt32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
-
+  struct IDialBrandingVtable
+    getter query_interface : Proc(IDialBranding*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IDialBranding*, UInt32)
+    getter release : Proc(IDialBranding*, UInt32)
+    getter initialize__ : Proc(IDialBranding*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
+    getter get_bitmap : Proc(IDialBranding*, UInt32, Win32cr::Graphics::Gdi::HBITMAP*, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @initialize__, @get_bitmap)
+    end
+  end
 
   @[Extern]
-  record IDialBranding, lpVtbl : IDialBrandingVtable* do
+  struct IDialBranding
     GUID = LibC::GUID.new(0x8aecafa9_u32, 0x4306_u16, 0x43cc_u16, StaticArray[0x8c_u8, 0x5a_u8, 0x76_u8, 0x5f_u8, 0x29_u8, 0x79_u8, 0xcc_u8, 0x16_u8])
+    getter lpVtbl : IDialBrandingVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IDialBranding*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2222,17 +2234,21 @@ module Win32cr::Networking::WinInet
   end
 
   @[Extern]
-
-  record IProofOfPossessionCookieInfoManagerVtable,
-    query_interface : Proc(IProofOfPossessionCookieInfoManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProofOfPossessionCookieInfoManager*, UInt32),
-    release : Proc(IProofOfPossessionCookieInfoManager*, UInt32),
-    get_cookie_info_for_uri : Proc(IProofOfPossessionCookieInfoManager*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
-
+  struct IProofOfPossessionCookieInfoManagerVtable
+    getter query_interface : Proc(IProofOfPossessionCookieInfoManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProofOfPossessionCookieInfoManager*, UInt32)
+    getter release : Proc(IProofOfPossessionCookieInfoManager*, UInt32)
+    getter get_cookie_info_for_uri : Proc(IProofOfPossessionCookieInfoManager*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_cookie_info_for_uri)
+    end
+  end
 
   @[Extern]
-  record IProofOfPossessionCookieInfoManager, lpVtbl : IProofOfPossessionCookieInfoManagerVtable* do
+  struct IProofOfPossessionCookieInfoManager
     GUID = LibC::GUID.new(0xcdaece56_u32, 0x4edf_u16, 0x43df_u16, StaticArray[0xb1_u8, 0x13_u8, 0x88_u8, 0xe4_u8, 0x55_u8, 0x6f_u8, 0xa1_u8, 0xbb_u8])
+    getter lpVtbl : IProofOfPossessionCookieInfoManagerVtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProofOfPossessionCookieInfoManager*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2249,17 +2265,21 @@ module Win32cr::Networking::WinInet
   end
 
   @[Extern]
-
-  record IProofOfPossessionCookieInfoManager2Vtable,
-    query_interface : Proc(IProofOfPossessionCookieInfoManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProofOfPossessionCookieInfoManager2*, UInt32),
-    release : Proc(IProofOfPossessionCookieInfoManager2*, UInt32),
-    get_cookie_info_with_uri_for_account : Proc(IProofOfPossessionCookieInfoManager2*, Void*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
-
+  struct IProofOfPossessionCookieInfoManager2Vtable
+    getter query_interface : Proc(IProofOfPossessionCookieInfoManager2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProofOfPossessionCookieInfoManager2*, UInt32)
+    getter release : Proc(IProofOfPossessionCookieInfoManager2*, UInt32)
+    getter get_cookie_info_with_uri_for_account : Proc(IProofOfPossessionCookieInfoManager2*, Void*, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_cookie_info_with_uri_for_account)
+    end
+  end
 
   @[Extern]
-  record IProofOfPossessionCookieInfoManager2, lpVtbl : IProofOfPossessionCookieInfoManager2Vtable* do
+  struct IProofOfPossessionCookieInfoManager2
     GUID = LibC::GUID.new(0x15e41407_u32, 0xb42f_u16, 0x4ae7_u16, StaticArray[0x99_u8, 0x66_u8, 0x34_u8, 0xa0_u8, 0x87_u8, 0xb2_u8, 0xd7_u8, 0x13_u8])
+    getter lpVtbl : IProofOfPossessionCookieInfoManager2Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProofOfPossessionCookieInfoManager2*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2276,17 +2296,21 @@ module Win32cr::Networking::WinInet
   end
 
   @[Extern]
-
-  record IProofOfPossessionCookieInfoManager3Vtable,
-    query_interface : Proc(IProofOfPossessionCookieInfoManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProofOfPossessionCookieInfoManager3*, UInt32),
-    release : Proc(IProofOfPossessionCookieInfoManager3*, UInt32),
-    get_cookie_info_for_uri_with_options : Proc(IProofOfPossessionCookieInfoManager3*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
-
+  struct IProofOfPossessionCookieInfoManager3Vtable
+    getter query_interface : Proc(IProofOfPossessionCookieInfoManager3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProofOfPossessionCookieInfoManager3*, UInt32)
+    getter release : Proc(IProofOfPossessionCookieInfoManager3*, UInt32)
+    getter get_cookie_info_for_uri_with_options : Proc(IProofOfPossessionCookieInfoManager3*, Win32cr::Foundation::PWSTR, UInt32, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_cookie_info_for_uri_with_options)
+    end
+  end
 
   @[Extern]
-  record IProofOfPossessionCookieInfoManager3, lpVtbl : IProofOfPossessionCookieInfoManager3Vtable* do
+  struct IProofOfPossessionCookieInfoManager3
     GUID = LibC::GUID.new(0xc8891744_u32, 0x32bd_u16, 0x4a77_u16, StaticArray[0xb9_u8, 0x2c_u8, 0xe_u8, 0x79_u8, 0xa2_u8, 0x82_u8, 0x3b_u8, 0x96_u8])
+    getter lpVtbl : IProofOfPossessionCookieInfoManager3Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProofOfPossessionCookieInfoManager3*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
@@ -2303,18 +2327,22 @@ module Win32cr::Networking::WinInet
   end
 
   @[Extern]
-
-  record IProofOfPossessionCookieInfoManager4Vtable,
-    query_interface : Proc(IProofOfPossessionCookieInfoManager4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT),
-    add_ref : Proc(IProofOfPossessionCookieInfoManager4*, UInt32),
-    release : Proc(IProofOfPossessionCookieInfoManager4*, UInt32),
-    get_cookie_info_for_uri_with_user_agent_id : Proc(IProofOfPossessionCookieInfoManager4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT),
-    get_cookie_info_with_uri_and_user_agent_id_for_account : Proc(IProofOfPossessionCookieInfoManager4*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
-
+  struct IProofOfPossessionCookieInfoManager4Vtable
+    getter query_interface : Proc(IProofOfPossessionCookieInfoManager4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
+    getter add_ref : Proc(IProofOfPossessionCookieInfoManager4*, UInt32)
+    getter release : Proc(IProofOfPossessionCookieInfoManager4*, UInt32)
+    getter get_cookie_info_for_uri_with_user_agent_id : Proc(IProofOfPossessionCookieInfoManager4*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
+    getter get_cookie_info_with_uri_and_user_agent_id_for_account : Proc(IProofOfPossessionCookieInfoManager4*, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Networking::WinInet::ProofOfPossessionCookieInfo**, Win32cr::Foundation::HRESULT)
+    def initialize(@query_interface, @add_ref, @release, @get_cookie_info_for_uri_with_user_agent_id, @get_cookie_info_with_uri_and_user_agent_id_for_account)
+    end
+  end
 
   @[Extern]
-  record IProofOfPossessionCookieInfoManager4, lpVtbl : IProofOfPossessionCookieInfoManager4Vtable* do
+  struct IProofOfPossessionCookieInfoManager4
     GUID = LibC::GUID.new(0x3b74c75b_u32, 0x6e3f_u16, 0x494e_u16, StaticArray[0x95_u8, 0xec_u8, 0x13_u8, 0x17_u8, 0x4e_u8, 0x12_u8, 0xa8_u8, 0x9f_u8])
+    getter lpVtbl : IProofOfPossessionCookieInfoManager4Vtable*
+    def initialize(@lpVtbl)
+    end
     def query_interface(this : IProofOfPossessionCookieInfoManager4*, riid : LibC::GUID*, ppvObject : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_interface.call(this, riid, ppvObject)
     end
