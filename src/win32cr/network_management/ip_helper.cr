@@ -2,6 +2,8 @@ require "./../networking/win_sock.cr"
 require "./../foundation.cr"
 require "./ndis.cr"
 require "./../system/io.cr"
+require "c/netioapi"
+require "./../libc_bridge.cr"
 
 module Win32cr::NetworkManagement::IpHelper
   extend self
@@ -4200,9 +4202,10 @@ module Win32cr::NetworkManagement::IpHelper
     {% end %}
   end
 
+  # Forwards to `LibC.ConvertInterfaceNameToLuidW`, which Crystal's standard library declares in `c/netioapi`.
   def convertInterfaceNameToLuidW(interface_name : Win32cr::Foundation::PWSTR, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceNameToLuidW(interface_name, interface_luid)
+    Win32cr::LibCBridge.ret(::LibC.ConvertInterfaceNameToLuidW(Win32cr::LibCBridge.arg(interface_name, ::LibC::LPWSTR), Win32cr::LibCBridge.arg(interface_luid, Pointer(::LibC::NET_LUID))), Win32cr::Foundation::WIN32_ERROR)
     {% end %}
   end
 
@@ -4212,21 +4215,24 @@ module Win32cr::NetworkManagement::IpHelper
     {% end %}
   end
 
+  # Forwards to `LibC.ConvertInterfaceLuidToNameW`, which Crystal's standard library declares in `c/netioapi`.
   def convertInterfaceLuidToNameW(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_name : Win32cr::Foundation::PWSTR, length : LibC::UIntPtrT) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceLuidToNameW(interface_luid, interface_name, length)
+    Win32cr::LibCBridge.ret(::LibC.ConvertInterfaceLuidToNameW(Win32cr::LibCBridge.arg(interface_luid, Pointer(::LibC::NET_LUID)), Win32cr::LibCBridge.arg(interface_name, ::LibC::LPWSTR), Win32cr::LibCBridge.arg(length, ::LibC::SizeT)), Win32cr::Foundation::WIN32_ERROR)
     {% end %}
   end
 
+  # Forwards to `LibC.ConvertInterfaceLuidToIndex`, which Crystal's standard library declares in `c/netioapi`.
   def convertInterfaceLuidToIndex(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_index : UInt32*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceLuidToIndex(interface_luid, interface_index)
+    Win32cr::LibCBridge.ret(::LibC.ConvertInterfaceLuidToIndex(Win32cr::LibCBridge.arg(interface_luid, Pointer(::LibC::NET_LUID)), Win32cr::LibCBridge.arg(interface_index, Pointer(::LibC::NET_IFINDEX))), Win32cr::Foundation::WIN32_ERROR)
     {% end %}
   end
 
+  # Forwards to `LibC.ConvertInterfaceIndexToLuid`, which Crystal's standard library declares in `c/netioapi`.
   def convertInterfaceIndexToLuid(interface_index : UInt32, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
     {% if !flag?(:docs) %}
-    C.ConvertInterfaceIndexToLuid(interface_index, interface_luid)
+    Win32cr::LibCBridge.ret(::LibC.ConvertInterfaceIndexToLuid(Win32cr::LibCBridge.arg(interface_index, ::LibC::NET_IFINDEX), Win32cr::LibCBridge.arg(interface_luid, Pointer(::LibC::NET_LUID))), Win32cr::Foundation::WIN32_ERROR)
     {% end %}
   end
 
@@ -4254,13 +4260,19 @@ module Win32cr::NetworkManagement::IpHelper
     {% end %}
   end
 
-  #def ifNametoindex(interface_name : Win32cr::Foundation::PSTR) : UInt32
-    #C.if_nametoindex(interface_name)
-  #end
+  # Forwards to `LibC.if_nametoindex`, which Crystal's standard library declares in `c/netioapi`.
+  def ifNametoindex(interface_name : Win32cr::Foundation::PSTR) : UInt32
+    {% if !flag?(:docs) %}
+    Win32cr::LibCBridge.ret(::LibC.if_nametoindex(Win32cr::LibCBridge.arg(interface_name, Pointer(::LibC::Char))), UInt32)
+    {% end %}
+  end
 
-  #def ifIndextoname(interface_index : UInt32, interface_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
-    #C.if_indextoname(interface_index, interface_name)
-  #end
+  # Forwards to `LibC.if_indextoname`, which Crystal's standard library declares in `c/netioapi`.
+  def ifIndextoname(interface_index : UInt32, interface_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
+    {% if !flag?(:docs) %}
+    Win32cr::LibCBridge.ret(::LibC.if_indextoname(Win32cr::LibCBridge.arg(interface_index, ::LibC::UInt), Win32cr::LibCBridge.arg(interface_name, Pointer(::LibC::Char))), Win32cr::Foundation::PSTR)
+    {% end %}
+  end
 
   def getCurrentThreadCompartmentId : Win32cr::NetworkManagement::Ndis::NET_IF_COMPARTMENT_ID
     {% if !flag?(:docs) %}
@@ -4985,20 +4997,24 @@ module Win32cr::NetworkManagement::IpHelper
     # :nodoc:
     fun ConvertInterfaceNameToLuidA(interface_name : Win32cr::Foundation::PSTR, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
 
+    # Commented out due to being part of LibC (declared in c/netioapi)
     # :nodoc:
-    fun ConvertInterfaceNameToLuidW(interface_name : Win32cr::Foundation::PWSTR, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
+    #fun ConvertInterfaceNameToLuidW(interface_name : Win32cr::Foundation::PWSTR, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
 
     # :nodoc:
     fun ConvertInterfaceLuidToNameA(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_name : Win32cr::Foundation::PSTR, length : LibC::UIntPtrT) : Win32cr::Foundation::WIN32_ERROR
 
+    # Commented out due to being part of LibC (declared in c/netioapi)
     # :nodoc:
-    fun ConvertInterfaceLuidToNameW(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_name : Win32cr::Foundation::PWSTR, length : LibC::UIntPtrT) : Win32cr::Foundation::WIN32_ERROR
+    #fun ConvertInterfaceLuidToNameW(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_name : Win32cr::Foundation::PWSTR, length : LibC::UIntPtrT) : Win32cr::Foundation::WIN32_ERROR
 
+    # Commented out due to being part of LibC (declared in c/netioapi)
     # :nodoc:
-    fun ConvertInterfaceLuidToIndex(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_index : UInt32*) : Win32cr::Foundation::WIN32_ERROR
+    #fun ConvertInterfaceLuidToIndex(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_index : UInt32*) : Win32cr::Foundation::WIN32_ERROR
 
+    # Commented out due to being part of LibC (declared in c/netioapi)
     # :nodoc:
-    fun ConvertInterfaceIndexToLuid(interface_index : UInt32, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
+    #fun ConvertInterfaceIndexToLuid(interface_index : UInt32, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
 
     # :nodoc:
     fun ConvertInterfaceLuidToAlias(interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*, interface_alias : Win32cr::Foundation::PWSTR, length : LibC::UIntPtrT) : Win32cr::Foundation::WIN32_ERROR
@@ -5012,11 +5028,11 @@ module Win32cr::NetworkManagement::IpHelper
     # :nodoc:
     fun ConvertInterfaceGuidToLuid(interface_guid : LibC::GUID*, interface_luid : Win32cr::NetworkManagement::Ndis::NET_LUID_LH*) : Win32cr::Foundation::WIN32_ERROR
 
-    # Commented out due to being part of LibC
+    # Commented out due to being part of LibC (declared in c/netioapi)
     # :nodoc:
     #fun if_nametoindex(interface_name : Win32cr::Foundation::PSTR) : UInt32
 
-    # Commented out due to being part of LibC
+    # Commented out due to being part of LibC (declared in c/netioapi)
     # :nodoc:
     #fun if_indextoname(interface_index : UInt32, interface_name : Win32cr::Foundation::PSTR) : Win32cr::Foundation::PSTR
 
