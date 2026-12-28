@@ -50,7 +50,8 @@ module Win32cr::Security::Cryptography
 
   alias PFN_CMSG_FREE = Proc(Void*, Nil)
 
-  alias PFN_CMSG_GEN_ENCRYPT_KEY = Proc(LibC::UIntPtrT*, Win32cr::Security::Cryptography::CRYPT_ALGORITHM_IDENTIFIER*, Void*, Win32cr::Security::Cryptography::CERT_PUBLIC_KEY_INFO*, Win32cr::Security::Cryptography::PFN_CMSG_ALLOC, LibC::UIntPtrT*, UInt8**, UInt32*, Win32cr::Foundation::BOOL)
+  # Parameter 5 is a `Win32cr::Security::Cryptography::PFN_CMSG_ALLOC`, passed as its `pointer`.
+  alias PFN_CMSG_GEN_ENCRYPT_KEY = Proc(LibC::UIntPtrT*, Win32cr::Security::Cryptography::CRYPT_ALGORITHM_IDENTIFIER*, Void*, Win32cr::Security::Cryptography::CERT_PUBLIC_KEY_INFO*, Void*, LibC::UIntPtrT*, UInt8**, UInt32*, Win32cr::Foundation::BOOL)
 
   alias PFN_CMSG_EXPORT_ENCRYPT_KEY = Proc(LibC::UIntPtrT, LibC::UIntPtrT, Win32cr::Security::Cryptography::CERT_PUBLIC_KEY_INFO*, UInt8*, UInt32*, Win32cr::Foundation::BOOL)
 
@@ -178,7 +179,8 @@ module Win32cr::Security::Cryptography
 
   alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER = Proc(Void*, Win32cr::Security::Cryptography::CRYPT_INTEGER_BLOB*, Nil)
 
-  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE = Proc(Win32cr::Security::Cryptography::PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH, Void*, UInt32*, Win32cr::Security::Cryptography::CRYPT_OBJECT_LOCATOR_PROVIDER_TABLE**, Void**, Win32cr::Foundation::BOOL)
+  # Parameter 1 is a `Win32cr::Security::Cryptography::PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH`, passed as its `pointer`.
+  alias PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE = Proc(Void*, Void*, UInt32*, Win32cr::Security::Cryptography::CRYPT_OBJECT_LOCATOR_PROVIDER_TABLE**, Void**, Win32cr::Foundation::BOOL)
 
   alias PFN_CERT_IS_WEAK_HASH = Proc(UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Security::Cryptography::CERT_CHAIN_CONTEXT*, Win32cr::Foundation::FILETIME*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)
 

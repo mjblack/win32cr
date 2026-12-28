@@ -42,6 +42,15 @@ alias WM = Win32cr::UI::WindowsAndMessaging # Simplifies code
 WM.messageBoxW(Pointer(Void).null, pwstr("Message Box Body"), pwstr("Title"), WM::MESSAGEBOX_STYLE::MB_OK)
 ```
 
+### Callbacks
+
+Functions and interface methods take a callback as it is. Function types, such
+as those in `SecurityFunctionTableW` or for the result of `GetProcAddress`, take
+`callback.pointer` where the callback is declared as `Void*`; a comment above the
+type names the callback. In a function of your own that Windows calls with such a
+pointer, get the callback back with `CallbackType.new(pointer, Pointer(Void).null)`.
+A callback cannot be a closure, so it cannot use local variables around it.
+
 ## Updating the Windows metadata
 
 The metadata version is pinned in `winmd.version`. To move to a new

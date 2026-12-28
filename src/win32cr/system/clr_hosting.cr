@@ -23,7 +23,9 @@ module Win32cr::System::ClrHosting
 
   alias CallbackThreadUnsetFnPtr = Proc(Win32cr::Foundation::HRESULT)
 
-  alias RuntimeLoadedCallbackFnPtr = Proc(Void*, Win32cr::System::ClrHosting::CallbackThreadSetFnPtr, Win32cr::System::ClrHosting::CallbackThreadUnsetFnPtr, Nil)
+  # Parameter 2 is a `Win32cr::System::ClrHosting::CallbackThreadSetFnPtr`, passed as its `pointer`.
+  # Parameter 3 is a `Win32cr::System::ClrHosting::CallbackThreadUnsetFnPtr`, passed as its `pointer`.
+  alias RuntimeLoadedCallbackFnPtr = Proc(Void*, Void*, Void*, Nil)
 
   DEPRECATED_CLR_API_MESG = "This API has been deprecated. Refer to https://go.microsoft.com/fwlink/?LinkId=143720 for more details."
   CLR_MAJOR_VERSION = 4_u32
@@ -606,14 +608,14 @@ module Win32cr::System::ClrHosting
     getter query_interface : Proc(ICorThreadpool*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter add_ref : Proc(ICorThreadpool*, UInt32)
     getter release : Proc(ICorThreadpool*, UInt32)
-    getter cor_register_wait_for_single_object : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HANDLE, Win32cr::System::Threading::WAITORTIMERCALLBACK, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter cor_register_wait_for_single_object : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE*, Win32cr::Foundation::HANDLE, Void*, Void*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
     getter cor_unregister_wait : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-    getter cor_queue_user_work_item : Proc(ICorThreadpool*, Win32cr::System::Threading::LPTHREAD_START_ROUTINE, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-    getter cor_create_timer : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE*, Win32cr::System::Threading::WAITORTIMERCALLBACK, Void*, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter cor_queue_user_work_item : Proc(ICorThreadpool*, Void*, Void*, Win32cr::Foundation::BOOL, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter cor_create_timer : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE*, Void*, Void*, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
     getter cor_change_timer : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE, UInt32, UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
     getter cor_delete_timer : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
-    getter cor_bind_io_completion_callback : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE, Win32cr::System::IO::LPOVERLAPPED_COMPLETION_ROUTINE, Win32cr::Foundation::HRESULT)
-    getter cor_call_or_queue_user_work_item : Proc(ICorThreadpool*, Win32cr::System::Threading::LPTHREAD_START_ROUTINE, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
+    getter cor_bind_io_completion_callback : Proc(ICorThreadpool*, Win32cr::Foundation::HANDLE, Void*, Win32cr::Foundation::HRESULT)
+    getter cor_call_or_queue_user_work_item : Proc(ICorThreadpool*, Void*, Void*, Win32cr::Foundation::BOOL*, Win32cr::Foundation::HRESULT)
     getter cor_set_max_threads : Proc(ICorThreadpool*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter cor_get_max_threads : Proc(ICorThreadpool*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter cor_get_available_threads : Proc(ICorThreadpool*, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
@@ -637,16 +639,16 @@ module Win32cr::System::ClrHosting
       @lpVtbl.try &.value.release.call(this)
     end
     def cor_register_wait_for_single_object(this : ICorThreadpool*, phNewWaitObject : Win32cr::Foundation::HANDLE*, hWaitObject : Win32cr::Foundation::HANDLE, callback : Win32cr::System::Threading::WAITORTIMERCALLBACK, context : Void*, timeout : UInt32, executeOnlyOnce : Win32cr::Foundation::BOOL, result : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.cor_register_wait_for_single_object.call(this, phNewWaitObject, hWaitObject, callback, context, timeout, executeOnlyOnce, result)
+      @lpVtbl.try &.value.cor_register_wait_for_single_object.call(this, phNewWaitObject, hWaitObject, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), context, timeout, executeOnlyOnce, result)
     end
     def cor_unregister_wait(this : ICorThreadpool*, hWaitObject : Win32cr::Foundation::HANDLE, completion_event : Win32cr::Foundation::HANDLE, result : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.cor_unregister_wait.call(this, hWaitObject, completion_event, result)
     end
     def cor_queue_user_work_item(this : ICorThreadpool*, function : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, context : Void*, executeOnlyOnce : Win32cr::Foundation::BOOL, result : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.cor_queue_user_work_item.call(this, function, context, executeOnlyOnce, result)
+      @lpVtbl.try &.value.cor_queue_user_work_item.call(this, Win32cr::LibCBridge.arg(function, ::Pointer(Void)), context, executeOnlyOnce, result)
     end
     def cor_create_timer(this : ICorThreadpool*, phNewTimer : Win32cr::Foundation::HANDLE*, callback : Win32cr::System::Threading::WAITORTIMERCALLBACK, parameter : Void*, due_time : UInt32, period : UInt32, result : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.cor_create_timer.call(this, phNewTimer, callback, parameter, due_time, period, result)
+      @lpVtbl.try &.value.cor_create_timer.call(this, phNewTimer, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), parameter, due_time, period, result)
     end
     def cor_change_timer(this : ICorThreadpool*, timer : Win32cr::Foundation::HANDLE, due_time : UInt32, period : UInt32, result : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.cor_change_timer.call(this, timer, due_time, period, result)
@@ -655,10 +657,10 @@ module Win32cr::System::ClrHosting
       @lpVtbl.try &.value.cor_delete_timer.call(this, timer, completion_event, result)
     end
     def cor_bind_io_completion_callback(this : ICorThreadpool*, fileHandle : Win32cr::Foundation::HANDLE, callback : Win32cr::System::IO::LPOVERLAPPED_COMPLETION_ROUTINE) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.cor_bind_io_completion_callback.call(this, fileHandle, callback)
+      @lpVtbl.try &.value.cor_bind_io_completion_callback.call(this, fileHandle, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)))
     end
     def cor_call_or_queue_user_work_item(this : ICorThreadpool*, function : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, context : Void*, result : Win32cr::Foundation::BOOL*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.cor_call_or_queue_user_work_item.call(this, function, context, result)
+      @lpVtbl.try &.value.cor_call_or_queue_user_work_item.call(this, Win32cr::LibCBridge.arg(function, ::Pointer(Void)), context, result)
     end
     def cor_set_max_threads(this : ICorThreadpool*, max_worker_threads : UInt32, max_io_completion_threads : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.cor_set_max_threads.call(this, max_worker_threads, max_io_completion_threads)
@@ -1279,7 +1281,7 @@ module Win32cr::System::ClrHosting
     getter add_ref : Proc(IHostTaskManager*, UInt32)
     getter release : Proc(IHostTaskManager*, UInt32)
     getter get_current_task : Proc(IHostTaskManager*, Void**, Win32cr::Foundation::HRESULT)
-    getter create_task : Proc(IHostTaskManager*, UInt32, Win32cr::System::Threading::LPTHREAD_START_ROUTINE, Void*, Void**, Win32cr::Foundation::HRESULT)
+    getter create_task : Proc(IHostTaskManager*, UInt32, Void*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter sleep : Proc(IHostTaskManager*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter switch_to_task : Proc(IHostTaskManager*, UInt32, Win32cr::Foundation::HRESULT)
     getter set_ui_locale : Proc(IHostTaskManager*, UInt32, Win32cr::Foundation::HRESULT)
@@ -1319,7 +1321,7 @@ module Win32cr::System::ClrHosting
       @lpVtbl.try &.value.get_current_task.call(this, pTask)
     end
     def create_task(this : IHostTaskManager*, dwStackSize : UInt32, pStartAddress : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, pParameter : Void*, ppTask : Void**) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.create_task.call(this, dwStackSize, pStartAddress, pParameter, ppTask)
+      @lpVtbl.try &.value.create_task.call(this, dwStackSize, Win32cr::LibCBridge.arg(pStartAddress, ::Pointer(Void)), pParameter, ppTask)
     end
     def sleep(this : IHostTaskManager*, dwMilliseconds : UInt32, option : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.sleep.call(this, dwMilliseconds, option)
@@ -1377,7 +1379,7 @@ module Win32cr::System::ClrHosting
     getter query_interface : Proc(IHostThreadpoolManager*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter add_ref : Proc(IHostThreadpoolManager*, UInt32)
     getter release : Proc(IHostThreadpoolManager*, UInt32)
-    getter queue_user_work_item : Proc(IHostThreadpoolManager*, Win32cr::System::Threading::LPTHREAD_START_ROUTINE, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter queue_user_work_item : Proc(IHostThreadpoolManager*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter set_max_threads : Proc(IHostThreadpoolManager*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_max_threads : Proc(IHostThreadpoolManager*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_available_threads : Proc(IHostThreadpoolManager*, UInt32*, Win32cr::Foundation::HRESULT)
@@ -1403,7 +1405,7 @@ module Win32cr::System::ClrHosting
       @lpVtbl.try &.value.release.call(this)
     end
     def queue_user_work_item(this : IHostThreadpoolManager*, function : Win32cr::System::Threading::LPTHREAD_START_ROUTINE, context : Void*, flags : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.queue_user_work_item.call(this, function, context, flags)
+      @lpVtbl.try &.value.queue_user_work_item.call(this, Win32cr::LibCBridge.arg(function, ::Pointer(Void)), context, flags)
     end
     def set_max_threads(this : IHostThreadpoolManager*, dwMaxWorkerThreads : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_max_threads.call(this, dwMaxWorkerThreads)
@@ -2491,7 +2493,7 @@ module Win32cr::System::ClrHosting
     getter set_host_control : Proc(ICLRRuntimeHost*, Void*, Win32cr::Foundation::HRESULT)
     getter get_clr_control : Proc(ICLRRuntimeHost*, Void**, Win32cr::Foundation::HRESULT)
     getter unload_app_domain : Proc(ICLRRuntimeHost*, UInt32, Win32cr::Foundation::BOOL, Win32cr::Foundation::HRESULT)
-    getter execute_in_app_domain : Proc(ICLRRuntimeHost*, UInt32, Win32cr::System::ClrHosting::FExecuteInAppDomainCallback, Void*, Win32cr::Foundation::HRESULT)
+    getter execute_in_app_domain : Proc(ICLRRuntimeHost*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter get_current_app_domain_id : Proc(ICLRRuntimeHost*, UInt32*, Win32cr::Foundation::HRESULT)
     getter execute_application : Proc(ICLRRuntimeHost*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR*, UInt32, Win32cr::Foundation::PWSTR*, Int32*, Win32cr::Foundation::HRESULT)
     getter execute_in_default_app_domain : Proc(ICLRRuntimeHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
@@ -2530,7 +2532,7 @@ module Win32cr::System::ClrHosting
       @lpVtbl.try &.value.unload_app_domain.call(this, dwAppDomainId, fWaitUntilDone)
     end
     def execute_in_app_domain(this : ICLRRuntimeHost*, dwAppDomainId : UInt32, pCallback : Win32cr::System::ClrHosting::FExecuteInAppDomainCallback, cookie : Void*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.execute_in_app_domain.call(this, dwAppDomainId, pCallback, cookie)
+      @lpVtbl.try &.value.execute_in_app_domain.call(this, dwAppDomainId, Win32cr::LibCBridge.arg(pCallback, ::Pointer(Void)), cookie)
     end
     def get_current_app_domain_id(this : ICLRRuntimeHost*, pdwAppDomainId : UInt32*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_current_app_domain_id.call(this, pdwAppDomainId)
@@ -3010,7 +3012,7 @@ module Win32cr::System::ClrHosting
     getter get_version_from_file : Proc(ICLRMetaHost*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Foundation::HRESULT)
     getter enumerate_installed_runtimes : Proc(ICLRMetaHost*, Void**, Win32cr::Foundation::HRESULT)
     getter enumerate_loaded_runtimes : Proc(ICLRMetaHost*, Win32cr::Foundation::HANDLE, Void**, Win32cr::Foundation::HRESULT)
-    getter request_runtime_loaded_notification : Proc(ICLRMetaHost*, Win32cr::System::ClrHosting::RuntimeLoadedCallbackFnPtr, Win32cr::Foundation::HRESULT)
+    getter request_runtime_loaded_notification : Proc(ICLRMetaHost*, Void*, Win32cr::Foundation::HRESULT)
     getter query_legacy_v2_runtime_binding : Proc(ICLRMetaHost*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter exit_process : Proc(ICLRMetaHost*, Int32, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @get_runtime, @get_version_from_file, @enumerate_installed_runtimes, @enumerate_loaded_runtimes, @request_runtime_loaded_notification, @query_legacy_v2_runtime_binding, @exit_process)
@@ -3045,7 +3047,7 @@ module Win32cr::System::ClrHosting
       @lpVtbl.try &.value.enumerate_loaded_runtimes.call(this, hndProcess, ppEnumerator)
     end
     def request_runtime_loaded_notification(this : ICLRMetaHost*, pCallbackFunction : Win32cr::System::ClrHosting::RuntimeLoadedCallbackFnPtr) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.request_runtime_loaded_notification.call(this, pCallbackFunction)
+      @lpVtbl.try &.value.request_runtime_loaded_notification.call(this, Win32cr::LibCBridge.arg(pCallbackFunction, ::Pointer(Void)))
     end
     def query_legacy_v2_runtime_binding(this : ICLRMetaHost*, riid : LibC::GUID*, ppUnk : Void**) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.query_legacy_v2_runtime_binding.call(this, riid, ppUnk)
@@ -3603,7 +3605,7 @@ module Win32cr::System::ClrHosting
   # Loaded from `mscoree.dll` at runtime: there is no import library for it.
   def lockClrVersion(hostCallback : Win32cr::System::ClrHosting::FLockClrVersionCallback, pBeginHostSetup : Win32cr::System::ClrHosting::FLockClrVersionCallback*, pEndHostSetup : Win32cr::System::ClrHosting::FLockClrVersionCallback*) : Win32cr::Foundation::HRESULT
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("mscoree.dll", "LockClrVersion", Proc(Void*, Win32cr::System::ClrHosting::FLockClrVersionCallback*, Win32cr::System::ClrHosting::FLockClrVersionCallback*, Win32cr::Foundation::HRESULT)).call(Win32cr::LibCBridge.arg(hostCallback, Pointer(Void)), pBeginHostSetup, pEndHostSetup)
+    Win32cr::LibCBridge.proc("mscoree.dll", "LockClrVersion", Proc(Void*, Win32cr::System::ClrHosting::FLockClrVersionCallback*, Win32cr::System::ClrHosting::FLockClrVersionCallback*, Win32cr::Foundation::HRESULT)).call(Win32cr::LibCBridge.arg(hostCallback, ::Pointer(Void)), pBeginHostSetup, pEndHostSetup)
     {% end %}
   end
 

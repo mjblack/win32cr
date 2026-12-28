@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./../system/com.cr"
 require "./../system/registry.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Devices::HumanInterfaceDevice
   extend self
@@ -6186,7 +6187,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputDeviceW*, UInt32)
     getter release : Proc(IDirectInputDeviceW*, UInt32)
     getter get_capabilities : Proc(IDirectInputDeviceW*, Win32cr::Devices::HumanInterfaceDevice::DIDEVCAPS*, Win32cr::Foundation::HRESULT)
-    getter enum_objects : Proc(IDirectInputDeviceW*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_objects : Proc(IDirectInputDeviceW*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_property : Proc(IDirectInputDeviceW*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter set_property : Proc(IDirectInputDeviceW*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter acquire : Proc(IDirectInputDeviceW*, Win32cr::Foundation::HRESULT)
@@ -6223,7 +6224,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.get_capabilities.call(this, param0)
     end
     def enum_objects(this : IDirectInputDeviceW*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKW, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_property(this : IDirectInputDeviceW*, param0 : LibC::GUID*, param1 : Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_property.call(this, param0, param1)
@@ -6273,7 +6274,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputDeviceA*, UInt32)
     getter release : Proc(IDirectInputDeviceA*, UInt32)
     getter get_capabilities : Proc(IDirectInputDeviceA*, Win32cr::Devices::HumanInterfaceDevice::DIDEVCAPS*, Win32cr::Foundation::HRESULT)
-    getter enum_objects : Proc(IDirectInputDeviceA*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_objects : Proc(IDirectInputDeviceA*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_property : Proc(IDirectInputDeviceA*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter set_property : Proc(IDirectInputDeviceA*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter acquire : Proc(IDirectInputDeviceA*, Win32cr::Foundation::HRESULT)
@@ -6310,7 +6311,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.get_capabilities.call(this, param0)
     end
     def enum_objects(this : IDirectInputDeviceA*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKA, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_property(this : IDirectInputDeviceA*, param0 : LibC::GUID*, param1 : Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_property.call(this, param0, param1)
@@ -6360,7 +6361,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputDevice2W*, UInt32)
     getter release : Proc(IDirectInputDevice2W*, UInt32)
     getter get_capabilities : Proc(IDirectInputDevice2W*, Win32cr::Devices::HumanInterfaceDevice::DIDEVCAPS*, Win32cr::Foundation::HRESULT)
-    getter enum_objects : Proc(IDirectInputDevice2W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_objects : Proc(IDirectInputDevice2W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_property : Proc(IDirectInputDevice2W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter set_property : Proc(IDirectInputDevice2W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter acquire : Proc(IDirectInputDevice2W*, Win32cr::Foundation::HRESULT)
@@ -6375,11 +6376,11 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter run_control_panel : Proc(IDirectInputDevice2W*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInputDevice2W*, Win32cr::Foundation::HINSTANCE, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter create_effect : Proc(IDirectInputDevice2W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECT*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_effects : Proc(IDirectInputDevice2W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects : Proc(IDirectInputDevice2W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_effect_info : Proc(IDirectInputDevice2W*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOW*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_force_feedback_state : Proc(IDirectInputDevice2W*, UInt32*, Win32cr::Foundation::HRESULT)
     getter send_force_feedback_command : Proc(IDirectInputDevice2W*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_created_effect_objects : Proc(IDirectInputDevice2W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_created_effect_objects : Proc(IDirectInputDevice2W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter escape : Proc(IDirectInputDevice2W*, Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*, Win32cr::Foundation::HRESULT)
     getter poll : Proc(IDirectInputDevice2W*, Win32cr::Foundation::HRESULT)
     getter send_device_data : Proc(IDirectInputDevice2W*, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIDEVICEOBJECTDATA*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
@@ -6406,7 +6407,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.get_capabilities.call(this, param0)
     end
     def enum_objects(this : IDirectInputDevice2W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKW, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_property(this : IDirectInputDevice2W*, param0 : LibC::GUID*, param1 : Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_property.call(this, param0, param1)
@@ -6451,7 +6452,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_effect.call(this, param0, param1, param2, param3)
     end
     def enum_effects(this : IDirectInputDevice2W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKW, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_effects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_effect_info(this : IDirectInputDevice2W*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOW*, param1 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_effect_info.call(this, param0, param1)
@@ -6463,7 +6464,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_force_feedback_command.call(this, param0)
     end
     def enum_created_effect_objects(this : IDirectInputDevice2W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_created_effect_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_created_effect_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def escape(this : IDirectInputDevice2W*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.escape.call(this, param0)
@@ -6483,7 +6484,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputDevice2A*, UInt32)
     getter release : Proc(IDirectInputDevice2A*, UInt32)
     getter get_capabilities : Proc(IDirectInputDevice2A*, Win32cr::Devices::HumanInterfaceDevice::DIDEVCAPS*, Win32cr::Foundation::HRESULT)
-    getter enum_objects : Proc(IDirectInputDevice2A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_objects : Proc(IDirectInputDevice2A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_property : Proc(IDirectInputDevice2A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter set_property : Proc(IDirectInputDevice2A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter acquire : Proc(IDirectInputDevice2A*, Win32cr::Foundation::HRESULT)
@@ -6498,11 +6499,11 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter run_control_panel : Proc(IDirectInputDevice2A*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInputDevice2A*, Win32cr::Foundation::HINSTANCE, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter create_effect : Proc(IDirectInputDevice2A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECT*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_effects : Proc(IDirectInputDevice2A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects : Proc(IDirectInputDevice2A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_effect_info : Proc(IDirectInputDevice2A*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOA*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_force_feedback_state : Proc(IDirectInputDevice2A*, UInt32*, Win32cr::Foundation::HRESULT)
     getter send_force_feedback_command : Proc(IDirectInputDevice2A*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_created_effect_objects : Proc(IDirectInputDevice2A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_created_effect_objects : Proc(IDirectInputDevice2A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter escape : Proc(IDirectInputDevice2A*, Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*, Win32cr::Foundation::HRESULT)
     getter poll : Proc(IDirectInputDevice2A*, Win32cr::Foundation::HRESULT)
     getter send_device_data : Proc(IDirectInputDevice2A*, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIDEVICEOBJECTDATA*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
@@ -6529,7 +6530,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.get_capabilities.call(this, param0)
     end
     def enum_objects(this : IDirectInputDevice2A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKA, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_property(this : IDirectInputDevice2A*, param0 : LibC::GUID*, param1 : Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_property.call(this, param0, param1)
@@ -6574,7 +6575,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_effect.call(this, param0, param1, param2, param3)
     end
     def enum_effects(this : IDirectInputDevice2A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKA, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_effects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_effect_info(this : IDirectInputDevice2A*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOA*, param1 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_effect_info.call(this, param0, param1)
@@ -6586,7 +6587,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_force_feedback_command.call(this, param0)
     end
     def enum_created_effect_objects(this : IDirectInputDevice2A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_created_effect_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_created_effect_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def escape(this : IDirectInputDevice2A*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.escape.call(this, param0)
@@ -6606,7 +6607,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputDevice7W*, UInt32)
     getter release : Proc(IDirectInputDevice7W*, UInt32)
     getter get_capabilities : Proc(IDirectInputDevice7W*, Win32cr::Devices::HumanInterfaceDevice::DIDEVCAPS*, Win32cr::Foundation::HRESULT)
-    getter enum_objects : Proc(IDirectInputDevice7W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_objects : Proc(IDirectInputDevice7W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_property : Proc(IDirectInputDevice7W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter set_property : Proc(IDirectInputDevice7W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter acquire : Proc(IDirectInputDevice7W*, Win32cr::Foundation::HRESULT)
@@ -6621,15 +6622,15 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter run_control_panel : Proc(IDirectInputDevice7W*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInputDevice7W*, Win32cr::Foundation::HINSTANCE, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter create_effect : Proc(IDirectInputDevice7W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECT*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_effects : Proc(IDirectInputDevice7W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects : Proc(IDirectInputDevice7W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_effect_info : Proc(IDirectInputDevice7W*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOW*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_force_feedback_state : Proc(IDirectInputDevice7W*, UInt32*, Win32cr::Foundation::HRESULT)
     getter send_force_feedback_command : Proc(IDirectInputDevice7W*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_created_effect_objects : Proc(IDirectInputDevice7W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_created_effect_objects : Proc(IDirectInputDevice7W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter escape : Proc(IDirectInputDevice7W*, Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*, Win32cr::Foundation::HRESULT)
     getter poll : Proc(IDirectInputDevice7W*, Win32cr::Foundation::HRESULT)
     getter send_device_data : Proc(IDirectInputDevice7W*, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIDEVICEOBJECTDATA*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_effects_in_file : Proc(IDirectInputDevice7W*, Win32cr::Foundation::PWSTR, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSINFILECALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects_in_file : Proc(IDirectInputDevice7W*, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter write_effect_to_file : Proc(IDirectInputDevice7W*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIFILEEFFECT*, UInt32, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @get_capabilities, @enum_objects, @get_property, @set_property, @acquire, @unacquire, @get_device_state, @get_device_data, @set_data_format, @set_event_notification, @set_cooperative_level, @get_object_info, @get_device_info, @run_control_panel, @initialize__, @create_effect, @enum_effects, @get_effect_info, @get_force_feedback_state, @send_force_feedback_command, @enum_created_effect_objects, @escape, @poll, @send_device_data, @enum_effects_in_file, @write_effect_to_file)
     end
@@ -6654,7 +6655,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.get_capabilities.call(this, param0)
     end
     def enum_objects(this : IDirectInputDevice7W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKW, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_property(this : IDirectInputDevice7W*, param0 : LibC::GUID*, param1 : Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_property.call(this, param0, param1)
@@ -6699,7 +6700,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_effect.call(this, param0, param1, param2, param3)
     end
     def enum_effects(this : IDirectInputDevice7W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKW, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_effects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_effect_info(this : IDirectInputDevice7W*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOW*, param1 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_effect_info.call(this, param0, param1)
@@ -6711,7 +6712,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_force_feedback_command.call(this, param0)
     end
     def enum_created_effect_objects(this : IDirectInputDevice7W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_created_effect_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_created_effect_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def escape(this : IDirectInputDevice7W*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.escape.call(this, param0)
@@ -6723,7 +6724,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_device_data.call(this, param0, param1, param2, param3)
     end
     def enum_effects_in_file(this : IDirectInputDevice7W*, param0 : Win32cr::Foundation::PWSTR, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSINFILECALLBACK, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects_in_file.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_effects_in_file.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def write_effect_to_file(this : IDirectInputDevice7W*, param0 : Win32cr::Foundation::PWSTR, param1 : UInt32, param2 : Win32cr::Devices::HumanInterfaceDevice::DIFILEEFFECT*, param3 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.write_effect_to_file.call(this, param0, param1, param2, param3)
@@ -6737,7 +6738,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputDevice7A*, UInt32)
     getter release : Proc(IDirectInputDevice7A*, UInt32)
     getter get_capabilities : Proc(IDirectInputDevice7A*, Win32cr::Devices::HumanInterfaceDevice::DIDEVCAPS*, Win32cr::Foundation::HRESULT)
-    getter enum_objects : Proc(IDirectInputDevice7A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_objects : Proc(IDirectInputDevice7A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_property : Proc(IDirectInputDevice7A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter set_property : Proc(IDirectInputDevice7A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter acquire : Proc(IDirectInputDevice7A*, Win32cr::Foundation::HRESULT)
@@ -6752,15 +6753,15 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter run_control_panel : Proc(IDirectInputDevice7A*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInputDevice7A*, Win32cr::Foundation::HINSTANCE, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter create_effect : Proc(IDirectInputDevice7A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECT*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_effects : Proc(IDirectInputDevice7A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects : Proc(IDirectInputDevice7A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_effect_info : Proc(IDirectInputDevice7A*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOA*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_force_feedback_state : Proc(IDirectInputDevice7A*, UInt32*, Win32cr::Foundation::HRESULT)
     getter send_force_feedback_command : Proc(IDirectInputDevice7A*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_created_effect_objects : Proc(IDirectInputDevice7A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_created_effect_objects : Proc(IDirectInputDevice7A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter escape : Proc(IDirectInputDevice7A*, Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*, Win32cr::Foundation::HRESULT)
     getter poll : Proc(IDirectInputDevice7A*, Win32cr::Foundation::HRESULT)
     getter send_device_data : Proc(IDirectInputDevice7A*, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIDEVICEOBJECTDATA*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_effects_in_file : Proc(IDirectInputDevice7A*, Win32cr::Foundation::PSTR, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSINFILECALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects_in_file : Proc(IDirectInputDevice7A*, Win32cr::Foundation::PSTR, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter write_effect_to_file : Proc(IDirectInputDevice7A*, Win32cr::Foundation::PSTR, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIFILEEFFECT*, UInt32, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @get_capabilities, @enum_objects, @get_property, @set_property, @acquire, @unacquire, @get_device_state, @get_device_data, @set_data_format, @set_event_notification, @set_cooperative_level, @get_object_info, @get_device_info, @run_control_panel, @initialize__, @create_effect, @enum_effects, @get_effect_info, @get_force_feedback_state, @send_force_feedback_command, @enum_created_effect_objects, @escape, @poll, @send_device_data, @enum_effects_in_file, @write_effect_to_file)
     end
@@ -6785,7 +6786,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.get_capabilities.call(this, param0)
     end
     def enum_objects(this : IDirectInputDevice7A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKA, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_property(this : IDirectInputDevice7A*, param0 : LibC::GUID*, param1 : Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_property.call(this, param0, param1)
@@ -6830,7 +6831,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_effect.call(this, param0, param1, param2, param3)
     end
     def enum_effects(this : IDirectInputDevice7A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKA, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_effects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_effect_info(this : IDirectInputDevice7A*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOA*, param1 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_effect_info.call(this, param0, param1)
@@ -6842,7 +6843,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_force_feedback_command.call(this, param0)
     end
     def enum_created_effect_objects(this : IDirectInputDevice7A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_created_effect_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_created_effect_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def escape(this : IDirectInputDevice7A*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.escape.call(this, param0)
@@ -6854,7 +6855,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_device_data.call(this, param0, param1, param2, param3)
     end
     def enum_effects_in_file(this : IDirectInputDevice7A*, param0 : Win32cr::Foundation::PSTR, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSINFILECALLBACK, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects_in_file.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_effects_in_file.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def write_effect_to_file(this : IDirectInputDevice7A*, param0 : Win32cr::Foundation::PSTR, param1 : UInt32, param2 : Win32cr::Devices::HumanInterfaceDevice::DIFILEEFFECT*, param3 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.write_effect_to_file.call(this, param0, param1, param2, param3)
@@ -6868,7 +6869,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputDevice8W*, UInt32)
     getter release : Proc(IDirectInputDevice8W*, UInt32)
     getter get_capabilities : Proc(IDirectInputDevice8W*, Win32cr::Devices::HumanInterfaceDevice::DIDEVCAPS*, Win32cr::Foundation::HRESULT)
-    getter enum_objects : Proc(IDirectInputDevice8W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_objects : Proc(IDirectInputDevice8W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_property : Proc(IDirectInputDevice8W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter set_property : Proc(IDirectInputDevice8W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter acquire : Proc(IDirectInputDevice8W*, Win32cr::Foundation::HRESULT)
@@ -6883,15 +6884,15 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter run_control_panel : Proc(IDirectInputDevice8W*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInputDevice8W*, Win32cr::Foundation::HINSTANCE, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter create_effect : Proc(IDirectInputDevice8W*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECT*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_effects : Proc(IDirectInputDevice8W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects : Proc(IDirectInputDevice8W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_effect_info : Proc(IDirectInputDevice8W*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOW*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_force_feedback_state : Proc(IDirectInputDevice8W*, UInt32*, Win32cr::Foundation::HRESULT)
     getter send_force_feedback_command : Proc(IDirectInputDevice8W*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_created_effect_objects : Proc(IDirectInputDevice8W*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_created_effect_objects : Proc(IDirectInputDevice8W*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter escape : Proc(IDirectInputDevice8W*, Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*, Win32cr::Foundation::HRESULT)
     getter poll : Proc(IDirectInputDevice8W*, Win32cr::Foundation::HRESULT)
     getter send_device_data : Proc(IDirectInputDevice8W*, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIDEVICEOBJECTDATA*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_effects_in_file : Proc(IDirectInputDevice8W*, Win32cr::Foundation::PWSTR, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSINFILECALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects_in_file : Proc(IDirectInputDevice8W*, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter write_effect_to_file : Proc(IDirectInputDevice8W*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIFILEEFFECT*, UInt32, Win32cr::Foundation::HRESULT)
     getter build_action_map : Proc(IDirectInputDevice8W*, Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATW*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
     getter set_action_map : Proc(IDirectInputDevice8W*, Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATW*, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
@@ -6919,7 +6920,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.get_capabilities.call(this, param0)
     end
     def enum_objects(this : IDirectInputDevice8W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKW, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_property(this : IDirectInputDevice8W*, param0 : LibC::GUID*, param1 : Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_property.call(this, param0, param1)
@@ -6964,7 +6965,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_effect.call(this, param0, param1, param2, param3)
     end
     def enum_effects(this : IDirectInputDevice8W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKW, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_effects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_effect_info(this : IDirectInputDevice8W*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOW*, param1 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_effect_info.call(this, param0, param1)
@@ -6976,7 +6977,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_force_feedback_command.call(this, param0)
     end
     def enum_created_effect_objects(this : IDirectInputDevice8W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_created_effect_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_created_effect_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def escape(this : IDirectInputDevice8W*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.escape.call(this, param0)
@@ -6988,7 +6989,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_device_data.call(this, param0, param1, param2, param3)
     end
     def enum_effects_in_file(this : IDirectInputDevice8W*, param0 : Win32cr::Foundation::PWSTR, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSINFILECALLBACK, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects_in_file.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_effects_in_file.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def write_effect_to_file(this : IDirectInputDevice8W*, param0 : Win32cr::Foundation::PWSTR, param1 : UInt32, param2 : Win32cr::Devices::HumanInterfaceDevice::DIFILEEFFECT*, param3 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.write_effect_to_file.call(this, param0, param1, param2, param3)
@@ -7011,7 +7012,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputDevice8A*, UInt32)
     getter release : Proc(IDirectInputDevice8A*, UInt32)
     getter get_capabilities : Proc(IDirectInputDevice8A*, Win32cr::Devices::HumanInterfaceDevice::DIDEVCAPS*, Win32cr::Foundation::HRESULT)
-    getter enum_objects : Proc(IDirectInputDevice8A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_objects : Proc(IDirectInputDevice8A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_property : Proc(IDirectInputDevice8A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter set_property : Proc(IDirectInputDevice8A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*, Win32cr::Foundation::HRESULT)
     getter acquire : Proc(IDirectInputDevice8A*, Win32cr::Foundation::HRESULT)
@@ -7026,15 +7027,15 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter run_control_panel : Proc(IDirectInputDevice8A*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInputDevice8A*, Win32cr::Foundation::HINSTANCE, UInt32, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter create_effect : Proc(IDirectInputDevice8A*, LibC::GUID*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECT*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_effects : Proc(IDirectInputDevice8A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects : Proc(IDirectInputDevice8A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_effect_info : Proc(IDirectInputDevice8A*, Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOA*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_force_feedback_state : Proc(IDirectInputDevice8A*, UInt32*, Win32cr::Foundation::HRESULT)
     getter send_force_feedback_command : Proc(IDirectInputDevice8A*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_created_effect_objects : Proc(IDirectInputDevice8A*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_created_effect_objects : Proc(IDirectInputDevice8A*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter escape : Proc(IDirectInputDevice8A*, Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*, Win32cr::Foundation::HRESULT)
     getter poll : Proc(IDirectInputDevice8A*, Win32cr::Foundation::HRESULT)
     getter send_device_data : Proc(IDirectInputDevice8A*, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIDEVICEOBJECTDATA*, UInt32*, UInt32, Win32cr::Foundation::HRESULT)
-    getter enum_effects_in_file : Proc(IDirectInputDevice8A*, Win32cr::Foundation::PSTR, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSINFILECALLBACK, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_effects_in_file : Proc(IDirectInputDevice8A*, Win32cr::Foundation::PSTR, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter write_effect_to_file : Proc(IDirectInputDevice8A*, Win32cr::Foundation::PSTR, UInt32, Win32cr::Devices::HumanInterfaceDevice::DIFILEEFFECT*, UInt32, Win32cr::Foundation::HRESULT)
     getter build_action_map : Proc(IDirectInputDevice8A*, Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATA*, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::HRESULT)
     getter set_action_map : Proc(IDirectInputDevice8A*, Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATA*, Win32cr::Foundation::PSTR, UInt32, Win32cr::Foundation::HRESULT)
@@ -7062,7 +7063,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.get_capabilities.call(this, param0)
     end
     def enum_objects(this : IDirectInputDevice8A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICEOBJECTSCALLBACKA, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_property(this : IDirectInputDevice8A*, param0 : LibC::GUID*, param1 : Win32cr::Devices::HumanInterfaceDevice::DIPROPHEADER*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_property.call(this, param0, param1)
@@ -7107,7 +7108,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_effect.call(this, param0, param1, param2, param3)
     end
     def enum_effects(this : IDirectInputDevice8A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSCALLBACKA, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_effects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def get_effect_info(this : IDirectInputDevice8A*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFECTINFOA*, param1 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_effect_info.call(this, param0, param1)
@@ -7119,7 +7120,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_force_feedback_command.call(this, param0)
     end
     def enum_created_effect_objects(this : IDirectInputDevice8A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMCREATEDEFFECTOBJECTSCALLBACK, param1 : Void*, param2 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_created_effect_objects.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_created_effect_objects.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2)
     end
     def escape(this : IDirectInputDevice8A*, param0 : Win32cr::Devices::HumanInterfaceDevice::DIEFFESCAPE*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.escape.call(this, param0)
@@ -7131,7 +7132,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_device_data.call(this, param0, param1, param2, param3)
     end
     def enum_effects_in_file(this : IDirectInputDevice8A*, param0 : Win32cr::Foundation::PSTR, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMEFFECTSINFILECALLBACK, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_effects_in_file.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_effects_in_file.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def write_effect_to_file(this : IDirectInputDevice8A*, param0 : Win32cr::Foundation::PSTR, param1 : UInt32, param2 : Win32cr::Devices::HumanInterfaceDevice::DIFILEEFFECT*, param3 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.write_effect_to_file.call(this, param0, param1, param2, param3)
@@ -7154,7 +7155,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputW*, UInt32)
     getter release : Proc(IDirectInputW*, UInt32)
     getter create_device : Proc(IDirectInputW*, LibC::GUID*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_devices : Proc(IDirectInputW*, UInt32, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IDirectInputW*, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_device_status : Proc(IDirectInputW*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter run_control_panel : Proc(IDirectInputW*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInputW*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
@@ -7181,7 +7182,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_device.call(this, param0, param1, param2)
     end
     def enum_devices(this : IDirectInputW*, param0 : UInt32, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKW, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_devices.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def get_device_status(this : IDirectInputW*, param0 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_device_status.call(this, param0)
@@ -7201,7 +7202,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInputA*, UInt32)
     getter release : Proc(IDirectInputA*, UInt32)
     getter create_device : Proc(IDirectInputA*, LibC::GUID*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_devices : Proc(IDirectInputA*, UInt32, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IDirectInputA*, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_device_status : Proc(IDirectInputA*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter run_control_panel : Proc(IDirectInputA*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInputA*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
@@ -7228,7 +7229,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_device.call(this, param0, param1, param2)
     end
     def enum_devices(this : IDirectInputA*, param0 : UInt32, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKA, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_devices.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def get_device_status(this : IDirectInputA*, param0 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_device_status.call(this, param0)
@@ -7248,7 +7249,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInput2W*, UInt32)
     getter release : Proc(IDirectInput2W*, UInt32)
     getter create_device : Proc(IDirectInput2W*, LibC::GUID*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_devices : Proc(IDirectInput2W*, UInt32, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IDirectInput2W*, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_device_status : Proc(IDirectInput2W*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter run_control_panel : Proc(IDirectInput2W*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInput2W*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
@@ -7276,7 +7277,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_device.call(this, param0, param1, param2)
     end
     def enum_devices(this : IDirectInput2W*, param0 : UInt32, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKW, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_devices.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def get_device_status(this : IDirectInput2W*, param0 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_device_status.call(this, param0)
@@ -7299,7 +7300,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInput2A*, UInt32)
     getter release : Proc(IDirectInput2A*, UInt32)
     getter create_device : Proc(IDirectInput2A*, LibC::GUID*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_devices : Proc(IDirectInput2A*, UInt32, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IDirectInput2A*, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_device_status : Proc(IDirectInput2A*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter run_control_panel : Proc(IDirectInput2A*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInput2A*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
@@ -7327,7 +7328,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_device.call(this, param0, param1, param2)
     end
     def enum_devices(this : IDirectInput2A*, param0 : UInt32, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKA, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_devices.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def get_device_status(this : IDirectInput2A*, param0 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_device_status.call(this, param0)
@@ -7350,7 +7351,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInput7W*, UInt32)
     getter release : Proc(IDirectInput7W*, UInt32)
     getter create_device : Proc(IDirectInput7W*, LibC::GUID*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_devices : Proc(IDirectInput7W*, UInt32, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IDirectInput7W*, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_device_status : Proc(IDirectInput7W*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter run_control_panel : Proc(IDirectInput7W*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInput7W*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
@@ -7379,7 +7380,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_device.call(this, param0, param1, param2)
     end
     def enum_devices(this : IDirectInput7W*, param0 : UInt32, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKW, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_devices.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def get_device_status(this : IDirectInput7W*, param0 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_device_status.call(this, param0)
@@ -7405,7 +7406,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInput7A*, UInt32)
     getter release : Proc(IDirectInput7A*, UInt32)
     getter create_device : Proc(IDirectInput7A*, LibC::GUID*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_devices : Proc(IDirectInput7A*, UInt32, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IDirectInput7A*, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_device_status : Proc(IDirectInput7A*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter run_control_panel : Proc(IDirectInput7A*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInput7A*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
@@ -7434,7 +7435,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_device.call(this, param0, param1, param2)
     end
     def enum_devices(this : IDirectInput7A*, param0 : UInt32, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKA, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_devices.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def get_device_status(this : IDirectInput7A*, param0 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_device_status.call(this, param0)
@@ -7460,13 +7461,13 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInput8W*, UInt32)
     getter release : Proc(IDirectInput8W*, UInt32)
     getter create_device : Proc(IDirectInput8W*, LibC::GUID*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_devices : Proc(IDirectInput8W*, UInt32, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IDirectInput8W*, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_device_status : Proc(IDirectInput8W*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter run_control_panel : Proc(IDirectInput8W*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInput8W*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
     getter find_device : Proc(IDirectInput8W*, LibC::GUID*, Win32cr::Foundation::PWSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
-    getter enum_devices_by_semantics : Proc(IDirectInput8W*, Win32cr::Foundation::PWSTR, Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATW*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESBYSEMANTICSCBW, Void*, UInt32, Win32cr::Foundation::HRESULT)
-    getter configure_devices : Proc(IDirectInput8W*, Win32cr::Devices::HumanInterfaceDevice::LPDICONFIGUREDEVICESCALLBACK, Win32cr::Devices::HumanInterfaceDevice::DICONFIGUREDEVICESPARAMSW*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_devices_by_semantics : Proc(IDirectInput8W*, Win32cr::Foundation::PWSTR, Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATW*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter configure_devices : Proc(IDirectInput8W*, Void*, Win32cr::Devices::HumanInterfaceDevice::DICONFIGUREDEVICESPARAMSW*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @create_device, @enum_devices, @get_device_status, @run_control_panel, @initialize__, @find_device, @enum_devices_by_semantics, @configure_devices)
     end
   end
@@ -7490,7 +7491,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_device.call(this, param0, param1, param2)
     end
     def enum_devices(this : IDirectInput8W*, param0 : UInt32, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKW, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_devices.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def get_device_status(this : IDirectInput8W*, param0 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_device_status.call(this, param0)
@@ -7505,10 +7506,10 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.find_device.call(this, param0, param1, param2)
     end
     def enum_devices_by_semantics(this : IDirectInput8W*, param0 : Win32cr::Foundation::PWSTR, param1 : Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATW*, param2 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESBYSEMANTICSCBW, param3 : Void*, param4 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices_by_semantics.call(this, param0, param1, param2, param3, param4)
+      @lpVtbl.try &.value.enum_devices_by_semantics.call(this, param0, param1, Win32cr::LibCBridge.arg(param2, ::Pointer(Void)), param3, param4)
     end
     def configure_devices(this : IDirectInput8W*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDICONFIGUREDEVICESCALLBACK, param1 : Win32cr::Devices::HumanInterfaceDevice::DICONFIGUREDEVICESPARAMSW*, param2 : UInt32, param3 : Void*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.configure_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.configure_devices.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2, param3)
     end
 
   end
@@ -7519,13 +7520,13 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter add_ref : Proc(IDirectInput8A*, UInt32)
     getter release : Proc(IDirectInput8A*, UInt32)
     getter create_device : Proc(IDirectInput8A*, LibC::GUID*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_devices : Proc(IDirectInput8A*, UInt32, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter enum_devices : Proc(IDirectInput8A*, UInt32, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_device_status : Proc(IDirectInput8A*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter run_control_panel : Proc(IDirectInput8A*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter initialize__ : Proc(IDirectInput8A*, Win32cr::Foundation::HINSTANCE, UInt32, Win32cr::Foundation::HRESULT)
     getter find_device : Proc(IDirectInput8A*, LibC::GUID*, Win32cr::Foundation::PSTR, LibC::GUID*, Win32cr::Foundation::HRESULT)
-    getter enum_devices_by_semantics : Proc(IDirectInput8A*, Win32cr::Foundation::PSTR, Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATA*, Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESBYSEMANTICSCBA, Void*, UInt32, Win32cr::Foundation::HRESULT)
-    getter configure_devices : Proc(IDirectInput8A*, Win32cr::Devices::HumanInterfaceDevice::LPDICONFIGUREDEVICESCALLBACK, Win32cr::Devices::HumanInterfaceDevice::DICONFIGUREDEVICESPARAMSA*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_devices_by_semantics : Proc(IDirectInput8A*, Win32cr::Foundation::PSTR, Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATA*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter configure_devices : Proc(IDirectInput8A*, Void*, Win32cr::Devices::HumanInterfaceDevice::DICONFIGUREDEVICESPARAMSA*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @create_device, @enum_devices, @get_device_status, @run_control_panel, @initialize__, @find_device, @enum_devices_by_semantics, @configure_devices)
     end
   end
@@ -7549,7 +7550,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.create_device.call(this, param0, param1, param2)
     end
     def enum_devices(this : IDirectInput8A*, param0 : UInt32, param1 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESCALLBACKA, param2 : Void*, param3 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_devices.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)), param2, param3)
     end
     def get_device_status(this : IDirectInput8A*, param0 : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_device_status.call(this, param0)
@@ -7564,10 +7565,10 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.find_device.call(this, param0, param1, param2)
     end
     def enum_devices_by_semantics(this : IDirectInput8A*, param0 : Win32cr::Foundation::PSTR, param1 : Win32cr::Devices::HumanInterfaceDevice::DIACTIONFORMATA*, param2 : Win32cr::Devices::HumanInterfaceDevice::LPDIENUMDEVICESBYSEMANTICSCBA, param3 : Void*, param4 : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_devices_by_semantics.call(this, param0, param1, param2, param3, param4)
+      @lpVtbl.try &.value.enum_devices_by_semantics.call(this, param0, param1, Win32cr::LibCBridge.arg(param2, ::Pointer(Void)), param3, param4)
     end
     def configure_devices(this : IDirectInput8A*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDICONFIGUREDEVICESCALLBACK, param1 : Win32cr::Devices::HumanInterfaceDevice::DICONFIGUREDEVICESPARAMSA*, param2 : UInt32, param3 : Void*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.configure_devices.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.configure_devices.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1, param2, param3)
     end
 
   end
@@ -7652,7 +7653,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter unacquire : Proc(IDirectInputJoyConfig*, Win32cr::Foundation::HRESULT)
     getter set_cooperative_level : Proc(IDirectInputJoyConfig*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter send_notify : Proc(IDirectInputJoyConfig*, Win32cr::Foundation::HRESULT)
-    getter enum_types : Proc(IDirectInputJoyConfig*, Win32cr::Devices::HumanInterfaceDevice::LPDIJOYTYPECALLBACK, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_types : Proc(IDirectInputJoyConfig*, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter get_type_info : Proc(IDirectInputJoyConfig*, Win32cr::Foundation::PWSTR, Win32cr::Devices::HumanInterfaceDevice::DIJOYTYPEINFO*, UInt32, Win32cr::Foundation::HRESULT)
     getter set_type_info : Proc(IDirectInputJoyConfig*, Win32cr::Foundation::PWSTR, Win32cr::Devices::HumanInterfaceDevice::DIJOYTYPEINFO*, UInt32, Win32cr::Foundation::HRESULT)
     getter delete_type : Proc(IDirectInputJoyConfig*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
@@ -7696,7 +7697,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_notify.call(this)
     end
     def enum_types(this : IDirectInputJoyConfig*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIJOYTYPECALLBACK, param1 : Void*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_types.call(this, param0, param1)
+      @lpVtbl.try &.value.enum_types.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1)
     end
     def get_type_info(this : IDirectInputJoyConfig*, param0 : Win32cr::Foundation::PWSTR, param1 : Win32cr::Devices::HumanInterfaceDevice::DIJOYTYPEINFO*, param2 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_type_info.call(this, param0, param1, param2)
@@ -7743,7 +7744,7 @@ module Win32cr::Devices::HumanInterfaceDevice
     getter unacquire : Proc(IDirectInputJoyConfig8*, Win32cr::Foundation::HRESULT)
     getter set_cooperative_level : Proc(IDirectInputJoyConfig8*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter send_notify : Proc(IDirectInputJoyConfig8*, Win32cr::Foundation::HRESULT)
-    getter enum_types : Proc(IDirectInputJoyConfig8*, Win32cr::Devices::HumanInterfaceDevice::LPDIJOYTYPECALLBACK, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_types : Proc(IDirectInputJoyConfig8*, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter get_type_info : Proc(IDirectInputJoyConfig8*, Win32cr::Foundation::PWSTR, Win32cr::Devices::HumanInterfaceDevice::DIJOYTYPEINFO*, UInt32, Win32cr::Foundation::HRESULT)
     getter set_type_info : Proc(IDirectInputJoyConfig8*, Win32cr::Foundation::PWSTR, Win32cr::Devices::HumanInterfaceDevice::DIJOYTYPEINFO*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
     getter delete_type : Proc(IDirectInputJoyConfig8*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
@@ -7787,7 +7788,7 @@ module Win32cr::Devices::HumanInterfaceDevice
       @lpVtbl.try &.value.send_notify.call(this)
     end
     def enum_types(this : IDirectInputJoyConfig8*, param0 : Win32cr::Devices::HumanInterfaceDevice::LPDIJOYTYPECALLBACK, param1 : Void*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_types.call(this, param0, param1)
+      @lpVtbl.try &.value.enum_types.call(this, Win32cr::LibCBridge.arg(param0, ::Pointer(Void)), param1)
     end
     def get_type_info(this : IDirectInputJoyConfig8*, param0 : Win32cr::Foundation::PWSTR, param1 : Win32cr::Devices::HumanInterfaceDevice::DIJOYTYPEINFO*, param2 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_type_info.call(this, param0, param1, param2)

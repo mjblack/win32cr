@@ -806,7 +806,7 @@ module Win32cr::Data::HtmlHelp
     getter add_ref : Proc(IITResultSet*, UInt32)
     getter release : Proc(IITResultSet*, UInt32)
     getter set_column_priority : Proc(IITResultSet*, Int32, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT)
-    getter set_column_heap : Proc(IITResultSet*, Int32, Void*, Win32cr::Data::HtmlHelp::PFNCOLHEAPFREE, Win32cr::Foundation::HRESULT)
+    getter set_column_heap : Proc(IITResultSet*, Int32, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter set_key_prop : Proc(IITResultSet*, UInt32, Win32cr::Foundation::HRESULT)
     getter add_1 : Proc(IITResultSet*, UInt32, UInt32, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT)
     getter add_2 : Proc(IITResultSet*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Data::HtmlHelp::PRIORITY, Win32cr::Foundation::HRESULT)
@@ -858,7 +858,7 @@ module Win32cr::Data::HtmlHelp
       @lpVtbl.try &.value.set_column_priority.call(this, lColumnIndex, column_priority)
     end
     def set_column_heap(this : IITResultSet*, lColumnIndex : Int32, lpvHeap : Void*, pfnColHeapFree : Win32cr::Data::HtmlHelp::PFNCOLHEAPFREE) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.set_column_heap.call(this, lColumnIndex, lpvHeap, pfnColHeapFree)
+      @lpVtbl.try &.value.set_column_heap.call(this, lColumnIndex, lpvHeap, Win32cr::LibCBridge.arg(pfnColHeapFree, ::Pointer(Void)))
     end
     def set_key_prop(this : IITResultSet*, prop_id : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_key_prop.call(this, prop_id)

@@ -22,15 +22,19 @@ module Win32cr::Security::Authentication::Identity
 
   alias SEC_GET_KEY_FN = Proc(Void*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT*, Nil)
 
-  alias ACQUIRE_CREDENTIALS_HANDLE_FN_W = Proc(UInt16*, UInt16*, UInt32, Void*, Void*, Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, Void*, Win32cr::Security::Credentials::SecHandle*, Int64*, Win32cr::Foundation::HRESULT)
+  # Parameter 6 is a `Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN`, passed as its `pointer`.
+  alias ACQUIRE_CREDENTIALS_HANDLE_FN_W = Proc(UInt16*, UInt16*, UInt32, Void*, Void*, Void*, Void*, Win32cr::Security::Credentials::SecHandle*, Int64*, Win32cr::Foundation::HRESULT)
 
-  alias ACQUIRE_CREDENTIALS_HANDLE_FN_A = Proc(Int8*, Int8*, UInt32, Void*, Void*, Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, Void*, Win32cr::Security::Credentials::SecHandle*, Int64*, Win32cr::Foundation::HRESULT)
+  # Parameter 6 is a `Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN`, passed as its `pointer`.
+  alias ACQUIRE_CREDENTIALS_HANDLE_FN_A = Proc(Int8*, Int8*, UInt32, Void*, Void*, Void*, Void*, Win32cr::Security::Credentials::SecHandle*, Int64*, Win32cr::Foundation::HRESULT)
 
   alias FREE_CREDENTIALS_HANDLE_FN = Proc(Win32cr::Security::Credentials::SecHandle*, Win32cr::Foundation::HRESULT)
 
-  alias ADD_CREDENTIALS_FN_W = Proc(Win32cr::Security::Credentials::SecHandle*, UInt16*, UInt16*, UInt32, Void*, Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, Void*, Int64*, Win32cr::Foundation::HRESULT)
+  # Parameter 6 is a `Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN`, passed as its `pointer`.
+  alias ADD_CREDENTIALS_FN_W = Proc(Win32cr::Security::Credentials::SecHandle*, UInt16*, UInt16*, UInt32, Void*, Void*, Void*, Int64*, Win32cr::Foundation::HRESULT)
 
-  alias ADD_CREDENTIALS_FN_A = Proc(Win32cr::Security::Credentials::SecHandle*, Int8*, Int8*, UInt32, Void*, Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN, Void*, Int64*, Win32cr::Foundation::HRESULT)
+  # Parameter 6 is a `Win32cr::Security::Authentication::Identity::SEC_GET_KEY_FN`, passed as its `pointer`.
+  alias ADD_CREDENTIALS_FN_A = Proc(Win32cr::Security::Credentials::SecHandle*, Int8*, Int8*, UInt32, Void*, Void*, Void*, Int64*, Win32cr::Foundation::HRESULT)
 
   alias CHANGE_PASSWORD_FN_W = Proc(UInt16*, UInt16*, UInt16*, UInt16*, UInt16*, Win32cr::Foundation::BOOLEAN, UInt32, Win32cr::Security::Authentication::Identity::SecBufferDesc*, Win32cr::Foundation::HRESULT)
 
@@ -174,13 +178,15 @@ module Win32cr::Security::Authentication::Identity
 
   alias PLSA_SAVE_SUPPLEMENTAL_CREDENTIALS = Proc(Win32cr::Foundation::LUID*, UInt32, Void*, Win32cr::Foundation::BOOLEAN, Win32cr::Foundation::NTSTATUS)
 
-  alias PLSA_CREATE_THREAD = Proc(Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Win32cr::System::Threading::LPTHREAD_START_ROUTINE, Void*, UInt32, UInt32*, Win32cr::Foundation::HANDLE)
+  # Parameter 3 is a `Win32cr::System::Threading::LPTHREAD_START_ROUTINE`, passed as its `pointer`.
+  alias PLSA_CREATE_THREAD = Proc(Win32cr::Security::SECURITY_ATTRIBUTES*, UInt32, Void*, Void*, UInt32, UInt32*, Win32cr::Foundation::HANDLE)
 
   alias PLSA_GET_CLIENT_INFO = Proc(Win32cr::Security::Authentication::Identity::SECPKG_CLIENT_INFO*, Win32cr::Foundation::NTSTATUS)
 
   alias PLSA_GET_CLIENT_INFO_EX = Proc(Win32cr::Security::Authentication::Identity::SECPKG_CLIENT_INFO_EX*, UInt32, Win32cr::Foundation::NTSTATUS)
 
-  alias PLSA_REGISTER_NOTIFICATION = Proc(Win32cr::System::Threading::LPTHREAD_START_ROUTINE, Void*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE)
+  # Parameter 1 is a `Win32cr::System::Threading::LPTHREAD_START_ROUTINE`, passed as its `pointer`.
+  alias PLSA_REGISTER_NOTIFICATION = Proc(Void*, Void*, UInt32, UInt32, UInt32, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE)
 
   alias PLSA_CANCEL_NOTIFICATION = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::NTSTATUS)
 

@@ -954,7 +954,7 @@ module Win32cr::System::Services
   # Loaded from `sechost.dll` at runtime: there is no import library for it.
   def subscribeServiceChangeNotifications(hService : Win32cr::System::Services::SC_HANDLE, eEventType : Win32cr::System::Services::SC_EVENT_TYPE, pCallback : Win32cr::System::Services::PSC_NOTIFICATION_CALLBACK, pCallbackContext : Void*, pSubscription : Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION*) : UInt32
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("sechost.dll", "SubscribeServiceChangeNotifications", Proc(Win32cr::System::Services::SC_HANDLE, Win32cr::System::Services::SC_EVENT_TYPE, Void*, Void*, Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION*, UInt32)).call(hService, eEventType, Win32cr::LibCBridge.arg(pCallback, Pointer(Void)), pCallbackContext, pSubscription)
+    Win32cr::LibCBridge.proc("sechost.dll", "SubscribeServiceChangeNotifications", Proc(Win32cr::System::Services::SC_HANDLE, Win32cr::System::Services::SC_EVENT_TYPE, Void*, Void*, Win32cr::System::Services::PSC_NOTIFICATION_REGISTRATION*, UInt32)).call(hService, eEventType, Win32cr::LibCBridge.arg(pCallback, ::Pointer(Void)), pCallbackContext, pSubscription)
     {% end %}
   end
 

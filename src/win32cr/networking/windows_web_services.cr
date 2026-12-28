@@ -24,7 +24,8 @@ module Win32cr::Networking::WindowsWebServices
 
   alias WS_WRITE_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_BYTES*, UInt32, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_PUSH_BYTES_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_WRITE_CALLBACK, Void*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
+  # Parameter 2 is a `Win32cr::Networking::WindowsWebServices::WS_WRITE_CALLBACK`, passed as its `pointer`.
+  alias WS_PUSH_BYTES_CALLBACK = Proc(Void*, Void*, Void*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
   alias WS_PULL_BYTES_CALLBACK = Proc(Void*, Void*, UInt32, UInt32*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
@@ -62,7 +63,8 @@ module Win32cr::Networking::WindowsWebServices
 
   alias WS_SHUTDOWN_SESSION_CHANNEL_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_ASYNC_CONTEXT*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
-  alias WS_CREATE_ENCODER_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_WRITE_CALLBACK, Void*, Void**, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
+  # Parameter 2 is a `Win32cr::Networking::WindowsWebServices::WS_WRITE_CALLBACK`, passed as its `pointer`.
+  alias WS_CREATE_ENCODER_CALLBACK = Proc(Void*, Void*, Void*, Void**, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
   alias WS_ENCODER_GET_CONTENT_TYPE_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_STRING*, Win32cr::Networking::WindowsWebServices::WS_STRING*, Win32cr::Networking::WindowsWebServices::WS_STRING*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
@@ -74,7 +76,8 @@ module Win32cr::Networking::WindowsWebServices
 
   alias WS_FREE_ENCODER_CALLBACK = Proc(Void*, Nil)
 
-  alias WS_CREATE_DECODER_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_READ_CALLBACK, Void*, Void**, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
+  # Parameter 2 is a `Win32cr::Networking::WindowsWebServices::WS_READ_CALLBACK`, passed as its `pointer`.
+  alias WS_CREATE_DECODER_CALLBACK = Proc(Void*, Void*, Void*, Void**, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 
   alias WS_DECODER_GET_CONTENT_TYPE_CALLBACK = Proc(Void*, Win32cr::Networking::WindowsWebServices::WS_STRING*, Win32cr::Networking::WindowsWebServices::WS_STRING*, Win32cr::Networking::WindowsWebServices::WS_STRING*, Win32cr::Networking::WindowsWebServices::WS_ERROR*, Win32cr::Foundation::HRESULT)
 

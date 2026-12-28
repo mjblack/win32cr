@@ -3652,7 +3652,7 @@ module Win32cr::NetworkManagement::WindowsFirewall
   # Loaded from `firewallapi.dll` at runtime: there is no import library for it.
   def networkIsolationGetEnterpriseIdAsync(wszServerName : Win32cr::Foundation::PWSTR, dwFlags : UInt32, context : Void*, callback : Win32cr::NetworkManagement::WindowsFirewall::PNETISO_EDP_ID_CALLBACK_FN, hOperation : Win32cr::Foundation::HANDLE*) : UInt32
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("firewallapi.dll", "NetworkIsolationGetEnterpriseIdAsync", Proc(Win32cr::Foundation::PWSTR, UInt32, Void*, Void*, Win32cr::Foundation::HANDLE*, UInt32)).call(wszServerName, dwFlags, context, Win32cr::LibCBridge.arg(callback, Pointer(Void)), hOperation)
+    Win32cr::LibCBridge.proc("firewallapi.dll", "NetworkIsolationGetEnterpriseIdAsync", Proc(Win32cr::Foundation::PWSTR, UInt32, Void*, Void*, Win32cr::Foundation::HANDLE*, UInt32)).call(wszServerName, dwFlags, context, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), hOperation)
     {% end %}
   end
 

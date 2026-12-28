@@ -66,7 +66,8 @@ module Win32cr::Networking::WinSock
 
   alias LPWSAUSERAPC = Proc(LibC::UIntPtrT, Nil)
 
-  alias LPWSPACCEPT = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::SOCKADDR*, Int32*, Win32cr::Networking::WinSock::LPCONDITIONPROC, LibC::UIntPtrT, Int32*, Win32cr::Networking::WinSock::SOCKET)
+  # Parameter 4 is a `Win32cr::Networking::WinSock::LPCONDITIONPROC`, passed as its `pointer`.
+  alias LPWSPACCEPT = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::SOCKADDR*, Int32*, Void*, LibC::UIntPtrT, Int32*, Win32cr::Networking::WinSock::SOCKET)
 
   alias LPWSPADDRESSTOSTRING = Proc(Win32cr::Networking::WinSock::SOCKADDR*, UInt32, Win32cr::Networking::WinSock::WSAPROTOCOL_INFOW*, Win32cr::Foundation::PWSTR, UInt32*, Int32*, Int32)
 
@@ -98,25 +99,30 @@ module Win32cr::Networking::WinSock
 
   alias LPWSPGETQOSBYNAME = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, Win32cr::Networking::WinSock::QOS*, Int32*, Win32cr::Foundation::BOOL)
 
-  alias LPWSPIOCTL = Proc(Win32cr::Networking::WinSock::SOCKET, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
+  # Parameter 9 is a `Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE`, passed as its `pointer`.
+  alias LPWSPIOCTL = Proc(Win32cr::Networking::WinSock::SOCKET, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::System::IO::OVERLAPPED*, Void*, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
 
   alias LPWSPJOINLEAF = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::SOCKADDR*, Int32, Win32cr::Networking::WinSock::WSABUF*, Win32cr::Networking::WinSock::WSABUF*, Win32cr::Networking::WinSock::QOS*, Win32cr::Networking::WinSock::QOS*, UInt32, Int32*, Win32cr::Networking::WinSock::SOCKET)
 
   alias LPWSPLISTEN = Proc(Win32cr::Networking::WinSock::SOCKET, Int32, Int32*, Int32)
 
-  alias LPWSPRECV = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, UInt32, UInt32*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
+  # Parameter 7 is a `Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE`, passed as its `pointer`.
+  alias LPWSPRECV = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, UInt32, UInt32*, UInt32*, Win32cr::System::IO::OVERLAPPED*, Void*, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
 
   alias LPWSPRECVDISCONNECT = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, Int32*, Int32)
 
-  alias LPWSPRECVFROM = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, UInt32, UInt32*, UInt32*, Win32cr::Networking::WinSock::SOCKADDR*, Int32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
+  # Parameter 9 is a `Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE`, passed as its `pointer`.
+  alias LPWSPRECVFROM = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, UInt32, UInt32*, UInt32*, Win32cr::Networking::WinSock::SOCKADDR*, Int32*, Win32cr::System::IO::OVERLAPPED*, Void*, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
 
   alias LPWSPSELECT = Proc(Int32, Win32cr::Networking::WinSock::FD_SET*, Win32cr::Networking::WinSock::FD_SET*, Win32cr::Networking::WinSock::FD_SET*, Win32cr::Networking::WinSock::TIMEVAL*, Int32*, Int32)
 
-  alias LPWSPSEND = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, UInt32, UInt32*, UInt32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
+  # Parameter 7 is a `Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE`, passed as its `pointer`.
+  alias LPWSPSEND = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, UInt32, UInt32*, UInt32, Win32cr::System::IO::OVERLAPPED*, Void*, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
 
   alias LPWSPSENDDISCONNECT = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, Int32*, Int32)
 
-  alias LPWSPSENDTO = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, UInt32, UInt32*, UInt32, Win32cr::Networking::WinSock::SOCKADDR*, Int32, Win32cr::System::IO::OVERLAPPED*, Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
+  # Parameter 9 is a `Win32cr::Networking::WinSock::LPWSAOVERLAPPED_COMPLETION_ROUTINE`, passed as its `pointer`.
+  alias LPWSPSENDTO = Proc(Win32cr::Networking::WinSock::SOCKET, Win32cr::Networking::WinSock::WSABUF*, UInt32, UInt32*, UInt32, Win32cr::Networking::WinSock::SOCKADDR*, Int32, Win32cr::System::IO::OVERLAPPED*, Void*, Win32cr::Networking::WinSock::WSATHREADID*, Int32*, Int32)
 
   alias LPWSPSETSOCKOPT = Proc(Win32cr::Networking::WinSock::SOCKET, Int32, Int32, Win32cr::Foundation::PSTR, Int32, Int32*, Int32)
 
@@ -146,7 +152,8 @@ module Win32cr::Networking::WinSock
 
   alias LPWPUQUERYSOCKETHANDLECONTEXT = Proc(Win32cr::Networking::WinSock::SOCKET, LibC::UIntPtrT*, Int32*, Int32)
 
-  alias LPWPUQUEUEAPC = Proc(Win32cr::Networking::WinSock::WSATHREADID*, Win32cr::Networking::WinSock::LPWSAUSERAPC, LibC::UIntPtrT, Int32*, Int32)
+  # Parameter 2 is a `Win32cr::Networking::WinSock::LPWSAUSERAPC`, passed as its `pointer`.
+  alias LPWPUQUEUEAPC = Proc(Win32cr::Networking::WinSock::WSATHREADID*, Void*, LibC::UIntPtrT, Int32*, Int32)
 
   alias LPWPURESETEVENT = Proc(Win32cr::Networking::WinSock::WSAEVENT, Int32*, Win32cr::Foundation::BOOL)
 

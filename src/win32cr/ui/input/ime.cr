@@ -3,6 +3,7 @@ require "./../../graphics/gdi.cr"
 require "./../../system/com.cr"
 require "./../windows_and_messaging.cr"
 require "./keyboard_and_mouse.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Input::Ime
   extend self
@@ -1589,7 +1590,7 @@ module Win32cr::UI::Input::Ime
     getter register_dependency : Proc(IFEDictionary*, Win32cr::UI::Input::Ime::IMEREG, Win32cr::UI::Input::Ime::IMEDP*, Win32cr::Foundation::HRESULT)
     getter get_dependencies : Proc(IFEDictionary*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::Input::Ime::IMEREL, UInt32, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
     getter next_dependencies : Proc(IFEDictionary*, UInt8*, UInt32, UInt32*, Win32cr::Foundation::HRESULT)
-    getter convert_from_old_msime : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Win32cr::UI::Input::Ime::PFNLOG, Win32cr::UI::Input::Ime::IMEREG, Win32cr::Foundation::HRESULT)
+    getter convert_from_old_msime : Proc(IFEDictionary*, Win32cr::Foundation::PSTR, Void*, Win32cr::UI::Input::Ime::IMEREG, Win32cr::Foundation::HRESULT)
     getter convert_from_user_to_sys : Proc(IFEDictionary*, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @open, @close, @get_header, @display_property, @get_pos_table, @get_words, @next_words, @create, @set_header, @exist_word, @exist_dependency, @register_word, @register_dependency, @get_dependencies, @next_dependencies, @convert_from_old_msime, @convert_from_user_to_sys)
     end
@@ -1656,7 +1657,7 @@ module Win32cr::UI::Input::Ime
       @lpVtbl.try &.value.next_dependencies.call(this, pchBuffer, cbBuffer, pcDp)
     end
     def convert_from_old_msime(this : IFEDictionary*, pchDic : Win32cr::Foundation::PSTR, pfnLog : Win32cr::UI::Input::Ime::PFNLOG, reg : Win32cr::UI::Input::Ime::IMEREG) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.convert_from_old_msime.call(this, pchDic, pfnLog, reg)
+      @lpVtbl.try &.value.convert_from_old_msime.call(this, pchDic, Win32cr::LibCBridge.arg(pfnLog, ::Pointer(Void)), reg)
     end
     def convert_from_user_to_sys(this : IFEDictionary*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.convert_from_user_to_sys.call(this)

@@ -5349,7 +5349,7 @@ module Win32cr::System::Com
     getter query_interface : Proc(IContextCallback*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter add_ref : Proc(IContextCallback*, UInt32)
     getter release : Proc(IContextCallback*, UInt32)
-    getter context_callback : Proc(IContextCallback*, Win32cr::System::Com::PFNCONTEXTCALL, Win32cr::System::Com::ComCallData*, LibC::GUID*, Int32, Void*, Win32cr::Foundation::HRESULT)
+    getter context_callback : Proc(IContextCallback*, Void*, Win32cr::System::Com::ComCallData*, LibC::GUID*, Int32, Void*, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @context_callback)
     end
   end
@@ -5370,7 +5370,7 @@ module Win32cr::System::Com
       @lpVtbl.try &.value.release.call(this)
     end
     def context_callback(this : IContextCallback*, pfnCallback : Win32cr::System::Com::PFNCONTEXTCALL, pParam : Win32cr::System::Com::ComCallData*, riid : LibC::GUID*, iMethod : Int32, pUnk : Void*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.context_callback.call(this, pfnCallback, pParam, riid, iMethod, pUnk)
+      @lpVtbl.try &.value.context_callback.call(this, Win32cr::LibCBridge.arg(pfnCallback, ::Pointer(Void)), pParam, riid, iMethod, pUnk)
     end
 
   end

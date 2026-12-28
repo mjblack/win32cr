@@ -10,6 +10,7 @@ require "./../security.cr"
 require "./../system/ole.cr"
 require "./win_sock.cr"
 require "./../security/authentication/identity.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Networking::ActiveDirectory
   extend self
@@ -2526,8 +2527,8 @@ module Win32cr::Networking::ActiveDirectory
     getter add_ref : Proc(IQueryForm*, UInt32)
     getter release : Proc(IQueryForm*, UInt32)
     getter initialize__ : Proc(IQueryForm*, Win32cr::System::Registry::HKEY, Win32cr::Foundation::HRESULT)
-    getter add_forms : Proc(IQueryForm*, Win32cr::Networking::ActiveDirectory::LPCQADDFORMSPROC, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-    getter add_pages : Proc(IQueryForm*, Win32cr::Networking::ActiveDirectory::LPCQADDPAGESPROC, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter add_forms : Proc(IQueryForm*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter add_pages : Proc(IQueryForm*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @initialize__, @add_forms, @add_pages)
     end
   end
@@ -2551,10 +2552,10 @@ module Win32cr::Networking::ActiveDirectory
       @lpVtbl.try &.value.initialize__.call(this, hkForm)
     end
     def add_forms(this : IQueryForm*, pAddFormsProc : Win32cr::Networking::ActiveDirectory::LPCQADDFORMSPROC, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.add_forms.call(this, pAddFormsProc, lParam)
+      @lpVtbl.try &.value.add_forms.call(this, Win32cr::LibCBridge.arg(pAddFormsProc, ::Pointer(Void)), lParam)
     end
     def add_pages(this : IQueryForm*, pAddPagesProc : Win32cr::Networking::ActiveDirectory::LPCQADDPAGESPROC, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.add_pages.call(this, pAddPagesProc, lParam)
+      @lpVtbl.try &.value.add_pages.call(this, Win32cr::LibCBridge.arg(pAddPagesProc, ::Pointer(Void)), lParam)
     end
 
   end
@@ -9184,7 +9185,7 @@ module Win32cr::Networking::ActiveDirectory
     getter get_friendly_attribute_name : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::HRESULT)
     getter is_class_container : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL)
     getter get_class_creation_info : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::DSCLASSCREATIONINFO**, Win32cr::Foundation::HRESULT)
-    getter enum_class_attributes : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::LPDSENUMATTRIBUTES, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter enum_class_attributes : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
     getter get_attribute_a_ds_type : Proc(IDsDisplaySpecifier*, Win32cr::Foundation::PWSTR, Win32cr::Networking::ActiveDirectory::ADSTYPE)
     def initialize(@query_interface, @add_ref, @release, @set_server, @set_language_id, @get_display_specifier, @get_icon_location, @get_icon, @get_friendly_class_name, @get_friendly_attribute_name, @is_class_container, @get_class_creation_info, @enum_class_attributes, @get_attribute_a_ds_type)
     end
@@ -9233,7 +9234,7 @@ module Win32cr::Networking::ActiveDirectory
       @lpVtbl.try &.value.get_class_creation_info.call(this, pszObjectClass, ppdscci)
     end
     def enum_class_attributes(this : IDsDisplaySpecifier*, pszObjectClass : Win32cr::Foundation::PWSTR, pcbEnum : Win32cr::Networking::ActiveDirectory::LPDSENUMATTRIBUTES, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_class_attributes.call(this, pszObjectClass, pcbEnum, lParam)
+      @lpVtbl.try &.value.enum_class_attributes.call(this, pszObjectClass, Win32cr::LibCBridge.arg(pcbEnum, ::Pointer(Void)), lParam)
     end
     def get_attribute_a_ds_type(this : IDsDisplaySpecifier*, pszAttributeName : Win32cr::Foundation::PWSTR) : Win32cr::Networking::ActiveDirectory::ADSTYPE
       @lpVtbl.try &.value.get_attribute_a_ds_type.call(this, pszAttributeName)
@@ -9426,7 +9427,7 @@ module Win32cr::Networking::ActiveDirectory
     getter add_ref : Proc(IDsAdminNewObjExt*, UInt32)
     getter release : Proc(IDsAdminNewObjExt*, UInt32)
     getter initialize__ : Proc(IDsAdminNewObjExt*, Void*, Void*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Networking::ActiveDirectory::DSA_NEWOBJ_DISPINFO*, Win32cr::Foundation::HRESULT)
-    getter add_pages : Proc(IDsAdminNewObjExt*, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter add_pages : Proc(IDsAdminNewObjExt*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
     getter set_object : Proc(IDsAdminNewObjExt*, Void*, Win32cr::Foundation::HRESULT)
     getter write_data : Proc(IDsAdminNewObjExt*, Win32cr::Foundation::HWND, UInt32, Win32cr::Foundation::HRESULT)
     getter on_error : Proc(IDsAdminNewObjExt*, Win32cr::Foundation::HWND, Win32cr::Foundation::HRESULT, UInt32, Win32cr::Foundation::HRESULT)
@@ -9454,7 +9455,7 @@ module Win32cr::Networking::ActiveDirectory
       @lpVtbl.try &.value.initialize__.call(this, pADsContainerObj, pADsCopySource, lpszClassName, pDsAdminNewObj, pDispInfo)
     end
     def add_pages(this : IDsAdminNewObjExt*, lpfnAddPage : Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.add_pages.call(this, lpfnAddPage, lParam)
+      @lpVtbl.try &.value.add_pages.call(this, Win32cr::LibCBridge.arg(lpfnAddPage, ::Pointer(Void)), lParam)
     end
     def set_object(this : IDsAdminNewObjExt*, pADsObj : Void*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.set_object.call(this, pADsObj)

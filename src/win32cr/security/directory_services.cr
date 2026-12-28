@@ -9,13 +9,21 @@ module Win32cr::Security::DirectoryServices
 
   alias PFNWRITEOBJECTSECURITY = Proc(Win32cr::Foundation::PWSTR, UInt32, Win32cr::Security::PSECURITY_DESCRIPTOR, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
 
-  alias PFNDSCREATEISECINFO = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Security::DirectoryServices::PFNREADOBJECTSECURITY, Win32cr::Security::DirectoryServices::PFNWRITEOBJECTSECURITY, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+  # Parameter 5 is a `Win32cr::Security::DirectoryServices::PFNREADOBJECTSECURITY`, passed as its `pointer`.
+  # Parameter 6 is a `Win32cr::Security::DirectoryServices::PFNWRITEOBJECTSECURITY`, passed as its `pointer`.
+  alias PFNDSCREATEISECINFO = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Void**, Void*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
 
-  alias PFNDSCREATEISECINFOEX = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Void**, Win32cr::Security::DirectoryServices::PFNREADOBJECTSECURITY, Win32cr::Security::DirectoryServices::PFNWRITEOBJECTSECURITY, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+  # Parameter 8 is a `Win32cr::Security::DirectoryServices::PFNREADOBJECTSECURITY`, passed as its `pointer`.
+  # Parameter 9 is a `Win32cr::Security::DirectoryServices::PFNWRITEOBJECTSECURITY`, passed as its `pointer`.
+  alias PFNDSCREATEISECINFOEX = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Void**, Void*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
 
-  alias PFNDSCREATESECPAGE = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::Controls::HPROPSHEETPAGE*, Win32cr::Security::DirectoryServices::PFNREADOBJECTSECURITY, Win32cr::Security::DirectoryServices::PFNWRITEOBJECTSECURITY, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+  # Parameter 5 is a `Win32cr::Security::DirectoryServices::PFNREADOBJECTSECURITY`, passed as its `pointer`.
+  # Parameter 6 is a `Win32cr::Security::DirectoryServices::PFNWRITEOBJECTSECURITY`, passed as its `pointer`.
+  alias PFNDSCREATESECPAGE = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::UI::Controls::HPROPSHEETPAGE*, Void*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
 
-  alias PFNDSEDITSECURITY = Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Security::DirectoryServices::PFNREADOBJECTSECURITY, Win32cr::Security::DirectoryServices::PFNWRITEOBJECTSECURITY, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+  # Parameter 6 is a `Win32cr::Security::DirectoryServices::PFNREADOBJECTSECURITY`, passed as its `pointer`.
+  # Parameter 7 is a `Win32cr::Security::DirectoryServices::PFNWRITEOBJECTSECURITY`, passed as its `pointer`.
+  alias PFNDSEDITSECURITY = Proc(Win32cr::Foundation::HWND, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
 
   DSSI_READ_ONLY = 1_u32
   DSSI_NO_ACCESS_CHECK = 2_u32
