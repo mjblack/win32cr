@@ -47,7 +47,8 @@ module Win32cr::Media::MediaFoundation
 
   alias PDXVAHDSW_Plugin = Proc(UInt32, Void*, Win32cr::Foundation::HRESULT)
 
-  alias PDXVAHD_CreateDevice = Proc(Void*, Win32cr::Media::MediaFoundation::DXVAHD_CONTENT_DESC*, Win32cr::Media::MediaFoundation::DXVAHD_DEVICE_USAGE, Win32cr::Media::MediaFoundation::PDXVAHDSW_Plugin, Void**, Win32cr::Foundation::HRESULT)
+  # Parameter 4 is a `Win32cr::Media::MediaFoundation::PDXVAHDSW_Plugin`, passed as its `pointer`.
+  alias PDXVAHD_CreateDevice = Proc(Void*, Win32cr::Media::MediaFoundation::DXVAHD_CONTENT_DESC*, Win32cr::Media::MediaFoundation::DXVAHD_DEVICE_USAGE, Void*, Void**, Win32cr::Foundation::HRESULT)
 
   alias MFPERIODICCALLBACK = Proc(Void*, Nil)
 

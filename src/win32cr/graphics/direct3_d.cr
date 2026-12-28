@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./../system/com.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Direct3D
   extend self
@@ -809,7 +810,7 @@ module Win32cr::Graphics::Direct3D
     getter query_interface : Proc(ID3DDestructionNotifier*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter add_ref : Proc(ID3DDestructionNotifier*, UInt32)
     getter release : Proc(ID3DDestructionNotifier*, UInt32)
-    getter register_destruction_callback : Proc(ID3DDestructionNotifier*, Win32cr::Graphics::Direct3D::PFN_DESTRUCTION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_destruction_callback : Proc(ID3DDestructionNotifier*, Void*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
     getter unregister_destruction_callback : Proc(ID3DDestructionNotifier*, UInt32, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @register_destruction_callback, @unregister_destruction_callback)
     end
@@ -831,7 +832,7 @@ module Win32cr::Graphics::Direct3D
       @lpVtbl.try &.value.release.call(this)
     end
     def register_destruction_callback(this : ID3DDestructionNotifier*, callbackFn : Win32cr::Graphics::Direct3D::PFN_DESTRUCTION_CALLBACK, pData : Void*, pCallbackID : UInt32*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_destruction_callback.call(this, callbackFn, pData, pCallbackID)
+      @lpVtbl.try &.value.register_destruction_callback.call(this, Win32cr::LibCBridge.arg(callbackFn, ::Pointer(Void)), pData, pCallbackID)
     end
     def unregister_destruction_callback(this : ID3DDestructionNotifier*, callbackID : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_destruction_callback.call(this, callbackID)

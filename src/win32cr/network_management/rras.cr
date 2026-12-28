@@ -28,7 +28,12 @@ module Win32cr::NetworkManagement::Rras
 
   alias PFNRASRETRIEVEBUFFER = Proc(Win32cr::Foundation::HANDLE, UInt8*, UInt32*, UInt32)
 
-  alias RasCustomScriptExecuteFn = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::NetworkManagement::Rras::PFNRASGETBUFFER, Win32cr::NetworkManagement::Rras::PFNRASFREEBUFFER, Win32cr::NetworkManagement::Rras::PFNRASSENDBUFFER, Win32cr::NetworkManagement::Rras::PFNRASRECEIVEBUFFER, Win32cr::NetworkManagement::Rras::PFNRASRETRIEVEBUFFER, Win32cr::Foundation::HWND, Win32cr::NetworkManagement::Rras::RASDIALPARAMSA*, Void*, UInt32)
+  # Parameter 4 is a `Win32cr::NetworkManagement::Rras::PFNRASGETBUFFER`, passed as its `pointer`.
+  # Parameter 5 is a `Win32cr::NetworkManagement::Rras::PFNRASFREEBUFFER`, passed as its `pointer`.
+  # Parameter 6 is a `Win32cr::NetworkManagement::Rras::PFNRASSENDBUFFER`, passed as its `pointer`.
+  # Parameter 7 is a `Win32cr::NetworkManagement::Rras::PFNRASRECEIVEBUFFER`, passed as its `pointer`.
+  # Parameter 8 is a `Win32cr::NetworkManagement::Rras::PFNRASRETRIEVEBUFFER`, passed as its `pointer`.
+  alias RasCustomScriptExecuteFn = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HWND, Win32cr::NetworkManagement::Rras::RASDIALPARAMSA*, Void*, UInt32)
 
   alias PFNRASSETCOMMSETTINGS = Proc(Win32cr::Foundation::HANDLE, Win32cr::NetworkManagement::Rras::RASCOMMSETTINGS*, Void*, UInt32)
 

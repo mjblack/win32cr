@@ -14,7 +14,8 @@ module Win32cr::System::GroupPolicy
 
   alias PFNPROCESSGROUPPOLICY = Proc(UInt32, Win32cr::Foundation::HANDLE, Win32cr::System::Registry::HKEY, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA*, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::System::GroupPolicy::PFNSTATUSMESSAGECALLBACK, UInt32)
 
-  alias PFNPROCESSGROUPPOLICYEX = Proc(UInt32, Win32cr::Foundation::HANDLE, Win32cr::System::Registry::HKEY, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA*, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Win32cr::System::GroupPolicy::PFNSTATUSMESSAGECALLBACK, Void*, Win32cr::Foundation::HRESULT*, UInt32)
+  # Parameter 8 is a `Win32cr::System::GroupPolicy::PFNSTATUSMESSAGECALLBACK`, passed as its `pointer`.
+  alias PFNPROCESSGROUPPOLICYEX = Proc(UInt32, Win32cr::Foundation::HANDLE, Win32cr::System::Registry::HKEY, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA*, Win32cr::System::GroupPolicy::GROUP_POLICY_OBJECTA*, LibC::UIntPtrT, Win32cr::Foundation::BOOL*, Void*, Void*, Win32cr::Foundation::HRESULT*, UInt32)
 
   alias PFNGENERATEGROUPPOLICY = Proc(UInt32, Win32cr::Foundation::BOOL*, Win32cr::Foundation::PWSTR, Win32cr::System::GroupPolicy::RSOP_TARGET*, Win32cr::System::GroupPolicy::RSOP_TARGET*, UInt32)
 

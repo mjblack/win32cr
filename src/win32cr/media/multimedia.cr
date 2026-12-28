@@ -41,7 +41,8 @@ module Win32cr::Media::Multimedia
 
   alias LPTASKCALLBACK = Proc(LibC::UIntPtrT, Nil)
 
-  alias VFWWDMExtensionProc = Proc(Void*, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, UInt32)
+  # Parameter 2 is a `Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE`, passed as its `pointer`.
+  alias VFWWDMExtensionProc = Proc(Void*, Void*, Win32cr::Foundation::LPARAM, UInt32)
 
   alias LPFNEXTDEVIO = Proc(Win32cr::Foundation::LPARAM, UInt32, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Win32cr::System::IO::OVERLAPPED*, Win32cr::Foundation::BOOL)
 

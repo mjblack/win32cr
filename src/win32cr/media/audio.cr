@@ -5,6 +5,7 @@ require "./../system/com/structured_storage.cr"
 require "./../ui/shell/properties_system.cr"
 require "./../ui/windows_and_messaging.cr"
 require "./../media.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Media::Audio
   extend self
@@ -5593,7 +5594,7 @@ module Win32cr::Media::Audio
     getter query_interface : Proc(IAudioStateMonitor*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter add_ref : Proc(IAudioStateMonitor*, UInt32)
     getter release : Proc(IAudioStateMonitor*, UInt32)
-    getter register_callback : Proc(IAudioStateMonitor*, Win32cr::Media::Audio::PAudioStateMonitorCallback, Void*, Int64*, Win32cr::Foundation::HRESULT)
+    getter register_callback : Proc(IAudioStateMonitor*, Void*, Void*, Int64*, Win32cr::Foundation::HRESULT)
     getter unregister_callback : Proc(IAudioStateMonitor*, Int64, Void)
     getter get_sound_level : Proc(IAudioStateMonitor*, Win32cr::Media::Audio::AudioStateMonitorSoundLevel)
     def initialize(@query_interface, @add_ref, @release, @register_callback, @unregister_callback, @get_sound_level)
@@ -5616,7 +5617,7 @@ module Win32cr::Media::Audio
       @lpVtbl.try &.value.release.call(this)
     end
     def register_callback(this : IAudioStateMonitor*, callback : Win32cr::Media::Audio::PAudioStateMonitorCallback, context : Void*, registration : Int64*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_callback.call(this, callback, context, registration)
+      @lpVtbl.try &.value.register_callback.call(this, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), context, registration)
     end
     def unregister_callback(this : IAudioStateMonitor*, registration : Int64) : Void
       @lpVtbl.try &.value.unregister_callback.call(this, registration)

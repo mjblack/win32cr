@@ -21,7 +21,8 @@ module Win32cr::UI::Controls
 
   alias LPFNSVADDPROPSHEETPAGE = Proc(Win32cr::UI::Controls::HPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL)
 
-  alias LPFNADDPROPSHEETPAGES = Proc(Void*, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL)
+  # Parameter 2 is a `Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE`, passed as its `pointer`.
+  alias LPFNADDPROPSHEETPAGES = Proc(Void*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::BOOL)
 
   alias PFNLVCOMPARE = Proc(Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Win32cr::Foundation::LPARAM, Int32)
 

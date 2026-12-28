@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./com.cr"
 require "./com/structured_storage.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::AddressBook
   extend self
@@ -23,7 +24,9 @@ module Win32cr::System::AddressBook
 
   alias PFNIDLE = Proc(Void*, Win32cr::Foundation::BOOL)
 
-  alias LPOPENSTREAMONFILE = Proc(Win32cr::System::AddressBook::LPALLOCATEBUFFER, Win32cr::System::AddressBook::LPFREEBUFFER, UInt32, Int8*, Int8*, Void**, Win32cr::Foundation::HRESULT)
+  # Parameter 1 is a `Win32cr::System::AddressBook::LPALLOCATEBUFFER`, passed as its `pointer`.
+  # Parameter 2 is a `Win32cr::System::AddressBook::LPFREEBUFFER`, passed as its `pointer`.
+  alias LPOPENSTREAMONFILE = Proc(Void*, Void*, UInt32, Int8*, Int8*, Void**, Win32cr::Foundation::HRESULT)
 
   alias LPDISPATCHNOTIFICATIONS = Proc(UInt32, Win32cr::Foundation::HRESULT)
 
@@ -31,7 +34,10 @@ module Win32cr::System::AddressBook
 
   alias LPWABOPEN = Proc(Void**, Void**, Win32cr::System::AddressBook::WAB_PARAM*, UInt32, Win32cr::Foundation::HRESULT)
 
-  alias LPWABOPENEX = Proc(Void**, Void**, Win32cr::System::AddressBook::WAB_PARAM*, UInt32, Win32cr::System::AddressBook::LPALLOCATEBUFFER, Win32cr::System::AddressBook::LPALLOCATEMORE, Win32cr::System::AddressBook::LPFREEBUFFER, Win32cr::Foundation::HRESULT)
+  # Parameter 5 is a `Win32cr::System::AddressBook::LPALLOCATEBUFFER`, passed as its `pointer`.
+  # Parameter 6 is a `Win32cr::System::AddressBook::LPALLOCATEMORE`, passed as its `pointer`.
+  # Parameter 7 is a `Win32cr::System::AddressBook::LPFREEBUFFER`, passed as its `pointer`.
+  alias LPWABOPENEX = Proc(Void**, Void**, Win32cr::System::AddressBook::WAB_PARAM*, UInt32, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
 
   alias LPWABALLOCATEBUFFER = Proc(Void*, UInt32, Void**, Int32)
 
@@ -2350,7 +2356,7 @@ module Win32cr::System::AddressBook
     getter query_interface : Proc(ITableData*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter add_ref : Proc(ITableData*, UInt32)
     getter release : Proc(ITableData*, UInt32)
-    getter hr_get_view : Proc(ITableData*, Win32cr::System::AddressBook::SSortOrderSet*, Win32cr::System::AddressBook::CALLERRELEASE, UInt32, Void**, Win32cr::Foundation::HRESULT)
+    getter hr_get_view : Proc(ITableData*, Win32cr::System::AddressBook::SSortOrderSet*, Void*, UInt32, Void**, Win32cr::Foundation::HRESULT)
     getter hr_modify_row : Proc(ITableData*, Win32cr::System::AddressBook::SRow*, Win32cr::Foundation::HRESULT)
     getter hr_delete_row : Proc(ITableData*, Win32cr::System::AddressBook::SPropValue*, Win32cr::Foundation::HRESULT)
     getter hr_query_row : Proc(ITableData*, Win32cr::System::AddressBook::SPropValue*, Win32cr::System::AddressBook::SRow**, UInt32*, Win32cr::Foundation::HRESULT)
@@ -2379,7 +2385,7 @@ module Win32cr::System::AddressBook
       @lpVtbl.try &.value.release.call(this)
     end
     def hr_get_view(this : ITableData*, lpSSortOrderSet : Win32cr::System::AddressBook::SSortOrderSet*, lpfCallerRelease : Win32cr::System::AddressBook::CALLERRELEASE, ulCallerData : UInt32, lppMAPITable : Void**) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.hr_get_view.call(this, lpSSortOrderSet, lpfCallerRelease, ulCallerData, lppMAPITable)
+      @lpVtbl.try &.value.hr_get_view.call(this, lpSSortOrderSet, Win32cr::LibCBridge.arg(lpfCallerRelease, ::Pointer(Void)), ulCallerData, lppMAPITable)
     end
     def hr_modify_row(this : ITableData*, param0 : Win32cr::System::AddressBook::SRow*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.hr_modify_row.call(this, param0)
@@ -2519,7 +2525,7 @@ module Win32cr::System::AddressBook
     getter new_entry : Proc(IAddrBook*, UInt32, UInt32, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32, Win32cr::System::AddressBook::ENTRYID*, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT)
     getter resolve_name : Proc(IAddrBook*, LibC::UIntPtrT, UInt32, Int8*, Win32cr::System::AddressBook::ADRLIST*, Win32cr::Foundation::HRESULT)
     getter address : Proc(IAddrBook*, UInt32*, Win32cr::System::AddressBook::ADRPARM*, Win32cr::System::AddressBook::ADRLIST**, Win32cr::Foundation::HRESULT)
-    getter details : Proc(IAddrBook*, LibC::UIntPtrT*, Win32cr::System::AddressBook::LPFNDISMISS, Void*, UInt32, Win32cr::System::AddressBook::ENTRYID*, Win32cr::System::AddressBook::LPFNBUTTON, Void*, Int8*, UInt32, Win32cr::Foundation::HRESULT)
+    getter details : Proc(IAddrBook*, LibC::UIntPtrT*, Void*, Void*, UInt32, Win32cr::System::AddressBook::ENTRYID*, Void*, Void*, Int8*, UInt32, Win32cr::Foundation::HRESULT)
     getter recip_options : Proc(IAddrBook*, UInt32, UInt32, Win32cr::System::AddressBook::ADRENTRY*, Win32cr::Foundation::HRESULT)
     getter query_default_recip_opt : Proc(IAddrBook*, Int8*, UInt32, UInt32*, Win32cr::System::AddressBook::SPropValue**, Win32cr::Foundation::HRESULT)
     getter get_pab : Proc(IAddrBook*, UInt32*, Win32cr::System::AddressBook::ENTRYID**, Win32cr::Foundation::HRESULT)
@@ -2606,7 +2612,7 @@ module Win32cr::System::AddressBook
       @lpVtbl.try &.value.address.call(this, lpulUIParam, lpAdrParms, lppAdrList)
     end
     def details(this : IAddrBook*, lpulUIParam : LibC::UIntPtrT*, lpfnDismiss : Win32cr::System::AddressBook::LPFNDISMISS, lpvDismissContext : Void*, cbEntryID : UInt32, lpEntryID : Win32cr::System::AddressBook::ENTRYID*, lpfButtonCallback : Win32cr::System::AddressBook::LPFNBUTTON, lpvButtonContext : Void*, lpszButtonText : Int8*, ulFlags : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.details.call(this, lpulUIParam, lpfnDismiss, lpvDismissContext, cbEntryID, lpEntryID, lpfButtonCallback, lpvButtonContext, lpszButtonText, ulFlags)
+      @lpVtbl.try &.value.details.call(this, lpulUIParam, Win32cr::LibCBridge.arg(lpfnDismiss, ::Pointer(Void)), lpvDismissContext, cbEntryID, lpEntryID, Win32cr::LibCBridge.arg(lpfButtonCallback, ::Pointer(Void)), lpvButtonContext, lpszButtonText, ulFlags)
     end
     def recip_options(this : IAddrBook*, ulUIParam : UInt32, ulFlags : UInt32, lpRecip : Win32cr::System::AddressBook::ADRENTRY*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.recip_options.call(this, ulUIParam, ulFlags, lpRecip)

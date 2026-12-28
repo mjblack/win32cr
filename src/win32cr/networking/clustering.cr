@@ -73,7 +73,8 @@ module Win32cr::Networking::Clustering
 
   alias PCLUSTER_UPGRADE_PROGRESS_CALLBACK = Proc(Void*, Win32cr::Networking::Clustering::CLUSTER_UPGRADE_PHASE, Win32cr::Foundation::BOOL)
 
-  alias PCLUSAPI_CLUSTER_UPGRADE = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Foundation::BOOL, Win32cr::Networking::Clustering::PCLUSTER_UPGRADE_PROGRESS_CALLBACK, Void*, UInt32)
+  # Parameter 3 is a `Win32cr::Networking::Clustering::PCLUSTER_UPGRADE_PROGRESS_CALLBACK`, passed as its `pointer`.
+  alias PCLUSAPI_CLUSTER_UPGRADE = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Foundation::BOOL, Void*, Void*, UInt32)
 
   alias PCLUSAPI_CREATE_CLUSTER_NOTIFY_PORT_V2 = Proc(Win32cr::Networking::Clustering::HCHANGE, Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::NOTIFY_FILTER_AND_TYPE*, UInt32, LibC::UIntPtrT, Win32cr::Networking::Clustering::HCHANGE)
 
@@ -529,21 +530,27 @@ module Win32cr::Networking::Clustering
 
   alias PCLUSTER_SETUP_PROGRESS_CALLBACK = Proc(Void*, Win32cr::Networking::Clustering::CLUSTER_SETUP_PHASE, Win32cr::Networking::Clustering::CLUSTER_SETUP_PHASE_TYPE, Win32cr::Networking::Clustering::CLUSTER_SETUP_PHASE_SEVERITY, UInt32, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Foundation::BOOL)
 
-  alias PCLUSAPI_CREATE_CLUSTER = Proc(Win32cr::Networking::Clustering::CREATE_CLUSTER_CONFIG*, Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, Void*, Win32cr::Networking::Clustering::HCLUSTER)
+  # Parameter 2 is a `Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK`, passed as its `pointer`.
+  alias PCLUSAPI_CREATE_CLUSTER = Proc(Win32cr::Networking::Clustering::CREATE_CLUSTER_CONFIG*, Void*, Void*, Win32cr::Networking::Clustering::HCLUSTER)
 
-  alias PCLUSAPI_CREATE_CLUSTER_CNOLESS = Proc(Win32cr::Networking::Clustering::CREATE_CLUSTER_CONFIG*, Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, Void*, Win32cr::Networking::Clustering::HCLUSTER)
+  # Parameter 2 is a `Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK`, passed as its `pointer`.
+  alias PCLUSAPI_CREATE_CLUSTER_CNOLESS = Proc(Win32cr::Networking::Clustering::CREATE_CLUSTER_CONFIG*, Void*, Void*, Win32cr::Networking::Clustering::HCLUSTER)
 
-  alias PCLUSAPI_CREATE_CLUSTER_NAME_ACCOUNT = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::CREATE_CLUSTER_NAME_ACCOUNT*, Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, Void*, UInt32)
+  # Parameter 3 is a `Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK`, passed as its `pointer`.
+  alias PCLUSAPI_CREATE_CLUSTER_NAME_ACCOUNT = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::CREATE_CLUSTER_NAME_ACCOUNT*, Void*, Void*, UInt32)
 
   alias PCLUSAPI_REPAIR_CLUSTER_NAME_ACCOUNT = Proc(Win32cr::Networking::Clustering::HCLUSTER, UInt32)
 
   alias PCLUSAPI_REMOVE_CLUSTER_NAME_ACCOUNT = Proc(Win32cr::Networking::Clustering::HCLUSTER, UInt32)
 
-  alias PCLUSAPI_ADD_CLUSTER_NODE = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Foundation::PWSTR, Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, Void*, Win32cr::Networking::Clustering::HNODE)
+  # Parameter 3 is a `Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK`, passed as its `pointer`.
+  alias PCLUSAPI_ADD_CLUSTER_NODE = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Networking::Clustering::HNODE)
 
-  alias PCLUSAPI_ADD_CLUSTER_NODE_EX = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, Void*, Win32cr::Networking::Clustering::HNODE)
+  # Parameter 4 is a `Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK`, passed as its `pointer`.
+  alias PCLUSAPI_ADD_CLUSTER_NODE_EX = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Foundation::PWSTR, UInt32, Void*, Void*, Win32cr::Networking::Clustering::HNODE)
 
-  alias PCLUSAPI_DESTROY_CLUSTER = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK, Void*, Win32cr::Foundation::BOOL, UInt32)
+  # Parameter 2 is a `Win32cr::Networking::Clustering::PCLUSTER_SETUP_PROGRESS_CALLBACK`, passed as its `pointer`.
+  alias PCLUSAPI_DESTROY_CLUSTER = Proc(Win32cr::Networking::Clustering::HCLUSTER, Void*, Void*, Win32cr::Foundation::BOOL, UInt32)
 
   alias PSET_RESOURCE_STATUS_ROUTINE_EX = Proc(LibC::IntPtrT, Win32cr::Networking::Clustering::RESOURCE_STATUS_EX*, UInt32)
 
@@ -591,7 +598,9 @@ module Win32cr::Networking::Clustering
 
   alias PBEGIN_RESTYPECALL_AS_USER_ROUTINE = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::HANDLE, UInt32, Void*, UInt32, Void*, UInt32, UInt32*, Int64, Win32cr::Foundation::BOOL*, UInt32)
 
-  alias PSTARTUP_ROUTINE = Proc(Win32cr::Foundation::PWSTR, UInt32, UInt32, Win32cr::Networking::Clustering::PSET_RESOURCE_STATUS_ROUTINE, Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, Win32cr::Networking::Clustering::CLRES_FUNCTION_TABLE**, UInt32)
+  # Parameter 4 is a `Win32cr::Networking::Clustering::PSET_RESOURCE_STATUS_ROUTINE`, passed as its `pointer`.
+  # Parameter 5 is a `Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE`, passed as its `pointer`.
+  alias PSTARTUP_ROUTINE = Proc(Win32cr::Foundation::PWSTR, UInt32, UInt32, Void*, Void*, Win32cr::Networking::Clustering::CLRES_FUNCTION_TABLE**, UInt32)
 
   alias PSET_RESOURCE_LOCKED_MODE_ROUTINE = Proc(LibC::IntPtrT, Win32cr::Foundation::BOOL, UInt32, UInt32)
 
@@ -721,11 +730,14 @@ module Win32cr::Networking::Clustering
 
   alias PRESUTIL_EXPAND_ENVIRONMENT_STRINGS = Proc(Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR)
 
-  alias PRESUTIL_SET_RESOURCE_SERVICE_ENVIRONMENT = Proc(Win32cr::Foundation::PWSTR, Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, LibC::IntPtrT, UInt32)
+  # Parameter 3 is a `Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE`, passed as its `pointer`.
+  alias PRESUTIL_SET_RESOURCE_SERVICE_ENVIRONMENT = Proc(Win32cr::Foundation::PWSTR, Win32cr::Networking::Clustering::HRESOURCE, Void*, LibC::IntPtrT, UInt32)
 
-  alias PRESUTIL_REMOVE_RESOURCE_SERVICE_ENVIRONMENT = Proc(Win32cr::Foundation::PWSTR, Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, LibC::IntPtrT, UInt32)
+  # Parameter 2 is a `Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE`, passed as its `pointer`.
+  alias PRESUTIL_REMOVE_RESOURCE_SERVICE_ENVIRONMENT = Proc(Win32cr::Foundation::PWSTR, Void*, LibC::IntPtrT, UInt32)
 
-  alias PRESUTIL_SET_RESOURCE_SERVICE_START_PARAMETERS = Proc(Win32cr::Foundation::PWSTR, Win32cr::System::Services::SC_HANDLE, Win32cr::System::Services::SC_HANDLE*, Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, LibC::IntPtrT, UInt32)
+  # Parameter 4 is a `Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE`, passed as its `pointer`.
+  alias PRESUTIL_SET_RESOURCE_SERVICE_START_PARAMETERS = Proc(Win32cr::Foundation::PWSTR, Win32cr::System::Services::SC_HANDLE, Win32cr::System::Services::SC_HANDLE*, Void*, LibC::IntPtrT, UInt32)
 
   alias PRESUTIL_FIND_SZ_PROPERTY = Proc(Void*, UInt32, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR*, UInt32)
 
@@ -747,7 +759,8 @@ module Win32cr::Networking::Clustering
 
   alias PWORKER_START_ROUTINE = Proc(Win32cr::Networking::Clustering::CLUS_WORKER*, Void*, UInt32)
 
-  alias PCLUSAPI_CLUS_WORKER_CREATE = Proc(Win32cr::Networking::Clustering::CLUS_WORKER*, Win32cr::Networking::Clustering::PWORKER_START_ROUTINE, Void*, UInt32)
+  # Parameter 2 is a `Win32cr::Networking::Clustering::PWORKER_START_ROUTINE`, passed as its `pointer`.
+  alias PCLUSAPI_CLUS_WORKER_CREATE = Proc(Win32cr::Networking::Clustering::CLUS_WORKER*, Void*, Void*, UInt32)
 
   alias PCLUSAPIClusWorkerCheckTerminate = Proc(Win32cr::Networking::Clustering::CLUS_WORKER*, Win32cr::Foundation::BOOL)
 
@@ -767,9 +780,11 @@ module Win32cr::Networking::Clustering
 
   alias PRESUTIL_IS_RESOURCE_CLASS_EQUAL = Proc(Win32cr::Networking::Clustering::CLUS_RESOURCE_CLASS_INFO*, Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Foundation::BOOL)
 
-  alias PRESUTIL_ENUM_RESOURCES = Proc(Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Foundation::PWSTR, Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK, Void*, UInt32)
+  # Parameter 3 is a `Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK`, passed as its `pointer`.
+  alias PRESUTIL_ENUM_RESOURCES = Proc(Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32)
 
-  alias PRESUTIL_ENUM_RESOURCES_EX = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Foundation::PWSTR, Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK_EX, Void*, UInt32)
+  # Parameter 4 is a `Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK_EX`, passed as its `pointer`.
+  alias PRESUTIL_ENUM_RESOURCES_EX = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32)
 
   alias PRESUTIL_GET_RESOURCE_DEPENDENCY = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Networking::Clustering::HRESOURCE)
 
@@ -783,7 +798,8 @@ module Win32cr::Networking::Clustering
 
   alias PRESUTIL_FIND_DEPENDENT_DISK_RESOURCE_DRIVE_LETTER = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Foundation::PWSTR, UInt32*, UInt32)
 
-  alias PRESUTIL_TERMINATE_SERVICE_PROCESS_FROM_RES_DLL = Proc(UInt32, Win32cr::Foundation::BOOL, UInt32*, Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, LibC::IntPtrT, UInt32)
+  # Parameter 4 is a `Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE`, passed as its `pointer`.
+  alias PRESUTIL_TERMINATE_SERVICE_PROCESS_FROM_RES_DLL = Proc(UInt32, Win32cr::Foundation::BOOL, UInt32*, Void*, LibC::IntPtrT, UInt32)
 
   alias PRESUTIL_GET_PROPERTY_FORMATS = Proc(Win32cr::Networking::Clustering::RESUTIL_PROPERTY_ITEM*, Void*, UInt32, UInt32*, UInt32*, UInt32)
 
@@ -801,9 +817,11 @@ module Win32cr::Networking::Clustering
 
   alias PCLUSTER_CLEAR_BACKUP_STATE_FOR_SHARED_VOLUME = Proc(Win32cr::Foundation::PWSTR, UInt32)
 
-  alias PRESUTIL_SET_RESOURCE_SERVICE_START_PARAMETERS_EX = Proc(Win32cr::Foundation::PWSTR, Win32cr::System::Services::SC_HANDLE, Win32cr::System::Services::SC_HANDLE*, UInt32, Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE, LibC::IntPtrT, UInt32)
+  # Parameter 5 is a `Win32cr::Networking::Clustering::PLOG_EVENT_ROUTINE`, passed as its `pointer`.
+  alias PRESUTIL_SET_RESOURCE_SERVICE_START_PARAMETERS_EX = Proc(Win32cr::Foundation::PWSTR, Win32cr::System::Services::SC_HANDLE, Win32cr::System::Services::SC_HANDLE*, UInt32, Void*, LibC::IntPtrT, UInt32)
 
-  alias PRESUTIL_ENUM_RESOURCES_EX2 = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Foundation::PWSTR, Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK_EX, Void*, UInt32, UInt32)
+  # Parameter 4 is a `Win32cr::Networking::Clustering::LPRESOURCE_CALLBACK_EX`, passed as its `pointer`.
+  alias PRESUTIL_ENUM_RESOURCES_EX2 = Proc(Win32cr::Networking::Clustering::HCLUSTER, Win32cr::Networking::Clustering::HRESOURCE, Win32cr::Foundation::PWSTR, Void*, Void*, UInt32, UInt32)
 
   alias PRESUTIL_GET_RESOURCE_DEPENDENCY_EX = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, UInt32, Win32cr::Networking::Clustering::HRESOURCE)
 

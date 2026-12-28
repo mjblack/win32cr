@@ -2932,14 +2932,14 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynInterfacedescriptionSetdescriptiontranslationcallback(iface : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription, translationCallback : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_translation_callback_ptr) : Void
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_interfacedescription_setdescriptiontranslationcallback", Proc(Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription, Void*, Nil)).call(iface, Win32cr::LibCBridge.arg(translationCallback, Pointer(Void)))
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_interfacedescription_setdescriptiontranslationcallback", Proc(Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription, Void*, Nil)).call(iface, Win32cr::LibCBridge.arg(translationCallback, ::Pointer(Void)))
     {% end %}
   end
 
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynInterfacedescriptionGetdescriptiontranslationcallback(iface : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription) : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_translation_callback_ptr
     {% if !flag?(:docs) %}
-    Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_translation_callback_ptr.new(Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_interfacedescription_getdescriptiontranslationcallback", Proc(Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription, Void*)).call(iface), Pointer(Void).null)
+    Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_translation_callback_ptr.new(Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_interfacedescription_getdescriptiontranslationcallback", Proc(Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription, Void*)).call(iface), ::Pointer(Void).null)
     {% end %}
   end
 
@@ -3037,7 +3037,7 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynBusobjectAddmethodhandler(bus : Win32cr::Devices::AllJoyn::Alljoyn_busobject, member : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, handler : Win32cr::Devices::AllJoyn::Alljoyn_messagereceiver_methodhandler_ptr, context : Void*) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busobject_addmethodhandler", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busobject, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(bus, member, Win32cr::LibCBridge.arg(handler, Pointer(Void)), context)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busobject_addmethodhandler", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busobject, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(bus, member, Win32cr::LibCBridge.arg(handler, ::Pointer(Void)), context)
     {% end %}
   end
 
@@ -3198,7 +3198,7 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynProxybusobjectIntrospectremoteobjectasync(proxyObj : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, callback : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject_listener_introspectcb_ptr, context : Void*) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_introspectremoteobjectasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, Win32cr::LibCBridge.arg(callback, Pointer(Void)), context)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_introspectremoteobjectasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), context)
     {% end %}
   end
 
@@ -3212,7 +3212,7 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynProxybusobjectGetpropertyasync(proxyObj : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, iface : Win32cr::Foundation::PSTR, property : Win32cr::Foundation::PSTR, callback : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject_listener_getpropertycb_ptr, timeout : UInt32, context : Void*) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_getpropertyasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Void*, UInt32, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, property, Win32cr::LibCBridge.arg(callback, Pointer(Void)), timeout, context)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_getpropertyasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Void*, UInt32, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, property, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), timeout, context)
     {% end %}
   end
 
@@ -3226,7 +3226,7 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynProxybusobjectGetallpropertiesasync(proxyObj : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, iface : Win32cr::Foundation::PSTR, callback : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject_listener_getallpropertiescb_ptr, timeout : UInt32, context : Void*) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_getallpropertiesasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Void*, UInt32, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, Win32cr::LibCBridge.arg(callback, Pointer(Void)), timeout, context)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_getallpropertiesasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Void*, UInt32, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), timeout, context)
     {% end %}
   end
 
@@ -3240,21 +3240,21 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynProxybusobjectRegisterpropertieschangedlistener(proxyObj : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, iface : Win32cr::Foundation::PSTR, properties : Int8**, numProperties : LibC::UIntPtrT, callback : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject_listener_propertieschanged_ptr, context : Void*) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_registerpropertieschangedlistener", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Int8**, LibC::UIntPtrT, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, properties, numProperties, Win32cr::LibCBridge.arg(callback, Pointer(Void)), context)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_registerpropertieschangedlistener", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Int8**, LibC::UIntPtrT, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, properties, numProperties, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), context)
     {% end %}
   end
 
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynProxybusobjectUnregisterpropertieschangedlistener(proxyObj : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, iface : Win32cr::Foundation::PSTR, callback : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject_listener_propertieschanged_ptr) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_unregisterpropertieschangedlistener", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, Win32cr::LibCBridge.arg(callback, Pointer(Void)))
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_unregisterpropertieschangedlistener", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)))
     {% end %}
   end
 
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynProxybusobjectSetpropertyasync(proxyObj : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, iface : Win32cr::Foundation::PSTR, property : Win32cr::Foundation::PSTR, value : Win32cr::Devices::AllJoyn::Alljoyn_msgarg, callback : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject_listener_setpropertycb_ptr, timeout : UInt32, context : Void*) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_setpropertyasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::Alljoyn_msgarg, Void*, UInt32, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, property, value, Win32cr::LibCBridge.arg(callback, Pointer(Void)), timeout, context)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_setpropertyasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::Alljoyn_msgarg, Void*, UInt32, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, iface, property, value, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), timeout, context)
     {% end %}
   end
 
@@ -3289,14 +3289,14 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynProxybusobjectMethodcallasync(proxyObj : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, ifaceName : Win32cr::Foundation::PSTR, methodName : Win32cr::Foundation::PSTR, replyFunc : Win32cr::Devices::AllJoyn::Alljoyn_messagereceiver_replyhandler_ptr, args : Win32cr::Devices::AllJoyn::Alljoyn_msgarg, numArgs : LibC::UIntPtrT, context : Void*, timeout : UInt32, flags : UInt8) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_methodcallasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Void*, Win32cr::Devices::AllJoyn::Alljoyn_msgarg, LibC::UIntPtrT, Void*, UInt32, UInt8, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, ifaceName, methodName, Win32cr::LibCBridge.arg(replyFunc, Pointer(Void)), args, numArgs, context, timeout, flags)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_methodcallasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Foundation::PSTR, Win32cr::Foundation::PSTR, Void*, Win32cr::Devices::AllJoyn::Alljoyn_msgarg, LibC::UIntPtrT, Void*, UInt32, UInt8, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, ifaceName, methodName, Win32cr::LibCBridge.arg(replyFunc, ::Pointer(Void)), args, numArgs, context, timeout, flags)
     {% end %}
   end
 
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynProxybusobjectMethodcallasyncMember(proxyObj : Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, method : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, replyFunc : Win32cr::Devices::AllJoyn::Alljoyn_messagereceiver_replyhandler_ptr, args : Win32cr::Devices::AllJoyn::Alljoyn_msgarg, numArgs : LibC::UIntPtrT, context : Void*, timeout : UInt32, flags : UInt8) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_methodcallasync_member", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Void*, Win32cr::Devices::AllJoyn::Alljoyn_msgarg, LibC::UIntPtrT, Void*, UInt32, UInt8, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, method, Win32cr::LibCBridge.arg(replyFunc, Pointer(Void)), args, numArgs, context, timeout, flags)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_proxybusobject_methodcallasync_member", Proc(Win32cr::Devices::AllJoyn::Alljoyn_proxybusobject, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Void*, Win32cr::Devices::AllJoyn::Alljoyn_msgarg, LibC::UIntPtrT, Void*, UInt32, UInt8, Win32cr::Devices::AllJoyn::QStatus)).call(proxyObj, method, Win32cr::LibCBridge.arg(replyFunc, ::Pointer(Void)), args, numArgs, context, timeout, flags)
     {% end %}
   end
 
@@ -3611,7 +3611,7 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynBusattachmentJoinsessionasync(bus : Win32cr::Devices::AllJoyn::Alljoyn_busattachment, sessionHost : Win32cr::Foundation::PSTR, sessionPort : UInt16, listener : Win32cr::Devices::AllJoyn::Alljoyn_sessionlistener, opts : Win32cr::Devices::AllJoyn::Alljoyn_sessionopts, callback : Win32cr::Devices::AllJoyn::Alljoyn_busattachment_joinsessioncb_ptr, context : Void*) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_joinsessionasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Win32cr::Foundation::PSTR, UInt16, Win32cr::Devices::AllJoyn::Alljoyn_sessionlistener, Win32cr::Devices::AllJoyn::Alljoyn_sessionopts, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(bus, sessionHost, sessionPort, listener, opts, Win32cr::LibCBridge.arg(callback, Pointer(Void)), context)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_joinsessionasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Win32cr::Foundation::PSTR, UInt16, Win32cr::Devices::AllJoyn::Alljoyn_sessionlistener, Win32cr::Devices::AllJoyn::Alljoyn_sessionopts, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(bus, sessionHost, sessionPort, listener, opts, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), context)
     {% end %}
   end
 
@@ -3772,28 +3772,28 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynBusattachmentRegistersignalhandler(bus : Win32cr::Devices::AllJoyn::Alljoyn_busattachment, signal_handler : Win32cr::Devices::AllJoyn::Alljoyn_messagereceiver_signalhandler_ptr, member : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, srcPath : Win32cr::Foundation::PSTR) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_registersignalhandler", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Void*, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::QStatus)).call(bus, Win32cr::LibCBridge.arg(signal_handler, Pointer(Void)), member, srcPath)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_registersignalhandler", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Void*, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::QStatus)).call(bus, Win32cr::LibCBridge.arg(signal_handler, ::Pointer(Void)), member, srcPath)
     {% end %}
   end
 
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynBusattachmentRegistersignalhandlerwithrule(bus : Win32cr::Devices::AllJoyn::Alljoyn_busattachment, signal_handler : Win32cr::Devices::AllJoyn::Alljoyn_messagereceiver_signalhandler_ptr, member : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, matchRule : Win32cr::Foundation::PSTR) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_registersignalhandlerwithrule", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Void*, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::QStatus)).call(bus, Win32cr::LibCBridge.arg(signal_handler, Pointer(Void)), member, matchRule)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_registersignalhandlerwithrule", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Void*, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::QStatus)).call(bus, Win32cr::LibCBridge.arg(signal_handler, ::Pointer(Void)), member, matchRule)
     {% end %}
   end
 
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynBusattachmentUnregistersignalhandler(bus : Win32cr::Devices::AllJoyn::Alljoyn_busattachment, signal_handler : Win32cr::Devices::AllJoyn::Alljoyn_messagereceiver_signalhandler_ptr, member : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, srcPath : Win32cr::Foundation::PSTR) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_unregistersignalhandler", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Void*, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::QStatus)).call(bus, Win32cr::LibCBridge.arg(signal_handler, Pointer(Void)), member, srcPath)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_unregistersignalhandler", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Void*, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::QStatus)).call(bus, Win32cr::LibCBridge.arg(signal_handler, ::Pointer(Void)), member, srcPath)
     {% end %}
   end
 
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynBusattachmentUnregistersignalhandlerwithrule(bus : Win32cr::Devices::AllJoyn::Alljoyn_busattachment, signal_handler : Win32cr::Devices::AllJoyn::Alljoyn_messagereceiver_signalhandler_ptr, member : Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, matchRule : Win32cr::Foundation::PSTR) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_unregistersignalhandlerwithrule", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Void*, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::QStatus)).call(bus, Win32cr::LibCBridge.arg(signal_handler, Pointer(Void)), member, matchRule)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_unregistersignalhandlerwithrule", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, Void*, Win32cr::Devices::AllJoyn::Alljoyn_interfacedescription_member, Win32cr::Foundation::PSTR, Win32cr::Devices::AllJoyn::QStatus)).call(bus, Win32cr::LibCBridge.arg(signal_handler, ::Pointer(Void)), member, matchRule)
     {% end %}
   end
 
@@ -3912,7 +3912,7 @@ module Win32cr::Devices::AllJoyn
   # Loaded from `msajapi.dll` at runtime: there is no import library for it.
   def alljoynBusattachmentSetlinktimeoutasync(bus : Win32cr::Devices::AllJoyn::Alljoyn_busattachment, sessionid : UInt32, linkTimeout : UInt32, callback : Win32cr::Devices::AllJoyn::Alljoyn_busattachment_setlinktimeoutcb_ptr, context : Void*) : Win32cr::Devices::AllJoyn::QStatus
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_setlinktimeoutasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, UInt32, UInt32, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(bus, sessionid, linkTimeout, Win32cr::LibCBridge.arg(callback, Pointer(Void)), context)
+    Win32cr::LibCBridge.proc("msajapi.dll", "alljoyn_busattachment_setlinktimeoutasync", Proc(Win32cr::Devices::AllJoyn::Alljoyn_busattachment, UInt32, UInt32, Void*, Void*, Win32cr::Devices::AllJoyn::QStatus)).call(bus, sessionid, linkTimeout, Win32cr::LibCBridge.arg(callback, ::Pointer(Void)), context)
     {% end %}
   end
 

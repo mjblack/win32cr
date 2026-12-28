@@ -81,7 +81,7 @@ module Win32cr::System::ApplicationVerifier
   # Loaded from `verifier.dll` at runtime: there is no import library for it.
   def verifierEnumerateResource(process : Win32cr::Foundation::HANDLE, flags : Win32cr::System::ApplicationVerifier::VERIFIER_ENUM_RESOURCE_FLAGS, resource_type : Win32cr::System::ApplicationVerifier::Eavrfresourcetypes, resource_callback : Win32cr::System::ApplicationVerifier::AVRF_RESOURCE_ENUMERATE_CALLBACK, enumeration_context : Void*) : UInt32
     {% if !flag?(:docs) %}
-    Win32cr::LibCBridge.proc("verifier.dll", "VerifierEnumerateResource", Proc(Win32cr::Foundation::HANDLE, Win32cr::System::ApplicationVerifier::VERIFIER_ENUM_RESOURCE_FLAGS, Win32cr::System::ApplicationVerifier::Eavrfresourcetypes, Void*, Void*, UInt32)).call(process, flags, resource_type, Win32cr::LibCBridge.arg(resource_callback, Pointer(Void)), enumeration_context)
+    Win32cr::LibCBridge.proc("verifier.dll", "VerifierEnumerateResource", Proc(Win32cr::Foundation::HANDLE, Win32cr::System::ApplicationVerifier::VERIFIER_ENUM_RESOURCE_FLAGS, Win32cr::System::ApplicationVerifier::Eavrfresourcetypes, Void*, Void*, UInt32)).call(process, flags, resource_type, Win32cr::LibCBridge.arg(resource_callback, ::Pointer(Void)), enumeration_context)
     {% end %}
   end
 

@@ -28,9 +28,11 @@ module Win32cr::Devices::Fax
 
   alias PFAX_RECIPIENT_CALLBACKW = Proc(Win32cr::Foundation::HANDLE, UInt32, Void*, Win32cr::Devices::Fax::FAX_JOB_PARAMW*, Win32cr::Devices::Fax::FAX_COVERPAGE_INFOW*, Win32cr::Foundation::BOOL)
 
-  alias PFAXSENDDOCUMENTFORBROADCASTA = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PSTR, UInt32*, Win32cr::Devices::Fax::PFAX_RECIPIENT_CALLBACKA, Void*, Win32cr::Foundation::BOOL)
+  # Parameter 4 is a `Win32cr::Devices::Fax::PFAX_RECIPIENT_CALLBACKA`, passed as its `pointer`.
+  alias PFAXSENDDOCUMENTFORBROADCASTA = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PSTR, UInt32*, Void*, Void*, Win32cr::Foundation::BOOL)
 
-  alias PFAXSENDDOCUMENTFORBROADCASTW = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, UInt32*, Win32cr::Devices::Fax::PFAX_RECIPIENT_CALLBACKW, Void*, Win32cr::Foundation::BOOL)
+  # Parameter 4 is a `Win32cr::Devices::Fax::PFAX_RECIPIENT_CALLBACKW`, passed as its `pointer`.
+  alias PFAXSENDDOCUMENTFORBROADCASTW = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, UInt32*, Void*, Void*, Win32cr::Foundation::BOOL)
 
   alias PFAXENUMJOBSA = Proc(Win32cr::Foundation::HANDLE, Win32cr::Devices::Fax::FAX_JOB_ENTRYA**, UInt32*, Win32cr::Foundation::BOOL)
 
@@ -122,7 +124,8 @@ module Win32cr::Devices::Fax
 
   alias PFAX_ROUTING_INSTALLATION_CALLBACKW = Proc(Win32cr::Foundation::HANDLE, Void*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::BOOL)
 
-  alias PFAXREGISTERROUTINGEXTENSIONW = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Devices::Fax::PFAX_ROUTING_INSTALLATION_CALLBACKW, Void*, Win32cr::Foundation::BOOL)
+  # Parameter 5 is a `Win32cr::Devices::Fax::PFAX_ROUTING_INSTALLATION_CALLBACKW`, passed as its `pointer`.
+  alias PFAXREGISTERROUTINGEXTENSIONW = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Void*, Win32cr::Foundation::BOOL)
 
   alias PFAXACCESSCHECK = Proc(Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::BOOL)
 
@@ -160,7 +163,8 @@ module Win32cr::Devices::Fax
 
   alias PFAXROUTEENUMFILE = Proc(UInt32, LibC::GUID*, LibC::GUID*, Win32cr::Foundation::PWSTR, Void*, Win32cr::Foundation::BOOL)
 
-  alias PFAXROUTEENUMFILES = Proc(UInt32, LibC::GUID*, Win32cr::Devices::Fax::PFAXROUTEENUMFILE, Void*, Win32cr::Foundation::BOOL)
+  # Parameter 3 is a `Win32cr::Devices::Fax::PFAXROUTEENUMFILE`, passed as its `pointer`.
+  alias PFAXROUTEENUMFILES = Proc(UInt32, LibC::GUID*, Void*, Void*, Win32cr::Foundation::BOOL)
 
   alias PFAXROUTEMODIFYROUTINGDATA = Proc(UInt32, Win32cr::Foundation::PWSTR, UInt8*, UInt32, Win32cr::Foundation::BOOL)
 
@@ -188,7 +192,12 @@ module Win32cr::Devices::Fax
 
   alias PFAX_EXT_FREE_BUFFER = Proc(Void*, Nil)
 
-  alias PFAX_EXT_INITIALIZE_CONFIG = Proc(Win32cr::Devices::Fax::PFAX_EXT_GET_DATA, Win32cr::Devices::Fax::PFAX_EXT_SET_DATA, Win32cr::Devices::Fax::PFAX_EXT_REGISTER_FOR_EVENTS, Win32cr::Devices::Fax::PFAX_EXT_UNREGISTER_FOR_EVENTS, Win32cr::Devices::Fax::PFAX_EXT_FREE_BUFFER, Win32cr::Foundation::HRESULT)
+  # Parameter 1 is a `Win32cr::Devices::Fax::PFAX_EXT_GET_DATA`, passed as its `pointer`.
+  # Parameter 2 is a `Win32cr::Devices::Fax::PFAX_EXT_SET_DATA`, passed as its `pointer`.
+  # Parameter 3 is a `Win32cr::Devices::Fax::PFAX_EXT_REGISTER_FOR_EVENTS`, passed as its `pointer`.
+  # Parameter 4 is a `Win32cr::Devices::Fax::PFAX_EXT_UNREGISTER_FOR_EVENTS`, passed as its `pointer`.
+  # Parameter 5 is a `Win32cr::Devices::Fax::PFAX_EXT_FREE_BUFFER`, passed as its `pointer`.
+  alias PFAX_EXT_INITIALIZE_CONFIG = Proc(Void*, Void*, Void*, Void*, Void*, Win32cr::Foundation::HRESULT)
 
   Prv_default_prefetch_size = 100_u32
   FS_INITIALIZING = 536870912_u32

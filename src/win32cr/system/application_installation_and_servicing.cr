@@ -3,6 +3,7 @@ require "./com.cr"
 require "./../security/cryptography.cr"
 require "./windows_programming.cr"
 require "./registry.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::System::ApplicationInstallationAndServicing
   extend self
@@ -2016,8 +2017,8 @@ module Win32cr::System::ApplicationInstallationAndServicing
     getter open_cub : Proc(IValidate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
     getter close_database : Proc(IValidate*, Win32cr::Foundation::HRESULT)
     getter close_cub : Proc(IValidate*, Win32cr::Foundation::HRESULT)
-    getter set_display : Proc(IValidate*, Win32cr::System::ApplicationInstallationAndServicing::LPDISPLAYVAL, Void*, Win32cr::Foundation::HRESULT)
-    getter set_status : Proc(IValidate*, Win32cr::System::ApplicationInstallationAndServicing::LPEVALCOMCALLBACK, Void*, Win32cr::Foundation::HRESULT)
+    getter set_display : Proc(IValidate*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter set_status : Proc(IValidate*, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter validate : Proc(IValidate*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @open_database, @open_cub, @close_database, @close_cub, @set_display, @set_status, @validate)
     end
@@ -2051,10 +2052,10 @@ module Win32cr::System::ApplicationInstallationAndServicing
       @lpVtbl.try &.value.close_cub.call(this)
     end
     def set_display(this : IValidate*, pDisplayFunction : Win32cr::System::ApplicationInstallationAndServicing::LPDISPLAYVAL, pContext : Void*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.set_display.call(this, pDisplayFunction, pContext)
+      @lpVtbl.try &.value.set_display.call(this, Win32cr::LibCBridge.arg(pDisplayFunction, ::Pointer(Void)), pContext)
     end
     def set_status(this : IValidate*, pStatusFunction : Win32cr::System::ApplicationInstallationAndServicing::LPEVALCOMCALLBACK, pContext : Void*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.set_status.call(this, pStatusFunction, pContext)
+      @lpVtbl.try &.value.set_status.call(this, Win32cr::LibCBridge.arg(pStatusFunction, ::Pointer(Void)), pContext)
     end
     def validate(this : IValidate*, wzICEs : Win32cr::Foundation::PWSTR) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.validate.call(this, wzICEs)

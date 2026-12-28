@@ -10,7 +10,8 @@ module Win32cr::System::Js
 
   alias JsBackgroundWorkItemCallback = Proc(Void*, Nil)
 
-  alias JsThreadServiceCallback = Proc(Win32cr::System::Js::JsBackgroundWorkItemCallback, Void*, Bool)
+  # Parameter 1 is a `Win32cr::System::Js::JsBackgroundWorkItemCallback`, passed as its `pointer`.
+  alias JsThreadServiceCallback = Proc(Void*, Void*, Bool)
 
   alias JsFinalizeCallback = Proc(Void*, Nil)
 

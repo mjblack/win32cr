@@ -1,6 +1,7 @@
 require "./../foundation.cr"
 require "./gdi.cr"
 require "./../system/com.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::DirectDraw
   extend self
@@ -16,9 +17,11 @@ module Win32cr::Graphics::DirectDraw
 
   alias LPDDENUMCALLBACKEXW = Proc(LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Foundation::PWSTR, Void*, Win32cr::Graphics::Gdi::HMONITOR, Win32cr::Foundation::BOOL)
 
-  alias LPDIRECTDRAWENUMERATEEXA = Proc(Win32cr::Graphics::DirectDraw::LPDDENUMCALLBACKEXA, Void*, UInt32, Win32cr::Foundation::HRESULT)
+  # Parameter 1 is a `Win32cr::Graphics::DirectDraw::LPDDENUMCALLBACKEXA`, passed as its `pointer`.
+  alias LPDIRECTDRAWENUMERATEEXA = Proc(Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
 
-  alias LPDIRECTDRAWENUMERATEEXW = Proc(Win32cr::Graphics::DirectDraw::LPDDENUMCALLBACKEXW, Void*, UInt32, Win32cr::Foundation::HRESULT)
+  # Parameter 1 is a `Win32cr::Graphics::DirectDraw::LPDDENUMCALLBACKEXW`, passed as its `pointer`.
+  alias LPDIRECTDRAWENUMERATEEXW = Proc(Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
 
   alias LPDDENUMMODESCALLBACK = Proc(Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Foundation::HRESULT)
 
@@ -5557,8 +5560,8 @@ module Win32cr::Graphics::DirectDraw
     getter create_palette : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT)
     getter create_surface : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
     getter duplicate_surface : Proc(IDirectDraw*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter enum_display_modes : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK, Win32cr::Foundation::HRESULT)
-    getter enum_surfaces : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_display_modes : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_surfaces : Proc(IDirectDraw*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip_to_gdi_surface : Proc(IDirectDraw*, Win32cr::Foundation::HRESULT)
     getter get_caps : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
     getter get_display_mode : Proc(IDirectDraw*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
@@ -5607,10 +5610,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.duplicate_surface.call(this, param0, param1)
     end
     def enum_display_modes(this : IDirectDraw*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_display_modes.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_display_modes.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def enum_surfaces(this : IDirectDraw*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_surfaces.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_surfaces.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def flip_to_gdi_surface(this : IDirectDraw*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip_to_gdi_surface.call(this)
@@ -5664,8 +5667,8 @@ module Win32cr::Graphics::DirectDraw
     getter create_palette : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT)
     getter create_surface : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
     getter duplicate_surface : Proc(IDirectDraw2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter enum_display_modes : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK, Win32cr::Foundation::HRESULT)
-    getter enum_surfaces : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_display_modes : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_surfaces : Proc(IDirectDraw2*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip_to_gdi_surface : Proc(IDirectDraw2*, Win32cr::Foundation::HRESULT)
     getter get_caps : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
     getter get_display_mode : Proc(IDirectDraw2*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, Win32cr::Foundation::HRESULT)
@@ -5715,10 +5718,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.duplicate_surface.call(this, param0, param1)
     end
     def enum_display_modes(this : IDirectDraw2*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_display_modes.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_display_modes.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def enum_surfaces(this : IDirectDraw2*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDSURFACEDESC*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_surfaces.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_surfaces.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def flip_to_gdi_surface(this : IDirectDraw2*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip_to_gdi_surface.call(this)
@@ -5775,8 +5778,8 @@ module Win32cr::Graphics::DirectDraw
     getter create_palette : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT)
     getter create_surface : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void**, Void*, Win32cr::Foundation::HRESULT)
     getter duplicate_surface : Proc(IDirectDraw4*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter enum_display_modes : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK2, Win32cr::Foundation::HRESULT)
-    getter enum_surfaces : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT)
+    getter enum_display_modes : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_surfaces : Proc(IDirectDraw4*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip_to_gdi_surface : Proc(IDirectDraw4*, Win32cr::Foundation::HRESULT)
     getter get_caps : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
     getter get_display_mode : Proc(IDirectDraw4*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT)
@@ -5830,10 +5833,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.duplicate_surface.call(this, param0, param1)
     end
     def enum_display_modes(this : IDirectDraw4*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK2) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_display_modes.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_display_modes.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def enum_surfaces(this : IDirectDraw4*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_surfaces.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_surfaces.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def flip_to_gdi_surface(this : IDirectDraw4*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip_to_gdi_surface.call(this)
@@ -5902,8 +5905,8 @@ module Win32cr::Graphics::DirectDraw
     getter create_palette : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::Gdi::PALETTEENTRY*, Void**, Void*, Win32cr::Foundation::HRESULT)
     getter create_surface : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void**, Void*, Win32cr::Foundation::HRESULT)
     getter duplicate_surface : Proc(IDirectDraw7*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter enum_display_modes : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK2, Win32cr::Foundation::HRESULT)
-    getter enum_surfaces : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT)
+    getter enum_display_modes : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_surfaces : Proc(IDirectDraw7*, UInt32, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip_to_gdi_surface : Proc(IDirectDraw7*, Win32cr::Foundation::HRESULT)
     getter get_caps : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Graphics::DirectDraw::DDCAPS_DX7*, Win32cr::Foundation::HRESULT)
     getter get_display_mode : Proc(IDirectDraw7*, Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, Win32cr::Foundation::HRESULT)
@@ -5959,10 +5962,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.duplicate_surface.call(this, param0, param1)
     end
     def enum_display_modes(this : IDirectDraw7*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMMODESCALLBACK2) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_display_modes.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_display_modes.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def enum_surfaces(this : IDirectDraw7*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDSURFACEDESC2*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_surfaces.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_surfaces.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def flip_to_gdi_surface(this : IDirectDraw7*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip_to_gdi_surface.call(this)
@@ -6132,8 +6135,8 @@ module Win32cr::Graphics::DirectDraw
     getter blt_batch : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter blt_fast : Proc(IDirectDrawSurface*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
     getter delete_attached_surface : Proc(IDirectDrawSurface*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_attached_surfaces : Proc(IDirectDrawSurface*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
-    getter enum_overlay_z_orders : Proc(IDirectDrawSurface*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip : Proc(IDirectDrawSurface*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_attached_surface : Proc(IDirectDrawSurface*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT)
     getter get_blt_status : Proc(IDirectDrawSurface*, UInt32, Win32cr::Foundation::HRESULT)
@@ -6197,10 +6200,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.delete_attached_surface.call(this, param0, param1)
     end
     def enum_attached_surfaces(this : IDirectDrawSurface*, param0 : Void*, param1 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, param1)
+      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)))
     end
     def enum_overlay_z_orders(this : IDirectDrawSurface*, param0 : UInt32, param1 : Void*, param2 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, Win32cr::LibCBridge.arg(param2, ::Pointer(Void)))
     end
     def flip(this : IDirectDrawSurface*, param0 : Void*, param1 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip.call(this, param0, param1)
@@ -6291,8 +6294,8 @@ module Win32cr::Graphics::DirectDraw
     getter blt_batch : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter blt_fast : Proc(IDirectDrawSurface2*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
     getter delete_attached_surface : Proc(IDirectDrawSurface2*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_attached_surfaces : Proc(IDirectDrawSurface2*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
-    getter enum_overlay_z_orders : Proc(IDirectDrawSurface2*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface2*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface2*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip : Proc(IDirectDrawSurface2*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_attached_surface : Proc(IDirectDrawSurface2*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT)
     getter get_blt_status : Proc(IDirectDrawSurface2*, UInt32, Win32cr::Foundation::HRESULT)
@@ -6359,10 +6362,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.delete_attached_surface.call(this, param0, param1)
     end
     def enum_attached_surfaces(this : IDirectDrawSurface2*, param0 : Void*, param1 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, param1)
+      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)))
     end
     def enum_overlay_z_orders(this : IDirectDrawSurface2*, param0 : UInt32, param1 : Void*, param2 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, Win32cr::LibCBridge.arg(param2, ::Pointer(Void)))
     end
     def flip(this : IDirectDrawSurface2*, param0 : Void*, param1 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip.call(this, param0, param1)
@@ -6462,8 +6465,8 @@ module Win32cr::Graphics::DirectDraw
     getter blt_batch : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter blt_fast : Proc(IDirectDrawSurface3*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
     getter delete_attached_surface : Proc(IDirectDrawSurface3*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_attached_surfaces : Proc(IDirectDrawSurface3*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
-    getter enum_overlay_z_orders : Proc(IDirectDrawSurface3*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface3*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface3*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip : Proc(IDirectDrawSurface3*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_attached_surface : Proc(IDirectDrawSurface3*, Win32cr::Graphics::DirectDraw::DDSCAPS*, Void**, Win32cr::Foundation::HRESULT)
     getter get_blt_status : Proc(IDirectDrawSurface3*, UInt32, Win32cr::Foundation::HRESULT)
@@ -6531,10 +6534,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.delete_attached_surface.call(this, param0, param1)
     end
     def enum_attached_surfaces(this : IDirectDrawSurface3*, param0 : Void*, param1 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, param1)
+      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)))
     end
     def enum_overlay_z_orders(this : IDirectDrawSurface3*, param0 : UInt32, param1 : Void*, param2 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, Win32cr::LibCBridge.arg(param2, ::Pointer(Void)))
     end
     def flip(this : IDirectDrawSurface3*, param0 : Void*, param1 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip.call(this, param0, param1)
@@ -6637,8 +6640,8 @@ module Win32cr::Graphics::DirectDraw
     getter blt_batch : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter blt_fast : Proc(IDirectDrawSurface4*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
     getter delete_attached_surface : Proc(IDirectDrawSurface4*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_attached_surfaces : Proc(IDirectDrawSurface4*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT)
-    getter enum_overlay_z_orders : Proc(IDirectDrawSurface4*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface4*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface4*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip : Proc(IDirectDrawSurface4*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_attached_surface : Proc(IDirectDrawSurface4*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Void**, Win32cr::Foundation::HRESULT)
     getter get_blt_status : Proc(IDirectDrawSurface4*, UInt32, Win32cr::Foundation::HRESULT)
@@ -6711,10 +6714,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.delete_attached_surface.call(this, param0, param1)
     end
     def enum_attached_surfaces(this : IDirectDrawSurface4*, param0 : Void*, param1 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, param1)
+      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)))
     end
     def enum_overlay_z_orders(this : IDirectDrawSurface4*, param0 : UInt32, param1 : Void*, param2 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK2) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, Win32cr::LibCBridge.arg(param2, ::Pointer(Void)))
     end
     def flip(this : IDirectDrawSurface4*, param0 : Void*, param1 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip.call(this, param0, param1)
@@ -6832,8 +6835,8 @@ module Win32cr::Graphics::DirectDraw
     getter blt_batch : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDBLTBATCH*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter blt_fast : Proc(IDirectDrawSurface7*, UInt32, UInt32, Void*, Win32cr::Foundation::RECT*, UInt32, Win32cr::Foundation::HRESULT)
     getter delete_attached_surface : Proc(IDirectDrawSurface7*, UInt32, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_attached_surfaces : Proc(IDirectDrawSurface7*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT)
-    getter enum_overlay_z_orders : Proc(IDirectDrawSurface7*, UInt32, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7, Win32cr::Foundation::HRESULT)
+    getter enum_attached_surfaces : Proc(IDirectDrawSurface7*, Void*, Void*, Win32cr::Foundation::HRESULT)
+    getter enum_overlay_z_orders : Proc(IDirectDrawSurface7*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter flip : Proc(IDirectDrawSurface7*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_attached_surface : Proc(IDirectDrawSurface7*, Win32cr::Graphics::DirectDraw::DDSCAPS2*, Void**, Win32cr::Foundation::HRESULT)
     getter get_blt_status : Proc(IDirectDrawSurface7*, UInt32, Win32cr::Foundation::HRESULT)
@@ -6910,10 +6913,10 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.delete_attached_surface.call(this, param0, param1)
     end
     def enum_attached_surfaces(this : IDirectDrawSurface7*, param0 : Void*, param1 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, param1)
+      @lpVtbl.try &.value.enum_attached_surfaces.call(this, param0, Win32cr::LibCBridge.arg(param1, ::Pointer(Void)))
     end
     def enum_overlay_z_orders(this : IDirectDrawSurface7*, param0 : UInt32, param1 : Void*, param2 : Win32cr::Graphics::DirectDraw::LPDDENUMSURFACESCALLBACK7) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, param2)
+      @lpVtbl.try &.value.enum_overlay_z_orders.call(this, param0, param1, Win32cr::LibCBridge.arg(param2, ::Pointer(Void)))
     end
     def flip(this : IDirectDrawSurface7*, param0 : Void*, param1 : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.flip.call(this, param0, param1)
@@ -7108,7 +7111,7 @@ module Win32cr::Graphics::DirectDraw
     getter add_ref : Proc(IDDVideoPortContainer*, UInt32)
     getter release : Proc(IDDVideoPortContainer*, UInt32)
     getter create_video_port : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTDESC*, Void**, Void*, Win32cr::Foundation::HRESULT)
-    getter enum_video_ports : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCAPS*, Void*, Win32cr::Graphics::DirectDraw::LPDDENUMVIDEOCALLBACK, Win32cr::Foundation::HRESULT)
+    getter enum_video_ports : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCAPS*, Void*, Void*, Win32cr::Foundation::HRESULT)
     getter get_video_port_connect_info : Proc(IDDVideoPortContainer*, UInt32, UInt32*, Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*, Win32cr::Foundation::HRESULT)
     getter query_video_port_status : Proc(IDDVideoPortContainer*, UInt32, Win32cr::Graphics::DirectDraw::DDVIDEOPORTSTATUS*, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @create_video_port, @enum_video_ports, @get_video_port_connect_info, @query_video_port_status)
@@ -7134,7 +7137,7 @@ module Win32cr::Graphics::DirectDraw
       @lpVtbl.try &.value.create_video_port.call(this, param0, param1, param2, param3)
     end
     def enum_video_ports(this : IDDVideoPortContainer*, param0 : UInt32, param1 : Win32cr::Graphics::DirectDraw::DDVIDEOPORTCAPS*, param2 : Void*, param3 : Win32cr::Graphics::DirectDraw::LPDDENUMVIDEOCALLBACK) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.enum_video_ports.call(this, param0, param1, param2, param3)
+      @lpVtbl.try &.value.enum_video_ports.call(this, param0, param1, param2, Win32cr::LibCBridge.arg(param3, ::Pointer(Void)))
     end
     def get_video_port_connect_info(this : IDDVideoPortContainer*, param0 : UInt32, pcInfo : UInt32*, param2 : Win32cr::Graphics::DirectDraw::DDVIDEOPORTCONNECT*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.get_video_port_connect_info.call(this, param0, pcInfo, param2)

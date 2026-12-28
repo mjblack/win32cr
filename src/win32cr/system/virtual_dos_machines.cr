@@ -50,19 +50,26 @@ module Win32cr::System::VirtualDosMachines
 
   alias VDMGETMODULESELECTORPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, UInt32, Win32cr::Foundation::PSTR, UInt16*, Win32cr::Foundation::BOOL)
 
-  alias VDMMODULEFIRSTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::MODULEENTRY*, Win32cr::System::VirtualDosMachines::DEBUGEVENTPROC, Void*, Win32cr::Foundation::BOOL)
+  # Parameter 4 is a `Win32cr::System::VirtualDosMachines::DEBUGEVENTPROC`, passed as its `pointer`.
+  alias VDMMODULEFIRSTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::MODULEENTRY*, Void*, Void*, Win32cr::Foundation::BOOL)
 
-  alias VDMMODULENEXTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::MODULEENTRY*, Win32cr::System::VirtualDosMachines::DEBUGEVENTPROC, Void*, Win32cr::Foundation::BOOL)
+  # Parameter 4 is a `Win32cr::System::VirtualDosMachines::DEBUGEVENTPROC`, passed as its `pointer`.
+  alias VDMMODULENEXTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::MODULEENTRY*, Void*, Void*, Win32cr::Foundation::BOOL)
 
-  alias VDMGLOBALFIRSTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::GLOBALENTRY*, UInt16, Win32cr::System::VirtualDosMachines::DEBUGEVENTPROC, Void*, Win32cr::Foundation::BOOL)
+  # Parameter 5 is a `Win32cr::System::VirtualDosMachines::DEBUGEVENTPROC`, passed as its `pointer`.
+  alias VDMGLOBALFIRSTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::GLOBALENTRY*, UInt16, Void*, Void*, Win32cr::Foundation::BOOL)
 
-  alias VDMGLOBALNEXTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::GLOBALENTRY*, UInt16, Win32cr::System::VirtualDosMachines::DEBUGEVENTPROC, Void*, Win32cr::Foundation::BOOL)
+  # Parameter 5 is a `Win32cr::System::VirtualDosMachines::DEBUGEVENTPROC`, passed as its `pointer`.
+  alias VDMGLOBALNEXTPROC = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::System::VirtualDosMachines::GLOBALENTRY*, UInt16, Void*, Void*, Win32cr::Foundation::BOOL)
 
-  alias VDMENUMPROCESSWOWPROC = Proc(Win32cr::System::VirtualDosMachines::PROCESSENUMPROC, Win32cr::Foundation::LPARAM, Int32)
+  # Parameter 1 is a `Win32cr::System::VirtualDosMachines::PROCESSENUMPROC`, passed as its `pointer`.
+  alias VDMENUMPROCESSWOWPROC = Proc(Void*, Win32cr::Foundation::LPARAM, Int32)
 
-  alias VDMENUMTASKWOWPROC = Proc(UInt32, Win32cr::System::VirtualDosMachines::TASKENUMPROC, Win32cr::Foundation::LPARAM, Int32)
+  # Parameter 2 is a `Win32cr::System::VirtualDosMachines::TASKENUMPROC`, passed as its `pointer`.
+  alias VDMENUMTASKWOWPROC = Proc(UInt32, Void*, Win32cr::Foundation::LPARAM, Int32)
 
-  alias VDMENUMTASKWOWEXPROC = Proc(UInt32, Win32cr::System::VirtualDosMachines::TASKENUMPROCEX, Win32cr::Foundation::LPARAM, Int32)
+  # Parameter 2 is a `Win32cr::System::VirtualDosMachines::TASKENUMPROCEX`, passed as its `pointer`.
+  alias VDMENUMTASKWOWEXPROC = Proc(UInt32, Void*, Win32cr::Foundation::LPARAM, Int32)
 
   alias VDMTERMINATETASKINWOWPROC = Proc(UInt32, UInt16, Win32cr::Foundation::BOOL)
 

@@ -5,6 +5,7 @@ require "./../system/com/structured_storage.cr"
 require "./gdi.cr"
 require "./../ui/windows_and_messaging.cr"
 require "./dxgi/common.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Imaging
   extend self
@@ -2489,7 +2490,7 @@ module Win32cr::Graphics::Imaging
     getter query_interface : Proc(IWICBitmapCodecProgressNotification*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter add_ref : Proc(IWICBitmapCodecProgressNotification*, UInt32)
     getter release : Proc(IWICBitmapCodecProgressNotification*, UInt32)
-    getter register_progress_notification : Proc(IWICBitmapCodecProgressNotification*, Win32cr::Graphics::Imaging::PFNProgressNotification, Void*, UInt32, Win32cr::Foundation::HRESULT)
+    getter register_progress_notification : Proc(IWICBitmapCodecProgressNotification*, Void*, Void*, UInt32, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @register_progress_notification)
     end
   end
@@ -2510,7 +2511,7 @@ module Win32cr::Graphics::Imaging
       @lpVtbl.try &.value.release.call(this)
     end
     def register_progress_notification(this : IWICBitmapCodecProgressNotification*, pfnProgressNotification : Win32cr::Graphics::Imaging::PFNProgressNotification, pvData : Void*, dwProgressFlags : UInt32) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_progress_notification.call(this, pfnProgressNotification, pvData, dwProgressFlags)
+      @lpVtbl.try &.value.register_progress_notification.call(this, Win32cr::LibCBridge.arg(pfnProgressNotification, ::Pointer(Void)), pvData, dwProgressFlags)
     end
 
   end

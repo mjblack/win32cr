@@ -21,9 +21,11 @@ module Win32cr::Security::WinWlx
 
   alias PWLX_DIALOG_BOX_INDIRECT = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::UI::WindowsAndMessaging::DLGTEMPLATE*, Win32cr::Foundation::HWND, Win32cr::UI::WindowsAndMessaging::DLGPROC, Int32)
 
-  alias PWLX_DIALOG_BOX_PARAM = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HWND, Win32cr::UI::WindowsAndMessaging::DLGPROC, Win32cr::Foundation::LPARAM, Int32)
+  # Parameter 5 is a `Win32cr::UI::WindowsAndMessaging::DLGPROC`, passed as its `pointer`.
+  alias PWLX_DIALOG_BOX_PARAM = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PWSTR, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::LPARAM, Int32)
 
-  alias PWLX_DIALOG_BOX_INDIRECT_PARAM = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::UI::WindowsAndMessaging::DLGTEMPLATE*, Win32cr::Foundation::HWND, Win32cr::UI::WindowsAndMessaging::DLGPROC, Win32cr::Foundation::LPARAM, Int32)
+  # Parameter 5 is a `Win32cr::UI::WindowsAndMessaging::DLGPROC`, passed as its `pointer`.
+  alias PWLX_DIALOG_BOX_INDIRECT_PARAM = Proc(Win32cr::Foundation::HANDLE, Win32cr::Foundation::HANDLE, Win32cr::UI::WindowsAndMessaging::DLGTEMPLATE*, Win32cr::Foundation::HWND, Void*, Win32cr::Foundation::LPARAM, Int32)
 
   alias PWLX_SWITCH_DESKTOP_TO_USER = Proc(Win32cr::Foundation::HANDLE, Int32)
 

@@ -1,5 +1,6 @@
 require "./../../foundation.cr"
 require "./../../system/com.cr"
+require "./../../libc_bridge.cr"
 
 module Win32cr::UI::Input::GameInput
   extend self
@@ -1082,10 +1083,10 @@ module Win32cr::UI::Input::GameInput
     getter get_next_reading : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter get_previous_reading : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter get_temporal_reading : Proc(IGameInput*, UInt64, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_reading_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Float32, Void*, Win32cr::UI::Input::GameInput::GameInputReadingCallback, UInt64*, Win32cr::Foundation::HRESULT)
-    getter register_device_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Win32cr::UI::Input::GameInput::GameInputDeviceStatus, Win32cr::UI::Input::GameInput::GameInputEnumerationKind, Void*, Win32cr::UI::Input::GameInput::GameInputDeviceCallback, UInt64*, Win32cr::Foundation::HRESULT)
-    getter register_system_button_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputSystemButtons, Void*, Win32cr::UI::Input::GameInput::GameInputSystemButtonCallback, UInt64*, Win32cr::Foundation::HRESULT)
-    getter register_keyboard_layout_callback : Proc(IGameInput*, Void*, Void*, Win32cr::UI::Input::GameInput::GameInputKeyboardLayoutCallback, UInt64*, Win32cr::Foundation::HRESULT)
+    getter register_reading_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Float32, Void*, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter register_device_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputKind, Win32cr::UI::Input::GameInput::GameInputDeviceStatus, Win32cr::UI::Input::GameInput::GameInputEnumerationKind, Void*, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter register_system_button_callback : Proc(IGameInput*, Void*, Win32cr::UI::Input::GameInput::GameInputSystemButtons, Void*, Void*, UInt64*, Win32cr::Foundation::HRESULT)
+    getter register_keyboard_layout_callback : Proc(IGameInput*, Void*, Void*, Void*, UInt64*, Win32cr::Foundation::HRESULT)
     getter stop_callback : Proc(IGameInput*, UInt64, Void)
     getter unregister_callback : Proc(IGameInput*, UInt64, UInt64, Bool)
     getter create_dispatcher : Proc(IGameInput*, Void**, Win32cr::Foundation::HRESULT)
@@ -1131,16 +1132,16 @@ module Win32cr::UI::Input::GameInput
       @lpVtbl.try &.value.get_temporal_reading.call(this, timestamp, device, reading)
     end
     def register_reading_callback(this : IGameInput*, device : Void*, inputKind : Win32cr::UI::Input::GameInput::GameInputKind, analogThreshold : Float32, context : Void*, callbackFunc : Win32cr::UI::Input::GameInput::GameInputReadingCallback, callbackToken : UInt64*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_reading_callback.call(this, device, inputKind, analogThreshold, context, callbackFunc, callbackToken)
+      @lpVtbl.try &.value.register_reading_callback.call(this, device, inputKind, analogThreshold, context, Win32cr::LibCBridge.arg(callbackFunc, ::Pointer(Void)), callbackToken)
     end
     def register_device_callback(this : IGameInput*, device : Void*, inputKind : Win32cr::UI::Input::GameInput::GameInputKind, statusFilter : Win32cr::UI::Input::GameInput::GameInputDeviceStatus, enumerationKind : Win32cr::UI::Input::GameInput::GameInputEnumerationKind, context : Void*, callbackFunc : Win32cr::UI::Input::GameInput::GameInputDeviceCallback, callbackToken : UInt64*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_device_callback.call(this, device, inputKind, statusFilter, enumerationKind, context, callbackFunc, callbackToken)
+      @lpVtbl.try &.value.register_device_callback.call(this, device, inputKind, statusFilter, enumerationKind, context, Win32cr::LibCBridge.arg(callbackFunc, ::Pointer(Void)), callbackToken)
     end
     def register_system_button_callback(this : IGameInput*, device : Void*, buttonFilter : Win32cr::UI::Input::GameInput::GameInputSystemButtons, context : Void*, callbackFunc : Win32cr::UI::Input::GameInput::GameInputSystemButtonCallback, callbackToken : UInt64*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_system_button_callback.call(this, device, buttonFilter, context, callbackFunc, callbackToken)
+      @lpVtbl.try &.value.register_system_button_callback.call(this, device, buttonFilter, context, Win32cr::LibCBridge.arg(callbackFunc, ::Pointer(Void)), callbackToken)
     end
     def register_keyboard_layout_callback(this : IGameInput*, device : Void*, context : Void*, callbackFunc : Win32cr::UI::Input::GameInput::GameInputKeyboardLayoutCallback, callbackToken : UInt64*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_keyboard_layout_callback.call(this, device, context, callbackFunc, callbackToken)
+      @lpVtbl.try &.value.register_keyboard_layout_callback.call(this, device, context, Win32cr::LibCBridge.arg(callbackFunc, ::Pointer(Void)), callbackToken)
     end
     def stop_callback(this : IGameInput*, callbackToken : UInt64) : Void
       @lpVtbl.try &.value.stop_callback.call(this, callbackToken)

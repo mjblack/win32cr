@@ -8,6 +8,7 @@ require "./dxgi.cr"
 require "./dxgi/common.cr"
 require "./../storage/xps/printing.cr"
 require "./direct3_d.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::Direct2D
   extend self
@@ -5611,8 +5612,8 @@ module Win32cr::Graphics::Direct2D
     getter create_path_geometry_2 : Proc(ID2D1Factory1*, Void**, Win32cr::Foundation::HRESULT)
     getter create_drawing_state_block_2 : Proc(ID2D1Factory1*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter create_gdi_metafile : Proc(ID2D1Factory1*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_stream : Proc(ID2D1Factory1*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_string : Proc(ID2D1Factory1*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory1*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory1*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     getter unregister_effect : Proc(ID2D1Factory1*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_registered_effects : Proc(ID2D1Factory1*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_effect_properties : Proc(ID2D1Factory1*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -5693,10 +5694,10 @@ module Win32cr::Graphics::Direct2D
       @lpVtbl.try &.value.create_gdi_metafile.call(this, metafileStream, metafile)
     end
     def register_effect_from_stream(this : ID2D1Factory1*, classId : LibC::GUID*, propertyXml : Void*, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def register_effect_from_string(this : ID2D1Factory1*, classId : LibC::GUID*, propertyXml : Win32cr::Foundation::PWSTR, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def unregister_effect(this : ID2D1Factory1*, classId : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_effect.call(this, classId)
@@ -7175,8 +7176,8 @@ module Win32cr::Graphics::Direct2D
     getter create_path_geometry_2 : Proc(ID2D1Factory2*, Void**, Win32cr::Foundation::HRESULT)
     getter create_drawing_state_block_2 : Proc(ID2D1Factory2*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter create_gdi_metafile : Proc(ID2D1Factory2*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_stream : Proc(ID2D1Factory2*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_string : Proc(ID2D1Factory2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory2*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory2*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     getter unregister_effect : Proc(ID2D1Factory2*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_registered_effects : Proc(ID2D1Factory2*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_effect_properties : Proc(ID2D1Factory2*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -7258,10 +7259,10 @@ module Win32cr::Graphics::Direct2D
       @lpVtbl.try &.value.create_gdi_metafile.call(this, metafileStream, metafile)
     end
     def register_effect_from_stream(this : ID2D1Factory2*, classId : LibC::GUID*, propertyXml : Void*, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def register_effect_from_string(this : ID2D1Factory2*, classId : LibC::GUID*, propertyXml : Win32cr::Foundation::PWSTR, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def unregister_effect(this : ID2D1Factory2*, classId : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_effect.call(this, classId)
@@ -8789,8 +8790,8 @@ module Win32cr::Graphics::Direct2D
     getter create_path_geometry_2 : Proc(ID2D1Factory3*, Void**, Win32cr::Foundation::HRESULT)
     getter create_drawing_state_block_2 : Proc(ID2D1Factory3*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter create_gdi_metafile : Proc(ID2D1Factory3*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_stream : Proc(ID2D1Factory3*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_string : Proc(ID2D1Factory3*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory3*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory3*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     getter unregister_effect : Proc(ID2D1Factory3*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_registered_effects : Proc(ID2D1Factory3*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_effect_properties : Proc(ID2D1Factory3*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -8873,10 +8874,10 @@ module Win32cr::Graphics::Direct2D
       @lpVtbl.try &.value.create_gdi_metafile.call(this, metafileStream, metafile)
     end
     def register_effect_from_stream(this : ID2D1Factory3*, classId : LibC::GUID*, propertyXml : Void*, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def register_effect_from_string(this : ID2D1Factory3*, classId : LibC::GUID*, propertyXml : Win32cr::Foundation::PWSTR, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def unregister_effect(this : ID2D1Factory3*, classId : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_effect.call(this, classId)
@@ -9722,8 +9723,8 @@ module Win32cr::Graphics::Direct2D
     getter create_path_geometry_2 : Proc(ID2D1Factory4*, Void**, Win32cr::Foundation::HRESULT)
     getter create_drawing_state_block_2 : Proc(ID2D1Factory4*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter create_gdi_metafile : Proc(ID2D1Factory4*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_stream : Proc(ID2D1Factory4*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_string : Proc(ID2D1Factory4*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory4*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory4*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     getter unregister_effect : Proc(ID2D1Factory4*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_registered_effects : Proc(ID2D1Factory4*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_effect_properties : Proc(ID2D1Factory4*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -9807,10 +9808,10 @@ module Win32cr::Graphics::Direct2D
       @lpVtbl.try &.value.create_gdi_metafile.call(this, metafileStream, metafile)
     end
     def register_effect_from_stream(this : ID2D1Factory4*, classId : LibC::GUID*, propertyXml : Void*, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def register_effect_from_string(this : ID2D1Factory4*, classId : LibC::GUID*, propertyXml : Win32cr::Foundation::PWSTR, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def unregister_effect(this : ID2D1Factory4*, classId : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_effect.call(this, classId)
@@ -10621,8 +10622,8 @@ module Win32cr::Graphics::Direct2D
     getter create_path_geometry_2 : Proc(ID2D1Factory5*, Void**, Win32cr::Foundation::HRESULT)
     getter create_drawing_state_block_2 : Proc(ID2D1Factory5*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter create_gdi_metafile : Proc(ID2D1Factory5*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_stream : Proc(ID2D1Factory5*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_string : Proc(ID2D1Factory5*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory5*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory5*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     getter unregister_effect : Proc(ID2D1Factory5*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_registered_effects : Proc(ID2D1Factory5*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_effect_properties : Proc(ID2D1Factory5*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -10707,10 +10708,10 @@ module Win32cr::Graphics::Direct2D
       @lpVtbl.try &.value.create_gdi_metafile.call(this, metafileStream, metafile)
     end
     def register_effect_from_stream(this : ID2D1Factory5*, classId : LibC::GUID*, propertyXml : Void*, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def register_effect_from_string(this : ID2D1Factory5*, classId : LibC::GUID*, propertyXml : Win32cr::Foundation::PWSTR, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def unregister_effect(this : ID2D1Factory5*, classId : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_effect.call(this, classId)
@@ -11552,8 +11553,8 @@ module Win32cr::Graphics::Direct2D
     getter create_path_geometry_2 : Proc(ID2D1Factory6*, Void**, Win32cr::Foundation::HRESULT)
     getter create_drawing_state_block_2 : Proc(ID2D1Factory6*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter create_gdi_metafile : Proc(ID2D1Factory6*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_stream : Proc(ID2D1Factory6*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_string : Proc(ID2D1Factory6*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory6*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory6*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     getter unregister_effect : Proc(ID2D1Factory6*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_registered_effects : Proc(ID2D1Factory6*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_effect_properties : Proc(ID2D1Factory6*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -11639,10 +11640,10 @@ module Win32cr::Graphics::Direct2D
       @lpVtbl.try &.value.create_gdi_metafile.call(this, metafileStream, metafile)
     end
     def register_effect_from_stream(this : ID2D1Factory6*, classId : LibC::GUID*, propertyXml : Void*, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def register_effect_from_string(this : ID2D1Factory6*, classId : LibC::GUID*, propertyXml : Win32cr::Foundation::PWSTR, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def unregister_effect(this : ID2D1Factory6*, classId : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_effect.call(this, classId)
@@ -12444,8 +12445,8 @@ module Win32cr::Graphics::Direct2D
     getter create_path_geometry_2 : Proc(ID2D1Factory7*, Void**, Win32cr::Foundation::HRESULT)
     getter create_drawing_state_block_2 : Proc(ID2D1Factory7*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter create_gdi_metafile : Proc(ID2D1Factory7*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_stream : Proc(ID2D1Factory7*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_string : Proc(ID2D1Factory7*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory7*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory7*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     getter unregister_effect : Proc(ID2D1Factory7*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_registered_effects : Proc(ID2D1Factory7*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_effect_properties : Proc(ID2D1Factory7*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -12532,10 +12533,10 @@ module Win32cr::Graphics::Direct2D
       @lpVtbl.try &.value.create_gdi_metafile.call(this, metafileStream, metafile)
     end
     def register_effect_from_stream(this : ID2D1Factory7*, classId : LibC::GUID*, propertyXml : Void*, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def register_effect_from_string(this : ID2D1Factory7*, classId : LibC::GUID*, propertyXml : Win32cr::Foundation::PWSTR, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def unregister_effect(this : ID2D1Factory7*, classId : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_effect.call(this, classId)
@@ -13201,8 +13202,8 @@ module Win32cr::Graphics::Direct2D
     getter create_path_geometry_2 : Proc(ID2D1Factory8*, Void**, Win32cr::Foundation::HRESULT)
     getter create_drawing_state_block_2 : Proc(ID2D1Factory8*, Win32cr::Graphics::Direct2D::D2D1_DRAWING_STATE_DESCRIPTION1*, Void*, Void**, Win32cr::Foundation::HRESULT)
     getter create_gdi_metafile : Proc(ID2D1Factory8*, Void*, Void**, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_stream : Proc(ID2D1Factory8*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
-    getter register_effect_from_string : Proc(ID2D1Factory8*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_stream : Proc(ID2D1Factory8*, LibC::GUID*, Void*, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
+    getter register_effect_from_string : Proc(ID2D1Factory8*, LibC::GUID*, Win32cr::Foundation::PWSTR, Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, UInt32, Void*, Win32cr::Foundation::HRESULT)
     getter unregister_effect : Proc(ID2D1Factory8*, LibC::GUID*, Win32cr::Foundation::HRESULT)
     getter get_registered_effects : Proc(ID2D1Factory8*, LibC::GUID*, UInt32, UInt32*, UInt32*, Win32cr::Foundation::HRESULT)
     getter get_effect_properties : Proc(ID2D1Factory8*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -13290,10 +13291,10 @@ module Win32cr::Graphics::Direct2D
       @lpVtbl.try &.value.create_gdi_metafile.call(this, metafileStream, metafile)
     end
     def register_effect_from_stream(this : ID2D1Factory8*, classId : LibC::GUID*, propertyXml : Void*, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_stream.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def register_effect_from_string(this : ID2D1Factory8*, classId : LibC::GUID*, propertyXml : Win32cr::Foundation::PWSTR, bindings : Win32cr::Graphics::Direct2D::D2D1_PROPERTY_BINDING*, bindingsCount : UInt32, effectFactory : Win32cr::Graphics::Direct2D::PD2D1_EFFECT_FACTORY) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, effectFactory)
+      @lpVtbl.try &.value.register_effect_from_string.call(this, classId, propertyXml, bindings, bindingsCount, Win32cr::LibCBridge.arg(effectFactory, ::Pointer(Void)))
     end
     def unregister_effect(this : ID2D1Factory8*, classId : LibC::GUID*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_effect.call(this, classId)

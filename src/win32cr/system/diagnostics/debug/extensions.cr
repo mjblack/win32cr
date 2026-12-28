@@ -144,21 +144,25 @@ module Win32cr::System::Diagnostics::Debug::Extensions
 
   alias EXTS_JOB_PROCESS_CALLBACK = Proc(UInt64, UInt64, Void*, Win32cr::Foundation::BOOLEAN)
 
-  alias PENUMERATE_JOB_PROCESSES = Proc(Void*, UInt64, Win32cr::System::Diagnostics::Debug::Extensions::EXTS_JOB_PROCESS_CALLBACK, Void*, Win32cr::Foundation::HRESULT)
+  # Parameter 3 is a `Win32cr::System::Diagnostics::Debug::Extensions::EXTS_JOB_PROCESS_CALLBACK`, passed as its `pointer`.
+  alias PENUMERATE_JOB_PROCESSES = Proc(Void*, UInt64, Void*, Void*, Win32cr::Foundation::HRESULT)
 
   alias EXTS_TABLE_ENTRY_CALLBACK = Proc(UInt64, Void*, Win32cr::Foundation::BOOLEAN)
 
-  alias PENUMERATE_HASH_TABLE = Proc(Void*, UInt64, Win32cr::System::Diagnostics::Debug::Extensions::EXTS_TABLE_ENTRY_CALLBACK, Void*, Win32cr::Foundation::HRESULT)
+  # Parameter 3 is a `Win32cr::System::Diagnostics::Debug::Extensions::EXTS_TABLE_ENTRY_CALLBACK`, passed as its `pointer`.
+  alias PENUMERATE_HASH_TABLE = Proc(Void*, UInt64, Void*, Void*, Win32cr::Foundation::HRESULT)
 
   alias KDEXT_DUMP_HANDLE_CALLBACK = Proc(Win32cr::System::Diagnostics::Debug::Extensions::KDEXT_HANDLE_INFORMATION*, UInt32, Void*, Win32cr::Foundation::BOOLEAN)
 
-  alias PENUMERATE_HANDLES = Proc(Void*, UInt64, UInt64, UInt32, Win32cr::System::Diagnostics::Debug::Extensions::KDEXT_DUMP_HANDLE_CALLBACK, Void*, Win32cr::Foundation::HRESULT)
+  # Parameter 5 is a `Win32cr::System::Diagnostics::Debug::Extensions::KDEXT_DUMP_HANDLE_CALLBACK`, passed as its `pointer`.
+  alias PENUMERATE_HANDLES = Proc(Void*, UInt64, UInt64, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
 
   alias PFIND_FILELOCK_OWNERINFO = Proc(Void*, Win32cr::System::Diagnostics::Debug::Extensions::KDEXT_FILELOCK_OWNER*, Win32cr::Foundation::HRESULT)
 
   alias KDEXTS_LOCK_CALLBACKROUTINE = Proc(Win32cr::System::Diagnostics::Debug::Extensions::KDEXTS_LOCK_INFO*, Void*, Win32cr::Foundation::HRESULT)
 
-  alias PENUMERATE_SYSTEM_LOCKS = Proc(Void*, UInt32, Win32cr::System::Diagnostics::Debug::Extensions::KDEXTS_LOCK_CALLBACKROUTINE, Void*, Win32cr::Foundation::HRESULT)
+  # Parameter 3 is a `Win32cr::System::Diagnostics::Debug::Extensions::KDEXTS_LOCK_CALLBACKROUTINE`, passed as its `pointer`.
+  alias PENUMERATE_SYSTEM_LOCKS = Proc(Void*, UInt32, Void*, Void*, Win32cr::Foundation::HRESULT)
 
   alias PKDEXTS_GET_PTE_INFO = Proc(Void*, UInt64, Win32cr::System::Diagnostics::Debug::Extensions::KDEXTS_PTE_INFO*, Win32cr::Foundation::HRESULT)
 
@@ -192,7 +196,8 @@ module Win32cr::System::Diagnostics::Debug::Extensions
 
   alias ENTRY_CALLBACK = Proc(UInt64, Void*, Win32cr::Foundation::HRESULT)
 
-  alias EXTDLL_ITERATERTLBALANCEDNODES = Proc(UInt64, UInt32, Win32cr::System::Diagnostics::Debug::Extensions::ENTRY_CALLBACK, Void*, Nil)
+  # Parameter 3 is a `Win32cr::System::Diagnostics::Debug::Extensions::ENTRY_CALLBACK`, passed as its `pointer`.
+  alias EXTDLL_ITERATERTLBALANCEDNODES = Proc(UInt64, UInt32, Void*, Void*, Nil)
 
   alias EXT_GET_HANDLE_TRACE = Proc(Void*, UInt32, UInt32, UInt64*, UInt64*, UInt32, Win32cr::Foundation::HRESULT)
 

@@ -14,6 +14,7 @@ require "./audio.cr"
 require "./../graphics/direct3_d9.cr"
 require "./../system/diagnostics/etw.cr"
 require "./../system/ole.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Media::DirectShow
   extend self
@@ -17445,7 +17446,7 @@ module Win32cr::Media::DirectShow
     getter get_media_stream : Proc(IStreamSample*, Void**, Win32cr::Foundation::HRESULT)
     getter get_sample_times : Proc(IStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
     getter set_sample_times : Proc(IStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-    getter update : Proc(IStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
     getter completion_status : Proc(IStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @get_media_stream, @get_sample_times, @set_sample_times, @update, @completion_status)
     end
@@ -17476,7 +17477,7 @@ module Win32cr::Media::DirectShow
       @lpVtbl.try &.value.set_sample_times.call(this, pStartTime, pEndTime)
     end
     def update(this : IStreamSample*, dwFlags : UInt32, hEvent : Win32cr::Foundation::HANDLE, pfnAPC : Win32cr::Foundation::PAPCFUNC, dwAPCData : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.update.call(this, dwFlags, hEvent, pfnAPC, dwAPCData)
+      @lpVtbl.try &.value.update.call(this, dwFlags, hEvent, Win32cr::LibCBridge.arg(pfnAPC, ::Pointer(Void)), dwAPCData)
     end
     def completion_status(this : IStreamSample*, dwFlags : UInt32, dwMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.completion_status.call(this, dwFlags, dwMilliseconds)
@@ -17567,7 +17568,7 @@ module Win32cr::Media::DirectShow
     getter get_media_stream : Proc(IDirectDrawStreamSample*, Void**, Win32cr::Foundation::HRESULT)
     getter get_sample_times : Proc(IDirectDrawStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
     getter set_sample_times : Proc(IDirectDrawStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-    getter update : Proc(IDirectDrawStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IDirectDrawStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
     getter completion_status : Proc(IDirectDrawStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter get_surface : Proc(IDirectDrawStreamSample*, Void**, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
     getter set_rect : Proc(IDirectDrawStreamSample*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HRESULT)
@@ -17600,7 +17601,7 @@ module Win32cr::Media::DirectShow
       @lpVtbl.try &.value.set_sample_times.call(this, pStartTime, pEndTime)
     end
     def update(this : IDirectDrawStreamSample*, dwFlags : UInt32, hEvent : Win32cr::Foundation::HANDLE, pfnAPC : Win32cr::Foundation::PAPCFUNC, dwAPCData : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.update.call(this, dwFlags, hEvent, pfnAPC, dwAPCData)
+      @lpVtbl.try &.value.update.call(this, dwFlags, hEvent, Win32cr::LibCBridge.arg(pfnAPC, ::Pointer(Void)), dwAPCData)
     end
     def completion_status(this : IDirectDrawStreamSample*, dwFlags : UInt32, dwMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.completion_status.call(this, dwFlags, dwMilliseconds)
@@ -17685,7 +17686,7 @@ module Win32cr::Media::DirectShow
     getter get_media_stream : Proc(IAudioStreamSample*, Void**, Win32cr::Foundation::HRESULT)
     getter get_sample_times : Proc(IAudioStreamSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
     getter set_sample_times : Proc(IAudioStreamSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-    getter update : Proc(IAudioStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IAudioStreamSample*, UInt32, Win32cr::Foundation::HANDLE, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
     getter completion_status : Proc(IAudioStreamSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter get_audio_data : Proc(IAudioStreamSample*, Void**, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @get_media_stream, @get_sample_times, @set_sample_times, @update, @completion_status, @get_audio_data)
@@ -17717,7 +17718,7 @@ module Win32cr::Media::DirectShow
       @lpVtbl.try &.value.set_sample_times.call(this, pStartTime, pEndTime)
     end
     def update(this : IAudioStreamSample*, dwFlags : UInt32, hEvent : Win32cr::Foundation::HANDLE, pfnAPC : Win32cr::Foundation::PAPCFUNC, dwAPCData : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.update.call(this, dwFlags, hEvent, pfnAPC, dwAPCData)
+      @lpVtbl.try &.value.update.call(this, dwFlags, hEvent, Win32cr::LibCBridge.arg(pfnAPC, ::Pointer(Void)), dwAPCData)
     end
     def completion_status(this : IAudioStreamSample*, dwFlags : UInt32, dwMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.completion_status.call(this, dwFlags, dwMilliseconds)
@@ -18232,7 +18233,7 @@ module Win32cr::Media::DirectShow
     getter get_media_stream : Proc(IAMMediaTypeSample*, Void**, Win32cr::Foundation::HRESULT)
     getter get_sample_times : Proc(IAMMediaTypeSample*, Int64*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
     getter set_sample_times : Proc(IAMMediaTypeSample*, Int64*, Int64*, Win32cr::Foundation::HRESULT)
-    getter update : Proc(IAMMediaTypeSample*, UInt32, Win32cr::Foundation::HANDLE, Win32cr::Foundation::PAPCFUNC, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
+    getter update : Proc(IAMMediaTypeSample*, UInt32, Win32cr::Foundation::HANDLE, Void*, LibC::UIntPtrT, Win32cr::Foundation::HRESULT)
     getter completion_status : Proc(IAMMediaTypeSample*, UInt32, UInt32, Win32cr::Foundation::HRESULT)
     getter set_pointer : Proc(IAMMediaTypeSample*, UInt8*, Int32, Win32cr::Foundation::HRESULT)
     getter get_pointer : Proc(IAMMediaTypeSample*, UInt8**, Win32cr::Foundation::HRESULT)
@@ -18280,7 +18281,7 @@ module Win32cr::Media::DirectShow
       @lpVtbl.try &.value.set_sample_times.call(this, pStartTime, pEndTime)
     end
     def update(this : IAMMediaTypeSample*, dwFlags : UInt32, hEvent : Win32cr::Foundation::HANDLE, pfnAPC : Win32cr::Foundation::PAPCFUNC, dwAPCData : LibC::UIntPtrT) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.update.call(this, dwFlags, hEvent, pfnAPC, dwAPCData)
+      @lpVtbl.try &.value.update.call(this, dwFlags, hEvent, Win32cr::LibCBridge.arg(pfnAPC, ::Pointer(Void)), dwAPCData)
     end
     def completion_status(this : IAMMediaTypeSample*, dwFlags : UInt32, dwMilliseconds : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.completion_status.call(this, dwFlags, dwMilliseconds)

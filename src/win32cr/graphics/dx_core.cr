@@ -1,5 +1,6 @@
 require "./../foundation.cr"
 require "./../system/com.cr"
+require "./../libc_bridge.cr"
 
 module Win32cr::Graphics::DXCore
   extend self
@@ -427,7 +428,7 @@ module Win32cr::Graphics::DXCore
     getter create_adapter_list : Proc(IDXCoreAdapterFactory*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter get_adapter_by_luid : Proc(IDXCoreAdapterFactory*, Win32cr::Foundation::LUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter is_notification_type_supported : Proc(IDXCoreAdapterFactory*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Bool)
-    getter register_event_notification : Proc(IDXCoreAdapterFactory*, Void*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Win32cr::Graphics::DXCore::PFN_DXCORE_NOTIFICATION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_event_notification : Proc(IDXCoreAdapterFactory*, Void*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Void*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
     getter unregister_event_notification : Proc(IDXCoreAdapterFactory*, UInt32, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @create_adapter_list, @get_adapter_by_luid, @is_notification_type_supported, @register_event_notification, @unregister_event_notification)
     end
@@ -458,7 +459,7 @@ module Win32cr::Graphics::DXCore
       @lpVtbl.try &.value.is_notification_type_supported.call(this, notificationType)
     end
     def register_event_notification(this : IDXCoreAdapterFactory*, dxCoreObject : Void*, notificationType : Win32cr::Graphics::DXCore::DXCoreNotificationType, callbackFunction : Win32cr::Graphics::DXCore::PFN_DXCORE_NOTIFICATION_CALLBACK, callbackContext : Void*, eventCookie : UInt32*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_event_notification.call(this, dxCoreObject, notificationType, callbackFunction, callbackContext, eventCookie)
+      @lpVtbl.try &.value.register_event_notification.call(this, dxCoreObject, notificationType, Win32cr::LibCBridge.arg(callbackFunction, ::Pointer(Void)), callbackContext, eventCookie)
     end
     def unregister_event_notification(this : IDXCoreAdapterFactory*, eventCookie : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_event_notification.call(this, eventCookie)
@@ -474,7 +475,7 @@ module Win32cr::Graphics::DXCore
     getter create_adapter_list : Proc(IDXCoreAdapterFactory1*, UInt32, LibC::GUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter get_adapter_by_luid : Proc(IDXCoreAdapterFactory1*, Win32cr::Foundation::LUID*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter is_notification_type_supported : Proc(IDXCoreAdapterFactory1*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Bool)
-    getter register_event_notification : Proc(IDXCoreAdapterFactory1*, Void*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Win32cr::Graphics::DXCore::PFN_DXCORE_NOTIFICATION_CALLBACK, Void*, UInt32*, Win32cr::Foundation::HRESULT)
+    getter register_event_notification : Proc(IDXCoreAdapterFactory1*, Void*, Win32cr::Graphics::DXCore::DXCoreNotificationType, Void*, Void*, UInt32*, Win32cr::Foundation::HRESULT)
     getter unregister_event_notification : Proc(IDXCoreAdapterFactory1*, UInt32, Win32cr::Foundation::HRESULT)
     getter create_adapter_list_by_workload : Proc(IDXCoreAdapterFactory1*, Win32cr::Graphics::DXCore::DXCoreWorkload, Win32cr::Graphics::DXCore::DXCoreRuntimeFilterFlags, Win32cr::Graphics::DXCore::DXCoreHardwareTypeFilterFlags, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @create_adapter_list, @get_adapter_by_luid, @is_notification_type_supported, @register_event_notification, @unregister_event_notification, @create_adapter_list_by_workload)
@@ -506,7 +507,7 @@ module Win32cr::Graphics::DXCore
       @lpVtbl.try &.value.is_notification_type_supported.call(this, notificationType)
     end
     def register_event_notification(this : IDXCoreAdapterFactory1*, dxCoreObject : Void*, notificationType : Win32cr::Graphics::DXCore::DXCoreNotificationType, callbackFunction : Win32cr::Graphics::DXCore::PFN_DXCORE_NOTIFICATION_CALLBACK, callbackContext : Void*, eventCookie : UInt32*) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.register_event_notification.call(this, dxCoreObject, notificationType, callbackFunction, callbackContext, eventCookie)
+      @lpVtbl.try &.value.register_event_notification.call(this, dxCoreObject, notificationType, Win32cr::LibCBridge.arg(callbackFunction, ::Pointer(Void)), callbackContext, eventCookie)
     end
     def unregister_event_notification(this : IDXCoreAdapterFactory1*, eventCookie : UInt32) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.unregister_event_notification.call(this, eventCookie)

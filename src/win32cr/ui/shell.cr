@@ -7574,7 +7574,7 @@ module Win32cr::UI::Shell
     getter create_view_window : Proc(IShellView*, Void*, Win32cr::UI::Shell::FOLDERSETTINGS*, Void*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
     getter destroy_view_window : Proc(IShellView*, Win32cr::Foundation::HRESULT)
     getter get_current_info : Proc(IShellView*, Win32cr::UI::Shell::FOLDERSETTINGS*, Win32cr::Foundation::HRESULT)
-    getter add_property_sheet_pages : Proc(IShellView*, UInt32, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter add_property_sheet_pages : Proc(IShellView*, UInt32, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
     getter save_view_state : Proc(IShellView*, Win32cr::Foundation::HRESULT)
     getter select_item : Proc(IShellView*, Win32cr::UI::Shell::Common::ITEMIDLIST*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_item_object : Proc(IShellView*, Win32cr::UI::Shell::SVGIO_, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -7625,7 +7625,7 @@ module Win32cr::UI::Shell
       @lpVtbl.try &.value.get_current_info.call(this, pfs)
     end
     def add_property_sheet_pages(this : IShellView*, dwReserved : UInt32, pfn : Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, lparam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.add_property_sheet_pages.call(this, dwReserved, pfn, lparam)
+      @lpVtbl.try &.value.add_property_sheet_pages.call(this, dwReserved, Win32cr::LibCBridge.arg(pfn, ::Pointer(Void)), lparam)
     end
     def save_view_state(this : IShellView*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.save_view_state.call(this)
@@ -7653,7 +7653,7 @@ module Win32cr::UI::Shell
     getter create_view_window : Proc(IShellView2*, Void*, Win32cr::UI::Shell::FOLDERSETTINGS*, Void*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
     getter destroy_view_window : Proc(IShellView2*, Win32cr::Foundation::HRESULT)
     getter get_current_info : Proc(IShellView2*, Win32cr::UI::Shell::FOLDERSETTINGS*, Win32cr::Foundation::HRESULT)
-    getter add_property_sheet_pages : Proc(IShellView2*, UInt32, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter add_property_sheet_pages : Proc(IShellView2*, UInt32, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
     getter save_view_state : Proc(IShellView2*, Win32cr::Foundation::HRESULT)
     getter select_item : Proc(IShellView2*, Win32cr::UI::Shell::Common::ITEMIDLIST*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_item_object : Proc(IShellView2*, Win32cr::UI::Shell::SVGIO_, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -7708,7 +7708,7 @@ module Win32cr::UI::Shell
       @lpVtbl.try &.value.get_current_info.call(this, pfs)
     end
     def add_property_sheet_pages(this : IShellView2*, dwReserved : UInt32, pfn : Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, lparam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.add_property_sheet_pages.call(this, dwReserved, pfn, lparam)
+      @lpVtbl.try &.value.add_property_sheet_pages.call(this, dwReserved, Win32cr::LibCBridge.arg(pfn, ::Pointer(Void)), lparam)
     end
     def save_view_state(this : IShellView2*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.save_view_state.call(this)
@@ -9984,8 +9984,8 @@ module Win32cr::UI::Shell
     getter query_interface : Proc(IShellPropSheetExt*, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
     getter add_ref : Proc(IShellPropSheetExt*, UInt32)
     getter release : Proc(IShellPropSheetExt*, UInt32)
-    getter add_pages : Proc(IShellPropSheetExt*, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
-    getter replace_page : Proc(IShellPropSheetExt*, UInt32, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter add_pages : Proc(IShellPropSheetExt*, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter replace_page : Proc(IShellPropSheetExt*, UInt32, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
     def initialize(@query_interface, @add_ref, @release, @add_pages, @replace_page)
     end
   end
@@ -10006,10 +10006,10 @@ module Win32cr::UI::Shell
       @lpVtbl.try &.value.release.call(this)
     end
     def add_pages(this : IShellPropSheetExt*, pfnAddPage : Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.add_pages.call(this, pfnAddPage, lParam)
+      @lpVtbl.try &.value.add_pages.call(this, Win32cr::LibCBridge.arg(pfnAddPage, ::Pointer(Void)), lParam)
     end
     def replace_page(this : IShellPropSheetExt*, uPageID : UInt32, pfnReplaceWith : Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, lParam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.replace_page.call(this, uPageID, pfnReplaceWith, lParam)
+      @lpVtbl.try &.value.replace_page.call(this, uPageID, Win32cr::LibCBridge.arg(pfnReplaceWith, ::Pointer(Void)), lParam)
     end
 
   end
@@ -16281,7 +16281,7 @@ module Win32cr::UI::Shell
     getter create_view_window : Proc(IShellView3*, Void*, Win32cr::UI::Shell::FOLDERSETTINGS*, Void*, Win32cr::Foundation::RECT*, Win32cr::Foundation::HWND*, Win32cr::Foundation::HRESULT)
     getter destroy_view_window : Proc(IShellView3*, Win32cr::Foundation::HRESULT)
     getter get_current_info : Proc(IShellView3*, Win32cr::UI::Shell::FOLDERSETTINGS*, Win32cr::Foundation::HRESULT)
-    getter add_property_sheet_pages : Proc(IShellView3*, UInt32, Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
+    getter add_property_sheet_pages : Proc(IShellView3*, UInt32, Void*, Win32cr::Foundation::LPARAM, Win32cr::Foundation::HRESULT)
     getter save_view_state : Proc(IShellView3*, Win32cr::Foundation::HRESULT)
     getter select_item : Proc(IShellView3*, Win32cr::UI::Shell::Common::ITEMIDLIST*, UInt32, Win32cr::Foundation::HRESULT)
     getter get_item_object : Proc(IShellView3*, Win32cr::UI::Shell::SVGIO_, LibC::GUID*, Void**, Win32cr::Foundation::HRESULT)
@@ -16337,7 +16337,7 @@ module Win32cr::UI::Shell
       @lpVtbl.try &.value.get_current_info.call(this, pfs)
     end
     def add_property_sheet_pages(this : IShellView3*, dwReserved : UInt32, pfn : Win32cr::UI::Controls::LPFNSVADDPROPSHEETPAGE, lparam : Win32cr::Foundation::LPARAM) : Win32cr::Foundation::HRESULT
-      @lpVtbl.try &.value.add_property_sheet_pages.call(this, dwReserved, pfn, lparam)
+      @lpVtbl.try &.value.add_property_sheet_pages.call(this, dwReserved, Win32cr::LibCBridge.arg(pfn, ::Pointer(Void)), lparam)
     end
     def save_view_state(this : IShellView3*) : Win32cr::Foundation::HRESULT
       @lpVtbl.try &.value.save_view_state.call(this)
