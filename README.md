@@ -59,6 +59,10 @@ CI fails if the committed bindings differ from a fresh regeneration for the
 pinned version, so `src/win32cr` should only change through that workflow (or
 by running `build.ps1` locally and committing the result).
 
+CI also compiles the bindings and runs the specs on ARM64. Every namespace
+compiles there except `system/hypervisor`, because the metadata marks some
+types it needs as x64-only.
+
 ## Contributing
 
 1. Fork it (<https://github.com/mjblack/win32cr/fork>)

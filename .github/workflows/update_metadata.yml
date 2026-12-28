@@ -75,6 +75,12 @@ jobs:
       - name: Run specs
         run: crystal spec --error-trace
 
+      # This workflow commits without the pull request checks, so make sure here
+      # that new metadata does not break ARM64.
+      - name: Type-check all bindings for ARM64
+        shell: pwsh
+        run: ./scripts/check_bindings.ps1 -Target aarch64-windows-msvc
+
       - name: Compile examples
         shell: pwsh
         run: |
