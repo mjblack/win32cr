@@ -49,6 +49,10 @@ jobs:
           }
           Write-Host "Regenerated bindings match the committed ones."
 
+      - name: Check that the linked libraries exist
+        shell: pwsh
+        run: ./scripts/check_libraries.ps1
+
       - name: Run tests
         run: crystal spec --error-trace
 
