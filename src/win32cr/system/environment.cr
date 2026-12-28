@@ -514,7 +514,6 @@ module Win32cr::System::Environment
 
   @[Link("kernel32")]
   @[Link("userenv")]
-  @[Link("vertdll")]
   {% if !flag?(:docs) %}
   lib C
     # :nodoc:
